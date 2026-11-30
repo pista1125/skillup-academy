@@ -21,6 +21,7 @@ import { toPng } from 'html-to-image';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { invokeAiFunction } from '@/lib/aiService';
+import { repairLatexControlChars } from '@/lib/aiJson';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { toast } from 'sonner';
@@ -296,10 +297,13 @@ export function TotoTool({ onBack }: TotoToolProps) {
             if (!data.questions) throw new Error('Érvénytelen válasz az AI-tól');
 
             const newQuestions: TotoQuestion[] = data.questions.map((q: any, idx: number) => {
-                const { shuffled, newCorrectIndex } = shuffleOptions(q.options, q.correctAnswerIndex);
+                const { shuffled, newCorrectIndex } = shuffleOptions(
+                    (q.options || []).map(repairLatexControlChars),
+                    q.correctAnswerIndex
+                );
                 return {
                     id: nextId + idx,
-                    question: q.question,
+                    question: repairLatexControlChars(q.question),
                     options: shuffled,
                     correctAnswerIndex: newCorrectIndex,
                     randomLetters: [generateRandomLetter(), generateRandomLetter(), generateRandomLetter()]

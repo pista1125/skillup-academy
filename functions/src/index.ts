@@ -66,6 +66,21 @@ function getStripe(): Stripe {
 }
 
 
+/**
+ * AI JSON-válasz feldolgozása LaTeX-tel: az AI gyakran egyetlen backslash-sel írja
+ * a LaTeX-parancsokat ("$3\text{ cm}$"), amit a JSON.parse escape-ként értelmez
+ * (\t → TAB, \f → lapdobás). A parse előtt a magányos backslasht megduplázzuk.
+ * (Párja: src/lib/aiJson.ts)
+ */
+function parseAiJson(content: string): any {
+  const cleaned = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+  const fixed = cleaned.replace(
+    /\\\\|\\(?!u[0-9a-fA-F]{4})(?![nrt][A-ZÁÉÍÓÖŐÚÜŰ])(?=[a-zA-Z]{2,})/g,
+    (m) => (m === '\\\\' ? m : '\\\\'),
+  );
+  return JSON.parse(fixed);
+}
+
 // 1. generatePuzzle Cloud Function
 export const generatePuzzle = onRequest({ cors: ALLOWED_ORIGINS }, async (req, res) => {
   try {
@@ -99,8 +114,7 @@ export const generatePuzzle = onRequest({ cors: ALLOWED_ORIGINS }, async (req, r
     });
 
     const content = completion.choices[0]?.message?.content || '{}';
-    const cleaned = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    res.json(JSON.parse(cleaned));
+    res.json(parseAiJson(content));
   } catch (err: any) {
     logger.error('generatePuzzle error:', err);
     res.status(500).json({ error: err.message });
@@ -136,6 +150,7 @@ JSON formátum:
 FONTOS MATEMATIKAI ÉS FORMÁZÁSI SZABÁLYOK:
 1. Ha a témakör matematikai (pl. hatványozás, algebra, műveletek, törtek, egyenletek, mértékegységek), a matematikai kifejezéseket, hatványokat, törteket, egyenleteket MINDIG KaTeX/LaTeX szintaxissal zárd $ ... $ jelek közé! (Pl. $5^2 \\cdot 5^3$, $(3^4)^2$, $5^7$, $\\frac{3}{4}$, $x^2 - 4x + 4 = 0$, $2^3 = 8$).
 2. Szorzásjelhez használj \\cdot jelet a csillag (*) helyett!
+2b. Mértékegységet a $ ... $ képleten belül \\text{...} paranccsal írj (pl. $a = 3\\text{ cm}$). A JSON-ban minden LaTeX-backslasht duplázz meg (\\\\text, \\\\frac, \\\\cdot)!
 3. Minden kérdésnél pontosan 3 db opció ("options") legyen! Az egyik a helyes válasz, a másik kettő tipikus tévesztésen alapuló jó disztraktor. A "correctAnswerIndex" mindig 0, 1 vagy 2 (a helyes opció indexe).
 4. Csak érvényes nyers JSON-t adj vissza, markdown kódblokkok nélkül!`;
 
@@ -152,8 +167,7 @@ FONTOS MATEMATIKAI ÉS FORMÁZÁSI SZABÁLYOK:
     });
 
     const content = completion.choices[0]?.message?.content || '{}';
-    const cleaned = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    res.json(JSON.parse(cleaned));
+    res.json(parseAiJson(content));
   } catch (err: any) {
     logger.error('generateToto error:', err);
     res.status(500).json({ error: err.message });
@@ -186,8 +200,7 @@ export const generateMatchingPairs = onRequest({ cors: ALLOWED_ORIGINS }, async 
     });
 
     const content = completion.choices[0]?.message?.content || '{}';
-    const cleaned = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    res.json(JSON.parse(cleaned));
+    res.json(parseAiJson(content));
   } catch (err: any) {
     logger.error('generateMatchingPairs error:', err);
     res.status(500).json({ error: err.message });

@@ -4,6 +4,7 @@
  */
 
 import { auth } from './firebase';
+import { parseAiJson } from './aiJson';
 
 const isLocal = typeof window !== 'undefined' && 
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
@@ -105,8 +106,7 @@ export async function invokeAiFunction(name: string, payload: any): Promise<{ da
         if (resp.ok) {
           const json = await resp.json();
           const rawContent = json.choices?.[0]?.message?.content || '';
-          const cleaned = rawContent.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-          return { data: JSON.parse(cleaned), error: null };
+          return { data: parseAiJson(rawContent), error: null };
         }
       }
 
@@ -154,8 +154,7 @@ FONTOS MATEMATIKAI ÉS FORMÁZÁSI SZABÁLYOK:
         if (resp.ok) {
           const json = await resp.json();
           const rawContent = json.choices?.[0]?.message?.content || '';
-          const cleaned = rawContent.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-          return { data: JSON.parse(cleaned), error: null };
+          return { data: parseAiJson(rawContent), error: null };
         }
       }
 
@@ -183,8 +182,7 @@ FONTOS MATEMATIKAI ÉS FORMÁZÁSI SZABÁLYOK:
         if (resp.ok) {
           const json = await resp.json();
           const rawContent = json.choices?.[0]?.message?.content || '';
-          const cleaned = rawContent.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-          return { data: JSON.parse(cleaned), error: null };
+          return { data: parseAiJson(rawContent), error: null };
         }
       }
 
