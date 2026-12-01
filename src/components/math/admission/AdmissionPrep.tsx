@@ -25,7 +25,8 @@ import {
   Home,
   Download,
   Sparkles,
-  Lightbulb
+  Lightbulb,
+  PenLine
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -34,12 +35,11 @@ import { Progress } from '@/components/ui/progress';
 import { toast } from 'sonner';
 import { exportElementToPDF } from '@/utils/pdfExport';
 
-import {
-  admissionTopics,
-  admissionExamPapers,
-  AdmissionQuizQuestion,
-  AdmissionTopic
-} from '@/data/admissionContent';
+import { AdmissionQuizQuestion, ExamType, EXAM_TYPE_LABEL, isForLevel } from './types';
+import { PracticeQuiz } from './quiz/PracticeQuiz';
+import { admissionTopics } from './registry';
+import { ExamArchive } from './archive/ExamArchive';
+import { AdmissionLessonRenderer } from './lesson/AdmissionLessonRenderer';
 
 const MD_PLUGINS = {
   remarkPlugins: [remarkGfm, remarkMath],
@@ -53,8 +53,7 @@ interface AdmissionPrepProps {
   onBack: () => void;
 }
 
-type TabType = 'lesson' | 'ai-assistant' | 'videos' | 'quiz' | 'papers';
-type ExamType = '9-osztaly' | '6-osztaly' | '8-osztaly';
+type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'papers';
 
 export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   // Sidebar states
@@ -94,9 +93,14 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     return admissionTopics.find((t) => t.id === selectedTopicId) || admissionTopics[0];
   }, [selectedTopicId]);
 
+  // Az adott vizsgatípusnál látható altémák
+  const visibleSubtopics = (topic: typeof admissionTopics[number]) =>
+    topic.subtopics.filter((s) => isForLevel(s.levels, examType));
+
   const activeSubtopic = useMemo(() => {
-    return activeTopic.subtopics.find((s) => s.id === selectedSubtopicId) || activeTopic.subtopics[0];
-  }, [activeTopic, selectedSubtopicId]);
+    const visible = activeTopic.subtopics.filter((s) => isForLevel(s.levels, examType));
+    return visible.find((s) => s.id === selectedSubtopicId) || visible[0] || activeTopic.subtopics[0];
+  }, [activeTopic, selectedSubtopicId, examType]);
 
   const [quizDifficulty, setQuizDifficulty] = useState<'easy' | 'medium' | 'hard'>('easy');
   const [quizStarted, setQuizStarted] = useState<boolean>(false);
@@ -117,7 +121,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       else questions = activeSubtopic.quiz9th || [];
     }
 
-    setQuizQuestions(questions);
+    setQuizQuestions(questions.filter((q) => isForLevel(q.levels, examType)));
     resetQuizState();
   }, [activeSubtopic, examType, quizDifficulty]);
 
@@ -167,7 +171,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       setUserXp(newXp);
       localStorage.setItem('diakzona_admission_xp', newXp.toString());
 
-      const quizKey = `${selectedSubtopicId}_${examType}`;
+      const quizKey = `${activeSubtopic.id}_${examType}`;
       if (!completedQuizzes.includes(quizKey)) {
         const nextCompleted = [...completedQuizzes, quizKey];
         setCompletedQuizzes(nextCompleted);
@@ -196,15 +200,34 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   const SidebarContent = ({ showFull }: { showFull: boolean }) => (
     <>
       <nav className="flex-1 overflow-y-auto p-3 space-y-4">
+        <button
+          onClick={() => {
+            setActiveTab('papers');
+            setIsMobileMenuOpen(false);
+            if (isSidebarCollapsed) setIsSidebarCollapsed(false);
+          }}
+          className={cn(
+            "w-full text-left p-2.5 rounded-xl transition-all font-semibold text-xs flex items-center gap-2.5 border",
+            activeTab === 'papers'
+              ? "bg-amber-500 text-white font-bold border-amber-400 shadow-md shadow-amber-900/30"
+              : "border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200"
+          )}
+        >
+          <span className="text-base">📝</span>
+          {showFull && <span className="line-clamp-2">Felvételi feladatsorok (OH archívum)</span>}
+        </button>
+        <div className="border-t border-slate-800" />
         {admissionTopics.map((topic) => {
-          const isTopicActive = selectedTopicId === topic.id;
+          const isTopicActive = selectedTopicId === topic.id && activeTab !== 'papers';
           return (
             <div key={topic.id} className="space-y-1">
               <button
                 onClick={() => {
                   setSelectedTopicId(topic.id);
-                  if (topic.subtopics.length > 0) {
-                    setSelectedSubtopicId(topic.subtopics[0].id);
+                  if (activeTab === 'papers') setActiveTab('lesson');
+                  const firstVisible = visibleSubtopics(topic)[0];
+                  if (firstVisible) {
+                    setSelectedSubtopicId(firstVisible.id);
                   }
                   if (isSidebarCollapsed) {
                     setIsSidebarCollapsed(false);
@@ -224,8 +247,9 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               {/* Subtopics List */}
               {isTopicActive && showFull && (
                 <div className="pl-2 pr-1 py-1 border-l-2 border-purple-500/30 space-y-1 ml-3 mt-1">
-                  {topic.subtopics.map((subtopic) => {
-                    const isSubtopicActive = selectedSubtopicId === subtopic.id;
+                  {visibleSubtopics(topic).map((subtopic, subIdx) => {
+                    const isSubtopicActive = activeSubtopic.id === subtopic.id;
+                    const topicNo = topic.title.match(/^(\d+)\./)?.[1];
                     const quizKey = `${subtopic.id}_${examType}`;
                     const isQuizDone = completedQuizzes.includes(quizKey);
 
@@ -244,7 +268,10 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                             : "hover:bg-slate-800/50 text-slate-400 hover:text-slate-200"
                         )}
                       >
-                        <span className="truncate mr-2">{subtopic.title}</span>
+                        <span className="line-clamp-2 mr-2" title={subtopic.title}>
+                          {topicNo && <span className="opacity-60 mr-1 tabular-nums">{topicNo}.{subIdx + 1}</span>}
+                          {subtopic.shortTitle ?? subtopic.title}
+                        </span>
                         {isQuizDone && (
                           <span className="text-emerald-500 text-xs flex-shrink-0" title="Kvíz sikeresen teljesítve">
                             ✓
@@ -373,7 +400,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                   </span>
                 </div>
                 <h1 className="text-xl md:text-2xl font-black font-display tracking-tight text-white leading-tight">
-                  {activeSubtopic.title}
+                  {activeTab === 'papers' ? 'Felvételi feladatsorok' : activeSubtopic.title}
                 </h1>
                 <p className="text-xs text-purple-200 mt-1 line-clamp-1">
                   Megfelel a 2020-as NAT 5–8. osztályos kerettantervének követelményeinek.
@@ -382,7 +409,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
             </div>
 
             {/* Exam Type Selector */}
-            <div className="flex items-center bg-black/35 p-1 rounded-2xl border border-white/10 self-start md:self-auto shadow-inner">
+            <div className="flex items-center shrink-0 whitespace-nowrap bg-black/35 p-1 rounded-2xl border border-white/10 self-start md:self-auto shadow-inner">
               <button
                 onClick={() => {
                   setExamType('9-osztaly');
@@ -430,6 +457,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         </header>
 
         {/* Horizontal Navigation Menu */}
+        {activeTab !== 'papers' && (
         <div className="border-b border-slate-200 bg-slate-50 px-6 py-2 shrink-0 flex overflow-x-auto gap-1 md:gap-2 no-scrollbar">
           <Button
             variant="ghost"
@@ -443,7 +471,22 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
             )}
           >
             <BookOpen className="w-4 h-4" />
-            Kidolgozott Tananyag
+            Tananyag
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setActiveTab('examples')}
+            className={cn(
+              "rounded-xl text-xs font-bold gap-2 px-4 flex-shrink-0 transition-all",
+              activeTab === 'examples'
+                ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border-b-2 border-indigo-600 rounded-b-none font-extrabold"
+                : "text-slate-600 hover:bg-slate-100"
+            )}
+          >
+            <PenLine className="w-4 h-4 text-indigo-600" />
+            Kidolgozott feladatok
           </Button>
 
           <Button
@@ -491,24 +534,51 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
             Gyakorló Kvíz
           </Button>
 
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setActiveTab('papers')}
-            className={cn(
-              "rounded-xl text-xs font-bold gap-2 px-4 flex-shrink-0 transition-all",
-              activeTab === 'papers'
-                ? "bg-purple-50 text-purple-700 hover:bg-purple-100 border-b-2 border-purple-600 rounded-b-none font-extrabold"
-                : "text-slate-600 hover:bg-slate-100"
-            )}
-          >
-            <Calendar className="w-4 h-4" />
-            Felvételi Feladatsorok
-          </Button>
+
         </div>
+        )}
 
         {/* Tab Contents */}
         <div className={cn("p-6 max-w-5xl mx-auto w-full", activeTab === 'ai-assistant' && "p-3 sm:p-4")}>
+          {/* Worked Examples Tab */}
+          {activeTab === 'examples' && (
+            <div id="admission-examples-printable" className="animate-slide-up text-left bg-white border border-slate-150 shadow-sm rounded-2xl p-6 md:p-10 relative">
+              <div className="flex items-start justify-between gap-4 mb-6 border-b pb-4 no-pdf">
+                <div className="flex items-start gap-2.5 flex-1 min-w-0">
+                  <PenLine className="w-6 h-6 text-indigo-600 shrink-0 mt-1" />
+                  <h2 className="text-lg font-black text-slate-800 m-0 leading-snug">
+                    {activeSubtopic.title} – Kidolgozott feladatok
+                  </h2>
+                </div>
+                {activeSubtopic.workedExamples && (
+                  <Button
+                    onClick={() => exportElementToPDF('admission-examples-printable', `${activeSubtopic.title} – feladatok`)}
+                    variant="outline"
+                    size="sm"
+                    className="gap-2 border-indigo-200 text-indigo-700 hover:bg-indigo-50 font-bold rounded-xl shadow-xs shrink-0 whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4 text-indigo-600" />
+                    Mentés PDF-ben
+                  </Button>
+                )}
+              </div>
+              {activeSubtopic.workedExamples ? (
+                <AdmissionLessonRenderer
+                  key={`${activeSubtopic.id}-${examType}`}
+                  blocks={activeSubtopic.workedExamples}
+                  examType={examType}
+                  onOpenTheory={() => setActiveTab('lesson')}
+                />
+              ) : (
+                <div className="text-center py-12 text-slate-500">
+                  <PenLine className="w-10 h-10 mx-auto mb-3 text-slate-300" />
+                  <p className="font-semibold">Ehhez a témához a kidolgozott feladatok hamarosan elkészülnek.</p>
+                  <p className="text-sm mt-1">Addig nézd át a Tananyagot, és próbáld ki a Gyakorló kvízt!</p>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Written Lesson Tab */}
           {activeTab === 'lesson' && (
             <div id="admission-lesson-printable" className="animate-slide-up text-left bg-white border border-slate-150 shadow-sm rounded-2xl p-6 md:p-10 prose max-w-none relative">
@@ -516,7 +586,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                 <div className="flex items-start gap-2.5 flex-1 min-w-0">
                   <BookOpen className="w-6 h-6 text-purple-600 shrink-0 mt-1" />
                   <h2 className="text-lg font-black text-slate-800 m-0 leading-snug">
-                    {activeSubtopic.title} – Kidolgozott Tananyag
+                    {activeSubtopic.title} – Tananyag
                   </h2>
                 </div>
                 <Button
@@ -530,6 +600,14 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                 </Button>
               </div>
 
+              {activeSubtopic.lesson ? (
+                <AdmissionLessonRenderer
+                  key={`${activeSubtopic.id}-${examType}`}
+                  blocks={activeSubtopic.lesson}
+                  examType={examType}
+                  onOpenExamples={activeSubtopic.workedExamples ? () => setActiveTab('examples') : undefined}
+                />
+              ) : (
               <ReactMarkdown
                 {...MD_PLUGINS}
                 components={{
@@ -565,10 +643,11 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                   )
                 }}
               >
-                {examType === '9-osztaly' ? activeSubtopic.lesson9th :
+                {(examType === '9-osztaly' ? activeSubtopic.lesson9th :
                  examType === '6-osztaly' ? activeSubtopic.lesson6th :
-                 activeSubtopic.lesson8th}
+                 activeSubtopic.lesson8th) ?? ''}
               </ReactMarkdown>
+              )}
             </div>
           )}
 
@@ -675,7 +754,39 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
           )}
 
           {/* 4. Quiz Tab */}
-          {activeTab === 'quiz' && (
+          {activeTab === 'quiz' && activeSubtopic.practiceQuiz?.[examType] && (() => {
+            const set = activeSubtopic.practiceQuiz![examType]!;
+            const topicNo = activeTopic.title.match(/^(\d+)\./)?.[1];
+            const subNo = activeTopic.subtopics.filter((s) => isForLevel(s.levels, examType)).findIndex((s) => s.id === activeSubtopic.id) + 1;
+            return (
+              <div className="animate-slide-up">
+                <PracticeQuiz
+                  key={`${activeSubtopic.id}-${examType}`}
+                  storageKey={`${activeSubtopic.id}_${examType}`}
+                  title={`${topicNo ? `${topicNo}.${subNo} ` : ''}${activeSubtopic.shortTitle ?? activeSubtopic.title} – Gyakorló kvíz`}
+                  subtitle={`${set.easy.length + set.medium.length + set.hard.length} feladat 3 nehézségi szinten, ${EXAM_TYPE_LABEL[examType]}.`}
+                  badge={`Felvételi • ${EXAM_TYPE_LABEL[examType]}`}
+                  set={set}
+                  onOpenTheory={() => setActiveTab('lesson')}
+                  onComplete={({ score, percentage, level }) => {
+                    const earned = score * 10;
+                    const newXp = userXp + earned;
+                    setUserXp(newXp);
+                    localStorage.setItem('diakzona_admission_xp', newXp.toString());
+                    const quizKey = `${activeSubtopic.id}_${examType}`;
+                    if (percentage >= 60 && !completedQuizzes.includes(quizKey)) {
+                      const next = [...completedQuizzes, quizKey];
+                      setCompletedQuizzes(next);
+                      localStorage.setItem('diakzona_admission_completed_quizzes', JSON.stringify(next));
+                    }
+                    toast.success(`${level}. szint kész: ${percentage}% • +${earned} XP`);
+                  }}
+                />
+              </div>
+            );
+          })()}
+
+          {activeTab === 'quiz' && !activeSubtopic.practiceQuiz?.[examType] && (
             <div>
               {!quizStarted ? (
                 /* Level Selection Landing Screen */
@@ -905,9 +1016,19 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                   </CardHeader>
                   <CardContent className="p-6 space-y-6">
                     <div className="text-sm font-bold text-slate-800 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-150">
+                      {quizQuestions[currentQuestionIndex].badge && (
+                        <span className="inline-block mb-2 px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-black uppercase tracking-wide">
+                          {quizQuestions[currentQuestionIndex].badge}
+                        </span>
+                      )}
                       <ReactMarkdown {...MD_PLUGINS}>
                         {quizQuestions[currentQuestionIndex].question}
                       </ReactMarkdown>
+                      {quizQuestions[currentQuestionIndex].figure && (
+                        <div className="mt-3 flex justify-center [&_svg]:max-w-full [&_svg]:h-auto">
+                          {quizQuestions[currentQuestionIndex].figure}
+                        </div>
+                      )}
                     </div>
 
                     <div className="space-y-2.5">
@@ -1005,77 +1126,8 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         </div>
       )}
 
-          {/* 5. Exam Papers Tab */}
-          {activeTab === 'papers' && (
-            <div className="animate-slide-up space-y-6 text-left">
-              <div className="flex items-center justify-between border-b pb-4 mb-4">
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-6 h-6 text-purple-600" />
-                  <h2 className="text-lg font-black text-slate-800">
-                    Korábbi írásbeli feladatsorok és struktúrák
-                  </h2>
-                </div>
-                <span className="text-xs text-slate-400">OH Archívum</span>
-              </div>
-
-              <div className="bg-slate-50 border border-slate-150 rounded-2xl p-4 text-xs text-slate-600 leading-relaxed mb-6">
-                <p>
-                  A központi írásbeli felvételi tesztlapok 10 darab feladatot tartalmaznak, amelyek az általános iskolai matematika tananyag szinte minden területét felölelik. Az alábbiakban megtekintheted a korábbi évek feladatait és azok felépítését.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {admissionExamPapers
-                  .filter((paper) => paper.type === examType)
-                  .map((paper, index) => (
-                    <Card key={index} className="rounded-2xl border-slate-150 shadow-sm overflow-hidden flex flex-col h-full">
-                      <div className="p-4 bg-slate-50 border-b border-slate-150 flex items-center justify-between flex-shrink-0">
-                        <div>
-                          <h4 className="text-xs font-black text-slate-800">
-                            {paper.year}. évi Központi Felvételi
-                          </h4>
-                          <p className="text-[10px] text-slate-400 mt-0.5">Matematika tesztlap</p>
-                        </div>
-                        <span className="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">
-                          {paper.duration} perc / {paper.totalPoints} pont
-                        </span>
-                      </div>
-                      <CardContent className="p-5 flex-1 flex flex-col justify-between">
-                        <div className="space-y-3">
-                          <h5 className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                            A feladatsor szerkezete:
-                          </h5>
-                          <ul className="space-y-1.5">
-                            {paper.structure.map((item, idx) => (
-                              <li key={idx} className="text-xs text-slate-600 flex items-start gap-2">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        
-                        <div className="mt-6 border-t border-slate-100 pt-4 flex gap-2">
-                          <Button
-                            onClick={() => toast.success('Feladatsor PDF letöltése elindítva... 📥')}
-                            variant="outline"
-                            className="flex-1 rounded-xl text-[10px] font-bold h-9"
-                          >
-                            Feladatsor PDF
-                          </Button>
-                          <Button
-                            onClick={() => toast.success('Megoldókulcs PDF letöltése elindítva... 🔑')}
-                            className="flex-1 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-[10px] font-bold h-9"
-                          >
-                            Megoldókulcs
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-              </div>
-            </div>
-          )}
+          {/* 5. Felvételi feladatsorok (önálló menüpont) */}
+          {activeTab === 'papers' && <ExamArchive examType={examType} />}
         </div>
       </main>
     </div>

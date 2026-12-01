@@ -1,0 +1,37 @@
+# Felvételi felkészítő
+
+```
+admission/
+  AdmissionPrep.tsx            – a felület (menü, fülek, kvíz, feladatsorok)
+  types.ts                     – ExamType, LessonBlock, AdmissionSubtopicContent, AdmissionQuizQuestion …
+  registry.ts                  – admissionTopics: a témakörök menüsorrendben
+  archive/                     – „Felvételi feladatsorok” menüpont: OH-linkek (ohExams.ts) + önértékelés (ExamArchive.tsx)
+  lesson/
+    AdmissionLessonRenderer.tsx  – a Tananyag és a Kidolgozott feladatok fül blokkos megjelenítője
+    LessonMarkdown.tsx           – közös markdown + KaTeX tipográfia
+  figures/                     – több altémában használt SVG-ábrák (TreeDiagram, SlotDiagram …)
+  topics/
+    NN-temakor-slug/
+      index.ts                 – AdmissionTopic (altémák sorrendje)
+      README.md                – tartalmi térkép, szintek, állapot, eltérések
+      legacyQuizzes.ts         – régi kvízek (átdolgozásig)
+      NN-altema-slug/          – átdolgozott altéma: index.ts, theory.tsx, examples.tsx, quiz.tsx, figures.tsx
+```
+
+## Szintek (`ExamType`)
+
+| Azonosító | Kinek szól | Felirat a felületen |
+|-----------|-----------|---------------------|
+| `9-osztaly` | 8. osztályosoknak, 9. évfolyamra | 9. évf. (8-ról) |
+| `6-osztaly` | 6. osztályosoknak, 6 évfolyamos gimnáziumba | 6 évf. gimn. |
+| `8-osztaly` | 4. osztályosoknak, 8 évfolyamos gimnáziumba | 8 évf. gimn. |
+
+Minden blokk, kvízkérdés és altéma kaphat `levels` mezőt; ha hiányzik, mindhárom szintnél megjelenik.
+
+## Új altéma felvétele
+
+1. Hozz létre egy `topics/NN-temakor/NN-altema/` mappát (`index.ts`, `theory.tsx`, `examples.tsx`, `quiz.tsx`, szükség esetén `figures.tsx`).
+2. Vedd fel az altémát a témakör `index.ts`-ében a megfelelő helyre.
+3. Frissítsd a témakör `README.md` táblázatát.
+
+Ha egy altéma régi markdownos (`lesson9th` / `lesson6th` / `lesson8th`) és még nincs `lesson` mezője, a felület a markdownt mutatja.
