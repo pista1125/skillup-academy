@@ -16,6 +16,7 @@ export interface GameConfig {
 }
 
 export const GAMES: GameConfig[] = [
+  { id: 'villamszamolas', title: 'Villámszámolás', desc: 'Pörgős fejszámolás 1–8. osztály – egyedül vagy az egész osztállyal!', icon: <span className="text-3xl">⚡</span>, color: 'bg-amber-100 border-amber-200 text-amber-700' },
   { id: 'sudoku', title: 'Sudoku Mester', desc: 'Klasszikus és extrém Sudoku feladványok', icon: <Calculator className="w-8 h-8" />, color: 'bg-blue-100 border-blue-200 text-blue-600' },
   {
     id: 'hanoi-tower',

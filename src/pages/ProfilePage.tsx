@@ -87,6 +87,7 @@ import {
   QuizProgressRecord 
 } from '@/services/quizProgressService';
 import { ClassQuizProgressMatrix } from '@/components/math/tools/feedback/ClassQuizProgressMatrix';
+import { ClassSpeedMathStats } from '@/components/math/games/villamszamolas/teacher/ClassSpeedMathStats';
 import { 
   requestTeacherAccess, 
   cancelTeacherRequest, 
@@ -161,7 +162,7 @@ export default function ProfilePage() {
   const [showAddClassInput, setShowAddClassInput] = useState(false);
   const [studentCodeInput, setStudentCodeInput] = useState('');
   const [isAddingStudent, setIsAddingStudent] = useState(false);
-  const [classViewMode, setClassViewMode] = useState<'roster' | 'quiz_matrix'>('roster');
+  const [classViewMode, setClassViewMode] = useState<'roster' | 'quiz_matrix' | 'speedmath'>('roster');
   const [isEditingClassName, setIsEditingClassName] = useState(false);
   const [editClassNameValue, setEditClassNameValue] = useState('');
   const [isSavingClassName, setIsSavingClassName] = useState(false);
@@ -1260,6 +1261,19 @@ export default function ProfilePage() {
                           <BarChart3 className="w-4 h-4" />
                           <span>Kvíz & Játék Mátrix</span>
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => setClassViewMode('speedmath')}
+                          className={cn(
+                            "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer",
+                            classViewMode === 'speedmath'
+                              ? "bg-amber-500 text-white shadow-md shadow-amber-500/20"
+                              : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                          )}
+                        >
+                          <span aria-hidden>⚡</span>
+                          <span>Villámszámolás</span>
+                        </button>
                       </div>
                     )}
                   </div>
@@ -1572,6 +1586,13 @@ export default function ProfilePage() {
                       {classViewMode === 'quiz_matrix' && (
                         <div className="w-full">
                           <ClassQuizProgressMatrix currentClass={selectedClass} />
+                        </div>
+                      )}
+
+                      {/* MODE C: VILLÁMSZÁMOLÁS STATISZTIKA */}
+                      {classViewMode === 'speedmath' && (
+                        <div className="w-full">
+                          <ClassSpeedMathStats currentClass={selectedClass} />
                         </div>
                       )}
 

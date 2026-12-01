@@ -182,7 +182,7 @@ type ActivityType =
   | 'g6-multiple-solutions-theory' | 'g6-multiple-solutions-quiz' | 'g6-multiple-solutions-matcher' | 'g6-multiple-solutions-sorter'
   | 'g6-ratio-summary-theory' | 'g6-ratio-summary-quiz' | 'g6-ratio-summary-matcher' | 'g6-ratio-summary-sorter'
   | 'g6-length-mass-time-theory' | 'g6-length-mass-time-quiz' | 'g6-length-mass-time-matcher' | 'g6-length-mass-time-sorter'
-  | 'toto-maker' | 'chess-game' | 'torpedo-game' | 'matching-creator' | 'unit-converter' | 'capacity-converter' | 'analog-clock'
+  | 'toto-maker' | 'chess-game' | 'torpedo-game' | 'villamszamolas' | 'matching-creator' | 'unit-converter' | 'capacity-converter' | 'analog-clock'
   | 'g8-algebra' | 'g8-equation-balance'
   | 'g8-logic' | 'g8-set-basics' | 'g8-set-operations' | 'g8-rational-set' | 'g8-rational-operations' | 'g8-powers' | 'g8-sqrt-concept' | 'g8-square-roots' | 'g8-algebra-intro' | 'g8-factoring' | 'g8-polynomial-mult' | 'g8-chapter1-summary'
   | 'g8-geom-congruence' | 'g8-geom-transforms' | 'g8-geom-software' | 'g8-geom-similarity' | 'g8-geom-central-similarity' | 'g8-geom-central-similarity-theory' | 'g8-geom-central-similarity-quiz' | 'g8-geom-central-similarity-matcher' | 'g8-geom-central-similarity-sorter' | 'g8-geom-constructions' | 'g8-geom-constructions-theory' | 'g8-geom-constructions-quiz' | 'g8-geom-constructions-matcher' | 'g8-geom-constructions-sorter' | 'g8-geom-summary' | 'g8-geom-summary-theory' | 'g8-geom-summary-quiz' | 'g8-geom-summary-matcher' | 'g8-geom-summary-sorter'
@@ -1733,7 +1733,7 @@ export default function MathPage() {
             </Suspense>
           </div>
         )}
-        {activityType !== 'chess-game' && activityType !== 'snake-game' && activityType !== 'algebra-cloud' && activityType !== 'debt-asset-model' && activityType !== 'adossag-vagyon' && activityType !== 'tower-builder' && activityType !== 'toto-maker' && activityType !== 'manipulative-division' && activityType !== 'manipulative-addition' && !isUpperGradeLayout && view !== 'competency-select' && ((activityType !== 'symmetry-construction' && activityType !== 'perimeter-area' && activityType !== 'volume-surface' && activityType !== 'student-feedback' && activityType !== 'volume-quiz' && activityType !== 'surface-area-quiz' && activityType !== 'unit-converter' && activityType !== 'capacity-converter' && activityType !== 'analog-clock' && activityType !== 'g7-mapping-quiz' && activityType !== 'g7-function-table-quiz') || view !== 'activity') && <SiteFooter />}
+        {activityType !== 'chess-game' && !(activityType === 'villamszamolas' && view === 'activity') && activityType !== 'snake-game' && activityType !== 'algebra-cloud' && activityType !== 'debt-asset-model' && activityType !== 'adossag-vagyon' && activityType !== 'tower-builder' && activityType !== 'toto-maker' && activityType !== 'manipulative-division' && activityType !== 'manipulative-addition' && !isUpperGradeLayout && view !== 'competency-select' && ((activityType !== 'symmetry-construction' && activityType !== 'perimeter-area' && activityType !== 'volume-surface' && activityType !== 'student-feedback' && activityType !== 'volume-quiz' && activityType !== 'surface-area-quiz' && activityType !== 'unit-converter' && activityType !== 'capacity-converter' && activityType !== 'analog-clock' && activityType !== 'g7-mapping-quiz' && activityType !== 'g7-function-table-quiz') || view !== 'activity') && <SiteFooter />}
         {activeMaterial && (
           <LessonViewer material={activeMaterial} onClose={() => handleMaterialSelect(null)} />
         )}

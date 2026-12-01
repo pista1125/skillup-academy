@@ -59,6 +59,7 @@ const SurfaceAreaQuiz = lazy(() => import("@/components/math/grade-5/hosszusag-t
 const SymmetryConstructionTool = lazy(() => import("@/components/math/tools/symmetry-construction").then(m => ({ default: m.SymmetryConstructionTool })))
 const SymmetryQuiz = lazy(() => import("@/components/math/grade-6/geometria-szimmetria/tengelyes-tukrozes/SymmetryQuiz").then(m => ({ default: m.SymmetryQuiz })))
 const TorpedoGame = lazy(() => import("@/components/math/games/torpedo/TorpedoGame"))
+const VillamszamolasGame = lazy(() => import("@/components/math/games/villamszamolas/VillamszamolasGame"))
 const TotoTool = lazy(() => import("@/components/math/tools/toto").then(m => ({ default: m.TotoTool })))
 const TriangleClassifier = lazy(() => import("@/components/math/grade-6/geometria-szimmetria/tengelyesen-szimmetrikus-haromszogek-negyszogek-sokszogek/TriangleClassifier").then(m => ({ default: m.TriangleClassifier })))
 const UnitConverterTool = lazy(() => import("@/components/math/tools/unit-converter").then(m => ({ default: m.UnitConverterTool })))
@@ -337,6 +338,10 @@ export const MathToolsActivities: React.FC<ActivityRouterProps> = ({
 
                   {activityType === 'torpedo-game' && (
                     <TorpedoGame onBack={handleBack} />
+                  )}
+
+                  {activityType === 'villamszamolas' && (
+                    <VillamszamolasGame onBack={handleBack} />
                   )}
 
                   {activityType === 'equation-balance' && (

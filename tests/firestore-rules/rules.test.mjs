@@ -266,6 +266,81 @@ test('játékok/eszközök: belépve igen, vendégként nem', async () => {
   await assertFails(getDoc(doc(guest(), 'feedback_sessions/x')));
 });
 
+// ---------- Villámszámolás ----------
+
+const SM_SESSION = { hostId: 'teacherOk', hostName: 'Tanár', classId: 'class1', className: '6.a', code: '123456', typeIds: ['g3-mult'], durationSec: 60, seed: 1, round: 1, status: 'lobby', startedAtMs: null, createdAtMs: 1, rounds: [] };
+const smPlayer = (uid, extra = {}) => ({ name: 'Játékos', uid, guest: uid === null, score: 0, answered: 0, correct: 0, avgMs: 0, finished: false, round: 1, joinedAtMs: 1, updatedAtMs: 1, ...extra });
+const GUEST_ID = 'guest_abcdefghijkl1234';
+
+async function seedSpeedMath() {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    await setDoc(doc(db, 'speedmath_sessions/s1'), SM_SESSION);
+    await setDoc(doc(db, 'speedmath_sessions/s1/players/student1'), smPlayer('student1'));
+    await setDoc(doc(db, `speedmath_sessions/s1/players/${GUEST_ID}`), smPlayer(null));
+    await setDoc(doc(db, 'speedmath_invites/i1'), { sessionId: 's1', profile_id: 'student1', hostId: 'teacherOk', hostName: 'T', className: '6.a', code: '123456', status: 'pending', createdAtMs: 1 });
+  });
+}
+
+test('villámszámolás: csak jóváhagyott tanár indíthat játékot', async () => {
+  await assertSucceeds(setDoc(doc(as('teacherOk'), 'speedmath_sessions/new'), SM_SESSION));
+  await assertFails(setDoc(doc(as('student1'), 'speedmath_sessions/new2'), { ...SM_SESSION, hostId: 'student1' }));
+  await assertFails(setDoc(doc(as('teacherExpired'), 'speedmath_sessions/new3'), { ...SM_SESSION, hostId: 'teacherExpired' }));
+});
+
+test('villámszámolás: a session nyilvános, de csak a gazdája módosítja', async () => {
+  await seedSpeedMath();
+  await assertSucceeds(getDoc(doc(guest(), 'speedmath_sessions/s1')));
+  await assertSucceeds(updateDoc(doc(as('teacherOk'), 'speedmath_sessions/s1'), { status: 'running' }));
+  await assertFails(updateDoc(doc(as('student1'), 'speedmath_sessions/s1'), { status: 'closed' }));
+  await assertFails(updateDoc(doc(guest(), 'speedmath_sessions/s1'), { status: 'closed' }));
+});
+
+test('villámszámolás: vendég „guest_” azonosítóval csatlakozhat, más nevében nem', async () => {
+  await seedSpeedMath();
+  await assertSucceeds(setDoc(doc(guest(), 'speedmath_sessions/s1/players/guest_zzzzzzzzzzzz9999'), smPlayer(null, { name: 'Vendég Vili' })));
+  await assertFails(setDoc(doc(guest(), 'speedmath_sessions/s1/players/student2'), smPlayer('student2')));
+  await assertFails(setDoc(doc(guest(), 'speedmath_sessions/s1/players/guest_x'), smPlayer(null)));
+  await assertFails(setDoc(doc(guest(), 'speedmath_sessions/nincs/players/guest_zzzzzzzzzzzz9999'), smPlayer(null)));
+  await assertSucceeds(updateDoc(doc(guest(), `speedmath_sessions/s1/players/${GUEST_ID}`), { score: 3, answered: 4 }));
+  await assertFails(updateDoc(doc(guest(), `speedmath_sessions/s1/players/${GUEST_ID}`), { uid: 'student1', guest: false }));
+});
+
+test('villámszámolás: diák a saját uid-jével csatlakozik, a pontszám nem lehet hamis', async () => {
+  await seedSpeedMath();
+  await assertSucceeds(setDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student2'), smPlayer('student2')));
+  await assertFails(setDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student1x'), smPlayer('student1x')));
+  await assertSucceeds(updateDoc(doc(as('student1'), 'speedmath_sessions/s1/players/student1'), { score: 10, answered: 12 }));
+  await assertFails(updateDoc(doc(as('student1'), 'speedmath_sessions/s1/players/student1'), { score: 10, answered: 5 }));
+  await assertFails(updateDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student1'), { score: 99, answered: 99 }));
+  await assertFails(updateDoc(doc(as('student1'), 'speedmath_sessions/s1/players/student1'), { hacked: true }));
+});
+
+test('villámszámolás: a tanár nullázhat és kizárhat játékost', async () => {
+  await seedSpeedMath();
+  await assertSucceeds(updateDoc(doc(as('teacherOk'), 'speedmath_sessions/s1/players/student1'), { score: 0, answered: 0, round: 2 }));
+  await assertSucceeds(deleteDoc(doc(as('teacherOk'), `speedmath_sessions/s1/players/${GUEST_ID}`)));
+  await assertFails(deleteDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student1')));
+});
+
+test('villámszámolás: meghívó – a tanár küldi, a diák csak az állapotát írja', async () => {
+  await seedSpeedMath();
+  const inv = { sessionId: 's1', profile_id: 'student2', hostId: 'teacherOk', hostName: 'T', className: '6.a', code: '123456', status: 'pending', createdAtMs: 1 };
+  await assertSucceeds(addDoc(collection(as('teacherOk'), 'speedmath_invites'), inv));
+  await assertFails(addDoc(collection(as('student1'), 'speedmath_invites'), { ...inv, hostId: 'student1' }));
+  await assertSucceeds(getDoc(doc(as('student1'), 'speedmath_invites/i1')));
+  await assertFails(getDoc(doc(as('student2'), 'speedmath_invites/i1')));
+  await assertSucceeds(updateDoc(doc(as('student1'), 'speedmath_invites/i1'), { status: 'accepted' }));
+  await assertFails(updateDoc(doc(as('student1'), 'speedmath_invites/i1'), { sessionId: 'masik' }));
+});
+
+test('villámszámolás: eredményt csak a saját nevére menthet, vendég nem', async () => {
+  const res = { userId: 'student1', userName: 'Diák Egy', mode: 'solo', sessionId: null, classId: null, typeIds: ['g3-mult'], durationSec: 60, score: 12, answered: 14, correct: 12, avgMs: 2100, createdAtMs: 1, items: [], wrong: [] };
+  await assertSucceeds(addDoc(collection(as('student1'), 'speedmath_results'), res));
+  await assertFails(addDoc(collection(as('student2'), 'speedmath_results'), res));
+  await assertFails(addDoc(collection(guest(), 'speedmath_results'), res));
+});
+
 test('ismeretlen gyűjtemény: alapból tiltott', async () => {
   await assertFails(setDoc(doc(as('student1'), 'valami_uj/x'), { a: 1 }));
   await assertFails(getDoc(doc(as('student1'), 'valami_uj/x')));

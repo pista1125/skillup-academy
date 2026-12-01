@@ -997,6 +997,14 @@ export const mathTopics: MathTopic[] = [
     grades: [],
   },
   {
+    id: 'villamszamolas',
+    title: 'Villámszámolás',
+    description: 'Pörgős, beírós fejszámoló verseny 1–8. osztálynak – egyéni gyakorlás vagy tanári osztályjáték.',
+    icon: '⚡',
+    color: 'from-amber-400 to-orange-500',
+    grades: [],
+  },
+  {
     id: 'torpedo-game',
     title: 'Torpedó Matek',
     description: 'Süllyeszd el az ellenfél hajóit koordináták megadásával! Játssz a barátaid ellen.',
