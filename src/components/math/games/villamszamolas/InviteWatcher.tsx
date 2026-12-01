@@ -77,11 +77,20 @@ export function InviteWatcher() {
           <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900 animate-ping" />
         </div>
         <div className="min-w-0">
-          <p className="font-black text-slate-900 dark:text-white">Villámszámolásra hívtak!</p>
-          <p className="text-sm text-slate-500 dark:text-slate-400 truncate">
-            {invite.hostName}
-            {invite.className ? ` · ${invite.className}` : ''}
-          </p>
+          {invite.kind === 'duel' ? (
+            <>
+              <p className="font-black text-slate-900 dark:text-white">⚔️ Párbajra hívtak!</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 truncate">{invite.hostName} kihívott Villámszámolásra</p>
+            </>
+          ) : (
+            <>
+              <p className="font-black text-slate-900 dark:text-white">Villámszámolásra hívtak!</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 truncate">
+                {invite.hostName}
+                {invite.className ? ` · ${invite.className}` : ''}
+              </p>
+            </>
+          )}
         </div>
       </div>
       <div className="mt-3 flex gap-2">

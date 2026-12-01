@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
-import { Bell, Copy, Loader2, Maximize2, Minimize2, Play, Power, RotateCcw, Settings2, Square, Users } from 'lucide-react';
+import { Bell, Copy, Loader2, Maximize2, Minimize2, Play, Power, RotateCcw, Settings2, Shuffle, Square, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
@@ -16,16 +16,19 @@ import {
   rankPlayers,
   removePlayer,
   sendInvites,
+  setTeams,
   startRound,
   subscribePlayers,
   subscribeSession,
+  teamStandings,
   type SpeedMathPlayer,
   type SpeedMathSession,
 } from '@/services/speedMathService';
 import { randomSeed } from './engine/rng';
 import { TYPE_BY_ID } from './engine/generators';
-import { SetupPanel, durationLabel, type SetupValue } from './SetupPanel';
-import { Leaderboard, Podium } from './Standings';
+import { SetupPanel, durationLabel, withRuleDefaults, type SetupValue } from './SetupPanel';
+import { Leaderboard, Podium, TeamBoard } from './Standings';
+import { TEAMS, teamOf } from './teams';
 
 const COUNTDOWN_SEC = 3;
 /** Ennyi mp-et várunk a lejárat után a késve beérkező végeredményekre. */
@@ -114,6 +117,26 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
     }
   }, [session?.status, session?.round, ranked.length]);
 
+  // csapatverseny: az újonnan érkezők automatikusan a legkisebb csapatba kerülnek
+  const teams = session?.teams ?? 0;
+  const teamRows = useMemo(() => (teams >= 2 ? teamStandings(roundPlayers, teams) : []), [roundPlayers, teams]);
+  const assigningRef = useRef(false);
+  useEffect(() => {
+    if (!session || teams < 2 || session.status !== 'lobby' || assigningRef.current) return;
+    if (!roundPlayers.some((p) => p.team == null || p.team >= teams)) return;
+    assigningRef.current = true;
+    setTeams(session, roundPlayers, teams)
+      .catch(() => undefined)
+      .finally(() => {
+        assigningRef.current = false;
+      });
+  }, [session, teams, roundPlayers]);
+
+  const changeTeams = (n: number, shuffle = false) => {
+    if (!session) return;
+    setTeams(session, roundPlayers, n, shuffle).catch(() => toast.error('Nem sikerült a csapatbeosztás.'));
+  };
+
   const hostName = profile?.full_name?.trim() || profile?.username?.trim() || 'Tanár';
   const selectedClass = classes.find((c) => c.id === classId) ?? null;
 
@@ -121,7 +144,9 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
     if (!user || setup.typeIds.length === 0) return;
     setCreating(true);
     try {
+      const rules = withRuleDefaults(setup);
       const s = await createSession({
+        kind: 'class',
         hostId: user.uid,
         hostName,
         classId: selectedClass?.id ?? null,
@@ -129,6 +154,9 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
         typeIds: setup.typeIds,
         durationSec: setup.durationSec,
         seed: randomSeed(),
+        streakBonus: rules.streakBonus,
+        allowSkip: rules.allowSkip,
+        teams: 0,
       });
       setSession(s);
       onSetupChange(setup);
@@ -151,7 +179,14 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
 
   const handleNewRound = async (settings?: SetupValue) => {
     if (!session) return;
-    const s = settings ?? { typeIds: session.typeIds, durationSec: session.durationSec };
+    const s = withRuleDefaults(
+      settings ?? {
+        typeIds: session.typeIds,
+        durationSec: session.durationSec,
+        streakBonus: session.streakBonus,
+        allowSkip: session.allowSkip,
+      },
+    );
     try {
       await newRound(session, players, { ...s, seed: randomSeed() });
       if (settings) onSetupChange(settings);
@@ -292,7 +327,14 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
                   .slice()
                   .sort((a, b) => a.joinedAtMs - b.joinedAtMs)
                   .map((p) => (
-                    <span key={p.id} className="group inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 pl-3 pr-1 py-1.5 text-sm font-bold animate-in zoom-in-75 fade-in">
+                    <span
+                      key={p.id}
+                      className={cn(
+                        'group inline-flex items-center gap-1.5 rounded-xl border pl-3 pr-1 py-1.5 text-sm font-bold animate-in zoom-in-75 fade-in',
+                        teams >= 2 && teamOf(p.team) ? teamOf(p.team)?.soft : 'bg-slate-100 dark:bg-slate-800 border-transparent',
+                      )}
+                    >
+                      {teams >= 2 && teamOf(p.team) && <span className={cn('h-2.5 w-2.5 rounded-full', teamOf(p.team)?.dot)} />}
                       {p.name}
                       {p.guest && <span className="text-[10px] uppercase text-slate-400">vendég</span>}
                       <button type="button" onClick={() => removePlayer(session.id, p.id)} className="h-6 w-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="Eltávolítás">
@@ -300,6 +342,51 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
                       </button>
                     </span>
                   ))}
+              </div>
+            )}
+          </div>
+
+          {/* Csapatverseny */}
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-black text-slate-800 dark:text-slate-100">Csapatverseny</h3>
+                <p className="text-xs text-slate-500">A csapatok fejenkénti átlaga dönt, így a létszámkülönbség nem számít. Az újonnan érkezők automatikusan a legkisebb csapatba kerülnek.</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {[0, 2, 3, 4].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => changeTeams(n)}
+                    className={cn(
+                      'h-10 px-3 rounded-xl border-2 text-sm font-black',
+                      teams === n ? 'border-indigo-500 bg-indigo-500 text-white' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300',
+                    )}
+                  >
+                    {n === 0 ? 'Egyéni' : `${n} csapat`}
+                  </button>
+                ))}
+                {teams >= 2 && (
+                  <Button variant="outline" size="sm" onClick={() => changeTeams(teams, true)} className="h-10 rounded-xl font-bold">
+                    <Shuffle className="w-4 h-4 mr-1.5" /> Keverés
+                  </Button>
+                )}
+              </div>
+            </div>
+            {teams >= 2 && (
+              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {TEAMS.slice(0, teams).map((t, i) => {
+                  const members = roundPlayers.filter((p) => p.team === i);
+                  return (
+                    <div key={t.name} className={cn('rounded-2xl border p-3', t.soft)}>
+                      <div className="flex items-center gap-1.5 font-black">
+                        <span className={cn('h-3 w-3 rounded-full', t.dot)} /> {t.name} ({members.length})
+                      </div>
+                      <div className="mt-1 text-xs font-semibold opacity-80 line-clamp-3">{members.map((m) => m.name).join(', ') || '–'}</div>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -321,7 +408,7 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
 
       {editing && (
         <SettingsEditor
-          initial={{ typeIds: session.typeIds, durationSec: session.durationSec }}
+          initial={{ typeIds: session.typeIds, durationSec: session.durationSec, streakBonus: session.streakBonus, allowSkip: session.allowSkip }}
           onCancel={() => setEditing(false)}
           onSave={(v) => handleNewRound(v)}
         />
@@ -345,6 +432,7 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
               <div className="text-4xl font-black tabular-nums">{finishedCount}</div>
             </div>
           </div>
+          {teamRows.length > 0 && <TeamBoard rows={teamRows} />}
           <Leaderboard rows={ranked} showBars />
           <div className="flex justify-center">
             <Button variant="outline" onClick={() => finishRound(session, players)} className="rounded-xl font-bold">
@@ -357,6 +445,7 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
       {session.status === 'finished' && !editing && (
         <>
           <h2 className="text-center text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">🏆 Eredményhirdetés</h2>
+          {teamRows.length > 0 && <TeamBoard rows={teamRows} final />}
           <Podium rows={ranked} />
           <Leaderboard rows={ranked} />
           <div className="flex flex-wrap justify-center gap-3">

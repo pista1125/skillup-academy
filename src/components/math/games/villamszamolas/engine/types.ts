@@ -65,12 +65,18 @@ export interface AnsweredItem {
   correct: string;
   ok: boolean;
   ms: number;
+  /** A diák az „Ugrás” gombbal továbblépett (0 pont, hibának számít). */
+  skipped?: boolean;
 }
 
 export interface RoundStats {
+  /** Pontszám = helyes válaszok + sorozat-bónusz. */
   score: number;
   answered: number;
   correct: number;
+  /** Sorozat-bónusz pontok (ha be van kapcsolva). */
+  bonus: number;
+  skipped: number;
   avgMs: number;
   fastestMs: number | null;
 }
@@ -79,4 +85,6 @@ export interface RoundResult extends RoundStats {
   items: AnsweredItem[];
   durationSec: number;
   typeIds: string[];
+  /** Szintlépő módban az elért legmagasabb évfolyam-szint. */
+  maxLevel?: number;
 }

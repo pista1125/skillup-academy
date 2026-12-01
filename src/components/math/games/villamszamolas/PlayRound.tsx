@@ -1,9 +1,17 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Check, Delete, X, Zap } from 'lucide-react';
+import { Check, Delete, FastForward, TrendingDown, TrendingUp, X, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { createQuestionStream } from './engine/stream';
 import { checkAnswer } from './engine/answerCheck';
+import { computeStats, currentStreak, STREAK_STEP } from './engine/stats';
+import { initAdaptive, stepAdaptive, type AdaptiveState } from './engine/adaptive';
+import { defaultTypesForGrade } from './engine/generators';
 import type { AnsweredItem, AnswerKind, Question, RoundResult, RoundStats } from './engine/types';
+
+export { computeStats } from './engine/stats';
+
+/** Ennyi mp után jelenik meg az „Ugrás” gomb (ha engedélyezett). */
+export const SKIP_AFTER_MS = 8000;
 
 interface PlayRoundProps {
   typeIds: string[];
@@ -11,10 +19,16 @@ interface PlayRoundProps {
   durationSec: number;
   /** Visszaszámlálás a kezdés előtt (mp). */
   countdownSec?: number;
+  /** Minden 5. egymást követő jó válasz után +1 bónuszpont. */
+  streakBonus?: boolean;
+  /** 8 mp után „Ugrás” gomb (Esc) – a kihagyott feladat 0 pont. */
+  allowSkip?: boolean;
+  /** Szintlépő mód: a feladatok évfolyama a teljesítményhez igazodik (a typeIds ilyenkor csak kezdőérték). */
+  adaptive?: { startGrade: number };
   onProgress?: (stats: RoundStats) => void;
   onFinish: (result: RoundResult) => void;
   onQuit?: () => void;
-  /** Kiírás a fejlécben (pl. játékos neve, tanári játék kódja). */
+  /** Kiírás a fejlécben (pl. játékos neve, csapat). */
   badge?: ReactNode;
 }
 
@@ -22,19 +36,6 @@ type Phase = 'countdown' | 'playing' | 'done';
 
 /** Ezeknél a válaszfajtáknál elég a saját számbillentyűzet (érintőképernyőn). */
 const KEYPAD_KINDS: AnswerKind[] = ['int', 'decimal', 'fraction', 'fraction-reduced', 'relation', 'yesno'];
-
-export function computeStats(items: AnsweredItem[]): RoundStats {
-  const correct = items.filter((i) => i.ok).length;
-  const totalMs = items.reduce((s, i) => s + i.ms, 0);
-  const okTimes = items.filter((i) => i.ok).map((i) => i.ms);
-  return {
-    score: correct,
-    answered: items.length,
-    correct,
-    avgMs: items.length ? totalMs / items.length : 0,
-    fastestMs: okTimes.length ? Math.min(...okTimes) : null,
-  };
-}
 
 function useCoarsePointer(): boolean {
   const [coarse, setCoarse] = useState(false);
@@ -64,27 +65,48 @@ export function PlayRound({
   seed,
   durationSec,
   countdownSec = 3,
+  streakBonus = false,
+  allowSkip = false,
+  adaptive,
   onProgress,
   onFinish,
   onQuit,
   badge,
 }: PlayRoundProps) {
-  // A kérdéssor és a visszahívások a kör teljes idejére rögzülnek (új körhöz a szülő új `key`-t ad).
-  const [nextQuestion] = useState(() => createQuestionStream(typeIds, seed));
-  const callbacksRef = useRef({ onFinish, onProgress, typeIds, durationSec });
-  callbacksRef.current = { onFinish, onProgress, typeIds, durationSec };
+  // A kérdéssor és a beállítások a kör teljes idejére rögzülnek (új körhöz a szülő új `key`-t ad).
+  const [config] = useState(() => ({ streakBonus, allowSkip, adaptive, durationSec }));
+  const adaptiveRef = useRef<AdaptiveState | null>(config.adaptive ? initAdaptive(config.adaptive.startGrade) : null);
+  const streamRef = useRef<() => Question>(
+    createQuestionStream(adaptiveRef.current ? defaultTypesForGrade(adaptiveRef.current.level) : typeIds, seed),
+  );
+  const usedTypesRef = useRef<Set<string>>(new Set());
+  const callbacksRef = useRef({ onFinish, onProgress });
+  callbacksRef.current = { onFinish, onProgress };
+
   const [phase, setPhase] = useState<Phase>(countdownSec > 0 ? 'countdown' : 'playing');
   const [countdown, setCountdown] = useState(countdownSec);
   const [remainingMs, setRemainingMs] = useState(durationSec * 1000);
-  const [question, setQuestion] = useState<Question>(() => nextQuestion());
+  const [question, setQuestion] = useState<Question>(() => {
+    const q = streamRef.current();
+    usedTypesRef.current.add(q.typeId);
+    return q;
+  });
   const [input, setInput] = useState('');
   const [items, setItems] = useState<AnsweredItem[]>([]);
-  const [flash, setFlash] = useState<{ ok: boolean; item: AnsweredItem; n: number } | null>(null);
+  const [flash, setFlash] = useState<{ ok: boolean; item: AnsweredItem } | null>(null);
   const [tone, setTone] = useState<'ok' | 'bad' | null>(null);
+  const [level, setLevel] = useState<number | null>(adaptiveRef.current?.level ?? null);
+  const [levelMsg, setLevelMsg] = useState<'up' | 'down' | null>(null);
+  const [canSkip, setCanSkip] = useState(false);
   const toneTimer = useRef<number | null>(null);
-  useEffect(() => () => {
-    if (toneTimer.current !== null) window.clearTimeout(toneTimer.current);
-  }, []);
+  const levelTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (toneTimer.current !== null) window.clearTimeout(toneTimer.current);
+      if (levelTimer.current !== null) window.clearTimeout(levelTimer.current);
+    },
+    [],
+  );
 
   const inputRef = useRef<HTMLInputElement>(null);
   const shownAtRef = useRef(0);
@@ -113,33 +135,39 @@ export function PlayRound({
     finishedRef.current = true;
     setPhase('done');
     const list = itemsRef.current;
-    const cb = callbacksRef.current;
-    cb.onFinish({ ...computeStats(list), items: list, durationSec: cb.durationSec, typeIds: cb.typeIds });
-  }, []);
+    const result: RoundResult = {
+      ...computeStats(list, config.streakBonus),
+      items: list,
+      durationSec: config.durationSec,
+      typeIds: config.adaptive ? [...usedTypesRef.current] : typeIds,
+    };
+    if (adaptiveRef.current) result.maxLevel = adaptiveRef.current.maxLevel;
+    callbacksRef.current.onFinish(result);
+  }, [config, typeIds]);
 
-  // játékidő
+  // játékidő + az „Ugrás” gomb megjelenése
   useEffect(() => {
     if (phase !== 'playing') return;
-    endAtRef.current = performance.now() + callbacksRef.current.durationSec * 1000;
+    endAtRef.current = performance.now() + config.durationSec * 1000;
     shownAtRef.current = performance.now();
     inputRef.current?.focus();
     const id = window.setInterval(() => {
-      const left = endAtRef.current - performance.now();
+      const now = performance.now();
+      const left = endAtRef.current - now;
       if (left <= 0) {
         window.clearInterval(id);
         setRemainingMs(0);
         finish();
-      } else setRemainingMs(left);
+        return;
+      }
+      setRemainingMs(left);
+      if (config.allowSkip) setCanSkip(now - shownAtRef.current >= SKIP_AFTER_MS);
     }, 100);
     return () => window.clearInterval(id);
-  }, [phase, finish]);
+  }, [phase, finish, config]);
 
-  const submit = useCallback(
-    (raw: string) => {
-      if (phase !== 'playing' || finishedRef.current) return;
-      const given = raw.trim();
-      if (!given) return;
-      const ok = checkAnswer(question, given);
+  const record = useCallback(
+    (given: string, ok: boolean, skipped: boolean) => {
       const item: AnsweredItem = {
         typeId: question.typeId,
         key: question.key,
@@ -149,29 +177,76 @@ export function PlayRound({
         ok,
         ms: performance.now() - shownAtRef.current,
       };
+      if (skipped) item.skipped = true;
       const list = [...itemsRef.current, item];
       itemsRef.current = list;
       setItems(list);
-      setFlash((f) => ({ ok, item, n: (f?.n ?? 0) + 1 }));
+      setFlash({ ok, item });
       setTone(ok ? 'ok' : 'bad');
       if (toneTimer.current !== null) window.clearTimeout(toneTimer.current);
       toneTimer.current = window.setTimeout(() => setTone(null), 450);
-      callbacksRef.current.onProgress?.(computeStats(list));
+      callbacksRef.current.onProgress?.(computeStats(list, config.streakBonus));
+
+      // Szintlépő: szint igazítása, szükség esetén új kérdéssor az új évfolyamból
+      if (adaptiveRef.current) {
+        const before = adaptiveRef.current.level;
+        const next = stepAdaptive(adaptiveRef.current, ok);
+        adaptiveRef.current = next;
+        if (next.level !== before) {
+          streamRef.current = createQuestionStream(defaultTypesForGrade(next.level), seed + list.length * 7919);
+          setLevel(next.level);
+          setLevelMsg(next.level > before ? 'up' : 'down');
+          if (levelTimer.current !== null) window.clearTimeout(levelTimer.current);
+          levelTimer.current = window.setTimeout(() => setLevelMsg(null), 1800);
+        }
+      }
+
+      const q = streamRef.current();
+      usedTypesRef.current.add(q.typeId);
       setInput('');
-      setQuestion(nextQuestion());
+      setQuestion(q);
+      setCanSkip(false);
       shownAtRef.current = performance.now();
       inputRef.current?.focus();
     },
-    [phase, question, nextQuestion],
+    [question, config, seed],
   );
 
-  const stats = computeStats(items);
+  const submit = useCallback(
+    (raw: string) => {
+      if (phase !== 'playing' || finishedRef.current) return;
+      const given = raw.trim();
+      if (!given) return;
+      record(given, checkAnswer(question, given), false);
+    },
+    [phase, question, record],
+  );
+
+  const skip = useCallback(() => {
+    if (phase !== 'playing' || finishedRef.current || !config.allowSkip) return;
+    if (performance.now() - shownAtRef.current < SKIP_AFTER_MS) return;
+    record('–', false, true);
+  }, [phase, config, record]);
+
+  // Esc = ugrás
+  useEffect(() => {
+    if (!config.allowSkip) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        skip();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [config, skip]);
+
+  const stats = computeStats(items, config.streakBonus);
   const secLeft = Math.ceil(remainingMs / 1000);
-  const pct = Math.max(0, Math.min(100, (remainingMs / (durationSec * 1000)) * 100));
+  const pct = Math.max(0, Math.min(100, (remainingMs / (config.durationSec * 1000)) * 100));
   const lastTen = phase === 'playing' && secLeft <= 10;
-  // sorozat: egymás utáni jó válaszok (csak visszajelzés, a pontozást nem befolyásolja)
-  let streak = 0;
-  for (let i = items.length - 1; i >= 0 && items[i].ok; i--) streak++;
+  const streak = currentStreak(items);
+  const toBonus = STREAK_STEP - (streak % STREAK_STEP);
 
   if (phase === 'countdown') {
     return (
@@ -185,7 +260,12 @@ export function PlayRound({
             {countdown}
           </span>
         </div>
-        <p className="text-sm font-semibold text-slate-500">Írd be a választ, majd Enter – minden jó válasz 1 pont.</p>
+        <div className="text-sm font-semibold text-slate-500 text-center space-y-1">
+          <p>Írd be a választ, majd Enter – minden jó válasz 1 pont.</p>
+          {config.streakBonus && <p>🔥 Sorozat-bónusz: minden {STREAK_STEP}. jó válasz egymás után +1 pont.</p>}
+          {config.allowSkip && <p>⏭️ Ha elakadsz, 8 mp után átugorhatod a feladatot (Esc).</p>}
+          {config.adaptive && <p>🧗 Szintlépő: 5 jó egymás után → nehezebb, 2 rossz → könnyebb feladatok.</p>}
+        </div>
       </div>
     );
   }
@@ -218,7 +298,9 @@ export function PlayRound({
             <span className={cn('text-2xl font-black tabular-nums leading-none', lastTen ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white')}>
               {Math.floor(secLeft / 60)}:{String(secLeft % 60).padStart(2, '0')}
             </span>
-            <span className="text-xs font-black text-slate-400 truncate">{badge ?? `${items.length + 1}. feladat`}</span>
+            <span className="text-xs font-black text-slate-400 truncate">
+              {level !== null ? `Szint: ${level}. osztály` : badge ?? `${items.length + 1}. feladat`}
+            </span>
           </div>
           <div className="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
             <div
@@ -229,14 +311,12 @@ export function PlayRound({
         </div>
         <div className="shrink-0 min-w-[88px] rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white px-4 py-2 flex flex-col items-center justify-center shadow-lg shadow-orange-500/25">
           <div className="text-[10px] font-black uppercase tracking-wider opacity-90">Pont</div>
-          <div className="text-3xl font-black leading-none tabular-nums">
-            {stats.score}
-          </div>
+          <div className="text-3xl font-black leading-none tabular-nums">{stats.score}</div>
+          {stats.bonus > 0 && <div className="text-[10px] font-black opacity-90">ebből +{stats.bonus} bónusz</div>}
         </div>
       </div>
 
-      {/* Kérdés */}
-      {/* Visszajelzés: a keret színe rövid ideig, finom átmenettel vált (nincs villogó animáció). */}
+      {/* Kérdés – visszajelzés: a keret színe rövid ideig, finom átmenettel vált */}
       <div
         className={cn(
           'relative overflow-hidden rounded-[2rem] border-2 bg-gradient-to-b from-amber-50/80 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 px-4 py-10 sm:py-14 flex flex-col items-center gap-7 shadow-xl shadow-amber-500/5 transition-colors duration-300',
@@ -244,11 +324,25 @@ export function PlayRound({
         )}
       >
         <Zap aria-hidden className="absolute -right-6 -top-6 w-40 h-40 text-amber-200/40 dark:text-amber-500/5 rotate-12 pointer-events-none" />
-        {streak >= 3 && (
-          <div className="absolute top-4 left-4 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 px-3 py-1 text-xs font-black">
-            🔥 {streak} jó egymás után
-          </div>
-        )}
+        <div className="absolute top-4 left-4 right-4 flex flex-wrap gap-2 pointer-events-none">
+          {streak >= 3 && (
+            <span className="rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 px-3 py-1 text-xs font-black">
+              🔥 {streak} jó egymás után
+              {config.streakBonus && <span className="font-semibold"> · még {toBonus} a bónuszig</span>}
+            </span>
+          )}
+          {levelMsg && (
+            <span
+              className={cn(
+                'inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-black',
+                levelMsg === 'up' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' : 'bg-sky-100 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300',
+              )}
+            >
+              {levelMsg === 'up' ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
+              {levelMsg === 'up' ? `Szintlépés! ${level}. osztály` : `Könnyebb feladatok: ${level}. osztály`}
+            </span>
+          )}
+        </div>
         <div className={cn('relative font-black tracking-tight text-slate-900 dark:text-white text-center tabular-nums', promptSize(question.prompt))}>
           {question.prompt}
         </div>
@@ -282,11 +376,25 @@ export function PlayRound({
         {!useKeypad && (question.kind === 'relation' || question.kind === 'yesno') && (
           <QuickButtons kind={question.kind} onPick={submit} />
         )}
-        {!coarse && (
-          <p className="relative text-xs font-semibold text-slate-400">
-            Válasz után <kbd className="rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-black">Enter</kbd>
-          </p>
-        )}
+        <div className="relative flex items-center gap-3 min-h-[32px]">
+          {!coarse && (
+            <p className="text-xs font-semibold text-slate-400">
+              Válasz után <kbd className="rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-black">Enter</kbd>
+            </p>
+          )}
+          {config.allowSkip && canSkip && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                skip();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-black text-slate-600 dark:text-slate-300 hover:border-amber-400"
+            >
+              <FastForward className="w-3.5 h-3.5" /> Ugrás {!coarse && <span className="font-semibold text-slate-400">(Esc)</span>}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Előző válasz visszajelzése */}
@@ -304,7 +412,7 @@ export function PlayRound({
             <span className="truncate">
               {flash.item.prompt} → {flash.ok ? flash.item.given : (
                 <>
-                  <s className="opacity-70">{flash.item.given}</s> helyesen: {flash.item.correct}
+                  {flash.item.skipped ? <span className="opacity-70">kihagyva</span> : <s className="opacity-70">{flash.item.given}</s>} helyesen: {flash.item.correct}
                 </>
               )}
             </span>

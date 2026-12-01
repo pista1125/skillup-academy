@@ -5,6 +5,8 @@ import { cn } from '@/lib/utils';
 import type { RoundResult } from './engine/types';
 import { TYPE_BY_ID } from './engine/generators';
 import { accuracy, secs } from './Standings';
+import { NewBadges } from './Badges';
+import type { Badge } from './engine/badges';
 
 interface ResultViewProps {
   result: RoundResult;
@@ -16,9 +18,11 @@ interface ResultViewProps {
   /** Kiegészítő tartalom (pl. osztályrangsor élő játékban). */
   children?: ReactNode;
   title?: string;
+  /** Ebben a körben megszerzett kitűzők. */
+  newBadges?: Badge[];
 }
 
-export function ResultView({ result, previousBest, onRestart, onRetryMistakes, onBack, children, title }: ResultViewProps) {
+export function ResultView({ result, previousBest, onRestart, onRetryMistakes, onBack, children, title, newBadges = [] }: ResultViewProps) {
   const wrong = result.items.filter((i) => !i.ok);
   const wrongTypes = [...new Set(wrong.map((i) => i.typeId))];
   const newRecord = previousBest != null && result.score > previousBest;
@@ -29,7 +33,15 @@ export function ResultView({ result, previousBest, onRestart, onRetryMistakes, o
       <div className="text-center">
         <p className="text-sm font-black uppercase tracking-wider text-amber-600">{title ?? 'Lejárt az idő!'}</p>
         <div className="text-7xl sm:text-8xl font-black text-slate-900 dark:text-white tabular-nums leading-tight">{result.score}</div>
-        <p className="text-slate-500 font-semibold">pont</p>
+        <p className="text-slate-500 font-semibold">
+          pont
+          {result.bonus > 0 && <span className="text-orange-600"> (ebből +{result.bonus} sorozat-bónusz)</span>}
+        </p>
+        {result.maxLevel != null && (
+          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-950/50 dark:text-sky-300 px-3 py-1 text-sm font-black">
+            🧗 Elért szint: {result.maxLevel}. osztály
+          </p>
+        )}
         {newRecord && (
           <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 px-3 py-1 text-sm font-black">
             <Trophy className="w-4 h-4" /> Új egyéni rekord! (eddig: {previousBest})
@@ -46,6 +58,8 @@ export function ResultView({ result, previousBest, onRestart, onRetryMistakes, o
         <Stat icon={<Timer className="w-4 h-4" />} label="Átlagos idő" value={secs(result.avgMs)} />
         <Stat icon={<Trophy className="w-4 h-4" />} label="Leggyorsabb" value={result.fastestMs ? secs(result.fastestMs) : '–'} />
       </div>
+
+      <NewBadges badges={newBadges} />
 
       {children}
 

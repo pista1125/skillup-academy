@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Clock, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Switch } from '@/components/ui/switch';
 import { GRADES, PRESETS, TYPE_BY_ID, typesForGrade } from './engine/generators';
 
 export const DURATIONS: { sec: number; label: string }[] = [
@@ -18,15 +19,28 @@ export function durationLabel(sec: number): string {
 export interface SetupValue {
   typeIds: string[];
   durationSec: number;
+  /** Minden 5. egymást követő jó válasz után +1 pont (alapból ki). */
+  streakBonus?: boolean;
+  /** 8 mp után átugorható a feladat (alapból be). */
+  allowSkip?: boolean;
 }
+
+export const withRuleDefaults = (v: SetupValue): Required<SetupValue> => ({
+  ...v,
+  streakBonus: v.streakBonus ?? false,
+  allowSkip: v.allowSkip ?? true,
+});
 
 interface SetupPanelProps {
   value: SetupValue;
   onChange: (v: SetupValue) => void;
   initialGrade?: number;
+  /** Kivetítő módban nincs időtartam és pontozási szabály. */
+  hideDuration?: boolean;
+  hideRules?: boolean;
 }
 
-export function SetupPanel({ value, onChange, initialGrade = 5 }: SetupPanelProps) {
+export function SetupPanel({ value, onChange, initialGrade = 5, hideDuration, hideRules }: SetupPanelProps) {
   const [grade, setGrade] = useState(initialGrade);
   const selected = new Set(value.typeIds);
   const gradeTypes = typesForGrade(grade);
@@ -142,7 +156,7 @@ export function SetupPanel({ value, onChange, initialGrade = 5 }: SetupPanelProp
       </section>
 
       {/* Időtartam */}
-      <section>
+      <section className={cn(hideDuration && 'hidden')}>
         <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5" /> Időtartam
         </h3>
@@ -165,9 +179,40 @@ export function SetupPanel({ value, onChange, initialGrade = 5 }: SetupPanelProp
         </div>
       </section>
 
+      {/* Szabályok */}
+      <section className={cn(hideRules && 'hidden')}>
+        <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Szabályok</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <RuleToggle
+            checked={withRuleDefaults(value).streakBonus}
+            onChange={(c) => onChange({ ...value, streakBonus: c })}
+            title="🔥 Sorozat-bónusz"
+            desc="Minden 5. jó válasz egymás után +1 pont."
+          />
+          <RuleToggle
+            checked={withRuleDefaults(value).allowSkip}
+            onChange={(c) => onChange({ ...value, allowSkip: c })}
+            title="⏭️ Ugrás engedélyezése"
+            desc="8 mp után átugorható a feladat (0 pont)."
+          />
+        </div>
+      </section>
+
       {/* Összegzés */}
       <SelectedSummary typeIds={value.typeIds} onClear={() => setTypes([])} />
     </div>
+  );
+}
+
+function RuleToggle({ checked, onChange, title, desc }: { checked: boolean; onChange: (c: boolean) => void; title: string; desc: string }) {
+  return (
+    <label className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2.5 cursor-pointer">
+      <span className="min-w-0">
+        <span className="block text-sm font-black text-slate-800 dark:text-slate-100">{title}</span>
+        <span className="block text-xs text-slate-500 dark:text-slate-400">{desc}</span>
+      </span>
+      <Switch checked={checked} onCheckedChange={onChange} />
+    </label>
   );
 }
 

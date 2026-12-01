@@ -1,5 +1,7 @@
 import { Crown, Medal, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { TeamStanding } from '@/services/speedMathService';
+import { teamOf } from './teams';
 
 export interface StandingLike {
   id?: string;
@@ -10,9 +12,53 @@ export interface StandingLike {
   avgMs: number;
   finished?: boolean;
   guest?: boolean;
+  team?: number | null;
 }
 
-export const accuracy = (r: { answered: number; correct: number }) =>
+/** Csapatrangsor sávokkal. A fejenkénti átlag dönt, így a létszámkülönbség nem számít. */
+export function TeamBoard({ rows, final, myTeam }: { rows: TeamStanding[]; final?: boolean; myTeam?: number | null }) {
+  const max = Math.max(1, ...rows.map((r) => r.avg));
+  return (
+    <div className="space-y-2">
+      {final && rows[0] && rows[0].members > 0 && (
+        <p className="text-center text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+          🏆 A(z) <span className={cn('px-2 rounded-xl', teamOf(rows[0].team)?.soft)}>{teamOf(rows[0].team)?.name}</span> csapat nyert!
+        </p>
+      )}
+      {rows.map((r, i) => {
+        const t = teamOf(r.team);
+        if (!t) return null;
+        return (
+          <div
+            key={r.team}
+            className={cn(
+              'relative overflow-hidden rounded-2xl border px-4 py-3 flex items-center gap-3',
+              t.soft,
+              myTeam === r.team && 'ring-2 ring-offset-2 ring-amber-400 dark:ring-offset-slate-950',
+            )}
+          >
+            <div className={cn('absolute inset-y-0 left-0 opacity-15 transition-[width] duration-500', t.bar)} style={{ width: `${(r.avg / max) * 100}%` }} aria-hidden />
+            <span className="relative w-6 font-black">{i + 1}.</span>
+            <span className={cn('relative h-3 w-3 rounded-full', t.dot)} />
+            <span className="relative flex-1 font-black">
+              {t.name}
+              {myTeam === r.team && <span className="ml-2 text-[10px] uppercase">a te csapatod</span>}
+            </span>
+            <span className="relative text-xs font-semibold opacity-80 hidden sm:inline">
+              {r.members} fő · össz. {r.total}
+            </span>
+            <span className="relative text-right">
+              <span className="block text-xl font-black tabular-nums leading-none">{r.avg.toFixed(1).replace('.', ',')}</span>
+              <span className="block text-[10px] font-bold opacity-70">pont/fő</span>
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export const accuracy =(r: { answered: number; correct: number }) =>
   r.answered ? Math.round((r.correct / r.answered) * 100) : 0;
 
 export const secs = (ms: number) => (ms ? (ms / 1000).toFixed(1).replace('.', ',') + ' mp' : '–');
@@ -88,6 +134,7 @@ export function Leaderboard({ rows, highlightId, showBars, onRemove, compact }: 
             {i < 3 ? <Medal className={cn('w-5 h-5 mx-auto', ['text-amber-500', 'text-slate-400', 'text-orange-500'][i])} /> : `${i + 1}.`}
           </span>
           <span className="relative flex-1 min-w-0 font-bold text-slate-800 dark:text-slate-100 truncate">
+            {teamOf(r.team) && <span className={cn('inline-block h-2.5 w-2.5 rounded-full mr-1.5', teamOf(r.team)?.dot)} title={teamOf(r.team)?.name} />}
             {r.name}
             {r.guest && <span className="ml-1.5 text-[10px] font-black uppercase text-slate-400">vendég</span>}
             {r.finished && <span className="ml-1.5 text-[10px] font-black uppercase text-emerald-600">kész</span>}

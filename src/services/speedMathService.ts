@@ -27,6 +27,8 @@ import {
 import type { RoundResult } from '@/components/math/games/villamszamolas/engine/types';
 
 export type SessionStatus = 'lobby' | 'running' | 'finished' | 'closed';
+/** Tanári osztályjáték vagy diákok közti párbaj. */
+export type SessionKind = 'class' | 'duel';
 
 export interface StandingRow {
   name: string;
@@ -35,6 +37,15 @@ export interface StandingRow {
   answered: number;
   correct: number;
   avgMs: number;
+  team?: number | null;
+}
+
+export interface TeamStanding {
+  team: number;
+  total: number;
+  /** Átlagpont fejenként – ez dönt, így a létszámkülönbség nem számít. */
+  avg: number;
+  members: number;
 }
 
 export interface RoundSummary {
@@ -43,10 +54,12 @@ export interface RoundSummary {
   typeIds: string[];
   durationSec: number;
   standings: StandingRow[];
+  teamStandings?: TeamStanding[];
 }
 
 export interface SpeedMathSession {
   id: string;
+  kind?: SessionKind;
   hostId: string;
   hostName: string;
   classId: string | null;
@@ -60,6 +73,10 @@ export interface SpeedMathSession {
   startedAtMs: number | null;
   createdAtMs: number;
   rounds?: RoundSummary[];
+  /** Csapatok száma (0 = egyéni verseny). */
+  teams?: number;
+  streakBonus?: boolean;
+  allowSkip?: boolean;
 }
 
 export interface SpeedMathPlayer {
@@ -75,17 +92,32 @@ export interface SpeedMathPlayer {
   round: number;
   joinedAtMs: number;
   updatedAtMs: number;
+  /** Csapat sorszáma (0-tól), ha csapatverseny van. */
+  team?: number | null;
 }
 
 export interface SpeedMathInvite {
   id: string;
   sessionId: string;
+  kind?: SessionKind;
   profile_id: string;
   hostId: string;
   hostName: string;
   className: string | null;
   code: string;
   status: 'pending' | 'accepted' | 'dismissed';
+  createdAtMs: number;
+}
+
+export type ResultMode = 'solo' | 'live' | 'duel' | 'daily' | 'adaptive';
+
+export interface DailyEntry {
+  id: string;
+  name: string;
+  score: number;
+  answered: number;
+  correct: number;
+  avgMs: number;
   createdAtMs: number;
 }
 
@@ -101,7 +133,7 @@ export interface SpeedMathResultDoc {
   id: string;
   userId: string;
   userName: string;
-  mode: 'solo' | 'live';
+  mode: ResultMode;
   sessionId: string | null;
   classId: string | null;
   typeIds: string[];
@@ -111,6 +143,7 @@ export interface SpeedMathResultDoc {
   correct: number;
   avgMs: number;
   createdAtMs: number;
+  maxLevel?: number;
   items: StoredItem[];
   /** Legfeljebb 20 rontott kérdés szövegesen (kérdés, adott, helyes). */
   wrong: { p: string; g: string; c: string }[];
@@ -119,6 +152,7 @@ export interface SpeedMathResultDoc {
 const SESSIONS = 'speedmath_sessions';
 const INVITES = 'speedmath_invites';
 const RESULTS = 'speedmath_results';
+const DAILY = 'speedmath_daily';
 
 /** Ennél régebbi tanári játékhoz kóddal már nem lehet csatlakozni. */
 export const SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;
@@ -139,11 +173,51 @@ export function rankPlayers<T extends { score: number; answered: number; correct
   );
 }
 
+/** Csapatrangsor: a fejenkénti átlag dönt (különböző létszámnál is igazságos), utána az összpontszám. */
+export function teamStandings(players: { team?: number | null; score: number }[], teams: number): TeamStanding[] {
+  const rows: TeamStanding[] = Array.from({ length: teams }, (_, team) => ({ team, total: 0, avg: 0, members: 0 }));
+  for (const p of players) {
+    if (p.team == null || p.team < 0 || p.team >= teams) continue;
+    rows[p.team].total += p.score;
+    rows[p.team].members += 1;
+  }
+  for (const r of rows) r.avg = r.members ? Math.round((r.total / r.members) * 10) / 10 : 0;
+  return rows.sort((a, b) => b.avg - a.avg || b.total - a.total);
+}
+
+/**
+ * Kiegyensúlyozott csapatbeosztás: a már beosztottak maradnak, az újak (vagy a megszűnt
+ * csapatban lévők) mindig a legkisebb csapatba kerülnek. `shuffle` esetén mindenkit újraoszt.
+ */
+export function balanceTeams<T extends { id: string; team?: number | null; joinedAtMs: number }>(
+  players: T[],
+  teams: number,
+  shuffle = false,
+): Map<string, number | null> {
+  const out = new Map<string, number | null>();
+  if (teams < 2) {
+    for (const p of players) if (p.team != null) out.set(p.id, null);
+    return out;
+  }
+  const sizes = Array(teams).fill(0) as number[];
+  const keep = shuffle ? [] : players.filter((p) => p.team != null && p.team >= 0 && p.team < teams);
+  keep.forEach((p) => sizes[p.team as number]++);
+  const rest = players.filter((p) => !keep.includes(p));
+  const order = shuffle ? [...rest].sort(() => Math.random() - 0.5) : [...rest].sort((a, b) => a.joinedAtMs - b.joinedAtMs);
+  for (const p of order) {
+    const t = sizes.indexOf(Math.min(...sizes));
+    sizes[t]++;
+    if (p.team !== t) out.set(p.id, t);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Tanári játék (session)
 // ---------------------------------------------------------------------------
 
 export async function createSession(input: {
+  kind: SessionKind;
   hostId: string;
   hostName: string;
   classId: string | null;
@@ -151,6 +225,9 @@ export async function createSession(input: {
   typeIds: string[];
   durationSec: number;
   seed: number;
+  streakBonus: boolean;
+  allowSkip: boolean;
+  teams?: number;
 }): Promise<SpeedMathSession> {
   // olyan kód kell, amely épp nincs használatban
   let code = randomCode();
@@ -165,6 +242,7 @@ export async function createSession(input: {
   }
   const data: Omit<SpeedMathSession, 'id'> = {
     ...input,
+    teams: input.teams ?? 0,
     code,
     round: 1,
     status: 'lobby',
@@ -210,13 +288,15 @@ export async function startRound(sessionId: string): Promise<void> {
 }
 
 export async function finishRound(session: SpeedMathSession, players: SpeedMathPlayer[]): Promise<void> {
-  const standings: StandingRow[] = rankPlayers(players.filter((p) => p.round === session.round)).map((p) => ({
+  const inRound = players.filter((p) => p.round === session.round);
+  const standings: StandingRow[] = rankPlayers(inRound).map((p) => ({
     name: p.name,
     uid: p.uid,
     score: p.score,
     answered: p.answered,
     correct: p.correct,
     avgMs: Math.round(p.avgMs),
+    team: p.team ?? null, // Firestore nem fogad undefined-ot
   }));
   const summary: RoundSummary = {
     round: session.round,
@@ -225,19 +305,36 @@ export async function finishRound(session: SpeedMathSession, players: SpeedMathP
     durationSec: session.durationSec,
     standings,
   };
+  if ((session.teams ?? 0) >= 2) summary.teamStandings = teamStandings(inRound, session.teams ?? 0);
   await updateDoc(doc(db, SESSIONS, session.id), { status: 'finished', rounds: arrayUnion(summary) });
 }
 
-/** Új kör ugyanazokkal (vagy módosított) beállításokkal; a játékosok pontszáma nullázódik. */
+/** Csapatok számának beállítása és a játékosok (át)osztása egy lépésben. */
+export async function setTeams(
+  session: SpeedMathSession,
+  players: SpeedMathPlayer[],
+  teams: number,
+  shuffle = false,
+): Promise<void> {
+  const changes = balanceTeams(players, teams, shuffle);
+  const batch = writeBatch(db);
+  if ((session.teams ?? 0) !== teams) batch.update(doc(db, SESSIONS, session.id), { teams });
+  for (const [id, team] of changes) {
+    batch.update(doc(db, SESSIONS, session.id, 'players', id), { team, updatedAtMs: Date.now() });
+  }
+  await batch.commit();
+}
+
+/** Új kör ugyanazokkal (vagy módosított) beállításokkal; a játékosok pontszáma nullázódik, a csapat marad. */
 export async function newRound(
   session: SpeedMathSession,
   players: SpeedMathPlayer[],
-  settings: { typeIds: string[]; durationSec: number; seed: number },
+  settings: { typeIds: string[]; durationSec: number; seed: number; streakBonus?: boolean; allowSkip?: boolean },
 ): Promise<void> {
   const round = session.round + 1;
   const batch = writeBatch(db);
   batch.update(doc(db, SESSIONS, session.id), {
-    ...settings,
+    ...Object.fromEntries(Object.entries(settings).filter(([, v]) => v !== undefined)),
     round,
     status: 'lobby',
     startedAtMs: null,
@@ -282,7 +379,8 @@ export async function joinSession(
     joinedAtMs: now,
     updatedAtMs: now,
   };
-  await setDoc(doc(db, SESSIONS, session.id, 'players', player.id), data);
+  // merge: újracsatlakozáskor (pl. oldalfrissítés) a tanár által kiosztott csapat megmarad
+  await setDoc(doc(db, SESSIONS, session.id, 'players', player.id), data, { merge: true });
 }
 
 export async function updatePlayer(
@@ -315,6 +413,7 @@ export async function sendInvites(session: SpeedMathSession, studentIds: string[
       const ref = doc(collection(db, INVITES));
       const data: Omit<SpeedMathInvite, 'id'> = {
         sessionId: session.id,
+        kind: session.kind ?? 'class',
         profile_id: uid,
         hostId: session.hostId,
         hostName: session.hostName,
@@ -369,7 +468,7 @@ export async function dismissSessionInvites(sessionId: string, hostId: string): 
 export async function saveResult(input: {
   userId: string;
   userName: string;
-  mode: 'solo' | 'live';
+  mode: ResultMode;
   sessionId: string | null;
   classId: string | null;
   result: RoundResult;
@@ -398,7 +497,36 @@ export async function saveResult(input: {
       .slice(0, 20)
       .map((it) => ({ p: it.prompt, g: it.given.slice(0, 30), c: it.correct })),
   };
+  if (result.maxLevel != null) data.maxLevel = result.maxLevel;
   await addDoc(collection(db, RESULTS), data);
+}
+
+// ---------------------------------------------------------------------------
+// Napi kihívás – ranglista (csak az első próbálkozás számít)
+// ---------------------------------------------------------------------------
+
+export async function getMyDailyEntry(dailyId: string, uid: string): Promise<DailyEntry | null> {
+  const snap = await getDoc(doc(db, DAILY, dailyId, 'entries', uid));
+  return snap.exists() ? ({ id: snap.id, ...snap.data() } as DailyEntry) : null;
+}
+
+/** Első próbálkozás rögzítése; ha már van bejegyzés, a szabály elutasítja (false). */
+export async function submitDailyEntry(
+  dailyId: string,
+  uid: string,
+  entry: Omit<DailyEntry, 'id' | 'createdAtMs'>,
+): Promise<boolean> {
+  try {
+    await setDoc(doc(db, DAILY, dailyId, 'entries', uid), { ...entry, avgMs: Math.round(entry.avgMs), createdAtMs: Date.now() });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function fetchDailyBoard(dailyId: string): Promise<DailyEntry[]> {
+  const snap = await getDocs(collection(db, DAILY, dailyId, 'entries'));
+  return rankPlayers(snap.docs.map((d) => ({ id: d.id, ...d.data() }) as DailyEntry));
 }
 
 /** Az osztály diákjainak összes eredménye (30-as „in” csomagokban). */
