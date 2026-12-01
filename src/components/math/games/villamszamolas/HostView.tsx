@@ -138,7 +138,12 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
       }
     } catch (e) {
       console.error(e);
-      toast.error('Nem sikerült létrehozni a játékot. Jóváhagyott tanári fiók szükséges.');
+      const denied = (e as { code?: string })?.code === 'permission-denied';
+      toast.error(
+        denied
+          ? 'Nincs jogosultság a játék létrehozásához (jóváhagyott tanári fiók és kitelepített Firestore-szabályok kellenek).'
+          : 'Nem sikerült létrehozni a játékot. Próbáld újra!',
+      );
     } finally {
       setCreating(false);
     }

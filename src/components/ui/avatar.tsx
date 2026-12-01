@@ -19,7 +19,8 @@ const AvatarImage = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Image>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
 >(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Image ref={ref} className={cn("aspect-square h-full w-full", className)} {...props} />
+  // A Google-profilképek (lh3.googleusercontent.com) Referer-fejléccel – pl. localhostról – gyakran 403-at adnak.
+  <AvatarPrimitive.Image ref={ref} referrerPolicy="no-referrer" className={cn("aspect-square h-full w-full", className)} {...props} />
 ));
 AvatarImage.displayName = AvatarPrimitive.Image.displayName;
 
