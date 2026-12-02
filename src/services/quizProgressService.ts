@@ -33,6 +33,8 @@ export interface QuizProgressRecord {
   chapterId: string; // "egesz-szamok"
   topicId: string; // "negativ-szamok"
   topicTitle?: string; // "Negatív számok"
+  /** Régebbi dokumentumokban a cím ezen a néven szerepelhet (a tanári mátrix ezt is figyeli). */
+  title?: string;
   gameType: 'quiz' | 'matcher' | 'sorter';
   level: number; // 1 | 2 | 3
 

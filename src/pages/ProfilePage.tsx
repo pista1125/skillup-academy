@@ -84,7 +84,8 @@ import {
 import { updateStudentCompetencySubmissionsName } from '@/services/competencySubmissionService';
 import { 
   subscribeUserProgress, 
-  QuizProgressRecord 
+  QuizProgressRecord,
+  type QuizAttemptRecord
 } from '@/services/quizProgressService';
 import { ClassQuizProgressMatrix } from '@/components/math/tools/feedback/ClassQuizProgressMatrix';
 import { ClassSpeedMathStats } from '@/components/math/games/villamszamolas/teacher/ClassSpeedMathStats';
