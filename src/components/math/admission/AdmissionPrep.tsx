@@ -39,6 +39,7 @@ import { AdmissionQuizQuestion, ExamType, EXAM_TYPE_LABEL, isForLevel } from './
 import { PracticeQuiz } from './quiz/PracticeQuiz';
 import { admissionTopics } from './registry';
 import { ExamArchive } from './archive/ExamArchive';
+import { MockExams } from './mock/MockExams';
 import { AdmissionLessonRenderer } from './lesson/AdmissionLessonRenderer';
 
 const MD_PLUGINS = {
@@ -53,7 +54,9 @@ interface AdmissionPrepProps {
   onBack: () => void;
 }
 
-type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'papers';
+type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'papers' | 'mock';
+/** Önálló menüpontok (nem altémához tartoznak). */
+const STANDALONE: TabType[] = ['papers', 'mock'];
 
 export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   // Sidebar states
@@ -216,15 +219,31 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
           <span className="text-base">📝</span>
           {showFull && <span className="line-clamp-2">Felvételi feladatsorok (OH archívum)</span>}
         </button>
+        <button
+          onClick={() => {
+            setActiveTab('mock');
+            setIsMobileMenuOpen(false);
+            if (isSidebarCollapsed) setIsSidebarCollapsed(false);
+          }}
+          className={cn(
+            "w-full text-left p-2.5 rounded-xl transition-all font-semibold text-xs flex items-center gap-2.5 border",
+            activeTab === 'mock'
+              ? "bg-emerald-500 text-white font-bold border-emerald-400 shadow-md shadow-emerald-900/30"
+              : "border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200"
+          )}
+        >
+          <span className="text-base">🎯</span>
+          {showFull && <span className="line-clamp-2">Próbafelvételi (a gép javítja)</span>}
+        </button>
         <div className="border-t border-slate-800" />
         {admissionTopics.map((topic) => {
-          const isTopicActive = selectedTopicId === topic.id && activeTab !== 'papers';
+          const isTopicActive = selectedTopicId === topic.id && !STANDALONE.includes(activeTab);
           return (
             <div key={topic.id} className="space-y-1">
               <button
                 onClick={() => {
                   setSelectedTopicId(topic.id);
-                  if (activeTab === 'papers') setActiveTab('lesson');
+                  if (STANDALONE.includes(activeTab)) setActiveTab('lesson');
                   const firstVisible = visibleSubtopics(topic)[0];
                   if (firstVisible) {
                     setSelectedSubtopicId(firstVisible.id);
@@ -400,7 +419,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                   </span>
                 </div>
                 <h1 className="text-xl md:text-2xl font-black font-display tracking-tight text-white leading-tight">
-                  {activeTab === 'papers' ? 'Felvételi feladatsorok' : activeSubtopic.title}
+                  {activeTab === 'papers' ? 'Felvételi feladatsorok' : activeTab === 'mock' ? 'Próbafelvételi' : activeSubtopic.title}
                 </h1>
                 <p className="text-xs text-purple-200 mt-1 line-clamp-1">
                   Megfelel a 2020-as NAT 5–8. osztályos kerettantervének követelményeinek.
@@ -457,7 +476,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         </header>
 
         {/* Horizontal Navigation Menu */}
-        {activeTab !== 'papers' && (
+        {!STANDALONE.includes(activeTab) && (
         <div className="border-b border-slate-200 bg-slate-50 px-6 py-2 shrink-0 flex overflow-x-auto gap-1 md:gap-2 no-scrollbar">
           <Button
             variant="ghost"
@@ -1128,6 +1147,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
 
           {/* 5. Felvételi feladatsorok (önálló menüpont) */}
           {activeTab === 'papers' && <ExamArchive examType={examType} />}
+          {activeTab === 'mock' && <MockExams examType={examType} />}
         </div>
       </main>
     </div>
