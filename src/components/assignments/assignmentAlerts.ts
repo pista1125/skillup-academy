@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { quizKey } from '@/components/math/admission/progress/admissionProgress';
-import { subscribeStudentAssignments, type Assignment, type AssignmentItem } from './assignmentService';
+import { currentPeriod, effectiveDue, periodKey, subscribeStudentAssignments, type Assignment, type AssignmentItem } from './assignmentService';
 import { RESULT_SAVED_EVENT, type ResultSaved } from '@/lib/resultEvents';
 
 /**
@@ -59,7 +59,7 @@ export const markDone = (byAssignment: Record<string, number[]>) => {
   }
 };
 
-const isAllDone = (a: Assignment, done: Record<string, number[]>) => (done[a.id]?.length ?? 0) >= a.items.length;
+const isAllDone = (a: Assignment, done: Record<string, number[]>) => (done[periodKey(a)]?.length ?? 0) >= a.items.length;
 
 function satisfies(item: AssignmentItem, r: ResultSaved): boolean {
   switch (item.kind) {
@@ -74,7 +74,10 @@ function satisfies(item: AssignmentItem, r: ResultSaved): boolean {
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
-const soon = (a: Assignment) => !!a.dueAt && new Date(a.dueAt).getTime() - Date.now() < 2 * 24 * 3600 * 1000;
+const soon = (a: Assignment) => {
+  const d = effectiveDue(a);
+  return !!d && new Date(d).getTime() - Date.now() < 2 * 24 * 3600 * 1000;
+};
 
 /** A felhasználói menü használja: jelvényszám + emlékeztetők + teljesítés-üzenetek. */
 export function useAssignmentAlerts() {
@@ -82,13 +85,15 @@ export function useAssignmentAlerts() {
   const [list, setList] = useState<Assignment[]>([]);
   const [tick, setTick] = useState(0);
 
+  const uid = user?.uid;
   useEffect(() => {
-    if (!user) {
+    if (!uid) {
       setList([]);
       return;
     }
-    return subscribeStudentAssignments(user.uid, setList, () => setList([]));
-  }, [user]);
+    // A lezárult ismétlődő feladatok már nem kérnek figyelmet.
+    return subscribeStudentAssignments(uid, (l) => setList(l.filter((a) => !currentPeriod(a)?.ended)), () => setList([]));
+  }, [uid]);
 
   useEffect(() => {
     const on = () => setTick((t) => t + 1);
@@ -104,7 +109,7 @@ export function useAssignmentAlerts() {
       let changed = false;
       for (const a of list) {
         if (isAllDone(a, done)) continue;
-        const had = new Set(done[a.id] ?? []);
+        const had = new Set(done[periodKey(a)] ?? []);
         a.items.forEach((it, i) => {
           if (had.has(i) || !satisfies(it, r)) return;
           had.add(i);
@@ -114,7 +119,7 @@ export function useAssignmentAlerts() {
             description: all ? (a.items.length > 1 ? `Mind a ${a.items.length} elem kész.` : it.title) : `${a.teacherName} feladata – még ${a.items.length - had.size} elem van hátra.`,
           });
         });
-        done[a.id] = [...had];
+        done[periodKey(a)] = [...had];
       }
       if (changed) {
         write(DONE, done);
@@ -130,13 +135,13 @@ export function useAssignmentAlerts() {
     if (list.length === 0) return;
     const done = read<Record<string, number[]>>(DONE, {});
     const reminded = read<Record<string, string>>(REMINDED, {});
-    const due = list.filter((a) => soon(a) && !isAllDone(a, done) && reminded[a.id] !== today() && new Date(a.dueAt!).getTime() > Date.now());
+    const due = list.filter((a) => soon(a) && !isAllDone(a, done) && reminded[periodKey(a)] !== today() && new Date(effectiveDue(a)!).getTime() > Date.now());
     if (due.length === 0) return;
-    due.forEach((a) => (reminded[a.id] = today()));
+    due.forEach((a) => (reminded[periodKey(a)] = today()));
     write(REMINDED, reminded);
     const first = due[0];
     toast.warning(due.length === 1 ? `Hamarosan lejár egy feladatod: ${first.items.map((i) => i.title).join(' + ')}` : `${due.length} feladatod határideje hamarosan lejár`, {
-      description: `Határidő: ${new Date(first.dueAt!).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'long' })}`,
+      description: `Határidő: ${new Date(effectiveDue(first)!).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'long' })}`,
       action: { label: 'Feladataim', onClick: () => (window.location.href = '/profil?tab=feladatok') },
       duration: 10000,
     });
@@ -145,7 +150,7 @@ export function useAssignmentAlerts() {
   const count = useMemo(() => {
     const seen = new Set(read<string[]>(SEEN, []));
     const done = read<Record<string, number[]>>(DONE, {});
-    return list.filter((a) => !isAllDone(a, done) && (!seen.has(a.id) || soon(a))).length;
+    return list.filter((a) => !isAllDone(a, done) && (!seen.has(periodKey(a)) || soon(a))).length;
   }, [list, tick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const openCount = useMemo(() => {

@@ -176,6 +176,16 @@ service cloud.firestore {
       allow delete: if isAdmin() || (signedIn() && resource.data.teacherId == request.auth.uid);
     }
 
+    // A tanár saját feladatsablonjai (elmentett feladatlisták).
+    match /assignment_templates/{id} {
+      allow read, delete: if signedIn() && resource.data.teacherId == request.auth.uid;
+      allow create: if isApprovedTeacher()
+        && request.resource.data.teacherId == request.auth.uid
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 20;
+      allow update: if false;
+    }
+
     // Felvételi gyakorló kvízek eredményei: diákonként egy dokumentum (altéma × szint rekordok).
     // Olvasás: a diák maga, jóváhagyott tanár (osztálynézet) és admin. Írás: csak a diák a sajátját.
     match /admission_progress/{uid} {

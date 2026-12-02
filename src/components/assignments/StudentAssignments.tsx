@@ -7,7 +7,7 @@ import { subscribeUserProgress, type QuizProgressRecord } from '@/services/quizP
 import { useAdmissionProgress } from '@/components/math/admission/progress/admissionProgress';
 import { useExamAttempts } from '@/components/math/admission/archive/examResults';
 import { markDone, markSeen } from './assignmentAlerts';
-import { assignmentStatus, isOverdue, itemLink, itemRequirement, itemStatus, subscribeStudentAssignments, type Assignment, type StudentResults } from './assignmentService';
+import { assignmentStatus, effectiveDue, isOverdue, itemLink, itemRequirement, itemStatus, periodKey, recurrenceLabel, subscribeStudentAssignments, windowOf, type Assignment, type StudentResults } from './assignmentService';
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'short' });
 
@@ -38,8 +38,8 @@ export default function StudentAssignments() {
   // A menü jelvényéhez: amit itt látott, az már nem „új”, és feljegyezzük, mi teljesült.
   useEffect(() => {
     if (!list) return;
-    markSeen(list.map((a) => a.id));
-    markDone(Object.fromEntries(list.map((a) => [a.id, a.items.flatMap((it, i) => (itemStatus(it, results).state === 'done' ? [i] : []))])));
+    markSeen(list.map(periodKey));
+    markDone(Object.fromEntries(list.map((a) => [periodKey(a), a.items.flatMap((it, i) => (itemStatus(it, results, windowOf(a)).state === 'done' ? [i] : []))])));
   }, [list, results]);
   const open = withStatus.filter((x) => x.st.state !== 'done');
   const done = withStatus.filter((x) => x.st.state === 'done');
@@ -71,9 +71,10 @@ export default function StudentAssignments() {
           {st.done}/{st.total} kész
         </span>
       </div>
-      {a.dueAt && (
+      {recurrenceLabel(a) && <div className="text-xs font-bold text-indigo-700 dark:text-indigo-300">🔁 {recurrenceLabel(a)}</div>}
+      {effectiveDue(a) && (
         <div className={cn('text-xs flex items-center gap-1.5', isOverdue(a) && st.state !== 'done' ? 'text-rose-600 font-bold' : 'text-slate-500')}>
-          <CalendarClock className="w-3.5 h-3.5" /> Határidő: {fmtDate(a.dueAt)}
+          <CalendarClock className="w-3.5 h-3.5" /> Határidő: {fmtDate(effectiveDue(a)!)}
           {isOverdue(a) && st.state !== 'done' && ' – lejárt'}
         </div>
       )}
@@ -84,7 +85,7 @@ export default function StudentAssignments() {
       )}
       <div className="space-y-2">
         {a.items.map((it, i) => {
-          const s = itemStatus(it, results);
+          const s = itemStatus(it, results, windowOf(a));
           return (
             <div key={i} className="flex flex-wrap items-center gap-2 text-sm">
               {s.state === 'done' ? (

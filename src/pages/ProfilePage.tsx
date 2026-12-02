@@ -174,6 +174,8 @@ export default function ProfilePage() {
   const [studentCodeInput, setStudentCodeInput] = useState('');
   const [isAddingStudent, setIsAddingStudent] = useState(false);
   const [classViewMode, setClassViewMode] = useState<'roster' | 'quiz_matrix' | 'speedmath' | 'admission' | 'assignments'>('roster');
+  /** A Felvételi nézet gyenge pontjaiból előkészített új feladat (a Feladatok nézet nyitja meg). */
+  const [assignDraft, setAssignDraft] = useState<import('@/components/assignments/assignmentService').AssignmentDraft | null>(null);
   const [isEditingClassName, setIsEditingClassName] = useState(false);
   const [editClassNameValue, setEditClassNameValue] = useState('');
   const [isSavingClassName, setIsSavingClassName] = useState(false);
@@ -1637,7 +1639,7 @@ export default function ProfilePage() {
                       {classViewMode === 'assignments' && (
                         <div className="w-full">
                           <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
-                            <ClassAssignmentsView currentClass={selectedClass} />
+                            <ClassAssignmentsView currentClass={selectedClass} initialDraft={assignDraft} onDraftConsumed={() => setAssignDraft(null)} />
                           </Suspense>
                         </div>
                       )}
@@ -1646,7 +1648,13 @@ export default function ProfilePage() {
                       {classViewMode === 'admission' && (
                         <div className="w-full">
                           <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
-                            <ClassAdmissionView currentClass={selectedClass} />
+                            <ClassAdmissionView
+                              currentClass={selectedClass}
+                              onAssign={(d) => {
+                                setAssignDraft(d);
+                                setClassViewMode('assignments');
+                              }}
+                            />
                           </Suspense>
                         </div>
                       )}

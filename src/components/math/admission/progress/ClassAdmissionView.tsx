@@ -7,6 +7,7 @@ import { admissionTopics } from '../registry';
 import { fetchExamAttemptsFor, type ExamAttempt } from '../archive/examResults';
 import { completedLevels, computeAdmissionXp, fetchAdmissionProgress, quizKey, type QuizRecord } from './admissionProgress';
 import { AdmissionProgressPanel } from './AdmissionProgressPanel';
+import type { AssignmentDraft, AssignmentItem } from '@/components/assignments/assignmentService';
 
 /**
  * Tanári osztálynézet: a diákok felvételis eredményei (gyakorló kvízek témakörönként, próbaírások).
@@ -34,7 +35,7 @@ function topicAverages(quizzes: Record<string, QuizRecord>, level: ExamType): (n
 const examLevel = (k: string): ExamType | null =>
   k.startsWith('PF_m8') || k.startsWith('M8_') ? '9-osztaly' : k.startsWith('PF_m6') || k.startsWith('M6_') ? '6-osztaly' : k.startsWith('PF_m4') || k.startsWith('M4_') ? '8-osztaly' : null;
 
-export function ClassAdmissionView({ currentClass }: { currentClass: TeacherClass }) {
+export function ClassAdmissionView({ currentClass, onAssign }: { currentClass: TeacherClass; onAssign?: (d: AssignmentDraft) => void }) {
   const students = currentClass.students ?? [];
   const [data, setData] = useState<Record<string, StudentData> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -108,6 +109,30 @@ export function ClassAdmissionView({ currentClass }: { currentClass: TeacherClas
     .sort((a, b) => a.v - b.v)
     .slice(0, 3);
 
+  /** Gyakorlás kiosztása egy gyenge témakörből: a gyengébb altémák közepes szintű kvízei, azoknak, akik ott 70% alatt vannak. */
+  const assignWeak = (ti: number) => {
+    if (!onAssign || !data) return;
+    const topic = admissionTopics[ti];
+    const weakStudents = rows.filter((r) => r.topics[ti] !== undefined && r.topics[ti]! < 70).map((r) => r.s.userId);
+    const subs = topic.subtopics
+      .filter((s) => isForLevel(s.levels, level))
+      .map((s) => {
+        const vals = weakStudents.flatMap((uid) => ([1, 2, 3] as const).map((lv) => data[uid]?.quizzes[quizKey(s.id, level, lv)]?.best)).filter((v): v is number => v !== undefined);
+        return { s, avg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : undefined };
+      })
+      .sort((a, b) => (a.avg ?? 101) - (b.avg ?? 101))
+      .slice(0, 5);
+    const items: AssignmentItem[] = subs.map(({ s }) => ({
+      kind: 'admission-quiz',
+      examType: level,
+      subtopicId: s.id,
+      level: 2,
+      title: `${s.shortTitle ?? s.title} – közepes szint`,
+      minPct: 80,
+    }));
+    onAssign({ items, studentIds: weakStudents, message: `Gyakoroljuk: ${topic.title.replace(/^\d+\.\s*/, '')}` });
+  };
+
   if (students.length === 0) return <div className="p-6 text-sm text-slate-500">Ebben az osztályban még nincs diák.</div>;
   if (error) return <div className="p-6 text-sm text-rose-600">{error}</div>;
   if (!data)
@@ -145,6 +170,15 @@ export function ClassAdmissionView({ currentClass }: { currentClass: TeacherClas
             <span key={w.i}>
               {k > 0 && ', '}
               <strong>{admissionTopics[w.i].title.replace(/^\d+\.\s*/, `${w.i + 1}. `)}</strong> ({w.v}%)
+              {onAssign && (
+                <button
+                  onClick={() => assignWeak(w.i)}
+                  className="ml-1.5 rounded-md bg-amber-600 hover:bg-amber-700 px-1.5 py-0.5 text-[11px] font-black text-white align-middle"
+                  title="Új feladat: a témakör gyengébb altémáinak közepes kvízei, azoknak, akik itt 70% alatt vannak"
+                >
+                  Gyakorlás kiosztása
+                </button>
+              )}
             </span>
           ))}
         </div>

@@ -41,3 +41,34 @@ describe('feladatkiosztás – katalógus', () => {
     expect(ohOptions('6-osztaly').length).toBeGreaterThan(10);
   });
 });
+
+import { currentPeriod, effectiveDue, periodAt, windowOf } from '@/components/assignments/assignmentService';
+
+describe('feladatkiosztás – ismétlődés', () => {
+  const day = 24 * 3600 * 1000;
+  const created = new Date(2026, 11, 1, 10, 0).toISOString(); // dec. 1. 10:00
+  const a = { createdAt: created, recurrence: { everyDays: 7 as const, occurrences: 3 } };
+  const start = new Date(2026, 11, 1).getTime();
+  it('időszakok a kiosztás napjától, a végén lezárul', () => {
+    expect(currentPeriod(a, start + 2 * day)?.index).toBe(0);
+    expect(currentPeriod(a, start + 8 * day)?.index).toBe(1);
+    const last = currentPeriod(a, start + 30 * day)!;
+    expect(last.index).toBe(2);
+    expect(last.ended).toBe(true);
+    expect(periodAt(a, 1)!.from).toBe(new Date(start + 7 * day).toISOString());
+  });
+  it('időablakban csak az ott elért eredmény számít', () => {
+    const item = { kind: 'mock' as const, examType: '9-osztaly' as const, examKey: 'PF_m8-01', title: 'x', minPoints: 30 };
+    const w = { from: new Date(start + 7 * day).toISOString(), to: new Date(start + 14 * day).toISOString() };
+    const r = { ...empty, attempts: [{ examKey: 'PF_m8-01', total: 40, finishedAt: new Date(start + 2 * day).toISOString() }] as never[] };
+    expect(itemStatus(item, r, w).state).toBe('todo');
+    expect(itemStatus(item, r).state).toBe('done');
+    const lesson = { kind: 'lesson' as const, lessonKey: 'k', path: '/', title: 'l', minPct: 80 };
+    const r2 = { ...empty, quizProgress: [{ lessonKey: 'k', bestScore: 100, history: [{ date: new Date(start + 1 * day).toISOString(), score: 100 }, { date: new Date(start + 8 * day).toISOString(), score: 60 }] }] as never[] };
+    expect(itemStatus(lesson, r2, w)).toEqual({ state: 'below', result: '60%' });
+  });
+  it('nem ismétlődőnél nincs ablak, a határidő a megadott', () => {
+    expect(windowOf({ createdAt: created, items: [] } as never)).toBeNull();
+    expect(effectiveDue({ createdAt: created, dueAt: '2026-12-10T22:59:59.000Z' } as never)).toBe('2026-12-10T22:59:59.000Z');
+  });
+});
