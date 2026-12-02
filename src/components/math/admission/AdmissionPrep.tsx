@@ -105,6 +105,18 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     return visible.find((s) => s.id === selectedSubtopicId) || visible[0] || activeTopic.subtopics[0];
   }, [activeTopic, selectedSubtopicId, examType]);
 
+  /** A próbafelvételi eredményéből: ugrás a témakör (altéma) tananyagára / gyakorló kvízére. */
+  const openTopicFromMock = (topicNumber: number, subtopicId: string | undefined, tab: 'lesson' | 'quiz') => {
+    const topic = admissionTopics[topicNumber - 1];
+    if (!topic) return;
+    const visible = visibleSubtopics(topic);
+    const sub = visible.find((s) => s.id === subtopicId) ?? visible[0];
+    setSelectedTopicId(topic.id);
+    if (sub) setSelectedSubtopicId(sub.id);
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const [quizDifficulty, setQuizDifficulty] = useState<'easy' | 'medium' | 'hard'>('easy');
   const [quizStarted, setQuizStarted] = useState<boolean>(false);
   const [showSolutionSteps, setShowSolutionSteps] = useState<boolean>(false);
@@ -1147,7 +1159,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
 
           {/* 5. Felvételi feladatsorok (önálló menüpont) */}
           {activeTab === 'papers' && <ExamArchive examType={examType} />}
-          {activeTab === 'mock' && <MockExams examType={examType} />}
+          {activeTab === 'mock' && <MockExams examType={examType} onOpenTopic={openTopicFromMock} />}
         </div>
       </main>
     </div>

@@ -57,7 +57,12 @@ export interface MockTask {
   topic: number;
   /** Rövid címke a feladattípusról (pl. „Szögszámítás”). */
   badge: string;
+  /** A témakör altémája (AdmissionSubtopic.id), ahova a gyengeség esetén linkelünk; ha hiányzik, a registry a badge-ből pótolja. */
+  subtopic?: string;
 }
+
+/** Link a tananyaghoz: témakör (1–10), opcionális altéma, fül. */
+export type OpenTopic = (topic: number, subtopic: string | undefined, tab: 'lesson' | 'quiz') => void;
 
 export interface MockExam {
   /** pl. „m8-01” */

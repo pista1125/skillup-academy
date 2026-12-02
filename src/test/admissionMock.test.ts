@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseNumber, parsePoint, scoreAnswer } from '@/components/math/admission/mock/check';
 import { MOCK_EXAMS } from '@/components/math/admission/mock/registry';
 import { examMax } from '@/components/math/admission/mock/types';
+import { admissionTopics } from '@/components/math/admission/registry';
 
 describe('próbafelvételi – válaszellenőrzés', () => {
   it('számalakok', () => {
@@ -51,4 +52,14 @@ describe('próbafelvételi – feladatsorok szerkezete', () => {
       }
     });
   }
+});
+
+describe('próbafelvételi – linkek a tananyaghoz', () => {
+  it('minden 1. témakörös feladat létező altémára mutat', () => {
+    const ids = new Set(admissionTopics[0].subtopics.map((s) => s.id));
+    for (const e of MOCK_EXAMS)
+      e.tasks.forEach((t, i) => {
+        if (t.topic === 1) expect(ids.has(t.subtopic ?? ''), `${e.id} ${i + 1}. (${t.badge})`).toBe(true);
+      });
+  });
 });

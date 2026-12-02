@@ -6,7 +6,8 @@ import { InlineMarkdown, LessonMarkdown } from '../lesson/LessonMarkdown';
 import { newAttemptId, type ExamAttempt } from '../archive/examResults';
 import { pctTone } from '../archive/ExamSession';
 import { answerText, scoreAnswer } from './check';
-import { TOPIC_NAMES, examMax, mockKey, taskMax, type MockExam, type MockItem, type MockTask } from './types';
+import { examMax, mockKey, taskMax, type MockExam, type MockItem, type MockTask, type OpenTopic } from './types';
+import { TopicBreakdown, topicRows } from './TopicBreakdown';
 import { PrintableExam, printExam } from './PrintableExam';
 
 const MINUTES = 45;
@@ -57,7 +58,17 @@ export function taskScores(exam: MockExam, answers: Record<string, string>, self
   return exam.tasks.map((t, ti) => t.items.reduce((s, it) => s + itemScore(ti, it, answers, self).points, 0));
 }
 
-export function MockExamRunner({ exam, onExit, onSave }: { exam: MockExam; onExit: () => void; onSave: (a: ExamAttempt) => Promise<void> }) {
+export function MockExamRunner({
+  exam,
+  onExit,
+  onSave,
+  onOpenTopic,
+}: {
+  exam: MockExam;
+  onExit: () => void;
+  onSave: (a: ExamAttempt) => Promise<void>;
+  onOpenTopic?: OpenTopic;
+}) {
   const key = mockKey(exam);
   const resumed = useMemo(() => {
     const s = readMockSession();
@@ -249,7 +260,7 @@ export function MockExamRunner({ exam, onExit, onSave }: { exam: MockExam; onExi
         </>
       )}
 
-      {phase === 'result' && saved && <MockResult exam={exam} attempt={saved} title={title} onBack={onExit} />}
+      {phase === 'result' && saved && <MockResult exam={exam} attempt={saved} title={title} onBack={onExit} onOpenTopic={onOpenTopic} />}
     </div>
   );
 }
@@ -413,15 +424,22 @@ function ItemReview({
 }
 
 /** Eredmény: összpont, feladatonként, témakörönként. */
-export function MockResult({ exam, attempt, title, onBack }: { exam: MockExam; attempt: ExamAttempt; title: string; onBack?: () => void }) {
+export function MockResult({
+  exam,
+  attempt,
+  title,
+  onBack,
+  onOpenTopic,
+}: {
+  exam: MockExam;
+  attempt: ExamAttempt;
+  title: string;
+  onBack?: () => void;
+  onOpenTopic?: OpenTopic;
+}) {
   const pts = attempt.taskPoints ?? [];
   const maxs = exam.tasks.map(taskMax);
-  const byTopic = new Map<number, { got: number; max: number }>();
-  exam.tasks.forEach((t, i) => {
-    const cur = byTopic.get(t.topic) ?? { got: 0, max: 0 };
-    byTopic.set(t.topic, { got: cur.got + (pts[i] ?? 0), max: cur.max + maxs[i] });
-  });
-  const topics = [...byTopic.entries()].sort((a, b) => a[1].got / a[1].max - b[1].got / b[1].max);
+  const rows = topicRows([{ exam, taskPoints: pts }]);
   const max = examMax(exam);
   return (
     <section className="rounded-3xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm space-y-6 max-w-3xl">
@@ -454,24 +472,7 @@ export function MockResult({ exam, attempt, title, onBack }: { exam: MockExam; a
           </div>
         ))}
       </div>
-      <div>
-        <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Témakörönként (a leggyengébb elöl)</div>
-        <div className="space-y-1.5">
-          {topics.map(([tp, v]) => (
-            <div key={tp} className="flex items-center gap-3 text-sm">
-              <span className="w-64 shrink-0 text-slate-700">
-                {tp}. {TOPIC_NAMES[tp]}
-              </span>
-              <div className="flex-1 h-3 rounded-full bg-slate-100 overflow-hidden">
-                <div className={cn('h-full', pctTone(v.got / v.max))} style={{ width: `${(v.got / v.max) * 100}%` }} />
-              </div>
-              <span className="w-14 text-right text-xs font-bold text-slate-600">
-                {v.got}/{v.max}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <TopicBreakdown rows={rows} onOpenTopic={onOpenTopic} title="Témakörönként (a leggyengébb elöl)" />
       {onBack && (
         <button onClick={onBack} className="rounded-xl bg-purple-600 hover:bg-purple-700 px-4 py-2 text-sm font-black text-white">
           Vissza a próbafelvételikhez

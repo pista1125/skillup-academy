@@ -6,10 +6,11 @@ import { useExamAttempts, type ExamAttempt } from '../archive/examResults';
 import { pctTone } from '../archive/ExamSession';
 import { mockExamsFor } from './registry';
 import { MockExamRunner, MockResult, readMockSession } from './MockExamRunner';
-import { TOPIC_NAMES, examMax, mockKey, taskMax, type MockExam } from './types';
+import { examMax, mockKey, type MockExam, type OpenTopic } from './types';
+import { TopicBreakdown, topicRows } from './TopicBreakdown';
 
 /** „Próbafelvételi” menüpont: saját feladatsorok listája, eredmények, témakörönkénti összesítés. */
-export function MockExams({ examType }: { examType: ExamType }) {
+export function MockExams({ examType, onOpenTopic }: { examType: ExamType; onOpenTopic?: OpenTopic }) {
   const exams = mockExamsFor(examType);
   const { attempts: all, addAttempt, signedIn, synced } = useExamAttempts();
   const [running, setRunning] = useState<MockExam | null>(null);
@@ -24,20 +25,18 @@ export function MockExams({ examType }: { examType: ExamType }) {
   }, [exams, running]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Témakörönkénti összesítés az összes próbafelvételiből.
-  const topicStats = useMemo(() => {
-    const m = new Map<number, { got: number; max: number }>();
-    for (const a of attempts) {
-      const e = examOf(a);
-      if (!e || !a.taskPoints) continue;
-      e.tasks.forEach((t, i) => {
-        const cur = m.get(t.topic) ?? { got: 0, max: 0 };
-        m.set(t.topic, { got: cur.got + a.taskPoints![i], max: cur.max + taskMax(t) });
-      });
-    }
-    return [...m.entries()].sort((x, y) => x[1].got / x[1].max - y[1].got / y[1].max);
-  }, [attempts]); // eslint-disable-line react-hooks/exhaustive-deps
+  const topicStats = useMemo(
+    () =>
+      topicRows(
+        attempts.flatMap((a) => {
+          const e = examOf(a);
+          return e && a.taskPoints ? [{ exam: e, taskPoints: a.taskPoints }] : [];
+        }),
+      ),
+    [attempts], // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
-  if (running) return <MockExamRunner key={running.id} exam={running} onExit={() => setRunning(null)} onSave={addAttempt} />;
+  if (running) return <MockExamRunner key={running.id} exam={running} onExit={() => setRunning(null)} onSave={addAttempt} onOpenTopic={onOpenTopic} />;
 
   return (
     <div className="space-y-6 text-left">
@@ -67,7 +66,7 @@ export function MockExams({ examType }: { examType: ExamType }) {
           <button onClick={() => setViewing(null)} className="absolute right-3 top-3 z-10 rounded-full p-1.5 bg-slate-100 hover:bg-slate-200" aria-label="Bezárás">
             <X className="w-4 h-4" />
           </button>
-          <MockResult exam={viewing.exam} attempt={viewing.attempt} title={`${viewing.exam.index}. próbafelvételi`} />
+          <MockResult exam={viewing.exam} attempt={viewing.attempt} title={`${viewing.exam.index}. próbafelvételi`} onOpenTopic={onOpenTopic} />
         </div>
       )}
 
@@ -149,22 +148,7 @@ export function MockExams({ examType }: { examType: ExamType }) {
             })}
           </div>
           {topicStats.length > 0 && (
-            <div>
-              <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Témakörönként, az összes próbafelvételid alapján</div>
-              <div className="space-y-1.5">
-                {topicStats.map(([tp, v]) => (
-                  <div key={tp} className="flex items-center gap-3 text-sm">
-                    <span className="w-64 shrink-0 text-slate-700">
-                      {tp}. {TOPIC_NAMES[tp]}
-                    </span>
-                    <div className="flex-1 h-3 rounded-full bg-slate-100 overflow-hidden">
-                      <div className={cn('h-full', pctTone(v.got / v.max))} style={{ width: `${(v.got / v.max) * 100}%` }} />
-                    </div>
-                    <span className="w-16 text-right text-xs font-bold text-slate-600">{Math.round((v.got / v.max) * 100)}%</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <TopicBreakdown rows={topicStats} onOpenTopic={onOpenTopic} title="Témakörönként, az összes próbafelvételid alapján" />
           )}
         </section>
       )}
