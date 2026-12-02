@@ -158,10 +158,18 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Felvételi gyakorló kvízek eredményei: diákonként egy dokumentum (altéma × szint rekordok).
+    // Olvasás: a diák maga, jóváhagyott tanár (osztálynézet) és admin. Írás: csak a diák a sajátját.
+    match /admission_progress/{uid} {
+      allow read: if isSelf(uid) || isApprovedTeacher() || isAdmin();
+      allow create, update: if isSelf(uid) && request.resource.data.userId == uid;
+      allow delete: if isAdmin();
+    }
+
     // Felvételi feladatsorok próbaírásai. Azonosító: "<userId>__<próbálkozás-id>".
-    // A tanár (mint a quiz_progress-nél) az osztálya eredményeit olvashatja.
+    // Olvasás: a diák a sajátját, jóváhagyott tanár és admin.
     match /admission_exam_attempts/{docId} {
-      allow read: if signedIn();
+      allow read: if isAdmin() || isApprovedTeacher() || (signedIn() && resource.data.userId == request.auth.uid);
       allow create, update: if signedIn()
         && request.resource.data.userId == request.auth.uid
         && docId.matches(request.auth.uid + '__.+')

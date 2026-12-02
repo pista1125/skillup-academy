@@ -40,6 +40,8 @@ import { PracticeQuiz } from './quiz/PracticeQuiz';
 import { admissionTopics } from './registry';
 import { ExamArchive } from './archive/ExamArchive';
 import { MockExams } from './mock/MockExams';
+import { completedLevels, computeAdmissionXp, quizKey, useAdmissionProgress } from './progress/admissionProgress';
+import { useExamAttempts } from './archive/examResults';
 import { AdmissionLessonRenderer } from './lesson/AdmissionLessonRenderer';
 
 const MD_PLUGINS = {
@@ -83,13 +85,11 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   const [scorePercentage, setScorePercentage] = useState(0);
   const [xpEarned, setXpEarned] = useState(0);
 
-  // User Stats (simulated local storage progress)
-  const [userXp, setUserXp] = useState<number>(() => {
-    return Number(localStorage.getItem('diakzona_admission_xp') || '0');
-  });
-  const [completedQuizzes, setCompletedQuizzes] = useState<string[]>(() => {
-    return JSON.parse(localStorage.getItem('diakzona_admission_completed_quizzes') || '[]');
-  });
+  // Felvételi eredmények (helyben + Firestore): gyakorló kvízek és próbaírások; az XP ezekből számolódik.
+  const { quizzes: quizProgress, record: recordQuiz } = useAdmissionProgress();
+  const { attempts: examAttempts } = useExamAttempts();
+  const userXp = useMemo(() => computeAdmissionXp(quizProgress, examAttempts), [quizProgress, examAttempts]);
+  const completedCount = useMemo(() => completedLevels(quizProgress), [quizProgress]);
 
   // Find active topic & subtopic objects
   const activeTopic = useMemo(() => {
@@ -175,23 +175,12 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       // Quiz complete
       const correct = correctAnswersCount + (selectedOption === quizQuestions[currentQuestionIndex].correctAnswer ? 1 : 0);
       const pct = Math.round((correct / quizQuestions.length) * 100);
-      const earned = correct * 10; // 10 XP per correct answer
+      const legacyLevel = quizDifficulty === 'hard' ? 3 : quizDifficulty === 'medium' ? 2 : 1;
+      const earned = recordQuiz(activeSubtopic.id, examType, legacyLevel, correct, quizQuestions.length, []);
 
       setScorePercentage(pct);
       setXpEarned(earned);
       setIsQuizFinished(true);
-
-      // Save stats
-      const newXp = userXp + earned;
-      setUserXp(newXp);
-      localStorage.setItem('diakzona_admission_xp', newXp.toString());
-
-      const quizKey = `${activeSubtopic.id}_${examType}`;
-      if (!completedQuizzes.includes(quizKey)) {
-        const nextCompleted = [...completedQuizzes, quizKey];
-        setCompletedQuizzes(nextCompleted);
-        localStorage.setItem('diakzona_admission_completed_quizzes', JSON.stringify(nextCompleted));
-      }
 
       // Celebrate
       if (pct === 100) {
@@ -281,8 +270,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                   {visibleSubtopics(topic).map((subtopic, subIdx) => {
                     const isSubtopicActive = activeSubtopic.id === subtopic.id;
                     const topicNo = topic.title.match(/^(\d+)\./)?.[1];
-                    const quizKey = `${subtopic.id}_${examType}`;
-                    const isQuizDone = completedQuizzes.includes(quizKey);
+                    const isQuizDone = ([1, 2, 3] as const).some((lv) => (quizProgress[quizKey(subtopic.id, examType, lv)]?.best ?? 0) >= 80);
 
                     return (
                       <button
@@ -329,8 +317,8 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
             <span className="font-black text-amber-400 text-sm">{userXp} XP</span>
           </div>
           <div className="mt-2 text-[10px] text-slate-500 flex items-center justify-between">
-            <span>Sikeres tesztek:</span>
-            <span className="font-bold text-slate-300">{completedQuizzes.length} db</span>
+            <span>Teljesített szintek (≥80%):</span>
+            <span className="font-bold text-slate-300">{completedCount} szint</span>
           </div>
         </div>
       )}
@@ -793,24 +781,19 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               <div className="animate-slide-up">
                 <PracticeQuiz
                   key={`${activeSubtopic.id}-${examType}`}
-                  storageKey={`${activeSubtopic.id}_${examType}`}
+                  best={{
+                    1: quizProgress[quizKey(activeSubtopic.id, examType, 1)]?.best,
+                    2: quizProgress[quizKey(activeSubtopic.id, examType, 2)]?.best,
+                    3: quizProgress[quizKey(activeSubtopic.id, examType, 3)]?.best,
+                  }}
                   title={`${topicNo ? `${topicNo}.${subNo} ` : ''}${activeSubtopic.shortTitle ?? activeSubtopic.title} – Gyakorló kvíz`}
                   subtitle={`${set.easy.length + set.medium.length + set.hard.length} feladat 3 nehézségi szinten, ${EXAM_TYPE_LABEL[examType]}.`}
                   badge={`Felvételi • ${EXAM_TYPE_LABEL[examType]}`}
                   set={set}
                   onOpenTheory={() => setActiveTab('lesson')}
-                  onComplete={({ score, percentage, level }) => {
-                    const earned = score * 10;
-                    const newXp = userXp + earned;
-                    setUserXp(newXp);
-                    localStorage.setItem('diakzona_admission_xp', newXp.toString());
-                    const quizKey = `${activeSubtopic.id}_${examType}`;
-                    if (percentage >= 60 && !completedQuizzes.includes(quizKey)) {
-                      const next = [...completedQuizzes, quizKey];
-                      setCompletedQuizzes(next);
-                      localStorage.setItem('diakzona_admission_completed_quizzes', JSON.stringify(next));
-                    }
-                    toast.success(`${level}. szint kész: ${percentage}% • +${earned} XP`);
+                  onComplete={({ score, total, percentage, level, missed }) => {
+                    const earned = recordQuiz(activeSubtopic.id, examType, level, score, total, missed);
+                    toast.success(`${level}. szint kész: ${percentage}%${earned > 0 ? ` • +${earned} XP` : ' • a legjobb eredményed nem változott'}`);
                   }}
                 />
               </div>

@@ -160,3 +160,19 @@ export function writeSession(s: ActiveSession | null) {
     /* privát mód */
   }
 }
+
+/** Más diákok (tanári nézet) próbaírásai: userId szerint, 30-as csomagokban (Firestore „in” korlát). */
+export async function fetchExamAttemptsFor(uids: string[]): Promise<Record<string, ExamAttempt[]>> {
+  const out: Record<string, ExamAttempt[]> = {};
+  for (let i = 0; i < uids.length; i += 30) {
+    const chunk = uids.slice(i, i + 30);
+    if (chunk.length === 0) continue;
+    const snap = await getDocs(query(collection(db, COLLECTION), where('userId', 'in', chunk)));
+    snap.docs.forEach((d) => {
+      const { userId, studentName: _n, ...rest } = d.data() as ExamAttempt & { userId: string; studentName?: string };
+      (out[userId] ??= []).push(rest as ExamAttempt);
+    });
+  }
+  for (const k of Object.keys(out)) out[k].sort(byTime);
+  return out;
+}

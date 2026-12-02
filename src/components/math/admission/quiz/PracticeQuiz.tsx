@@ -24,11 +24,13 @@ export interface PracticeQuizResult {
   score: number;
   total: number;
   percentage: number;
+  /** az elrontott kérdések azonosítói */
+  missed: string[];
 }
 
 interface Props {
-  /** Egyedi kulcs a legjobb eredmények tárolásához (altéma + vizsgatípus). */
-  storageKey: string;
+  /** Szintenkénti legjobb eredmény %-ban (a felvételi eredménytárból: progress/admissionProgress). */
+  best?: Partial<Record<Level, number>>;
   title: string;
   subtitle?: string;
   badge?: string;
@@ -87,17 +89,8 @@ const shuffle = <T,>(arr: T[]) => {
   return a;
 };
 
-const BEST_KEY = 'diakzona_admission_quiz_best';
-const readBest = (): Record<string, number> => {
-  try {
-    return JSON.parse(localStorage.getItem(BEST_KEY) || '{}');
-  } catch {
-    return {};
-  }
-};
-
 /** A felvételi gyakorló kvíz: szintválasztó kártyák → kétoszlopos kérdésnézet → eredmény. */
-export function PracticeQuiz({ storageKey, title, subtitle, badge, set, onComplete, onOpenTheory }: Props) {
+export function PracticeQuiz({ best = {}, title, subtitle, badge, set, onComplete, onOpenTheory }: Props) {
   const [level, setLevel] = useState<Level | null>(null);
   const [items, setItems] = useState<Prepared[]>([]);
   const [index, setIndex] = useState(0);
@@ -105,7 +98,6 @@ export function PracticeQuiz({ storageKey, title, subtitle, badge, set, onComple
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [streak, setStreak] = useState(0);
   const [finished, setFinished] = useState(false);
-  const [best, setBest] = useState<Record<string, number>>(readBest);
   const [showSheet, setShowSheet] = useState(false);
 
   const start = useCallback(
@@ -147,18 +139,11 @@ export function PracticeQuiz({ storageKey, title, subtitle, badge, set, onComple
     }
     const total = items.length;
     const pct = Math.round((score / total) * 100);
-    const k = `${storageKey}_${level}`;
-    const nextBest = { ...readBest(), [k]: Math.max(readBest()[k] ?? 0, pct) };
-    try {
-      localStorage.setItem(BEST_KEY, JSON.stringify(nextBest));
-    } catch {
-      /* privát mód */
-    }
-    setBest(nextBest);
+    const missed = items.filter((_, i) => !answers[i]).map((it) => it.q.id);
     setFinished(true);
     if (pct >= 90) confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
-    onComplete?.({ level, score, total, percentage: pct });
-  }, [isChecked, level, index, items.length, score, storageKey, onComplete]);
+    onComplete?.({ level, score, total, percentage: pct, missed });
+  }, [isChecked, level, index, items, answers, score, onComplete]);
 
   // Billentyűzet: 1–4 / A–D választ, Enter tovább
   useEffect(() => {
@@ -249,7 +234,7 @@ export function PracticeQuiz({ storageKey, title, subtitle, badge, set, onComple
           {([1, 2, 3] as Level[]).map((lv) => {
             const L = LEVELS[lv];
             const n = set[L.key].length;
-            const b = best[`${storageKey}_${lv}`];
+            const b = best[lv];
             return (
               <div key={lv} className={cn('rounded-2xl border-2 bg-white p-5 shadow-sm flex flex-col', L.ring)}>
                 <div className="flex items-center justify-between mb-3">
