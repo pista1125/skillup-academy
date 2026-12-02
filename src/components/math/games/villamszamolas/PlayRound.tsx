@@ -7,6 +7,7 @@ import { computeStats, currentStreak, STREAK_STEP } from './engine/stats';
 import { initAdaptive, stepAdaptive, type AdaptiveState } from './engine/adaptive';
 import { defaultTypesForGrade } from './engine/generators';
 import type { AnsweredItem, AnswerKind, Question, RoundResult, RoundStats } from './engine/types';
+import { MathText } from './MathText';
 
 export { computeStats } from './engine/stats';
 
@@ -344,7 +345,7 @@ export function PlayRound({
           )}
         </div>
         <div className={cn('relative font-black tracking-tight text-slate-900 dark:text-white text-center tabular-nums', promptSize(question.prompt))}>
-          {question.prompt}
+          <MathText text={question.prompt} />
         </div>
         {question.hint && <div className="text-sm font-semibold text-slate-500 dark:text-slate-400 -mt-3">{question.hint}</div>}
 
@@ -410,9 +411,9 @@ export function PlayRound({
           >
             {flash.ok ? <Check className="w-4 h-4 shrink-0" /> : <X className="w-4 h-4 shrink-0" />}
             <span className="truncate">
-              {flash.item.prompt} → {flash.ok ? flash.item.given : (
+              <MathText text={flash.item.prompt} /> → {flash.ok ? flash.item.given : (
                 <>
-                  {flash.item.skipped ? <span className="opacity-70">kihagyva</span> : <s className="opacity-70">{flash.item.given}</s>} helyesen: {flash.item.correct}
+                  {flash.item.skipped ? <span className="opacity-70">kihagyva</span> : <s className="opacity-70">{flash.item.given}</s>} helyesen: <MathText text={flash.item.correct} />
                 </>
               )}
             </span>

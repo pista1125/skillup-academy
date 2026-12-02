@@ -3,6 +3,7 @@ import { RotateCcw, Target, Timer, Trophy, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { RoundResult } from './engine/types';
+import { MathText } from './MathText';
 import { TYPE_BY_ID } from './engine/generators';
 import { accuracy, secs } from './Standings';
 import { NewBadges } from './Badges';
@@ -69,10 +70,10 @@ export function ResultView({ result, previousBest, onRestart, onRetryMistakes, o
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             {wrong.slice(0, 30).map((w, i) => (
               <li key={i} className="flex items-baseline justify-between gap-2 rounded-xl bg-white dark:bg-slate-900 px-3 py-2 text-sm">
-                <span className="font-bold text-slate-800 dark:text-slate-100 truncate">{w.prompt}</span>
+                <span className="font-bold text-slate-800 dark:text-slate-100 truncate"><MathText text={w.prompt} /></span>
                 <span className="shrink-0">
                   <s className="text-rose-500 mr-1.5">{w.given}</s>
-                  <span className="font-black text-emerald-600">{w.correct}</span>
+                  <span className="font-black text-emerald-600"><MathText text={w.correct} /></span>
                 </span>
               </li>
             ))}

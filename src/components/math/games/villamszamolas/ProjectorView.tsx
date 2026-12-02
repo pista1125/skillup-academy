@@ -8,6 +8,7 @@ import { gradeHint } from './HostView';
 import { createQuestionStream } from './engine/stream';
 import { randomSeed } from './engine/rng';
 import type { Question } from './engine/types';
+import { MathText } from './MathText';
 
 /** Automatikus léptetés: ennyi mp a gondolkodásra (a válasz utána 2 mp-ig látszik). */
 const AUTO_OPTIONS: { sec: number; label: string }[] = [
@@ -198,14 +199,14 @@ export function ProjectorView({ initialSetup, onExit }: ProjectorViewProps) {
       {/* feladat */}
       <div className="flex-1 flex flex-col items-center justify-center gap-8 px-6 py-10 text-center">
         <div className={cn('font-black tracking-tight tabular-nums leading-tight', q.prompt.length <= 12 ? 'text-7xl sm:text-[9rem]' : q.prompt.length <= 24 ? 'text-5xl sm:text-8xl' : 'text-4xl sm:text-6xl')}>
-          {q.prompt}
+          <MathText text={q.prompt} />
         </div>
         {q.hint && <div className="text-xl sm:text-2xl font-semibold text-slate-400 -mt-4">{q.hint}</div>}
         <div className={cn('min-h-[6rem] flex items-center justify-center rounded-3xl px-10 transition-colors duration-300', revealed ? 'bg-emerald-500/15' : 'bg-transparent')}>
           {revealed ? (
             <span className="text-6xl sm:text-8xl font-black text-emerald-400 tabular-nums">
               {q.prefix ? `${q.prefix} ` : ''}
-              {q.answer}
+              <MathText text={q.answer} />
               {q.suffix ? ` ${q.suffix}` : ''}
             </span>
           ) : (
