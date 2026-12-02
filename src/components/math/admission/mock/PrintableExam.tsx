@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { EXAM_TYPE_LABEL } from '../types';
 import { InlineMarkdown, LessonMarkdown } from '../lesson/LessonMarkdown';
 import { examMax, taskMax, type MockExam } from './types';
@@ -16,17 +17,33 @@ const PRINT_CSS = `
   @page { margin: 14mm; }
 }`;
 
+/**
+ * Nyomtatás indítása. A nyomtatható példány csak ilyenkor kerül az oldalra – különben az ábrák SVG-azonosítói
+ * (nyílhegy, vágómaszk) kétszer szerepelnének, és a böngésző a rejtett példányét használná (láthatatlan nyilak).
+ */
 export function printExam() {
-  document.body.classList.add('mock-printing');
-  const done = () => {
-    document.body.classList.remove('mock-printing');
-    window.removeEventListener('afterprint', done);
-  };
-  window.addEventListener('afterprint', done);
-  window.print();
+  window.dispatchEvent(new Event('mock-print'));
 }
 
 export function PrintableExam({ exam }: { exam: MockExam }) {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const on = () => setActive(true);
+    window.addEventListener('mock-print', on);
+    return () => window.removeEventListener('mock-print', on);
+  }, []);
+  useEffect(() => {
+    if (!active) return;
+    document.body.classList.add('mock-printing');
+    const done = () => {
+      document.body.classList.remove('mock-printing');
+      setActive(false);
+    };
+    window.addEventListener('afterprint', done, { once: true });
+    const t = window.setTimeout(() => window.print(), 50);
+    return () => window.clearTimeout(t);
+  }, [active]);
+  if (!active) return null;
   return (
     <>
       <style>{PRINT_CSS}</style>

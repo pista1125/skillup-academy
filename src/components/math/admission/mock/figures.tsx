@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 /**
  * Közös ábrák a próbafelvételi feladataihoz (SVG, max. 480 px széles, világos háttér).
  * Az ábra nem árulhatja el a választ: amit kérdezünk, az nincs ráírva.
@@ -93,6 +95,7 @@ export function CoordPlane({
   const X = (x: number) => 15 + (x - xMin) * u;
   const Y = (y: number) => 15 + (yMax - y) * u;
   const byName = Object.fromEntries(points.map((p) => [p.name, p]));
+  const arr = `arr${useId().replace(/:/g, '')}`;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="koordináta-rendszer">
       {Array.from({ length: cols + 1 }, (_, i) => (
@@ -101,10 +104,10 @@ export function CoordPlane({
       {Array.from({ length: rows + 1 }, (_, i) => (
         <line key={`h${i}`} x1={X(xMin)} x2={X(xMax)} y1={Y(yMin + i)} y2={Y(yMin + i)} stroke={GRID} />
       ))}
-      <line x1={X(xMin)} x2={X(xMax) + 6} y1={Y(0)} y2={Y(0)} stroke={INK} strokeWidth="1.5" markerEnd="url(#arr)" />
-      <line x1={X(0)} x2={X(0)} y1={Y(yMin)} y2={Y(yMax) - 6} stroke={INK} strokeWidth="1.5" markerEnd="url(#arr)" />
+      <line x1={X(xMin)} x2={X(xMax) + 6} y1={Y(0)} y2={Y(0)} stroke={INK} strokeWidth="1.5" markerEnd={`url(#${arr})`} />
+      <line x1={X(0)} x2={X(0)} y1={Y(yMin)} y2={Y(yMax) - 6} stroke={INK} strokeWidth="1.5" markerEnd={`url(#${arr})`} />
       <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id={arr} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill={INK} />
         </marker>
       </defs>

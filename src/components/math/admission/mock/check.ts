@@ -91,9 +91,11 @@ export function scoreAnswer(answer: MockAnswer, raw: string | undefined, max: nu
           const n = parseNumber(p);
           return n !== null && eq(n, w);
         }
-        return norm(p) === w;
+        return loose(p) === w;
       };
-      const want = answer.values.map((x) => (typeof x === 'number' ? x : norm(x)));
+      // Szöveges elemeknél a kötőjel és a szóköz nem számít („A-B-C-D” = „ABCD”, „Szeleburdi család”).
+      const loose = (x: string) => norm(x).replace(/[\s\-–—>→]+/g, '');
+      const want = answer.values.map((x) => (typeof x === 'number' ? x : loose(x)));
       const found = new Set<number>();
       let wrong = 0;
       for (const p of parts) {

@@ -29,6 +29,8 @@ describe('próbafelvételi – válaszellenőrzés', () => {
     expect(scoreAnswer(a, '154', 4).points).toBe(0);
     const t = { kind: 'set' as const, values: ['Szeleburdi család', 'Az emlékek őre'] };
     expect(scoreAnswer(t, 'az emlékek őre; Szeleburdi család', 2).points).toBe(2);
+    const codes = { kind: 'set' as const, values: ['ABCD', 'DCBA'] };
+    expect(scoreAnswer(codes, 'A-B-C-D, D–C–B–A', 2).points).toBe(2);
   });
 });
 

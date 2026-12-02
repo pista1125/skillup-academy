@@ -327,7 +327,7 @@ function ItemInput({ item, value, onChange }: { item: MockItem; value: string; o
             value={value}
             onChange={(e) => onChange(e.currentTarget.value)}
             inputMode={a.kind === 'number' ? 'decimal' : 'text'}
-            placeholder={a.kind === 'set' ? 'pl. 12; 15; 21' : a.kind === 'point' ? '(x; y)' : '…'}
+            placeholder={a.kind === 'set' ? (a.values.every((v) => typeof v === 'number') ? 'pl. 12; 15; 21' : 'pl. ABC, BCA') : a.kind === 'point' ? '(x; y)' : '…'}
             className={cn(
               'rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-300',
               a.kind === 'set' ? 'w-full sm:w-96' : 'w-40',
