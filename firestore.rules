@@ -158,6 +158,24 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Tanári feladatkiosztás. A tanár hozza létre és kezeli a sajátjait; a címzett diák olvashatja.
+    // (A teljesítést nem itt tároljuk: a diák eredményeiből számoljuk.)
+    match /assignments/{id} {
+      allow read: if isAdmin() || (signedIn()
+        && (resource.data.teacherId == request.auth.uid || request.auth.uid in resource.data.studentIds));
+      allow create: if isApprovedTeacher()
+        && request.resource.data.teacherId == request.auth.uid
+        && request.resource.data.studentIds is list
+        && request.resource.data.studentIds.size() <= 200
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1
+        && request.resource.data.items.size() <= 20;
+      allow update: if isApprovedTeacher()
+        && resource.data.teacherId == request.auth.uid
+        && request.resource.data.teacherId == request.auth.uid;
+      allow delete: if isAdmin() || (signedIn() && resource.data.teacherId == request.auth.uid);
+    }
+
     // Felvételi gyakorló kvízek eredményei: diákonként egy dokumentum (altéma × szint rekordok).
     // Olvasás: a diák maga, jóváhagyott tanár (osztálynézet) és admin. Írás: csak a diák a sajátját.
     match /admission_progress/{uid} {

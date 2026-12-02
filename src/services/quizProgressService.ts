@@ -1,4 +1,5 @@
 import { db } from '@/lib/firebase';
+import { getCurrentLessonKey } from '@/lib/currentLesson';
 import {
   collection,
   doc,
@@ -35,6 +36,8 @@ export interface QuizProgressRecord {
   topicTitle?: string; // "Negatív számok"
   /** Régebbi dokumentumokban a cím ezen a néven szerepelhet (a tanári mátrix ezt is figyeli). */
   title?: string;
+  /** A lecke, amelyben a kvízt kitöltötték („5-osztaly/<témakör>/<alszekció>”) – a kiosztott feladatokhoz. */
+  lessonKey?: string;
   gameType: 'quiz' | 'matcher' | 'sorter';
   level: number; // 1 | 2 | 3
 
@@ -172,7 +175,8 @@ export async function saveQuizProgress(params: SaveQuizProgressParams): Promise<
           bestStreak: updatedStreak,
           attemptsCount: updatedAttempts,
           history: updatedHistory,
-          lastCompletedAt: now
+          lastCompletedAt: now,
+          ...(getCurrentLessonKey() ? { lessonKey: getCurrentLessonKey() } : {})
         },
         { merge: true }
       );
@@ -189,6 +193,7 @@ export async function saveQuizProgress(params: SaveQuizProgressParams): Promise<
         chapterId,
         topicId,
         topicTitle: displayTitle,
+        ...(getCurrentLessonKey() ? { lessonKey: getCurrentLessonKey()! } : {}),
         gameType,
         level,
         completed: isCompleted,

@@ -105,6 +105,23 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     return visible.find((s) => s.id === selectedSubtopicId) || visible[0] || activeTopic.subtopics[0];
   }, [activeTopic, selectedSubtopicId, examType]);
 
+  // Mélylink (pl. kiosztott feladatból): /felveteli?ful=quiz|mock|papers|lesson&szint=<ExamType>&altema=<altéma-id>
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const szint = p.get('szint');
+    if (szint === '9-osztaly' || szint === '6-osztaly' || szint === '8-osztaly') setExamType(szint);
+    const altema = p.get('altema');
+    if (altema) {
+      const topic = admissionTopics.find((t) => t.subtopics.some((s) => s.id === altema));
+      if (topic) {
+        setSelectedTopicId(topic.id);
+        setSelectedSubtopicId(altema);
+      }
+    }
+    const ful = p.get('ful');
+    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   /** A próbafelvételi eredményéből: ugrás a témakör (altéma) tananyagára / gyakorló kvízére. */
   const openTopicFromMock = (topicNumber: number, subtopicId: string | undefined, tab: 'lesson' | 'quiz') => {
     const topic = admissionTopics[topicNumber - 1];

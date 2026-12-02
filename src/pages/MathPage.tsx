@@ -16,6 +16,7 @@ import { ExploreMenu } from '@/components/nav/ExploreMenu';
 import { OnlineTutoringModal } from '@/components/tutoring/OnlineTutoringModal';
 import { ToolsCatalog } from '@/components/math/tools';
 import { GAMES, SEARCH_PATH, SECTION_PARAM } from '@/data/navCatalog';
+import { setCurrentLesson } from '@/lib/currentLesson';
 import { HeaderSearch } from '@/components/search/HeaderSearch';
 import { SearchResultsView } from '@/components/search/SearchResultsView';
 // Az évfolyam-nézeteket közvetlenül a saját fájljukból töltjük be (NEM a views/index.ts-en át),
@@ -505,6 +506,13 @@ export default function MathPage() {
   const [vennLevel, setVennLevel] = useState<number | null>(null);
   const [activeGrade5TopicId, setActiveGrade5TopicId] = useState<string>('g5-integers');
   const [activeGrade5SubSectionId, setActiveGrade5SubSectionId] = useState<string | null>(null);
+
+  // A nyitott évfolyamos lecke közlése a kvízmentésnek (lessonKey → kiosztott feladatok teljesítése).
+  useEffect(() => {
+    // A lecke kvízje külön nézetben ('activity') nyílik, de a lecke-állapot (témakör, alszekció) megmarad.
+    const inGrade = (view === 'topic-select' || view === 'activity') && selectedGrade !== null && selectedGrade !== 'admission' && selectedGrade !== 'graduation';
+    setCurrentLesson(inGrade ? { gradeSlug: gradeToSlug(selectedGrade as GradeLevel), topicId: activeGrade5TopicId, sectionId: activeGrade5SubSectionId } : null);
+  }, [view, selectedGrade, activeGrade5TopicId, activeGrade5SubSectionId]);
   const [isGrade5MobileMenuOpen, setIsGrade5MobileMenuOpen] = useState(false);
   const [isTutoringModalOpen, setIsTutoringModalOpen] = useState(false);
 

@@ -104,9 +104,11 @@ import { MySubscriptions } from '@/components/paywall/MySubscriptions';
 // Felvételi eredmények (lustán töltve: a felkészítő feladatsorai csak itt kellenek)
 const MyAdmissionProgress = lazy(() => import('@/components/math/admission/progress/MyAdmissionProgress'));
 const ClassAdmissionView = lazy(() => import('@/components/math/admission/progress/ClassAdmissionView'));
+const StudentAssignments = lazy(() => import('@/components/assignments/StudentAssignments'));
+const ClassAssignmentsView = lazy(() => import('@/components/assignments/ClassAssignmentsView'));
 import { AdminPaywallPanel } from '@/components/paywall/AdminPaywallPanel';
 import { TeacherGrantsProvider, TeacherLicenseBar, StudentGrantControl, gradeFromClassName } from '@/components/paywall/TeacherLicense';
-import { CreditCard as CreditCardIcon, GraduationCap as GraduationCapIcon } from 'lucide-react';
+import { CreditCard as CreditCardIcon } from 'lucide-react';
 
 const AVATARS = [
   '🎒', '🎓', '👨‍🏫', '👩‍🏫', '🖍️', '🧪', '🧬', '🚀', '🎨', '🧩', '🎸', '⚽'
@@ -122,7 +124,9 @@ export default function ProfilePage() {
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || '');
   const [role, setRole] = useState<'teacher' | 'student'>(profile?.role || 'student');
-  const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'activity' | 'admission' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall'>('personal');
+  const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall'>('personal');
+  /** Az Aktivitásaim fül alfülei: évfolyamos eredmények, felvételi, kiosztott feladatok. */
+  const [activitySub, setActivitySub] = useState<'grades' | 'admission' | 'tasks'>('grades');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Teacher request states
@@ -145,7 +149,10 @@ export default function ProfilePage() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const tab = params.get('tab');
-    if (tab && ['personal', 'classes', 'activity', 'admission', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall'].includes(tab)) {
+    if (tab === 'felveteli' || tab === 'feladatok') {
+      setActiveTab('activity');
+      setActivitySub(tab === 'felveteli' ? 'admission' : 'tasks');
+    } else if (tab && ['personal', 'classes', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall'].includes(tab)) {
       setActiveTab(tab as any);
     }
   }, [location.search]);
@@ -166,7 +173,7 @@ export default function ProfilePage() {
   const [showAddClassInput, setShowAddClassInput] = useState(false);
   const [studentCodeInput, setStudentCodeInput] = useState('');
   const [isAddingStudent, setIsAddingStudent] = useState(false);
-  const [classViewMode, setClassViewMode] = useState<'roster' | 'quiz_matrix' | 'speedmath' | 'admission'>('roster');
+  const [classViewMode, setClassViewMode] = useState<'roster' | 'quiz_matrix' | 'speedmath' | 'admission' | 'assignments'>('roster');
   const [isEditingClassName, setIsEditingClassName] = useState(false);
   const [editClassNameValue, setEditClassNameValue] = useState('');
   const [isSavingClassName, setIsSavingClassName] = useState(false);
@@ -898,20 +905,6 @@ export default function ProfilePage() {
 
                 <Button 
                   variant="ghost" 
-                  onClick={() => setActiveTab('admission')}
-                  className={cn(
-                    "w-full justify-start rounded-2xl py-3 px-4 font-bold text-sm transition-all",
-                    activeTab === 'admission' 
-                      ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 shadow-2xs border border-indigo-100 dark:border-indigo-900" 
-                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                  )}
-                >
-                  <GraduationCapIcon className="w-4 h-4 mr-3" />
-                  Felvételi
-                </Button>
-
-                <Button 
-                  variant="ghost" 
                   onClick={() => setActiveTab('subscriptions')}
                   className={cn(
                     "w-full justify-start rounded-2xl py-3 px-4 font-bold text-sm transition-all",
@@ -1305,6 +1298,19 @@ export default function ProfilePage() {
                           <span aria-hidden>🎓</span>
                           <span>Felvételi</span>
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => setClassViewMode('assignments')}
+                          className={cn(
+                            "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer",
+                            classViewMode === 'assignments'
+                              ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
+                              : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                          )}
+                        >
+                          <span aria-hidden>📋</span>
+                          <span>Feladatok</span>
+                        </button>
                       </div>
                     )}
                   </div>
@@ -1627,6 +1633,15 @@ export default function ProfilePage() {
                         </div>
                       )}
 
+                      {/* MODE E: KIOSZTOTT FELADATOK */}
+                      {classViewMode === 'assignments' && (
+                        <div className="w-full">
+                          <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
+                            <ClassAssignmentsView currentClass={selectedClass} />
+                          </Suspense>
+                        </div>
+                      )}
+
                       {/* MODE D: FELVÉTELI FELKÉSZÜLÉS */}
                       {classViewMode === 'admission' && (
                         <div className="w-full">
@@ -1669,6 +1684,42 @@ export default function ProfilePage() {
                     </Button>
                   </div>
 
+                  {/* Alfülek */}
+                  <div className="flex flex-wrap gap-2">
+                    {([
+                      ['grades', 'Évfolyamok'],
+                      ['admission', 'Felvételi'],
+                      ['tasks', 'Feladataim'],
+                    ] as const).map(([k, label]) => (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setActivitySub(k)}
+                        className={cn(
+                          'rounded-xl px-4 py-2 text-xs font-black transition-all border',
+                          activitySub === k
+                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                            : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300'
+                        )}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {activitySub === 'admission' && (
+                    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
+                      <MyAdmissionProgress embedded />
+                    </Suspense>
+                  )}
+
+                  {activitySub === 'tasks' && (
+                    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
+                      <StudentAssignments />
+                    </Suspense>
+                  )}
+
+                  {activitySub === 'grades' && (<>
                   {/* Summary Bar */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
@@ -2031,16 +2082,12 @@ export default function ProfilePage() {
                     </div>
                   )}
 
+                  </>)}
+
                 </div>
               )}
 
               {/* TAB 4: SETTINGS */}
-              {activeTab === 'admission' && (
-                <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
-                  <MyAdmissionProgress />
-                </Suspense>
-              )}
-
               {activeTab === 'subscriptions' && (
                 <div className="animate-in fade-in duration-300">
                   <MySubscriptions />
