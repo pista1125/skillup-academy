@@ -158,6 +158,19 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Felvételi feladatsorok próbaírásai. Azonosító: "<userId>__<próbálkozás-id>".
+    // A tanár (mint a quiz_progress-nél) az osztálya eredményeit olvashatja.
+    match /admission_exam_attempts/{docId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && docId.matches(request.auth.uid + '__.+')
+        && request.resource.data.total is int
+        && request.resource.data.total >= 0
+        && request.resource.data.total <= 50;
+      allow delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+    }
+
     match /competency_test_submissions/{submissionId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.userId == request.auth.uid;

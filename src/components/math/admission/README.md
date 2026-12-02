@@ -5,7 +5,10 @@ admission/
   AdmissionPrep.tsx            – a felület (menü, fülek, kvíz, feladatsorok)
   types.ts                     – ExamType, LessonBlock, AdmissionSubtopicContent, AdmissionQuizQuestion …
   registry.ts                  – admissionTopics: a témakörök menüsorrendben
-  archive/                     – „Felvételi feladatsorok” menüpont: OH-linkek (ohExams.ts) + önértékelés (ExamArchive.tsx)
+  archive/                     – „Felvételi feladatsorok” menüpont (2020–2026): ExamArchive (lista + eredmények),
+                                 ExamSession (45 perces próbaírás → javítás az útmutatóval, feladatonként),
+                                 examResults (localStorage + Firestore admission_exam_attempts), ohExams + ohMirror.json
+                                 (saját PDF-másolat a Storage felveteli/oh/ alatt; scripts/admission/mirror-oh-exams.mjs)
   lesson/
     AdmissionLessonRenderer.tsx  – a Tananyag és a Kidolgozott feladatok fül blokkos megjelenítője
     LessonMarkdown.tsx           – közös markdown + KaTeX tipográfia
