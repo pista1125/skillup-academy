@@ -106,8 +106,24 @@ export function DuelView({ initialSetup, onSetupChange, onExit }: DuelViewProps)
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-5">
+    <SetupPanel
+      value={setup}
+      onChange={setSetup}
+      initialGrade={gradeHint(setup.typeIds)}
+      actions={
+        <>
+          <Button variant="ghost" onClick={onExit} className="h-11 rounded-xl font-bold">Mégse</Button>
+          <Button
+            onClick={challenge}
+            disabled={creating || setup.typeIds.length === 0}
+            className="h-12 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black"
+          >
+            {creating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Swords className="w-4 h-4 mr-2" />}
+            {picked ? 'Kihívás küldése' : 'Párbaj létrehozása'}
+          </Button>
+        </>
+      }
+      extra={
         <section>
           <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5" /> Kit hívsz ki?
@@ -156,19 +172,7 @@ export function DuelView({ initialSetup, onSetupChange, onExit }: DuelViewProps)
             <p className="mt-2 text-xs text-slate-400">Ellenfél nélkül is létrehozhatod: a kapott kódot bárki beírhatja, akár bejelentkezés nélkül is.</p>
           )}
         </section>
-        <SetupPanel value={setup} onChange={setSetup} initialGrade={gradeHint(setup.typeIds)} />
-      </div>
-      <div className="flex justify-center gap-3">
-        <Button variant="ghost" onClick={onExit} className="h-12 rounded-xl font-bold">Mégse</Button>
-        <Button
-          onClick={challenge}
-          disabled={creating || setup.typeIds.length === 0}
-          className="h-12 px-8 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black"
-        >
-          {creating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Swords className="w-4 h-4 mr-2" />}
-          {picked ? 'Kihívás küldése' : 'Párbaj létrehozása'}
-        </Button>
-      </div>
-    </div>
+      }
+    />
   );
 }

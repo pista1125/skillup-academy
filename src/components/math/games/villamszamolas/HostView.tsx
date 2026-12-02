@@ -216,9 +216,12 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
   // ---------------- 1. beállítás ----------------
   if (!session) {
     return (
-      <div className="max-w-3xl mx-auto space-y-6">
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-5">
-          <div>
+      <SetupPanel
+        value={setup}
+        onChange={setSetup}
+        initialGrade={gradeHint(setup.typeIds, selectedClass?.name)}
+        extra={
+          <section>
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" /> Osztály
             </h3>
@@ -227,48 +230,49 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
                 Még nincs osztályod – a játékhoz így is csatlakozhatnak a diákok a kóddal. Osztályt a Profilom → Osztályaim oldalon hozhatsz létre.
               </p>
             ) : (
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setClassId(null)}
-                  className={cn('h-10 px-3 rounded-xl border-2 text-sm font-bold', classId === null ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700')}
-                >
-                  Osztály nélkül
-                </button>
-                {classes.map((c) => (
+              <div className="flex flex-wrap gap-1.5">
+                {[{ id: null as string | null, name: 'Osztály nélkül', n: null as number | null }, ...classes.map((c) => ({ id: c.id as string | null, name: c.name, n: c.students?.length ?? 0 }))].map((c) => (
                   <button
-                    key={c.id}
+                    key={c.id ?? '-'}
                     type="button"
                     onClick={() => setClassId(c.id)}
-                    className={cn('h-10 px-3 rounded-xl border-2 text-sm font-bold', classId === c.id ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700')}
+                    aria-pressed={classId === c.id}
+                    className={cn(
+                      'h-9 px-3 rounded-full border text-sm font-bold transition-colors',
+                      classId === c.id
+                        ? 'border-indigo-500 bg-indigo-500 text-white shadow-md shadow-indigo-500/25'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300',
+                    )}
                   >
-                    {c.name} <span className="text-xs text-slate-400">({c.students?.length ?? 0})</span>
+                    {c.name}
+                    {c.n !== null && <span className={cn('ml-1 text-xs', classId === c.id ? 'text-white/80' : 'text-slate-400')}>({c.n})</span>}
                   </button>
                 ))}
               </div>
             )}
             {selectedClass && (
-              <label className="mt-3 flex items-center gap-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
+              <label className="mt-3 flex items-center gap-3 text-sm font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
                 <Switch checked={notify} onCheckedChange={setNotify} />
-                <Bell className="w-4 h-4 text-amber-500" />
-                Értesítés küldése a(z) {selectedClass.name} diákjainak (a fejlécben felugrik a meghívó)
+                <Bell className="w-4 h-4 text-amber-500 shrink-0" />
+                Értesítés a(z) {selectedClass.name} diákjainak (a fejlécben felugrik a meghívó)
               </label>
             )}
-          </div>
-          <SetupPanel value={setup} onChange={setSetup} initialGrade={gradeHint(setup.typeIds, selectedClass?.name)} />
-        </div>
-        <div className="flex justify-center gap-3">
-          <Button variant="ghost" onClick={onExit} className="h-12 rounded-xl font-bold">Mégse</Button>
-          <Button
-            onClick={handleCreate}
-            disabled={creating || setup.typeIds.length === 0}
-            className="h-12 px-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black"
-          >
-            {creating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Users className="w-4 h-4 mr-2" />}
-            Várószoba megnyitása
-          </Button>
-        </div>
-      </div>
+          </section>
+        }
+        actions={
+          <>
+            <Button variant="ghost" onClick={onExit} className="h-11 rounded-xl font-bold">Mégse</Button>
+            <Button
+              onClick={handleCreate}
+              disabled={creating || setup.typeIds.length === 0}
+              className="h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black"
+            >
+              {creating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Users className="w-4 h-4 mr-2" />}
+              Várószoba megnyitása
+            </Button>
+          </>
+        }
+      />
     );
   }
 
@@ -465,15 +469,19 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
 function SettingsEditor({ initial, onSave, onCancel }: { initial: SetupValue; onSave: (v: SetupValue) => void; onCancel: () => void }) {
   const [v, setV] = useState(initial);
   return (
-    <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-5">
-      <SetupPanel value={v} onChange={setV} initialGrade={gradeHint(v.typeIds)} />
-      <div className="flex justify-center gap-3">
-        <Button variant="ghost" onClick={onCancel} className="rounded-xl font-bold">Mégse</Button>
-        <Button onClick={() => onSave(v)} disabled={v.typeIds.length === 0} className="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black">
-          Mentés, vissza a várószobába
-        </Button>
-      </div>
-    </div>
+    <SetupPanel
+      value={v}
+      onChange={setV}
+      initialGrade={gradeHint(v.typeIds)}
+      actions={
+        <>
+          <Button variant="ghost" onClick={onCancel} className="h-11 rounded-xl font-bold">Mégse</Button>
+          <Button onClick={() => onSave(v)} disabled={v.typeIds.length === 0} className="h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black">
+            Mentés, vissza a várószobába
+          </Button>
+        </>
+      }
+    />
   );
 }
 

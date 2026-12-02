@@ -1,38 +1,76 @@
-import { Lock } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, Lock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { BADGES, earnedBadges, type Badge, type RoundSummary } from './engine/badges';
 
-/** Az összes kitűző: a megszerzettek színesen, a többi lakattal. */
-export function BadgeGrid({ summaries, loading }: { summaries: RoundSummary[]; loading?: boolean }) {
+const STRIP_OPEN_KEY = 'villamszamolas_badges_open';
+
+/** Összecsukható kitűzősáv a menühöz: csukva a megszerzett ikonok, nyitva a teljes (tömör) rács. */
+export function BadgeStrip({ summaries, loading }: { summaries: RoundSummary[]; loading?: boolean }) {
   const got = earnedBadges(summaries);
+  const [open, setOpen] = useState(() => {
+    try {
+      return localStorage.getItem(STRIP_OPEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    try {
+      localStorage.setItem(STRIP_OPEN_KEY, next ? '1' : '0');
+    } catch {
+      /* nincs tárhely */
+    }
+  };
+  const earned = BADGES.filter((b) => got.has(b.id));
+
   return (
-    <div>
-      <div className="flex items-baseline justify-between mb-3">
-        <h3 className="text-sm font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Kitűzőim</h3>
-        <span className="text-xs font-bold text-slate-400">{loading ? 'betöltés…' : `${got.size} / ${BADGES.length}`}</span>
-      </div>
-      <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-        {BADGES.map((b) => {
-          const on = got.has(b.id);
-          return (
-            <div
-              key={b.id}
-              title={b.desc}
-              className={cn(
-                'relative rounded-2xl border p-3 text-center',
-                on
-                  ? 'border-amber-200 bg-gradient-to-b from-amber-50 to-white dark:from-amber-950/30 dark:to-slate-900 dark:border-amber-900/60'
-                  : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40',
-              )}
-            >
-              <div className={cn('text-3xl leading-none', !on && 'grayscale opacity-30')}>{b.icon}</div>
-              <div className={cn('mt-1.5 text-[11px] font-black leading-tight', on ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400')}>{b.title}</div>
-              {!on && <Lock className="absolute top-2 right-2 w-3 h-3 text-slate-300" />}
-              <div className="mt-0.5 text-[10px] leading-tight text-slate-400 hidden sm:block">{b.desc}</div>
-            </div>
-          );
-        })}
-      </div>
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <button type="button" onClick={toggle} aria-expanded={open} className="w-full flex items-center gap-3 px-4 py-2.5 text-left">
+        <span className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">Kitűzőim</span>
+        <span className="flex-1 min-w-0 flex items-center gap-1 overflow-hidden text-xl leading-none">
+          {loading ? (
+            <span className="text-xs font-bold text-slate-400">betöltés…</span>
+          ) : earned.length === 0 ? (
+            <span className="text-xs font-semibold text-slate-400 truncate">Még nincs – játssz egy kört az elsőért!</span>
+          ) : (
+            earned.map((b) => (
+              <span key={b.id} title={b.title}>
+                {b.icon}
+              </span>
+            ))
+          )}
+        </span>
+        <span className="text-xs font-bold text-slate-400 shrink-0">
+          {got.size} / {BADGES.length}
+        </span>
+        <ChevronDown className={cn('w-4 h-4 text-slate-400 shrink-0 transition-transform', open && 'rotate-180')} />
+      </button>
+      {open && (
+        <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5 px-3 pb-3">
+          {BADGES.map((b) => {
+            const on = got.has(b.id);
+            return (
+              <div
+                key={b.id}
+                title={`${b.title} – ${b.desc}`}
+                className={cn(
+                  'relative rounded-xl border p-2 text-center',
+                  on
+                    ? 'border-amber-200 bg-gradient-to-b from-amber-50 to-white dark:from-amber-950/30 dark:to-slate-900 dark:border-amber-900/60'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40',
+                )}
+              >
+                <div className={cn('text-2xl leading-none', !on && 'grayscale opacity-30')}>{b.icon}</div>
+                <div className={cn('mt-1 text-[10px] font-black leading-tight', on ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400')}>{b.title}</div>
+                {!on && <Lock className="absolute top-1.5 right-1.5 w-2.5 h-2.5 text-slate-300" />}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

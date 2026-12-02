@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, KeyRound, Presentation, Swords, TrendingUp, User, Users, Zap } from 'lucide-react';
+import { ArrowLeft, CalendarDays, ChevronRight, KeyRound, Presentation, Swords, TrendingUp, User, Users, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
@@ -13,7 +13,8 @@ import { JoinView } from './JoinView';
 import { DuelView } from './DuelView';
 import { DailyView } from './DailyView';
 import { ProjectorView } from './ProjectorView';
-import { BadgeGrid } from './Badges';
+import { BadgeStrip } from './Badges';
+import { BADGES, earnedBadges } from './engine/badges';
 import { useBadgeTracker } from './useBadgeTracker';
 import { randomSeed } from './engine/rng';
 import { GRADES, defaultTypesForGrade } from './engine/generators';
@@ -159,6 +160,9 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
     [user, profile, adaptiveStart, record],
   );
 
+  const earnedCount = earnedBadges(summaries).size;
+  const menuBest = mode === 'menu' ? readBest(setup) : null;
+
   const headerSubtitle: Partial<Record<Mode, string>> = {
     menu: 'Pörgős fejszámolás az óra elejére – 1–8. osztály',
     'solo-setup': 'Válaszd ki a feladatokat és az időt',
@@ -171,10 +175,15 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
   return (
     <div className="w-full max-w-5xl mx-auto">
       {headerSubtitle[mode] && (
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white px-5 py-6 sm:px-8 sm:py-8 mb-6 shadow-xl shadow-orange-500/20">
+        <div
+          className={cn(
+            'relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white shadow-xl shadow-orange-500/20',
+            mode === 'menu' ? 'px-5 py-4 sm:px-6 sm:py-5 mb-5' : 'px-5 py-6 sm:px-8 sm:py-8 mb-6',
+          )}
+        >
           <Zap aria-hidden className="absolute -right-8 -bottom-10 w-56 h-56 text-white/15 rotate-12 pointer-events-none" />
           <Zap aria-hidden className="absolute right-40 -top-6 w-20 h-20 text-white/10 -rotate-12 pointer-events-none hidden sm:block" />
-          <div className="relative flex items-center gap-4">
+          <div className="relative flex flex-wrap items-center gap-x-4 gap-y-3">
             <button
               type="button"
               onClick={mode === 'menu' ? onBack : backToMenu}
@@ -183,103 +192,124 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <div className="min-w-0">
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-sm">⚡ Villámszámolás</h1>
+            <div className="min-w-0 flex-1">
+              <h1 className={cn('font-black tracking-tight drop-shadow-sm', mode === 'menu' ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl')}>⚡ Villámszámolás</h1>
               <p className="text-sm sm:text-base font-semibold text-white/90">{headerSubtitle[mode]}</p>
             </div>
+            {mode === 'menu' && (
+              <div className="flex flex-wrap gap-2 text-sm font-bold">
+                <span className="rounded-full bg-white/20 backdrop-blur px-3 py-1.5">
+                  🏅 {loaded ? `${earnedCount} / ${BADGES.length}` : '…'} kitűző
+                </span>
+                {menuBest !== null && (
+                  <span className="rounded-full bg-white/20 backdrop-blur px-3 py-1.5" title="Rekord a legutóbbi egyéni beállításodon">
+                    🏆 rekord: {menuBest}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}
 
       {mode === 'menu' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <MenuCard
-            icon={<User className="w-7 h-7" />}
-            tone="from-amber-400 to-orange-500"
-            title="Egyéni gyakorlás"
-            desc="Válaszd ki a feladatokat és az időt, majd döntsd meg a saját rekordodat!"
-            onClick={() => setMode('solo-setup')}
-          />
-          <MenuCard
-            icon={<TrendingUp className="w-7 h-7" />}
-            tone="from-sky-400 to-cyan-600"
-            title="Szintlépő"
-            desc="5 jó válasz egymás után: nehezebb feladatok. 2 rossz: könnyebbek. Meddig jutsz?"
-            onClick={() => setMode('adaptive-setup')}
-          />
-          <MenuCard
-            icon={<CalendarDays className="w-7 h-7" />}
-            tone="from-indigo-500 to-blue-600"
-            title="Napi kihívás"
-            desc="Ma mindenkinek ugyanaz a feladatsor – kerülj fel a napi ranglistára!"
-            onClick={() => setMode('daily')}
-          />
-          <MenuCard
-            icon={<Swords className="w-7 h-7" />}
-            tone="from-rose-500 to-orange-500"
-            title="Párbaj"
-            desc="Hívd ki egy barátodat: ugyanazok a feladatok, ki szerez több pontot?"
-            onClick={() => setMode('duel')}
-          />
-          <MenuCard
-            icon={<KeyRound className="w-7 h-7" />}
-            tone="from-violet-500 to-purple-600"
-            title="Csatlakozás kóddal"
-            desc="A tanárod vagy a kihívód 6 jegyű kódjával – bejelentkezés nélkül is."
-            onClick={() => setMode('join')}
-          />
-          {isTeacher && (
-            <MenuCard
-              icon={<Users className="w-7 h-7" />}
-              tone="from-emerald-500 to-teal-600"
-              title="Játék indítása az osztálynak"
-              desc="Óra eleji verseny, akár csapatokban: értesítés a diákoknak, a végén dobogó."
-              onClick={() => setMode('host')}
+        <div className="space-y-4">
+          {/* fő játékmódok */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <HeroCard
+              icon={<User className="w-6 h-6" />}
+              tone="from-amber-400 to-orange-500"
+              title="Egyéni gyakorlás"
+              desc={menuBest !== null ? `Döntsd meg a rekordodat: ${menuBest} pont!` : 'Válaszd ki a feladatokat és az időt – hajrá!'}
+              onClick={() => setMode('solo-setup')}
             />
-          )}
-          {isTeacher && (
-            <MenuCard
-              icon={<Presentation className="w-7 h-7" />}
-              tone="from-slate-600 to-slate-800"
-              title="Kivetítő mód"
-              desc="Diákgépek nélkül: a feladat a táblán, az osztály szóban válaszol, te léptetsz."
-              onClick={() => setMode('projector')}
+            <HeroCard
+              icon={<CalendarDays className="w-6 h-6" />}
+              tone="from-indigo-500 to-blue-600"
+              title="Napi kihívás"
+              desc="Ma mindenkinek ugyanaz a feladatsor – kerülj fel a ranglistára!"
+              onClick={() => setMode('daily')}
             />
-          )}
-          <div className="sm:col-span-2 lg:col-span-3 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
-            <BadgeGrid summaries={summaries} loading={!loaded} />
           </div>
-          <div className="sm:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {[
-              ['✍️', 'Írd be és Enter', 'Megjelenik a feladat, beírod a választ – és már jön is a következő.'],
-              ['⭐', '1 jó válasz = 1 pont', 'A rossz válasz nem ér pontot, de le sem von. Pörögj!'],
-              ['🏆', 'Legtöbb pont nyer', 'Holtversenynél a pontosabb, majd a gyorsabb játékos áll előrébb.'],
-            ].map(([icon, t, d]) => (
-              <div key={t} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 p-4">
-                <div className="text-2xl">{icon}</div>
-                <div className="font-black text-slate-800 dark:text-slate-100 mt-1">{t}</div>
-                <div className="text-sm text-slate-500 dark:text-slate-400">{d}</div>
+
+          {/* további módok */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <MenuCard
+              icon={<TrendingUp className="w-5 h-5" />}
+              tone="from-sky-400 to-cyan-600"
+              title="Szintlépő"
+              desc="5 jó egymás után: nehezebb. 2 rossz: könnyebb."
+              onClick={() => setMode('adaptive-setup')}
+            />
+            <MenuCard
+              icon={<Swords className="w-5 h-5" />}
+              tone="from-rose-500 to-orange-500"
+              title="Párbaj"
+              desc="Hívd ki egy barátodat ugyanazokkal a feladatokkal."
+              onClick={() => setMode('duel')}
+            />
+            <MenuCard
+              icon={<KeyRound className="w-5 h-5" />}
+              tone="from-violet-500 to-purple-600"
+              title="Csatlakozás kóddal"
+              desc="6 jegyű kóddal – bejelentkezés nélkül is."
+              onClick={() => setMode('join')}
+            />
+          </div>
+
+          {/* tanári eszközök */}
+          {isTeacher && (
+            <div className="rounded-3xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/15 p-3">
+              <h2 className="px-1 mb-2 text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Tanári eszközök</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <MenuCard
+                  icon={<Users className="w-5 h-5" />}
+                  tone="from-emerald-500 to-teal-600"
+                  title="Játék indítása az osztálynak"
+                  desc="Óra eleji verseny, akár csapatokban, dobogóval."
+                  onClick={() => setMode('host')}
+                />
+                <MenuCard
+                  icon={<Presentation className="w-5 h-5" />}
+                  tone="from-slate-600 to-slate-800"
+                  title="Kivetítő mód"
+                  desc="Feladat a táblán, szóbeli válasz, te léptetsz."
+                  onClick={() => setMode('projector')}
+                />
               </div>
-            ))}
-          </div>
+            </div>
+          )}
+
+          <BadgeStrip summaries={summaries} loading={!loaded} />
+
+          <details className="group rounded-2xl px-1 text-sm text-slate-500 dark:text-slate-400">
+            <summary className="cursor-pointer select-none font-bold hover:text-slate-700 dark:hover:text-slate-200 list-none flex items-center gap-1">
+              <ChevronRight className="w-4 h-4 transition-transform group-open:rotate-90" /> Hogyan működik?
+            </summary>
+            <ul className="mt-2 ml-5 space-y-1">
+              <li>✍️ <b>Írd be és Enter</b> – megjelenik a feladat, beírod a választ, és már jön is a következő.</li>
+              <li>⭐ <b>1 jó válasz = 1 pont</b> – a rossz válasz nem ér pontot, de le sem von.</li>
+              <li>🏆 <b>Legtöbb pont nyer</b> – holtversenynél a pontosabb, majd a gyorsabb áll előrébb.</li>
+            </ul>
+          </details>
         </div>
       )}
 
       {mode === 'solo-setup' && (
-        <div className="max-w-3xl mx-auto space-y-6">
-          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
-            <SetupPanel value={setup} onChange={updateSetup} initialGrade={gradeHint(setup.typeIds)} />
-          </div>
-          <div className="flex justify-center">
+        <SetupPanel
+          value={setup}
+          onChange={updateSetup}
+          initialGrade={gradeHint(setup.typeIds)}
+          actions={
             <Button
               onClick={() => startSolo()}
               disabled={setup.typeIds.length === 0}
-              className="h-14 px-10 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-lg font-black shadow-lg shadow-amber-500/30"
+              className="h-14 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-lg font-black shadow-lg shadow-amber-500/30"
             >
               <Zap className="w-5 h-5 mr-2" /> Indulás ({durationLabel(setup.durationSec)})
             </Button>
-          </div>
-        </div>
+          }
+        />
       )}
 
       {mode === 'adaptive-setup' && (
@@ -392,13 +422,34 @@ function MenuCard({ icon, tone, title, desc, onClick }: { icon: React.ReactNode;
     <button
       type="button"
       onClick={onClick}
-      className="group text-left rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:shadow-xl hover:-translate-y-0.5 transition-all"
+      className="group w-full text-left flex items-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-3 hover:shadow-lg hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-slate-700 transition-all"
     >
-      <div className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${tone} text-white flex items-center justify-center shadow-lg mb-4 group-hover:scale-105 transition-transform`}>
+      <div className={`h-10 w-10 shrink-0 rounded-xl bg-gradient-to-br ${tone} text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform`}>
         {icon}
       </div>
-      <h3 className="text-lg font-black text-slate-900 dark:text-white">{title}</h3>
-      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{desc}</p>
+      <div className="min-w-0">
+        <h3 className="font-black leading-tight text-slate-900 dark:text-white">{title}</h3>
+        <p className="text-xs sm:text-sm leading-snug text-slate-500 dark:text-slate-400">{desc}</p>
+      </div>
+    </button>
+  );
+}
+
+/** A két fő játékmód: színes, kiemelt kártya. */
+function HeroCard({ icon, tone, title, desc, onClick }: { icon: React.ReactNode; tone: string; title: string; desc: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group relative overflow-hidden w-full text-left flex items-center gap-4 rounded-3xl bg-gradient-to-br ${tone} text-white px-5 py-4 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all`}
+    >
+      <Zap aria-hidden className="absolute -right-4 -bottom-6 w-24 h-24 text-white/10 rotate-12 pointer-events-none" />
+      <div className="h-12 w-12 shrink-0 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">{icon}</div>
+      <div className="min-w-0 flex-1">
+        <h3 className="text-lg sm:text-xl font-black leading-tight">{title}</h3>
+        <p className="text-sm text-white/90 leading-snug">{desc}</p>
+      </div>
+      <ChevronRight className="w-6 h-6 shrink-0 opacity-80 group-hover:translate-x-1 transition-transform" />
     </button>
   );
 }

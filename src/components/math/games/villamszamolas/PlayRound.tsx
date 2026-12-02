@@ -75,7 +75,7 @@ export function PlayRound({
   badge,
 }: PlayRoundProps) {
   // A kérdéssor és a beállítások a kör teljes idejére rögzülnek (új körhöz a szülő új `key`-t ad).
-  const [config] = useState(() => ({ streakBonus, allowSkip, adaptive, durationSec }));
+  const [config] = useState(() => ({ streakBonus, allowSkip, adaptive, durationSec, typeIds }));
   const adaptiveRef = useRef<AdaptiveState | null>(config.adaptive ? initAdaptive(config.adaptive.startGrade) : null);
   const streamRef = useRef<() => Question>(
     createQuestionStream(adaptiveRef.current ? defaultTypesForGrade(adaptiveRef.current.level) : typeIds, seed),
@@ -140,17 +140,21 @@ export function PlayRound({
       ...computeStats(list, config.streakBonus),
       items: list,
       durationSec: config.durationSec,
-      typeIds: config.adaptive ? [...usedTypesRef.current] : typeIds,
+      typeIds: config.adaptive ? [...usedTypesRef.current] : config.typeIds,
     };
     if (adaptiveRef.current) result.maxLevel = adaptiveRef.current.maxLevel;
     callbacksRef.current.onFinish(result);
-  }, [config, typeIds]);
+  }, [config]);
 
   // játékidő + az „Ugrás” gomb megjelenése
   useEffect(() => {
     if (phase !== 'playing') return;
-    endAtRef.current = performance.now() + config.durationSec * 1000;
-    shownAtRef.current = performance.now();
+    // A lejárat csak egyszer, a játék indulásakor rögzül – egy újrafutó effekt
+    // (pl. a szülő újrarajzolása miatt) nem tolhatja ki az időt.
+    if (endAtRef.current === 0) {
+      endAtRef.current = performance.now() + config.durationSec * 1000;
+      shownAtRef.current = performance.now();
+    }
     inputRef.current?.focus();
     const id = window.setInterval(() => {
       const now = performance.now();

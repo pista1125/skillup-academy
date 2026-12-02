@@ -124,43 +124,52 @@ export function ProjectorView({ initialSetup, onExit }: ProjectorViewProps) {
 
   if (!running) {
     return (
-      <div className="max-w-3xl mx-auto space-y-6">
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-5">
-          <div className="flex items-start gap-3">
-            <Presentation className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
-            <p className="text-sm text-slate-600 dark:text-slate-300">
-              <b>Kivetítő mód:</b> diákgépek nélkül. A feladat nagyban látszik a táblán, az osztály fejben számol és szóban válaszol.
-              Billentyűk: <kbd>Szóköz</kbd> = válasz mutatása, <kbd>→</kbd> / <kbd>Enter</kbd> = következő, <kbd>←</kbd> = előző, <kbd>P</kbd> = szünet.
-            </p>
-          </div>
-          <section>
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Léptetés</h3>
-            <div className="flex flex-wrap gap-2">
-              {AUTO_OPTIONS.map((o) => (
-                <button
-                  key={o.sec}
-                  type="button"
-                  onClick={() => setAutoSec(o.sec)}
-                  className={cn(
-                    'h-11 px-4 rounded-xl border-2 text-sm font-black',
-                    autoSec === o.sec ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-slate-200 dark:border-slate-700 hover:border-emerald-300',
-                  )}
-                >
-                  {o.label}
-                </button>
-              ))}
+      <SetupPanel
+        value={setup}
+        onChange={setSetup}
+        initialGrade={gradeHint(setup.typeIds)}
+        hideRules
+        hideDuration
+        extra={
+          <>
+            <div className="flex items-start gap-3">
+              <Presentation className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                <b>Kivetítő mód:</b> diákgépek nélkül. A feladat nagyban látszik a táblán, az osztály fejben számol és szóban válaszol.
+                Billentyűk: <kbd>Szóköz</kbd> = válasz mutatása, <kbd>→</kbd> / <kbd>Enter</kbd> = következő, <kbd>←</kbd> = előző, <kbd>P</kbd> = szünet.
+              </p>
             </div>
-            {autoSec > 0 && <p className="mt-2 text-xs text-slate-500">{autoSec} mp gondolkodási idő, utána 2 mp-ig látszik a válasz, majd jön a következő.</p>}
-          </section>
-          <SetupPanel value={setup} onChange={setSetup} initialGrade={gradeHint(setup.typeIds)} hideRules hideDuration />
-        </div>
-        <div className="flex justify-center gap-3">
-          <Button variant="ghost" onClick={onExit} className="h-12 rounded-xl font-bold">Vissza</Button>
-          <Button onClick={start} disabled={setup.typeIds.length === 0} className="h-12 px-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">
-            <Play className="w-4 h-4 mr-2" /> Kivetítés indítása
-          </Button>
-        </div>
-      </div>
+            <section>
+              <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Léptetés</h3>
+              <div className="flex flex-wrap gap-1 rounded-2xl bg-slate-100 dark:bg-slate-800/70 p-1 w-fit max-w-full">
+                {AUTO_OPTIONS.map((o) => (
+                  <button
+                    key={o.sec}
+                    type="button"
+                    onClick={() => setAutoSec(o.sec)}
+                    aria-pressed={autoSec === o.sec}
+                    className={cn(
+                      'h-9 px-3.5 rounded-xl text-sm font-black transition-all',
+                      autoSec === o.sec ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/30' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700',
+                    )}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+              {autoSec > 0 && <p className="mt-2 text-xs text-slate-500">{autoSec} mp gondolkodási idő, utána 2 mp-ig látszik a válasz, majd jön a következő.</p>}
+            </section>
+          </>
+        }
+        actions={
+          <>
+            <Button variant="ghost" onClick={onExit} className="h-11 rounded-xl font-bold">Vissza</Button>
+            <Button onClick={start} disabled={setup.typeIds.length === 0} className="h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">
+              <Play className="w-4 h-4 mr-2" /> Kivetítés indítása
+            </Button>
+          </>
+        }
+      />
     );
   }
 
