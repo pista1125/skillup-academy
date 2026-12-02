@@ -1232,7 +1232,7 @@ export default function ProfilePage() {
                 <div className="space-y-6 animate-in fade-in duration-300">
                   
                   {/* Tab Top Title & Instructions */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200/70 dark:border-slate-800">
+                  <div className="flex flex-col gap-4 pb-5 border-b border-slate-200/70 dark:border-slate-800">
                     <div>
                       <h3 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white tracking-tight mb-1 flex items-center gap-2.5">
                         <GraduationCap className="w-7 h-7 text-rose-500" />
@@ -1245,7 +1245,7 @@ export default function ProfilePage() {
 
                     {/* Mode Toggle Switcher */}
                     {selectedClass && (
-                      <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 self-start md:self-auto shrink-0 shadow-2xs">
+                      <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-950 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 self-start max-w-full shadow-2xs">
                         <button
                           type="button"
                           onClick={() => setClassViewMode('roster')}
