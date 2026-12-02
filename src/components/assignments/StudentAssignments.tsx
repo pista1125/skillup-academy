@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { subscribeUserProgress, type QuizProgressRecord } from '@/services/quizProgressService';
 import { useAdmissionProgress } from '@/components/math/admission/progress/admissionProgress';
 import { useExamAttempts } from '@/components/math/admission/archive/examResults';
+import { markDone, markSeen } from './assignmentAlerts';
 import { assignmentStatus, isOverdue, itemLink, itemRequirement, itemStatus, subscribeStudentAssignments, type Assignment, type StudentResults } from './assignmentService';
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'short' });
@@ -33,6 +34,13 @@ export default function StudentAssignments() {
 
   const results: StudentResults = useMemo(() => ({ quizProgress: progress, admission: quizzes, attempts }), [progress, quizzes, attempts]);
   const withStatus = (list ?? []).map((a) => ({ a, st: assignmentStatus(a, results) }));
+
+  // A menü jelvényéhez: amit itt látott, az már nem „új”, és feljegyezzük, mi teljesült.
+  useEffect(() => {
+    if (!list) return;
+    markSeen(list.map((a) => a.id));
+    markDone(Object.fromEntries(list.map((a) => [a.id, a.items.flatMap((it, i) => (itemStatus(it, results).state === 'done' ? [i] : []))])));
+  }, [list, results]);
   const open = withStatus.filter((x) => x.st.state !== 'done');
   const done = withStatus.filter((x) => x.st.state === 'done');
 

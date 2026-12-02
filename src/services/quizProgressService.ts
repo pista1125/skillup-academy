@@ -1,5 +1,6 @@
 import { db } from '@/lib/firebase';
 import { getCurrentLessonKey } from '@/lib/currentLesson';
+import { emitResultSaved } from '@/lib/resultEvents';
 import {
   collection,
   doc,
@@ -119,6 +120,11 @@ export async function saveQuizProgress(params: SaveQuizProgressParams): Promise<
     const now = new Date().toISOString();
     const rawPct = params.percentage !== undefined ? params.percentage : (params.score !== undefined ? params.score : 100);
     const currentPercentage = Math.round(rawPct);
+    {
+      // Kiosztott feladatok: az aktuális lecke eredményéről értesítjük a feladat-értesítőt.
+      const lk = getCurrentLessonKey();
+      if (lk) emitResultSaved({ kind: 'lesson', lessonKey: lk, pct: currentPercentage });
+    }
     const displayTitle = params.topicTitle || params.title || topicId;
 
     const safeScorePoints = typeof params.scorePoints === 'number' ? params.scorePoints : 0;

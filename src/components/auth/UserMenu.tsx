@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { db } from '@/lib/firebase';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
+import { useAssignmentAlerts } from '@/components/assignments/assignmentAlerts';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import {
@@ -14,7 +15,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { AuthModal } from './AuthModal';
-import { LogOut, Settings, LogIn, UserCircle, Target, Shield, CreditCard } from 'lucide-react';
+import { LogOut, Settings, LogIn, UserCircle, Target, Shield, CreditCard, ClipboardList } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { subscribePendingTeacherRequests } from '@/services/teacherRequestService';
 
@@ -24,6 +25,7 @@ export function UserMenu() {
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
     const [notificationCount, setNotificationCount] = useState(0);
     const [pendingTeacherCount, setPendingTeacherCount] = useState(0);
+    const { count: assignmentAlertCount, openCount: openAssignments } = useAssignmentAlerts();
 
     // Student feedback notifications
     useEffect(() => {
@@ -69,7 +71,7 @@ export function UserMenu() {
         : user?.email?.substring(0, 2).toUpperCase() || '??';
 
     const displayAvatar = profile?.avatar_url || user?.photoURL || undefined;
-    const totalAlertCount = notificationCount + pendingTeacherCount;
+    const totalAlertCount = notificationCount + pendingTeacherCount + assignmentAlertCount;
 
     return (
         <>
@@ -154,6 +156,24 @@ export function UserMenu() {
                             </>
                         )}
                         
+                        {openAssignments > 0 && (
+                            <>
+                                <DropdownMenuItem 
+                                    className="rounded-xl p-3 focus:bg-indigo-50 dark:focus:bg-indigo-950/20 cursor-pointer group transition-all"
+                                    onSelect={() => navigate('/profil?tab=feladatok')}
+                                >
+                                    <ClipboardList className={"w-4 h-4 mr-3 text-indigo-500" + (assignmentAlertCount > 0 ? " animate-pulse" : "")} />
+                                    <div className="flex flex-col">
+                                        <span className="font-bold text-sm text-indigo-600">Feladataim</span>
+                                        <span className="text-[10px] text-slate-400">
+                                            {openAssignments} teljesítésre vár{assignmentAlertCount > 0 ? ` • ${assignmentAlertCount} új vagy hamarosan lejár` : ''}
+                                        </span>
+                                    </div>
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator className="bg-slate-100 dark:bg-slate-800 mx-1" />
+                            </>
+                        )}
+
                         {notificationCount > 0 && (
                             <>
                                 <DropdownMenuItem 

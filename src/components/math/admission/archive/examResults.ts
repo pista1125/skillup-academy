@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { collection, doc, getDocs, query, setDoc, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
+import { emitResultSaved } from '@/lib/resultEvents';
 
 /**
  * A felvételi feladatsorok próbaírásainak eredményei.
@@ -108,6 +109,7 @@ export function useExamAttempts() {
       const next = [...readLocal().filter((x) => x.id !== a.id), a].sort(byTime);
       writeLocal(next);
       setAttempts(next);
+      emitResultSaved({ kind: 'exam', examKey: a.examKey, total: a.total });
       if (user) {
         try {
           await pushRemote(user.uid, profile?.full_name ?? user.displayName ?? '', a);

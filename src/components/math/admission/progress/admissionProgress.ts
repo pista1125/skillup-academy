@@ -4,6 +4,7 @@ import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import type { ExamType } from '../types';
 import type { ExamAttempt } from '../archive/examResults';
+import { emitResultSaved } from '@/lib/resultEvents';
 
 /**
  * A felvételi felkészítő gyakorló kvízeinek eredményei.
@@ -205,6 +206,7 @@ export function useAdmissionProgress() {
       const next = { ...all, [key]: rec };
       writeLocal(next);
       setQuizzes(next);
+      emitResultSaved({ kind: 'admission-quiz', key, pct });
       if (user) {
         setDoc(doc(db, COLLECTION, user.uid), { userId: user.uid, studentName: name, updatedAt: now, quizzes: { [key]: rec } }, { merge: true }).catch((err) =>
           console.warn('Felvételi eredmény mentése a felhőbe sikertelen (helyben megvan):', err),
