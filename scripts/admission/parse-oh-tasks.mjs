@@ -26,6 +26,7 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&g
 // Kézzel ellenőrzött kivételek (az elemző itt téved; a PDF alapján javítva).
 const OVERRIDES = {
   M4_2021_1: [5, 4, 6, 5, 6, 5, 6, 4, 5, 4], // 9. c) címkéje nem a bal oszlopban van (2 pont)
+  M4_2026_2: [4, 6, 5, 6, 4, 5, 4, 6, 5, 5], // 7. a–d) mind 1 pont; egy szövegközi „1 pont” megtévesztette
 };
 
 const DATE_RX = /(20\d\d)\.\s+(január|február|március|április|május|június|július|augusztus|szeptember|október|november|december)\s+(\d{1,2})\./;
