@@ -1,4 +1,5 @@
 import { AdmissionTopic } from '../../types';
+import { tortekSubtopic } from './04-tortek';
 import { quizTortekEasy, quizTortekMedium, quizTortekHard } from './legacyQuizzes';
 
 export const szamelmeletTopic: AdmissionTopic = {
@@ -7,34 +8,7 @@ export const szamelmeletTopic: AdmissionTopic = {
   icon: "🍕",
   color: "from-blue-500 to-blue-600",
   subtopics: [
-    {
-      id: "a-num-tortek",
-      title: "Műveletek törtekkel",
-      level: 0,
-      requirements9th: "Végezzen közönséges törtekkel összeadást, kivonást (közös nevező), szorzást és osztást szabályosan.",
-      requirements6th: "Tudjon törteket összeadni, kivonni, tizedes törtekkel alapműveleteket végezni.",
-      requirements8th: "Értse a tört részeit és tudjon egyszerű törtekkel számolni.",
-      lesson9th: `### Műveletek törtekkel\n\n- **Összeadás/Kivonás:** Közös nevezőre kell hozni a törteket!\n  $$\\frac{a}{b} \\pm \\frac{c}{d} = \\frac{a \\cdot d \\pm c \\cdot b}{b \\cdot d}$$\n- **Szorzás:** Számlálót a számlálóval, nevezőt a nevezővel szorozzuk: $\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{a \\cdot c}{b \\cdot d}$.\n- **Osztás:** Az osztót a reciprokával szorozzuk: $\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\cdot \\frac{d}{c}$.`,
-      lesson6th: `### Törtek összeadása, kivonása\n\nKözös nevezőre hozással: $\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.`,
-      lesson8th: `### Törtek alapjai\n\nA nevező megmutatja, hány egyenlő részre vágtuk az egészet, a számláló pedig, hogy hány részt vettünk belőle.`,
-      quizEasy: quizTortekEasy,
-      quizMedium: quizTortekMedium,
-      quizHard: quizTortekHard
-    },
-    {
-      id: "a-num-tizedestortek",
-      title: "A tizedes törtek fajtái (véges, végtelen, végtelen szakaszos)",
-      level: 1,
-      requirements9th: "Csoportosítsa a tizedes törteket fajtájuk szerint. Tudja átírni a közönséges törtet tizedes törtté és fordítva.",
-      requirements6th: "Ismerje a véges tizedes törtek fogalmát és végrehajtását.",
-      requirements8th: "Értse az egyszerű tizedes tört formátumot (pl. 0.5, 0.25).",
-      lesson9th: `### Tizedes törtek típusai\n\n- **Véges tizedes tört:** A tizedes jegyek száma véges (pl. $0,25 = 1/4$). Akkor keletkezik, ha a legegyszerűbb alakban lévő tört nevezőjének prímtényezős felbontásában csak a 2 és az 5 szerepel.\n- **Végtelen szakaszos tizedes tört:** A tizedes jegyek végtelenül ismétlődnek egy szakaszon (pl. $0,333\\dots = 0,\\dot{3} = 1/3$).\n- **Végtelen nem szakaszos:** Irracionális számok (pl. $\\pi, \\sqrt{2}$).`,
-      lesson6th: `### Tizedes törtek tizedesjegyei\n\nTizedes tört közönséges törtté alakítása helyiérték alapján: $0,4 = 4/10 = 2/5$.`,
-      lesson8th: `### Mi az a tizedes tört?\n\nA tizedes tört a tizes számrendszerben ábrázolja a törtrészt. Pl. $0,5 = \\text{öt tized} = 1/2$.`,
-      quizEasy: quizTortekEasy,
-      quizMedium: quizTortekMedium,
-      quizHard: quizTortekHard
-    },
+    tortekSubtopic, // 2.4 – átdolgozva (a régi „Tizedes törtek fajtái” is ide olvadt)
     {
       id: "a-num-kerekites",
       title: "A kerekítés szabályainak alkalmazása",
