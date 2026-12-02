@@ -1,4 +1,5 @@
 import { AdmissionTopic } from '../../types';
+import { kerekitesSubtopic } from './02-kerekites';
 import { tortekSubtopic } from './04-tortek';
 import { quizTortekEasy, quizTortekMedium, quizTortekHard } from './legacyQuizzes';
 
@@ -8,21 +9,8 @@ export const szamelmeletTopic: AdmissionTopic = {
   icon: "🍕",
   color: "from-blue-500 to-blue-600",
   subtopics: [
+    kerekitesSubtopic, // 2.2 – átdolgozva
     tortekSubtopic, // 2.4 – átdolgozva (a régi „Tizedes törtek fajtái” is ide olvadt)
-    {
-      id: "a-num-kerekites",
-      title: "A kerekítés szabályainak alkalmazása",
-      level: 1,
-      requirements9th: "Alkalmazza magabiztosan a kerekítés szabályait tizedes törtekre és nagy számokra is.",
-      requirements6th: "Kerekítsen tizedes törteket tizedre, századra.",
-      requirements8th: "Kerekítsen egész számokat a megadott helyiértékre.",
-      lesson9th: `### A kerekítés szabályai\n\nHa a kerekítendő helyiérték után álló számjegy:\n- $0, 1, 2, 3, 4$: lefelé kerekítünk (a jegy változatlan marad, utána 0-k állnak).\n- $5, 6, 7, 8, 9$: felfelé kerekítünk (a jegyet 1-gyel növeljük).\n\nPl. $23,546$ kerekítése századokra: $23,55$ (mivel a századok utáni jegy a 6).`,
-      lesson6th: `### Kerekítés tizedekre\n\nPl. $3,45$ kerekítése tizedekre $3,5$ (mert a tizedek után az 5-ös áll).`,
-      lesson8th: `### Kerekítés tizesekre, százasokra\n\nPl. 143 kerekítése tizesekre: 140. Kerekítése százasokra: 100.`,
-      quizEasy: quizTortekEasy,
-      quizMedium: quizTortekMedium,
-      quizHard: quizTortekHard
-    },
     {
       id: "a-num-hatvanyok",
       title: "Pozitív egész kitevőjű hatványok ismerete és műveletei",

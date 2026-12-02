@@ -7,9 +7,9 @@ számjegyes feltételek, a 4. osztályosoknál az 1–2. feladat (számok, helyi
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
 | 2.1 | `01-szamok-helyiertek/` | Számok és helyi érték (számképzés, számjegyes feltételek, számszomszédok) | ✓ | ✓ | ✓ | `a-num-helyiertek` | tervezett |
-| 2.2 | `02-kerekites/` | Kerekítés és becslés | ✓ | ✓ | ✓ | `a-num-kerekites` | régi |
+| 2.2 | `02-kerekites/` | Kerekítés és becslés | ✓ | ✓ | ✓ | `a-num-kerekites` | kész |
 | 2.3 | `03-muveletek/` | Műveletek, műveleti sorrend, egész számok | ✓ | ✓ | ✓ | `a-num-muveletek` | tervezett |
-| 2.4 | `04-tortek/` | Törtek és tizedes törtek | ✓ | ✓ | ✓ | `a-num-tortek` | pilot – készül |
+| 2.4 | `04-tortek/` | Törtek és tizedes törtek | ✓ | ✓ | ✓ | `a-num-tortek` | kész |
 | 2.5 | `05-oszthatosag/` | Osztó, többszörös, oszthatósági szabályok | ✓ | ✓ | ✓ | `a-num-oszthatosag` | régi |
 | 2.6 | `06-primek-lnko-lkkt/` | Prímszámok, prímtényezős felbontás, LNKO, LKKT | – | ✓ | ✓ | `a-num-lnko-lkkt` | régi |
 | 2.7 | `07-hatvanyok/` | Hatványok | – | ✓ | ✓ | `a-num-hatvanyok` | régi |
