@@ -602,7 +602,8 @@ function AssignmentEditor({
               });
             } catch (e) {
               console.warn(e);
-              toast.error('A kiosztás nem sikerült.');
+              const denied = (e as { code?: string })?.code === 'permission-denied';
+              toast.error(denied ? 'A kiosztás nem sikerült: a fiókodhoz nincs jóváhagyott tanári jogosultság.' : 'A kiosztás nem sikerült. Próbáld újra!');
             } finally {
               setSaving(false);
             }

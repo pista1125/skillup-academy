@@ -163,14 +163,14 @@ service cloud.firestore {
     match /assignments/{id} {
       allow read: if isAdmin() || (signedIn()
         && (resource.data.teacherId == request.auth.uid || request.auth.uid in resource.data.studentIds));
-      allow create: if isApprovedTeacher()
+      allow create: if (isApprovedTeacher() || isAdmin())
         && request.resource.data.teacherId == request.auth.uid
         && request.resource.data.studentIds is list
         && request.resource.data.studentIds.size() <= 200
         && request.resource.data.items is list
         && request.resource.data.items.size() >= 1
         && request.resource.data.items.size() <= 20;
-      allow update: if isApprovedTeacher()
+      allow update: if (isApprovedTeacher() || isAdmin())
         && resource.data.teacherId == request.auth.uid
         && request.resource.data.teacherId == request.auth.uid;
       allow delete: if isAdmin() || (signedIn() && resource.data.teacherId == request.auth.uid);
@@ -179,7 +179,7 @@ service cloud.firestore {
     // A tanár saját feladatsablonjai (elmentett feladatlisták).
     match /assignment_templates/{id} {
       allow read, delete: if signedIn() && resource.data.teacherId == request.auth.uid;
-      allow create: if isApprovedTeacher()
+      allow create: if (isApprovedTeacher() || isAdmin())
         && request.resource.data.teacherId == request.auth.uid
         && request.resource.data.items is list
         && request.resource.data.items.size() <= 20;
