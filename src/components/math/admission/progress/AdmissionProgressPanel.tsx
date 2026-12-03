@@ -152,10 +152,10 @@ export function AdmissionProgressPanel({
                   <span className={cn('text-[11px] font-black px-2 py-0.5 rounded-full', tone(avg))}>{avg !== undefined ? `${avg}%` : '–'}</span>
                 </summary>
                 <div className="px-3 pb-3 space-y-1">
-                  {rows.map(({ s, best }, i) => (
+                  {rows.map(({ s, best }) => (
                     <div key={s.id} className="flex items-center gap-2 text-xs">
                       <span className="flex-1 min-w-0 truncate text-slate-600 dark:text-slate-300">
-                        {n}.{i + 1} {s.shortTitle ?? s.title}
+                        {n}.{t.subtopics.indexOf(s) + 1} {s.shortTitle ?? s.title}
                       </span>
                       {best.map((b, li) => (
                         <span key={li} className={cn('w-12 text-center rounded-md py-0.5 font-bold', tone(b))}>

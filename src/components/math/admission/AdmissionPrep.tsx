@@ -288,7 +288,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               {/* Subtopics List */}
               {isTopicActive && showFull && (
                 <div className="pl-2 pr-1 py-1 border-l-2 border-purple-500/30 space-y-1 ml-3 mt-1">
-                  {visibleSubtopics(topic).map((subtopic, subIdx) => {
+                  {visibleSubtopics(topic).map((subtopic) => {
                     const isSubtopicActive = activeSubtopic.id === subtopic.id;
                     const topicNo = topic.title.match(/^(\d+)\./)?.[1];
                     const isQuizDone = ([1, 2, 3] as const).some((lv) => (quizProgress[quizKey(subtopic.id, examType, lv)]?.best ?? 0) >= 80);
@@ -309,7 +309,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                         )}
                       >
                         <span className="line-clamp-2 mr-2" title={subtopic.title}>
-                          {topicNo && <span className="opacity-60 mr-1 tabular-nums">{topicNo}.{subIdx + 1}</span>}
+                          {topicNo && <span className="opacity-60 mr-1 tabular-nums">{topicNo}.{topic.subtopics.indexOf(subtopic) + 1}</span>}
                           {subtopic.shortTitle ?? subtopic.title}
                         </span>
                         {subtopic.comingSoon && (
@@ -589,7 +589,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
             examType={examType}
             number={(() => {
               const topicNo = activeTopic.title.match(/^(\d+)\./)?.[1];
-              const idx = visibleSubtopics(activeTopic).findIndex((s) => s.id === activeSubtopic.id);
+              const idx = activeTopic.subtopics.findIndex((s) => s.id === activeSubtopic.id);
               return topicNo && idx >= 0 ? `${topicNo}.${idx + 1}` : undefined;
             })()}
           />

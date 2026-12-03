@@ -1,0 +1,28 @@
+# 4. Algebra és szöveges feladatok
+
+Szintek: **4.** = 8 évfolyamos gimnáziumba (`8-osztaly`), **6.** = 6 évfolyamos gimnáziumba (`6-osztaly`), **8.** = 9. évfolyamra (`9-osztaly`).
+A felvételin (lásd `mock/BLUEPRINT.md`): a 8. osztályosoknál a 10. feladat, egyenlettel megoldható szöveges feladat
+(a legnehezebb, 7 pont); a 6. osztályosoknál a törtrészes szöveges feladat és a pénzváltás; a 4. osztályosoknál a szöveges
+feladat (pénz, vásárlás, életkor) és az „alakzatok értéke” rejtvény.
+
+| # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
+|---|-------|--------|----|----|----|----|---------|
+| 4.1 | `01-hianyzo-szam/` | Hiányzó szám, nyitott mondatok, alakzatok értéke | ✓ | ✓ | – | `a-alg-hianyzo-szam` | hamarosan |
+| 4.2 | `02-kifejezesek/` | Betűs kifejezések, helyettesítési érték, összevonás | – | ✓ | ✓ | `a-alg-kifejezesek` | hamarosan |
+| 4.3 | `03-zarojel-kiemeles/` | Zárójelfelbontás és kiemelés | – | – | ✓ | `a-alg-zarojel` | hamarosan |
+| 4.4 | `04-egyenletek/` | Elsőfokú egyenletek | – | ✓ | ✓ | `a-alg-egyenletek` | hamarosan |
+| 4.5 | `05-egyenlotlensegek/` | Egyenlőtlenségek | – | – | ✓ | `a-alg-egyenlotlensegek` | hamarosan |
+| 4.6 | `06-kovetkeztetes/` | Szöveges feladatok következtetéssel: pénz, vásárlás, életkor | ✓ | ✓ | ✓ | `a-alg-kovetkeztetes` | hamarosan |
+| 4.7 | `07-szoveges-egyenlettel/` | Szöveges feladatok egyenlettel | – | ✓ | ✓ | `a-alg-szoveges` | hamarosan |
+| 4.8 | `08-mozgasos-feladatok/` | Mozgásos feladatok (út, idő, sebesség) | – | ✓ | ✓ | `a-alg-mozgas` | hamarosan |
+
+A „hamarosan” altémák a menüben „Hamarosan” címkével látszanak (`comingSoonSubtopic`), a tartalom helyén előzetes kártya áll.
+A régi, kezdetleges markdown-leckék 2026-12-03-án törölve; a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+
+## Határok
+
+- Az 1.6 „Szöveges feladatok stratégiái” a módszereket tanítja (visszafelé következtetés, szakaszos ábra, próbálgatás);
+  a 4.6 és a 4.7 a feladattípusokat, rájuk hivatkozva.
+- A törtrész kiszámítása a 2.6-é, a 4.7 csak egyenletben használja. Az arányosság és a százalék az 5. témakörbe tartozik.
+- A felhasználó döntése (2026-12-03): az egyenlőtlenségek (4.5) és a mozgásos feladatok (4.8) külön altémák.
+- A régi azonosítók megmaradnak: `a-alg-kifejezesek`, `a-alg-zarojel`, `a-alg-egyenletek`, `a-alg-szoveges`.
