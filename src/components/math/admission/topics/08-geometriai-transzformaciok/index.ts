@@ -1,25 +1,25 @@
 import { AdmissionTopic } from '../../types';
-import { quizTranszformacioEasy, quizTranszformacioMedium, quizTranszformacioHard } from './legacyQuizzes';
+import { tengelyesSubtopic } from './01-tengelyes-tukrozes';
+import { eltolasSubtopic } from './02-eltolas';
+import { kozeppontosSubtopic } from './03-kozeppontos-tukrozes';
+import { forgatasSubtopic } from './04-forgatas';
+import { egybevagosagSubtopic } from './05-egybevagosag-nagyitas';
+import { koordinataTranszfSubtopic } from './06-koordinata-rendszerben';
 
+// A régi kvízkérdések (legacyQuizzes.ts) forrásanyagként maradnak, a menü már nem használja őket.
+
+/** 8. Geometriai transzformációk – a tartalmi térkép: README.md */
 export const transzformacioTopic: AdmissionTopic = {
-  id: "a-transzformaciok",
-  title: "8. Geometriai transzformációk",
-  icon: "🔄",
-  color: "from-cyan-500 to-cyan-600",
+  id: 'a-transzformaciok',
+  title: '8. Geometriai transzformációk',
+  icon: '🔄',
+  color: 'from-cyan-500 to-cyan-600',
   subtopics: [
-    {
-      id: "a-trans-egybevagóság",
-      title: "Egybevágósági transzformációk (tengelyes és középpontos tükrözés, eltolás, forgatás)",
-      level: 0,
-      requirements9th: "Alkalmazza magabiztosan a geometriai transzformációkat pontokra, szakaszokra és alakzatokra.",
-      requirements6th: "Ismerje a tengelyes és középpontos tükrözést.",
-      requirements8th: "Tudjon pontokat és alakzatokat tükrözni és eltolni.",
-      lesson9th: `### Egybevágósági transzformációk\n\n- **Tengelyes tükrözés:** Távolságtartó, szögtartó, de **megváltoztatja a körüljárási irányt**.\n- **Középpontos tükrözés:** Távolságtartó, szögtartó, megtartja a körüljárási irányt ($180^\\circ$-os forgatás).\n- **Eltolás:** Meghatározza egy vektor (irány és távolság).\n- **Forgatás:** Meghatározza a forgatási középpont, szög és irány.`,
-      lesson6th: `### Tükrözések\n\nTengelyes tükrözésnél a tükörtengelyre merőlegesen mérik fel a távolságot a túloldalra.`,
-      lesson8th: `### Transzformációk tulajdonságai\n\nAz egybevágó alakzatok megfelelő oldalai és szögei egyenlőek.`,
-      quizEasy: quizTranszformacioEasy,
-      quizMedium: quizTranszformacioMedium,
-      quizHard: quizTranszformacioHard
-    }
-  ]
+    tengelyesSubtopic, // 8.1
+    eltolasSubtopic, // 8.2
+    kozeppontosSubtopic, // 8.3
+    forgatasSubtopic, // 8.4
+    egybevagosagSubtopic, // 8.5
+    koordinataTranszfSubtopic, // 8.6
+  ],
 };
