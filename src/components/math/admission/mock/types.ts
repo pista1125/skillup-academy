@@ -78,7 +78,7 @@ export const TOPIC_NAMES: Record<number, string> = {
   2: 'Törtek és tizedes törtek',
   3: 'Számelmélet és számok',
   4: 'Algebra, szöveges feladatok',
-  5: 'Százalékszámítás, arányosság',
+  5: 'Arányosság és százalékszámítás',
   6: 'Függvények, koordináta-rendszer',
   7: 'Geometriai alakzatok',
   8: 'Geometriai transzformációk',
