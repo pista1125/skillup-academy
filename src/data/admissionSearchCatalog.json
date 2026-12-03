@@ -92,7 +92,7 @@
     "id": "a-frac-bovites",
     "number": "2.2",
     "title": "Törtek bővítése és egyszerűsítése",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -103,7 +103,7 @@
     "id": "a-frac-osszehasonlitas",
     "number": "2.3",
     "title": "Törtek összehasonlítása és sorba rendezése",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -114,7 +114,7 @@
     "id": "a-num-tortek",
     "number": "2.4",
     "title": "Törtek összeadása és kivonása",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -125,7 +125,7 @@
     "id": "a-frac-szorzas",
     "number": "2.5",
     "title": "Törtek szorzása és osztása",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -135,7 +135,7 @@
     "id": "a-frac-tortresz",
     "number": "2.6",
     "title": "Törtrész és visszakövetkeztetés az egészre",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -146,7 +146,7 @@
     "id": "a-frac-tizedes",
     "number": "2.7",
     "title": "Tizedes törtek",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -156,7 +156,7 @@
     "id": "a-frac-atvaltas",
     "number": "2.8",
     "title": "Átváltás, véges és szakaszos tizedes törtek",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -166,7 +166,7 @@
     "id": "a-frac-osszetett",
     "number": "2.9",
     "title": "Negatív törtek, összetett kifejezések",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]

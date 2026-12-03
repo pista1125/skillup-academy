@@ -15,8 +15,11 @@ describe('felvételi altéma-index', () => {
   });
   it('a Hamarosan altéma nem érhető el, a kiosztás jelzi', () => {
     expect(subtopicAvailable('a-frac-ertelmezes')).toBe(true);
-    expect(subtopicAvailable('a-num-tortek')).toBe(false);
-    const item = { kind: 'admission-quiz', examType: '9-osztaly', subtopicId: 'a-num-tortek', level: 2, title: 'x' } as const;
+    expect(subtopicAvailable('a-num-tortek')).toBe(true);
+    const soonId = allSubtopicInfos().find((i) => i.sub.comingSoon)?.sub.id;
+    expect(soonId).toBeDefined();
+    expect(subtopicAvailable(soonId!)).toBe(false);
+    const item = { kind: 'admission-quiz', examType: '9-osztaly', subtopicId: soonId!, level: 2, title: 'x' } as const;
     expect(itemUnavailable(item)).toBe(true);
     expect(itemUnavailable({ ...item, subtopicId: 'a-frac-ertelmezes' })).toBe(false);
   });
