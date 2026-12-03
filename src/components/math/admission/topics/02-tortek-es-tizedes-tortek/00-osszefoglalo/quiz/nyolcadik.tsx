@@ -1,5 +1,5 @@
 import type { PracticeQuizSet } from '../../../../types';
-import { AreaModel, FractionBars, bar } from '../figures';
+import { AreaModel, FractionBars, bar } from '../../figures';
 
 /**
  * 2.4 Törtek és tizedes törtek – gyakorló kvíz a 8. osztályosoknak (9. évfolyamos felvételi, '9-osztaly').

@@ -1,5 +1,5 @@
 import type { PracticeQuizSet } from '../../../../types';
-import { ChocolateBar, ClockQuarters, FractionBars, FractionPies, bar } from '../figures';
+import { ChocolateBar, ClockQuarters, FractionBars, FractionPies, bar } from '../../figures';
 
 /**
  * 2.4 Törtek és tizedes törtek – gyakorló kvíz a 4. osztályosoknak (8 évfolyamos gimnáziumi felvételi, '8-osztaly').

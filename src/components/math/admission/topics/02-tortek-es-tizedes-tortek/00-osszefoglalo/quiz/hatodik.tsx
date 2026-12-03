@@ -1,5 +1,5 @@
 import type { PracticeQuizSet } from '../../../../types';
-import { DecimalPlaceTable, FractionBars, FractionNumberLine, FractionPies, bar } from '../figures';
+import { DecimalPlaceTable, FractionBars, FractionNumberLine, FractionPies, bar } from '../../figures';
 
 /**
  * 2.4 Törtek és tizedes törtek – gyakorló kvíz a 6. osztályosoknak (6 évfolyamos gimnáziumi felvételi, '6-osztaly').

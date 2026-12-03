@@ -1,5 +1,5 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { AreaModel, ClockQuarters, DecimalPlaceTable, FractionBars, FractionNumberLine, FractionPies, bar } from './figures';
+import { AreaModel, ClockQuarters, DecimalPlaceTable, FractionBars, FractionNumberLine, FractionPies, bar } from '../figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
