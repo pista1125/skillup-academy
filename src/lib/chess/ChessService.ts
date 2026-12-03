@@ -188,92 +188,6 @@ export const ChessService = {
     return null;
   },
 
-  async searchProfiles(searchQuery: string) {
-    const q = query(collection(db, 'profiles'));
-    const snapshot = await getDocs(q);
-    const resultsMap = new Map<string, any>();
-    const lowerQuery = searchQuery.toLowerCase().trim();
-
-    snapshot.forEach((docSnap) => {
-      const data = docSnap.data();
-      if (
-        (data.user_code && data.user_code.includes(lowerQuery)) ||
-        (data.full_name && data.full_name.toLowerCase().includes(lowerQuery)) ||
-        (data.username && data.username.toLowerCase().includes(lowerQuery)) ||
-        (data.email && data.email.toLowerCase().includes(lowerQuery))
-      ) {
-        resultsMap.set(docSnap.id, { id: docSnap.id, ...data });
-      }
-    });
-
-    for (const p of ALL_STUDENT_PROFILES) {
-      if (
-        (p.user_code && p.user_code.includes(lowerQuery)) ||
-        (p.full_name && p.full_name.toLowerCase().includes(lowerQuery)) ||
-        (p.username && p.username.toLowerCase().includes(lowerQuery)) ||
-        (p.email && p.email.toLowerCase().includes(lowerQuery))
-      ) {
-        if (!resultsMap.has(p.id)) {
-          resultsMap.set(p.id, p);
-        }
-      }
-    }
-
-    return Array.from(resultsMap.values());
-  },
-
-  async sendFriendRequest(friendId: string) {
-    const user = auth.currentUser;
-    if (!user) throw new Error('User not authenticated');
-
-    await addDoc(collection(db, 'friends'), {
-      user_id: user.uid,
-      friend_id: friendId,
-      status: 'pending',
-      created_at: new Date().toISOString()
-    });
-  },
-
-  async getFriendRequests() {
-    const user = auth.currentUser;
-    if (!user) return [];
-
-    try {
-      const q = query(
-        collection(db, 'friends'),
-        where('friend_id', '==', user.uid),
-        where('status', '==', 'pending')
-      );
-
-      const snapshot = await getDocs(q);
-      const requests: any[] = [];
-
-      for (const docSnap of snapshot.docs) {
-        const data = docSnap.data();
-        let profileName = 'Ismeretlen diák';
-
-        if (data.user_id) {
-          profileName = await this.getProfileName(data.user_id);
-        }
-
-        requests.push({
-          id: docSnap.id,
-          ...data,
-          profiles: { full_name: profileName }
-        });
-      }
-
-      return requests;
-    } catch (e) {
-      console.warn('getFriendRequests failed:', e);
-      return [];
-    }
-  },
-
-  async respondFriendRequest(requestId: string, status: 'accepted' | 'rejected') {
-    await updateDoc(doc(db, 'friends', requestId), { status });
-  },
-
   async getProfileDetails(uid: string): Promise<ChessProfile> {
     try {
       const pSnap = await getDoc(doc(db, 'profiles', uid));
@@ -313,75 +227,6 @@ export const ChessService = {
       set.add('JudyvLL9XON87rQfdwhE4dstrlD2');
     }
     return Array.from(set);
-  },
-
-  async getFriends() {
-    const user = auth.currentUser;
-    if (!user) return [];
-
-    const userUids = this.getUserUids(user);
-
-    try {
-      const q1 = query(collection(db, 'friends'), where('user_id', 'in', userUids), where('status', '==', 'accepted'));
-      const q2 = query(collection(db, 'friends'), where('friend_id', 'in', userUids), where('status', '==', 'accepted'));
-
-      let [snap1, snap2] = await Promise.all([getDocs(q1), getDocs(q2)]);
-
-      if (snap1.empty && snap2.empty) {
-        const initialFriends = [
-          {"id":"da1b24a9-956b-453f-9c15-f039ed9fb41d","user_id":"fbd31da5-b3d1-4e73-85a9-9608f8bfc0f0","friend_id":"50ddff0a-ae87-46a3-8d43-38224d7a1b80","status":"pending","created_at":"2026-03-13 17:23:14.299668+00"},
-          {"id":"0521b7e2-3b54-4903-b8c8-7fc238bfafd8","user_id":"131c3d32-32c0-41db-a250-01347a640d62","friend_id":"794441b2-d962-42d6-b1e3-244a0581b50a","status":"pending","created_at":"2026-03-13 17:26:32.60515+00"},
-          {"id":"966d9610-b958-4400-aa77-4bdea9f8d9a5","user_id":"131c3d32-32c0-41db-a250-01347a640d62","friend_id":"fbd31da5-b3d1-4e73-85a9-9608f8bfc0f0","status":"accepted","created_at":"2026-03-13 17:26:31.178228+00"},
-          {"id":"35e554d9-dfdf-4973-b861-61f7543b09f9","user_id":"fbd31da5-b3d1-4e73-85a9-9608f8bfc0f0","friend_id":"131c3d32-32c0-41db-a250-01347a640d62","status":"accepted","created_at":"2026-03-13 17:26:56.61257+00"},
-          {"id":"da531007-2113-4c3e-8bd9-bbff366d2763","user_id":"131c3d32-32c0-41db-a250-01347a640d62","friend_id":"7f653f3d-5a0e-467d-ad5a-3f6866f62d45","status":"accepted","created_at":"2026-03-13 18:45:20.983381+00"},
-          {"id":"025a69b3-dbc6-48ea-98b7-fbd88fb21379","user_id":"e758b2d1-b80e-4fbe-88f9-5521e0be0941","friend_id":"0dae30a5-056d-40fa-9234-709c9ceef5b9","status":"accepted","created_at":"2026-03-23 07:12:24.077108+00"},
-          {"id":"ea5f7307-ec6d-40d3-a359-92f5d8c61c55","user_id":"e758b2d1-b80e-4fbe-88f9-5521e0be0941","friend_id":"7e385ff5-a2ea-4f8d-a98e-04b95520344a","status":"accepted","created_at":"2026-03-23 07:12:53.014359+00"},
-          {"id":"a2da7593-9cb9-4ecb-b45b-21ccbdc54af6","user_id":"5e1a6113-6936-4bd6-ab6f-75c43659ef5a","friend_id":"7e385ff5-a2ea-4f8d-a98e-04b95520344a","status":"accepted","created_at":"2026-03-23 07:13:10.043566+00"},
-          {"id":"c5303090-9129-455c-bc2f-88cbffbba452","user_id":"b0304811-ee64-4331-abe8-852e6b676699","friend_id":"3075b78e-785f-4a51-a055-9137de52e54a","status":"pending","created_at":"2026-03-23 07:19:29.295491+00"},
-          {"id":"6fd8c2d5-299a-4649-84f7-1a426fab3d19","user_id":"b0304811-ee64-4331-abe8-852e6b676699","friend_id":"0dae30a5-056d-40fa-9234-709c9ceef5b9","status":"accepted","created_at":"2026-03-23 07:20:45.778738+00"},
-          {"id":"cdbbf8eb-7ae7-4d08-8660-63d1bcd73012","user_id":"353a8347-f0f4-4b5b-b22c-38e5ad2f8bec","friend_id":"e8ea4ea9-464a-4585-9410-db13bc2f6ed9","status":"accepted","created_at":"2026-03-24 09:19:49.32885+00"},
-          {"id":"734c8ff8-c715-4573-86ba-49c72eea364d","user_id":"fe0e3aa9-8a65-457e-b9db-81dfff37bbae","friend_id":"894f95e9-7e05-4c8e-8ed4-a7c83202d522","status":"accepted","created_at":"2026-04-13 12:14:51.424654+00"},
-          {"id":"d226259f-cafd-45e7-b47e-3ad1fe052ed9","user_id":"e8ea4ea9-464a-4585-9410-db13bc2f6ed9","friend_id":"e9d6522d-4691-4a16-b201-187ac4c7285b","status":"accepted","created_at":"2026-04-29 13:23:49.533531+00"},
-          {"id":"7151a288-18b5-43fc-a80f-10234df7b571","user_id":"e8ea4ea9-464a-4585-9410-db13bc2f6ed9","friend_id":"fbd31da5-b3d1-4e73-85a9-9608f8bfc0f0","status":"accepted","created_at":"2026-04-30 10:38:22.952244+00"},
-          {"id":"b076e13c-37cd-45c0-ade2-dcb07bade627","user_id":"353a8347-f0f4-4b5b-b22c-38e5ad2f8bec","friend_id":"fbd31da5-b3d1-4e73-85a9-9608f8bfc0f0","status":"accepted","created_at":"2026-04-30 10:48:06.765546+00"},
-          {"id":"a525c5d4-4257-445f-ab29-c31233c51407","user_id":"0a6436b9-b4ea-4c0c-bd79-3bb58ef376fd","friend_id":"fbd31da5-b3d1-4e73-85a9-9608f8bfc0f0","status":"accepted","created_at":"2026-04-30 11:05:34.372217+00"},
-          {"id":"218e5d7e-d523-4b8a-9a7d-50f898004490","user_id":"fbd31da5-b3d1-4e73-85a9-9608f8bfc0f0","friend_id":"9b0d8015-885a-4396-8486-ee7417897e3e","status":"accepted","created_at":"2026-06-12 08:20:47.160527+00"}
-        ];
-
-        for (const f of initialFriends) {
-          if (userUids.includes(f.user_id) || userUids.includes(f.friend_id)) {
-            await setDoc(doc(db, 'friends', f.id), f, { merge: true });
-          }
-        }
-        [snap1, snap2] = await Promise.all([getDocs(q1), getDocs(q2)]);
-      }
-
-      const friendsList: any[] = [];
-      const addedIds = new Set<string>();
-
-      for (const docSnap of snap1.docs) {
-        const targetId = docSnap.data().friend_id;
-        if (!userUids.includes(targetId) && !addedIds.has(targetId)) {
-          addedIds.add(targetId);
-          const name = await this.getProfileName(targetId);
-          friendsList.push({ id: targetId, full_name: name });
-        }
-      }
-
-      for (const docSnap of snap2.docs) {
-        const targetId = docSnap.data().user_id;
-        if (!userUids.includes(targetId) && !addedIds.has(targetId)) {
-          addedIds.add(targetId);
-          const name = await this.getProfileName(targetId);
-          friendsList.push({ id: targetId, full_name: name });
-        }
-      }
-
-      return friendsList;
-    } catch (e) {
-      console.warn('getFriends failed:', e);
-      return [];
-    }
   },
 
   async createMatch(opponentId: string | null, isWhite: boolean = true, timeLimit: number = 300) {
@@ -533,29 +378,6 @@ export const ChessService = {
       end_reason: endReason,
       updated_at: new Date().toISOString(),
     });
-  },
-
-  async deleteFriend(friendId: string) {
-    const user = auth.currentUser;
-    if (!user) throw new Error('User not authenticated');
-
-    const userUids = this.getUserUids(user);
-
-    try {
-      const q1 = query(collection(db, 'friends'), where('user_id', 'in', userUids), where('friend_id', '==', friendId));
-      const q2 = query(collection(db, 'friends'), where('friend_id', 'in', userUids), where('user_id', '==', friendId));
-
-      const [snap1, snap2] = await Promise.all([getDocs(q1), getDocs(q2)]);
-      const deletePromises: Promise<void>[] = [];
-
-      snap1.forEach((d) => deletePromises.push(deleteDoc(d.ref)));
-      snap2.forEach((d) => deletePromises.push(deleteDoc(d.ref)));
-
-      await Promise.all(deletePromises);
-    } catch (e) {
-      console.warn('deleteFriend failed:', e);
-      throw e;
-    }
   },
 
   async deleteMatch(matchId: string) {

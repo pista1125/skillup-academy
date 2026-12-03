@@ -34,24 +34,6 @@ export interface TorpedoMatch {
 }
 
 export const TorpedoService = {
-  async searchProfiles(searchQuery: string) {
-    const q = query(collection(db, 'profiles'));
-    const snapshot = await getDocs(q);
-    const results: any[] = [];
-    const lowerQuery = searchQuery.toLowerCase();
-
-    snapshot.forEach((docSnap) => {
-      const data = docSnap.data();
-      if (
-        (data.full_name && data.full_name.toLowerCase().includes(lowerQuery)) ||
-        (data.username && data.username.toLowerCase().includes(lowerQuery))
-      ) {
-        results.push({ id: docSnap.id, ...data });
-      }
-    });
-    return results;
-  },
-
   async createMatch(opponentId: string | null, axisType: 'number' | 'letter' = 'number') {
     const user = auth.currentUser;
     if (!user) throw new Error('User not authenticated');

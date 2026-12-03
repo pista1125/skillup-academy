@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Check, Loader2, Search, Swords, UserPlus, Users } from 'lucide-react';
+import { Check, Inbox, Loader2, Swords, UserPlus, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
-import { ChessService } from '@/lib/chess/ChessService';
+import { useFriends } from '@/services/friendsService';
+import { AddFriendByCode, MyCode } from '@/components/friends/FriendBits';
 import { createSession, joinSession, sendInvites, type SpeedMathSession } from '@/services/speedMathService';
 import { SetupPanel, withRuleDefaults, type SetupValue } from './SetupPanel';
 import { SessionPlayer } from './SessionPlayer';
@@ -23,23 +24,15 @@ interface DuelViewProps {
   onExit: () => void;
 }
 
-/** 1 a 1 elleni párbaj: barát kiválasztása (vagy 6 jegyű diákkód), beállítás, kihívás. */
+/** 1 a 1 elleni párbaj: barát kiválasztása (vagy 6 jegyű kód, közben barátnak is jelölhető), beállítás, kihívás. */
 export function DuelView({ initialSetup, onSetupChange, onExit }: DuelViewProps) {
   const { user, profile } = useAuth();
   const [setup, setSetup] = useState<SetupValue>(initialSetup);
-  const [friends, setFriends] = useState<Opponent[] | null>(null);
+  const friendsState = useFriends();
+  const friends: Opponent[] | null = friendsState.loading ? null : friendsState.friends.map((f) => ({ id: f.id, name: f.full_name }));
   const [picked, setPicked] = useState<Opponent | null>(null);
-  const [code, setCode] = useState('');
-  const [searching, setSearching] = useState(false);
   const [creating, setCreating] = useState(false);
   const [joined, setJoined] = useState<SpeedMathSession | null>(null);
-
-  useEffect(() => {
-    if (!user) return;
-    ChessService.getFriends()
-      .then((list: { id: string; full_name: string }[]) => setFriends(list.map((f) => ({ id: f.id, name: f.full_name }))))
-      .catch(() => setFriends([]));
-  }, [user]);
 
   if (!user) {
     return (
@@ -55,23 +48,6 @@ export function DuelView({ initialSetup, onSetupChange, onExit }: DuelViewProps)
   if (joined) return <SessionPlayer session={joined} playerId={user.uid} isHost onExit={onExit} />;
 
   const myName = profile?.full_name?.trim() || profile?.username?.trim() || 'Diák';
-
-  const searchCode = async () => {
-    if (!/^\d{6}$/.test(code.trim())) {
-      toast.error('A diákkód 6 számjegyből áll.');
-      return;
-    }
-    setSearching(true);
-    try {
-      const p = await ChessService.searchByCode(code.trim());
-      if (!p || p.id === user.uid) toast.error('Nincs ilyen kódú diák.');
-      else setPicked({ id: p.id, name: p.full_name });
-    } catch {
-      toast.error('Nem sikerült a keresés.');
-    } finally {
-      setSearching(false);
-    }
-  };
 
   const challenge = async () => {
     if (setup.typeIds.length === 0) return;
@@ -125,13 +101,24 @@ export function DuelView({ initialSetup, onSetupChange, onExit }: DuelViewProps)
       }
       extra={
         <section>
-          <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5" /> Kit hívsz ki?
-          </h3>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5" /> Kit hívsz ki?
+            </h3>
+            <MyCode variant="pill" />
+          </div>
+          {friendsState.incoming.length > 0 && (
+            <Link
+              to="/profil?tab=friends"
+              className="mb-3 inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 px-3 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-200 hover:underline"
+            >
+              <Inbox className="w-3.5 h-3.5" /> {friendsState.incoming.length} barátkérés vár rád – Barátaim
+            </Link>
+          )}
           {friends === null ? (
             <p className="text-sm text-slate-400 flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Barátok betöltése…</p>
           ) : friends.length === 0 ? (
-            <p className="text-sm text-slate-500">Még nincs barátod a listán (a Sakk Mesterben vehetsz fel barátot). Kód alapján is kihívhatsz valakit:</p>
+            <p className="text-sm text-slate-500">Még nincs barátod a listán. Írd be egy társad kódját: kihívhatod, és barátnak is jelölheted.</p>
           ) : (
             <div className="flex flex-wrap gap-2 mb-3">
               {friends.map((f) => (
@@ -150,18 +137,21 @@ export function DuelView({ initialSetup, onSetupChange, onExit }: DuelViewProps)
               ))}
             </div>
           )}
-          <div className="flex gap-2 max-w-sm mt-2">
-            <Input
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              onKeyDown={(e) => e.key === 'Enter' && searchCode()}
-              placeholder="Diákkód (6 számjegy)"
-              inputMode="numeric"
-              className="h-10 rounded-xl font-mono tracking-wider"
+          <div className="mt-2">
+            <AddFriendByCode
+              friends={friendsState}
+              placeholder="Kód (6 számjegy)"
+              extraAction={(p) => (
+                <Button
+                  size="sm"
+                  onClick={() => setPicked({ id: p.id, name: p.full_name })}
+                  disabled={picked?.id === p.id}
+                  className="h-8 rounded-xl font-bold text-xs bg-amber-500 hover:bg-amber-600 text-white"
+                >
+                  <Swords className="w-3.5 h-3.5 mr-1" /> {picked?.id === p.id ? 'Kiválasztva' : 'Ellenfélnek'}
+                </Button>
+              )}
             />
-            <Button variant="outline" onClick={searchCode} disabled={searching} className="h-10 rounded-xl">
-              {searching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-            </Button>
           </div>
           {picked && (
             <p className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 px-3 py-1.5 text-sm font-bold text-amber-800 dark:text-amber-200">

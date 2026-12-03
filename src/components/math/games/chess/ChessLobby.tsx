@@ -33,6 +33,14 @@ import { auth, db } from '@/lib/firebase';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import {
+  useFriends,
+  sendFriendRequest as requestFriend,
+  sendResultMessage,
+  acceptFriendRequest,
+  dropFriendRequest,
+  removeFriend,
+} from '@/services/friendsService';
 
 export const TIME_PRESETS = [
   { value: 60, label: '1 perc', sub: 'Bullet ⚡' },
@@ -86,8 +94,9 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
   const [searchError, setSearchError] = useState<string | null>(null);
 
   // Data states
-  const [friends, setFriends] = useState<any[]>([]);
-  const [requests, setRequests] = useState<any[]>([]);
+  const friendsState = useFriends();
+  const friends = friendsState.friends;
+  const requests = friendsState.incoming;
   const [activeMatches, setActiveMatches] = useState<ChessMatch[]>([]);
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [copiedCode, setCopiedCode] = useState(false);
@@ -105,7 +114,7 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
       matchUnsubs = [];
       if (user) {
         setCurrentUser(user);
-        loadFriendsData();
+        loadMatchesData();
         const uids = ChessService.getUserUids(user);
         matchUnsubs = [
           onSnapshot(query(collection(db, 'chess_matches'), where('white_id', 'in', uids)), () => loadMatchesData()),
@@ -114,28 +123,11 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
       }
     });
 
-    const unsubscribeFriends = onSnapshot(collection(db, 'friends'), () => loadFriendsData());
-
     return () => {
       unsubscribeAuth();
-      unsubscribeFriends();
       matchUnsubs.forEach((u) => u());
     };
   }, []);
-
-  const loadFriendsData = async () => {
-    try {
-      const [friendsList, pendingRequests] = await Promise.all([
-        ChessService.getFriends(),
-        ChessService.getFriendRequests()
-      ]);
-      setFriends(friendsList);
-      setRequests(pendingRequests);
-    } catch (e) {
-      console.error('Failed to load friends data', e);
-    }
-    loadMatchesData();
-  };
 
   const loadMatchesData = async () => {
     try {
@@ -211,23 +203,30 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
     }
   };
 
-  const sendFriendRequest = async (profileId: string) => {
+  const sendFriendRequest = async (profileId: string, name: string) => {
     try {
-      await ChessService.sendFriendRequest(profileId);
-      toast.success('Barátkérés elküldve!');
-      loadFriendsData();
+      const msg = sendResultMessage(await requestFriend(profileId), name);
+      (msg.ok ? toast.success : toast.error)(msg.text);
     } catch (e) {
-      toast.error('Már küldtél kérést vagy hiba történt');
+      toast.error('Nem sikerült a barátkérés.');
     }
   };
 
   const acceptRequest = async (requestId: string) => {
     try {
-      await ChessService.respondFriendRequest(requestId, 'accepted');
+      await acceptFriendRequest(requestId);
       toast.success('Kérés elfogadva!');
-      loadFriendsData();
     } catch (e) {
       toast.error('Hiba történt a kérés elfogadásakor');
+    }
+  };
+
+  const declineRequest = async (requestId: string) => {
+    try {
+      await dropFriendRequest(requestId);
+      toast.success('Kérés elutasítva.');
+    } catch (e) {
+      toast.error('Hiba történt a kérés elutasításakor');
     }
   };
 
@@ -275,9 +274,8 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
 
   const handleDeleteFriend = async (friendId: string, friendName: string) => {
     try {
-      await ChessService.deleteFriend(friendId);
+      await removeFriend(friendId);
       toast.success(`${friendName} eltávolítva a barátok közül.`);
-      setFriends(prev => prev.filter(f => f.id !== friendId));
     } catch (e) {
       toast.error('Hiba történt a barát törlése során.');
     }
@@ -546,15 +544,21 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
                       <Sword className="w-3.5 h-3.5 mr-1" />
                       Kihívás!
                     </Button>
+                    {friendsState.relationOf(foundStudent.id) === 'friend' ? (
+                      <Badge className="bg-emerald-600 text-white text-[10px] font-bold">Barátod</Badge>
+                    ) : friendsState.relationOf(foundStudent.id) === 'outgoing' ? (
+                      <Badge variant="outline" className="text-[10px] font-bold">Jelölve</Badge>
+                    ) : (
                     <Button
                       size="icon"
                       variant="outline"
-                      onClick={() => sendFriendRequest(foundStudent.id)}
+                      onClick={() => sendFriendRequest(foundStudent.id, foundStudent.full_name)}
                       className="h-8 w-8 rounded-xl border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-950"
                       title="Jelölés barátnak"
                     >
                       <UserPlus className="w-3.5 h-3.5" />
                     </Button>
+                    )}
                   </div>
                 </div>
               )}
@@ -569,17 +573,28 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
                 </h3>
                 <div className="space-y-2">
                   {requests.map((r) => (
-                    <div key={r.id} className="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-900/50">
+                    <div key={r.requestId} className="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-900/50">
                       <span className="font-bold text-xs text-slate-800 dark:text-slate-100 truncate mr-2">
-                        {r.profiles?.full_name}
+                        {r.full_name}
                       </span>
-                      <Button 
-                        size="sm" 
-                        onClick={() => acceptRequest(r.id)} 
-                        className="h-7 px-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[11px]"
-                      >
-                        <Check className="w-3 h-3 mr-1" /> Elfogadás
-                      </Button>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <Button 
+                          size="sm" 
+                          onClick={() => acceptRequest(r.requestId)} 
+                          className="h-7 px-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[11px]"
+                        >
+                          <Check className="w-3 h-3 mr-1" /> Elfogadás
+                        </Button>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          onClick={() => declineRequest(r.requestId)}
+                          className="h-7 w-7 rounded-lg text-slate-400 hover:text-rose-600"
+                          title="Elutasítás"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>

@@ -109,6 +109,8 @@ const ClassAssignmentsView = lazy(() => import('@/components/assignments/ClassAs
 import { AdminPaywallPanel } from '@/components/paywall/AdminPaywallPanel';
 import { TeacherGrantsProvider, TeacherLicenseBar, StudentGrantControl, gradeFromClassName } from '@/components/paywall/TeacherLicense';
 import { CreditCard as CreditCardIcon } from 'lucide-react';
+import { useFriends } from '@/services/friendsService';
+import { FriendsPanel } from '@/components/friends/FriendsPanel';
 
 const AVATARS = [
   '🎒', '🎓', '👨‍🏫', '👩‍🏫', '🖍️', '🧪', '🧬', '🚀', '🎨', '🧩', '🎸', '⚽'
@@ -124,7 +126,8 @@ export default function ProfilePage() {
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || '');
   const [role, setRole] = useState<'teacher' | 'student'>(profile?.role || 'student');
-  const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall'>('personal');
+  const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'friends' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall'>('personal');
+  const friendsState = useFriends();
   /** Az Aktivitásaim fül alfülei: évfolyamos eredmények, felvételi, kiosztott feladatok. */
   const [activitySub, setActivitySub] = useState<'grades' | 'admission' | 'tasks'>('grades');
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -152,7 +155,7 @@ export default function ProfilePage() {
     if (tab === 'felveteli' || tab === 'feladatok') {
       setActiveTab('activity');
       setActivitySub(tab === 'felveteli' ? 'admission' : 'tasks');
-    } else if (tab && ['personal', 'classes', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall'].includes(tab)) {
+    } else if (tab && ['personal', 'classes', 'friends', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall'].includes(tab)) {
       setActiveTab(tab as any);
     }
   }, [location.search]);
@@ -885,6 +888,29 @@ export default function ProfilePage() {
                     )}
                   </Button>
                 )}
+
+                <Button
+                  variant="ghost"
+                  onClick={() => setActiveTab('friends')}
+                  className={cn(
+                    "w-full justify-start rounded-2xl py-3 px-4 font-bold text-sm transition-all",
+                    activeTab === 'friends'
+                      ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 shadow-2xs border border-emerald-100 dark:border-emerald-900"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  )}
+                >
+                  <Users className="w-4 h-4 mr-3 text-emerald-500" />
+                  <span>Barátaim</span>
+                  {friendsState.incoming.length > 0 ? (
+                    <span className="ml-auto bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full animate-pulse shadow-sm" title="Új barátkérés">
+                      {friendsState.incoming.length}
+                    </span>
+                  ) : friendsState.friends.length > 0 ? (
+                    <span className="ml-auto bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-[10px] font-black px-2 py-0.5 rounded-full">
+                      {friendsState.friends.length}
+                    </span>
+                  ) : null}
+                </Button>
 
                 <Button 
                   variant="ghost" 
@@ -1667,6 +1693,21 @@ export default function ProfilePage() {
               )}
 
               {/* TAB 3: REAL USER ACTIVITIES & PROGRESS (CONNECTED TO FIRESTORE) */}
+              {activeTab === 'friends' && (
+                <div className="space-y-6 animate-in fade-in duration-300">
+                  <div className="border-b border-slate-100 dark:border-slate-800 pb-5">
+                    <h3 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white tracking-tight mb-1.5 flex items-center gap-2.5">
+                      <Users className="w-7 h-7 text-emerald-600" />
+                      Barátaim
+                    </h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                      Jelöld a társaidat a 6 jegyű kódjukkal – a barátaidat a játékokban egy kattintással kihívhatod.
+                    </p>
+                  </div>
+                  <FriendsPanel />
+                </div>
+              )}
+
               {activeTab === 'activity' && (
                 <div className="space-y-6 animate-in fade-in duration-300">
                   

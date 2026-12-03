@@ -350,8 +350,28 @@ service cloud.firestore {
     match /torpedo_matches/{id} {
       allow read, write: if signedIn();
     }
+    // Barátságok (közös: Profil → Barátaim, sakk, torpedó, villámszámolás párbaj).
+    // { user_id: küldő, friend_id: címzett, status: 'pending' | 'accepted', created_at }
+    // Olvasni és törölni (elutasítás, visszavonás, barát törlése) csak a két érintett tud;
+    // kérést csak a saját nevében lehet küldeni; elfogadni csak a címzett tudja.
     match /friends/{id} {
-      allow read, write: if signedIn();
+      function isParty(d) {
+        return d.user_id == request.auth.uid || d.friend_id == request.auth.uid;
+      }
+      allow read: if signedIn() && (isParty(resource.data) || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['user_id', 'friend_id', 'status', 'created_at'])
+        && request.resource.data.user_id == request.auth.uid
+        && request.resource.data.friend_id is string
+        && request.resource.data.friend_id.size() > 0
+        && request.resource.data.friend_id != request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if signedIn()
+        && (resource.data.friend_id == request.auth.uid || isAdmin())
+        && resource.data.status == 'pending'
+        && changedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'accepted';
+      allow delete: if signedIn() && (isParty(resource.data) || isAdmin());
     }
     match /feedback_sessions/{id} {
       allow read, write: if signedIn();

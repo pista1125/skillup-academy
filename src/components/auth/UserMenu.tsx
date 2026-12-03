@@ -15,7 +15,8 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { AuthModal } from './AuthModal';
-import { LogOut, Settings, LogIn, UserCircle, Target, Shield, CreditCard, ClipboardList } from 'lucide-react';
+import { LogOut, Settings, LogIn, UserCircle, Target, Shield, CreditCard, ClipboardList, Users } from 'lucide-react';
+import { useFriends } from '@/services/friendsService';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { subscribePendingTeacherRequests } from '@/services/teacherRequestService';
 
@@ -26,6 +27,7 @@ export function UserMenu() {
     const [notificationCount, setNotificationCount] = useState(0);
     const [pendingTeacherCount, setPendingTeacherCount] = useState(0);
     const { count: assignmentAlertCount, openCount: openAssignments } = useAssignmentAlerts();
+    const friendRequestCount = useFriends().incoming.length;
 
     // Student feedback notifications
     useEffect(() => {
@@ -71,7 +73,7 @@ export function UserMenu() {
         : user?.email?.substring(0, 2).toUpperCase() || '??';
 
     const displayAvatar = profile?.avatar_url || user?.photoURL || undefined;
-    const totalAlertCount = notificationCount + pendingTeacherCount + assignmentAlertCount;
+    const totalAlertCount = notificationCount + pendingTeacherCount + assignmentAlertCount + friendRequestCount;
 
     return (
         <>
@@ -174,6 +176,22 @@ export function UserMenu() {
                             </>
                         )}
 
+                        {friendRequestCount > 0 && (
+                            <>
+                                <DropdownMenuItem
+                                    className="rounded-xl p-3 focus:bg-emerald-50 dark:focus:bg-emerald-950/20 cursor-pointer group transition-all"
+                                    onSelect={() => navigate('/profil?tab=friends')}
+                                >
+                                    <Users className="w-4 h-4 mr-3 text-emerald-500 animate-pulse" />
+                                    <div className="flex flex-col">
+                                        <span className="font-bold text-sm text-emerald-700 dark:text-emerald-400">Új barátkérés!</span>
+                                        <span className="text-[10px] text-slate-400">{friendRequestCount} kérés vár válaszra</span>
+                                    </div>
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator className="bg-slate-100 dark:bg-slate-800 mx-1" />
+                            </>
+                        )}
+
                         {notificationCount > 0 && (
                             <>
                                 <DropdownMenuItem 
@@ -196,6 +214,14 @@ export function UserMenu() {
                         >
                             <UserCircle className="w-4 h-4 mr-3 text-slate-400 group-hover:text-primary" />
                             <span className="font-bold text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary">Profilom</span>
+                        </DropdownMenuItem>
+
+                        <DropdownMenuItem
+                            onSelect={() => navigate('/profil?tab=friends')}
+                            className="rounded-xl p-3 focus:bg-primary/5 cursor-pointer group transition-all"
+                        >
+                            <Users className="w-4 h-4 mr-3 text-slate-400 group-hover:text-primary" />
+                            <span className="font-bold text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary">Barátaim</span>
                         </DropdownMenuItem>
 
                         <DropdownMenuItem

@@ -7,7 +7,7 @@ import {
   assertSucceeds,
   assertFails,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, Timestamp } from 'firebase/firestore';
+import { doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, collection, query, where, Timestamp } from 'firebase/firestore';
 
 const ADMIN = { email: 'pista1125@gmail.com', email_verified: true };
 const FUTURE = Timestamp.fromDate(new Date(Date.now() + 1000 * 60 * 60 * 24 * 200));
@@ -367,6 +367,51 @@ test('villámszámolás: eredményt csak a saját nevére menthet, vendég nem',
   await assertSucceeds(addDoc(collection(as('student1'), 'speedmath_results'), res));
   await assertFails(addDoc(collection(as('student2'), 'speedmath_results'), res));
   await assertFails(addDoc(collection(guest(), 'speedmath_results'), res));
+});
+
+// ---------- Barátok ----------
+
+async function seedFriends() {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    await setDoc(doc(db, 'friends/req1'), { user_id: 'student1', friend_id: 'student2', status: 'pending', created_at: 'x' });
+    await setDoc(doc(db, 'friends/acc1'), { user_id: 'student1', friend_id: 'teacherOk', status: 'accepted', created_at: 'x' });
+  });
+}
+
+test('barátok: kérést csak a saját nevében, pending állapottal lehet küldeni', async () => {
+  const ok = { user_id: 'student1', friend_id: 'student2', status: 'pending', created_at: 'x' };
+  await assertSucceeds(addDoc(collection(as('student1'), 'friends'), ok));
+  await assertFails(addDoc(collection(as('student2'), 'friends'), ok));
+  await assertFails(addDoc(collection(as('student1'), 'friends'), { ...ok, status: 'accepted' }));
+  await assertFails(addDoc(collection(as('student1'), 'friends'), { ...ok, friend_id: 'student1' }));
+  await assertFails(addDoc(collection(as('student1'), 'friends'), { ...ok, extra: 1 }));
+  await assertFails(addDoc(collection(guest(), 'friends'), ok));
+});
+
+test('barátok: csak az érintettek olvashatják; a lekérdezés saját azonosítóra szűrve megy', async () => {
+  await seedFriends();
+  await assertSucceeds(getDoc(doc(as('student1'), 'friends/req1')));
+  await assertSucceeds(getDoc(doc(as('student2'), 'friends/req1')));
+  await assertFails(getDoc(doc(as('teacherOk'), 'friends/req1')));
+  await assertSucceeds(getDocs(query(collection(as('student2'), 'friends'), where('friend_id', '==', 'student2'))));
+  await assertFails(getDocs(collection(as('student2'), 'friends')));
+  await assertSucceeds(getDoc(doc(admin(), 'friends/req1')));
+});
+
+test('barátok: elfogadni csak a címzett tudja', async () => {
+  await seedFriends();
+  await assertFails(updateDoc(doc(as('student1'), 'friends/req1'), { status: 'accepted' }));
+  await assertFails(updateDoc(doc(as('teacherOk'), 'friends/req1'), { status: 'accepted' }));
+  await assertFails(updateDoc(doc(as('student2'), 'friends/req1'), { status: 'accepted', user_id: 'student2' }));
+  await assertSucceeds(updateDoc(doc(as('student2'), 'friends/req1'), { status: 'accepted' }));
+});
+
+test('barátok: törölni (elutasítás/visszavonás/barát törlése) csak az érintettek tudnak', async () => {
+  await seedFriends();
+  await assertFails(deleteDoc(doc(as('student2'), 'friends/acc1')));
+  await assertSucceeds(deleteDoc(doc(as('teacherOk'), 'friends/acc1')));
+  await assertSucceeds(deleteDoc(doc(as('student2'), 'friends/req1')));
 });
 
 test('ismeretlen gyűjtemény: alapból tiltott', async () => {

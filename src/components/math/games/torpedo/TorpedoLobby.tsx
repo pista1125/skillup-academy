@@ -1,19 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { 
-  UserPlus, 
-  Search, 
   Users, 
-  Check, 
   SearchIcon,
   Gamepad2,
   Crosshair,
   Trash2
 } from 'lucide-react';
 import { TorpedoService, TorpedoMatch } from '@/lib/torpedo/TorpedoService';
-import { ChessService } from '@/lib/chess/ChessService';
+import { useFriends } from '@/services/friendsService';
+import { AddFriendByCode, MyCode } from '@/components/friends/FriendBits';
 import { auth, db } from '@/lib/firebase';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { cn } from '@/lib/utils';
@@ -27,11 +24,9 @@ interface TorpedoLobbyProps {
 
 export default function TorpedoLobby({ onStartGame, onJoinMatch, onStartLocalGame }: TorpedoLobbyProps) {
   const [selectedDifficulty, setSelectedDifficulty] = useState<'easy' | 'medium' | 'hard'>('medium');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<any[]>([]);
-  const [friends, setFriends] = useState<any[]>([]);
+  const friendsState = useFriends();
+  const friends = friendsState.friends;
   const [activeMatches, setActiveMatches] = useState<TorpedoMatch[]>([]);
-  const [isSearching, setIsSearching] = useState(false);
   const [currentUser, setCurrentUser] = useState<any>(null);
 
   useEffect(() => {
@@ -47,14 +42,6 @@ export default function TorpedoLobby({ onStartGame, onJoinMatch, onStartLocalGam
 
   const loadData = async () => {
     await loadMatchesData();
-    try {
-      if (auth.currentUser) {
-        const friendsList = await ChessService.getFriends();
-        setFriends(friendsList);
-      }
-    } catch (e) {
-      console.error('Failed to load friends', e);
-    }
   };
 
   const loadMatchesData = async () => {
@@ -63,30 +50,6 @@ export default function TorpedoLobby({ onStartGame, onJoinMatch, onStartLocalGam
       setActiveMatches(matches);
     } catch (e) {
       console.error('Failed to load matches', e);
-    }
-  };
-
-  const handleSearch = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!searchQuery.trim()) return;
-    setIsSearching(true);
-    try {
-      const results = await TorpedoService.searchProfiles(searchQuery);
-      setSearchResults(results.filter((p: any) => p.id !== currentUser?.uid));
-    } catch (e) {
-      toast.error('Hiba a keresés során');
-    } finally {
-      setIsSearching(false);
-    }
-  };
-
-  const sendRequest = async (profileId: string) => {
-    try {
-      await ChessService.sendFriendRequest(profileId);
-      toast.success('Barátkérés elküldve!');
-      setSearchResults(prev => prev.filter(p => p.id !== profileId));
-    } catch (e) {
-      toast.error('Már küldtél kérést vagy hiba történt');
     }
   };
 
@@ -237,7 +200,7 @@ export default function TorpedoLobby({ onStartGame, onJoinMatch, onStartLocalGam
             </h3>
             {friends.length === 0 ? (
               <div className="text-center py-6 text-slate-400 text-sm italic">
-                Keress diáktársakat a keresőben a kihíváshoz!
+                Még nincs barátod. Írd be egy társad 6 jegyű kódját lent, és jelöld barátnak!
               </div>
             ) : (
               <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
@@ -261,34 +224,23 @@ export default function TorpedoLobby({ onStartGame, onJoinMatch, onStartLocalGam
           <Card className="p-6 rounded-3xl border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md">
             <h3 className="text-lg font-black text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-4">
               <SearchIcon className="w-5 h-5 text-indigo-500" />
-              Diáktárs Keresése
+              Keresés kóddal
             </h3>
             
-            <form onSubmit={handleSearch} className="flex gap-2 mb-4">
-              <Input
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Keresés név alapján..."
-                className="rounded-xl"
-              />
-              <Button type="submit" disabled={isSearching} className="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">
-                <Search className="w-4 h-4" />
-              </Button>
-            </form>
-
-            <div className="space-y-2 max-h-48 overflow-y-auto">
-              {searchResults.map((p) => (
-                <div key={p.id} className="flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
-                  <span className="font-bold text-sm">{p.full_name || 'Névtelen diák'}</span>
-                  <Button 
-                    size="sm" 
-                    onClick={() => sendRequest(p.id)}
-                    className="rounded-xl font-bold bg-emerald-500 hover:bg-emerald-600 text-white"
-                  >
-                    <UserPlus className="w-4 h-4 mr-1" /> Jelölés
-                  </Button>
-                </div>
-              ))}
+            <AddFriendByCode
+              friends={friendsState}
+              extraAction={(p) => (
+                <Button
+                  size="sm"
+                  onClick={() => startNewMatch(p.id, p.full_name)}
+                  className="h-8 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white"
+                >
+                  Kihívás 🎯
+                </Button>
+              )}
+            />
+            <div className="mt-3">
+              <MyCode variant="pill" />
             </div>
           </Card>
 
