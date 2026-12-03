@@ -1,0 +1,853 @@
+[
+ {
+  "id": "a-logic-comb",
+  "title": "1. Gondolkodási módszerek, logika, kombinatorika",
+  "icon": "💡",
+  "subtopics": [
+   {
+    "id": "a-logic-halmazok",
+    "number": "1.1",
+    "title": "Halmazok, Venn-diagram, halmazműveletek",
+    "comingSoon": false,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-logic-allitasok",
+    "number": "1.2",
+    "title": "Állítások és a logika nyelve (és, vagy, nem, minden, van olyan, ha… akkor)",
+    "comingSoon": false,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-comb-elemi",
+    "number": "1.3",
+    "title": "Összeszámolás: rendszeres felsorolás, ágrajz, szorzási szabály",
+    "comingSoon": false,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-comb-sorrend",
+    "number": "1.4",
+    "title": "Sorrendek és kiválasztások (sorba rendezés, párok, csoportok)",
+    "comingSoon": false,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-logic-sorozatok",
+    "number": "1.5",
+    "title": "Sorozatok, szabályok felismerése és folytatása",
+    "comingSoon": false,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-logic-szoveges",
+    "number": "1.6",
+    "title": "Szöveges feladatok megoldási stratégiái (visszafelé következtetés, szakaszos ábra, táblázat, próbálgatás)",
+    "comingSoon": false,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-fractions",
+  "title": "2. Törtek és tizedes törtek",
+  "icon": "🍕",
+  "subtopics": [
+   {
+    "id": "a-frac-ertelmezes",
+    "number": "2.1",
+    "title": "A tört értelmezése",
+    "comingSoon": false,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-frac-bovites",
+    "number": "2.2",
+    "title": "Törtek bővítése és egyszerűsítése",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-frac-osszehasonlitas",
+    "number": "2.3",
+    "title": "Törtek összehasonlítása és sorba rendezése",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-tortek",
+    "number": "2.4",
+    "title": "Törtek összeadása és kivonása",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-frac-szorzas",
+    "number": "2.5",
+    "title": "Törtek szorzása és osztása",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-frac-tortresz",
+    "number": "2.6",
+    "title": "Törtrész és visszakövetkeztetés az egészre",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-frac-tizedes",
+    "number": "2.7",
+    "title": "Tizedes törtek",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-frac-atvaltas",
+    "number": "2.8",
+    "title": "Átváltás, véges és szakaszos tizedes törtek",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-frac-osszetett",
+    "number": "2.9",
+    "title": "Negatív törtek, összetett kifejezések",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-numbers",
+  "title": "3. Számelmélet és számok",
+  "icon": "🔢",
+  "subtopics": [
+   {
+    "id": "a-num-helyiertek",
+    "number": "3.1",
+    "title": "Számok és helyi érték",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-kerekites",
+    "number": "3.2",
+    "title": "Kerekítés és becslés",
+    "comingSoon": false,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-muveletek",
+    "number": "3.3",
+    "title": "Műveletek, műveleti sorrend, egész számok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-oszthatosag",
+    "number": "3.4",
+    "title": "Oszthatósági szabályok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-oszto",
+    "number": "3.5",
+    "title": "Osztó és többszörös",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-prim",
+    "number": "3.6",
+    "title": "Prímszámok és összetett számok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-felbontas",
+    "number": "3.7",
+    "title": "Prímtényezős felbontás",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-lnko-lkkt",
+    "number": "3.8",
+    "title": "Legnagyobb közös osztó és legkisebb közös többszörös",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-hatvanyok",
+    "number": "3.9",
+    "title": "Pozitív egész kitevőjű hatványok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-num-rendszerek",
+    "number": "3.10",
+    "title": "Számrendszerek",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-algebra",
+  "title": "4. Algebra és szöveges feladatok",
+  "icon": "🔤",
+  "subtopics": [
+   {
+    "id": "a-alg-hianyzo-szam",
+    "number": "4.1",
+    "title": "Hiányzó szám, nyitott mondatok, alakzatok értéke",
+    "comingSoon": true,
+    "levels": [
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-alg-kifejezesek",
+    "number": "4.2",
+    "title": "Betűs kifejezések, helyettesítési érték, összevonás",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-alg-zarojel",
+    "number": "4.3",
+    "title": "Zárójelfelbontás és kiemelés",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-alg-egyenletek",
+    "number": "4.4",
+    "title": "Elsőfokú egyenletek",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-alg-egyenlotlensegek",
+    "number": "4.5",
+    "title": "Egyenlőtlenségek",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-alg-kovetkeztetes",
+    "number": "4.6",
+    "title": "Szöveges feladatok következtetéssel: pénz, vásárlás, életkor",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-alg-szoveges",
+    "number": "4.7",
+    "title": "Szöveges feladatok egyenlettel",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-alg-mozgas",
+    "number": "4.8",
+    "title": "Mozgásos feladatok (út, idő, sebesség)",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-szazalek",
+  "title": "5. Arányosság és százalékszámítás",
+  "icon": "📊",
+  "subtopics": [
+   {
+    "id": "a-szaz-aranyossag",
+    "number": "5.1",
+    "title": "Egyenes és fordított arányosság",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-szaz-arany",
+    "number": "5.2",
+    "title": "Arány, arányos osztás",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-szaz-meretarany",
+    "number": "5.3",
+    "title": "Méretarány, térkép",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-szaz-alapok",
+    "number": "5.4",
+    "title": "A százalék: százalékérték, alap, százalékláb",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-szaz-valtozas",
+    "number": "5.5",
+    "title": "Százalékos változás: növekedés, csökkenés, akció",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-szaz-tobblepeses",
+    "number": "5.6",
+    "title": "Többlépéses százalékos feladatok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-fuggvenyek",
+  "title": "6. Függvények és koordináta-rendszer",
+  "icon": "📈",
+  "subtopics": [
+   {
+    "id": "a-fug-negyzetalo",
+    "number": "6.1",
+    "title": "Tájékozódás négyzethálón, helymeghatározás",
+    "comingSoon": true,
+    "levels": [
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-fug-derékszogust",
+    "number": "6.2",
+    "title": "A derékszögű koordináta-rendszer, pontok ábrázolása",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-fug-alakzatok",
+    "number": "6.3",
+    "title": "Alakzatok a koordináta-rendszerben",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-fug-grafikonok",
+    "number": "6.4",
+    "title": "Hozzárendelések, táblázatok, grafikonok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-fug-linearis",
+    "number": "6.5",
+    "title": "Lineáris függvények",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-geometria",
+  "title": "7. Geometriai alakzatok",
+  "icon": "📐",
+  "subtopics": [
+   {
+    "id": "a-geo-alapfogalmak",
+    "number": "7.1",
+    "title": "Alapfogalmak: pont, egyenes, szakasz, párhuzamos és merőleges",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-geo-szogek",
+    "number": "7.2",
+    "title": "Szögek és szögpárok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-geo-haromszogek",
+    "number": "7.3",
+    "title": "Háromszögek: fajták, belső és külső szögek",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-geo-sikidomok",
+    "number": "7.4",
+    "title": "Négyszögek és sokszögek",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-geo-kor",
+    "number": "7.5",
+    "title": "A kör és részei, Thalész-tétel",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-geo-szogszamitas",
+    "number": "7.6",
+    "title": "Szögszámítás összetett ábrákon",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-geo-pitagorasz",
+    "number": "7.7",
+    "title": "Pitagorasz-tétel",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-transzformaciok",
+  "title": "8. Geometriai transzformációk",
+  "icon": "🔄",
+  "subtopics": [
+   {
+    "id": "a-trans-tengelyes",
+    "number": "8.1",
+    "title": "Tengelyes tükrözés, tengelyes szimmetria",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-trans-eltolas",
+    "number": "8.2",
+    "title": "Eltolás",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-trans-kozeppontos",
+    "number": "8.3",
+    "title": "Középpontos tükrözés, középpontos szimmetria",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-trans-forgatas",
+    "number": "8.4",
+    "title": "Forgatás",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-trans-egybevagóság",
+    "number": "8.5",
+    "title": "Egybevágóság, nagyítás és kicsinyítés",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-trans-koordinata",
+    "number": "8.6",
+    "title": "Transzformációk a koordináta-rendszerben",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-haromszog-vonalai",
+  "title": "9. Háromszögek nevezetes vonalai",
+  "icon": "🔺",
+  "subtopics": [
+   {
+    "id": "a-hvon-felezo-meroleges",
+    "number": "9.1",
+    "title": "Szakaszfelező merőleges, a köré írt kör",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-hvon-szogfelezo",
+    "number": "9.2",
+    "title": "Szögfelező, a beírt kör",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-hvon-nevezetes",
+    "number": "9.3",
+    "title": "Magasságvonal, magasságpont",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-hvon-sulyvonal",
+    "number": "9.4",
+    "title": "Súlyvonal, súlypont",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-hvon-kozepvonal",
+    "number": "9.5",
+    "title": "Középvonal",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-hvon-kulonleges",
+    "number": "9.6",
+    "title": "Nevezetes vonalak különleges háromszögekben",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-meres",
+  "title": "10. Mérés, terület és térfogat",
+  "icon": "📐",
+  "subtopics": [
+   {
+    "id": "a-mer-mertkegységek",
+    "number": "10.1",
+    "title": "Hosszúság, tömeg, űrtartalom: mértékegységek és átváltás",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-mer-ido",
+    "number": "10.2",
+    "title": "Idő: időpont, időtartam",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-mer-terulet-terfogat-egysegek",
+    "number": "10.3",
+    "title": "Terület és térfogat mértékegységei",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-mer-kerulet-terulet",
+    "number": "10.4",
+    "title": "Kerület és terület: téglalap, négyzet, összetett alakzatok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-mer-sikidomok",
+    "number": "10.5",
+    "title": "Háromszög, paralelogramma, trapéz, deltoid területe",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-mer-kor",
+    "number": "10.6",
+    "title": "A kör kerülete és területe",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-mer-testek",
+    "number": "10.7",
+    "title": "Testek: felismerés, háló, nézetek, kiskocka-építmények",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-mer-teglatest",
+    "number": "10.8",
+    "title": "Téglatest és kocka felszíne és térfogata",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-mer-hasab-henger",
+    "number": "10.9",
+    "title": "Hasáb és henger",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a-statisztika",
+  "title": "11. Statisztika és valószínűség",
+  "icon": "📈",
+  "subtopics": [
+   {
+    "id": "a-stat-adatok",
+    "number": "11.1",
+    "title": "Adatok gyűjtése és rendezése, táblázatok",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-stat-diagramok",
+    "number": "11.2",
+    "title": "Diagramok olvasása és készítése",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak",
+     "4. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-stat-jellemzok",
+    "number": "11.3",
+    "title": "Középértékek: átlag, medián, módusz, terjedelem",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   },
+   {
+    "id": "a-stat-valoszinuseg",
+    "number": "11.4",
+    "title": "Valószínűség: esély, gyakoriság, klasszikus valószínűség",
+    "comingSoon": true,
+    "levels": [
+     "8. osztályosoknak",
+     "6. osztályosoknak"
+    ]
+   }
+  ]
+ }
+]

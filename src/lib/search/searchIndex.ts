@@ -17,6 +17,8 @@ import {
   SECTION_PARAM,
 } from '@/data/navCatalog';
 import { IndexedEntry, SearchEntry, indexEntry, prettyTitle } from './search';
+// Generált névlista (a teljes felvételi tananyag túl nagy a keresőhöz); egyezését a src/test/admissionSearchCatalog.test.ts ellenőrzi.
+import ADMISSION_CATALOG from '@/data/admissionSearchCatalog.json';
 
 const GRADE_WORDS: Record<number, string> = {
   1: 'első elsős', 2: 'második másodikos', 3: 'harmadik harmadikos', 4: 'negyedik negyedikes',
@@ -128,6 +130,33 @@ function buildBaseEntries(): SearchEntry[] {
       path: `/kompetencia?${COMPETENCY_VIEW_PARAM}=${COMPETENCY_VIEWS.practice}&${COMPETENCY_TEST_PARAM}=${id}`,
       keywords: 'próbamérés országos kompetenciamérés',
     });
+  }
+
+  // Felvételi felkészítő: témakörök és altémák (a „Hamarosan” altémák is, jelezve)
+  for (const t of ADMISSION_CATALOG) {
+    const first = t.subtopics.find((x) => !x.comingSoon) ?? t.subtopics[0];
+    entries.push({
+      id: `adm-topic:${t.id}`,
+      kind: 'topic',
+      title: t.title,
+      subtitle: 'Felvételi felkészítő',
+      path: `/felveteli?altema=${encodeURIComponent(first.id)}`,
+      gradeLevel: 'admission',
+      icon: t.icon,
+      keywords: 'felvételi központi írásbeli',
+    });
+    for (const s of t.subtopics) {
+      entries.push({
+        id: `adm-sub:${s.id}`,
+        kind: 'lesson',
+        title: `${s.number} ${s.title}`,
+        subtitle: `Felvételi › ${t.title}${s.comingSoon ? ' · Hamarosan' : ''}`,
+        path: `/felveteli?altema=${encodeURIComponent(s.id)}`,
+        gradeLevel: 'admission',
+        icon: t.icon,
+        keywords: `felvételi ${s.levels.join(' ')}`,
+      });
+    }
   }
 
   return entries;

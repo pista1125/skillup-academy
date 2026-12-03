@@ -48,7 +48,8 @@ describe('keresés – valódi index', () => {
   it('nincs ismétlődő azonosító, és minden lecke szekció-mélylinket kap', () => {
     const ids = index.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const e of index.filter((x) => x.kind === 'lesson')) expect(e.path).toMatch(/\?szekcio=/);
+    for (const e of index.filter((x) => x.kind === 'lesson'))
+      expect(e.path).toMatch(e.path.startsWith('/felveteli') ? /\?altema=/ : /\?szekcio=/);
   });
 
   it('„fugg” ékezet nélkül is megtalálja a függvényeket', () => {
