@@ -32,7 +32,7 @@ import {
   type Recurrence,
   type StudentResults,
 } from './assignmentService';
-import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, admissionQuizOptions, lessonOptions, levelName, mockOptions, ohOptions } from './catalog';
+import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, admissionQuizOptions, itemUnavailable, lessonOptions, levelName, mockOptions, ohOptions } from './catalog';
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' });
 const cell = (s: 'done' | 'below' | 'todo') =>
@@ -198,6 +198,14 @@ export default function ClassAssignmentsView({
                           {a.items.map((it, i) => (
                             <th key={i} className="px-1 py-1 font-black text-left max-w-[180px]" title={`${it.title} – ${itemRequirement(it)}`}>
                               <span className="line-clamp-2">{it.title}</span>
+                              {itemUnavailable(it) && (
+                                <span
+                                  className="block text-[10px] font-black text-amber-600"
+                                  title="Ennek az altémának a tananyaga átdolgozás alatt áll, a kvíze most nem érhető el: a diákok ezt a feladatot jelenleg nem tudják teljesíteni."
+                                >
+                                  ⚠ átdolgozás alatt
+                                </span>
+                              )}
                               <span className="block font-medium text-slate-400">{itemRequirement(it)}</span>
                             </th>
                           ))}
@@ -443,11 +451,17 @@ function AssignmentEditor({
               {kind === 'admission-quiz' ? (
                 <>
                   <select className={select} value={subtopic || admOpts[0]?.subtopicId} onChange={(e) => setSubtopic(e.target.value)}>
-                    {admOpts.map((o) => (
-                      <option key={o.subtopicId} value={o.subtopicId}>
-                        {o.topicTitle.replace(/^(\d+)\..*/, '$1.')} {o.title}
-                        {o.hasQuiz ? '' : ' (régi kvíz)'}
-                      </option>
+                    {[...new Set(admOpts.map((o) => o.topicTitle))].map((tt) => (
+                      <optgroup key={tt} label={tt}>
+                        {admOpts
+                          .filter((o) => o.topicTitle === tt)
+                          .map((o) => (
+                            <option key={o.subtopicId} value={o.subtopicId}>
+                              {o.number} {o.title}
+                              {o.hasQuiz ? '' : ' (régi kvíz)'}
+                            </option>
+                          ))}
+                      </optgroup>
                     ))}
                   </select>
                   <select className={select} value={level} onChange={(e) => setLevel(Number(e.target.value) as 1 | 2 | 3)}>

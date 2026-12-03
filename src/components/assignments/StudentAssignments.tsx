@@ -8,6 +8,7 @@ import { useAdmissionProgress } from '@/components/math/admission/progress/admis
 import { useExamAttempts } from '@/components/math/admission/archive/examResults';
 import { markDone, markSeen } from './assignmentAlerts';
 import { assignmentStatus, effectiveDue, isOverdue, itemLink, itemRequirement, itemStatus, periodKey, recurrenceLabel, subscribeStudentAssignments, windowOf, type Assignment, type StudentResults } from './assignmentService';
+import { itemUnavailable } from './catalog';
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'short' });
 
@@ -97,12 +98,21 @@ export default function StudentAssignments() {
               {it.kind === 'lesson' && it.subtitle && <span className="text-xs text-slate-400">{it.subtitle}</span>}
               <span className="text-xs text-slate-500">– cél: {itemRequirement(it)}</span>
               {s.result && <span className={cn('text-xs font-black', s.state === 'done' ? 'text-emerald-700' : 'text-amber-600')}>(eddig: {s.result})</span>}
-              <button
-                onClick={() => navigate(itemLink(it))}
-                className="ml-auto inline-flex items-center gap-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 text-xs font-black text-white"
-              >
-                Megnyitás <ExternalLink className="w-3.5 h-3.5" />
-              </button>
+              {itemUnavailable(it) && s.state !== 'done' ? (
+                <span
+                  className="ml-auto rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-black text-amber-700"
+                  title="Ennek az altémának a tananyaga átdolgozás alatt áll, a kvíze most nem érhető el. Szólj a tanárodnak!"
+                >
+                  Átdolgozás alatt
+                </span>
+              ) : (
+                <button
+                  onClick={() => navigate(itemLink(it))}
+                  className="ml-auto inline-flex items-center gap-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 text-xs font-black text-white"
+                >
+                  Megnyitás <ExternalLink className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           );
         })}

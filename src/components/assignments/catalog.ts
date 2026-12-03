@@ -5,6 +5,7 @@ import { OH_EXAMS, examKey, ohCode, roundLabel } from '@/components/math/admissi
 import { MOCK_EXAMS } from '@/components/math/admission/mock/registry';
 import { mockKey } from '@/components/math/admission/mock/types';
 import type { AssignmentItem } from './assignmentService';
+import { subtopicAvailable, subtopicInfo } from '@/components/math/admission/subtopicIndex';
 
 /** A kiosztható elemek katalógusa a tanári választóhoz. */
 
@@ -35,6 +36,8 @@ export function lessonOptions(): LessonOption[] {
 
 export interface AdmissionQuizOption {
   topicTitle: string;
+  /** az altéma fix sorszáma, pl. „2.1” */
+  number: string;
   subtopicId: string;
   title: string;
   hasQuiz: boolean;
@@ -44,7 +47,7 @@ export function admissionQuizOptions(examType: ExamType): AdmissionQuizOption[] 
   return admissionTopics.flatMap((t) =>
     t.subtopics
       .filter((s) => hasContent(s) && isForLevel(s.levels, examType))
-      .map((s) => ({ topicTitle: t.title, subtopicId: s.id, title: s.shortTitle ?? s.title, hasQuiz: !!s.practiceQuiz?.[examType] })),
+      .map((s) => ({ topicTitle: t.title, number: subtopicInfo(s.id)?.number ?? '', subtopicId: s.id, title: s.shortTitle ?? s.title, hasQuiz: !!s.practiceQuiz?.[examType] })),
   );
 }
 
@@ -63,3 +66,10 @@ export { ALL_EXAM_TYPES, EXAM_TYPE_LABEL };
 
 const LEVEL_NAMES = { 1: 'könnyű', 2: 'közepes', 3: 'nehéz' } as const;
 export const levelName = (l: 1 | 2 | 3) => LEVEL_NAMES[l];
+
+/**
+ * Már nem teljesíthető elem: régi felvételis kvízkiosztás, amelynek altémája most átdolgozás alatt áll („Hamarosan”),
+ * vagy megszűnt. A diák „Átdolgozás alatt” jelzést kap link helyett, a tanár figyelmeztetést.
+ */
+export const itemUnavailable = (item: AssignmentItem): boolean =>
+  item.kind === 'admission-quiz' && !subtopicAvailable(item.subtopicId);
