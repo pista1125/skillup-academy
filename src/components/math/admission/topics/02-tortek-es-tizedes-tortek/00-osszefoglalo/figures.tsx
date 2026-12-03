@@ -1,4 +1,4 @@
-/** 2.4 Törtek és tizedes törtek – altéma-specifikus ábrák. */
+/** 2. témakör (összefoglaló, szétbontás alatt) – Törtek és tizedes törtek – altéma-specifikus ábrák. */
 
 const PURPLE = '#7c3aed';
 const INDIGO = '#4f46e5';

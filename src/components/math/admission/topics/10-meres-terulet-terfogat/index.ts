@@ -3,7 +3,7 @@ import { quizMeresEasy, quizMeresMedium, quizMeresHard } from './legacyQuizzes';
 
 export const meresTopic: AdmissionTopic = {
   id: "a-meres",
-  title: "9. Mérés, terület és térfogat",
+  title: "10. Mérés, terület és térfogat",
   icon: "📐",
   color: "from-teal-500 to-teal-600",
   subtopics: [

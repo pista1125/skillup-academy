@@ -5,7 +5,7 @@ import { kerekitesQuizNegyedik } from './quiz/negyedik';
 import { kerekitesQuizHatodik } from './quiz/hatodik';
 import { kerekitesQuizNyolcadik } from './quiz/nyolcadik';
 
-/** 2.2 Kerekítés és becslés: kerekítés helyiértékre, számszomszédok, visszafelé kerekítés (határok), becslés, a helyzet szerinti kerekítés. */
+/** 3.2 Kerekítés és becslés: kerekítés helyiértékre, számszomszédok, visszafelé kerekítés (határok), becslés, a helyzet szerinti kerekítés. */
 export const kerekitesSubtopic: AdmissionSubtopicContent = {
   // Az azonosító a régi „A kerekítés szabályainak alkalmazása” altémáé, hogy a kvízeredmények megmaradjanak.
   id: 'a-num-kerekites',

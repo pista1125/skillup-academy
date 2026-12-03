@@ -17,7 +17,7 @@ const SUMMARY_FELSO = [
 ];
 
 /**
- * 2.2 Kerekítés és becslés – ELMÉLET (Tananyag fül).
+ * 3.2 Kerekítés és becslés – ELMÉLET (Tananyag fül).
  * A szakaszcímeket a Kidolgozott feladatok `basedOn` mezői hivatkozzák – átnevezéskor ott is javítsd!
  */
 export const kerekitesTheory: LessonBlock[] = [

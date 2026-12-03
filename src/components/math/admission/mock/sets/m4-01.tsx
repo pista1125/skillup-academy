@@ -191,7 +191,7 @@ export const m4_01: MockExam = {
   tasks: [
     {
       badge: 'Kerekítés',
-      topic: 2,
+      topic: 3,
       intro: 'Mazsola, a kismalac kártyákra írta ezeket a számokat:',
       figure: <NumberCards nums={[3608, 3590, 3655, 3549, 3701, 3650, 3596]} />,
       items: [
@@ -214,7 +214,7 @@ export const m4_01: MockExam = {
     },
     {
       badge: 'Számpiramis',
-      topic: 2,
+      topic: 3,
       intro: 'A számpiramisban minden téglába a közvetlenül alatta lévő két tégla számának **összege** kerül. Add meg a betűvel jelölt téglák számát!',
       figure: <Pyramid />,
       items: [
@@ -227,7 +227,7 @@ export const m4_01: MockExam = {
     },
     {
       badge: 'Mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'Írd be a hiányzó mérőszámokat, illetve válaszd ki a megfelelő mértékegységet!',
       items: [
         { id: 'a', prompt: '4 m 8 cm = … cm', points: 1, suffix: 'cm', answer: { kind: 'number', value: 408 }, explain: '$400+8=408$ (vigyázz: 8 cm, nem 80 cm!)' },
@@ -278,7 +278,7 @@ export const m4_01: MockExam = {
     },
     {
       badge: 'Oszlopdiagram',
-      topic: 10,
+      topic: 11,
       intro: 'A Mesevár könyvtárában feljegyezték, hogy a hét egyes napjain hány könyvet kölcsönöztek ki. Az adatokat az oszlopdiagram mutatja.',
       figure: (
         <BarChart
@@ -391,7 +391,7 @@ export const m4_01: MockExam = {
     },
     {
       badge: 'Kiskocka-építmény',
-      topic: 9,
+      topic: 10,
       intro:
         'Bogi egyforma kiskockákból építményt rakott az asztalra. Balra az építményt látod, jobbra az alaprajzát: minden mezőbe beírtuk, **hány kiskocka van ott egymás tetején**. (Az építményben nincs lyuk, minden kocka alatt kocka vagy az asztal van.)',
       figure: <CubeBuilding />,
@@ -426,7 +426,7 @@ export const m4_01: MockExam = {
     },
     {
       badge: 'Vásárlás',
-      topic: 3,
+      topic: 4,
       intro:
         'Apa a két gyerekével, Bencével és Zsófival elmegy a vidámparkba. A belépőjegy **600 Ft** fejenként, egy körhintázás **250 Ft**, egy vattacukor **350 Ft**.',
       items: [

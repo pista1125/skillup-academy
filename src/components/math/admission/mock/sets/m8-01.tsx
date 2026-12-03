@@ -42,7 +42,7 @@ export const m8_01: MockExam = {
   tasks: [
     {
       badge: 'Számolás',
-      topic: 2,
+      topic: 3,
       intro: 'Határozd meg az $A$, $B$, $C$, $D$ és $E$ értékét! Közönséges törtet és tizedestörtet is használhatsz.',
       items: [
         { id: 'a', prompt: '$A = \\dfrac{3}{4} + \\dfrac{5}{6}$', prefix: 'A =', points: 1, answer: { kind: 'number', value: 19 / 12 }, explain: '$\\frac{9}{12}+\\frac{10}{12}=\\frac{19}{12}=1\\frac{7}{12}$' },
@@ -54,7 +54,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'Tedd igazzá az alábbi egyenlőségeket a hiányzó mérőszámok beírásával!',
       items: [
         { id: 'a', prompt: '$4\\ \\text{m}^3 - 1300\\ \\text{dm}^3 = \\ldots\\ \\text{dm}^3$', points: 1, suffix: 'dm³', answer: { kind: 'number', value: 2700 }, explain: '$4000-1300=2700$' },
@@ -87,7 +87,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Diagram',
-      topic: 10,
+      topic: 11,
       intro: 'Egy iskola 8. évfolyamának tanulóit megkérdezték, hány könyvet olvastak el a nyári szünetben. A válaszokat az oszlopdiagram mutatja.',
       figure: (
         <BarChart
@@ -122,7 +122,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Koordináta-rendszer',
-      topic: 5,
+      topic: 6,
       intro: 'Az ábrán látható koordináta-rendszerben megadtuk az $A(-3;\\ 1)$, a $B(3;\\ -2)$ és a $C(1;\\ 4)$ pontot. A pontokat a válaszokban így add meg: (x; y).',
       figure: (
         <CoordPlane
@@ -147,7 +147,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Százalékszámítás',
-      topic: 4,
+      topic: 5,
       intro: 'Egy futócipő ára **24 000 Ft** volt. Januárban az árát **15%-kal csökkentették**, februárban a januári árat **10%-kal megemelték**.',
       items: [
         { id: 'a', prompt: 'Mennyibe került a cipő januárban?', points: 1, suffix: 'Ft', answer: { kind: 'number', value: 20400 }, explain: '$24\\,000\\cdot0{,}85=20\\,400$' },
@@ -171,7 +171,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Szögszámítás',
-      topic: 8,
+      topic: 9,
       intro: `Az ábrán vázolt $ABC$ háromszögben $AB = AC$, és a $BAC$ szög $40°$-os. A $D$ pont az $AC$ oldalon úgy helyezkedik el, hogy $BD = BC$. ${SKETCH_NOTE}`,
       figure: <AngleFigure />,
       items: [
@@ -183,7 +183,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Feleletválasztás',
-      topic: 2,
+      topic: 3,
       intro: 'Minden kérdésnél válaszd ki az egyetlen helyes választ!',
       items: [
         { id: 'a', prompt: 'Mennyi $2^5 - 5^2$ értéke?', points: 1, answer: { kind: 'choice', options: ['(A) 0', '(B) 7', '(C) 9', '(D) 17'], correct: 1 }, explain: '$32-25=7$' },
@@ -194,7 +194,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Térgeometria',
-      topic: 9,
+      topic: 10,
       intro: `Három egybevágó négyzetes oszlopból ragasztottuk össze az ábrán látható testet. Egy oszlop alapéle **2 cm**, magassága **6 cm**. Két oszlopot egymás mellé fektettünk, a hátsó tetejére pedig ráragasztottuk a harmadikat. (A ragasztási felületek teljes téglalapok.) ${SKETCH_NOTE}`,
       figure: (
         <CuboidSolid
@@ -228,7 +228,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Szöveges feladat egyenlettel',
-      topic: 3,
+      topic: 4,
       intro:
         'Anna, Bence és Csilla testvérek. Életkoruk összege ma **34 év**. Bence **4 évvel idősebb** Annánál. Csilla most **kétszer annyi idős**, mint amennyi Anna volt **3 évvel ezelőtt**.',
       items: [

@@ -42,7 +42,7 @@ describe('próbafelvételi – feladatsorok szerkezete', () => {
       expect(examMax(e)).toBe(50);
       for (const t of e.tasks) {
         expect(t.topic).toBeGreaterThanOrEqual(1);
-        expect(t.topic).toBeLessThanOrEqual(10);
+        expect(t.topic).toBeLessThanOrEqual(11);
         for (const it of t.items) {
           if (it.answer.kind === 'self') expect(it.answer.rubric.reduce((s, r) => s + r.points, 0)).toBe(it.points);
           if (it.answer.kind === 'choice') expect(it.answer.correct).toBeLessThan(it.answer.options.length);

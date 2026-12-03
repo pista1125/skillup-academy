@@ -106,7 +106,7 @@ export const m6_01: MockExam = {
     },
     {
       badge: 'Táblázat',
-      topic: 10,
+      topic: 11,
       intro:
         'Réka egy januári héten minden reggel 7 órakor leolvasta a kerti hőmérőt. A mért értékeket a táblázat mutatja.\n\n| Nap | hétfő | kedd | szerda | csütörtök | péntek | szombat | vasárnap |\n|---|---|---|---|---|---|---|---|\n| Hőmérséklet (°C) | $-2$ | $1$ | $3$ | $6$ | $2$ | $-1$ | $-2$ |',
       items: [
@@ -133,7 +133,7 @@ export const m6_01: MockExam = {
     },
     {
       badge: 'Mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'Pótold a hiányzó mérőszámokat!',
       items: [
         { id: 'a', prompt: '$3\\ \\text{kg}\\ 40\\ \\text{dkg} = \\ldots\\ \\text{dkg}$', points: 1, suffix: 'dkg', answer: { kind: 'number', value: 340 }, explain: '$3\\ \\text{kg}=300\\ \\text{dkg}$, $300+40=340$.' },
@@ -158,7 +158,7 @@ export const m6_01: MockExam = {
     },
     {
       badge: 'Számjegyes feltételek',
-      topic: 2,
+      topic: 3,
       intro:
         'Az **5310** olyan négyjegyű szám, amelynek a számjegyösszege **9**, és az első (ezresek helyén álló) számjegye **nagyobb** bármelyik másik számjegyénél.',
       items: [
@@ -180,7 +180,7 @@ export const m6_01: MockExam = {
     },
     {
       badge: 'Terület, kerület',
-      topic: 9,
+      topic: 10,
       intro: `Egy $12\\ \\text{cm} \\times 8\\ \\text{cm}$-es téglalap alakú kartonlap jobb felső sarkából kivágtunk egy $5\\ \\text{cm} \\times 3\\ \\text{cm}$-es téglalapot. ${SKETCH_NOTE}`,
       figure: <CardboardFigure />,
       items: [
@@ -207,7 +207,7 @@ export const m6_01: MockExam = {
     },
     {
       badge: 'Törtrészes szöveges feladat',
-      topic: 3,
+      topic: 4,
       intro:
         'Lili egy regényt három nap alatt olvasott el. Az első napon a könyv oldalainak $\\dfrac{1}{3}$ részét és még 8 oldalt olvasott el. A második napon a megmaradt oldalak felét olvasta el. A harmadik napon a hátralévő **46 oldallal** végzett.',
       items: [
@@ -239,7 +239,7 @@ export const m6_01: MockExam = {
     },
     {
       badge: 'Kiskockákból épített test',
-      topic: 9,
+      topic: 10,
       intro:
         'Egy $4\\ \\text{cm} \\times 3\\ \\text{cm} \\times 2\\ \\text{cm}$-es téglatestet 1 cm élű, egybevágó kiskockákból raktunk össze. Ezután a téglatest teljes külső felületét (az alját is) kékre festettük.',
       figure: (

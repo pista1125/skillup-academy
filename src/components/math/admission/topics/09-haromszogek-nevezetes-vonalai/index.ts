@@ -3,7 +3,7 @@ import { quizHaromszogVonalaiEasy, quizHaromszogVonalaiMedium, quizHaromszogVona
 
 export const haromszogVonalaiTopic: AdmissionTopic = {
   id: "a-haromszog-vonalai",
-  title: "8. Háromszögek nevezetes vonalai",
+  title: "9. Háromszögek nevezetes vonalai",
   icon: "🔺",
   color: "from-orange-500 to-orange-600",
   subtopics: [

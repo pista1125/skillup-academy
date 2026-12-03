@@ -3,7 +3,7 @@ import { quizGeometriaEasy, quizGeometriaMedium, quizGeometriaHard } from './leg
 
 export const geometriaTopic: AdmissionTopic = {
   id: "a-geometria",
-  title: "6. Geometriai alakzatok",
+  title: "7. Geometriai alakzatok",
   icon: "📐",
   color: "from-rose-500 to-rose-600",
   subtopics: [

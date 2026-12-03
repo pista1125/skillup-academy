@@ -102,7 +102,7 @@ export const m8_02: MockExam = {
   tasks: [
     {
       badge: 'Számolás',
-      topic: 2,
+      topic: 3,
       intro: 'Határozd meg az $A$, $B$, $C$, $D$ és $E$ értékét! Közönséges törtet és tizedestörtet is használhatsz.',
       items: [
         { id: 'a', prompt: '$A = \\dfrac{5}{8} - \\dfrac{1}{6}$', prefix: 'A =', points: 1, answer: { kind: 'number', value: 11 / 24 }, explain: '$\\frac{15}{24}-\\frac{4}{24}=\\frac{11}{24}$' },
@@ -114,7 +114,7 @@ export const m8_02: MockExam = {
     },
     {
       badge: 'Mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'Tedd igazzá az alábbi egyenlőségeket a hiányzó mérőszámok beírásával!',
       items: [
         { id: 'a', prompt: '$3{,}6\\ \\text{l} + 450\\ \\text{ml} = \\ldots\\ \\text{cl}$', points: 1, suffix: 'cl', answer: { kind: 'number', value: 405 }, explain: '$3600+450=4050\\ \\text{ml}=405\\ \\text{cl}$' },
@@ -143,7 +143,7 @@ export const m8_02: MockExam = {
     },
     {
       badge: 'Kördiagram',
-      topic: 10,
+      topic: 11,
       intro:
         'Egy iskola 8. évfolyamának **40 tanulóját** megkérdezték, melyik a kedvenc sportága. Mindenki egy sportágat választott. A válaszokat a kördiagram mutatja; a körcikkek középponti szögeinek egy részét ráírtuk.',
       figure: <SportPie />,
@@ -164,7 +164,7 @@ export const m8_02: MockExam = {
     },
     {
       badge: 'Koordináta-rendszer',
-      topic: 5,
+      topic: 6,
       intro: 'Az ábrán látható koordináta-rendszerben megadtuk az $A(-2;\\ 1)$, a $B(1;\\ -3)$ és a $C(4;\\ 1)$ pontot. A pontokat a válaszokban így add meg: (x; y).',
       figure: (
         <CoordPlane
@@ -195,7 +195,7 @@ export const m8_02: MockExam = {
     },
     {
       badge: 'Ár-összehasonlítás',
-      topic: 4,
+      topic: 5,
       intro:
         'Lili 12 füzetet szeretne venni. A **Pötty** papírboltban egy füzet 320 Ft, és akció van: *„4-et vihetsz, 3-at fizetsz”* (minden negyedik füzet ingyenes). A **Csiga** papírboltban egy füzet 300 Ft, és ha valaki legalább 10 füzetet vesz, a teljes összegből **10% kedvezményt** kap.',
       items: [
@@ -220,7 +220,7 @@ export const m8_02: MockExam = {
     },
     {
       badge: 'Szögszámítás',
-      topic: 8,
+      topic: 9,
       intro: `Az ábrán vázolt $ABC$ háromszögben a $BAC$ szög $64°$-os, az $ABC$ szög $72°$-os. A $C$ csúcsnál lévő szög szögfelezője az $AB$ oldalt a $D$ pontban metszi, a $C$ csúcsból induló magasság talppontja $T$. ${SKETCH_NOTE}`,
       figure: <BisectorFigure />,
       items: [
@@ -232,7 +232,7 @@ export const m8_02: MockExam = {
     },
     {
       badge: 'Biztos – lehetséges – lehetetlen',
-      topic: 10,
+      topic: 11,
       intro:
         'Egy dobozban **3 piros, 4 kék és 5 zöld** golyó van. Bekötött szemmel kihúzunk **6 golyót**. Döntsd el az alábbi állításokról, hogy biztosan teljesülnek, lehetségesek (de nem biztosak), vagy lehetetlenek!',
       items: [
@@ -244,7 +244,7 @@ export const m8_02: MockExam = {
     },
     {
       badge: 'Térgeometria',
-      topic: 9,
+      topic: 10,
       intro: `Hat egybevágó, **2 cm élű** kockából lépcsőt ragasztottunk össze az ábra szerint: alul 3, középen 2, felül 1 kocka van, egy sorban. (A ragasztási felületek teljes lapok.) ${SKETCH_NOTE}`,
       figure: (
         <CuboidSolid
@@ -285,7 +285,7 @@ export const m8_02: MockExam = {
     },
     {
       badge: 'Szöveges feladat egyenlettel',
-      topic: 3,
+      topic: 4,
       intro:
         'Zsófi a nyári szünetben elolvasott egy könyvet. Az első héten a könyv **negyedét** olvasta el. A második héten a megmaradt rész **$\\dfrac{2}{5}$ részét és még 12 oldalt** olvasott el. A harmadik héten befejezte a könyvet: ekkor **60 oldalt** olvasott.',
       items: [

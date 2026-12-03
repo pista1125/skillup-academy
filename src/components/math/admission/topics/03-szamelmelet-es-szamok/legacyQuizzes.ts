@@ -1,7 +1,7 @@
 import { AdmissionQuizQuestion } from '../../types';
 
 // ----------------------------------------------------------------------
-// TOPIC 2: Számelmélet és számok (Quizzes)
+// TOPIC 3: Számelmélet és számok (Quizzes)
 // ----------------------------------------------------------------------
 
 // 1. Műveletek törtekkel (30 questions)

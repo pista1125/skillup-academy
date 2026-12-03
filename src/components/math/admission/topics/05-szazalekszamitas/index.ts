@@ -3,7 +3,7 @@ import { quizSzazalekEasy, quizSzazalekMedium, quizSzazalekHard } from './legacy
 
 export const szazalekTopic: AdmissionTopic = {
   id: "a-szazalek",
-  title: "4. Százalékszámítás",
+  title: "5. Százalékszámítás",
   icon: "📊",
   color: "from-emerald-500 to-emerald-600",
   subtopics: [

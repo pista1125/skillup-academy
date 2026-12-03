@@ -3,7 +3,7 @@ import { quizAlgebraEasy, quizAlgebraMedium, quizAlgebraHard } from './legacyQui
 
 export const algebraTopic: AdmissionTopic = {
   id: "a-algebra",
-  title: "3. Algebra",
+  title: "4. Algebra",
   icon: "🔤",
   color: "from-purple-500 to-purple-600",
   subtopics: [

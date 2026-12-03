@@ -3,7 +3,7 @@ import { quizStatisztikaEasy, quizStatisztikaMedium, quizStatisztikaHard } from 
 
 export const statisztikaTopic: AdmissionTopic = {
   id: "a-statisztika",
-  title: "10. Statisztika",
+  title: "11. Statisztika",
   icon: "📈",
   color: "from-indigo-500 to-indigo-600",
   subtopics: [

@@ -3,7 +3,7 @@ import { quizTranszformacioEasy, quizTranszformacioMedium, quizTranszformacioHar
 
 export const transzformacioTopic: AdmissionTopic = {
   id: "a-transzformaciok",
-  title: "7. Geometriai transzformációk",
+  title: "8. Geometriai transzformációk",
   icon: "🔄",
   color: "from-cyan-500 to-cyan-600",
   subtopics: [

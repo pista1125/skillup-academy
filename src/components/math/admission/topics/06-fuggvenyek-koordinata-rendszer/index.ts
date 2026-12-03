@@ -3,7 +3,7 @@ import { quizFuggvenyekEasy, quizFuggvenyekMedium, quizFuggvenyekHard } from './
 
 export const fuggvenyekTopic: AdmissionTopic = {
   id: "a-fuggvenyek",
-  title: "5. Függvények és koordináta-rendszer",
+  title: "6. Függvények és koordináta-rendszer",
   icon: "📈",
   color: "from-amber-500 to-amber-600",
   subtopics: [

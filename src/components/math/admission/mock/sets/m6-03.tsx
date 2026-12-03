@@ -159,7 +159,7 @@ export const m6_03: MockExam = {
     },
     {
       badge: 'Diagram',
-      topic: 10,
+      topic: 11,
       intro: 'Egy hegyi turistaházban egy héten át minden reggel 7 órakor leolvasták a hőmérőt. A mért értékeket (°C-ban) az oszlopdiagram mutatja.',
       figure: <TempChart />,
       items: [
@@ -185,7 +185,7 @@ export const m6_03: MockExam = {
     },
     {
       badge: 'Mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'Pótold a hiányzó mérőszámokat!',
       items: [
         { id: 'a', prompt: '$2\\ \\text{kg}\\ 35\\ \\text{dkg} = \\ldots\\ \\text{dkg}$', points: 1, suffix: 'dkg', answer: { kind: 'number', value: 235 }, explain: '$200+35=235$' },
@@ -240,7 +240,7 @@ export const m6_03: MockExam = {
     },
     {
       badge: 'Számjegyes feltételek',
-      topic: 2,
+      topic: 3,
       intro:
         'A **2370** olyan négyjegyű szám, amelyre igaz, hogy\n\n- minden számjegye különböző,\n- számjegyeinek összege 12,\n- osztható 5-tel.\n\nA következő kérdések is ilyen tulajdonságú négyjegyű számokra vonatkoznak.',
       items: [
@@ -259,7 +259,7 @@ export const m6_03: MockExam = {
     },
     {
       badge: 'Rácssokszög',
-      topic: 9,
+      topic: 10,
       intro: 'A négyzetrácson két sokszöget rajzoltunk. Egy rácsnégyzet oldala **1 cm** hosszú.',
       figure: <GridShapes />,
       items: [
@@ -285,7 +285,7 @@ export const m6_03: MockExam = {
     },
     {
       badge: 'Pénzváltás',
-      topic: 3,
+      topic: 4,
       intro: 'Meseországban háromféle pénz van forgalomban: **tallér**, **garas** és **peták**. Az árfolyam:\n\n- 1 tallér = 4 garas,\n- 3 garas = 10 peták.',
       items: [
         { id: 'a', prompt: 'Hány petákot ér 6 garas?', points: 1, suffix: 'peták', answer: { kind: 'number', value: 20 }, explain: '6 garas kétszer 3 garas, tehát $2\\cdot10=20$ peták.' },
@@ -310,7 +310,7 @@ export const m6_03: MockExam = {
     },
     {
       badge: 'Kockaháló',
-      topic: 9,
+      topic: 10,
       intro:
         'Egy dobókocka hálóját látod. A dobókockán bármely két szemközti lap pontjainak összege **7**. A hálón három lapra már ráírtuk a pontok számát, a többit betűvel jelöltük.',
       figure: <CubeNets />,

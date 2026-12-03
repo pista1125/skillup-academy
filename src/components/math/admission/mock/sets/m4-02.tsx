@@ -246,7 +246,7 @@ export const m4_02: MockExam = {
   tasks: [
     {
       badge: 'Számkártyák',
-      topic: 2,
+      topic: 3,
       intro:
         'Kippkopp, a gesztenyemanó négy számkártyát talált egy odúban: **0**, **4**, **6**, **9**. Mindegyik kártyát pontosan egyszer felhasználva **négyjegyű** számokat rak ki belőlük. (A 0 nem állhat a szám elején.)',
       items: [
@@ -264,7 +264,7 @@ export const m4_02: MockExam = {
     },
     {
       badge: 'Alakzatok értéke',
-      topic: 3,
+      topic: 4,
       intro:
         'A varázsló minden alakzat mögé egy számot rejtett. **Egyforma alakzat mögött ugyanaz a szám áll.** Az ábrán látható mindhárom művelet igaz. (A pont szorzást jelent.)',
       figure: <ShapeRows />,
@@ -278,7 +278,7 @@ export const m4_02: MockExam = {
     },
     {
       badge: 'Mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'Kukori és Kotkoda vásárba készül. Segíts nekik: írd be a hiányzó mérőszámokat!',
       items: [
         { id: 'a', prompt: '7 dm 4 cm = … mm', points: 1, suffix: 'mm', answer: { kind: 'number', value: 740 }, explain: '$1\\ \\text{dm}=100\\ \\text{mm}$, $1\\ \\text{cm}=10\\ \\text{mm}$: $700+40=740$.' },
@@ -314,7 +314,7 @@ export const m4_02: MockExam = {
     },
     {
       badge: 'Képdiagram',
-      topic: 10,
+      topic: 11,
       intro: 'Az erdei iskola állatai makkot gyűjtöttek. A képdiagram mutatja, ki mennyit gyűjtött. **Egy makk-kép 20 makkot jelent**, a fél makk-kép 10 makkot.',
       figure: <AcornChart />,
       items: [
@@ -426,7 +426,7 @@ export const m4_02: MockExam = {
     },
     {
       badge: 'Négyzetrács',
-      topic: 9,
+      topic: 10,
       intro:
         'Rapunzel egy várat rajzolt a négyzetrácsra. A vár két tornyos, alul kapu van rajta. A rács egy kis négyzetének oldala **1 cm**.',
       figure: <CastleGrid />,
@@ -461,7 +461,7 @@ export const m4_02: MockExam = {
     },
     {
       badge: 'Gyűjtögetés',
-      topic: 3,
+      topic: 4,
       intro:
         'Piroska perselyében **850 Ft** van. Egy **2000 Ft**-os mesekönyvre gyűjt, ezért **minden hét végén 150 Ft**-ot tesz a perselybe (máskor nem tesz bele és nem is vesz ki belőle).',
       items: [

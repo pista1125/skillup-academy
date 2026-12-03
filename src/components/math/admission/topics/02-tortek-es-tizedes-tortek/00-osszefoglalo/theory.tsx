@@ -17,7 +17,7 @@ const SUMMARY_FELSO = [
 ];
 
 /**
- * 2.4 Törtek és tizedes törtek – ELMÉLET (Tananyag fül).
+ * 2. témakör (összefoglaló, szétbontás alatt) – Törtek és tizedes törtek – ELMÉLET (Tananyag fül).
  * A szakaszcímeket a Kidolgozott feladatok `basedOn` mezői hivatkozzák – átnevezéskor ott is javítsd!
  */
 export const tortekTheory: LessonBlock[] = [
@@ -458,7 +458,7 @@ Ez éppen a törtrész számolásának megfordítása. Röviden: $12 : \\frac{3}
   {
     type: 'text',
     levels: NYOLCADIK,
-    body: `**Kapcsolat a százalékkal.** A százalék is tört: 1% $= \\frac{1}{100}$. A leggyakoribbakat érdemes fejből tudni: $\\frac{1}{2} = 50\\%$, $\\frac{1}{4} = 25\\%$, $\\frac{3}{4} = 75\\%$, $\\frac{1}{5} = 20\\%$, $\\frac{1}{10} = 10\\%$. A százalékszámítást részletesen a 4. témakör tárgyalja.`,
+    body: `**Kapcsolat a százalékkal.** A százalék is tört: 1% $= \\frac{1}{100}$. A leggyakoribbakat érdemes fejből tudni: $\\frac{1}{2} = 50\\%$, $\\frac{1}{4} = 25\\%$, $\\frac{3}{4} = 75\\%$, $\\frac{1}{5} = 20\\%$, $\\frac{1}{10} = 10\\%$. A százalékszámítást részletesen az 5. témakör tárgyalja.`,
   },
 
   // ── 7. Hétköznapok (4. osztály) ────────────────────────────

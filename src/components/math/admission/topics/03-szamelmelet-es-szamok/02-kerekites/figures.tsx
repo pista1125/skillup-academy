@@ -1,4 +1,4 @@
-/** 2.2 Kerekítés és becslés – altéma-specifikus ábrák. */
+/** 3.2 Kerekítés és becslés – altéma-specifikus ábrák. */
 
 const PURPLE = '#7c3aed';
 const INDIGO = '#4f46e5';

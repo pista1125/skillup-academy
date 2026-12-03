@@ -182,7 +182,7 @@ export const m4_03: MockExam = {
   tasks: [
     {
       badge: 'Helyi érték',
-      topic: 2,
+      topic: 3,
       intro:
         'Dömdödöm, a manó kincsesládájában **3 ezres**, **15 százas**, **4 tízes** és **27 egyes** pénzérme van. (Az ezres 1000 tallért, a százas 100 tallért, a tízes 10 tallért, az egyes 1 tallért ér.)',
       items: [
@@ -207,7 +207,7 @@ export const m4_03: MockExam = {
     },
     {
       badge: 'Műveleti sorrend',
-      topic: 2,
+      topic: 3,
       intro: 'Végezd el a műveleteket! Figyelj a műveletek sorrendjére!',
       items: [
         { id: 'a', prompt: '$36 + 4 \\cdot 5 = \\ldots$', points: 1, answer: { kind: 'number', value: 56 }, explain: 'Előbb szorzunk: $4\\cdot5=20$, aztán $36+20=56$.' },
@@ -225,7 +225,7 @@ export const m4_03: MockExam = {
     },
     {
       badge: 'Idő, mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'A Sárkánycirkusz előadása **15 óra 40 perckor** kezdődik, és **1 óra 35 percig** tart.',
       items: [
         { id: 'a', prompt: 'Hány percig tart az előadás?', points: 1, suffix: 'perc', answer: { kind: 'number', value: 95 }, explain: '$60+35=95$ perc.' },
@@ -283,7 +283,7 @@ export const m4_03: MockExam = {
     },
     {
       badge: 'Menetrend',
-      topic: 10,
+      topic: 11,
       intro: 'A Sárkányexpressz Mesekertből Felhővárosba közlekedik. A táblázat a reggeli vonat menetrendjét mutatja. (Az állomásokon a vonat csak egy pillanatra áll meg.)',
       figure: <Timetable />,
       items: [
@@ -399,7 +399,7 @@ export const m4_03: MockExam = {
     },
     {
       badge: 'Kiskocka-építmény',
-      topic: 9,
+      topic: 10,
       intro:
         'Micimackó egyforma kiskockákból lépcsős építményt ragasztott az asztalra. Az építményben **nincs üreg**: minden kiskocka az asztalon vagy egy másik kiskockán áll (a takarásban lévő részeken is).',
       figure: <CuboidSolid boxes={CUBES} unit={46} width={340} />,
@@ -434,7 +434,7 @@ export const m4_03: MockExam = {
     },
     {
       badge: 'Életkor',
-      topic: 3,
+      topic: 4,
       intro:
         'Bori, Csaba és Dóra testvérek. Életkoruk összege ma **21 év**. Bori **4 évvel idősebb** Csabánál, Dóra pedig **fele annyi idős**, mint Bori.',
       items: [

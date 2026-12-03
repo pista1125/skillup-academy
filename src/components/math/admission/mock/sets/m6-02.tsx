@@ -51,7 +51,7 @@ export const m6_02: MockExam = {
     },
     {
       badge: 'Diagram',
-      topic: 10,
+      topic: 11,
       intro: 'A Tölcsér fagyizó egy nyári héten minden nap feljegyezte, hány gombóc fagylaltot adott el. Az adatokat az oszlopdiagram mutatja.',
       figure: (
         <BarChart
@@ -94,7 +94,7 @@ export const m6_02: MockExam = {
     },
     {
       badge: 'Mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'Pótold a hiányzó mérőszámokat!',
       items: [
         { id: 'a', prompt: '$1{,}2\\ \\text{t} - 450\\ \\text{kg} = \\ldots\\ \\text{kg}$', points: 1, suffix: 'kg', answer: { kind: 'number', value: 750 }, explain: '$1200-450=750$' },
@@ -119,7 +119,7 @@ export const m6_02: MockExam = {
     },
     {
       badge: 'Számjegyes feltételek',
-      topic: 2,
+      topic: 3,
       intro:
         'Az **1356** olyan négyjegyű szám, amelynek számjegyei balról jobbra haladva **egyre nagyobbak** (mindegyik nagyobb az előzőnél), és a számjegyeinek összege **15**.',
       items: [
@@ -149,7 +149,7 @@ export const m6_02: MockExam = {
     },
     {
       badge: 'Összerakott téglalapok',
-      topic: 6,
+      topic: 7,
       intro: `Négy egybevágó téglalapot az ábrán látható módon összeillesztettünk. Így egy nagy négyzetet kaptunk, amelynek a közepén egy négyzet alakú lyuk maradt. A nagy négyzet kerülete **40 cm**, a lyuk területe $16\\ \\text{cm}^2$. ${SKETCH_NOTE}`,
       figure: <FrameFigure />,
       items: [
@@ -176,7 +176,7 @@ export const m6_02: MockExam = {
     },
     {
       badge: 'Pénzváltás',
-      topic: 3,
+      topic: 4,
       intro: 'Meseországban háromféle pénz van: tallér, peták és garas. **3 tallér ugyanannyit ér, mint 5 peták**, és **2 peták ugyanannyit ér, mint 7 garas**.',
       items: [
         { id: 'a', prompt: 'Hány petákot ér 12 tallér?', points: 1, suffix: 'peták', answer: { kind: 'number', value: 20 }, explain: '12 tallér = $4\\cdot3$ tallér, ez $4\\cdot5=20$ peták.' },
@@ -201,7 +201,7 @@ export const m6_02: MockExam = {
     },
     {
       badge: 'Kiskockákból épített test',
-      topic: 9,
+      topic: 10,
       intro:
         'Egy háromfokú lépcsőt 1 cm élű, egybevágó kiskockákból ragasztottunk össze az ábra szerint. A lépcső 2 kiskocka mély, a legmagasabb része 3 kiskocka magas, és minden lépcsőfok 1 kiskocka magas és 1 kiskocka széles. (A hátul vagy alul takart helyeken sincs üreg.)',
       figure: (

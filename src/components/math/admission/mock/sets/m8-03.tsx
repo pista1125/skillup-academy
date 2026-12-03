@@ -153,7 +153,7 @@ export const m8_03: MockExam = {
   tasks: [
     {
       badge: 'Számolás',
-      topic: 2,
+      topic: 3,
       intro: 'Határozd meg az $A$, $B$, $C$, $D$ és $E$ értékét! Közönséges törtet és tizedestörtet is használhatsz.',
       items: [
         { id: 'a', prompt: '$A = 1\\dfrac{2}{5} - \\dfrac{3}{4}$', prefix: 'A =', points: 1, answer: { kind: 'number', value: 13 / 20 }, explain: '$\\frac{28}{20}-\\frac{15}{20}=\\frac{13}{20}=0{,}65$' },
@@ -165,7 +165,7 @@ export const m8_03: MockExam = {
     },
     {
       badge: 'Mértékegységek',
-      topic: 9,
+      topic: 10,
       intro: 'Tedd igazzá az alábbi egyenlőségeket a hiányzó mérőszámok beírásával!',
       items: [
         { id: 'a', prompt: '$6\\ \\text{dl} + 0{,}35\\ \\text{l} = \\ldots\\ \\text{ml}$', points: 1, suffix: 'ml', answer: { kind: 'number', value: 950 }, explain: '$600+350=950$' },
@@ -194,7 +194,7 @@ export const m8_03: MockExam = {
     },
     {
       badge: 'Grafikon',
-      topic: 10,
+      topic: 11,
       intro:
         'Petra egy szombati kerékpártúrán vett részt. Reggel 8:00-kor indult otthonról, és 14:00-kor ért haza. A grafikon azt mutatja, hogy az egyes időpontokban milyen messze volt az otthonától. (Útközben mindvégig ugyanazon az úton haladt.)',
       figure: <TripGraph />,
@@ -208,7 +208,7 @@ export const m8_03: MockExam = {
     },
     {
       badge: 'Lineáris függvény',
-      topic: 5,
+      topic: 6,
       intro:
         'Az $f$ függvény hozzárendelési szabálya: $f(x) = -\\dfrac{1}{2}x + 3$. A pontokat a válaszokban így add meg: (x; y). (Ha segít, vázold fel a grafikont egy füzetlapon!)',
       items: [
@@ -233,7 +233,7 @@ export const m8_03: MockExam = {
     },
     {
       badge: 'Keverék, százalék',
-      topic: 4,
+      topic: 5,
       intro: 'Egy kancsóban **2,4 liter** málnaszörp-keverék van, amelynek **15%-a szörp**, a többi víz.',
       items: [
         { id: 'a', prompt: 'Hány dl szörp van a kancsóban?', points: 1, suffix: 'dl', answer: { kind: 'number', value: 3.6 }, explain: '$24\\ \\text{dl}\\cdot0{,}15=3{,}6\\ \\text{dl}$' },
@@ -258,7 +258,7 @@ export const m8_03: MockExam = {
     },
     {
       badge: 'Szögszámítás',
-      topic: 7,
+      topic: 8,
       intro: `Az $ABC$ háromszögben a $BAC$ szög $30°$-os, az $ABC$ szög $100°$-os. A háromszöget az $A$ pont körül **$50°$-kal** elforgatjuk (a $B$ pont a $C$ felé mozdul el). A $B$ pont képe $B'$, a $C$ pont képe $C'$. ${SKETCH_NOTE}`,
       figure: <RotationFigure />,
       items: [
@@ -277,7 +277,7 @@ export const m8_03: MockExam = {
     },
     {
       badge: 'Feleletválasztás',
-      topic: 2,
+      topic: 3,
       intro: 'Minden kérdésnél válaszd ki az egyetlen helyes választ!',
       items: [
         {
@@ -312,7 +312,7 @@ export const m8_03: MockExam = {
     },
     {
       badge: 'Térgeometria',
-      topic: 9,
+      topic: 10,
       intro: `Az ábrán látható test két téglatestből áll. Az alsó téglatest $8\\ \\text{cm}$ hosszú, $5\\ \\text{cm}$ mély és $2\\ \\text{cm}$ magas. A tetejére, a bal széléhez igazítva, egy $5\\ \\text{cm}$ hosszú, $5\\ \\text{cm}$ mély és $2\\ \\text{cm}$ magas téglatestet ragasztottunk. ${SKETCH_NOTE}`,
       figure: (
         <CuboidSolid
@@ -361,7 +361,7 @@ export const m8_03: MockExam = {
     },
     {
       badge: 'Szöveges feladat egyenlettel',
-      topic: 3,
+      topic: 4,
       intro:
         'Peti reggel 9:00-kor kerékpárral elindult az $A$ városból a 45 km-re lévő $B$ város felé, állandó **18 km/h** sebességgel. Az édesapja 9:40-kor ugyanonnan, ugyanazon az úton autóval indult utána, állandó **54 km/h** sebességgel.',
       items: [

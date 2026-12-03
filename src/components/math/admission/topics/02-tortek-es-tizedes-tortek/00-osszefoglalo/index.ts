@@ -5,7 +5,7 @@ import { tortekQuizNegyedik } from './quiz/negyedik';
 import { tortekQuizHatodik } from './quiz/hatodik';
 import { tortekQuizNyolcadik } from './quiz/nyolcadik';
 
-/** 2.4 Törtek és tizedes törtek: a tört jelentése, egyenlő törtek, összehasonlítás, műveletek, törtrész, tizedes törtek. */
+/** 2. témakör, átmeneti összefoglaló lecke – Törtek és tizedes törtek: a tört jelentése, egyenlő törtek, összehasonlítás, műveletek, törtrész, tizedes törtek. */
 export const tortekSubtopic: AdmissionSubtopicContent = {
   // Az azonosító a régi „Műveletek törtekkel” altémáé, hogy a kvízeredmények megmaradjanak.
   id: 'a-num-tortek',

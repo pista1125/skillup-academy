@@ -53,7 +53,7 @@ export interface MockTask {
   intro: Md;
   figure?: ReactNode;
   items: MockItem[];
-  /** A felkészítő témaköre (1–10, lásd BLUEPRINT.md), elemzéshez. */
+  /** A felkészítő témaköre (1–11, lásd BLUEPRINT.md), elemzéshez. */
   topic: number;
   /** Rövid címke a feladattípusról (pl. „Szögszámítás”). */
   badge: string;
@@ -61,7 +61,7 @@ export interface MockTask {
   subtopic?: string;
 }
 
-/** Link a tananyaghoz: témakör (1–10), opcionális altéma, fül. */
+/** Link a tananyaghoz: témakör (1–11), opcionális altéma, fül. */
 export type OpenTopic = (topic: number, subtopic: string | undefined, tab: 'lesson' | 'quiz') => void;
 
 export interface MockExam {
@@ -75,15 +75,16 @@ export interface MockExam {
 
 export const TOPIC_NAMES: Record<number, string> = {
   1: 'Gondolkodási módszerek, kombinatorika',
-  2: 'Számelmélet és számok',
-  3: 'Algebra, szöveges feladatok',
-  4: 'Százalékszámítás, arányosság',
-  5: 'Függvények, koordináta-rendszer',
-  6: 'Geometriai alakzatok',
-  7: 'Geometriai transzformációk',
-  8: 'Háromszögek nevezetes vonalai',
-  9: 'Mérés, terület, térfogat',
-  10: 'Statisztika, valószínűség',
+  2: 'Törtek és tizedes törtek',
+  3: 'Számelmélet és számok',
+  4: 'Algebra, szöveges feladatok',
+  5: 'Százalékszámítás, arányosság',
+  6: 'Függvények, koordináta-rendszer',
+  7: 'Geometriai alakzatok',
+  8: 'Geometriai transzformációk',
+  9: 'Háromszögek nevezetes vonalai',
+  10: 'Mérés, terület, térfogat',
+  11: 'Statisztika, valószínűség',
 };
 
 export const itemMax = (it: MockItem) => it.points;
