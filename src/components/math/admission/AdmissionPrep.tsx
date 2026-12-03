@@ -38,6 +38,7 @@ import { exportElementToPDF } from '@/utils/pdfExport';
 import { AdmissionQuizQuestion, ExamType, EXAM_TYPE_LABEL, isForLevel } from './types';
 import { PracticeQuiz } from './quiz/PracticeQuiz';
 import { admissionTopics } from './registry';
+import { ComingSoonPanel } from './ComingSoonPanel';
 import { ExamArchive } from './archive/ExamArchive';
 import { MockExams } from './mock/MockExams';
 import { completedLevels, computeAdmissionXp, quizKey, useAdmissionProgress } from './progress/admissionProgress';
@@ -104,6 +105,9 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     const visible = activeTopic.subtopics.filter((s) => isForLevel(s.levels, examType));
     return visible.find((s) => s.id === selectedSubtopicId) || visible[0] || activeTopic.subtopics[0];
   }, [activeTopic, selectedSubtopicId, examType]);
+
+  /** Tervezett, még tartalom nélküli altéma: a fülek helyett az előzetes kártya látszik. */
+  const showComingSoon = !!activeSubtopic.comingSoon && !STANDALONE.includes(activeTab);
 
   // Mélylink (pl. kiosztott feladatból): /felveteli?ful=quiz|mock|papers|lesson&szint=<ExamType>&altema=<altéma-id>
   useEffect(() => {
@@ -308,6 +312,11 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                           {topicNo && <span className="opacity-60 mr-1 tabular-nums">{topicNo}.{subIdx + 1}</span>}
                           {subtopic.shortTitle ?? subtopic.title}
                         </span>
+                        {subtopic.comingSoon && (
+                          <span className="text-[9px] font-black uppercase tracking-wide text-slate-500 border border-slate-700 rounded-full px-1.5 py-0.5 flex-shrink-0">
+                            Hamarosan
+                          </span>
+                        )}
                         {isQuizDone && (
                           <span className="text-emerald-500 text-xs flex-shrink-0" title="Kvíz sikeresen teljesítve">
                             ✓
@@ -493,7 +502,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         </header>
 
         {/* Horizontal Navigation Menu */}
-        {!STANDALONE.includes(activeTab) && (
+        {!STANDALONE.includes(activeTab) && !showComingSoon && (
         <div className="border-b border-slate-200 bg-slate-50 px-6 py-2 shrink-0 flex overflow-x-auto gap-1 md:gap-2 no-scrollbar">
           <Button
             variant="ghost"
@@ -574,7 +583,20 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         </div>
         )}
 
+        {showComingSoon && (
+          <ComingSoonPanel
+            subtopic={activeSubtopic}
+            examType={examType}
+            number={(() => {
+              const topicNo = activeTopic.title.match(/^(\d+)\./)?.[1];
+              const idx = visibleSubtopics(activeTopic).findIndex((s) => s.id === activeSubtopic.id);
+              return topicNo && idx >= 0 ? `${topicNo}.${idx + 1}` : undefined;
+            })()}
+          />
+        )}
+
         {/* Tab Contents */}
+        {!showComingSoon && (
         <div className={cn("p-6 max-w-5xl mx-auto w-full", activeTab === 'ai-assistant' && "p-3 sm:p-4")}>
           {/* Worked Examples Tab */}
           {activeTab === 'examples' && (
@@ -1161,6 +1183,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
           {activeTab === 'papers' && <ExamArchive examType={examType} />}
           {activeTab === 'mock' && <MockExams examType={examType} onOpenTopic={openTopicFromMock} />}
         </div>
+        )}
       </main>
     </div>
   );

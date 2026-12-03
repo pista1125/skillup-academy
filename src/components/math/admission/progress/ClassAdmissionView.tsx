@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight, GraduationCap, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { TeacherClass } from '@/services/teacherClassService';
-import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, isForLevel, type ExamType } from '../types';
+import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, hasContent, isForLevel, type ExamType } from '../types';
 import { admissionTopics } from '../registry';
 import { fetchExamAttemptsFor, type ExamAttempt } from '../archive/examResults';
 import { completedLevels, computeAdmissionXp, fetchAdmissionProgress, quizKey, type QuizRecord } from './admissionProgress';
@@ -25,7 +25,7 @@ interface StudentData {
 function topicAverages(quizzes: Record<string, QuizRecord>, level: ExamType): (number | undefined)[] {
   return admissionTopics.map((t) => {
     const vals = t.subtopics
-      .filter((s) => isForLevel(s.levels, level))
+      .filter((s) => hasContent(s) && isForLevel(s.levels, level))
       .flatMap((s) => ([1, 2, 3] as const).map((lv) => quizzes[quizKey(s.id, level, lv)]?.best))
       .filter((b): b is number => b !== undefined);
     return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : undefined;
@@ -115,7 +115,7 @@ export function ClassAdmissionView({ currentClass, onAssign }: { currentClass: T
     const topic = admissionTopics[ti];
     const weakStudents = rows.filter((r) => r.topics[ti] !== undefined && r.topics[ti]! < 70).map((r) => r.s.userId);
     const subs = topic.subtopics
-      .filter((s) => isForLevel(s.levels, level))
+      .filter((s) => hasContent(s) && isForLevel(s.levels, level))
       .map((s) => {
         const vals = weakStudents.flatMap((uid) => ([1, 2, 3] as const).map((lv) => data[uid]?.quizzes[quizKey(s.id, level, lv)]?.best)).filter((v): v is number => v !== undefined);
         return { s, avg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : undefined };

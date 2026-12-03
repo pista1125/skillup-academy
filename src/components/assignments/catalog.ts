@@ -1,6 +1,6 @@
 import { getBaseIndex } from '@/lib/search/searchIndex';
 import { admissionTopics } from '@/components/math/admission/registry';
-import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, isForLevel, type ExamType } from '@/components/math/admission/types';
+import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, hasContent, isForLevel, type ExamType } from '@/components/math/admission/types';
 import { OH_EXAMS, examKey, ohCode, roundLabel } from '@/components/math/admission/archive/ohExams';
 import { MOCK_EXAMS } from '@/components/math/admission/mock/registry';
 import { mockKey } from '@/components/math/admission/mock/types';
@@ -43,7 +43,7 @@ export interface AdmissionQuizOption {
 export function admissionQuizOptions(examType: ExamType): AdmissionQuizOption[] {
   return admissionTopics.flatMap((t) =>
     t.subtopics
-      .filter((s) => isForLevel(s.levels, examType))
+      .filter((s) => hasContent(s) && isForLevel(s.levels, examType))
       .map((s) => ({ topicTitle: t.title, subtopicId: s.id, title: s.shortTitle ?? s.title, hasQuiz: !!s.practiceQuiz?.[examType] })),
   );
 }

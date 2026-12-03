@@ -7,18 +7,19 @@ Ez a témakör 2026-12-03-án vált ki a Számelméletből (korábban: 2.4 „T�
 
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
-| 2.1 | `01-ertelmezes/` | A tört értelmezése (számláló, nevező, az egész mint tört, törtvonal = osztás, vegyes szám, áltört) | ✓ | ✓ | ✓ | `a-frac-ertelmezes` | tervezett |
-| 2.2 | `02-bovites-egyszerusites/` | Bővítés és egyszerűsítés, egyenlő törtek | ✓ | ✓ | ✓ | `a-frac-bovites` | tervezett |
-| 2.3 | `03-osszehasonlitas/` | Törtek összehasonlítása, sorba rendezése, számegyenes | ✓ | ✓ | ✓ | `a-frac-osszehasonlitas` | tervezett |
-| 2.4 | `04-osszeadas-kivonas/` | Törtek összeadása és kivonása | ✓ | ✓ | ✓ | `a-num-tortek` | tervezett |
-| 2.5 | `05-szorzas-osztas/` | Törtek szorzása és osztása, reciprok | – | ✓ | ✓ | `a-frac-szorzas` | tervezett |
-| 2.6 | `06-tortresz/` | Törtrész és visszakövetkeztetés az egészre, a maradék törtrésze (4.: fél, negyed a hétköznapokban) | ✓ | ✓ | ✓ | `a-frac-tortresz` | tervezett |
-| 2.7 | `07-tizedes-tortek/` | Tizedes törtek: helyi érték, összehasonlítás, műveletek | – | ✓ | ✓ | `a-frac-tizedes` | tervezett |
-| 2.8 | `08-atvaltas/` | Átváltás, véges és végtelen szakaszos tizedes törtek | – | ✓ | ✓ | `a-frac-atvaltas` | tervezett |
-| 2.9 | `09-negativ-osszetett/` | Negatív törtek, összetett kifejezések | – | – | ✓ | `a-frac-osszetett` | tervezett |
+| 2.1 | `01-ertelmezes/` | A tört értelmezése (számláló, nevező, az egész mint tört, törtvonal = osztás, vegyes szám, áltört) | ✓ | ✓ | ✓ | `a-frac-ertelmezes` | kész |
+| 2.2 | `02-bovites-egyszerusites/` | Bővítés és egyszerűsítés, egyenlő törtek | ✓ | ✓ | ✓ | `a-frac-bovites` | hamarosan |
+| 2.3 | `03-osszehasonlitas/` | Törtek összehasonlítása, sorba rendezése, számegyenes | ✓ | ✓ | ✓ | `a-frac-osszehasonlitas` | hamarosan |
+| 2.4 | `04-osszeadas-kivonas/` | Törtek összeadása és kivonása | ✓ | ✓ | ✓ | `a-num-tortek` | hamarosan |
+| 2.5 | `05-szorzas-osztas/` | Törtek szorzása és osztása, reciprok | – | ✓ | ✓ | `a-frac-szorzas` | hamarosan |
+| 2.6 | `06-tortresz/` | Törtrész és visszakövetkeztetés az egészre, a maradék törtrésze (4.: fél, negyed a hétköznapokban) | ✓ | ✓ | ✓ | `a-frac-tortresz` | hamarosan |
+| 2.7 | `07-tizedes-tortek/` | Tizedes törtek: helyi érték, összehasonlítás, műveletek | – | ✓ | ✓ | `a-frac-tizedes` | hamarosan |
+| 2.8 | `08-atvaltas/` | Átváltás, véges és végtelen szakaszos tizedes törtek | – | ✓ | ✓ | `a-frac-atvaltas` | hamarosan |
+| 2.9 | `09-negativ-osszetett/` | Negatív törtek, összetett kifejezések | – | – | ✓ | `a-frac-osszetett` | hamarosan |
 
-Átmenetileg a `00-osszefoglalo/` mappában a teljes korábbi lecke él (`a-num-tortek`), ebből készülnek az altémák;
-a szétbontás végén a mappa megszűnik.
+A „hamarosan” altémák a menüben már látszanak (`comingSoonSubtopic`, a `types.ts`-ben), a tartalom helyén előzetes kártya áll
+a requirements-szövegekkel. A régi, egyben lévő lecke (`00-osszefoglalo/`) már nincs a menüben; az altémák ebből készülnek,
+a szétbontás végén a mappa megszűnik. Az áltört definíciója (a felhasználó döntése): számláló ≥ nevező, tehát a 8/8 is áltört.
 
 ## Megjegyzések
 

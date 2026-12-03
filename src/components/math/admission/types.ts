@@ -145,6 +145,11 @@ export interface AdmissionSubtopicContent {
   level: number; // Nesting depth: 0, 1, 2...
   /** Mely vizsgatípusok anyaga; ha hiányzik: mindegyiké. */
   levels?: ExamType[];
+  /**
+   * Tervezett, még tartalom nélküli altéma: a menüben „Hamarosan” címkével látszik, a tartalom helyén egy
+   * előzetes kártya jelenik meg (a requirements* mezők szövegével). A haladás, a kiosztás és a kvíz kihagyja.
+   */
+  comingSoon?: boolean;
 
   requirements9th: string;
   requirements6th: string;
@@ -178,6 +183,14 @@ export interface AdmissionTopic {
   color: string;
   subtopics: AdmissionSubtopicContent[];
 }
+
+/** Van-e már tartalma az altémának (nem „Hamarosan”). */
+export const hasContent = (s: Pick<AdmissionSubtopicContent, 'comingSoon'>) => !s.comingSoon;
+
+/** Tervezett („Hamarosan”) altéma létrehozása – a tartalom később kerül bele. */
+export const comingSoonSubtopic = (
+  s: Pick<AdmissionSubtopicContent, 'id' | 'title' | 'levels' | 'requirements9th' | 'requirements6th' | 'requirements8th'> & { shortTitle?: string },
+): AdmissionSubtopicContent => ({ ...s, level: 0, comingSoon: true });
 
 /** Segédfüggvény: az adott vizsgatípusnál látható-e az elem. */
 export const isForLevel = (levels: ExamType[] | undefined, exam: ExamType) =>

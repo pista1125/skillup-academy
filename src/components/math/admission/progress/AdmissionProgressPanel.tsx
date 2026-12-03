@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Award, CheckCircle2, ClipboardList, GraduationCap, ListChecks, Timer } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, isForLevel, type ExamType } from '../types';
+import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, hasContent, isForLevel, type ExamType } from '../types';
 import { admissionTopics } from '../registry';
 import type { ExamAttempt } from '../archive/examResults';
 import { OH_EXAMS, ohCode, roundLabel } from '../archive/ohExams';
@@ -65,7 +65,7 @@ export function AdmissionProgressPanel({
 
   const topics = admissionTopics
     .map((t, ti) => {
-      const subs = t.subtopics.filter((s) => isForLevel(s.levels, level));
+      const subs = t.subtopics.filter((s) => hasContent(s) && isForLevel(s.levels, level));
       const rows = subs.map((s) => ({ s, best: ([1, 2, 3] as const).map((lv) => quizzes[quizKey(s.id, level, lv)]?.best) }));
       const vals = rows.flatMap((r) => r.best.filter((b): b is number => b !== undefined));
       return { t, n: ti + 1, rows, avg: vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : undefined, tried: vals.length };
