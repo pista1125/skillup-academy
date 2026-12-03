@@ -55,11 +55,11 @@ describe('próbafelvételi – feladatsorok szerkezete', () => {
 });
 
 describe('próbafelvételi – linkek a tananyaghoz', () => {
-  it('minden 1. témakörös feladat létező altémára mutat', () => {
-    const ids = new Set(admissionTopics[0].subtopics.map((s) => s.id));
+  it('minden feladat a saját témakörének egy létező altémájára mutat', () => {
     for (const e of MOCK_EXAMS)
       e.tasks.forEach((t, i) => {
-        if (t.topic === 1) expect(ids.has(t.subtopic ?? ''), `${e.id} ${i + 1}. (${t.badge})`).toBe(true);
+        const ids = new Set(admissionTopics[t.topic - 1].subtopics.map((s) => s.id));
+        expect(ids.has(t.subtopic ?? ''), `${e.id} ${i + 1}. (${t.badge}, ${t.topic}. témakör) → ${t.subtopic}`).toBe(true);
       });
   });
 });

@@ -2,6 +2,7 @@ import { BookOpen, Dumbbell } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { pctTone } from '../archive/ExamSession';
 import { TOPIC_NAMES, taskMax, type MockExam, type OpenTopic } from './types';
+import { subtopicAvailable, subtopicLabel } from '../subtopicIndex';
 
 export interface TopicRow {
   topic: number;
@@ -57,8 +58,17 @@ export function TopicBreakdown({ rows, onOpenTopic, title }: { rows: TopicRow[];
               <span className="w-16 text-right text-xs font-bold text-slate-600">
                 {r.got}/{r.max}
               </span>
-              {onOpenTopic && pct < 0.8 && (
-                <span className="flex gap-1.5">
+              {onOpenTopic && pct < 0.8 && r.subtopic && !subtopicAvailable(r.subtopic) && (
+                <span
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-bold text-slate-400"
+                  title="Ennek az altémának a tananyaga hamarosan elkészül."
+                >
+                  {subtopicLabel(r.subtopic)} · Hamarosan
+                </span>
+              )}
+              {onOpenTopic && pct < 0.8 && (!r.subtopic || subtopicAvailable(r.subtopic)) && (
+                <span className="flex flex-wrap items-center gap-1.5">
+                  {r.subtopic && <span className="text-[11px] text-slate-500">{subtopicLabel(r.subtopic)}:</span>}
                   <button
                     onClick={() => onOpenTopic(r.topic, r.subtopic, 'lesson')}
                     className="inline-flex items-center gap-1 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 px-2 py-1 text-[11px] font-bold text-purple-700"
@@ -79,8 +89,8 @@ export function TopicBreakdown({ rows, onOpenTopic, title }: { rows: TopicRow[];
       </div>
       {onOpenTopic && weak.length > 0 && (
         <p className="mt-3 text-xs text-slate-500">
-          Ahol 80% alatt maradtál, ott a gombokkal egyenesen a témakör tananyagához vagy gyakorló kvízéhez juthatsz (az 1. témakörnél a feladat típusához
-          illő altémához).
+          Ahol 80% alatt maradtál, ott a gombokkal egyenesen a feladat típusához illő altéma tananyagához vagy gyakorló kvízéhez juthatsz.
+          A „Hamarosan” jelzésű altémák tananyaga még készül.
         </p>
       )}
     </div>

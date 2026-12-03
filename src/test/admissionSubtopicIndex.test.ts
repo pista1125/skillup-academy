@@ -25,3 +25,8 @@ describe('felvételi altéma-index', () => {
     expect(opts.every((o) => subtopicAvailable(o.subtopicId) && /^\d+\.\d+$/.test(o.number))).toBe(true);
   });
 });
+
+import { TOPIC_NAMES } from '@/components/math/admission/mock/types';
+it('a próbafelvételi témakörnevei egyeznek a menüvel', () => {
+  admissionTopics.forEach((t, i) => expect(`${i + 1}. ${TOPIC_NAMES[i + 1]}`).toBe(t.title));
+});

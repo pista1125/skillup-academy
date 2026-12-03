@@ -74,16 +74,16 @@ export interface MockExam {
 }
 
 export const TOPIC_NAMES: Record<number, string> = {
-  1: 'Gondolkodási módszerek, kombinatorika',
+  1: 'Gondolkodási módszerek, logika, kombinatorika',
   2: 'Törtek és tizedes törtek',
   3: 'Számelmélet és számok',
-  4: 'Algebra, szöveges feladatok',
+  4: 'Algebra és szöveges feladatok',
   5: 'Arányosság és százalékszámítás',
-  6: 'Függvények, koordináta-rendszer',
+  6: 'Függvények és koordináta-rendszer',
   7: 'Geometriai alakzatok',
   8: 'Geometriai transzformációk',
   9: 'Háromszögek nevezetes vonalai',
-  10: 'Mérés, terület, térfogat',
+  10: 'Mérés, terület és térfogat',
   11: 'Statisztika és valószínűség',
 };
 

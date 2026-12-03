@@ -149,7 +149,7 @@ export const m6_02: MockExam = {
     },
     {
       badge: 'Összerakott téglalapok',
-      topic: 7,
+      topic: 10,
       intro: `Négy egybevágó téglalapot az ábrán látható módon összeillesztettünk. Így egy nagy négyzetet kaptunk, amelynek a közepén egy négyzet alakú lyuk maradt. A nagy négyzet kerülete **40 cm**, a lyuk területe $16\\ \\text{cm}^2$. ${SKETCH_NOTE}`,
       figure: <FrameFigure />,
       items: [

@@ -171,7 +171,7 @@ export const m8_01: MockExam = {
     },
     {
       badge: 'Szögszámítás',
-      topic: 9,
+      topic: 7,
       intro: `Az ábrán vázolt $ABC$ háromszögben $AB = AC$, és a $BAC$ szög $40°$-os. A $D$ pont az $AC$ oldalon úgy helyezkedik el, hogy $BD = BC$. ${SKETCH_NOTE}`,
       figure: <AngleFigure />,
       items: [
