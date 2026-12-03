@@ -98,6 +98,9 @@ export function ClassAdmissionView({ currentClass, onAssign }: { currentClass: T
     });
   }, [data, students, level]);
 
+  /** Van-e a témakörnek ezen a szinten kész (nem „Hamarosan”) altémája. */
+  const topicReady = admissionTopics.map((t) => t.subtopics.some((s) => hasContent(s) && isForLevel(s.levels, level)));
+
   // Osztályszintű témakör-átlag (azokból, akik kitöltöttek valamit).
   const classTopic = admissionTopics.map((_, i) => {
     const vals = rows.map((r) => r.topics[i]).filter((v): v is number => v !== undefined);
@@ -192,7 +195,11 @@ export function ClassAdmissionView({ currentClass, onAssign }: { currentClass: T
               <th className="px-2 py-2 font-black" title="Felvételi XP">XP</th>
               <th className="px-2 py-2 font-black" title="Teljesített szintek (≥80%)">Kész</th>
               {admissionTopics.map((t, i) => (
-                <th key={t.id} className="px-1 py-2 font-black w-10" title={t.title}>
+                <th
+                  key={t.id}
+                  className={cn('px-1 py-2 font-black w-10', !topicReady[i] && 'text-slate-300')}
+                  title={topicReady[i] ? t.title : `${t.title} – ezen a szinten még nincs kész altéma (Hamarosan)`}
+                >
                   {i + 1}.
                 </th>
               ))}
@@ -216,9 +223,15 @@ export function ClassAdmissionView({ currentClass, onAssign }: { currentClass: T
                   <td className="px-2 py-2 text-center font-mono">{r.done}</td>
                   {r.topics.map((v, i) => (
                     <td key={i} className="px-0.5 py-1">
-                      <div className={cn('rounded-md text-center py-1 font-bold', cellTone(v))} title={`${admissionTopics[i].title}: ${v ?? '–'}%`}>
-                        {v ?? '–'}
-                      </div>
+                      {topicReady[i] ? (
+                        <div className={cn('rounded-md text-center py-1 font-bold', cellTone(v))} title={`${admissionTopics[i].title}: ${v ?? '–'}%`}>
+                          {v ?? '–'}
+                        </div>
+                      ) : (
+                        <div className="text-center py-1 text-slate-300" title={`${admissionTopics[i].title}: Hamarosan`}>
+                          ·
+                        </div>
+                      )}
                     </td>
                   ))}
                   <td className="px-2 py-2 text-center font-bold">{r.mockBest !== undefined ? `${r.mockBest}/50` : '–'}</td>
