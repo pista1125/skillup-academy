@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { fetchResultsForUsers, type SpeedMathResultDoc } from '@/services/speedMathService';
+import { fetchResultsForUsers, gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
 import { newlyEarned, type Badge, type PlayMode, type RoundSummary } from './engine/badges';
 import type { RoundResult } from './engine/types';
 
@@ -78,7 +78,7 @@ export function useBadgeTracker() {
     fetchResultsForUsers([user.uid])
       .then((docs) => {
         if (!alive) return;
-        setSummaries(docs.map(fromDoc).sort((a, b) => a.at - b.at));
+        setSummaries(docs.filter((d) => gameOf(d) === 'villam').map(fromDoc).sort((a, b) => a.at - b.at));
         setLoaded(true);
       })
       .catch(() => {

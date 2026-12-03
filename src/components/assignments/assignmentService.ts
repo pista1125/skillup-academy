@@ -4,6 +4,8 @@ import type { QuizProgressRecord } from '@/services/quizProgressService';
 import type { ExamType } from '@/components/math/admission/types';
 import { quizKey, type QuizLevel, type QuizRecord } from '@/components/math/admission/progress/admissionProgress';
 import type { ExamAttempt } from '@/components/math/admission/archive/examResults';
+import { gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
+import { GAME_META, parseLevel } from '@/components/math/games/shared/gameMeta';
 
 /**
  * Tanári feladatkiosztás: a tanár az osztályának (vagy kiválasztott diákjainak) kioszt egy vagy több elemet
@@ -23,7 +25,9 @@ export type AssignmentItem =
       minPct?: number;
     }
   | { kind: 'admission-quiz'; examType: ExamType; subtopicId: string; level: QuizLevel; title: string; minPct?: number }
-  | { kind: 'mock' | 'oh'; examType: ExamType; examKey: string; title: string; minPoints?: number };
+  | { kind: 'mock' | 'oh'; examType: ExamType; examKey: string; title: string; minPoints?: number }
+  /** Játék (Számkirakó, Számegyenes-futam, Kincsvadászat) egy adott szinten; cél: ennyi pont egy körben. */
+  | { kind: 'game'; game: 'kirako' | 'szamegyenes' | 'kincs'; level: number; title: string; minScore?: number };
 
 /** Ismétlődő feladat: hetente / kéthetente, megadott számú alkalommal (az első időszak a kiosztás napján indul). */
 export interface Recurrence {
@@ -135,6 +139,8 @@ export interface StudentResults {
   quizProgress: QuizProgressRecord[];
   admission: Record<string, QuizRecord>;
   attempts: ExamAttempt[];
+  /** Játék-eredmények (speedmath_results) – csak ha van kiosztott játék. */
+  games?: SpeedMathResultDoc[];
 }
 
 export type ItemStatus = { state: 'done' | 'below' | 'todo'; /** pl. „85%” vagy „32/50” */ result?: string };
@@ -170,6 +176,14 @@ export function itemStatus(item: AssignmentItem, r: StudentResults, w?: Window):
       const best = Math.max(...mine.map((a) => a.total));
       return { state: best >= (item.minPoints ?? 0) ? 'done' : 'below', result: `${best}/50` };
     }
+    case 'game': {
+      const mine = (r.games ?? []).filter(
+        (g) => gameOf(g) === item.game && parseLevel(g.typeIds, 0) === item.level && inWin(new Date(g.createdAtMs).toISOString(), w),
+      );
+      if (mine.length === 0) return { state: 'todo' };
+      const best = Math.max(...mine.map((g) => g.score));
+      return { state: best >= (item.minScore ?? 0) ? 'done' : 'below', result: `${best} pont` };
+    }
   }
 }
 
@@ -202,6 +216,8 @@ export function itemLink(item: AssignmentItem): string {
       return `/felveteli?ful=mock&szint=${item.examType}`;
     case 'oh':
       return `/felveteli?ful=papers&szint=${item.examType}`;
+    case 'game':
+      return GAME_META[item.game].path;
   }
 }
 
@@ -210,6 +226,8 @@ export function itemRequirement(item: AssignmentItem): string {
     case 'mock':
     case 'oh':
       return item.minPoints ? `legalább ${item.minPoints} pont` : 'megírni és kijavítani';
+    case 'game':
+      return item.minScore ? `legalább ${item.minScore} pont egy körben` : 'egy kört lejátszani';
     default:
       return item.minPct ? `legalább ${item.minPct}%` : 'kitölteni';
   }

@@ -88,7 +88,7 @@ import {
   type QuizAttemptRecord
 } from '@/services/quizProgressService';
 import { ClassQuizProgressMatrix } from '@/components/math/tools/feedback/ClassQuizProgressMatrix';
-import { ClassSpeedMathStats } from '@/components/math/games/villamszamolas/teacher/ClassSpeedMathStats';
+import { ClassGameStats } from '@/components/math/games/shared/ClassGameStats';
 import { 
   requestTeacherAccess, 
   cancelTeacherRequest, 
@@ -1310,8 +1310,8 @@ export default function ProfilePage() {
                               : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
                           )}
                         >
-                          <span aria-hidden>⚡</span>
-                          <span>Villámszámolás</span>
+                          <span aria-hidden>🎮</span>
+                          <span>Játékok</span>
                         </button>
                         <button
                           type="button"
@@ -1657,7 +1657,7 @@ export default function ProfilePage() {
                       {/* MODE C: VILLÁMSZÁMOLÁS STATISZTIKA */}
                       {classViewMode === 'speedmath' && (
                         <div className="w-full">
-                          <ClassSpeedMathStats currentClass={selectedClass} />
+                          <ClassGameStats currentClass={selectedClass} />
                         </div>
                       )}
 

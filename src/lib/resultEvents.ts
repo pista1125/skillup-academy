@@ -5,7 +5,8 @@
 export type ResultSaved =
   | { kind: 'lesson'; lessonKey: string; pct: number }
   | { kind: 'admission-quiz'; key: string; pct: number }
-  | { kind: 'exam'; examKey: string; total: number };
+  | { kind: 'exam'; examKey: string; total: number }
+  | { kind: 'game'; game: string; level: number; score: number };
 
 export const RESULT_SAVED_EVENT = 'diakzona:result-saved';
 

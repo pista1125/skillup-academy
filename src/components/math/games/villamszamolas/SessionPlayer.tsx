@@ -27,8 +27,10 @@ import { durationLabel } from './SetupPanel';
 import { teamOf } from './teams';
 import { randomSeed } from './engine/rng';
 import { useBadgeTracker } from './useBadgeTracker';
-import type { Badge } from './engine/badges';
+import type { Badge, PlayMode } from './engine/badges';
 import type { RoundResult, RoundStats } from './engine/types';
+import type { GameDef } from '../shared/types';
+import { GAME_META, parseLevel } from '../shared/gameMeta';
 
 const COUNTDOWN_SEC = 3;
 const GRACE_SEC = 6;
@@ -39,13 +41,17 @@ interface SessionPlayerProps {
   /** Ha a játékos a session gazdája is (párbaj): ő indít, zár le és kér visszavágót. */
   isHost?: boolean;
   onExit: () => void;
+  /** Nem villámszámolás: a játék leírása (kör-komponens, léptetett mód). */
+  game?: GameDef;
+  /** A játék saját kitűző-nyilvántartása (alapból a villámszámolásé). */
+  recordBadges?: (r: RoundResult, mode: PlayMode) => Badge[];
 }
 
 /**
  * Egy élő játék (osztályjáték vagy párbaj) a játékos szemszögéből: várakozás, játék,
  * saját eredmény + élő rangsor, dobogó. Párbajban a gazda vezérli a köröket.
  */
-export function SessionPlayer({ session: initial, playerId, isHost = false, onExit }: SessionPlayerProps) {
+export function SessionPlayer({ session: initial, playerId, isHost = false, onExit, game, recordBadges }: SessionPlayerProps) {
   const { user, profile } = useAuth();
   const [session, setSession] = useState<SpeedMathSession>(initial);
   const [players, setPlayers] = useState<SpeedMathPlayer[]>([]);
@@ -56,7 +62,9 @@ export function SessionPlayer({ session: initial, playerId, isHost = false, onEx
   const [removed, setRemoved] = useState(false);
   const [missing, setMissing] = useState(false);
   const [now, setNow] = useState(Date.now());
-  const { record } = useBadgeTracker();
+  const villamBadges = useBadgeTracker();
+  const record = recordBadges ?? villamBadges.record;
+  const paced = !!game?.paced && session.pace === 'teacher';
   const isDuel = session.kind === 'duel';
   const profileName = profile?.full_name?.trim() || profile?.username?.trim() || 'Diák';
 
@@ -170,10 +178,10 @@ export function SessionPlayer({ session: initial, playerId, isHost = false, onEx
         finished: true,
       }).catch(() => undefined);
       if (user) {
-        saveResult({ userId: user.uid, userName: profileName, mode, sessionId: session.id, classId: session.classId, result: r }).catch(() => undefined);
+        saveResult({ userId: user.uid, userName: profileName, mode, sessionId: session.id, classId: session.classId, result: r, game: game?.id }).catch(() => undefined);
       }
     },
-    [session.id, session.round, session.classId, isDuel, playerId, user, profileName, record],
+    [session.id, session.round, session.classId, isDuel, playerId, user, profileName, record, game?.id],
   );
 
   const rematch = async () => {
@@ -229,7 +237,39 @@ export function SessionPlayer({ session: initial, playerId, isHost = false, onEx
     </span>
   );
 
+  // léptetett közös játék (a tanár vezérli)
+  if (paced && game?.paced && session.status === 'running') {
+    const Paced = game.paced.Player;
+    return <Paced session={session} playerId={playerId} me={me} />;
+  }
+  if (paced && session.status === 'finished') {
+    const myPlace = ranked.findIndex((p) => p.id === playerId) + 1;
+    return (
+      <div className="max-w-3xl mx-auto space-y-5">
+        <h2 className="text-center text-3xl font-black">🏆 Végeredmény</h2>
+        {teamRows.length > 0 && <TeamBoard rows={teamRows} final myTeam={me?.team ?? null} />}
+        <Podium rows={ranked} />
+        {myPlace > 0 && <p className="text-center font-black">Helyezésed: {myPlace}. / {ranked.length} · {me?.score ?? 0} pont</p>}
+        <Leaderboard rows={ranked} highlightId={playerId} compact />
+      </div>
+    );
+  }
+
   // játék
+  if (session.status === 'running' && doneRound !== session.round && game) {
+    const Round = game.Round;
+    return (
+      <Round
+        key={`${session.id}-${session.round}`}
+        seed={session.seed}
+        level={parseLevel(session.typeIds, game.defaultLevel)}
+        durationSec={session.durationSec}
+        onProgress={sendProgress}
+        onFinish={handleFinish}
+        badge={badge}
+      />
+    );
+  }
   if (session.status === 'running' && doneRound !== session.round) {
     return (
       <PlayRound
@@ -292,7 +332,7 @@ export function SessionPlayer({ session: initial, playerId, isHost = false, onEx
 
   // várakozás (várószoba vagy kimaradt kör)
   const late = session.status !== 'lobby';
-  const joinUrl = `${window.location.origin}/jatekok/villamszamolas?kod=${session.code}`;
+  const joinUrl = `${window.location.origin}${GAME_META[game?.id ?? 'villam'].path}?kod=${session.code}`;
   return (
     <Centered>
       <div className="h-20 w-20 rounded-3xl bg-amber-100 dark:bg-amber-950/40 flex items-center justify-center">
@@ -316,7 +356,8 @@ export function SessionPlayer({ session: initial, playerId, isHost = false, onEx
               : 'Várj, amíg a tanár elindítja a játékot. Ne zárd be ezt az oldalt!'}
       </p>
       <div className="text-sm font-semibold text-slate-500">
-        {session.hostName} · {durationLabel(session.durationSec)} · {roundPlayers.length} játékos bent van
+        {game ? `${game.emoji} ${game.title} · ` : ''}
+        {session.hostName} · {paced ? `${session.steps ?? 10} feladat` : durationLabel(session.durationSec)} · {roundPlayers.length} játékos bent van
       </div>
 
       {isHost && session.status === 'lobby' && (

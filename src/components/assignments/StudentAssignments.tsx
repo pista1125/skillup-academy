@@ -6,6 +6,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { subscribeUserProgress, type QuizProgressRecord } from '@/services/quizProgressService';
 import { useAdmissionProgress } from '@/components/math/admission/progress/admissionProgress';
 import { useExamAttempts } from '@/components/math/admission/archive/examResults';
+import { fetchResultsForUsers, gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
+import { RESULT_SAVED_EVENT } from '@/lib/resultEvents';
 import { markDone, markSeen } from './assignmentAlerts';
 import { assignmentStatus, effectiveDue, isOverdue, itemLink, itemRequirement, itemStatus, periodKey, recurrenceLabel, subscribeStudentAssignments, windowOf, type Assignment, type StudentResults } from './assignmentService';
 import { itemUnavailable } from './catalog';
@@ -22,6 +24,23 @@ export default function StudentAssignments() {
   const { quizzes } = useAdmissionProgress();
   const { attempts } = useExamAttempts();
   const [showDone, setShowDone] = useState(false);
+  const [games, setGames] = useState<SpeedMathResultDoc[]>([]);
+
+  // játék-eredmények (kiosztott Számkirakó / Számegyenes-futam / Kincsvadászat); új mentéskor frissül
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    const load = () =>
+      fetchResultsForUsers([user.uid])
+        .then((r) => alive && setGames(r.filter((g) => gameOf(g) !== 'villam')))
+        .catch(() => undefined);
+    load();
+    window.addEventListener(RESULT_SAVED_EVENT, load);
+    return () => {
+      alive = false;
+      window.removeEventListener(RESULT_SAVED_EVENT, load);
+    };
+  }, [user]);
 
   useEffect(() => {
     if (!user) return;
@@ -33,7 +52,7 @@ export default function StudentAssignments() {
     };
   }, [user]);
 
-  const results: StudentResults = useMemo(() => ({ quizProgress: progress, admission: quizzes, attempts }), [progress, quizzes, attempts]);
+  const results: StudentResults = useMemo(() => ({ quizProgress: progress, admission: quizzes, attempts, games }), [progress, quizzes, attempts, games]);
   const withStatus = (list ?? []).map((a) => ({ a, st: assignmentStatus(a, results) }));
 
   // A menü jelvényéhez: amit itt látott, az már nem „új”, és feljegyezzük, mi teljesült.

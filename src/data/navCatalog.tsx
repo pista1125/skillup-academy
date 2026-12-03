@@ -17,6 +17,9 @@ export interface GameConfig {
 
 export const GAMES: GameConfig[] = [
   { id: 'villamszamolas', title: 'Villámszámolás', desc: 'Pörgős fejszámolás 1–8. osztály – egyedül vagy az egész osztállyal!', icon: <span className="text-3xl">⚡</span>, color: 'bg-amber-100 border-amber-200 text-amber-700' },
+  { id: 'szamkirako', title: 'Számkirakó', desc: 'Rakd ki a célszámot a kártyákból és a műveletekből! 2–8. osztály', icon: <span className="text-3xl">🧩</span>, color: 'bg-teal-100 border-teal-200 text-teal-700' },
+  { id: 'szamegyenes-futam', title: 'Számegyenes-futam', desc: 'Találd el, hol van a szám a számegyenesen! 2–8. osztály', icon: <span className="text-3xl">📏</span>, color: 'bg-sky-100 border-sky-200 text-sky-700' },
+  { id: 'kincsvadaszat', title: 'Kincsvadászat', desc: 'Keresd meg a kincset a koordináta-rendszerben a nyomok alapján! 5–9. osztály', icon: <span className="text-3xl">🗺️</span>, color: 'bg-amber-100 border-amber-200 text-amber-800' },
   { id: 'sudoku', title: 'Sudoku Mester', desc: 'Klasszikus és extrém Sudoku feladványok', icon: <Calculator className="w-8 h-8" />, color: 'bg-blue-100 border-blue-200 text-blue-600' },
   {
     id: 'hanoi-tower',

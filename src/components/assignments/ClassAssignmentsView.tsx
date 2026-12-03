@@ -9,6 +9,8 @@ import { gradeFromClassName } from '@/components/paywall/TeacherLicense';
 import { fetchAdmissionProgress, type QuizRecord } from '@/components/math/admission/progress/admissionProgress';
 import { fetchExamAttemptsFor, type ExamAttempt } from '@/components/math/admission/archive/examResults';
 import type { ExamType } from '@/components/math/admission/types';
+import { fetchResultsForUsers, gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
+import { GAME_META } from '@/components/math/games/shared/gameMeta';
 import {
   assignmentStatus,
   createAssignment,
@@ -68,6 +70,7 @@ export default function ClassAssignmentsView({
   const [quizProgress, setQuizProgress] = useState<QuizProgressRecord[]>([]);
   const [admission, setAdmission] = useState<Record<string, Record<string, QuizRecord>>>({});
   const [attempts, setAttempts] = useState<Record<string, ExamAttempt[]>>({});
+  const [games, setGames] = useState<SpeedMathResultDoc[]>([]);
 
   useEffect(() => {
     if (!user) return;
@@ -82,10 +85,15 @@ export default function ClassAssignmentsView({
     const unsub = subscribeClassProgress(ids, setQuizProgress, (e) => console.warn(e));
     let cancelled = false;
     (async () => {
-      const [adm, att] = await Promise.all([Promise.all(ids.map((id) => fetchAdmissionProgress(id).catch(() => null))), fetchExamAttemptsFor(ids).catch(() => ({}))]);
+      const [adm, att, gm] = await Promise.all([
+        Promise.all(ids.map((id) => fetchAdmissionProgress(id).catch(() => null))),
+        fetchExamAttemptsFor(ids).catch(() => ({})),
+        fetchResultsForUsers(ids).catch(() => [] as SpeedMathResultDoc[]),
+      ]);
       if (cancelled) return;
       setAdmission(Object.fromEntries(ids.map((id, i) => [id, adm[i]?.quizzes ?? {}])));
       setAttempts(att);
+      setGames(gm.filter((g) => gameOf(g) !== 'villam'));
     })();
     return () => {
       cancelled = true;
@@ -97,6 +105,7 @@ export default function ClassAssignmentsView({
     quizProgress: quizProgress.filter((q) => q.userId === uid),
     admission: admission[uid] ?? {},
     attempts: attempts[uid] ?? [],
+    games: games.filter((g) => g.userId === uid),
   });
 
   if (!user) return null;
@@ -272,8 +281,11 @@ export default function ClassAssignmentsView({
 // Szerkesztő
 // ─────────────────────────────────────────────────────────────
 
-type Kind = 'lesson' | 'admission-quiz' | 'mock' | 'oh';
-const KIND_LABEL: Record<Kind, string> = { lesson: 'Évfolyamos lecke', 'admission-quiz': 'Felvételi kvíz', mock: 'Próbafelvételi', oh: 'OH-feladatsor' };
+type Kind = 'lesson' | 'admission-quiz' | 'mock' | 'oh' | 'game';
+const KIND_LABEL: Record<Kind, string> = { lesson: 'Évfolyamos lecke', 'admission-quiz': 'Felvételi kvíz', mock: 'Próbafelvételi', oh: 'OH-feladatsor', game: 'Játék' };
+type GameKind = 'kirako' | 'szamegyenes' | 'kincs';
+const GAME_LEVELS: Record<GameKind, number[]> = { kirako: [2, 3, 4, 5, 6, 7, 8], szamegyenes: [2, 3, 4, 5, 6, 7, 8], kincs: [5, 6, 7, 8, 9] };
+const GAME_SCORES = [0, 20, 30, 50, 80, 120];
 const PCTS = [0, 60, 70, 80, 90, 100];
 const POINTS = [0, 20, 25, 30, 35, 40];
 
@@ -306,6 +318,9 @@ function AssignmentEditor({
   const [examKey, setExamKey] = useState('');
   const [minPct, setMinPct] = useState(80);
   const [minPoints, setMinPoints] = useState(0);
+  const [game, setGame] = useState<GameKind>('kirako');
+  const [gameLevel, setGameLevel] = useState<number>(() => gradeFromClassName(currentClass.name) ?? 5);
+  const [minScore, setMinScore] = useState(30);
   const [items, setItems] = useState<AssignmentItem[]>(draft?.items ?? []);
   /** címzettek: mindenki / akik még nem teljesítették a kiválasztott elemeket / kézi választás */
   const [who, setWho] = useState<'all' | 'notDone' | 'pick'>(draft?.studentIds ? 'pick' : 'all');
@@ -337,6 +352,9 @@ function AssignmentEditor({
     if (kind === 'lesson') {
       const l = topicLessons.find((x) => x.item.lessonKey === lessonKey) ?? topicLessons[0];
       if (l) it = { ...l.item, ...(minPct ? { minPct } : {}) };
+    } else if (kind === 'game') {
+      const lv = GAME_LEVELS[game].includes(gameLevel) ? gameLevel : GAME_LEVELS[game][0];
+      it = { kind, game, level: lv, title: `${GAME_META[game].emoji} ${GAME_META[game].title} – ${lv}. osztályos szint`, ...(minScore ? { minScore } : {}) };
     } else if (kind === 'admission-quiz') {
       const o = admOpts.find((x) => x.subtopicId === subtopic) ?? admOpts[0];
       if (o) it = { kind, examType, subtopicId: o.subtopicId, level, title: `${o.title} – ${levelName(level)} szint`, ...(minPct ? { minPct } : {}) };
@@ -423,7 +441,25 @@ function AssignmentEditor({
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {kind === 'lesson' ? (
+          {kind === 'game' ? (
+            <>
+              <select className={select} value={game} onChange={(e) => setGame(e.target.value as GameKind)}>
+                {(Object.keys(GAME_LEVELS) as GameKind[]).map((g) => (
+                  <option key={g} value={g}>{GAME_META[g].title}</option>
+                ))}
+              </select>
+              <select className={select} value={GAME_LEVELS[game].includes(gameLevel) ? gameLevel : GAME_LEVELS[game][0]} onChange={(e) => setGameLevel(Number(e.target.value))}>
+                {GAME_LEVELS[game].map((l) => (
+                  <option key={l} value={l}>{l}. osztályos szint</option>
+                ))}
+              </select>
+              <select className={select} value={minScore} onChange={(e) => setMinScore(Number(e.target.value))}>
+                {GAME_SCORES.map((p) => (
+                  <option key={p} value={p}>{p ? `cél: legalább ${p} pont egy körben` : 'cél: egy kört lejátszani'}</option>
+                ))}
+              </select>
+            </>
+          ) : kind === 'lesson' ? (
             <>
               <select className={select} value={grade} onChange={(e) => { setGrade(Number(e.target.value)); setTopic(''); setLessonKey(''); }}>
                 {grades.map(([n, label]) => (
@@ -479,7 +515,7 @@ function AssignmentEditor({
               )}
             </>
           )}
-          {kind === 'mock' || kind === 'oh' ? (
+          {kind === 'game' ? null : kind === 'mock' || kind === 'oh' ? (
             <select className={select} value={minPoints} onChange={(e) => setMinPoints(Number(e.target.value))}>
               {POINTS.map((p) => (
                 <option key={p} value={p}>{p ? `cél: legalább ${p} pont` : 'cél: megírni'}</option>

@@ -70,6 +70,8 @@ function satisfies(item: AssignmentItem, r: ResultSaved): boolean {
     case 'mock':
     case 'oh':
       return r.kind === 'exam' && r.examKey === item.examKey && r.total >= (item.minPoints ?? 0);
+    case 'game':
+      return r.kind === 'game' && r.game === item.game && r.level === item.level && r.score >= (item.minScore ?? 0);
   }
 }
 

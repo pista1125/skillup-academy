@@ -60,6 +60,9 @@ const SymmetryConstructionTool = lazy(() => import("@/components/math/tools/symm
 const SymmetryQuiz = lazy(() => import("@/components/math/grade-6/geometria-szimmetria/tengelyes-tukrozes/SymmetryQuiz").then(m => ({ default: m.SymmetryQuiz })))
 const TorpedoGame = lazy(() => import("@/components/math/games/torpedo/TorpedoGame"))
 const VillamszamolasGame = lazy(() => import("@/components/math/games/villamszamolas/VillamszamolasGame"))
+const SzamkirakoGame = lazy(() => import("@/components/math/games/szamkirako/SzamkirakoGame"))
+const SzamegyenesGame = lazy(() => import("@/components/math/games/szamegyenes/SzamegyenesGame"))
+const KincsvadaszatGame = lazy(() => import("@/components/math/games/kincsvadaszat/KincsvadaszatGame"))
 const TotoTool = lazy(() => import("@/components/math/tools/toto").then(m => ({ default: m.TotoTool })))
 const TriangleClassifier = lazy(() => import("@/components/math/grade-6/geometria-szimmetria/tengelyesen-szimmetrikus-haromszogek-negyszogek-sokszogek/TriangleClassifier").then(m => ({ default: m.TriangleClassifier })))
 const UnitConverterTool = lazy(() => import("@/components/math/tools/unit-converter").then(m => ({ default: m.UnitConverterTool })))
@@ -343,6 +346,10 @@ export const MathToolsActivities: React.FC<ActivityRouterProps> = ({
                   {activityType === 'villamszamolas' && (
                     <VillamszamolasGame onBack={handleBack} />
                   )}
+
+                  {activityType === 'szamkirako' && <SzamkirakoGame onBack={handleBack} />}
+                  {activityType === 'szamegyenes-futam' && <SzamegyenesGame onBack={handleBack} />}
+                  {activityType === 'kincsvadaszat' && <KincsvadaszatGame onBack={handleBack} />}
 
                   {activityType === 'equation-balance' && (
                     <EquationBalanceTool onBack={handleBack} />

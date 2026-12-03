@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { X, Zap } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { getSession, setInviteStatus, subscribeMyInvites, type SpeedMathInvite } from '@/services/speedMathService';
+import { gameOf, getSession, setInviteStatus, subscribeMyInvites, type SpeedMathInvite } from '@/services/speedMathService';
+import { GAME_META } from '../shared/gameMeta';
 
 /**
  * Globális értesítés: ha a tanár Villámszámolásra hívja a diákot, a fejléc alatt jobb oldalt
@@ -44,13 +45,14 @@ export function InviteWatcher() {
   }, [invite]);
 
   if (!invite) return null;
+  const meta = GAME_META[gameOf(invite)];
   // már a játékban van
-  if (location.pathname.startsWith('/jatekok/villamszamolas') && location.search.includes(invite.sessionId)) return null;
+  if (location.pathname.startsWith(meta.path) && location.search.includes(invite.sessionId)) return null;
 
   const accept = () => {
     setHidden((prev) => new Set(prev).add(invite.id));
     setInviteStatus(invite.id, 'accepted').catch(() => undefined);
-    navigate(`/jatekok/villamszamolas?session=${invite.sessionId}&meghivo=${invite.id}`);
+    navigate(`${meta.path}?session=${invite.sessionId}&meghivo=${invite.id}`);
   };
 
   const dismiss = () => {
@@ -73,18 +75,18 @@ export function InviteWatcher() {
       </button>
       <div className="flex items-start gap-3 pr-6">
         <div className="relative h-12 w-12 shrink-0 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center">
-          <Zap className="w-7 h-7" />
+          {meta.id === 'villam' ? <Zap className="w-7 h-7" /> : <span className="text-2xl">{meta.emoji}</span>}
           <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900 animate-ping" />
         </div>
         <div className="min-w-0">
           {invite.kind === 'duel' ? (
             <>
               <p className="font-black text-slate-900 dark:text-white">⚔️ Párbajra hívtak!</p>
-              <p className="text-sm text-slate-500 dark:text-slate-400 truncate">{invite.hostName} kihívott Villámszámolásra</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 truncate">{invite.hostName} kihívott: {meta.title}</p>
             </>
           ) : (
             <>
-              <p className="font-black text-slate-900 dark:text-white">Villámszámolásra hívtak!</p>
+              <p className="font-black text-slate-900 dark:text-white">{meta.id === 'villam' ? 'Villámszámolásra hívtak!' : `Játékra hívtak: ${meta.title}`}</p>
               <p className="text-sm text-slate-500 dark:text-slate-400 truncate">
                 {invite.hostName}
                 {invite.className ? ` · ${invite.className}` : ''}

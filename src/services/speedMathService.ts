@@ -6,6 +6,10 @@
  *  - speedmath_sessions/{id}/players/{pid} játékosok élő pontszáma (pid = uid, vendégnél „guest_…”)
  *  - speedmath_invites/{id}                meghívó egy diáknak (a fejléc melletti értesítéshez)
  *  - speedmath_results/{id}                egy bejelentkezett diák egy lejátszott köre (egyéni vagy élő)
+ *
+ * Ugyanezeket a gyűjteményeket használja a Számkirakó, a Számegyenes-futam és a Kincsvadászat is:
+ * a `game` mező különbözteti meg őket (hiányzó mező = villámszámolás). Ezeknél a játékoknál a
+ * `typeIds` egyetlen szint-azonosítót tartalmaz, pl. „kirako-g5”.
  */
 import { db } from '@/lib/firebase';
 import {
@@ -25,10 +29,14 @@ import {
   type Unsubscribe,
 } from 'firebase/firestore';
 import type { RoundResult } from '@/components/math/games/villamszamolas/engine/types';
+import { emitResultSaved } from '@/lib/resultEvents';
 
 export type SessionStatus = 'lobby' | 'running' | 'finished' | 'closed';
 /** Tanári osztályjáték vagy diákok közti párbaj. */
 export type SessionKind = 'class' | 'duel';
+/** Melyik játék (hiányzó mező = villámszámolás). */
+export type GameId = 'villam' | 'kirako' | 'szamegyenes' | 'kincs';
+export const gameOf = (x: { game?: GameId | null }): GameId => x.game ?? 'villam';
 
 export interface StandingRow {
   name: string;
@@ -77,6 +85,15 @@ export interface SpeedMathSession {
   teams?: number;
   streakBonus?: boolean;
   allowSkip?: boolean;
+  game?: GameId;
+  /** Tanár által léptetett közös játék (Számegyenes – közös tippelés). */
+  pace?: 'teacher';
+  /** Léptetett játékban az aktuális feladat sorszáma (0-tól). */
+  step?: number;
+  /** Léptetett játékban fel van-e már fedve a helyes válasz. */
+  revealed?: boolean;
+  /** Léptetett játék feladatainak száma. */
+  steps?: number;
 }
 
 export interface SpeedMathPlayer {
@@ -94,6 +111,10 @@ export interface SpeedMathPlayer {
   updatedAtMs: number;
   /** Csapat sorszáma (0-tól), ha csapatverseny van. */
   team?: number | null;
+  game?: GameId;
+  /** Léptetett játékban: az utolsó tipp (0–1 közötti hely a szakaszon) és hogy melyik feladatra. */
+  tip?: number;
+  tipStep?: number;
 }
 
 export interface SpeedMathInvite {
@@ -107,6 +128,7 @@ export interface SpeedMathInvite {
   code: string;
   status: 'pending' | 'accepted' | 'dismissed';
   createdAtMs: number;
+  game?: GameId;
 }
 
 export type ResultMode = 'solo' | 'live' | 'duel' | 'daily' | 'adaptive';
@@ -147,6 +169,7 @@ export interface SpeedMathResultDoc {
   items: StoredItem[];
   /** Legfeljebb 20 rontott kérdés szövegesen (kérdés, adott, helyes). */
   wrong: { p: string; g: string; c: string }[];
+  game?: GameId;
 }
 
 const SESSIONS = 'speedmath_sessions';
@@ -228,6 +251,9 @@ export async function createSession(input: {
   streakBonus: boolean;
   allowSkip: boolean;
   teams?: number;
+  game?: GameId;
+  pace?: 'teacher';
+  steps?: number;
 }): Promise<SpeedMathSession> {
   // olyan kód kell, amely épp nincs használatban
   let code = randomCode();
@@ -240,8 +266,12 @@ export async function createSession(input: {
     if (!busy) break;
     code = randomCode();
   }
+  // Firestore nem fogad undefined-ot; a villámszámolás dokumentumai változatlanok maradnak
+  const extra = Object.fromEntries(Object.entries(input).filter(([, v]) => v !== undefined));
+  if (extra.game === 'villam') delete extra.game;
+  if (extra.pace) Object.assign(extra, { step: 0, revealed: false });
   const data: Omit<SpeedMathSession, 'id'> = {
-    ...input,
+    ...(extra as typeof input),
     teams: input.teams ?? 0,
     code,
     round: 1,
@@ -342,6 +372,8 @@ export async function newRound(
   for (const p of players) {
     batch.update(doc(db, SESSIONS, session.id, 'players', p.id), {
       score: 0, answered: 0, correct: 0, avgMs: 0, finished: false, round, updatedAtMs: Date.now(),
+      // léptetett játékban az előző kör tippjei ne számítsanak
+      ...(session.pace ? { tip: null, tipStep: null } : {}),
     });
   }
   await batch.commit();
@@ -379,6 +411,7 @@ export async function joinSession(
     joinedAtMs: now,
     updatedAtMs: now,
   };
+  if (gameOf(session) !== 'villam') data.game = gameOf(session);
   // merge: újracsatlakozáskor (pl. oldalfrissítés) a tanár által kiosztott csapat megmarad
   await setDoc(doc(db, SESSIONS, session.id, 'players', player.id), data, { merge: true });
 }
@@ -386,9 +419,14 @@ export async function joinSession(
 export async function updatePlayer(
   sessionId: string,
   playerId: string,
-  patch: Partial<Pick<SpeedMathPlayer, 'score' | 'answered' | 'correct' | 'avgMs' | 'finished' | 'round'>>,
+  patch: Partial<Pick<SpeedMathPlayer, 'score' | 'answered' | 'correct' | 'avgMs' | 'finished' | 'round' | 'tip' | 'tipStep'>>,
 ): Promise<void> {
   await updateDoc(doc(db, SESSIONS, sessionId, 'players', playerId), { ...patch, updatedAtMs: Date.now() });
+}
+
+/** Léptetett játék: következő feladat / felfedés (csak a gazda). */
+export async function setSessionStep(sessionId: string, patch: { step?: number; revealed?: boolean }): Promise<void> {
+  await updateDoc(doc(db, SESSIONS, sessionId), patch);
 }
 
 export async function fetchHostSessions(hostId: string, classId: string): Promise<SpeedMathSession[]> {
@@ -422,6 +460,7 @@ export async function sendInvites(session: SpeedMathSession, studentIds: string[
         status: 'pending',
         createdAtMs: Date.now(),
       };
+      if (gameOf(session) !== 'villam') data.game = gameOf(session);
       batch.set(ref, data);
     }
     await batch.commit();
@@ -472,6 +511,7 @@ export async function saveResult(input: {
   sessionId: string | null;
   classId: string | null;
   result: RoundResult;
+  game?: GameId;
 }): Promise<void> {
   const { result } = input;
   const data: Omit<SpeedMathResultDoc, 'id'> = {
@@ -498,7 +538,13 @@ export async function saveResult(input: {
       .map((it) => ({ p: it.prompt, g: it.given.slice(0, 30), c: it.correct })),
   };
   if (result.maxLevel != null) data.maxLevel = result.maxLevel;
+  if (input.game && input.game !== 'villam') data.game = input.game;
   await addDoc(collection(db, RESULTS), data);
+  // a feladatkiosztás értesítéseihez (kiosztott játék teljesült-e)
+  if (data.game) {
+    const level = Number(result.typeIds[0]?.match(/-g(\d+)$/)?.[1] ?? 0);
+    emitResultSaved({ kind: 'game', game: data.game, level, score: result.score });
+  }
 }
 
 // ---------------------------------------------------------------------------

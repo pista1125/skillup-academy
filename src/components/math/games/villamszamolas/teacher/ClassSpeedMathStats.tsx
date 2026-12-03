@@ -8,6 +8,7 @@ import type { TeacherClass } from '@/services/teacherClassService';
 import {
   fetchHostSessions,
   fetchResultsForUsers,
+  gameOf,
   type SpeedMathResultDoc,
   type SpeedMathSession,
 } from '@/services/speedMathService';
@@ -44,13 +45,13 @@ export function ClassSpeedMathStats({ currentClass }: Props) {
     setResults(null);
     setError(false);
     fetchResultsForUsers(studentIds)
-      .then((r) => alive && setResults(r))
+      .then((r) => alive && setResults(r.filter((x) => gameOf(x) === 'villam')))
       .catch(() => {
         if (!alive) return;
         setError(true);
         setResults([]);
       });
-    if (user) fetchHostSessions(user.uid, currentClass.id).then((s) => alive && setSessions(s)).catch(() => undefined);
+    if (user) fetchHostSessions(user.uid, currentClass.id).then((s) => alive && setSessions(s.filter((x) => gameOf(x) === 'villam'))).catch(() => undefined);
     return () => {
       alive = false;
     };

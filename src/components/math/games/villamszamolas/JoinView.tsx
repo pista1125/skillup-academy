@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { KeyRound, Loader2, LogIn, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,12 +8,17 @@ import PinCodeInput from '@/components/math/games/chess/PinCodeInput';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   findSessionByCode,
+  gameOf,
   getSession,
   joinSession,
   setInviteStatus,
   type SpeedMathSession,
 } from '@/services/speedMathService';
 import { SessionPlayer } from './SessionPlayer';
+import { GAME_META } from '../shared/gameMeta';
+import type { GameDef } from '../shared/types';
+import type { Badge, PlayMode } from './engine/badges';
+import type { RoundResult } from './engine/types';
 
 const GUEST_ID_KEY = 'villamszamolas_guest_id';
 const GUEST_NAME_KEY = 'villamszamolas_guest_name';
@@ -50,11 +56,16 @@ interface JoinViewProps {
   initialSessionId?: string | null;
   inviteId?: string | null;
   onExit: () => void;
+  /** Melyik játék oldalán vagyunk (alapból villámszámolás); más játék kódjánál átirányít. */
+  game?: GameDef;
+  recordBadges?: (r: RoundResult, mode: PlayMode) => Badge[];
 }
 
 /** Csatlakozás tanári játékhoz vagy párbajhoz: kód / meghívó → (vendégnél becenév) → SessionPlayer. */
-export function JoinView({ initialCode, initialSessionId, inviteId, onExit }: JoinViewProps) {
+export function JoinView({ initialCode, initialSessionId, inviteId, onExit, game, recordBadges }: JoinViewProps) {
   const { user, profile, loading } = useAuth();
+  const navigate = useNavigate();
+  const here = game?.id ?? 'villam';
   const [code, setCode] = useState(initialCode ?? '');
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<SpeedMathSession | null>(null);
@@ -68,24 +79,30 @@ export function JoinView({ initialCode, initialSessionId, inviteId, onExit }: Jo
     try {
       const s = await findSessionByCode(c);
       if (!s) toast.error('Nincs ilyen kódú játék, vagy már véget ért.');
+      else if (gameOf(s) !== here) {
+        // a kód egy másik játékhoz tartozik: átirányítás annak az oldalára
+        navigate(`${GAME_META[gameOf(s)].path}?kod=${c}`);
+        return;
+      }
       setPending(s);
     } catch {
       toast.error('Nem sikerült megkeresni a játékot.');
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [here, navigate]);
 
   useEffect(() => {
     if (initialSessionId) {
       getSession(initialSessionId).then((s) => {
         if (!s || s.status === 'closed') toast.error('Ez a játék már véget ért.');
+        else if (gameOf(s) !== here) navigate(`${GAME_META[gameOf(s)].path}?session=${s.id}${inviteId ? `&meghivo=${inviteId}` : ''}`);
         else setPending(s);
       });
     } else if (initialCode && /^\d{6}$/.test(initialCode)) {
       lookup(initialCode);
     }
-  }, [initialSessionId, initialCode, lookup]);
+  }, [initialSessionId, initialCode, lookup, here, navigate, inviteId]);
 
   const join = useCallback(
     async (s: SpeedMathSession, name: string, uid: string | null) => {
@@ -120,6 +137,8 @@ export function JoinView({ initialCode, initialSessionId, inviteId, onExit }: Jo
         playerId={joined.playerId}
         isHost={!!user && joined.session.kind === 'duel' && joined.session.hostId === user.uid}
         onExit={onExit}
+        game={game}
+        recordBadges={recordBadges}
       />
     );
   }

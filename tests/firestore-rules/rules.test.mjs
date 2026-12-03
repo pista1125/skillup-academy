@@ -362,6 +362,30 @@ test('villámszámolás: napi kihívás – csak saját, csak egyszer, csak bel�
   await assertFails(getDoc(doc(guest(), 'speedmath_daily/2026-12-01_g5/entries/student1')));
 });
 
+test('új játékok: a játékos-dokumentum game mezője és a nagyobb pontszám-korlát', async () => {
+  await seedSpeedMath();
+  // villámszámolás: legfeljebb a megválaszolt feladatok kétszerese
+  await assertFails(setDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student2'), smPlayer('student2', { score: 50, answered: 5 })));
+  // számkirakó: egy feladat legfeljebb 20 pont
+  await assertSucceeds(setDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student2'), smPlayer('student2', { game: 'kirako', score: 50, answered: 5 })));
+  await assertFails(updateDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student2'), { score: 200, answered: 5 }));
+  // a játék fajtája utólag nem írható át
+  await assertFails(updateDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student2'), { game: 'villam' }));
+  await assertFails(setDoc(doc(as('student1'), 'speedmath_sessions/s1/players/student1'), smPlayer('student1', { game: 'ismeretlen', score: 50, answered: 5 })));
+  // közös tippelés: tipp 0–1 között, feladat-sorszámmal
+  await assertSucceeds(updateDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student2'), { tip: 0.42, tipStep: 3 }));
+  await assertFails(updateDoc(doc(as('student2'), 'speedmath_sessions/s1/players/student2'), { tip: 'x' }));
+});
+
+test('új játékok: napi kihívás azonosítója és pontszáma', async () => {
+  const e = { name: 'Diák E.', score: 60, answered: 5, correct: 4, avgMs: 2000, createdAtMs: 1 };
+  await assertSucceeds(setDoc(doc(as('student1'), 'speedmath_daily/2026-12-03_kirako_g5/entries/student1'), e));
+  await assertSucceeds(setDoc(doc(as('student1'), 'speedmath_daily/2026-12-03_kincs_g9/entries/student1'), e));
+  await assertFails(setDoc(doc(as('student1'), 'speedmath_daily/2026-12-03_g5/entries/student1'), e)); // villámnál ennyi nem lehet
+  await assertFails(setDoc(doc(as('student1'), 'speedmath_daily/2026-12-03_sakk_g5/entries/student1'), e));
+  await assertFails(setDoc(doc(as('student2'), 'speedmath_daily/2026-12-03_szamegyenes_g5/entries/student2'), { ...e, score: 101 }));
+});
+
 test('villámszámolás: eredményt csak a saját nevére menthet, vendég nem', async () => {
   const res = { userId: 'student1', userName: 'Diák Egy', mode: 'solo', sessionId: null, classId: null, typeIds: ['g3-mult'], durationSec: 60, score: 12, answered: 14, correct: 12, avgMs: 2100, createdAtMs: 1, items: [], wrong: [] };
   await assertSucceeds(addDoc(collection(as('student1'), 'speedmath_results'), res));
