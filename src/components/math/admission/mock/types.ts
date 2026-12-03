@@ -84,7 +84,7 @@ export const TOPIC_NAMES: Record<number, string> = {
   8: 'Geometriai transzformációk',
   9: 'Háromszögek nevezetes vonalai',
   10: 'Mérés, terület, térfogat',
-  11: 'Statisztika, valószínűség',
+  11: 'Statisztika és valószínűség',
 };
 
 export const itemMax = (it: MockItem) => it.points;
