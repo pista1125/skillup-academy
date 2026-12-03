@@ -106,6 +106,17 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     return visible.find((s) => s.id === selectedSubtopicId) || visible[0] || activeTopic.subtopics[0];
   }, [activeTopic, selectedSubtopicId, examType]);
 
+  // Szintváltáskor: ha a kiválasztott témakörnek ezen a szinten nincs altémája, az első témakörre lépünk.
+  useEffect(() => {
+    if (visibleSubtopics(activeTopic).length === 0) {
+      const first = admissionTopics.find((t) => visibleSubtopics(t).length > 0);
+      if (first) {
+        setSelectedTopicId(first.id);
+        setSelectedSubtopicId(visibleSubtopics(first)[0].id);
+      }
+    }
+  }, [examType, activeTopic]); // eslint-disable-line react-hooks/exhaustive-deps
+
   /** Tervezett, még tartalom nélküli altéma: a fülek helyett az előzetes kártya látszik. */
   const showComingSoon = !!activeSubtopic.comingSoon && !STANDALONE.includes(activeTab);
 
@@ -259,6 +270,8 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         </button>
         <div className="border-t border-slate-800" />
         {admissionTopics.map((topic) => {
+          // Ha az adott szinten egyetlen altéma sem látszik (pl. 4. osztályosoknak a 9. témakör), a témakör sem jelenik meg.
+          if (visibleSubtopics(topic).length === 0) return null;
           const isTopicActive = selectedTopicId === topic.id && !STANDALONE.includes(activeTab);
           return (
             <div key={topic.id} className="space-y-1">
