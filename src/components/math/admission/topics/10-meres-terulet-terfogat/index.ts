@@ -1,25 +1,31 @@
 import { AdmissionTopic } from '../../types';
-import { quizMeresEasy, quizMeresMedium, quizMeresHard } from './legacyQuizzes';
+import { mertekegysegekSubtopic } from './01-mertekegysegek';
+import { idoSubtopic } from './02-ido';
+import { teruletTerfogatMertekSubtopic } from './03-terulet-terfogat-mertekegysegei';
+import { keruletTeruletSubtopic } from './04-kerulet-terulet';
+import { sikidomokTeruleteSubtopic } from './05-sikidomok-terulete';
+import { korKeruleteSubtopic } from './06-kor-kerulete-terulete';
+import { testekSubtopic } from './07-testek-halo-nezetek';
+import { teglatestSubtopic } from './08-teglatest-kocka';
+import { hasabHengerSubtopic } from './09-hasab-henger';
 
+// A régi kvízkérdések (legacyQuizzes.ts) forrásanyagként maradnak, a menü már nem használja őket.
+
+/** 10. Mérés, terület és térfogat – a tartalmi térkép: README.md */
 export const meresTopic: AdmissionTopic = {
-  id: "a-meres",
-  title: "10. Mérés, terület és térfogat",
-  icon: "📐",
-  color: "from-teal-500 to-teal-600",
+  id: 'a-meres',
+  title: '10. Mérés, terület és térfogat',
+  icon: '📐',
+  color: 'from-teal-500 to-teal-600',
   subtopics: [
-    {
-      id: "a-mer-mertkegységek",
-      title: "Mértékegység-átváltások (hosszúság, terület, térfogat, tömeg, idő)",
-      level: 0,
-      requirements9th: "Végezzen mértékegység-átváltásokat magabiztosan összetett feladatokban is.",
-      requirements6th: "Ismerje a hosszúság-, terület- és tömegmértékeket.",
-      requirements8th: "Váltson át mértékegységeket szabályosan.",
-      lesson9th: `### Mértékegység-átváltás\n\n- **Hosszúság:** $1\\text{ m} = 10\\text{ dm} = 100\\text{ cm} = 1000\\text{ mm}$ (váltószám: 10).\n- **Terület:** $1\\text{ m}^2 = 100\\text{ dm}^2 = 10\\,000\\text{ cm}^2$ (váltószám: 100).\n- **Térfogat:** $1\\text{ m}^3 = 1000\\text{ dm}^3 = 1000\\text{ liter}$ (váltószám: 1000).`,
-      lesson6th: `### Mértékegységek\n\n$1$ dm = $10$ cm, $1$ liter = $1$ $\\text{dm}^3$.`,
-      lesson8th: `### Átváltások szabályai\n\nKisebb mértékegységből nagyobb felé haladva osztunk a váltószámmal!`,
-      quizEasy: quizMeresEasy,
-      quizMedium: quizMeresMedium,
-      quizHard: quizMeresHard
-    }
-  ]
+    mertekegysegekSubtopic, // 10.1
+    idoSubtopic, // 10.2
+    teruletTerfogatMertekSubtopic, // 10.3
+    keruletTeruletSubtopic, // 10.4
+    sikidomokTeruleteSubtopic, // 10.5
+    korKeruleteSubtopic, // 10.6
+    testekSubtopic, // 10.7
+    teglatestSubtopic, // 10.8
+    hasabHengerSubtopic, // 10.9
+  ],
 };
