@@ -27,8 +27,13 @@ const TOPIC1_SUBTOPIC: [RegExp, string][] = [
   [/sorozat|gyöngysor|csempesor|szabály|minta/, 'a-logic-sorozatok'],
   [/ki-kicsoda|ki ért|sorba rendezés|logikai|helyezés|tipp/, 'a-logic-szoveges'],
 ];
+/** Témakörszám → [kulcsszó, altéma-id]; ahol nincs találat, a témakör első altémája a cél. */
+const TOPIC_SUBTOPIC: Record<number, [RegExp, string][]> = {
+  1: TOPIC1_SUBTOPIC,
+  3: [[/kerekít|becsl/, 'a-num-kerekites']],
+};
 for (const e of MOCK_EXAMS)
   for (const t of e.tasks)
-    if (t.topic === 1 && !t.subtopic) t.subtopic = TOPIC1_SUBTOPIC.find(([rx]) => rx.test(t.badge.toLowerCase()))?.[1];
+    if (!t.subtopic) t.subtopic = TOPIC_SUBTOPIC[t.topic]?.find(([rx]) => rx.test(t.badge.toLowerCase()))?.[1];
 
 export const mockExamsFor = (t: ExamType) => MOCK_EXAMS.filter((e) => e.examType === t).sort((a, b) => a.index - b.index);
