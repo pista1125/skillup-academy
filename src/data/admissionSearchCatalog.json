@@ -293,7 +293,7 @@
     "id": "a-alg-hianyzo-szam",
     "number": "4.1",
     "title": "Hiányzó szám, nyitott mondatok, alakzatok értéke",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "6. osztályosoknak",
      "4. osztályosoknak"
@@ -303,7 +303,7 @@
     "id": "a-alg-kifejezesek",
     "number": "4.2",
     "title": "Betűs kifejezések, helyettesítési érték, összevonás",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -313,7 +313,7 @@
     "id": "a-alg-zarojel",
     "number": "4.3",
     "title": "Zárójelfelbontás és kiemelés",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -322,7 +322,7 @@
     "id": "a-alg-egyenletek",
     "number": "4.4",
     "title": "Elsőfokú egyenletek",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -332,7 +332,7 @@
     "id": "a-alg-egyenlotlensegek",
     "number": "4.5",
     "title": "Egyenlőtlenségek",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -341,7 +341,7 @@
     "id": "a-alg-kovetkeztetes",
     "number": "4.6",
     "title": "Szöveges feladatok következtetéssel: pénz, vásárlás, életkor",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -352,7 +352,7 @@
     "id": "a-alg-szoveges",
     "number": "4.7",
     "title": "Szöveges feladatok egyenlettel",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -362,7 +362,7 @@
     "id": "a-alg-mozgas",
     "number": "4.8",
     "title": "Mozgásos feladatok (út, idő, sebesség)",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"

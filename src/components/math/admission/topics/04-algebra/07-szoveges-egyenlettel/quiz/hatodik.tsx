@@ -1,0 +1,315 @@
+import type { PracticeQuizSet } from '../../../../types';
+import { AgeShiftTimeline, ConsecutiveNumbersDiagram, TapeToEquationDiagram } from '../figures';
+
+/**
+ * 4.7 Szöveges feladatok egyenlettel – gyakorló kvíz a 6. osztályosoknak (6 évfolyamos gimnáziumi felvételi, '6-osztaly').
+ * Témakörök: ismeretlen jelölése (x), kifejezések felírása, összeg–különbség–többszörös, egymást követő egész számok,
+ * egyszerű életkoros és átpakolós feladatok, ellenőrzés a szöveg alapján.
+ */
+export const szovegesEgyenlettelQuizHatodik: PracticeQuizSet = {
+  easy: [
+    {
+      id: 'szov6-e-1',
+      question: `Bence gondolt egy számra. Ha megszorozza $3$-mal, és hozzáad $7$-et, $25$-öt kap. Melyik egyenlet írja le helyesen a feladatot, és mennyi a gondolt szám?`,
+      options: [
+        `$3x + 7 = 25$, és $x = 6$`,
+        `$3(x + 7) = 25$, és $x = 6$`,
+        `$3x - 7 = 25$, és $x = 10$`,
+        `$x + 21 = 25$, és $x = 4$`,
+      ],
+      correctAnswer: 0,
+      explanation: `A gondolt szám $3$-szorosa $3x$, ehhez adunk $7$-et: $3x + 7 = 25$. Kivonunk $7$-et: $3x = 18$, osztunk $3$-mal: $x = 6$. Ellenőrzés: $3 \\cdot 6 + 7 = 18 + 7 = 25$.`,
+      questionTypeBadge: 'Egyenlet felírása',
+    },
+    {
+      id: 'szov6-e-2',
+      question: `A szakaszos ábrán Peti matricáinak száma $x$, Annáé pedig $2x + 6$. Együtt $36$ matricájuk van. Hány matricája van **Petinek**?`,
+      options: ['$8$', '$10$', '$12$', '$15$'],
+      correctAnswer: 1,
+      explanation: `Az egyenlet: $x + (2x + 6) = 36$, vagyis $3x + 6 = 36$. Innen $3x = 30 \\implies x = 10$. Ellenőrzés: Peti $10$, Anna $2 \\cdot 10 + 6 = 26$, együtt $10 + 26 = 36$.`,
+      questionTypeBadge: 'Szakaszos ábrából egyenlet',
+      figure: <TapeToEquationDiagram totalLabel="36" hideEquation />,
+    },
+    {
+      id: 'szov6-e-3',
+      question: `Két szám összege $42$. A nagyobbik szám $8$-cal több a kisebbiknél. Mekkora a **kisebbik** szám?`,
+      options: ['$15$', '$25$', '$17$', '$21$'],
+      correctAnswer: 2,
+      explanation: `Legyen a kisebbik szám $x$, ekkor a nagyobbik $x + 8$. Egyenlet: $x + (x + 8) = 42 \\implies 2x + 8 = 42 \\implies 2x = 34 \\implies x = 17$. Ellenőrzés: $17 + 25 = 42$.`,
+      questionTypeBadge: 'Összeg és különbség',
+    },
+    {
+      id: 'szov6-e-4',
+      question: `Három egymást követő egész szám összege $36$. Mekkora a **legkisebb** szám?`,
+      options: ['$10$', '$12$', '$13$', '$11$'],
+      correctAnswer: 3,
+      explanation: `A három szám $n$, $n + 1$ és $n + 2$. Összegük: $n + (n + 1) + (n + 2) = 36 \\implies 3n + 3 = 36 \\implies 3n = 33 \\implies n = 11$. Ellenőrzés: $11 + 12 + 13 = 36$.`,
+      questionTypeBadge: 'Egymást követő számok',
+      figure: <ConsecutiveNumbersDiagram labels={['n', 'n + 1', 'n + 2']} totalText="Összeg = 36" hideValues />,
+    },
+    {
+      id: 'szov6-e-5',
+      question: `Dóri és az anyukája életkorának összege most $52$ év. Az anyuka pontosan $3$-szor annyi idős, mint Dóri. Hány éves most Dóri?`,
+      options: ['$13$ éves', '$14$ éves', '$12$ éves', '$17$ éves'],
+      correctAnswer: 0,
+      explanation: `Legyen Dóri $x$ éves, anyukája $3x$ éves. Egyenlet: $x + 3x = 52 \\implies 4x = 52 \\implies x = 13$. Ellenőrzés: $13 + 39 = 52$.`,
+      questionTypeBadge: 'Életkoros feladat',
+    },
+    {
+      id: 'szov6-e-6',
+      question: `Egy toll ára $x\\text{ Ft}$. Egy füzet $150\\text{ Ft}$-tal drágább a toll **kétszeresénél**. Melyik kifejezés adja meg a füzet árát forintban?`,
+      options: ['$2(x + 150)$', '$2x + 150$', '$x + 300$', '$2x - 150$'],
+      correctAnswer: 1,
+      explanation: `A toll árának kétszerese $2x$, ennél $150$-nel több a $2x + 150$. A $2(x + 150)$ zárójellel a megnövelt ár kétszerese lenne.`,
+      questionTypeBadge: 'Kifejezés felírása',
+    },
+    {
+      id: 'szov6-e-7',
+      question: `Melyik egyenlet fejezi ki a mondatot? *„Ha egy számból elveszünk $9$-et, ugyanannyit kapunk, mintha a szám feléhez hozzáadnánk $3$-at.”*`,
+      options: [
+        `$9 - x = \\frac{x}{2} + 3$`,
+        `$x - 9 = \\frac{x + 3}{2}$`,
+        `$x - 9 = \\frac{x}{2} + 3$`,
+        `$x + 9 = \\frac{x}{2} - 3$`,
+      ],
+      correctAnswer: 2,
+      explanation: `„Egy számból elveszünk $9$-et” $= x - 9$ (vigyázz a kivonás sorrendjére!). A szám fele $\\frac{x}{2}$, ehhez adunk $3$-at: $\\frac{x}{2} + 3$.`,
+      questionTypeBadge: 'Szöveg lefordítása',
+    },
+    {
+      id: 'szov6-e-8',
+      question: `Egy kosárban $4$-szer annyi piros alma van, mint zöld. Összesen $45$ alma van a kosárban. Hány **piros** alma van a kosárban?`,
+      options: ['$9$', '$27$', '$32$', '$36$'],
+      correctAnswer: 3,
+      explanation: `Legyen a zöld almák száma $x$, ekkor a piros almák száma $4x$. Egyenlet: $x + 4x = 45 \\implies 5x = 45 \\implies x = 9$. A kérdés a piros almák számára vonatkozik: $4 \\cdot 9 = 36$.`,
+      questionTypeBadge: 'Többszörös és összeg',
+    },
+    {
+      id: 'szov6-e-9',
+      question: `Két egymást követő egész szám összege $67$. Mekkora a **nagyobb** szám?`,
+      options: ['$34$', '$33$', '$35$', '$32$'],
+      correctAnswer: 0,
+      explanation: `A két szám $n$ és $n + 1$. Egyenlet: $n + (n + 1) = 67 \\implies 2n + 1 = 67 \\implies 2n = 66 \\implies n = 33$. A nagyobb szám: $33 + 1 = 34$.`,
+      questionTypeBadge: 'Egymást követő számok',
+    },
+    {
+      id: 'szov6-e-10',
+      question: `Kata most $x$ éves. Melyik kifejezés adja meg, hány éves volt $5$ évvel ezelőtt?`,
+      options: ['$5 - x$', '$x - 5$', '$x + 5$', '$5x$'],
+      correctAnswer: 1,
+      explanation: `$5$ évvel ezelőtt $5$-tel kevesebb éves volt, mint most: $x - 5$.`,
+      questionTypeBadge: 'Életkor felírása',
+    },
+  ],
+  medium: [
+    {
+      id: 'szov6-m-1',
+      question: `Három egymást követő egész szám összege $63$. Melyik a **legnagyobb** közülük?`,
+      options: ['$20$', '$21$', '$22$', '$23$'],
+      correctAnswer: 2,
+      explanation: `Egyenlet: $n + (n + 1) + (n + 2) = 63 \\implies 3n + 3 = 63 \\implies 3n = 60 \\implies n = 20$. A három szám $20, 21, 22$, így a legnagyobb a $22$.`,
+      questionTypeBadge: 'Egymást követő számok',
+    },
+    {
+      id: 'szov6-m-2',
+      question: `Egy szám $4$-szerese $18$-cal nagyobb, mint ugyanennek a számnak a $2$-szerese. Melyik ez a szám?`,
+      options: ['$6$', '$12$', '$8$', '$9$'],
+      correctAnswer: 3,
+      explanation: `Egyenlet: $4x = 2x + 18$. Kivonunk $2x$-et: $2x = 18 \\implies x = 9$. Ellenőrzés: $4 \\cdot 9 = 36$, ami valóban $18$-cal több, mint $2 \\cdot 9 = 18$.`,
+      questionTypeBadge: 'Számkitalálás',
+    },
+    {
+      id: 'szov6-m-3',
+      question: `A piros dobozban $3$-szor annyi golyó van, mint a kékben. Ha a pirosból átteszünk $12$ golyót a kékbe, akkor a két dobozban **ugyanannyi** golyó lesz. Hány golyó volt eredetileg a **kék** dobozban?`,
+      options: ['$12$', '$6$', '$24$', '$36$'],
+      correctAnswer: 0,
+      explanation: `Legyen a kékben $x$, a pirosban $3x$ golyó. Átpakolás után: $3x - 12 = x + 12 \\implies 2x = 24 \\implies x = 12$. Ellenőrzés: $36 - 12 = 24$ és $12 + 12 = 24$.`,
+      questionTypeBadge: 'Átpakolós feladat',
+    },
+    {
+      id: 'szov6-m-4',
+      question: `Most az apa $4$-szer annyi idős, mint a fia. $5$ év múlva kettőjük életkorának összege $55$ év lesz. Hány éves **most** a fiú?`,
+      options: ['$8$ éves', '$9$ éves', '$10$ éves', '$11$ éves'],
+      correctAnswer: 1,
+      explanation: `$5$ év múlva a fiú $x + 5$, az apa $4x + 5$ éves lesz. Összegük: $(x + 5) + (4x + 5) = 55 \\implies 5x + 10 = 55 \\implies 5x = 45 \\implies x = 9$. Ellenőrzés: $5$ év múlva $14 + 41 = 55$.`,
+      questionTypeBadge: 'Életkorok eltolása',
+      figure: (
+        <AgeShiftTimeline
+          now1="x"
+          now2="4x"
+          shiftLabel="+5 év múlva"
+          future1="x + 5"
+          future2="4x + 5"
+          relationNote="5 év múlva mindkét életkor +5-tel nő, összegük 55 év."
+        />
+      ),
+    },
+    {
+      id: 'szov6-m-5',
+      question: `Három gyerek összesen $61$ gesztenyét gyűjtött. Márknak $5$-tel több van, mint Zsófinak, Levinek pedig kétszer annyi, mint Zsófinak. Hány gesztenyét gyűjtött **Levi**?`,
+      options: ['$14$', '$19$', '$28$', '$30$'],
+      correctAnswer: 2,
+      explanation: `Zsófi: $x$, Márk: $x + 5$, Levi: $2x$. Egyenlet: $x + (x + 5) + 2x = 61 \\implies 4x + 5 = 61 \\implies 4x = 56 \\implies x = 14$. Levi $2 \\cdot 14 = 28$ gesztenyét gyűjtött.`,
+      questionTypeBadge: 'Több mennyiség felírása',
+    },
+    {
+      id: 'szov6-m-6',
+      question: `Egy téglalap hosszabbik oldala $7\\text{ cm}$-rel hosszabb a rövidebbik oldalánál. A téglalap kerülete $50\\text{ cm}$. Mekkora a **rövidebb** oldala?`,
+      options: ['$16\\text{ cm}$', '$18\\text{ cm}$', '$11\\text{ cm}$', '$9\\text{ cm}$'],
+      correctAnswer: 3,
+      explanation: `A rövidebb oldal $x$, a hosszabb $x + 7$. A kerület: $2(x + x + 7) = 50 \\implies 2x + 7 = 25 \\implies 2x = 18 \\implies x = 9\\text{ cm}$. Ellenőrzés: $2(9 + 16) = 50\\text{ cm}$.`,
+      questionTypeBadge: 'Geometriai szöveges',
+    },
+    {
+      id: 'szov6-m-7',
+      question: `Ha egy gondolt számhoz hozzáadunk $5$-öt, majd az összeget megszorozzuk $4$-gyel, ugyanannyit kapunk, mintha a gondolt szám $6$-szorosából kivonnánk $4$-et. Melyik ez a szám?`,
+      options: ['$12$', '$8$', '$10$', '$14$'],
+      correctAnswer: 0,
+      explanation: `Egyenlet: $4(x + 5) = 6x - 4 \\implies 4x + 20 = 6x - 4 \\implies 24 = 2x \\implies x = 12$. Ellenőrzés: $4 \\cdot 17 = 68$ és $6 \\cdot 12 - 4 = 68$.`,
+      questionTypeBadge: 'Zárójeles egyenlet',
+    },
+    {
+      id: 'szov6-m-8',
+      question: `Anna most $12$ éves, a nagypapája $62$ éves. Hány év múlva lesz a nagypapa pontosan **háromszor** annyi idős, mint Anna?`,
+      options: ['$11$ év múlva', '$13$ év múlva', '$15$ év múlva', '$12$ év múlva'],
+      correctAnswer: 1,
+      explanation: `Legyen $x$ a keresett évek száma. Ekkor $62 + x = 3(12 + x) \\implies 62 + x = 36 + 3x \\implies 26 = 2x \\implies x = 13$. Ellenőrzés: $13$ év múlva $25$ és $75$ évesek ($75 = 3 \\cdot 25$).`,
+      questionTypeBadge: 'Életkor-arány',
+    },
+    {
+      id: 'szov6-m-9',
+      question: `Egy boltban $3$ füzet és $2$ toll összesen $1650\\text{ Ft}$-ba kerül. Egy füzet $150\\text{ Ft}$-tal drágább egy tollnál. Mennyibe kerül egy **toll**?`,
+      options: ['$390\\text{ Ft}$', '$280\\text{ Ft}$', '$240\\text{ Ft}$', '$210\\text{ Ft}$'],
+      correctAnswer: 2,
+      explanation: `Toll ára $x$, füzet ára $x + 150$. Egyenlet: $3(x + 150) + 2x = 1650 \\implies 5x + 450 = 1650 \\implies 5x = 1200 \\implies x = 240\\text{ Ft}$. Ellenőrzés: $3 \\cdot 390 + 2 \\cdot 240 = 1650\\text{ Ft}$.`,
+      questionTypeBadge: 'Vásárlás egyenlettel',
+    },
+    {
+      id: 'szov6-m-10',
+      question: `Egy osztályban $28$ tanuló van. A lányok száma $5$-tel kevesebb, mint a fiúk számának a kétszerese. Hány **fiú** jár az osztályba?`,
+      options: ['$17$', '$9$', '$12$', '$11$'],
+      correctAnswer: 3,
+      explanation: `Fiúk száma $x$, lányok száma $2x - 5$. Egyenlet: $x + (2x - 5) = 28 \\implies 3x - 5 = 28 \\implies 3x = 33 \\implies x = 11$. Ellenőrzés: $11$ fiú és $2 \\cdot 11 - 5 = 17$ lány, összesen $28$.`,
+      questionTypeBadge: 'Különbség és többszörös',
+    },
+  ],
+  hard: [
+    {
+      id: 'szov6-h-1',
+      question: `Négy egymást követő egész szám összege $114$. Melyik a négy szám közül a **második legnagyobb**?`,
+      options: ['$29$', '$28$', '$30$', '$27$'],
+      correctAnswer: 0,
+      explanation: `Egyenlet: $n + (n + 1) + (n + 2) + (n + 3) = 114 \\implies 4n + 6 = 114 \\implies 4n = 108 \\implies n = 27$. A négy szám $27, 28, 29, 30$; a második legnagyobb a $29$.`,
+      questionTypeBadge: 'Egymást követő számok',
+    },
+    {
+      id: 'szov6-h-2',
+      question: `Két szám összege $64$. Ha a nagyobb számot elosztjuk a kisebbikkel, a hányados $3$, a maradék pedig $4$. Melyik a **nagyobb** szám?`,
+      options: ['$15$', '$49$', '$45$', '$52$'],
+      correctAnswer: 1,
+      explanation: `Legyen a kisebb szám $x$. Az osztási kapcsolat miatt a nagyobbik $3x + 4$. Egyenlet: $x + (3x + 4) = 64 \\implies 4x = 60 \\implies x = 15$. A nagyobbik szám: $3 \\cdot 15 + 4 = 49$.`,
+      questionTypeBadge: 'Maradékos osztás',
+    },
+    {
+      id: 'szov6-h-3',
+      question: `A felső polcon $14$-gyel több könyv van, mint az alsón. Ha az alsó polcról leveszünk $5$ könyvet, és áttesszük a felsőre, akkor a felsőn **háromszor annyi** könyv lesz, mint az alsón. Hány könyv volt **eredetileg az alsó** polcon?`,
+      options: ['$12$', '$31$', '$17$', '$19$'],
+      correctAnswer: 2,
+      explanation: `Eredetileg az alsón $x$, a felsőn $x + 14$ könyv volt. Átpakolás után az alsón $x - 5$, a felsőn $x + 19$. Egyenlet: $x + 19 = 3(x - 5) \\implies x + 19 = 3x - 15 \\implies 34 = 2x \\implies x = 17$.`,
+      questionTypeBadge: 'Összetett átpakolás',
+    },
+    {
+      id: 'szov6-h-4',
+      question: `Tomi most $9$ éves, az édesapja $37$ éves. Hány évvel ezelőtt volt az édesapa **ötször** annyi idős, mint Tomi?`,
+      options: ['$4$ évvel ezelőtt', '$3$ évvel ezelőtt', '$5$ évvel ezelőtt', '$2$ évvel ezelőtt'],
+      correctAnswer: 3,
+      explanation: `Legyen $x$ a múltbeli évek száma. Ekkor $37 - x = 5(9 - x) \\implies 37 - x = 45 - 5x \\implies 4x = 8 \\implies x = 2$. Ellenőrzés: $2$ évvel ezelőtt Tomi $7$, édesapja $35$ éves volt ($35 = 5 \\cdot 7$).`,
+      questionTypeBadge: 'Múltbeli életkor',
+    },
+    {
+      id: 'szov6-h-5',
+      question: `Egy $20$ kérdéses versenyen minden jó válasz $+5$ pontot ér, minden rossz válaszért $-2$ pont jár (minden kérdésre válaszolni kellett). Hány **jó** válasza volt annak a tanulónak, aki $65$ pontot szerzett?`,
+      options: ['$15$', '$13$', '$16$', '$14$'],
+      correctAnswer: 0,
+      explanation: `Legyen a jó válaszok száma $x$, a rosszaké $20 - x$. Egyenlet: $5x - 2(20 - x) = 65 \\implies 5x - 40 + 2x = 65 \\implies 7x = 105 \\implies x = 15$. Ellenőrzés: $15 \\cdot 5 - 5 \\cdot 2 = 75 - 10 = 65$.`,
+      questionTypeBadge: 'Pontozási feladat',
+    },
+    {
+      id: 'szov6-h-6',
+      question: `Három dobozban összesen $93$ golyó van. A másodikban $7$-tel több van, mint az elsőben, a harmadikban pedig **kétszer annyi** van, mint az első kettőben együtt. Hány golyó van az **első** dobozban?`,
+      options: ['$19$', '$12$', '$14$', '$15$'],
+      correctAnswer: 1,
+      explanation: `1. doboz: $x$, 2. doboz: $x + 7$, 3. doboz: $2(x + x + 7) = 4x + 14$. Egyenlet: $x + (x + 7) + (4x + 14) = 93 \\implies 6x + 21 = 93 \\implies 6x = 72 \\implies x = 12$. Ellenőrzés: $12 + 19 + 62 = 93$.`,
+      questionTypeBadge: 'Többlépéses modellezés',
+    },
+    {
+      id: 'szov6-h-7',
+      question: `Két szám különbsége $18$. Ha mindkét számot megnöveljük $6$-tal, a nagyobbik új szám pontosan **kétszerese** lesz a kisebbik új számnak. Mekkora volt eredetileg a **nagyobb** szám?`,
+      options: ['$12$', '$24$', '$30$', '$36$'],
+      correctAnswer: 2,
+      explanation: `Kisebb: $x$, nagyobb: $x + 18$. Növelés után: $x + 6$ és $x + 24$. Egyenlet: $x + 24 = 2(x + 6) \\implies x + 24 = 2x + 12 \\implies x = 12$. A nagyobbik szám eredetileg $12 + 18 = 30$ volt.`,
+      questionTypeBadge: 'Számok eltolása',
+    },
+    {
+      id: 'szov6-h-8',
+      question: `Egy téglalap hosszabbik oldala $3$-szorosa a rövidebbnek. Ha a rövidebbik oldalát $5\\text{ cm}$-rel megnöveljük, a hosszabbikat pedig $3\\text{ cm}$-rel csökkentjük, az új téglalap kerülete $44\\text{ cm}$ lesz. Mekkora volt eredetileg a **rövidebb** oldal?`,
+      options: ['$15\\text{ cm}$', '$6\\text{ cm}$', '$4\\text{ cm}$', '$5\\text{ cm}$'],
+      correctAnswer: 3,
+      explanation: `Eredeti oldalak: $x$ és $3x$. Új oldalak: $x + 5$ és $3x - 3$. Kerület: $2\\bigl((x + 5) + (3x - 3)\\bigr) = 44 \\implies 4x + 2 = 22 \\implies 4x = 20 \\implies x = 5\\text{ cm}$.`,
+      questionTypeBadge: 'Geometriai egyenlet',
+    },
+    {
+      id: 'szov6-h-9',
+      question: `Egy családban a legkisebb gyerek $x$ éves, a középső $3$ évvel idősebb nála, a legnagyobb pedig $2$-szer annyi idős, mint a legkisebb. Három évvel ezelőtt a három gyerek életkorának összege $30$ év volt. Hány éves **most a legnagyobb** gyerek?`,
+      options: ['$18$ éves', '$9$ éves', '$12$ éves', '$15$ éves'],
+      correctAnswer: 0,
+      explanation: `Mostani korok: $x$, $x + 3$, $2x$. Három éve: $(x - 3) + x + (2x - 3) = 30 \\implies 4x - 6 = 30 \\implies 4x = 36 \\implies x = 9$. A legnagyobb gyerek most $2 \\cdot 9 = 18$ éves.`,
+      questionTypeBadge: 'Három személy életkora',
+    },
+    {
+      id: 'szov6-h-10',
+      question: `Egy könyv $180$ oldalas. Ádám az első napon elolvasott valahány oldalt, a másodikon $12$ oldallal többet, mint az elsőn, a harmadik napon pedig kétszer annyit, mint az első napon. Így még $24$ oldal maradt hátra. Hány oldalt olvasott el a **második** napon?`,
+      options: ['$36$', '$48$', '$72$', '$42$'],
+      correctAnswer: 1,
+      explanation: `1. nap: $x$, 2. nap: $x + 12$, 3. nap: $2x$. Egyenlet: $x + (x + 12) + 2x + 24 = 180 \\implies 4x + 36 = 180 \\implies 4x = 144 \\implies x = 36$. A második napon $36 + 12 = 48$ oldalt olvasott.`,
+      questionTypeBadge: 'Többlépéses szöveges',
+    },
+  ],
+  cheatSheets: [
+    {
+      title: 'Az 5 lépéses menetrend',
+      items: [
+        `1. **Jelölés:** válaszd a legkisebbet $x$-nek (mértékegységgel)!`,
+        `2. **Kifejezések:** írd fel a többi adatot $x$ segítségével.`,
+        `3. **Egyenlet:** a fennmaradó feltételből írd fel az egyenlőséget.`,
+        `4. **Megoldás:** számold ki $x$-et és a **kérdezett** értéket is!`,
+        `5. **Ellenőrzés:** mindig a feladat eredeti szövege alapján ellenőrizz!`,
+      ],
+    },
+    {
+      title: 'Szöveges fordulatok szótára',
+      items: [
+        `$a$-nál $5$-tel több $\\to a + 5$`,
+        `$a$-nál $5$-tel kevesebb $\\to a - 5$ (nem $5 - a$!)`,
+        `$a$ kétszerese és még $6 \\to 2a + 6$`,
+        `$a$-hoz adott $6$ kétszerese $\\to 2(a + 6)$`,
+      ],
+    },
+    {
+      title: 'Egymást követő számok és életkor',
+      items: [
+        `Három egymást követő egész szám: $n$, $n + 1$, $n + 2$ (összegük $3n + 3$).`,
+        `$k$ év múlva **mindenki** $k$ évvel idősebb: $x + k$ és $3x + k$.`,
+        `$k$ évvel ezelőtt **mindenki** $k$ évvel fiatalabb: $x - k$ és $3x - k$.`,
+      ],
+    },
+    {
+      title: 'Gyors buktató-figyelő',
+      items: [
+        `Ha egyenletben átteszel $y$ darabot $A$-ból $B$-be: $A - y$ és $B + y$.`,
+        `Téglalap kerülete: $K = 2(a + b)$, ne felejtsd el a $2$-es szorzót!`,
+        `Mindig olvasd el újra, mit kérdeztek ($x$-et vagy pl. a nagyobb számot)!`,
+      ],
+    },
+  ],
+};
