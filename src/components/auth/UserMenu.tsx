@@ -15,8 +15,11 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { AuthModal } from './AuthModal';
-import { LogOut, Settings, LogIn, UserCircle, Target, Shield, CreditCard, ClipboardList, Users } from 'lucide-react';
+import { LogOut, Settings, LogIn, UserCircle, Target, Shield, CreditCard, ClipboardList, Users, Zap } from 'lucide-react';
 import { useFriends } from '@/services/friendsService';
+import { useGameInvites } from '@/components/math/games/shared/GameInvitesContext';
+import { GAME_META } from '@/components/math/games/shared/gameMeta';
+import { gameOf } from '@/services/speedMathService';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { subscribePendingTeacherRequests } from '@/services/teacherRequestService';
 
@@ -28,6 +31,7 @@ export function UserMenu() {
     const [pendingTeacherCount, setPendingTeacherCount] = useState(0);
     const { count: assignmentAlertCount, openCount: openAssignments } = useAssignmentAlerts();
     const friendRequestCount = useFriends().incoming.length;
+    const { invites: gameInvites, accept: acceptInvite } = useGameInvites();
 
     // Student feedback notifications
     useEffect(() => {
@@ -73,7 +77,7 @@ export function UserMenu() {
         : user?.email?.substring(0, 2).toUpperCase() || '??';
 
     const displayAvatar = profile?.avatar_url || user?.photoURL || undefined;
-    const totalAlertCount = notificationCount + pendingTeacherCount + assignmentAlertCount + friendRequestCount;
+    const totalAlertCount = notificationCount + pendingTeacherCount + assignmentAlertCount + friendRequestCount + gameInvites.length;
 
     return (
         <>
@@ -158,6 +162,32 @@ export function UserMenu() {
                             </>
                         )}
                         
+                        {gameInvites.length > 0 && (
+                            <>
+                                {gameInvites.map((inv) => {
+                                    const meta = GAME_META[gameOf(inv)];
+                                    return (
+                                        <DropdownMenuItem
+                                            key={inv.id}
+                                            className="rounded-xl p-3 my-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 focus:bg-amber-100 dark:focus:bg-amber-900/50 cursor-pointer transition-all"
+                                            onSelect={() => acceptInvite(inv)}
+                                        >
+                                            <Zap className="w-5 h-5 mr-2.5 text-amber-600 dark:text-amber-400 animate-pulse shrink-0" />
+                                            <div className="flex flex-col min-w-0">
+                                                <span className="font-black text-xs text-amber-900 dark:text-amber-200">
+                                                    {inv.kind === 'duel' ? 'Párbajra hívtak!' : meta.id === 'villam' ? 'Villámszámolásra hívtak!' : `Játékra hívtak: ${meta.title}`}
+                                                </span>
+                                                <span className="text-[10px] text-amber-700 dark:text-amber-300 font-medium truncate">
+                                                    {inv.hostName}{inv.className ? ` · ${inv.className}` : ''} • kattints a csatlakozáshoz
+                                                </span>
+                                            </div>
+                                        </DropdownMenuItem>
+                                    );
+                                })}
+                                <DropdownMenuSeparator className="bg-slate-100 dark:bg-slate-800 mx-1" />
+                            </>
+                        )}
+
                         {openAssignments > 0 && (
                             <>
                                 <DropdownMenuItem 

@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { InviteWatcher } from "./components/math/games/villamszamolas/InviteWatcher";
+import { GameInvitesProvider } from "./components/math/games/shared/GameInvitesContext";
 
 import { AuthProvider } from "./contexts/AuthContext";
 import { EntitlementsProvider } from "./contexts/EntitlementsContext";
@@ -29,6 +30,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollToTop />
+          <GameInvitesProvider>
           <InviteWatcher />
           <Suspense fallback={null}>
             <Routes>
@@ -51,6 +53,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>
+          </GameInvitesProvider>
         </BrowserRouter>
       </TooltipProvider>
       </EntitlementsProvider>

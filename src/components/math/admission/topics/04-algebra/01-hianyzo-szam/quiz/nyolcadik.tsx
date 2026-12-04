@@ -70,14 +70,14 @@ export const hianyzoSzamQuizNyolcadik: PracticeQuizSet = {
       question: `Az alábbi képes egyenletekből mennyi a zöld négyzet ($\\square$) értéke?`,
       options: ['$6$', '$8$', '$5$', '$4$'],
       correctAnswer: 2,
-      explanation: `1. sor: $3 \\cdot \\bigcirc = -18 \\implies \\bigcirc = -6$. 2. sor: $-6 + \\triangle = 9 \\implies \\triangle = 15$. 3. sor: $15 : \\square = 3 \\implies \\square = 5$.`,
+      explanation: `1. sor: $3 \\cdot \\bigcirc = -18 \\implies \\bigcirc = -6$. 2. sor: $-6 + \\triangle = 9 \\implies \\triangle = 15$. 3. sor: $15 \\cdot \\square = 75 \\implies \\square = 5$.`,
       questionTypeBadge: 'Alakzatok értéke',
       figure: (
         <ShapePuzzleCard
           rows={[
             { left: [{ kind: 'circle', opAfter: '+' }, { kind: 'circle', opAfter: '+' }, { kind: 'circle' }], right: '−18' },
             { left: [{ kind: 'circle', opAfter: '+' }, { kind: 'triangle' }], right: '9' },
-            { left: [{ kind: 'triangle', opAfter: ':' }, { kind: 'square' }], right: '3' },
+            { left: [{ kind: 'triangle', opAfter: '·' }, { kind: 'square' }], right: '75' },
             { left: [{ kind: 'square' }], right: '?' },
           ]}
         />
@@ -302,6 +302,32 @@ export const hianyzoSzamQuizNyolcadik: PracticeQuizSet = {
       correctAnswer: 1,
       explanation: `Vonjuk ki a második egyenletet az elsőből: $(2\\triangle + 3\\square) - (\\triangle + 2\\square) = \\triangle + \\square = 31 - 19 = 12$! (Külön-külön ki sem kell számolni őket, de $\\square = 7, \\triangle = 5$.)`,
       questionTypeBadge: 'Ügyes kivonás',
+    },
+  ],
+  cheatSheets: [
+    {
+      title: 'Nyitott mondatok és előjeles visszafejtés',
+      items: [
+        'Mindig a műveleti sorrendben legkésőbbi (legkülső) műveletet bontsd le először!',
+        'Kivonandó és osztó csapda: ha a − vagy a : jel után áll az ismeretlen blokk (pl. 68 − ☐ = 95 vagy 120 : (2☐ + 6) = 8), marad a kivonás / osztás.',
+        'Törtrészes és negatív értékeknél is ugyanaz a szabály: a törtvonal zárójelet és osztást jelent.',
+      ],
+    },
+    {
+      title: '2–3 ismeretlenes alakzatrendszerek',
+      items: [
+        'Különbségmódszer: vond ki a két egyenletet egymásból, ha közös alakzatcsoportjuk van.',
+        'Összeadásos módszer: ha (a + b), (a + c), (b + c) adott, a három sor összege 2 · (a + b + c).',
+        'Szorzatrendszernél (ab, bc, ac) a három sor szorzata (abc)².',
+      ],
+    },
+    {
+      title: 'Számpiramisok és keresztrejtvények',
+      items: [
+        '3 soros összeadós piramisnál a középső alsó tégla kétszer számít bele a csúcsba.',
+        'Szorzós piramisnál az alsó középső elem a négyzetével (x²) jelenik meg a csúcsban.',
+        'Mindig ellenőrizz visszahelyettesítéssel minden sorban és oszlopban!',
+      ],
     },
   ],
 };

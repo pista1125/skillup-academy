@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -232,8 +232,15 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     toast.info('Videó betöltése... DiákZóna Stúdió elindítva! 🎬');
   };
 
-  // Shared sidebar nav content
-  const SidebarContent = ({ showFull }: { showFull: boolean }) => (
+  // Altémaváltáskor a tartalom a tetejéről induljon (a bal oldali menü görgetése marad).
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [activeSubtopic.id]);
+
+  // Shared sidebar nav content – sima függvényként hívjuk (nem <Komponens />-ként),
+  // különben minden rendereléskor újraépülne a <nav>, és a menü görgetése a tetejére ugrana.
+  const renderSidebarContent = (showFull: boolean) => (
     <>
       <nav className="flex-1 overflow-y-auto p-3 space-y-4">
         <button
@@ -393,7 +400,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
             {isSidebarCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
           </button>
         </div>
-        <SidebarContent showFull={!isSidebarCollapsed} />
+        {renderSidebarContent(!isSidebarCollapsed)}
       </aside>
 
       {/* ── MOBILE BOTTOM DRAWER (< lg) ──────────────────────────── */}
@@ -432,12 +439,12 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         </button>
 
         <div className="overflow-y-auto" style={{ maxHeight: 'calc(75vh - 3rem)' }}>
-          <SidebarContent showFull={true} />
+          {renderSidebarContent(true)}
         </div>
       </div>
 
       {/* ── MAIN CONTENT AREA ────────────────────────────────────── */}
-      <main className="flex-1 flex flex-col min-w-0 bg-white pb-12 lg:pb-0 overflow-y-auto">
+      <main ref={mainRef} className="flex-1 flex flex-col min-w-0 bg-white pb-12 lg:pb-0 overflow-y-auto">
         <header className="py-3 px-6 shrink-0 bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-800 text-white shadow-md relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full transform translate-x-20 -translate-y-20 pointer-events-none" />
           <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-white/5 rounded-full pointer-events-none" />

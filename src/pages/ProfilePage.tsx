@@ -111,6 +111,7 @@ import { TeacherGrantsProvider, TeacherLicenseBar, StudentGrantControl, gradeFro
 import { CreditCard as CreditCardIcon } from 'lucide-react';
 import { useFriends } from '@/services/friendsService';
 import { FriendsPanel } from '@/components/friends/FriendsPanel';
+import { GameInvitesBanner } from '@/components/math/games/shared/GameInvitesBanner';
 
 const AVATARS = [
   '🎒', '🎓', '👨‍🏫', '👩‍🏫', '🖍️', '🧪', '🧬', '🚀', '🎨', '🧩', '🎸', '⚽'
@@ -737,8 +738,10 @@ export default function ProfilePage() {
           </div>
         </div>
 
+        <GameInvitesBanner />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
+
           {/* Left Sidebar */}
           <div className="lg:col-span-4 xl:col-span-3 space-y-6">
             
