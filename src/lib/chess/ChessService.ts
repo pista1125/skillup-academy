@@ -46,6 +46,8 @@ export interface ChessMatch {
   last_move: string | null;
   status: 'active' | 'finished' | 'waiting' | 'draw';
   winner_id: string | null;
+  /** A kihívást küldő játékos (régi játszmáknál hiányzik – ott a világos volt az). */
+  challenger_id?: string;
   draw_offered_by?: string | null;
   time_limit?: number; // Total seconds, 0 = unlimited
   white_time_remaining?: number;
@@ -238,6 +240,7 @@ export const ChessService = {
       white_id: isWhite ? user.uid : opponentId,
       black_id: isWhite ? opponentId : user.uid,
       status: opponentId ? 'waiting' : 'active',
+      challenger_id: user.uid,
       fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
       last_move: null,
       winner_id: null,

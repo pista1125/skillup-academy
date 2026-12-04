@@ -1,7 +1,7 @@
 import { GameShell } from '../shared/GameShell';
 import { GAME_META } from '../shared/gameMeta';
 import type { GameDef } from '../shared/types';
-import { LEVEL_DESC, SZE_LEVELS } from './engine/items';
+import { LEVEL_DESC, SZE_LEVELS, topicsFor } from './engine/items';
 import { SzamegyenesRound } from './SzamegyenesRound';
 import { SzamegyenesPacedHost, SzamegyenesPacedPlayer } from './SzamegyenesPaced';
 
@@ -10,12 +10,13 @@ export const SZAMEGYENES_DEF: GameDef = {
   title: GAME_META.szamegyenes.title,
   emoji: GAME_META.szamegyenes.emoji,
   path: GAME_META.szamegyenes.path,
-  tagline: 'Találd el, hol van a szám a számegyenesen – 2–8. osztály',
+  tagline: 'Találd el, hol van a szám a számegyenesen – 1–8. osztály',
   tone: 'from-sky-500 to-indigo-600',
   levels: SZE_LEVELS,
   defaultLevel: 5,
   levelLabel: (l) => `${l}. oszt.`,
   levelDesc: (l) => LEVEL_DESC[l] ?? '',
+  topics: (l) => topicsFor(l).map(({ id, title, example }) => ({ id, title, example })),
   durations: [60, 120, 180],
   defaultDuration: 120,
   dailyDuration: 120,

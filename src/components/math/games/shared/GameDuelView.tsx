@@ -13,7 +13,7 @@ import { randomSeed } from '../villamszamolas/engine/rng';
 import type { Badge, PlayMode } from '../villamszamolas/engine/badges';
 import type { RoundResult } from '../villamszamolas/engine/types';
 import { LevelSetup, type LevelValue } from './LevelSetup';
-import { levelTypeId } from './gameMeta';
+import { activeTopics, setupTypeIds } from './gameMeta';
 import type { GameDef } from './types';
 
 /** Párbaj: barát (vagy kód) kiválasztása, szint, kihívás – ugyanazok a feladatok mindkettőnek. */
@@ -61,7 +61,7 @@ export function GameDuelView({
         hostName: myName,
         classId: null,
         className: null,
-        typeIds: [levelTypeId(def.id, setup.level)],
+        typeIds: setupTypeIds(def.id, setup.level, activeTopics(def, setup)),
         durationSec: setup.durationSec,
         seed: randomSeed(),
         streakBonus: false,

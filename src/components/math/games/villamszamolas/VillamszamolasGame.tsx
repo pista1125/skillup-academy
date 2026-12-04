@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, ChevronRight, KeyRound, Presentation, Swords, TrendingUp, User, Users, Zap } from 'lucide-react';
+import { ArrowLeft, CalendarDays, ChevronRight, KeyRound, Presentation, Swords, TrendingUp, Trophy, User, Users, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
@@ -13,6 +13,7 @@ import { JoinView } from './JoinView';
 import { DuelView } from './DuelView';
 import { DailyView } from './DailyView';
 import { ProjectorView } from './ProjectorView';
+import { TournamentView } from './tournament/TournamentView';
 import { BadgeStrip } from './Badges';
 import { BADGES, earnedBadges } from './engine/badges';
 import { useBadgeTracker } from './useBadgeTracker';
@@ -29,6 +30,7 @@ type Mode =
   | 'solo-result'
   | 'daily'
   | 'duel'
+  | 'tournament'
   | 'host'
   | 'join'
   | 'projector';
@@ -100,7 +102,7 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
   const [adaptiveStart, setAdaptiveStart] = useState<number | null>(null);
   const [adaptiveGrade, setAdaptiveGrade] = useState(() => gradeHint(setup.typeIds));
   const [newBadges, setNewBadges] = useState<Badge[]>([]);
-  const { summaries, loaded, record } = useBadgeTracker();
+  const { summaries, trophies, loaded, record } = useBadgeTracker();
 
   // meghívóból / tanári profilból érkezve
   useEffect(() => {
@@ -160,7 +162,7 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
     [user, profile, adaptiveStart, record],
   );
 
-  const earnedCount = earnedBadges(summaries).size;
+  const earnedCount = earnedBadges(summaries, trophies).size;
   const menuBest = mode === 'menu' ? readBest(setup) : null;
 
   const headerSubtitle: Partial<Record<Mode, string>> = {
@@ -168,6 +170,7 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
     'solo-setup': 'Válaszd ki a feladatokat és az időt',
     'adaptive-setup': 'Szintlépő: a feladatok nehézsége hozzád igazodik',
     duel: 'Párbaj: hívd ki egy barátodat!',
+    tournament: 'Bajnokság: több forduló, helyezési pontok, eredményhirdetés',
     daily: 'Napi kihívás: mindenkinek ugyanaz a feladatsor',
     projector: 'Kivetítő mód: szóbeli villámszámolás az egész osztállyal',
   };
@@ -177,32 +180,30 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
       {headerSubtitle[mode] && (
         <div
           className={cn(
-            'relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white shadow-xl shadow-orange-500/20',
-            mode === 'menu' ? 'px-5 py-4 sm:px-6 sm:py-5 mb-5' : 'px-5 py-6 sm:px-8 sm:py-8 mb-6',
+            'relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white shadow-md shadow-orange-500/20 px-3 py-2 sm:px-4 sm:py-2.5 mb-4',
           )}
         >
-          <Zap aria-hidden className="absolute -right-8 -bottom-10 w-56 h-56 text-white/15 rotate-12 pointer-events-none" />
-          <Zap aria-hidden className="absolute right-40 -top-6 w-20 h-20 text-white/10 -rotate-12 pointer-events-none hidden sm:block" />
-          <div className="relative flex flex-wrap items-center gap-x-4 gap-y-3">
+          <Zap aria-hidden className="absolute -right-3 -bottom-6 w-24 h-24 text-white/15 rotate-12 pointer-events-none" />
+          <div className="relative flex flex-wrap items-center gap-x-3 gap-y-2">
             <button
               type="button"
               onClick={mode === 'menu' ? onBack : backToMenu}
-              className="h-11 w-11 shrink-0 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur flex items-center justify-center"
+              className="h-8 w-8 shrink-0 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur flex items-center justify-center"
               aria-label="Vissza"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-4 h-4" />
             </button>
             <div className="min-w-0 flex-1">
-              <h1 className={cn('font-black tracking-tight drop-shadow-sm', mode === 'menu' ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl')}>⚡ Villámszámolás</h1>
-              <p className="text-sm sm:text-base font-semibold text-white/90">{headerSubtitle[mode]}</p>
+              <h1 className="font-black tracking-tight drop-shadow-sm text-base sm:text-lg leading-tight">⚡ Villámszámolás</h1>
+              <p className="text-xs font-semibold text-white/90 leading-tight">{headerSubtitle[mode]}</p>
             </div>
             {mode === 'menu' && (
-              <div className="flex flex-wrap gap-2 text-sm font-bold">
-                <span className="rounded-full bg-white/20 backdrop-blur px-3 py-1.5">
+              <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                <span className="rounded-full bg-white/20 backdrop-blur px-2.5 py-1">
                   🏅 {loaded ? `${earnedCount} / ${BADGES.length}` : '…'} kitűző
                 </span>
                 {menuBest !== null && (
-                  <span className="rounded-full bg-white/20 backdrop-blur px-3 py-1.5" title="Rekord a legutóbbi egyéni beállításodon">
+                  <span className="rounded-full bg-white/20 backdrop-blur px-2.5 py-1" title="Rekord a legutóbbi egyéni beállításodon">
                     🏆 rekord: {menuBest}
                   </span>
                 )}
@@ -233,7 +234,7 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
           </div>
 
           {/* további módok */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <MenuCard
               icon={<TrendingUp className="w-5 h-5" />}
               tone="from-sky-400 to-cyan-600"
@@ -247,6 +248,13 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
               title="Párbaj"
               desc="Hívd ki egy barátodat ugyanazokkal a feladatokkal."
               onClick={() => setMode('duel')}
+            />
+            <MenuCard
+              icon={<Trophy className="w-5 h-5" />}
+              tone="from-violet-600 to-fuchsia-600"
+              title="Bajnokság"
+              desc="Indíts bajnokságot – kóddal bárki beszállhat."
+              onClick={() => setMode('tournament')}
             />
             <MenuCard
               icon={<KeyRound className="w-5 h-5" />}
@@ -280,7 +288,7 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
             </div>
           )}
 
-          <BadgeStrip summaries={summaries} loading={!loaded} />
+          <BadgeStrip summaries={summaries} trophies={trophies} loading={!loaded} />
 
           <details className="group rounded-2xl px-1 text-sm text-slate-500 dark:text-slate-400">
             <summary className="cursor-pointer select-none font-bold hover:text-slate-700 dark:hover:text-slate-200 list-none flex items-center gap-1">
@@ -399,6 +407,8 @@ export default function VillamszamolasGame({ onBack }: VillamszamolasGameProps) 
       {mode === 'duel' && <DuelView initialSetup={setup} onSetupChange={updateSetup} onExit={backToMenu} />}
 
       {mode === 'projector' && <ProjectorView initialSetup={setup} onExit={backToMenu} />}
+
+      {mode === 'tournament' && <TournamentView initialSetup={setup} onSetupChange={updateSetup} onExit={backToMenu} />}
 
       {mode === 'host' && (
         <>

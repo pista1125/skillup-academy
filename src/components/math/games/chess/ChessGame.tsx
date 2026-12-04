@@ -21,12 +21,18 @@ import { Chess } from 'chess.js';
 import { auth } from '@/lib/firebase';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { isIncomingChallenge } from '@/lib/chess/chessInvites';
 
 interface ChessGameProps {
   onBack?: () => void;
 }
 
 export default function ChessGame({ onBack }: ChessGameProps) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { user: authUser } = useAuth();
   const [gameState, setGameState] = useState<'lobby' | 'playing' | 'tournament_bracket' | 'tournament_podium'>('lobby');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -128,8 +134,43 @@ export default function ChessGame({ onBack }: ChessGameProps) {
     setGameState('playing');
   };
 
+  // Értesítőből érkezve (?sakk=<játszma>): a kihívás elfogadása és azonnal a táblára
+  const challengeParam = new URLSearchParams(location.search).get('sakk');
+  const handledChallengeRef = useRef<string | null>(null);
+  useEffect(() => {
+    const uid = authUser?.uid;
+    if (!challengeParam || !uid || handledChallengeRef.current === challengeParam) return;
+    handledChallengeRef.current = challengeParam;
+    navigate(location.pathname, { replace: true });
+    (async () => {
+      const match = await ChessService.getMatch(challengeParam);
+      if (!match || (match.white_id !== uid && match.black_id !== uid)) {
+        toast.error('Ez a kihívás már nem érhető el.');
+        return;
+      }
+      if (match.status === 'finished') {
+        toast.info('Ez a játszma már véget ért.');
+        return;
+      }
+      if (match.status === 'waiting' && isIncomingChallenge(match, uid)) {
+        await ChessService.acceptMatch(match.id);
+        toast.success('Kihívás elfogadva – jó játékot! ♟️');
+      }
+      const isWhite = match.white_id === uid;
+      const opp = isWhite ? match.black_profile : match.white_profile;
+      setActiveTournament(null);
+      handleStartGame('friend', {
+        matchId: match.id,
+        isWhite,
+        opponentName: opp?.full_name || 'Diáktárs',
+        timeLimit: match.time_limit ?? 300,
+      });
+    })().catch(() => toast.error('Nem sikerült megnyitni a kihívást.'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [challengeParam, authUser?.uid]);
+
   // Open a tournament bracket
-  const handleOpenTournament = (tournament: ChessTournament) => {
+  const handleOpenTournament =(tournament: ChessTournament) => {
     setActiveTournament(tournament);
     setGameState('tournament_bracket');
   };
@@ -381,6 +422,7 @@ export default function ChessGame({ onBack }: ChessGameProps) {
             </div>
           )}
           <ChessBoardUI
+            key={matchOptions.matchId ?? `ai-${matchOptions.difficulty ?? 0}`}
             mode={matchOptions.mode}
             difficulty={matchOptions.difficulty}
             matchId={matchOptions.matchId}

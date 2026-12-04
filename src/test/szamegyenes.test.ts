@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { fmtNum, isGood, itemStream, parseNumberInput, pointsFor, posOf, relError, SZE_LEVELS } from '@/components/math/games/szamegyenes/engine/items';
+import { fmtNum, isGood, itemStream, parseNumberInput, pointsFor, posOf, relError, SZE_LEVELS, topicsFor } from '@/components/math/games/szamegyenes/engine/items';
+import { createRng } from '@/components/math/games/villamszamolas/engine/rng';
+import { activeTopics, parseLevel, parseTopics, setupTypeIds } from '@/components/math/games/shared/gameMeta';
+import type { GameDef } from '@/components/math/games/shared/types';
 
 describe('számegyenes – feladatok', () => {
   it('minden szinten a szám a szakaszon belül van, a szakasz nem üres', () => {
@@ -19,6 +22,59 @@ describe('számegyenes – feladatok', () => {
         }
       }
     }
+  });
+  it('minden feladattípus külön is jó feladatokat ad, és csak a kiválasztott típusból kérdez', () => {
+    for (const level of SZE_LEVELS) {
+      const topics = topicsFor(level);
+      expect(topics.length, `szint ${level}`).toBeGreaterThanOrEqual(3);
+      expect(new Set(topics.map((t) => t.id)).size).toBe(topics.length);
+      for (const topic of topics) {
+        const next = itemStream(77, level, false, [topic.id]);
+        const ref = topic.gen(createRng(1));
+        for (let i = 0; i < 100; i++) {
+          const it = next();
+          const p = posOf(it, it.value);
+          expect(p, `${topic.id}: ${it.label}`).toBeGreaterThanOrEqual(0);
+          expect(p).toBeLessThanOrEqual(1);
+          // ugyanaz a szakasztípus (beosztás), mint amit a típus ad
+          expect(it.ticks, topic.id).toBe(ref.ticks);
+        }
+      }
+    }
+  });
+  it('ismeretlen vagy üres típuslista esetén a szint összes típusa', () => {
+    const a = itemStream(4, 1, false, ['nincs-ilyen']);
+    const b = itemStream(4, 1);
+    for (let i = 0; i < 20; i++) expect(a()).toEqual(b());
+  });
+  it('több évfolyam típusai keverhetők egy körben', () => {
+    const next = itemStream(21, 5, false, ['sze1-n10', 'sze5-mixed']);
+    const ranges = new Set<string>();
+    for (let i = 0; i < 100; i++) {
+      const it = next();
+      ranges.add(`${it.min}-${it.max}`);
+    }
+    expect([...ranges].sort()).toEqual(['0-10', '0-3']);
+  });
+  it('1. osztály: 20-nál nem nagyobb egész számok', () => {
+    const next = itemStream(12, 1);
+    for (let i = 0; i < 200; i++) {
+      const it = next();
+      expect(Number.isInteger(it.value)).toBe(true);
+      expect(it.max).toBeLessThanOrEqual(20);
+    }
+  });
+  it('a választott típusok a session typeIds-ben utaznak, a beállítás csak az ismert típusokat tartja meg', () => {
+    const ids = setupTypeIds('szamegyenes', 5, ['sze5-mixed']);
+    expect(parseLevel(ids)).toBe(5);
+    expect(parseTopics(ids)).toEqual(['sze5-mixed']);
+    expect(parseTopics(['szamegyenes-g5'])).toEqual([]);
+    const def = { levels: SZE_LEVELS, topics: (l: number) => topicsFor(l) } as unknown as GameDef;
+    // több évfolyamról is lehet választani; az ismeretlen azonosító kiesik
+    expect(activeTopics(def, { level: 5, durationSec: 60, topics: ['sze1-n10', 'sze5-mixed', 'nincs'] })).toEqual(['sze1-n10', 'sze5-mixed']);
+    expect(activeTopics(def, { level: 5, durationSec: 60, topics: ['nincs'] })).toEqual([]);
+    // mind kijelölve = nincs szűrés
+    expect(activeTopics(def, { level: 2, durationSec: 60, topics: topicsFor(2).map((t) => t.id) })).toEqual([]);
   });
   it('közös tippelésnél csak elhelyezős feladat van', () => {
     const next = itemStream(3, 6, true);

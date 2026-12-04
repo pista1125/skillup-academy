@@ -9,12 +9,14 @@ import { useAuth } from '@/contexts/AuthContext';
 import {
   findSessionByCode,
   gameOf,
+  getPlayer,
   getSession,
   joinSession,
   setInviteStatus,
   type SpeedMathSession,
 } from '@/services/speedMathService';
 import { SessionPlayer } from './SessionPlayer';
+import { TournamentRoom } from './tournament/TournamentRoom';
 import { GAME_META } from '../shared/gameMeta';
 import type { GameDef } from '../shared/types';
 import type { Badge, PlayMode } from './engine/badges';
@@ -70,7 +72,8 @@ export function JoinView({ initialCode, initialSessionId, inviteId, onExit, game
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<SpeedMathSession | null>(null);
   const [nickname, setNickname] = useState(() => readStorage(GUEST_NAME_KEY) ?? '');
-  const [joined, setJoined] = useState<{ session: SpeedMathSession; playerId: string } | null>(null);
+  /** playerId null: a bajnokság vezetője, aki nem játszik. */
+  const [joined, setJoined] = useState<{ session: SpeedMathSession; playerId: string | null } | null>(null);
 
   const profileName = profile?.full_name?.trim() || profile?.username?.trim() || user?.displayName || 'Diák';
 
@@ -109,6 +112,27 @@ export function JoinView({ initialCode, initialSessionId, inviteId, onExit, game
       setBusy(true);
       const id = uid ?? guestId();
       try {
+        if (s.kind === 'tournament') {
+          // a nem játszó vezető csak visszatér a bajnokságába
+          if (uid && s.hostId === uid && !s.hostPlays) {
+            setJoined({ session: s, playerId: null });
+            return;
+          }
+          // elindult bajnoksághoz csak a már bent lévők térhetnek vissza
+          const started = s.status !== 'lobby' || s.round > 1;
+          const existing = await getPlayer(s.id, id);
+          if (existing) {
+            // visszatérés (pl. oldalfrissítés): az eddigi eredmény megmarad
+            setJoined({ session: s, playerId: id });
+            if (inviteId && uid) setInviteStatus(inviteId, 'accepted').catch(() => undefined);
+            return;
+          }
+          if (started) {
+            toast.error('Ez a bajnokság már elkezdődött – most nem lehet beszállni.');
+            setPending(null);
+            return;
+          }
+        }
         await joinSession(s, { id, name, uid });
         setJoined({ session: s, playerId: id });
         if (inviteId && uid) setInviteStatus(inviteId, 'accepted').catch(() => undefined);
@@ -130,7 +154,18 @@ export function JoinView({ initialCode, initialSessionId, inviteId, onExit, game
     join(pending, profileName, user.uid);
   }, [pending, user, joined, loading, join, profileName]);
 
-  if (joined) {
+  if (joined && joined.session.kind === 'tournament') {
+    return (
+      <TournamentRoom
+        session={joined.session}
+        playerId={joined.playerId}
+        isHost={!!user && joined.session.hostId === user.uid}
+        onExit={onExit}
+      />
+    );
+  }
+
+  if (joined && joined.playerId) {
     return (
       <SessionPlayer
         session={joined.session}
@@ -160,6 +195,20 @@ export function JoinView({ initialCode, initialSessionId, inviteId, onExit, game
           buttonIcon={<LogIn className="w-4 h-4" />}
           onClear={() => setCode('')}
         />
+        <Button variant="ghost" onClick={onExit} className="rounded-xl font-bold">Vissza</Button>
+      </div>
+    );
+  }
+
+  // bajnoksághoz bejelentkezés kell
+  if (!user && !loading && pending.kind === 'tournament') {
+    return (
+      <div className="max-w-md mx-auto space-y-4 text-center">
+        <LogIn className="w-10 h-10 text-violet-500 mx-auto" />
+        <h2 className="text-2xl font-black text-slate-900 dark:text-white">Jelentkezz be!</h2>
+        <p className="text-sm text-slate-500">
+          A(z) <b>{pending.title ?? 'bajnokság'}</b> bajnoksághoz csak bejelentkezve lehet csatlakozni – így kerül a neved a tabellára, és így kapod meg a kitűzőket. Jelentkezz be a jobb felső sarokban, és utána újra írd be a kódot.
+        </p>
         <Button variant="ghost" onClick={onExit} className="rounded-xl font-bold">Vissza</Button>
       </div>
     );

@@ -245,12 +245,13 @@ service cloud.firestore {
     // ---------- Villámszámolás ----------
     // Tanári élő játék. A diákok kóddal, vendégként (bejelentkezés nélkül) is csatlakozhatnak,
     // ezért a session és a játékoslista nyilvánosan olvasható (csak név és pontszám van benne).
-    // Párbajt (kind == 'duel') bármely bejelentkezett diák indíthat, osztályjátékot csak tanár.
+    // Párbajt (kind == 'duel') és bajnokságot (kind == 'tournament') bármely bejelentkezett felhasználó
+    // indíthat, osztályjátékot csak tanár.
     match /speedmath_sessions/{sessionId} {
       allow read: if true;
       allow create: if signedIn()
         && request.resource.data.hostId == request.auth.uid
-        && (request.resource.data.get('kind', 'class') == 'duel' || isApprovedTeacher() || isAdmin());
+        && (request.resource.data.get('kind', 'class') in ['duel', 'tournament'] || isApprovedTeacher() || isAdmin());
       allow update: if signedIn()
         && resource.data.hostId == request.auth.uid
         && request.resource.data.hostId == resource.data.hostId;
@@ -288,6 +289,9 @@ service cloud.firestore {
         allow create: if validPlayer(request.resource.data)
           && ownPlayer(playerId, request.resource.data)
           && request.resource.data.get('team', null) == null
+          // bajnoksághoz csak bejelentkezve lehet csatlakozni
+          && (request.resource.data.guest == false
+              || get(/databases/$(database)/documents/speedmath_sessions/$(sessionId)).data.get('kind', 'class') != 'tournament')
           && exists(/databases/$(database)/documents/speedmath_sessions/$(sessionId));
         // A játékos a saját pontszámát írja, de csapatot csak a játék gazdája oszthat.
         allow update: if validPlayer(request.resource.data)
@@ -299,6 +303,20 @@ service cloud.firestore {
               || (signedIn() && sessionHost() == request.auth.uid));
         allow delete: if signedIn() && sessionHost() == request.auth.uid;
       }
+    }
+
+    // Bajnoki végeredmény: mindenki csak a sajátját írja, egyszer (azonosító: <session>_<uid>).
+    match /speedmath_tournament_entries/{entryId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && entryId == request.resource.data.sessionId + '_' + request.auth.uid
+        && request.resource.data.place is int && request.resource.data.place >= 1
+        && request.resource.data.of is int && request.resource.data.place <= request.resource.data.of
+        && request.resource.data.title is string && request.resource.data.title.size() <= 60
+        && exists(/databases/$(database)/documents/speedmath_sessions/$(request.resource.data.sessionId)/players/$(request.auth.uid));
+      allow update: if false;
+      allow delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
     }
 
     // Meghívó egy diáknak; a diák csak a saját meghívójának állapotát módosíthatja.

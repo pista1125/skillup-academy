@@ -9,7 +9,7 @@ const wrap = (ui: React.ReactNode) => render(<MemoryRouter>{ui}</MemoryRouter>);
 it('menu + modes render', () => {
   wrap(<VillamszamolasGame />);
   expect(screen.getByText('Kitűzőim')).toBeTruthy();
-  for (const [card, expectText] of [['Szintlépő', 'Kezdő szint'], ['Napi kihívás', 'Mai ranglista'], ['Párbaj', 'Párbajt bejelentkezve'], ['Egyéni gyakorlás', 'Szabályok']] as const) {
+  for (const [card, expectText] of [['Szintlépő', 'Kezdő szint'], ['Napi kihívás', 'Mai ranglista'], ['Párbaj', 'Párbajt bejelentkezve'], ['Bajnokság', 'Bajnokságot bejelentkezve'], ['Egyéni gyakorlás', 'Szabályok']] as const) {
     fireEvent.click(screen.getAllByText(card)[0]);
     expect(screen.getAllByText(new RegExp(expectText)).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByLabelText('Vissza'));

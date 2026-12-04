@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { fetchResultsForUsers, gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
-import { newlyEarned, type Badge, type PlayMode, type RoundSummary } from './engine/badges';
+import { fetchMyTournamentEntries, fetchResultsForUsers, gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
+import { newlyEarned, newlyEarnedTrophy, type Badge, type PlayMode, type RoundSummary, type TrophySummary } from './engine/badges';
 import type { RoundResult } from './engine/types';
 
 const LOCAL_KEY = 'villamszamolas_history';
@@ -66,6 +66,24 @@ export function useBadgeTracker() {
   const [loaded, setLoaded] = useState(!user);
   const listRef = useRef(summaries);
   listRef.current = summaries;
+  /** Bajnoki végeredmények (csak bejelentkezve). */
+  const [trophies, setTrophies] = useState<TrophySummary[]>([]);
+  const trophyRef = useRef(trophies);
+  trophyRef.current = trophies;
+
+  useEffect(() => {
+    let alive = true;
+    if (!user) {
+      setTrophies([]);
+      return;
+    }
+    fetchMyTournamentEntries(user.uid)
+      .then((list) => alive && setTrophies(list.map((e) => ({ place: e.place }))))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [user]);
 
   useEffect(() => {
     let alive = true;
@@ -96,7 +114,7 @@ export function useBadgeTracker() {
     if (r.answered === 0) return [];
     const s = summarize(r, mode);
     const before = listRef.current;
-    const fresh = newlyEarned(before, s);
+    const fresh = newlyEarned(before, s, trophyRef.current);
     const next = [...before, s];
     listRef.current = next;
     setSummaries(next);
@@ -104,5 +122,14 @@ export function useBadgeTracker() {
     return fresh;
   }, []);
 
-  return { summaries, loaded, record };
+  /** Egy bajnoki végeredmény rögzítése; visszaadja a most megszerzett kitűzőket. */
+  const recordTrophy = useCallback((t: TrophySummary): Badge[] => {
+    const fresh = newlyEarnedTrophy(listRef.current, trophyRef.current, t);
+    const next = [...trophyRef.current, t];
+    trophyRef.current = next;
+    setTrophies(next);
+    return fresh;
+  }, []);
+
+  return { summaries, trophies, loaded, record, recordTrophy };
 }

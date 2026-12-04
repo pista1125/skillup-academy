@@ -32,8 +32,10 @@ import type { RoundResult } from '@/components/math/games/villamszamolas/engine/
 import { emitResultSaved } from '@/lib/resultEvents';
 
 export type SessionStatus = 'lobby' | 'running' | 'finished' | 'closed';
-/** Tanári osztályjáték vagy diákok közti párbaj. */
-export type SessionKind = 'class' | 'duel';
+/** Tanári osztályjáték, diákok közti párbaj vagy bárki által indítható bajnokság. */
+export type SessionKind = 'class' | 'duel' | 'tournament';
+/** Bajnokság: fordulós pontverseny vagy kieséses ágrajz (1 a 1 ellen). */
+export type TournamentFormat = 'points' | 'knockout';
 /** Melyik játék (hiányzó mező = villámszámolás). */
 export type GameId = 'villam' | 'kirako' | 'szamegyenes' | 'kincs';
 export const gameOf = (x: { game?: GameId | null }): GameId => x.game ?? 'villam';
@@ -94,6 +96,15 @@ export interface SpeedMathSession {
   revealed?: boolean;
   /** Léptetett játék feladatainak száma. */
   steps?: number;
+  /** Bajnokság: név, fordulók száma, játszik-e az indító, folyik-e az eredményhirdetés. */
+  title?: string;
+  totalRounds?: number;
+  hostPlays?: boolean;
+  ceremony?: boolean;
+  /** Bajnokság formája: pontverseny (alap) vagy kieséses ágrajz. */
+  format?: TournamentFormat;
+  /** Ágrajz: a kezdő ülésrend (null = erőnyerés). */
+  bracket?: ({ uid: string; name: string } | null)[];
 }
 
 export interface SpeedMathPlayer {
@@ -129,6 +140,8 @@ export interface SpeedMathInvite {
   status: 'pending' | 'accepted' | 'dismissed';
   createdAtMs: number;
   game?: GameId;
+  /** Bajnokság neve (csak bajnoki meghívónál). */
+  title?: string;
 }
 
 export type ResultMode = 'solo' | 'live' | 'duel' | 'daily' | 'adaptive';
@@ -254,6 +267,10 @@ export async function createSession(input: {
   game?: GameId;
   pace?: 'teacher';
   steps?: number;
+  title?: string;
+  totalRounds?: number;
+  hostPlays?: boolean;
+  format?: TournamentFormat;
 }): Promise<SpeedMathSession> {
   // olyan kód kell, amely épp nincs használatban
   let code = randomCode();
@@ -461,6 +478,7 @@ export async function sendInvites(session: SpeedMathSession, studentIds: string[
         createdAtMs: Date.now(),
       };
       if (gameOf(session) !== 'villam') data.game = gameOf(session);
+      if (session.title) data.title = session.title;
       batch.set(ref, data);
     }
     await batch.commit();
@@ -584,4 +602,103 @@ export async function fetchResultsForUsers(userIds: string[]): Promise<SpeedMath
     snap.forEach((d) => out.push({ id: d.id, ...d.data() } as SpeedMathResultDoc));
   }
   return out.sort((a, b) => b.createdAtMs - a.createdAtMs);
+}
+
+/** Kézi csapatbeosztás: a gazda egy játékost a megadott csapatba tesz. */
+export async function assignTeam(sessionId: string, playerId: string, team: number): Promise<void> {
+  await updateDoc(doc(db, SESSIONS, sessionId, 'players', playerId), { team, updatedAtMs: Date.now() });
+}
+
+// ---------------------------------------------------------------------------
+// Bajnokság
+// ---------------------------------------------------------------------------
+
+const TOURNEY_ENTRIES = 'speedmath_tournament_entries';
+
+/** Egy játékos végeredménye egy bajnokságban (a Profilhoz és a kitűzőkhöz). */
+export interface TournamentEntry {
+  id: string;
+  userId: string;
+  userName: string;
+  sessionId: string;
+  title: string;
+  place: number;
+  of: number;
+  points: number;
+  totalScore: number;
+  rounds: number;
+  team: number | null;
+  /** Csapatbajnokságban a csapat helyezése. */
+  teamPlace: number | null;
+  createdAtMs: number;
+}
+
+export async function getPlayer(sessionId: string, playerId: string): Promise<SpeedMathPlayer | null> {
+  const snap = await getDoc(doc(db, SESSIONS, sessionId, 'players', playerId));
+  return snap.exists() ? ({ id: snap.id, ...snap.data() } as SpeedMathPlayer) : null;
+}
+
+/** Következő forduló: új feladatsor (közös seed) és azonnali indítás. */
+export async function startNextTournamentRound(
+  session: SpeedMathSession,
+  players: SpeedMathPlayer[],
+  seed: number,
+): Promise<void> {
+  await newRound(session, players, { typeIds: session.typeIds, durationSec: session.durationSec, seed });
+  await startRound(session.id);
+}
+
+export async function startCeremony(sessionId: string): Promise<void> {
+  await updateDoc(doc(db, SESSIONS, sessionId), { ceremony: true });
+}
+
+/** A saját végeredmény rögzítése (idempotens: bajnokságonként egy dokumentum). */
+export async function saveTournamentEntry(entry: Omit<TournamentEntry, 'id' | 'createdAtMs'>): Promise<void> {
+  const id = `${entry.sessionId}_${entry.userId}`;
+  const ref = doc(db, TOURNEY_ENTRIES, id);
+  if ((await getDoc(ref)).exists()) return;
+  await setDoc(ref, { ...entry, createdAtMs: Date.now() });
+}
+
+export async function fetchMyTournamentEntries(uid: string): Promise<TournamentEntry[]> {
+  const snap = await getDocs(query(collection(db, TOURNEY_ENTRIES), where('userId', '==', uid)));
+  return snap.docs
+    .map((d) => ({ id: d.id, ...d.data() }) as TournamentEntry)
+    .sort((a, b) => b.createdAtMs - a.createdAtMs);
+}
+
+/** Ágrajzos bajnokság indítása: véletlen ülésrend, a fordulók száma az ágrajz méretéből, 1. forduló indul. */
+export async function startKnockout(
+  session: SpeedMathSession,
+  seeds: ({ uid: string; name: string } | null)[],
+  totalRounds: number,
+): Promise<void> {
+  await updateDoc(doc(db, SESSIONS, session.id), { bracket: seeds, totalRounds, teams: 0, status: 'running', startedAtMs: Date.now() });
+}
+
+/** Következő ágrajz-forduló: csak a továbbjutók kapnak új kört, a kiesettek nézők maradnak. */
+export async function startNextKnockoutRound(
+  session: SpeedMathSession,
+  players: SpeedMathPlayer[],
+  activeUids: string[],
+  seed: number,
+): Promise<void> {
+  const round = session.round + 1;
+  const now = Date.now();
+  const batch = writeBatch(db);
+  batch.update(doc(db, SESSIONS, session.id), { round, seed, status: 'running', startedAtMs: now });
+  const active = new Set(activeUids);
+  for (const p of players) {
+    if (!p.uid || !active.has(p.uid)) continue;
+    batch.update(doc(db, SESSIONS, session.id, 'players', p.id), {
+      score: 0, answered: 0, correct: 0, avgMs: 0, finished: false, round, updatedAtMs: now,
+    });
+  }
+  await batch.commit();
+}
+
+/** A saját vezetésű bajnokságok (a régi bajnokságok visszanézéséhez). */
+export async function fetchHostedTournaments(uid: string): Promise<SpeedMathSession[]> {
+  const snap = await getDocs(query(collection(db, SESSIONS), where('hostId', '==', uid), where('kind', '==', 'tournament')));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }) as SpeedMathSession).sort((a, b) => b.createdAtMs - a.createdAtMs);
 }

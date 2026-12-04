@@ -30,7 +30,7 @@ import { useBadgeTracker } from './useBadgeTracker';
 import type { Badge, PlayMode } from './engine/badges';
 import type { RoundResult, RoundStats } from './engine/types';
 import type { GameDef } from '../shared/types';
-import { GAME_META, parseLevel } from '../shared/gameMeta';
+import { GAME_META, parseLevel, parseTopics } from '../shared/gameMeta';
 
 const COUNTDOWN_SEC = 3;
 const GRACE_SEC = 6;
@@ -263,6 +263,7 @@ export function SessionPlayer({ session: initial, playerId, isHost = false, onEx
         key={`${session.id}-${session.round}`}
         seed={session.seed}
         level={parseLevel(session.typeIds, game.defaultLevel)}
+        topics={parseTopics(session.typeIds)}
         durationSec={session.durationSec}
         onProgress={sendProgress}
         onFinish={handleFinish}

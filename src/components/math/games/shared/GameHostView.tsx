@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
-import { Bell, Copy, Loader2, Maximize2, Minimize2, Play, Power, RotateCcw, Shuffle, Square, Users } from 'lucide-react';
+import { Bell, Copy, Loader2, Maximize2, Minimize2, Play, Power, RotateCcw, Square, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
@@ -28,9 +28,10 @@ import {
 import { randomSeed } from '../villamszamolas/engine/rng';
 import { durationLabel } from '../villamszamolas/SetupPanel';
 import { Leaderboard, Podium, TeamBoard } from '../villamszamolas/Standings';
-import { TEAMS, teamOf } from '../villamszamolas/teams';
+import { teamOf } from '../villamszamolas/teams';
+import { TeamPanel } from '../villamszamolas/TeamPanel';
 import { LevelSetup, type LevelValue } from './LevelSetup';
-import { levelTypeId, parseLevel } from './gameMeta';
+import { activeTopics, parseLevel, parseTopics, setupTypeIds } from './gameMeta';
 import type { GameDef } from './types';
 
 const COUNTDOWN_SEC = 3;
@@ -139,7 +140,7 @@ export function GameHostView({ def, initial, initialClassId, onExit }: { def: Ga
         hostName,
         classId: selectedClass?.id ?? null,
         className: selectedClass?.name ?? null,
-        typeIds: [levelTypeId(def.id, setup.level)],
+        typeIds: setupTypeIds(def.id, setup.level, activeTopics(def, setup)),
         durationSec: setup.durationSec,
         seed: randomSeed(),
         streakBonus: false,
@@ -283,7 +284,13 @@ export function GameHostView({ def, initial, initialClassId, onExit }: { def: Ga
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-sm text-slate-500 font-semibold">
           {session.className ? <b className="text-slate-800 dark:text-slate-100">{session.className}</b> : 'Osztály nélkül'} · {session.round}. kör ·{' '}
-          {def.levelLabel(level)} · {isPaced ? `${session.steps ?? 10} feladat, te léptetsz` : durationLabel(session.durationSec)}
+          {def.levelLabel(level)}
+          {(() => {
+            const chosen = parseTopics(session.typeIds);
+            const names = def.levels.flatMap((l) => (def.topics?.(l) ?? []).filter((t) => chosen.includes(t.id)).map((t) => `${l}. o. ${t.title}`));
+            return names.length ? <span title={names.join(', ')}> ({names.length} feladattípus)</span> : null;
+          })()}{' '}
+          · {isPaced ? `${session.steps ?? 10} feladat, te léptetsz` : durationLabel(session.durationSec)}
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={toggleFullscreen} className="rounded-xl">
@@ -343,46 +350,7 @@ export function GameHostView({ def, initial, initialClassId, onExit }: { def: Ga
             )}
           </div>
 
-          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 className="font-black">Csapatverseny</h3>
-                <p className="text-xs text-slate-500">A csapatok fejenkénti átlaga dönt.</p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {[0, 2, 3, 4].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setTeams(session, roundPlayers, n).catch(() => toast.error('Nem sikerült a csapatbeosztás.'))}
-                    className={cn('h-10 px-3 rounded-xl border-2 text-sm font-black', teams === n ? 'border-indigo-500 bg-indigo-500 text-white' : 'border-slate-200 dark:border-slate-700')}
-                  >
-                    {n === 0 ? 'Egyéni' : `${n} csapat`}
-                  </button>
-                ))}
-                {teams >= 2 && (
-                  <Button variant="outline" size="sm" onClick={() => setTeams(session, roundPlayers, teams, true).catch(() => undefined)} className="h-10 rounded-xl font-bold">
-                    <Shuffle className="w-4 h-4 mr-1.5" /> Keverés
-                  </Button>
-                )}
-              </div>
-            </div>
-            {teams >= 2 && (
-              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {TEAMS.slice(0, teams).map((t, i) => {
-                  const members = roundPlayers.filter((p) => p.team === i);
-                  return (
-                    <div key={t.name} className={cn('rounded-2xl border p-3', t.soft)}>
-                      <div className="flex items-center gap-1.5 font-black">
-                        <span className={cn('h-3 w-3 rounded-full', t.dot)} /> {t.name} ({members.length})
-                      </div>
-                      <div className="mt-1 text-xs font-semibold opacity-80 line-clamp-3">{members.map((m) => m.name).join(', ') || '–'}</div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+          <TeamPanel session={session} players={roundPlayers} />
 
           <div className="flex justify-center">
             <Button

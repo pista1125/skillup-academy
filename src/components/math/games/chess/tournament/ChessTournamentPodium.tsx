@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Trophy, Medal, Crown, Sparkles, RotateCcw, ArrowLeft, Users, Zap } from 'lucide-react';
+import { Trophy, Medal, Crown, Sparkles, RotateCcw, ArrowLeft, Users, Zap, Printer } from 'lucide-react';
+import { toast } from 'sonner';
+import { printCertificates, type CertificateData } from '../../shared/certificate';
+import { chessTournamentRanking } from '@/lib/chess/chessTournamentResults';
 import confetti from 'canvas-confetti';
 import { ChessTournament, TournamentParticipant } from '@/lib/chess/ChessTournamentService';
 import { cn } from '@/lib/utils';
@@ -48,6 +51,25 @@ export default function ChessTournamentPodium({
   const winner = tournament.winner;
   const runnerUp = tournament.runner_up;
   const thirdPlace = tournament.third_place || tournament.participants.find(p => p.id !== winner?.id && p.id !== runnerUp?.id);
+
+  // oklevelek: a dobogósok közül a valódi játékosoknak (robotnak nem)
+  const certFor = (p: TournamentParticipant, place: number, label: string): CertificateData => ({
+    name: p.name,
+    place,
+    title: tournament.title || 'Sakkbajnokság',
+    event: 'sakkbajnokságon',
+    detail: `${label} · ${tournament.participants.length} résztvevő`,
+    date: new Date(),
+    theme: 'chess',
+  });
+  // minden valódi résztvevő helyezése az ágrajzból (robotnak nem jár oklevél)
+  const allCerts = chessTournamentRanking(tournament)
+    .filter((r) => !r.participant.is_bot)
+    .map((r) => certFor(r.participant, r.place, r.label));
+  const podiumCerts = allCerts.filter((c) => c.place <= 3);
+  const print = (list: CertificateData[]) => {
+    if (!printCertificates(list)) toast.error('A böngésző letiltotta az új ablakot – engedélyezd a felugró ablakokat.');
+  };
 
   const renderParticipantAvatar = (p?: TournamentParticipant | null) => {
     if (!p) return '♟️';
@@ -195,6 +217,32 @@ export default function ChessTournamentPodium({
           </div>
         </div>
       </Card>
+
+      {/* Oklevelek */}
+      {allCerts.length > 0 && (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {allCerts.length > podiumCerts.length && (
+            <Button
+              onClick={() => print(allCerts)}
+              className="h-11 px-5 rounded-xl font-black text-xs bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-md"
+            >
+              <Printer className="w-4 h-4 mr-1.5" /> Oklevél mindenkinek ({allCerts.length})
+            </Button>
+          )}
+          <Button
+            disabled={podiumCerts.length === 0}
+            onClick={() => print(podiumCerts)}
+            className="h-11 px-5 rounded-xl font-black text-xs bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white shadow-md"
+          >
+            <Printer className="w-4 h-4 mr-1.5" /> Oklevelek a dobogósoknak
+          </Button>
+          {podiumCerts.map((c) => (
+            <Button key={c.place} variant="outline" onClick={() => print([c])} className="h-11 px-3 rounded-xl font-bold text-xs">
+              {['🥇', '🥈', '🥉'][c.place - 1]} {c.name}
+            </Button>
+          ))}
+        </div>
+      )}
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">

@@ -13,8 +13,8 @@ import { ItemPrompt, NumberLineTrack } from './NumberLineTrack';
 
 const FEEDBACK_MS = 1600;
 
-export function SzamegyenesRound({ seed, level, durationSec, countdownSec = 3, onProgress, onFinish, onQuit, badge }: RoundProps) {
-  const next = useRef(itemStream(seed, level));
+export function SzamegyenesRound({ seed, level, topics, durationSec, countdownSec = 3, onProgress, onFinish, onQuit, badge }: RoundProps) {
+  const next = useRef(itemStream(seed, level, false, topics));
   const [item, setItem] = useState<NLItem>(() => next.current());
   const [marker, setMarker] = useState<number | null>(null);
   const [typed, setTyped] = useState('');

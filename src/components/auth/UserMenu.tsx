@@ -31,7 +31,7 @@ export function UserMenu() {
     const [pendingTeacherCount, setPendingTeacherCount] = useState(0);
     const { count: assignmentAlertCount, openCount: openAssignments } = useAssignmentAlerts();
     const friendRequestCount = useFriends().incoming.length;
-    const { invites: gameInvites, accept: acceptInvite } = useGameInvites();
+    const { invites: gameInvites, accept: acceptInvite, chessInvites, acceptChess } = useGameInvites();
 
     // Student feedback notifications
     useEffect(() => {
@@ -77,7 +77,7 @@ export function UserMenu() {
         : user?.email?.substring(0, 2).toUpperCase() || '??';
 
     const displayAvatar = profile?.avatar_url || user?.photoURL || undefined;
-    const totalAlertCount = notificationCount + pendingTeacherCount + assignmentAlertCount + friendRequestCount + gameInvites.length;
+    const totalAlertCount = notificationCount + pendingTeacherCount + assignmentAlertCount + friendRequestCount + gameInvites.length + chessInvites.length;
 
     return (
         <>
@@ -175,15 +175,36 @@ export function UserMenu() {
                                             <Zap className="w-5 h-5 mr-2.5 text-amber-600 dark:text-amber-400 animate-pulse shrink-0" />
                                             <div className="flex flex-col min-w-0">
                                                 <span className="font-black text-xs text-amber-900 dark:text-amber-200">
-                                                    {inv.kind === 'duel' ? 'Párbajra hívtak!' : meta.id === 'villam' ? 'Villámszámolásra hívtak!' : `Játékra hívtak: ${meta.title}`}
+                                                    {inv.kind === 'tournament' ? 'Bajnokságra hívtak!' : inv.kind === 'duel' ? 'Párbajra hívtak!' : meta.id === 'villam' ? 'Villámszámolásra hívtak!' : `Játékra hívtak: ${meta.title}`}
                                                 </span>
                                                 <span className="text-[10px] text-amber-700 dark:text-amber-300 font-medium truncate">
-                                                    {inv.hostName}{inv.className ? ` · ${inv.className}` : ''} • kattints a csatlakozáshoz
+                                                    {inv.hostName}{inv.title ? ` · ${inv.title}` : inv.className ? ` · ${inv.className}` : ''} • kattints a csatlakozáshoz
                                                 </span>
                                             </div>
                                         </DropdownMenuItem>
                                     );
                                 })}
+                                <DropdownMenuSeparator className="bg-slate-100 dark:bg-slate-800 mx-1" />
+                            </>
+                        )}
+
+                        {chessInvites.length > 0 && (
+                            <>
+                                {chessInvites.map((c) => (
+                                    <DropdownMenuItem
+                                        key={c.id}
+                                        className="rounded-xl p-3 my-1 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/80 focus:bg-indigo-100 dark:focus:bg-indigo-900/50 cursor-pointer transition-all"
+                                        onSelect={() => acceptChess(c)}
+                                    >
+                                        <span className="w-5 mr-2.5 text-lg leading-none shrink-0 animate-pulse">♟️</span>
+                                        <div className="flex flex-col min-w-0">
+                                            <span className="font-black text-xs text-indigo-900 dark:text-indigo-200">Sakkpartira hívtak!</span>
+                                            <span className="text-[10px] text-indigo-700 dark:text-indigo-300 font-medium truncate">
+                                                {c.challengerName} kihívott • kattints az elfogadáshoz
+                                            </span>
+                                        </div>
+                                    </DropdownMenuItem>
+                                ))}
                                 <DropdownMenuSeparator className="bg-slate-100 dark:bg-slate-800 mx-1" />
                             </>
                         )}

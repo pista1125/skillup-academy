@@ -112,6 +112,7 @@ import { CreditCard as CreditCardIcon } from 'lucide-react';
 import { useFriends } from '@/services/friendsService';
 import { FriendsPanel } from '@/components/friends/FriendsPanel';
 import { GameInvitesBanner } from '@/components/math/games/shared/GameInvitesBanner';
+import { TournamentHistory } from '@/components/math/games/villamszamolas/tournament/TournamentHistory';
 
 const AVATARS = [
   '🎒', '🎓', '👨‍🏫', '👩‍🏫', '🖍️', '🧪', '🧬', '🚀', '🎨', '🧩', '🎸', '⚽'
@@ -130,7 +131,7 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'friends' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall'>('personal');
   const friendsState = useFriends();
   /** Az Aktivitásaim fül alfülei: évfolyamos eredmények, felvételi, kiosztott feladatok. */
-  const [activitySub, setActivitySub] = useState<'grades' | 'admission' | 'tasks'>('grades');
+  const [activitySub, setActivitySub] = useState<'grades' | 'admission' | 'tasks' | 'tournaments'>('grades');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Teacher request states
@@ -153,9 +154,9 @@ export default function ProfilePage() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const tab = params.get('tab');
-    if (tab === 'felveteli' || tab === 'feladatok') {
+    if (tab === 'felveteli' || tab === 'feladatok' || tab === 'bajnoksagok') {
       setActiveTab('activity');
-      setActivitySub(tab === 'felveteli' ? 'admission' : 'tasks');
+      setActivitySub(tab === 'felveteli' ? 'admission' : tab === 'bajnoksagok' ? 'tournaments' : 'tasks');
     } else if (tab && ['personal', 'classes', 'friends', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall'].includes(tab)) {
       setActiveTab(tab as any);
     }
@@ -1742,6 +1743,7 @@ export default function ProfilePage() {
                       ['grades', 'Évfolyamok'],
                       ['admission', 'Felvételi'],
                       ['tasks', 'Feladataim'],
+                      ['tournaments', 'Bajnokságok'],
                     ] as const).map(([k, label]) => (
                       <button
                         key={k}
@@ -1764,6 +1766,8 @@ export default function ProfilePage() {
                       <MyAdmissionProgress embedded />
                     </Suspense>
                   )}
+
+                  {activitySub === 'tournaments' && <TournamentHistory />}
 
                   {activitySub === 'tasks' && (
                     <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>

@@ -3,6 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { getSession, gameOf, setInviteStatus, subscribeMyInvites, type SpeedMathInvite } from '@/services/speedMathService';
 import { GAME_META } from './gameMeta';
+import {
+  chessChallengePath,
+  declineChessChallenge,
+  subscribeChessChallenges,
+  type ChessChallenge,
+} from '@/lib/chess/chessInvites';
 
 /**
  * Élő játékmeghívók közös állapota (felugró kártya, lebegő jelvény, fejléc-menü, Profil oldal).
@@ -21,6 +27,14 @@ interface GameInvitesState {
   /** Egy összecsukott meghívó visszahozása felugró kártyára. */
   restore: (invite: SpeedMathInvite) => void;
   decline: (invite: SpeedMathInvite) => void;
+  /** Nekem szóló, még el nem fogadott sakk-kihívások (legújabb elöl). */
+  chessInvites: ChessChallenge[];
+  chessPopup: ChessChallenge | null;
+  chessMinimized: ChessChallenge[];
+  acceptChess: (c: ChessChallenge) => void;
+  minimizeChess: (c: ChessChallenge) => void;
+  restoreChess: (c: ChessChallenge) => void;
+  declineChess: (c: ChessChallenge) => void;
 }
 
 const EMPTY: GameInvitesState = {
@@ -31,7 +45,17 @@ const EMPTY: GameInvitesState = {
   minimize: () => undefined,
   restore: () => undefined,
   decline: () => undefined,
+  chessInvites: [],
+  chessPopup: null,
+  chessMinimized: [],
+  acceptChess: () => undefined,
+  minimizeChess: () => undefined,
+  restoreChess: () => undefined,
+  declineChess: () => undefined,
 };
+
+/** Sakk-kihívások kulcsa a közös összecsukás-tárban. */
+const chessKey = (c: ChessChallenge) => `chess:${c.id}`;
 
 const GameInvitesContext = createContext<GameInvitesState>(EMPTY);
 
@@ -73,6 +97,15 @@ export function GameInvitesProvider({ children }: { children: ReactNode }) {
       return;
     }
     return subscribeMyInvites(user.uid, setRaw);
+  }, [user]);
+
+  const [chessRaw, setChessRaw] = useState<ChessChallenge[]>([]);
+  useEffect(() => {
+    if (!user) {
+      setChessRaw([]);
+      return;
+    }
+    return subscribeChessChallenges(user.uid, setChessRaw);
   }, [user]);
 
   // a már lezárt játékok meghívóit nem mutatjuk (és lezárjuk)
@@ -132,6 +165,26 @@ export function GameInvitesProvider({ children }: { children: ReactNode }) {
     [setMin],
   );
 
+  const chessInvites = useMemo(() => chessRaw.filter((c) => !gone.has(chessKey(c))), [chessRaw, gone]);
+  const acceptChess = useCallback(
+    (c: ChessChallenge) => {
+      setGone((prev) => new Set(prev).add(chessKey(c)));
+      navigate(chessChallengePath(c.id));
+    },
+    [navigate],
+  );
+  const declineChess = useCallback((c: ChessChallenge) => {
+    setGone((prev) => new Set(prev).add(chessKey(c)));
+    declineChessChallenge(c.id).catch(() => undefined);
+  }, []);
+  const minimizeChess = useCallback((c: ChessChallenge) => setMin((s) => s.add(chessKey(c))), [setMin]);
+  const restoreChess = useCallback(
+    (c: ChessChallenge) => setMin((s) => {
+      s.delete(chessKey(c));
+    }),
+    [setMin],
+  );
+
   const value = useMemo<GameInvitesState>(
     () => ({
       invites,
@@ -141,8 +194,15 @@ export function GameInvitesProvider({ children }: { children: ReactNode }) {
       minimize,
       restore,
       decline,
+      chessInvites,
+      chessPopup: chessInvites.find((c) => !minimized.has(chessKey(c))) ?? null,
+      chessMinimized: chessInvites.filter((c) => minimized.has(chessKey(c))),
+      acceptChess,
+      minimizeChess,
+      restoreChess,
+      declineChess,
     }),
-    [invites, minimized, accept, minimize, restore, decline],
+    [invites, minimized, accept, minimize, restore, decline, chessInvites, acceptChess, minimizeChess, restoreChess, declineChess],
   );
 
   return <GameInvitesContext.Provider value={value}>{children}</GameInvitesContext.Provider>;

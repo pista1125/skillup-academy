@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { ChevronDown, Lock } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { BADGES, earnedBadges, type Badge, type RoundSummary } from './engine/badges';
+import { BADGES, earnedBadges, type Badge, type RoundSummary, type TrophySummary } from './engine/badges';
 
 const STRIP_OPEN_KEY = 'villamszamolas_badges_open';
 
 /** Összecsukható kitűzősáv a menühöz: csukva a megszerzett ikonok, nyitva a teljes (tömör) rács. */
-export function BadgeStrip({ summaries, loading }: { summaries: RoundSummary[]; loading?: boolean }) {
-  const got = earnedBadges(summaries);
+export function BadgeStrip({ summaries, trophies, loading }: { summaries: RoundSummary[]; trophies?: TrophySummary[]; loading?: boolean }) {
+  const got = earnedBadges(summaries, trophies);
   const [open, setOpen] = useState(() => {
     try {
       return localStorage.getItem(STRIP_OPEN_KEY) === '1';

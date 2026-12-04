@@ -6,6 +6,8 @@ import type { RoundResult, RoundStats } from '../villamszamolas/engine/types';
 export interface RoundProps {
   seed: number;
   level: number;
+  /** A kiválasztott feladattípusok (üres/hiányzó = a szint összes típusa). */
+  topics?: string[];
   durationSec: number;
   countdownSec?: number;
   onProgress?: (stats: RoundStats) => void;
@@ -28,6 +30,13 @@ export interface PacedHostProps {
   onFinish: () => void;
 }
 
+/** Egy szinten belül bepipálható feladattípus. */
+export interface GameTopic {
+  id: string;
+  title: string;
+  example: string;
+}
+
 export interface GameDef {
   id: Exclude<GameId, 'villam'>;
   title: string;
@@ -41,6 +50,8 @@ export interface GameDef {
   defaultLevel: number;
   levelLabel: (level: number) => string;
   levelDesc: (level: number) => string;
+  /** Szintenként bepipálható feladattípusok (ha a játék támogatja). */
+  topics?: (level: number) => GameTopic[];
   durations: number[];
   defaultDuration: number;
   dailyDuration: number;

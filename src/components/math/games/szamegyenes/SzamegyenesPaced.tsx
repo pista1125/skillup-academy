@@ -5,21 +5,25 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { setSessionStep, updatePlayer } from '@/services/speedMathService';
 import { MathText } from '../villamszamolas/MathText';
-import { parseLevel } from '../shared/gameMeta';
+import { parseLevel, parseTopics } from '../shared/gameMeta';
 import type { PacedHostProps, PacedPlayerProps } from '../shared/types';
 import { isGood, itemStream, pointsFor, posOf, relError, valueAt, type NLItem } from './engine/items';
 import { ItemPrompt, NumberLineTrack } from './NumberLineTrack';
 
 /** A közös tippelés feladatai (a session seedjéből, csak elhelyezős feladatok). */
-export function pacedItems(seed: number, level: number, steps: number): NLItem[] {
-  const next = itemStream(seed, level, true);
+export function pacedItems(seed: number, level: number, steps: number, topics?: string[]): NLItem[] {
+  const next = itemStream(seed, level, true, topics);
   return Array.from({ length: steps }, () => next());
 }
 
 /** Diák: az aktuális feladatra egy tipp, a tanár fedi fel a helyes helyet. */
 export function SzamegyenesPacedPlayer({ session, playerId, me }: PacedPlayerProps) {
   const level = parseLevel(session.typeIds, 5);
-  const items = useMemo(() => pacedItems(session.seed, level, session.steps ?? 10), [session.seed, level, session.steps]);
+  const topicKey = parseTopics(session.typeIds).join(',');
+  const items = useMemo(
+    () => pacedItems(session.seed, level, session.steps ?? 10, topicKey ? topicKey.split(',') : undefined),
+    [session.seed, level, session.steps, topicKey],
+  );
   const step = session.step ?? 0;
   const item = items[Math.min(step, items.length - 1)];
   const [marker, setMarker] = useState<number | null>(null);
@@ -87,7 +91,11 @@ export function SzamegyenesPacedPlayer({ session, playerId, me }: PacedPlayerPro
 /** Tanár (kivetítve): a tippek pontfelhőként, felfedés, következő feladat. */
 export function SzamegyenesPacedHost({ session, players, onFinish }: PacedHostProps) {
   const level = parseLevel(session.typeIds, 5);
-  const items = useMemo(() => pacedItems(session.seed, level, session.steps ?? 10), [session.seed, level, session.steps]);
+  const topicKey = parseTopics(session.typeIds).join(',');
+  const items = useMemo(
+    () => pacedItems(session.seed, level, session.steps ?? 10, topicKey ? topicKey.split(',') : undefined),
+    [session.seed, level, session.steps, topicKey],
+  );
   const step = session.step ?? 0;
   const item = items[Math.min(step, items.length - 1)];
   const tips = players.filter((p) => p.tipStep === step && p.tip != null).map((p) => p.tip as number);

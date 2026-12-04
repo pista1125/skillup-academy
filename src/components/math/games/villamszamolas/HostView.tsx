@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
-import { Bell, Copy, Loader2, Maximize2, Minimize2, Play, Power, RotateCcw, Settings2, Shuffle, Square, Users } from 'lucide-react';
+import { Bell, Copy, Loader2, Maximize2, Minimize2, Play, Power, RotateCcw, Settings2, Square, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
@@ -28,7 +28,8 @@ import { randomSeed } from './engine/rng';
 import { TYPE_BY_ID } from './engine/generators';
 import { SetupPanel, durationLabel, withRuleDefaults, type SetupValue } from './SetupPanel';
 import { Leaderboard, Podium, TeamBoard } from './Standings';
-import { TEAMS, teamOf } from './teams';
+import { teamOf } from './teams';
+import { TeamPanel } from './TeamPanel';
 
 const COUNTDOWN_SEC = 3;
 /** Ennyi mp-et várunk a lejárat után a késve beérkező végeredményekre. */
@@ -132,10 +133,6 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
       });
   }, [session, teams, roundPlayers]);
 
-  const changeTeams = (n: number, shuffle = false) => {
-    if (!session) return;
-    setTeams(session, roundPlayers, n, shuffle).catch(() => toast.error('Nem sikerült a csapatbeosztás.'));
-  };
 
   const hostName = profile?.full_name?.trim() || profile?.username?.trim() || 'Tanár';
   const selectedClass = classes.find((c) => c.id === classId) ?? null;
@@ -350,50 +347,7 @@ export function HostView({ initialClassId, initialSetup, onSetupChange, onExit }
             )}
           </div>
 
-          {/* Csapatverseny */}
-          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 className="font-black text-slate-800 dark:text-slate-100">Csapatverseny</h3>
-                <p className="text-xs text-slate-500">A csapatok fejenkénti átlaga dönt, így a létszámkülönbség nem számít. Az újonnan érkezők automatikusan a legkisebb csapatba kerülnek.</p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {[0, 2, 3, 4].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => changeTeams(n)}
-                    className={cn(
-                      'h-10 px-3 rounded-xl border-2 text-sm font-black',
-                      teams === n ? 'border-indigo-500 bg-indigo-500 text-white' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-300',
-                    )}
-                  >
-                    {n === 0 ? 'Egyéni' : `${n} csapat`}
-                  </button>
-                ))}
-                {teams >= 2 && (
-                  <Button variant="outline" size="sm" onClick={() => changeTeams(teams, true)} className="h-10 rounded-xl font-bold">
-                    <Shuffle className="w-4 h-4 mr-1.5" /> Keverés
-                  </Button>
-                )}
-              </div>
-            </div>
-            {teams >= 2 && (
-              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {TEAMS.slice(0, teams).map((t, i) => {
-                  const members = roundPlayers.filter((p) => p.team === i);
-                  return (
-                    <div key={t.name} className={cn('rounded-2xl border p-3', t.soft)}>
-                      <div className="flex items-center gap-1.5 font-black">
-                        <span className={cn('h-3 w-3 rounded-full', t.dot)} /> {t.name} ({members.length})
-                      </div>
-                      <div className="mt-1 text-xs font-semibold opacity-80 line-clamp-3">{members.map((m) => m.name).join(', ') || '–'}</div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+          <TeamPanel session={session} players={roundPlayers} />
 
           <div className="flex flex-wrap justify-center gap-3">
             <Button variant="outline" onClick={() => setEditing(true)} className="h-12 rounded-xl font-bold">

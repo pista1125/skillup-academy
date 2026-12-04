@@ -41,6 +41,9 @@ export const BADGES: Badge[] = [
   { id: 'daily', icon: '🗓️', title: 'Napi kihívó', desc: 'Teljesítettél egy napi kihívást.' },
   { id: 'level8', icon: '🏔️', title: 'Csúcstámadó', desc: 'A Szintlépőben eljutottál a 8. osztályos szintig.' },
   { id: 'duel', icon: '⚔️', title: 'Párbajhős', desc: 'Lejátszottál egy párbajt.' },
+  { id: 'tourney', icon: '🎪', title: 'Bajnoki résztvevő', desc: 'Végigjátszottál egy bajnokságot.' },
+  { id: 'podium', icon: '🥉', title: 'Dobogós', desc: 'Dobogóra álltál egy bajnokságon.' },
+  { id: 'champion', icon: '🏆', title: 'Bajnok', desc: 'Megnyertél egy bajnokságot.' },
 ];
 
 export const BADGE_BY_ID: Record<string, Badge> = Object.fromEntries(BADGES.map((b) => [b.id, b]));
@@ -60,8 +63,16 @@ export function longestDayStreak(timestamps: number[]): number {
   return best;
 }
 
-export function earnedBadges(list: RoundSummary[]): Set<string> {
+/** Egy bajnokság végeredménye a kitűzőkhöz. */
+export interface TrophySummary {
+  place: number;
+}
+
+export function earnedBadges(list: RoundSummary[], trophies: TrophySummary[] = []): Set<string> {
   const got = new Set<string>();
+  if (trophies.length > 0) got.add('tourney');
+  if (trophies.some((t) => t.place <= 3)) got.add('podium');
+  if (trophies.some((t) => t.place === 1)) got.add('champion');
   const played = list.filter((r) => r.answered > 0);
   if (played.length >= 1) got.add('first');
   if (played.length >= 10) got.add('rounds10');
@@ -84,8 +95,15 @@ export function earnedBadges(list: RoundSummary[]): Set<string> {
 }
 
 /** Az új összefoglaló hozzáadásával frissen megszerzett kitűzők. */
-export function newlyEarned(before: RoundSummary[], added: RoundSummary): Badge[] {
-  const had = earnedBadges(before);
-  const now = earnedBadges([...before, added]);
+export function newlyEarned(before: RoundSummary[], added: RoundSummary, trophies: TrophySummary[] = []): Badge[] {
+  const had = earnedBadges(before, trophies);
+  const now = earnedBadges([...before, added], trophies);
+  return BADGES.filter((b) => now.has(b.id) && !had.has(b.id));
+}
+
+/** Egy bajnoki végeredménnyel frissen megszerzett kitűzők. */
+export function newlyEarnedTrophy(list: RoundSummary[], before: TrophySummary[], added: TrophySummary): Badge[] {
+  const had = earnedBadges(list, before);
+  const now = earnedBadges(list, [...before, added]);
   return BADGES.filter((b) => now.has(b.id) && !had.has(b.id));
 }

@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { ChessService, ChessProfile, ChessMatch } from '@/lib/chess/ChessService';
 import { ChessTournament } from '@/lib/chess/ChessTournamentService';
+import { CHESS_DECLINED, isIncomingChallenge } from '@/lib/chess/chessInvites';
 import ChessTournamentLobby from './tournament/ChessTournamentLobby';
 import { useAuth } from '@/contexts/AuthContext';
 import { auth, db } from '@/lib/firebase';
@@ -231,7 +232,7 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
   };
 
   const joinMatch = async (match: ChessMatch) => {
-    if (match.status === 'waiting' && match.black_id === currentUser?.uid) {
+    if (currentUser?.uid && isIncomingChallenge(match, currentUser.uid)) {
       await ChessService.acceptMatch(match.id);
     }
     const isWhite = match.white_id === currentUser?.uid;
@@ -297,6 +298,13 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
     const isWhiteTurn = !match.fen || match.fen.split(' ')[1] === 'w';
 
     if (match.status === 'finished') {
+      if (match.end_reason === CHESS_DECLINED) {
+        return {
+          text: 'Elutasítva',
+          badgeClass: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border-slate-300 dark:border-slate-600',
+          isMyTurn: false
+        };
+      }
       if (match.winner_id === 'draw') {
         return {
           text: 'Döntetlen 🤝',
@@ -315,6 +323,13 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
     }
 
     if (match.status === 'waiting') {
+      if (currentUser?.uid && isIncomingChallenge(match, currentUser.uid)) {
+        return {
+          text: 'Kihívott téged!',
+          badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700',
+          isMyTurn: true
+        };
+      }
       return {
         text: 'Várakozik',
         badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-300 dark:border-amber-700',
@@ -744,7 +759,7 @@ export default function ChessLobby({ onStartGame, onOpenTournament, initialTab =
                                 : "bg-indigo-600 hover:bg-indigo-700"
                             )}
                           >
-                            {m.status === 'waiting' && m.black_id === currentUser?.uid ? 'Elfogadás' : 'Folytatás'}
+                            {currentUser?.uid && isIncomingChallenge(m, currentUser.uid) ? 'Elfogadás' : 'Folytatás'}
                           </Button>
                           <Button 
                             size="icon" 

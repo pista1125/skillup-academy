@@ -12,6 +12,7 @@ import { randomSeed } from '../villamszamolas/engine/rng';
 import type { Badge } from '../villamszamolas/engine/badges';
 import type { RoundResult } from '../villamszamolas/engine/types';
 import { LevelSetup, type LevelValue } from './LevelSetup';
+import { activeTopics } from './gameMeta';
 import { GameHostView } from './GameHostView';
 import { GameDuelView } from './GameDuelView';
 import { GameDailyView } from './GameDailyView';
@@ -116,31 +117,31 @@ export function GameShell({ def, onBack }: { def: GameDef; onBack?: () => void }
   return (
     <div className="w-full max-w-5xl mx-auto">
       {subtitle[mode] && (
-        <div className={cn('relative overflow-hidden rounded-[2rem] bg-gradient-to-br text-white shadow-xl', def.tone, mode === 'menu' ? 'px-5 py-4 sm:px-6 sm:py-5 mb-5' : 'px-5 py-5 sm:px-8 sm:py-6 mb-6')}>
-          <span aria-hidden className="absolute -right-4 -bottom-10 text-[9rem] leading-none opacity-15 rotate-12 pointer-events-none select-none">
+        <div className={cn('relative overflow-hidden rounded-2xl bg-gradient-to-br text-white shadow-md px-3 py-2 sm:px-4 sm:py-2.5 mb-4', def.tone)}>
+          <span aria-hidden className="absolute -right-2 -bottom-5 text-[4.5rem] leading-none opacity-15 rotate-12 pointer-events-none select-none">
             {def.emoji}
           </span>
-          <div className="relative flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="relative flex flex-wrap items-center gap-x-3 gap-y-2">
             <button
               type="button"
               onClick={mode === 'menu' ? onBack : backToMenu}
-              className="h-11 w-11 shrink-0 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur flex items-center justify-center"
+              className="h-8 w-8 shrink-0 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur flex items-center justify-center"
               aria-label="Vissza"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-4 h-4" />
             </button>
             <div className="min-w-0 flex-1">
-              <h1 className="font-black tracking-tight drop-shadow-sm text-2xl sm:text-3xl">
+              <h1 className="font-black tracking-tight drop-shadow-sm text-base sm:text-lg leading-tight">
                 {def.emoji} {def.title}
               </h1>
-              <p className="text-sm sm:text-base font-semibold text-white/90">{subtitle[mode]}</p>
+              <p className="text-xs font-semibold text-white/90 leading-tight">{subtitle[mode]}</p>
             </div>
             {mode === 'menu' && (
-              <div className="flex flex-wrap gap-2 text-sm font-bold">
-                <span className="rounded-full bg-white/20 backdrop-blur px-3 py-1.5">
+              <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                <span className="rounded-full bg-white/20 backdrop-blur px-2.5 py-1">
                   🏅 {badges.loaded ? `${badges.earned.size} / ${badges.badges.length}` : '…'} kitűző
                 </span>
-                {menuBest !== null && <span className="rounded-full bg-white/20 backdrop-blur px-3 py-1.5">🏆 rekord: {menuBest}</span>}
+                {menuBest !== null && <span className="rounded-full bg-white/20 backdrop-blur px-2.5 py-1">🏆 rekord: {menuBest}</span>}
               </div>
             )}
           </div>
@@ -208,7 +209,7 @@ export function GameShell({ def, onBack }: { def: GameDef; onBack?: () => void }
       )}
 
       {mode === 'solo-play' && (
-        <Round key={seed} seed={seed} level={setup.level} durationSec={setup.durationSec} onFinish={handleSoloFinish} onQuit={() => setMode('solo-setup')} badge={def.levelLabel(setup.level)} />
+        <Round key={seed} seed={seed} level={setup.level} topics={activeTopics(def, setup)} durationSec={setup.durationSec} onFinish={handleSoloFinish} onQuit={() => setMode('solo-setup')} badge={def.levelLabel(setup.level)} />
       )}
 
       {mode === 'solo-result' && result && (

@@ -44,6 +44,7 @@ import { auth } from '@/lib/firebase';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import MathChallengeModal from './MathChallengeModal';
+import { CHESS_DECLINED } from '@/lib/chess/chessInvites';
 
 const CapturedPiecesRow = ({
   captured,
@@ -143,6 +144,9 @@ export default function ChessBoardUI({
   const [isMyDrawOfferPending, setIsMyDrawOfferPending] = useState(false);
   const [customWinner, setCustomWinner] = useState<'white' | 'black' | 'draw' | null>(null);
   const [gameEndedReason, setGameEndedReason] = useState<string | null>(null);
+  /** A kihívott elutasította a kihívást (a kihívó ezt a táblánál látja). */
+  const [challengeDeclined, setChallengeDeclined] = useState(false);
+  const declinedToastRef = useRef(false);
   const [showResignConfirm, setShowResignConfirm] = useState(false);
   const [isGameOverDismissed, setIsGameOverDismissed] = useState(false);
   const [pendingPromotion, setPendingPromotion] = useState<{ from: string; to: string } | null>(null);
@@ -316,7 +320,7 @@ export default function ChessBoardUI({
   useEffect(() => {
     if (isTournamentMatch) return;
     if (!isTimedGame || game.isGameOver() || customWinner) return;
-    if (mode === 'friend' && matchData?.status === 'waiting') return;
+    if (mode === 'friend' && (matchData?.status === 'waiting' || matchData?.status === 'finished')) return;
 
     const timer = setInterval(() => {
       const turn = game.turn();
@@ -494,6 +498,13 @@ export default function ChessBoardUI({
         // Check game end states from Firestore.
         // A győztes színét a játszma saját azonosítóiból számoljuk – NEM abból, hogy „én nyertem-e”
         // (a nézőknél ez korábban mindig sötétet hozta ki győztesnek).
+        if (data.status === 'finished' && data.end_reason === CHESS_DECLINED) {
+          if (!declinedToastRef.current) {
+            declinedToastRef.current = true;
+            toast.info(`${opponentName || 'Az ellenfél'} most nem tud játszani – elutasította a kihívást.`);
+          }
+          setChallengeDeclined(true);
+        }
         if (data.status === 'finished' && data.winner_id) {
           const winnerColor: 'white' | 'black' | 'draw' =
             data.winner_id === 'draw' ? 'draw' : data.winner_id === data.white_id ? 'white' : 'black';
@@ -1217,7 +1228,7 @@ export default function ChessBoardUI({
   };
 
   const currentTurn = game.turn() === 'w' ? 'Világos' : 'Sötét';
-  const isGameOver = game.isGameOver() || customWinner !== null;
+  const isGameOver = game.isGameOver() || customWinner !== null || challengeDeclined;
   const currentUid = auth.currentUser?.uid;
   const hasIncomingDrawOffer = mode === 'friend' && !!matchData?.draw_offered_by && matchData.draw_offered_by !== currentUid && !isGameOver;
 
@@ -1337,6 +1348,12 @@ export default function ChessBoardUI({
     let badgeColor = 'bg-indigo-500/20 text-indigo-400 border-indigo-500/40';
     let icon = <Flag className="w-4 h-4 text-indigo-400" />;
 
+    if (challengeDeclined) {
+      title = 'Kihívás elutasítva';
+      subtitle = `${opponentName || 'Az ellenfél'} most nem tud játszani. Próbáld később, vagy hívj ki valaki mást!`;
+      return { title, subtitle, badgeColor, icon, playerWon: false, isCheckmate: false, isDraw: false };
+    }
+
     if (isSpectator) {
       const winnerColor = isCheckmate ? (turn === 'b' ? 'white' : 'black') : customWinner;
       title = isDraw ? 'Döntetlen!' : winnerColor === 'white' ? 'Világos győzött! 🏆' : winnerColor === 'black' ? 'Sötét győzött! 🏆' : 'Játék vége';
@@ -1361,7 +1378,7 @@ export default function ChessBoardUI({
     }
 
     return { title, subtitle, badgeColor, icon, playerWon, isCheckmate, isDraw };
-  }, [isGameOver, game, customWinner, isWhite, gameEndedReason, mode, isSpectator]);
+  }, [isGameOver, game, customWinner, isWhite, gameEndedReason, mode, isSpectator, challengeDeclined, opponentName]);
 
   const renderBoardGameOverPopup = () => {
     if (!isGameOver || !gameOverInfo || isGameOverDismissed) return null;
