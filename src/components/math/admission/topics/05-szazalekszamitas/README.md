@@ -7,15 +7,17 @@ A felvételin (lásd `mock/BLUEPRINT.md`): a 8. osztályosoknál a 6. feladat (a
 
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
-| 5.1 | `01-aranyossag/` | Egyenes és fordított arányosság | ✓ | ✓ | ✓ | `a-szaz-aranyossag` | hamarosan |
-| 5.2 | `02-arany-aranyos-osztas/` | Arány, arányos osztás | – | ✓ | ✓ | `a-szaz-arany` | hamarosan |
-| 5.3 | `03-meretarany/` | Méretarány, térkép | – | ✓ | ✓ | `a-szaz-meretarany` | hamarosan |
-| 5.4 | `04-szazalek-alapok/` | A százalék: százalékérték, alap, százalékláb | – | ✓ | ✓ | `a-szaz-alapok` | hamarosan |
-| 5.5 | `05-szazalekos-valtozas/` | Százalékos változás: növekedés, csökkenés, akció | – | ✓ | ✓ | `a-szaz-valtozas` | hamarosan |
-| 5.6 | `06-tobblepeses-szazalek/` | Többlépéses százalékos feladatok | – | – | ✓ | `a-szaz-tobblepeses` | hamarosan |
+| 5.1 | `01-aranyossag/` | Egyenes és fordított arányosság | ✓ | ✓ | ✓ | `a-szaz-aranyossag` | kész |
+| 5.2 | `02-arany-aranyos-osztas/` | Arány, arányos osztás | – | ✓ | ✓ | `a-szaz-arany` | kész |
+| 5.3 | `03-meretarany/` | Méretarány, térkép | – | ✓ | ✓ | `a-szaz-meretarany` | kész |
+| 5.4 | `04-szazalek-alapok/` | A százalék: százalékérték, alap, százalékláb | – | ✓ | ✓ | `a-szaz-alapok` | kész |
+| 5.5 | `05-szazalekos-valtozas/` | Százalékos változás: növekedés, csökkenés, akció | – | ✓ | ✓ | `a-szaz-valtozas` | kész |
+| 5.6 | `06-tobblepeses-szazalek/` | Többlépéses százalékos feladatok | – | – | ✓ | `a-szaz-tobblepeses` | kész |
 
-A „hamarosan” altémák a menüben „Hamarosan” címkével látszanak (`comingSoonSubtopic`), a tartalom helyén előzetes kártya áll.
-A régi, kezdetleges markdown-leckék 2026-12-03-án törölve; a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+Mind a 6 altéma (5.1–5.6) elkészült és aktív; a régi, kezdetleges markdown-leckék 2026-12-03-án törölve, a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+
+Az altéma-mappák felépítése megegyezik az 1–4. témakörével (`index.ts`, `theory.tsx`, `examples.tsx`, `figures.tsx`,
+`quiz/negyedik|hatodik|nyolcadik.tsx`).
 
 ## Határok
 
