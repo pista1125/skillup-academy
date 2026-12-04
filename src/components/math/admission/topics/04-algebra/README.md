@@ -7,7 +7,7 @@ feladat (pénz, vásárlás, életkor) és az „alakzatok értéke” rejtvény
 
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
-| 4.1 | `01-hianyzo-szam/` | Hiányzó szám, nyitott mondatok, alakzatok értéke | ✓ | ✓ | – | `a-alg-hianyzo-szam` | kész |
+| 4.1 | `01-hianyzo-szam/` | Hiányzó szám, nyitott mondatok, alakzatok értéke | ✓ | ✓ | ✓ | `a-alg-hianyzo-szam` | kész |
 | 4.2 | `02-kifejezesek/` | Betűs kifejezések, helyettesítési érték, összevonás | – | ✓ | ✓ | `a-alg-kifejezesek` | kész |
 | 4.3 | `03-zarojel-kiemeles/` | Zárójelfelbontás és kiemelés | – | – | ✓ | `a-alg-zarojel` | kész |
 | 4.4 | `04-egyenletek/` | Elsőfokú egyenletek | – | ✓ | ✓ | `a-alg-egyenletek` | kész |

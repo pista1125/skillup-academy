@@ -7,7 +7,7 @@ import {
 } from './figures';
 
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
-const HATODIK: ExamType[] = ['6-osztaly'];
+const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
 
 /**
  * 4.1 Hiányzó szám, nyitott mondatok, alakzatok értéke – ELMÉLET (Tananyag fül).
@@ -21,8 +21,8 @@ export const hianyzoSzamTheory: LessonBlock[] = [
   },
   {
     type: 'text',
-    levels: HATODIK,
-    body: `A 6. osztályosok felvételijén a hiányzó számos feladatok már **több lépésesek**, gyakran két vagy három ismeretlen **alakzatot** kell meghatározni belőlük, vagy összetett **műveleti sorrendes** nyitott mondatot kell visszafejteni. Ez a témakör a közvetlen híd az aritmetika és az igazi **egyenletmegoldás** között.`,
+    levels: FELSO,
+    body: `A 6. és 8. osztályosok felvételijén a hiányzó számos feladatok már **több lépésesek**, gyakran két vagy három ismeretlen **alakzatot** kell meghatározni belőlük, vagy összetett **műveleti sorrendes** nyitott mondatot kell visszafejteni. Ez a témakör a közvetlen híd az aritmetika és az igazi **egyenletmegoldás** között.`,
   },
 
   // ── 1. Nyitott mondatok és a hiányzó szám helye ──────────────
@@ -93,8 +93,8 @@ A nyitott mondat **megoldása** az a szám, amelyet a jel helyére írva **igaz 
   },
   {
     type: 'text',
-    levels: HATODIK,
-    body: `**Többlépcsős és negatív számos nyitott mondatok (6. osztály):** előfordul, hogy a visszafelé számolás során negatív szám vagy tört adódik közben, vagy zárójel előtti kivonás áll az egyenletben. Ilyenkor a **műveleti sorrend szerint legkülső** blokkot tekintsd egyetlen doboznak!
+    levels: FELSO,
+    body: `**Többlépcsős és negatív számos nyitott mondatok:** előfordul, hogy a visszafelé számolás során negatív szám vagy tört adódik közben, vagy zárójel előtti kivonás áll az egyenletben. Ilyenkor a **műveleti sorrend szerint legkülső** blokkot tekintsd egyetlen doboznak!
 Például a $40 - 3 \\cdot \\square = 19$ esetben a $3 \\cdot \\square$ egyben a **kivonandó**:
 $$
 3 \\cdot \\square = 40 - 19 = 21 \\implies \\square = 21 : 3 = 7.
@@ -181,16 +181,16 @@ Ha pedig negatív szám szerepel: $\\square + 12 = 5 \\implies \\square = 5 - 12
   {
     type: 'section',
     title: 'Többismeretlenes alakzatrendszerek és különbségmódszer',
-    levels: HATODIK,
+    levels: FELSO,
   },
   {
     type: 'text',
-    levels: HATODIK,
+    levels: FELSO,
     body: `A 6. osztályos feladatokban gyakran **nincs** olyan sor, amelyikben csak egyféle alakzat áll! Ilyenkor két sort **összehasonlítunk**: megnézzük, **miben különbözik** a két sor bal oldala, és mennyivel változott meg a jobb oldali összeg.`,
   },
   {
     type: 'figure',
-    levels: HATODIK,
+    levels: FELSO,
     figure: (
       <ShapePuzzleCard
         rows={[
@@ -206,7 +206,7 @@ Ha pedig negatív szám szerepel: $\\square + 12 = 5 \\implies \\square = 5 - 12
   {
     type: 'rule',
     title: 'Két alakzat, két sor: két biztos módszer',
-    levels: HATODIK,
+    levels: FELSO,
     body: `- **1. Különbségmódszer (összehasonlítás):** ha két egyenletben ugyanaz az alakzatrész szerepel (pl. mindkettőben van $\\triangle + \\square$), vond ki a kisebb sort a nagyobból!
   - Példa: $(\\triangle + \\triangle + \\square) - (\\triangle + \\square) = 26 - 17 \\implies \\triangle = 9$. Ezután $\\square = 17 - 9 = 8$.
 - **2. Behelyettesítés (csoportcsere):** ha az egyik sor megadja egy csoport értékét (pl. $\\bigcirc + \\triangle = 15$), és a másik sorban ez a csoport szerepel ($\\bigcirc + \\triangle + \\triangle = 22$), cseréld ki a $(\\bigcirc + \\triangle)$ részt a $15$-re: $15 + \\triangle = 22 \\implies \\triangle = 7$.
@@ -227,7 +227,7 @@ Ha pedig negatív szám szerepel: $\\square + 12 = 5 \\implies \\square = 5 - 12
   },
   {
     type: 'summary',
-    levels: HATODIK,
+    levels: FELSO,
     items: [
       `**Nyitott mondat visszafejtése:** a műveleti sorrendben **legkésőbbi** (legkülső) művelet megfordításával haladunk befelé; vigyázz a kivonandó ($a - \\square = b$) és az osztó ($a : \\square = b$) szerepére!`,
       `**Alakzatok és különbségmódszer:** ha nincs egyismeretlenes sor, hasonlíts össze két sort, vagy cserélj ki egy közös alakzatcsoportot a megadott értékére.`,
@@ -268,14 +268,14 @@ Ha pedig negatív szám szerepel: $\\square + 12 = 5 \\implies \\square = 5 - 12
       },
       {
         question: `Ha $\\triangle + \\triangle + \\square = 31$ és $\\triangle + \\square = 19$, mennyi a $\\triangle$ értéke?`,
-        levels: HATODIK,
+        levels: FELSO,
         options: ['$7$', '$12$', '$6$'],
         correct: 1,
         feedback: `A két sor különbsége pontosan egy $\\triangle$: $\\triangle = 31 - 19 = 12$. (Innen $\\square = 19 - 12 = 7$.)`,
       },
       {
         question: `Melyik számot rejti a $\\square$, ha $50 - 4 \\cdot \\square = 18$?`,
-        levels: HATODIK,
+        levels: FELSO,
         options: ['$8$', '$17$', '$12$'],
         correct: 0,
         feedback: `A $4 \\cdot \\square$ a kivonandó: $4 \\cdot \\square = 50 - 18 = 32 \\implies \\square = 32 : 4 = 8$. Ellenőrzés: $50 - 4 \\cdot 8 = 50 - 32 = 18$.`,

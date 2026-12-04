@@ -45,9 +45,8 @@ const SUBTOPICS_4_1_TO_4_8: SubtopicSpec[] = [
     id: 'a-alg-hianyzo-szam',
     title: 'Hiányzó szám, nyitott mondatok, alakzatok értéke',
     shortTitle: 'Hiányzó szám, alakzatok értéke',
-    allowedLevels: ['8-osztaly', '6-osztaly'],
-    explicitLevelsField: ['8-osztaly', '6-osztaly'],
-    quizPrefixes: { '8-osztaly': 'hsz4-', '6-osztaly': 'hsz6-' },
+    allowedLevels: ['8-osztaly', '6-osztaly', '9-osztaly'],
+    quizPrefixes: { '8-osztaly': 'hsz4-', '6-osztaly': 'hsz6-', '9-osztaly': 'hsz8-' },
   },
   {
     number: '4.2',

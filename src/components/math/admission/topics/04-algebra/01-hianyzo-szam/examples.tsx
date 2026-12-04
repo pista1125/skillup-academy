@@ -7,7 +7,7 @@ import {
 } from './figures';
 
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
-const HATODIK: ExamType[] = ['6-osztaly'];
+const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
 
 export const hianyzoSzamExamples: LessonBlock[] = [
   {
@@ -22,8 +22,8 @@ export const hianyzoSzamExamples: LessonBlock[] = [
   },
   {
     type: 'exam-focus',
-    levels: HATODIK,
-    body: `A 6. osztályosok felvételijén már összetettebb, **többlépcsős nyitott mondatok** (gyakran zárójellel vagy kivonandóban álló szorzattal) és **többismeretlenes alakzatrendszerek** jelennek meg, amelyek a különbségmódszerrel vagy behelyettesítéssel gyorsan megoldhatók.`,
+    levels: FELSO,
+    body: `A 6. és 8. osztályosok felvételijén már összetettebb, **többlépcsős nyitott mondatok** (gyakran zárójellel vagy kivonandóban álló szorzattal) és **többismeretlenes alakzatrendszerek** jelennek meg, amelyek a különbségmódszerrel vagy behelyettesítéssel gyorsan megoldhatók.`,
     typicalTasks: [
       'Melyik számot rejti a $\\square$, ha $85 - 3 \\cdot (\\square + 2) = 40$?',
       'Ha $2\\triangle + \\square = 34$ és $\\triangle + \\square = 21$, mennyi $\\triangle$ és $\\square$?',
@@ -82,7 +82,7 @@ d) $96 : \\square = 8$`,
     title: 'Nyitott mondatok több művelettel és előjellel',
     difficulty: 1,
     basedOn: 'Műveletek megfordítása és a kivonás–osztás csapda',
-    levels: HATODIK,
+    levels: FELSO,
     problem: `Határozd meg a $\\square$ értékét!
 a) $5 \\cdot \\square - 12 = 48$
 b) $64 - \\square : 3 = 52$
@@ -99,7 +99,7 @@ c) $(\\square + 9) \\cdot 4 = 20$`,
     title: 'Kétlépéses alakzat-lánc',
     difficulty: 1,
     basedOn: 'Alakzatok értéke: felvételi képes egyenletek',
-    levels: HATODIK,
+    levels: FELSO,
     problem: `Azonos alakzat azonos számot jelent. Mennyi a zöld négyzet értéke?`,
     figure: (
       <ShapePuzzleCard
@@ -176,7 +176,7 @@ c) $(\\square + 9) \\cdot 4 = 20$`,
     title: 'Különbségmódszer két alakzattal',
     difficulty: 2,
     basedOn: 'Többismeretlenes alakzatrendszerek és különbségmódszer',
-    levels: HATODIK,
+    levels: FELSO,
     problem: `Az alábbi két egyenletben ugyanaz a háromszög és négyzet ugyanazt a számot jelenti. Határozd meg a két alakzat értékét!`,
     figure: (
       <ShapePuzzleCard
@@ -200,7 +200,7 @@ c) $(\\square + 9) \\cdot 4 = 20$`,
     title: 'Zárójeles és kivonásos nyitott mondat',
     difficulty: 2,
     basedOn: 'Műveletek megfordítása és a kivonás–osztás csapda',
-    levels: HATODIK,
+    levels: FELSO,
     problem: `Oldd meg az alábbi nyitott mondatokat!
 a) $72 : (\\square - 5) = 8$
 b) $85 - 3 \\cdot (\\square + 2) = 40$`,
@@ -267,7 +267,7 @@ Mennyi külön-külön a $\\bigcirc$, a $\\triangle$ és a $\\square$ értéke?`
     title: 'Három ismeretlenes alakzatrendszer szorzással',
     difficulty: 3,
     basedOn: 'Többismeretlenes alakzatrendszerek és különbségmódszer',
-    levels: HATODIK,
+    levels: FELSO,
     problem: `Határozd meg mindhárom alakzat értékét az alábbi rendszerből!`,
     figure: (
       <ShapePuzzleCard
@@ -292,7 +292,7 @@ Mennyi külön-külön a $\\bigcirc$, a $\\triangle$ és a $\\square$ értéke?`
     title: 'Előjeles számpiramis rejtett középső téglával',
     difficulty: 3,
     basedOn: 'Számpiramisok és keresztrejtvény-táblák',
-    levels: HATODIK,
+    levels: FELSO,
     problem: `Az alábbi számpiramisban minden tégla az alatta lévő két szám **összege**, és negatív számok is előfordulhatnak. Határozd meg a három hiányzó számot!`,
     figure: (
       <NumberPyramid
@@ -332,7 +332,7 @@ Mennyi külön-külön a $\\bigcirc$, a $\\triangle$ és a $\\square$ értéke?`
   {
     type: 'mistake',
     title: 'A visszafejtés sorrendjét felcseréli',
-    levels: HATODIK,
+    levels: FELSO,
     wrong: `„A $3 \\cdot \\square - 5 = 22$ nyitott mondatban előbb osztok $3$-mal: $22 : 3$…”`,
     why: `A műveleti sorrendben a szorzás az első, a kivonás az utolsó — ezért **visszafejtéskor a kivonással kell kezdeni**!`,
     right: `Először $+5$: $3 \\cdot \\square = 22 + 5 = 27$, majd $: 3$: $\\square = 27 : 3 = 9$.`,
@@ -377,9 +377,9 @@ b) Az alábbi ábrán az azonos alakzatok azonos számot jelölnek. Mennyi a $\\
   },
   {
     type: 'exam-task',
-    title: 'Összetett nyitott mondat és alakzatrendszer (6. osztályos mintafeladat)',
+    title: 'Összetett nyitott mondat és alakzatrendszer (6. és 8. osztályos mintafeladat)',
     points: 6,
-    levels: HATODIK,
+    levels: FELSO,
     problem: `a) Melyik számot rejti a $\\square$, ha $90 - 4 \\cdot (\\square - 3) = 54$?
 
 b) Az alábbi egyenletekben minden alakzat egy-egy számot jelöl. Mennyi a $\\bigcirc + \\square$ összege?`,
