@@ -1,15 +1,27 @@
-import { comingSoonSubtopic } from '../../../types';
+import type { AdmissionSubtopicContent } from '../../../types';
+import { osztoTobbszorosTheory } from './theory';
+import { osztoTobbszorosExamples } from './examples';
+import { osztoTobbszorosQuizNegyedik } from './quiz/negyedik';
+import { osztoTobbszorosQuizHatodik } from './quiz/hatodik';
+import { osztoTobbszorosQuizNyolcadik } from './quiz/nyolcadik';
 
-/**
- * 3.5 Osztó és többszörös – HAMAROSAN: még tartalom nélkül, a menüben „Hamarosan” címkével látszik.
- * Ha elkészül: theory.tsx, examples.tsx, figures.tsx, quiz/negyedik|hatodik|nyolcadik.tsx (minta: ../02-kerekites/),
- * és a comingSoonSubtopic helyett teljes AdmissionSubtopicContent.
- */
-export const osztoTobbszorosSubtopic = comingSoonSubtopic({
+/** 3.5 Osztó és többszörös: osztópárok, téglalap-modellek, közös osztók/többszörösök, maradékos osztás, négyzetszámok osztói és periodikus maradékok. */
+export const osztoTobbszorosSubtopic: AdmissionSubtopicContent = {
   id: 'a-num-oszto',
   title: 'Osztó és többszörös',
   shortTitle: 'Osztó és többszörös',
-  requirements8th: 'Az osztó és a többszörös fogalma a szorzótábla alapján, egy szám osztóinak és első többszöröseinek felsorolása, maradékos osztás.',
-  requirements6th: 'Egy szám összes osztója párokba rendezve, többszörösök, közös osztók és közös többszörösök felsorolással, maradékos osztás szöveges feladatokban.',
-  requirements9th: 'Az osztók száma, osztópárok, többszörösök adott intervallumban, maradékos osztás és a maradékok viselkedése (pl. a hét napjai, periodikus ismétlődés).',
-});
+  level: 0,
+  requirements9th:
+    'Az osztók száma és paritása (négyzetszámok), osztópárok, többszörösök megszámolása adott intervallumban, maradékos osztás és a maradékok viselkedése (hét napjai, periodikus ismétlődés, együttes maradékos feltételek).',
+  requirements6th:
+    'Egy szám összes osztója párokba rendezve, négyzetszámok páratlan számú osztója, többszörösök adott tartományban, közös osztók és közös többszörösök felsorolással, maradékos osztás visszafelé és szöveges feladatokban.',
+  requirements8th:
+    'Az osztó és a többszörös fogalma a szorzótábla alapján, az 1 és önmaga szerepe, egy szám összes osztójának és első többszöröseinek felsorolása, maradékos osztás és ellenőrzése szorzással.',
+  lesson: osztoTobbszorosTheory,
+  workedExamples: osztoTobbszorosExamples,
+  practiceQuiz: {
+    '8-osztaly': osztoTobbszorosQuizNegyedik,
+    '6-osztaly': osztoTobbszorosQuizHatodik,
+    '9-osztaly': osztoTobbszorosQuizNyolcadik,
+  },
+};

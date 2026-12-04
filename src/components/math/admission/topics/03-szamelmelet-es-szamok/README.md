@@ -6,19 +6,18 @@ számjegyes feltételek, a 4. osztályosoknál az 1–2. feladat (számok, helyi
 
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
-| 3.1 | `01-szamok-helyiertek/` | Számok és helyi érték | ✓ | ✓ | ✓ | `a-num-helyiertek` | hamarosan |
+| 3.1 | `01-szamok-helyiertek/` | Számok és helyi érték | ✓ | ✓ | ✓ | `a-num-helyiertek` | kész |
 | 3.2 | `02-kerekites/` | Kerekítés és becslés | ✓ | ✓ | ✓ | `a-num-kerekites` | kész |
-| 3.3 | `03-muveletek/` | Műveletek, műveleti sorrend, egész számok | ✓ | ✓ | ✓ | `a-num-muveletek` | hamarosan |
-| 3.4 | `04-oszthatosagi-szabalyok/` | Oszthatósági szabályok | ✓ | ✓ | ✓ | `a-num-oszthatosag` | hamarosan |
-| 3.5 | `05-oszto-tobbszoros/` | Osztó és többszörös | ✓ | ✓ | ✓ | `a-num-oszto` | hamarosan |
-| 3.6 | `06-primek/` | Prímszámok és összetett számok | – | ✓ | ✓ | `a-num-prim` | hamarosan |
-| 3.7 | `07-primtenyezos-felbontas/` | Prímtényezős felbontás | – | ✓ | ✓ | `a-num-felbontas` | hamarosan |
-| 3.8 | `08-lnko-lkkt/` | Legnagyobb közös osztó és legkisebb közös többszörös | – | ✓ | ✓ | `a-num-lnko-lkkt` | hamarosan |
-| 3.9 | `09-hatvanyok/` | Pozitív egész kitevőjű hatványok | – | ✓ | ✓ | `a-num-hatvanyok` | hamarosan |
-| 3.10 | `10-szamrendszerek/` | Számrendszerek | – | – | ✓ | `a-num-rendszerek` | hamarosan |
+| 3.3 | `03-muveletek/` | Műveletek, műveleti sorrend, egész számok | ✓ | ✓ | ✓ | `a-num-muveletek` | kész |
+| 3.4 | `04-oszthatosagi-szabalyok/` | Oszthatósági szabályok | ✓ | ✓ | ✓ | `a-num-oszthatosag` | kész |
+| 3.5 | `05-oszto-tobbszoros/` | Osztó és többszörös | ✓ | ✓ | ✓ | `a-num-oszto` | kész |
+| 3.6 | `06-primek/` | Prímszámok és összetett számok | – | ✓ | ✓ | `a-num-prim` | kész |
+| 3.7 | `07-primtenyezos-felbontas/` | Prímtényezős felbontás | – | ✓ | ✓ | `a-num-felbontas` | kész |
+| 3.8 | `08-lnko-lkkt/` | Legnagyobb közös osztó és legkisebb közös többszörös | – | ✓ | ✓ | `a-num-lnko-lkkt` | kész |
+| 3.9 | `09-hatvanyok/` | Pozitív egész kitevőjű hatványok | – | ✓ | ✓ | `a-num-hatvanyok` | kész |
+| 3.10 | `10-szamrendszerek/` | Számrendszerek | – | – | ✓ | `a-num-rendszerek` | kész |
 
-A „hamarosan” altémák a menüben „Hamarosan” címkével látszanak (`comingSoonSubtopic`), a tartalom helyén előzetes kártya áll.
-A régi, kezdetleges markdown-leckék és a hozzájuk kötött (valójában törtes) régi kvízek (`legacyQuizzes.ts`) 2026-12-03-án törölve.
+Mind a 10 altéma (3.1–3.10) elkészült és aktív; a régi, kezdetleges markdown-leckék és a hozzájuk kötött (valójában törtes) régi kvízek (`legacyQuizzes.ts`) 2026-12-03-án törölve.
 
 Az altéma-mappák felépítése megegyezik az 1. témakörével (`index.ts`, `theory.tsx`, `examples.tsx`, `figures.tsx`,
 `quiz/negyedik|hatodik|nyolcadik.tsx`).

@@ -182,7 +182,7 @@
     "id": "a-num-helyiertek",
     "number": "3.1",
     "title": "Számok és helyi érték",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -204,7 +204,7 @@
     "id": "a-num-muveletek",
     "number": "3.3",
     "title": "Műveletek, műveleti sorrend, egész számok",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -215,7 +215,7 @@
     "id": "a-num-oszthatosag",
     "number": "3.4",
     "title": "Oszthatósági szabályok",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -226,7 +226,7 @@
     "id": "a-num-oszto",
     "number": "3.5",
     "title": "Osztó és többszörös",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -237,7 +237,7 @@
     "id": "a-num-prim",
     "number": "3.6",
     "title": "Prímszámok és összetett számok",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -247,7 +247,7 @@
     "id": "a-num-felbontas",
     "number": "3.7",
     "title": "Prímtényezős felbontás",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -257,7 +257,7 @@
     "id": "a-num-lnko-lkkt",
     "number": "3.8",
     "title": "Legnagyobb közös osztó és legkisebb közös többszörös",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -267,7 +267,7 @@
     "id": "a-num-hatvanyok",
     "number": "3.9",
     "title": "Pozitív egész kitevőjű hatványok",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -277,7 +277,7 @@
     "id": "a-num-rendszerek",
     "number": "3.10",
     "title": "Számrendszerek",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
