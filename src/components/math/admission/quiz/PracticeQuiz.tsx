@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import confetti from 'canvas-confetti';
 import {
   ArrowLeft,
@@ -16,6 +16,7 @@ import {
 import { cn } from '@/lib/utils';
 import type { PracticeQuestion, PracticeQuizSet } from '../types';
 import { InlineMarkdown } from '../lesson/LessonMarkdown';
+import { ExamWordingContext } from '../lesson/examWording';
 
 type Level = 1 | 2 | 3;
 
@@ -91,6 +92,7 @@ const shuffle = <T,>(arr: T[]) => {
 
 /** A felvételi gyakorló kvíz: szintválasztó kártyák → kétoszlopos kérdésnézet → eredmény. */
 export function PracticeQuiz({ best = {}, title, subtitle, badge, set, onComplete, onOpenTheory }: Props) {
+  const wording = useContext(ExamWordingContext);
   const [level, setLevel] = useState<Level | null>(null);
   const [items, setItems] = useState<Prepared[]>([]);
   const [index, setIndex] = useState(0);
@@ -244,11 +246,11 @@ export function PracticeQuiz({ best = {}, title, subtitle, badge, set, onComplet
                   </span>
                 </div>
                 <div className="font-black text-slate-900">{L.title}</div>
-                <div className="text-xs text-slate-500 mb-4">{L.subtitle}</div>
+                <div className="text-xs text-slate-500 mb-4">{lv === 3 ? wording.topSubtitle : L.subtitle}</div>
                 <div className="mt-auto space-y-1.5 text-xs border-t pt-3">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Fókusz:</span>
-                    <span className={cn('font-bold', L.tone)}>{L.focus}</span>
+                    <span className={cn('font-bold', L.tone)}>{lv === 3 ? wording.top : L.focus}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Legjobb eredmény:</span>
@@ -276,7 +278,7 @@ export function PracticeQuiz({ best = {}, title, subtitle, badge, set, onComplet
   // ── 3. Eredmény ────────────────────────────────────────────
   if (finished) {
     const pct = Math.round((score / items.length) * 100);
-    const msg = pct >= 90 ? 'Kiváló! Ez felvételi szint.' : pct >= 70 ? 'Szép munka! Még egy kis gyakorlás, és tökéletes.' : pct >= 50 ? 'Jó úton jársz – nézd át a hibáidat!' : 'Érdemes újra átnézni a Tananyagot, aztán próbáld újra!';
+    const msg = pct >= 90 ? wording.excellent : pct >= 70 ? 'Szép munka! Még egy kis gyakorlás, és tökéletes.' : pct >= 50 ? 'Jó úton jársz – nézd át a hibáidat!' : 'Érdemes újra átnézni a Tananyagot, aztán próbáld újra!';
     return (
       <div className="space-y-5 max-w-3xl mx-auto">
         <div className="rounded-3xl bg-gradient-to-br from-purple-700 to-indigo-800 text-white p-6 md:p-8 text-center shadow-lg">

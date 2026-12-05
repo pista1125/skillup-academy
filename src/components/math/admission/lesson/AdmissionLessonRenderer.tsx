@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useContext, useState, type ReactNode } from 'react';
 import {
   Target,
   BookMarked,
@@ -17,10 +17,11 @@ import {
 import { cn } from '@/lib/utils';
 import { ExamType, LessonBlock, SolutionStep, isForLevel } from '../types';
 import { LessonMarkdown as Md } from './LessonMarkdown';
+import { ExamWordingContext } from './examWording';
 
-interface Props {
-  blocks: LessonBlock[];
-  examType: ExamType;
+interface Props<L extends string> {
+  blocks: LessonBlock<L>[];
+  examType: L;
   /** A „link → examples” blokk ezzel vált fület. */
   onOpenExamples?: () => void;
   /** A „link → theory” blokk ezzel vált fület. */
@@ -28,8 +29,9 @@ interface Props {
 }
 
 /** A blokkos Tananyag / Kidolgozott feladatok megjelenítője. */
-export function AdmissionLessonRenderer({ blocks, examType, onOpenExamples, onOpenTheory }: Props) {
-  const visible = blocks.filter((b) => isForLevel(b.levels, examType));
+export function AdmissionLessonRenderer<L extends string = ExamType>({ blocks, examType, onOpenExamples, onOpenTheory }: Props<L>) {
+  // A megjelenítés nem függ a szint típusától, ezért belül az alap (ExamType) alakkal dolgozunk.
+  const visible = blocks.filter((b) => isForLevel(b.levels, examType)) as unknown as LessonBlock[];
   const sections = visible.filter((b): b is Extract<LessonBlock, { type: 'section' }> => b.type === 'section');
 
   let sectionNo = 0;
@@ -98,7 +100,7 @@ export function AdmissionLessonRenderer({ blocks, examType, onOpenExamples, onOp
               </Callout>
             );
           case 'check': {
-            const qs = block.questions.filter((q) => isForLevel(q.levels, examType));
+            const qs = block.questions.filter((q) => isForLevel(q.levels as unknown as L[] | undefined, examType));
             if (qs.length === 0) return null;
             checkNo += 1;
             return <CheckCard key={`${i}-${examType}`} no={checkNo} questions={qs} />;
@@ -162,7 +164,7 @@ function ExamFocus({ body, typicalTasks }: { body: string; typicalTasks?: string
   return (
     <section className="rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white p-5 shadow-md">
       <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-purple-200 mb-2">
-        <Target className="w-4 h-4" /> Mit kér ebből a felvételi?
+        <Target className="w-4 h-4" /> {useContext(ExamWordingContext).focus}
       </div>
       <Md className="text-white/95 [&_strong]:text-white">{body}</Md>
       {typicalTasks && typicalTasks.length > 0 && (
@@ -226,7 +228,7 @@ function Figure({ figure, caption }: { figure: ReactNode; caption?: string }) {
   );
 }
 
-const DIFF_LABEL = { 1: 'Alap', 2: 'Közepes', 3: 'Felvételi szint' } as const;
+const DIFF_LABEL = { 1: 'Alap', 2: 'Közepes' } as const; // a 3. szint neve a vizsgától függ (ExamWordingContext)
 const DIFF_STYLE = {
   1: 'bg-emerald-100 text-emerald-800',
   2: 'bg-amber-100 text-amber-800',
@@ -288,6 +290,7 @@ function StepReveal({ steps, answer }: { steps: SolutionStep[]; answer: string }
 }
 
 function ExampleCard({ no, block }: { no: number; block: Extract<LessonBlock, { type: 'example' }> }) {
+  const wording = useContext(ExamWordingContext);
   return (
     <section className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
       <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -295,7 +298,7 @@ function ExampleCard({ no, block }: { no: number; block: Extract<LessonBlock, { 
         <span className="text-xs font-black uppercase tracking-widest text-purple-700">{no}. kidolgozott példa</span>
         <span className="font-bold text-sm text-slate-900">· {block.title}</span>
         <span className={cn('ml-auto text-[10px] font-black px-2 py-0.5 rounded-full', DIFF_STYLE[block.difficulty])}>
-          {DIFF_LABEL[block.difficulty]}
+          {block.difficulty === 3 ? wording.top : DIFF_LABEL[block.difficulty]}
         </span>
       </div>
       {block.basedOn && (
@@ -318,7 +321,7 @@ function ExamTaskCard({ block }: { block: Extract<LessonBlock, { type: 'exam-tas
     <section className="rounded-2xl border-2 border-indigo-300 bg-gradient-to-br from-indigo-50/70 to-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center gap-2 mb-3">
         <Trophy className="w-4 h-4 text-indigo-600" />
-        <span className="text-xs font-black uppercase tracking-widest text-indigo-700">Így jöhet a felvételin</span>
+        <span className="text-xs font-black uppercase tracking-widest text-indigo-700">{useContext(ExamWordingContext).task}</span>
         <span className="font-bold text-sm text-slate-900">· {block.title}</span>
         <span className="ml-auto text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-600 text-white">
           {block.points} pont

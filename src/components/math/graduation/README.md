@@ -53,7 +53,9 @@ Források:
 
 **Segédeszközök:** függvénytáblázat, szöveg tárolására nem alkalmas zsebszámológép, körző, vonalzó, szögmérő.
 
-**Nyitott kérdés:** a részenkénti pontszámokat a források nem adják meg. Az E2-ben a valódi 2020–2026-os feladatsorokból olvassuk ki (pdftotext). Ott derül ki az is, mi változott 2024-ben a 2020–2023-as szerkezethez képest.
+**Pontszámok (az E2-ben a 2020–2026-os feladatsorokból kiolvasva, mind a 26 feladatsoron ugyanaz):**
+- Középszint: I. rész 12 feladat, 30 pont; II. A rész 3 feladat, 9–14 pont, együtt 36 pont; II. B rész 3 × 17 pont, ebből 2 számít. Összesen 100 pont.
+- Emelt szint: I. rész 4 feladat, 51 pont; II. rész 5 × 16 pont, ebből 4 számít, 64 pont. Összesen 115 pont.
 
 ### 2024-es változások, amelyeket a témakör-térkép követ
 
@@ -95,13 +97,15 @@ Az altémák listája a `topics/*/index.ts` fájlokban van. Csak emelt szintű:
 |---|---|---|
 | E0 | Vizsgaszerkezet és 2024-es változások | ✅ (a pontszámok az E2-ben) |
 | E1 | Váz: menü, szintváltó, Áttekintés, 73 altéma „Hamarosan”, a régi tartalom a legacy/ mappában | ✅ |
-| E2 | OH-archívum 2020–2026 | |
-| E3 | Pilot altéma (9.2 Számtani sorozat) | |
+| E2 | OH-archívum 2020–2026: 52 PDF a Storage-ban (`erettsegi/oh/`), feladatonkénti pontok, vizsgamód, önjavítás, helyi eredmények | ✅ (a 2025. októberi 4 PDF hiányzik; felhős eredmények később) |
+| E3 | Pilot altéma (9.2 Számtani sorozat) | ✅ jóváhagyásra vár |
 | E4 | Tartalomgyártás | |
 | E5 | Próbaérettségi | |
 | E6 | Szóbeli és extrák | |
 
 **E2 részletei:**
+- Szkriptek: `scripts/graduation/mirror-oh-exams.mjs` (feltöltés + `archive/ohMirror.json`), `scripts/graduation/parse-oh-tasks.mjs` (feladatonkénti pontok az útmutatókból `pdftotext -raw`-val, összegellenőrzéssel).
+- A tájékoztató jegy határai (`archive/ohExams.ts` → `estimatedGrade`): közép 25/40/60/80 %, emelt 20/33/47/60 % – ellenőrizendő.
 - 2020–2026, május és október, közép és emelt szint, feladatlap és javítási útmutató: 56 PDF.
 - Feladatonkénti pontok, vizsgamód, önértékelés.
 - Az OH a gépi letöltést 403-mal tiltja, ezért a felhasználó böngészőből tölti le őket.

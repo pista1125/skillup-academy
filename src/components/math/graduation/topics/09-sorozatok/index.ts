@@ -1,4 +1,5 @@
 import { comingSoonSubtopic as cs, type GraduationTopic } from '../../types';
+import { szamtaniSorozatSubtopic } from './02-szamtani-sorozat';
 
 /** 9. Sorozatok */
 export const sorozatokTopic: GraduationTopic = {
@@ -14,12 +15,7 @@ export const sorozatokTopic: GraduationTopic = {
       requirementsKozep: 'A sorozat mint függvény, megadás képlettel és rekurzióval, tagok kiszámítása, monotonitás egyszerű esetekben.',
       requirementsEmelt: 'A középszint anyaga, továbbá korlátosság, monotonitás bizonyítása, rekurzív sorozatok vizsgálata.',
     }),
-    cs({
-      id: 'e-szamtani-sorozat',
-      title: 'Számtani sorozat',
-      requirementsKozep: 'Differencia, az n-edik tag és az első n tag összegének képlete, alkalmazásuk szöveges feladatokban.',
-      requirementsEmelt: 'A középszint anyaga, továbbá a képletek bizonyítása, összetettebb feladatok paraméterekkel.',
-    }),
+    szamtaniSorozatSubtopic, // 9.2
     cs({
       id: 'e-mertani-sorozat',
       title: 'Mértani sorozat',

@@ -71,9 +71,9 @@ export interface PracticeQuizSet {
 // Kidolgozott tananyag – blokkok
 // ─────────────────────────────────────────────────────────────
 
-interface BlockBase {
-  /** Mely vizsgatípusnál jelenjen meg; ha hiányzik: mindegyiknél. */
-  levels?: ExamType[];
+interface BlockBase<L extends string = ExamType> {
+  /** Mely vizsgatípusnál / szinten jelenjen meg; ha hiányzik: mindegyiknél. */
+  levels?: L[];
 }
 
 export interface SolutionStep {
@@ -81,7 +81,8 @@ export interface SolutionStep {
   figure?: ReactNode;
 }
 
-export type LessonBlock = BlockBase &
+/** A blokk-típus a szint típusára generikus: a felvételinél ExamType, az érettséginél GradLevel. */
+export type LessonBlock<L extends string = ExamType> = BlockBase<L> &
   (
     /** Nyitó doboz: mit és hogyan kér ebből a felvételi. */
     | { type: 'exam-focus'; body: Md; typicalTasks?: Md[] }
@@ -125,7 +126,7 @@ export type LessonBlock = BlockBase &
     /** Gyors önellenőrzés: azonnali visszajelzéses mini-kérdések. */
     | {
         type: 'check';
-        questions: { question: Md; options: Md[]; correct: number; feedback: Md; levels?: ExamType[] }[];
+        questions: { question: Md; options: Md[]; correct: number; feedback: Md; levels?: L[] }[];
       }
     /** Összefoglaló kártya. */
     | { type: 'summary'; items: Md[] }
@@ -193,5 +194,5 @@ export const comingSoonSubtopic = (
 ): AdmissionSubtopicContent => ({ ...s, level: 0, comingSoon: true });
 
 /** Segédfüggvény: az adott vizsgatípusnál látható-e az elem. */
-export const isForLevel = (levels: ExamType[] | undefined, exam: ExamType) =>
+export const isForLevel = <L extends string>(levels: L[] | undefined, exam: L) =>
   !levels || levels.includes(exam);

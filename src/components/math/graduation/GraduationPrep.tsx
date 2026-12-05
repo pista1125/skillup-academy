@@ -6,6 +6,8 @@ import { graduationBlocks, graduationTopics, subtopicNumber, visibleSubtopics, f
 import { GRAD_LEVEL_LABEL, hasContent, isEmeltOnly, type GradLevel } from './types';
 import { GraduationOverview } from './GraduationOverview';
 import { EmeltBadge, SectionComingSoon, SubtopicComingSoon } from './GraduationComingSoon';
+import { GraduationSubtopicView, type SubtopicTab } from './GraduationSubtopicView';
+import { GradExamArchive } from './archive/GradExamArchive';
 
 interface GraduationPrepProps {
   onBack: () => void;
@@ -95,6 +97,8 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
   const [view, setView] = useState<View>('overview');
   const [selectedTopicId, setSelectedTopicId] = useState<string>(graduationTopics[0].id);
   const [selectedSubtopicId, setSelectedSubtopicId] = useState<string>(graduationTopics[0].subtopics[0].id);
+  /** Mélylinkből érkező kezdő fül (pl. ?ful=quiz). */
+  const [initialTab, setInitialTab] = useState<SubtopicTab>('lesson');
 
   const activeTopic = useMemo(
     () => graduationTopics.find((t) => t.id === selectedTopicId) ?? graduationTopics[0],
@@ -116,7 +120,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
     }
   }, [level, activeTopic]);
 
-  // Mélylink: /erettsegi?szint=kozep|emelt&altema=<altéma-id>&ful=papers|mock|oral|tools
+  // Mélylink: /erettsegi?szint=kozep|emelt&altema=<altéma-id>&ful=papers|mock|oral|tools|quiz|examples
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const szint = p.get('szint');
@@ -131,6 +135,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
     }
     const ful = p.get('ful');
     if (ful === 'papers' || ful === 'mock' || ful === 'oral' || ful === 'tools') setView(ful);
+    if (found && (ful === 'quiz' || ful === 'examples')) setInitialTab(ful);
   }, []);
 
   // Nézetváltáskor a tartalom a tetejéről induljon.
@@ -385,10 +390,23 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
         </header>
 
         {view === 'overview' && <GraduationOverview level={level} onOpenTopic={openTopic} onOpenSection={setView} />}
-        {view === 'subtopic' && activeSubtopic && (
+        {view === 'subtopic' && activeSubtopic && hasContent(activeSubtopic) && (
+          <GraduationSubtopicView
+            subtopic={activeSubtopic}
+            number={subtopicNumber(activeTopic, activeSubtopic)}
+            level={level}
+            initialTab={initialTab}
+          />
+        )}
+        {view === 'subtopic' && activeSubtopic && !hasContent(activeSubtopic) && (
           <SubtopicComingSoon subtopic={activeSubtopic} number={subtopicNumber(activeTopic, activeSubtopic)} level={level} />
         )}
-        {(view === 'papers' || view === 'mock' || view === 'oral' || view === 'tools') && <SectionComingSoon {...SECTION_INFO[view]} />}
+        {view === 'papers' && (
+          <div className="p-6 max-w-5xl mx-auto w-full">
+            <GradExamArchive key={level} level={level} />
+          </div>
+        )}
+        {(view === 'mock' || view === 'oral' || view === 'tools') && <SectionComingSoon {...SECTION_INFO[view]} />}
       </main>
     </div>
   );

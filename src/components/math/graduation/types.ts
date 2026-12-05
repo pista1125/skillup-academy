@@ -1,3 +1,5 @@
+import type { LessonBlock, PracticeQuizSet } from '../admission/types';
+
 /**
  * Érettségi felkészítő – közös típusok.
  *
@@ -16,6 +18,10 @@ export const GRAD_LEVEL_LABEL: Record<GradLevel, string> = {
 
 /** A vizsgaleírás öt nagy témaköre (az oldalsáv szakaszcímei). */
 export type GradBlockId = 'gondolkodas' | 'algebra' | 'fuggvenyek' | 'geometria' | 'statisztika';
+
+/** Tananyagblokk érettségi szintekkel (a felvételi LessonBlock-ja). */
+export type GradLessonBlock = LessonBlock<GradLevel>;
+export type { PracticeQuizSet };
 
 export interface GradBlock {
   id: GradBlockId;
@@ -41,6 +47,13 @@ export interface GraduationSubtopic {
   requirementsKozep: string;
   /** Mit kell tudni emelt szinten (a középszint fölötti többlet kiemelve). */
   requirementsEmelt: string;
+
+  /** „Tananyag” fül: blokkos elméleti tananyag (a felvételi blokkjaival, a szintek: kozep | emelt). */
+  lesson?: GradLessonBlock[];
+  /** „Kidolgozott feladatok” fül: lépésenként megoldott példák, tipikus hibák, érettségi feladatok pontozással. */
+  workedExamples?: GradLessonBlock[];
+  /** Gyakorló kvíz szintenként (3 nehézség × 10 kérdés). */
+  practiceQuiz?: Partial<Record<GradLevel, PracticeQuizSet>>;
 }
 
 export interface GraduationTopic {
