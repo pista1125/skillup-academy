@@ -583,7 +583,7 @@
     "id": "a-trans-tengelyes",
     "number": "8.1",
     "title": "Tengelyes tükrözés, tengelyes szimmetria",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -594,7 +594,7 @@
     "id": "a-trans-eltolas",
     "number": "8.2",
     "title": "Eltolás",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -605,7 +605,7 @@
     "id": "a-trans-kozeppontos",
     "number": "8.3",
     "title": "Középpontos tükrözés, középpontos szimmetria",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -614,7 +614,7 @@
     "id": "a-trans-forgatas",
     "number": "8.4",
     "title": "Forgatás",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -623,7 +623,7 @@
     "id": "a-trans-egybevagóság",
     "number": "8.5",
     "title": "Egybevágóság, nagyítás és kicsinyítés",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -633,7 +633,7 @@
     "id": "a-trans-koordinata",
     "number": "8.6",
     "title": "Transzformációk a koordináta-rendszerben",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
