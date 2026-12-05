@@ -3,11 +3,12 @@ import { ChevronDown, ChevronRight, GraduationCap, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils';
 import type { TeacherClass } from '@/services/teacherClassService';
 import { ALL_GRAD_LEVELS, GRAD_LEVEL_LABEL, hasContent, type GradLevel, type GraduationSubtopic } from '../types';
-import { graduationTopics, visibleSubtopics } from '../registry';
+import { graduationTopics, subtopicNumber, visibleSubtopics } from '../registry';
 import { fetchGradExamAttemptsFor, type GradExamAttempt } from '../archive/examResults';
 import { estimatedGrade } from '../archive/ohExams';
 import { completedGradLevels, computeGraduationXp, fetchGraduationProgress, gradQuizKey, type QuizRecord } from './graduationProgress';
 import { GraduationProgressPanel, gradExamLevel, gradLevelCounts } from './GraduationProgressPanel';
+import type { AssignmentDraft, AssignmentItem } from '@/components/assignments/assignmentService';
 
 /**
  * Tanári osztálynézet: a diákok érettségis eredményei (gyakorló kvízek témakörönként, OH-próbaírások).
@@ -34,7 +35,7 @@ function topicAverages(quizzes: Record<string, QuizRecord>, level: GradLevel): (
   });
 }
 
-export function ClassGraduationView({ currentClass }: { currentClass: TeacherClass }) {
+export function ClassGraduationView({ currentClass, onAssign }: { currentClass: TeacherClass; onAssign?: (d: AssignmentDraft) => void }) {
   const students = currentClass.students ?? [];
   const [data, setData] = useState<Record<string, StudentData> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -106,6 +107,35 @@ export function ClassGraduationView({ currentClass }: { currentClass: TeacherCla
     .sort((a, b) => a.v - b.v)
     .slice(0, 3);
 
+  /**
+   * Gyakorlás kiosztása egy gyenge témakörből: a témakör leggyengébb (legfeljebb 5) altémájának közepes kvízei,
+   * azoknak, akik ott 70% alatt vannak.
+   */
+  const assignWeak = (ti: number) => {
+    if (!onAssign || !data) return;
+    const topic = graduationTopics[ti];
+    const weakStudents = rows.filter((r) => r.topics[ti] !== undefined && r.topics[ti]! < 70).map((r) => r.s.userId);
+    const subs = visibleSubtopics(topic, level)
+      .filter(quizReady(level))
+      .map((s) => {
+        const vals = weakStudents
+          .flatMap((uid) => ([1, 2, 3] as const).map((d) => data[uid]?.quizzes[gradQuizKey(s.id, level, d)]?.best))
+          .filter((v): v is number => v !== undefined);
+        return { s, avg: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : undefined };
+      })
+      .sort((a, b) => (a.avg ?? 101) - (b.avg ?? 101))
+      .slice(0, 5);
+    const items: AssignmentItem[] = subs.map(({ s }) => ({
+      kind: 'graduation-quiz',
+      gradLevel: level,
+      subtopicId: s.id,
+      level: 2,
+      title: `${subtopicNumber(topic, s)} ${s.shortTitle ?? s.title} – ${GRAD_LEVEL_LABEL[level].toLowerCase()}, közepes szint`,
+      minPct: 80,
+    }));
+    onAssign({ items, studentIds: weakStudents, message: `Érettségi gyakorlás: ${topic.title.replace(/^d+.s*/, '')}` });
+  };
+
   if (students.length === 0) return <div className="p-6 text-sm text-slate-500">Ebben az osztályban még nincs diák.</div>;
   if (error) return <div className="p-6 text-sm text-rose-600">{error}</div>;
   if (!data)
@@ -145,6 +175,15 @@ export function ClassGraduationView({ currentClass }: { currentClass: TeacherCla
             <span key={w.i}>
               {k > 0 && ', '}
               <strong>{graduationTopics[w.i].title}</strong> ({w.v}%)
+              {onAssign && (
+                <button
+                  onClick={() => assignWeak(w.i)}
+                  className="ml-1.5 rounded-md bg-amber-600 hover:bg-amber-700 px-1.5 py-0.5 text-[11px] font-black text-white align-middle"
+                  title="Új feladat: a témakör gyengébb altémáinak közepes kvízei, azoknak, akik itt 70% alatt vannak"
+                >
+                  Gyakorlás kiosztása
+                </button>
+              )}
             </span>
           ))}
         </div>

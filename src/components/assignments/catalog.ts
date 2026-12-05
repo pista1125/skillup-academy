@@ -6,6 +6,8 @@ import { MOCK_EXAMS } from '@/components/math/admission/mock/registry';
 import { mockKey } from '@/components/math/admission/mock/types';
 import type { AssignmentItem } from './assignmentService';
 import { subtopicAvailable, subtopicInfo } from '@/components/math/admission/subtopicIndex';
+import { findSubtopic, graduationTopics, subtopicNumber, visibleSubtopics } from '@/components/math/graduation/registry';
+import { hasContent as gradHasContent, type GradLevel } from '@/components/math/graduation/types';
 
 /** A kiosztható elemek katalógusa a tanári választóhoz. */
 
@@ -51,6 +53,19 @@ export function admissionQuizOptions(examType: ExamType): AdmissionQuizOption[] 
   );
 }
 
+/** Érettségi kvízek a szinten: csak a kész (kvízzel rendelkező) altémák. */
+export function graduationQuizOptions(level: GradLevel): AdmissionQuizOption[] {
+  return graduationTopics.flatMap((t) =>
+    visibleSubtopics(t, level)
+      .filter((s) => gradHasContent(s) && !!s.practiceQuiz?.[level])
+      .map((s) => ({ topicTitle: t.title, number: subtopicNumber(t, s), subtopicId: s.id, title: s.shortTitle ?? s.title, hasQuiz: true })),
+  );
+}
+
+/** Az érettségi kvíz nehézségi szintjei (a 3. az „Érettségi szint”). */
+const GRAD_LEVEL_NAMES = { 1: 'könnyű', 2: 'közepes', 3: 'érettségi' } as const;
+export const gradDifficultyName = (l: 1 | 2 | 3) => GRAD_LEVEL_NAMES[l];
+
 export function mockOptions(examType: ExamType) {
   return MOCK_EXAMS.filter((e) => e.examType === examType)
     .sort((a, b) => a.index - b.index)
@@ -72,4 +87,5 @@ export const levelName = (l: 1 | 2 | 3) => LEVEL_NAMES[l];
  * vagy megszűnt. A diák „Átdolgozás alatt” jelzést kap link helyett, a tanár figyelmeztetést.
  */
 export const itemUnavailable = (item: AssignmentItem): boolean =>
-  item.kind === 'admission-quiz' && !subtopicAvailable(item.subtopicId);
+  (item.kind === 'admission-quiz' && !subtopicAvailable(item.subtopicId)) ||
+  (item.kind === 'graduation-quiz' && !findSubtopic(item.subtopicId)?.subtopic.practiceQuiz?.[item.gradLevel]);

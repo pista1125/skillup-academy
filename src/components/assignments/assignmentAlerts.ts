@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { quizKey } from '@/components/math/admission/progress/admissionProgress';
+import { gradQuizKey } from '@/components/math/graduation/progress/graduationProgress';
 import { currentPeriod, effectiveDue, periodKey, subscribeStudentAssignments, type Assignment, type AssignmentItem } from './assignmentService';
 import { RESULT_SAVED_EVENT, type ResultSaved } from '@/lib/resultEvents';
 
@@ -67,6 +68,8 @@ function satisfies(item: AssignmentItem, r: ResultSaved): boolean {
       return r.kind === 'lesson' && r.lessonKey === item.lessonKey && r.pct >= (item.minPct ?? 0);
     case 'admission-quiz':
       return r.kind === 'admission-quiz' && r.key === quizKey(item.subtopicId, item.examType, item.level) && r.pct >= (item.minPct ?? 0);
+    case 'graduation-quiz':
+      return r.kind === 'graduation-quiz' && r.key === gradQuizKey(item.subtopicId, item.gradLevel, item.level) && r.pct >= (item.minPct ?? 0);
     case 'mock':
     case 'oh':
       return r.kind === 'exam' && r.examKey === item.examKey && r.total >= (item.minPoints ?? 0);

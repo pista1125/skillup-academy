@@ -1694,7 +1694,13 @@ export default function ProfilePage() {
                       {classViewMode === 'graduation' && (
                         <div className="w-full">
                           <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
-                            <ClassGraduationView currentClass={selectedClass} />
+                            <ClassGraduationView
+                              currentClass={selectedClass}
+                              onAssign={(d) => {
+                                setAssignDraft(d);
+                                setClassViewMode('assignments');
+                              }}
+                            />
                           </Suspense>
                         </div>
                       )}

@@ -9,6 +9,8 @@ import { gradeFromClassName } from '@/components/paywall/TeacherLicense';
 import { fetchAdmissionProgress, type QuizRecord } from '@/components/math/admission/progress/admissionProgress';
 import { fetchExamAttemptsFor, type ExamAttempt } from '@/components/math/admission/archive/examResults';
 import type { ExamType } from '@/components/math/admission/types';
+import { fetchGraduationProgress } from '@/components/math/graduation/progress/graduationProgress';
+import { ALL_GRAD_LEVELS, GRAD_LEVEL_LABEL, type GradLevel } from '@/components/math/graduation/types';
 import { fetchResultsForUsers, gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
 import { GAME_META } from '@/components/math/games/shared/gameMeta';
 import {
@@ -34,7 +36,7 @@ import {
   type Recurrence,
   type StudentResults,
 } from './assignmentService';
-import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, admissionQuizOptions, itemUnavailable, lessonOptions, levelName, mockOptions, ohOptions } from './catalog';
+import { ALL_EXAM_TYPES, EXAM_TYPE_LABEL, admissionQuizOptions, gradDifficultyName, graduationQuizOptions, itemUnavailable, lessonOptions, levelName, mockOptions, ohOptions } from './catalog';
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' });
 const cell = (s: 'done' | 'below' | 'todo') =>
@@ -69,6 +71,7 @@ export default function ClassAssignmentsView({
   // A diákok eredményei
   const [quizProgress, setQuizProgress] = useState<QuizProgressRecord[]>([]);
   const [admission, setAdmission] = useState<Record<string, Record<string, QuizRecord>>>({});
+  const [graduation, setGraduation] = useState<Record<string, Record<string, QuizRecord>>>({});
   const [attempts, setAttempts] = useState<Record<string, ExamAttempt[]>>({});
   const [games, setGames] = useState<SpeedMathResultDoc[]>([]);
 
@@ -85,13 +88,15 @@ export default function ClassAssignmentsView({
     const unsub = subscribeClassProgress(ids, setQuizProgress, (e) => console.warn(e));
     let cancelled = false;
     (async () => {
-      const [adm, att, gm] = await Promise.all([
+      const [adm, grad, att, gm] = await Promise.all([
         Promise.all(ids.map((id) => fetchAdmissionProgress(id).catch(() => null))),
+        Promise.all(ids.map((id) => fetchGraduationProgress(id).catch(() => null))),
         fetchExamAttemptsFor(ids).catch(() => ({})),
         fetchResultsForUsers(ids).catch(() => [] as SpeedMathResultDoc[]),
       ]);
       if (cancelled) return;
       setAdmission(Object.fromEntries(ids.map((id, i) => [id, adm[i]?.quizzes ?? {}])));
+      setGraduation(Object.fromEntries(ids.map((id, i) => [id, grad[i]?.quizzes ?? {}])));
       setAttempts(att);
       setGames(gm.filter((g) => gameOf(g) !== 'villam'));
     })();
@@ -104,6 +109,7 @@ export default function ClassAssignmentsView({
   const resultsOf = (uid: string): StudentResults => ({
     quizProgress: quizProgress.filter((q) => q.userId === uid),
     admission: admission[uid] ?? {},
+    graduation: graduation[uid] ?? {},
     attempts: attempts[uid] ?? [],
     games: games.filter((g) => g.userId === uid),
   });
@@ -157,8 +163,8 @@ export default function ClassAssignmentsView({
         </div>
       ) : list.length === 0 && !editing ? (
         <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-sm text-slate-500">
-          Még nem osztottál ki feladatot ennek az osztálynak. Az „Új feladat” gombbal választhatsz évfolyamos leckét vagy felvételi kvízt, próbafelvételit,
-          OH-feladatsort – a diákok a profiljukban („Feladataim”) látják, és egy kattintással odajutnak.
+          Még nem osztottál ki feladatot ennek az osztálynak. Az „Új feladat” gombbal választhatsz évfolyamos leckét, felvételi kvízt, próbafelvételit, OH-feladatsort,
+          érettségi kvízt vagy játékot – a diákok a profiljukban („Feladataim”) látják, és egy kattintással odajutnak.
         </div>
       ) : (
         list.map((a) => {
@@ -281,8 +287,15 @@ export default function ClassAssignmentsView({
 // Szerkesztő
 // ─────────────────────────────────────────────────────────────
 
-type Kind = 'lesson' | 'admission-quiz' | 'mock' | 'oh' | 'game';
-const KIND_LABEL: Record<Kind, string> = { lesson: 'Évfolyamos lecke', 'admission-quiz': 'Felvételi kvíz', mock: 'Próbafelvételi', oh: 'OH-feladatsor', game: 'Játék' };
+type Kind = 'lesson' | 'admission-quiz' | 'mock' | 'oh' | 'graduation-quiz' | 'game';
+const KIND_LABEL: Record<Kind, string> = {
+  lesson: 'Évfolyamos lecke',
+  'admission-quiz': 'Felvételi kvíz',
+  mock: 'Próbafelvételi',
+  oh: 'OH-feladatsor',
+  'graduation-quiz': 'Érettségi kvíz',
+  game: 'Játék',
+};
 type GameKind = 'kirako' | 'szamegyenes' | 'kincs';
 const GAME_LEVELS: Record<GameKind, number[]> = { kirako: [2, 3, 4, 5, 6, 7, 8], szamegyenes: [2, 3, 4, 5, 6, 7, 8], kincs: [5, 6, 7, 8, 9] };
 const GAME_SCORES = [0, 20, 30, 50, 80, 120];
@@ -313,6 +326,7 @@ function AssignmentEditor({
   const [topic, setTopic] = useState('');
   const [lessonKey, setLessonKey] = useState('');
   const [examType, setExamType] = useState<ExamType>('9-osztaly');
+  const [gradLevel, setGradLevel] = useState<GradLevel>('kozep');
   const [subtopic, setSubtopic] = useState('');
   const [level, setLevel] = useState<1 | 2 | 3>(2);
   const [examKey, setExamKey] = useState('');
@@ -345,6 +359,7 @@ function AssignmentEditor({
   const topics = [...new Set(gradeLessons.map((l) => l.topicTitle))];
   const topicLessons = gradeLessons.filter((l) => l.topicTitle === (topic || topics[0]));
   const admOpts = useMemo(() => admissionQuizOptions(examType), [examType]);
+  const gradOpts = useMemo(() => graduationQuizOptions(gradLevel), [gradLevel]);
   const examOpts = kind === 'mock' ? mockOptions(examType) : ohOptions(examType);
 
   const add = () => {
@@ -355,6 +370,17 @@ function AssignmentEditor({
     } else if (kind === 'game') {
       const lv = GAME_LEVELS[game].includes(gameLevel) ? gameLevel : GAME_LEVELS[game][0];
       it = { kind, game, level: lv, title: `${GAME_META[game].emoji} ${GAME_META[game].title} – ${lv}. osztályos szint`, ...(minScore ? { minScore } : {}) };
+    } else if (kind === 'graduation-quiz') {
+      const o = gradOpts.find((x) => x.subtopicId === subtopic) ?? gradOpts[0];
+      if (o)
+        it = {
+          kind,
+          gradLevel,
+          subtopicId: o.subtopicId,
+          level,
+          title: `${o.number} ${o.title} – ${GRAD_LEVEL_LABEL[gradLevel].toLowerCase()}, ${gradDifficultyName(level)} szint`,
+          ...(minPct ? { minPct } : {}),
+        };
     } else if (kind === 'admission-quiz') {
       const o = admOpts.find((x) => x.subtopicId === subtopic) ?? admOpts[0];
       if (o) it = { kind, examType, subtopicId: o.subtopicId, level, title: `${o.title} – ${levelName(level)} szint`, ...(minPct ? { minPct } : {}) };
@@ -433,7 +459,7 @@ function AssignmentEditor({
           {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
             <button
               key={k}
-              onClick={() => setKind(k)}
+              onClick={() => { setKind(k); setSubtopic(''); }}
               className={cn('rounded-xl border px-3 py-1.5 text-xs font-bold', kind === k ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300')}
             >
               {KIND_LABEL[k]}
@@ -456,6 +482,34 @@ function AssignmentEditor({
               <select className={select} value={minScore} onChange={(e) => setMinScore(Number(e.target.value))}>
                 {GAME_SCORES.map((p) => (
                   <option key={p} value={p}>{p ? `cél: legalább ${p} pont egy körben` : 'cél: egy kört lejátszani'}</option>
+                ))}
+              </select>
+            </>
+          ) : kind === 'graduation-quiz' ? (
+            <>
+              <select className={select} value={gradLevel} onChange={(e) => { setGradLevel(e.target.value as GradLevel); setSubtopic(''); }}>
+                {ALL_GRAD_LEVELS.map((l) => (
+                  <option key={l} value={l}>{GRAD_LEVEL_LABEL[l]}</option>
+                ))}
+              </select>
+              {gradOpts.length === 0 ? (
+                <span className="text-xs text-slate-500">Ezen a szinten még nincs kész érettségi kvíz.</span>
+              ) : (
+                <select className={select} value={gradOpts.some((o) => o.subtopicId === subtopic) ? subtopic : gradOpts[0].subtopicId} onChange={(e) => setSubtopic(e.target.value)}>
+                  {[...new Set(gradOpts.map((o) => o.topicTitle))].map((tt) => (
+                    <optgroup key={tt} label={tt}>
+                      {gradOpts
+                        .filter((o) => o.topicTitle === tt)
+                        .map((o) => (
+                          <option key={o.subtopicId} value={o.subtopicId}>{o.number} {o.title}</option>
+                        ))}
+                    </optgroup>
+                  ))}
+                </select>
+              )}
+              <select className={select} value={level} onChange={(e) => setLevel(Number(e.target.value) as 1 | 2 | 3)}>
+                {([1, 2, 3] as const).map((l) => (
+                  <option key={l} value={l}>{gradDifficultyName(l)} szint</option>
                 ))}
               </select>
             </>

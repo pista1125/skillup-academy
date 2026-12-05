@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { subscribeUserProgress, type QuizProgressRecord } from '@/services/quizProgressService';
 import { useAdmissionProgress } from '@/components/math/admission/progress/admissionProgress';
 import { useExamAttempts } from '@/components/math/admission/archive/examResults';
+import { useGraduationProgress } from '@/components/math/graduation/progress/graduationProgress';
 import { fetchResultsForUsers, gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
 import { RESULT_SAVED_EVENT } from '@/lib/resultEvents';
 import { markDone, markSeen } from './assignmentAlerts';
@@ -23,6 +24,7 @@ export default function StudentAssignments() {
   const [progress, setProgress] = useState<QuizProgressRecord[]>([]);
   const { quizzes } = useAdmissionProgress();
   const { attempts } = useExamAttempts();
+  const { quizzes: graduation } = useGraduationProgress();
   const [showDone, setShowDone] = useState(false);
   const [games, setGames] = useState<SpeedMathResultDoc[]>([]);
 
@@ -52,7 +54,7 @@ export default function StudentAssignments() {
     };
   }, [user]);
 
-  const results: StudentResults = useMemo(() => ({ quizProgress: progress, admission: quizzes, attempts, games }), [progress, quizzes, attempts, games]);
+  const results: StudentResults = useMemo(() => ({ quizProgress: progress, admission: quizzes, graduation, attempts, games }), [progress, quizzes, graduation, attempts, games]);
   const withStatus = (list ?? []).map((a) => ({ a, st: assignmentStatus(a, results) }));
 
   // A menü jelvényéhez: amit itt látott, az már nem „új”, és feljegyezzük, mi teljesült.

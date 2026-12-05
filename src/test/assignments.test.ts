@@ -72,3 +72,27 @@ describe('feladatkiosztás – ismétlődés', () => {
     expect(effectiveDue({ createdAt: created, dueAt: '2026-12-10T22:59:59.000Z' } as never)).toBe('2026-12-10T22:59:59.000Z');
   });
 });
+
+import { graduationQuizOptions, itemUnavailable } from '@/components/assignments/catalog';
+import { itemLink } from '@/components/assignments/assignmentService';
+import { gradQuizKey } from '@/components/math/graduation/progress/graduationProgress';
+
+describe('feladatkiosztás – érettségi kvíz', () => {
+  const g = { kind: 'graduation-quiz' as const, gradLevel: 'kozep' as const, subtopicId: 'e-szamtani-sorozat', level: 2 as const, title: '9.2', minPct: 80 };
+  it('a graduation_progress legjobb eredménye számít, szintenként külön', () => {
+    expect(itemStatus(g, empty).state).toBe('todo');
+    const below = { ...empty, graduation: { [gradQuizKey('e-szamtani-sorozat', 'kozep', 2)]: { best: 70 } as never } };
+    expect(itemStatus(g, below)).toEqual({ state: 'below', result: '70%' });
+    const otherLevel = { ...empty, graduation: { [gradQuizKey('e-szamtani-sorozat', 'emelt', 2)]: { best: 100 } as never } };
+    expect(itemStatus(g, otherLevel).state).toBe('todo');
+    const done = { ...empty, graduation: { [gradQuizKey('e-szamtani-sorozat', 'kozep', 2)]: { best: 90 } as never } };
+    expect(itemStatus(g, done).state).toBe('done');
+  });
+  it('katalógus, link, elérhetőség', () => {
+    expect(graduationQuizOptions('kozep').map((o) => o.subtopicId)).toContain('e-szamtani-sorozat');
+    expect(graduationQuizOptions('emelt').find((o) => o.subtopicId === 'e-szamtani-sorozat')?.number).toBe('9.2');
+    expect(itemLink(g)).toBe('/erettsegi?ful=quiz&szint=kozep&altema=e-szamtani-sorozat');
+    expect(itemUnavailable(g)).toBe(false);
+    expect(itemUnavailable({ ...g, subtopicId: 'nincs-ilyen' })).toBe(true);
+  });
+});

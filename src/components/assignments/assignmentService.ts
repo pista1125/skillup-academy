@@ -4,14 +4,16 @@ import type { QuizProgressRecord } from '@/services/quizProgressService';
 import type { ExamType } from '@/components/math/admission/types';
 import { quizKey, type QuizLevel, type QuizRecord } from '@/components/math/admission/progress/admissionProgress';
 import type { ExamAttempt } from '@/components/math/admission/archive/examResults';
+import { gradQuizKey } from '@/components/math/graduation/progress/graduationProgress';
+import type { GradLevel } from '@/components/math/graduation/types';
 import { gameOf, type SpeedMathResultDoc } from '@/services/speedMathService';
 import { GAME_META, parseLevel } from '@/components/math/games/shared/gameMeta';
 
 /**
  * Tanári feladatkiosztás: a tanár az osztályának (vagy kiválasztott diákjainak) kioszt egy vagy több elemet
- * – évfolyamos leckét vagy felvételi kvízt / próbafelvételit / OH-feladatsort –, elvárt eredménnyel és határidővel.
- * A teljesítést NEM tároljuk: a diák már elmentett eredményeiből számoljuk (quiz_progress.lessonKey,
- * admission_progress, admission_exam_attempts). A kiosztás előtt elért eredmény is számít.
+ * – évfolyamos leckét, felvételi kvízt / próbafelvételit / OH-feladatsort, érettségi kvízt vagy játékot –, elvárt eredménnyel
+ * és határidővel. A teljesítést NEM tároljuk: a diák már elmentett eredményeiből számoljuk (quiz_progress.lessonKey,
+ * admission_progress, admission_exam_attempts, graduation_progress). A kiosztás előtt elért eredmény is számít.
  */
 export type AssignmentItem =
   | {
@@ -25,6 +27,8 @@ export type AssignmentItem =
       minPct?: number;
     }
   | { kind: 'admission-quiz'; examType: ExamType; subtopicId: string; level: QuizLevel; title: string; minPct?: number }
+  /** Érettségi gyakorló kvíz: altéma × szint (közép/emelt) × nehézség (1 könnyű, 2 közepes, 3 érettségi szint). */
+  | { kind: 'graduation-quiz'; gradLevel: GradLevel; subtopicId: string; level: QuizLevel; title: string; minPct?: number }
   | { kind: 'mock' | 'oh'; examType: ExamType; examKey: string; title: string; minPoints?: number }
   /** Játék (Számkirakó, Számegyenes-futam, Kincsvadászat) egy adott szinten; cél: ennyi pont egy körben. */
   | { kind: 'game'; game: 'kirako' | 'szamegyenes' | 'kincs'; level: number; title: string; minScore?: number };
@@ -138,6 +142,8 @@ export function subscribeStudentAssignments(uid: string, cb: (list: Assignment[]
 export interface StudentResults {
   quizProgress: QuizProgressRecord[];
   admission: Record<string, QuizRecord>;
+  /** Érettségi kvízek (graduation_progress) – ha hiányzik: nincs eredmény. */
+  graduation?: Record<string, QuizRecord>;
   attempts: ExamAttempt[];
   /** Játék-eredmények (speedmath_results) – csak ha van kiosztott játék. */
   games?: SpeedMathResultDoc[];
@@ -166,6 +172,12 @@ export function itemStatus(item: AssignmentItem, r: StudentResults, w?: Window):
       const rec = r.admission[quizKey(item.subtopicId, item.examType, item.level)];
       if (!rec || !inWin(rec.lastAt, w)) return { state: 'todo' };
       // Ablakban: ha az első próbálkozás is az ablakba esik, a legjobb számít; különben csak az utolsó ismert.
+      const best = !w || inWin(rec.firstAt, w) ? rec.best : rec.last;
+      return { state: best >= (item.minPct ?? 0) ? 'done' : 'below', result: `${best}%` };
+    }
+    case 'graduation-quiz': {
+      const rec = r.graduation?.[gradQuizKey(item.subtopicId, item.gradLevel, item.level)];
+      if (!rec || !inWin(rec.lastAt, w)) return { state: 'todo' };
       const best = !w || inWin(rec.firstAt, w) ? rec.best : rec.last;
       return { state: best >= (item.minPct ?? 0) ? 'done' : 'below', result: `${best}%` };
     }
@@ -212,6 +224,8 @@ export function itemLink(item: AssignmentItem): string {
       return item.path;
     case 'admission-quiz':
       return `/felveteli?ful=quiz&szint=${item.examType}&altema=${encodeURIComponent(item.subtopicId)}`;
+    case 'graduation-quiz':
+      return `/erettsegi?ful=quiz&szint=${item.gradLevel}&altema=${encodeURIComponent(item.subtopicId)}`;
     case 'mock':
       return `/felveteli?ful=mock&szint=${item.examType}`;
     case 'oh':
