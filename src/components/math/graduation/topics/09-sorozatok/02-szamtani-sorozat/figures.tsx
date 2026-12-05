@@ -116,7 +116,8 @@ export interface JumpTerm {
 
 /**
  * Számegyenes `from`-tól `to`-ig, `tick` lépésközű beosztással. A `terms` pontjai fölé felirat kerül,
- * a `jumps` ívei a vonal alatt futnak (felirattal).
+ * a `jumps` ívei a vonal fölött, pontból pontba futnak; a nyílhegy az ív végén, az ív irányában áll.
+ * Az ismeretlen (`unknown`) tag alatt nincs számcímke, hogy az ábra ne árulja el a választ.
  */
 export function JumpLine({
   from,
@@ -136,19 +137,25 @@ export function JumpLine({
   maxWidth?: number;
 }) {
   const width = 460;
+  const height = 156;
   const pad = 26;
   const W = width - 2 * pad;
-  const y = 58;
+  const y = 108;
   const x = (v: number) => pad + ((v - from) / (to - from)) * W;
   const nTicks = Math.round((to - from) / tick);
   const toneColor = (t: JumpTerm['tone']) => (t === 'unknown' ? ROSE : t === 'muted' ? MUTED : PURPLE);
+  const hidden = terms.filter((t) => t.tone === 'unknown').map((t) => t.value);
+  const base = y - 9; // az ívek a pont fölött indulnak és érkeznek
+  const arcH = (j: { from: number; to: number }) => Math.min(84, 0.32 * Math.abs(x(j.to) - x(j.from)) + 22);
+  // a vázlat teteje az ívek magasságához igazodik (ne maradjon üres sáv)
+  const top = Math.min(y - 30, ...jumps.map((j) => base - arcH(j) / 2 - 24));
   return (
-    <svg viewBox={`0 0 ${width} 132`} role="img" aria-label="Számegyenes a sorozat tagjaival" style={{ maxWidth }}>
+    <svg viewBox={`0 ${top} ${width} ${height - top}`} role="img" aria-label="Számegyenes a sorozat tagjaival" style={{ maxWidth }}>
       <line x1={pad - 12} x2={pad + W + 12} y1={y} y2={y} stroke={SLATE} strokeWidth={2} />
       <path d={`M ${pad + W + 18} ${y} l -9 -5 l 0 10 z`} fill={SLATE} />
       {Array.from({ length: nTicks + 1 }, (_, i) => {
         const v = from + i * tick;
-        const labeled = i % tickLabelEvery === 0;
+        const labeled = i % tickLabelEvery === 0 && !hidden.some((h) => Math.abs(h - v) < 1e-9);
         return (
           <g key={i}>
             <line x1={x(v)} x2={x(v)} y1={y - 5} y2={y + 5} stroke={SLATE} strokeWidth={1.3} />
@@ -163,13 +170,25 @@ export function JumpLine({
       {jumps.map((j, i) => {
         const x1 = x(j.from);
         const x2 = x(j.to);
+        const h = arcH(j); // a kontrollpont magassága; az ív csúcsa ennek a fele
         const mx = (x1 + x2) / 2;
-        const dir = x2 >= x1 ? 1 : -1;
+        const cy = base - h;
+        // az ív érintője a végpontban: (x2 − mx, base − cy)
+        const tx = x2 - mx;
+        const ty = base - cy;
+        const len = Math.hypot(tx, ty);
+        const ux = tx / len;
+        const uy = ty / len;
+        const L = 9;
+        const w = 4.5;
+        const bx = x2 - ux * L;
+        const by = base - uy * L;
+        const head = `M ${x2} ${base} L ${bx - uy * w} ${by + ux * w} L ${bx + uy * w} ${by - ux * w} Z`;
         return (
           <g key={i}>
-            <path d={`M ${x1} ${y + 26} Q ${mx} ${y + 60} ${x2} ${y + 26}`} fill="none" stroke={INDIGO} strokeWidth={1.6} />
-            <path d={`M ${x2} ${y + 26} l ${-7 * dir} 5 l ${2 * dir} -8 z`} fill={INDIGO} />
-            <text x={mx} y={y + 58} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+            <path d={`M ${x1} ${base} Q ${mx} ${cy} ${bx} ${by}`} fill="none" stroke={INDIGO} strokeWidth={1.7} strokeLinecap="round" />
+            <path d={head} fill={INDIGO} />
+            <text x={mx} y={base - h / 2 - 9} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
               {j.label}
             </text>
           </g>
@@ -178,9 +197,11 @@ export function JumpLine({
       {terms.map((t, i) => (
         <g key={i}>
           <circle cx={x(t.value)} cy={y} r={5.5} fill={toneColor(t.tone)} stroke="#fff" strokeWidth={1.5} />
-          <text x={x(t.value)} y={y - 14} textAnchor="middle" fontSize={13} fontWeight={700} fill={toneColor(t.tone)}>
-            {t.label}
-          </text>
+          {t.label && (
+            <text x={x(t.value)} y={y + 38} textAnchor="middle" fontSize={13} fontWeight={700} fill={toneColor(t.tone)}>
+              {t.label}
+            </text>
+          )}
         </g>
       ))}
     </svg>

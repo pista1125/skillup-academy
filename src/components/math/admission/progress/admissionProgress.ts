@@ -86,7 +86,7 @@ function writeLocal(data: Record<string, QuizRecord>) {
 }
 
 /** Két rekord egyesítése (különböző eszközökről): a jobb eredmény és a több próbálkozás marad. */
-function mergeRecord(a: QuizRecord | undefined, b: QuizRecord | undefined): QuizRecord {
+export function mergeRecord(a: QuizRecord | undefined, b: QuizRecord | undefined): QuizRecord {
   if (!a) return b!;
   if (!b) return a;
   const better = b.best > a.best ? b : a;
@@ -103,7 +103,7 @@ function mergeRecord(a: QuizRecord | undefined, b: QuizRecord | undefined): Quiz
   };
 }
 
-const sameRecord = (a?: QuizRecord, b?: QuizRecord) => !!a && !!b && a.best === b.best && a.attempts === b.attempts && a.lastAt === b.lastAt;
+export const sameRecord = (a?: QuizRecord, b?: QuizRecord) => !!a && !!b && a.best === b.best && a.attempts === b.attempts && a.lastAt === b.lastAt;
 
 // ─────────────────────────────────────────────────────────────
 // XP és összesítők

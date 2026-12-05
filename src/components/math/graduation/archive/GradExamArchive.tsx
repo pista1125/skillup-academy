@@ -26,7 +26,7 @@ export function GradExamArchive({ level }: { level: GradLevel }) {
     <div className="space-y-6 text-left">
       <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 text-sm text-slate-700">
         <strong>{GRAD_LEVEL_LABEL[level]}</strong>: {rules.minutes} perc, {rules.maxPoints} pont. Válassz egy feladatsort, írd meg időre, majd a
-        hivatalos javítási útmutatóval pontozd magad feladatonként. Az eredményeid ezen az eszközön megmaradnak.
+        hivatalos javítási útmutatóval pontozd magad feladatonként. Az eredményeid ezen az eszközön megmaradnak, bejelentkezve a profilodba is bekerülnek.
         <div className="text-xs text-slate-500 mt-1">
           Forrás: Oktatási Hivatal,{' '}
           <a href={OH_ARCHIVE_PAGE} target="_blank" rel="noopener noreferrer" className="underline">

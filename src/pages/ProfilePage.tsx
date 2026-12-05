@@ -104,6 +104,9 @@ import { MySubscriptions } from '@/components/paywall/MySubscriptions';
 // Felvételi eredmények (lustán töltve: a felkészítő feladatsorai csak itt kellenek)
 const MyAdmissionProgress = lazy(() => import('@/components/math/admission/progress/MyAdmissionProgress'));
 const ClassAdmissionView = lazy(() => import('@/components/math/admission/progress/ClassAdmissionView'));
+// Érettségi eredmények (lustán töltve)
+const MyGraduationProgress = lazy(() => import('@/components/math/graduation/progress/MyGraduationProgress'));
+const ClassGraduationView = lazy(() => import('@/components/math/graduation/progress/ClassGraduationView'));
 const StudentAssignments = lazy(() => import('@/components/assignments/StudentAssignments'));
 const ClassAssignmentsView = lazy(() => import('@/components/assignments/ClassAssignmentsView'));
 import { AdminPaywallPanel } from '@/components/paywall/AdminPaywallPanel';
@@ -131,7 +134,7 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'friends' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall'>('personal');
   const friendsState = useFriends();
   /** Az Aktivitásaim fül alfülei: évfolyamos eredmények, felvételi, kiosztott feladatok. */
-  const [activitySub, setActivitySub] = useState<'grades' | 'admission' | 'tasks' | 'tournaments'>('grades');
+  const [activitySub, setActivitySub] = useState<'grades' | 'admission' | 'graduation' | 'tasks' | 'tournaments'>('grades');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Teacher request states
@@ -154,9 +157,9 @@ export default function ProfilePage() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const tab = params.get('tab');
-    if (tab === 'felveteli' || tab === 'feladatok' || tab === 'bajnoksagok') {
+    if (tab === 'felveteli' || tab === 'erettsegi' || tab === 'feladatok' || tab === 'bajnoksagok') {
       setActiveTab('activity');
-      setActivitySub(tab === 'felveteli' ? 'admission' : tab === 'bajnoksagok' ? 'tournaments' : 'tasks');
+      setActivitySub(tab === 'felveteli' ? 'admission' : tab === 'erettsegi' ? 'graduation' : tab === 'bajnoksagok' ? 'tournaments' : 'tasks');
     } else if (tab && ['personal', 'classes', 'friends', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall'].includes(tab)) {
       setActiveTab(tab as any);
     }
@@ -178,7 +181,7 @@ export default function ProfilePage() {
   const [showAddClassInput, setShowAddClassInput] = useState(false);
   const [studentCodeInput, setStudentCodeInput] = useState('');
   const [isAddingStudent, setIsAddingStudent] = useState(false);
-  const [classViewMode, setClassViewMode] = useState<'roster' | 'quiz_matrix' | 'speedmath' | 'admission' | 'assignments'>('roster');
+  const [classViewMode, setClassViewMode] = useState<'roster' | 'quiz_matrix' | 'speedmath' | 'admission' | 'graduation' | 'assignments'>('roster');
   /** A Felvételi nézet gyenge pontjaiból előkészített új feladat (a Feladatok nézet nyitja meg). */
   const [assignDraft, setAssignDraft] = useState<import('@/components/assignments/assignmentService').AssignmentDraft | null>(null);
   const [isEditingClassName, setIsEditingClassName] = useState(false);
@@ -1332,6 +1335,19 @@ export default function ProfilePage() {
                         </button>
                         <button
                           type="button"
+                          onClick={() => setClassViewMode('graduation')}
+                          className={cn(
+                            "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer",
+                            classViewMode === 'graduation'
+                              ? "bg-purple-600 text-white shadow-md shadow-purple-600/20"
+                              : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                          )}
+                        >
+                          <span aria-hidden>📜</span>
+                          <span>Érettségi</span>
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => setClassViewMode('assignments')}
                           className={cn(
                             "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer",
@@ -1674,6 +1690,15 @@ export default function ProfilePage() {
                         </div>
                       )}
 
+                      {/* MODE F: ÉRETTSÉGI FELKÉSZÜLÉS */}
+                      {classViewMode === 'graduation' && (
+                        <div className="w-full">
+                          <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
+                            <ClassGraduationView currentClass={selectedClass} />
+                          </Suspense>
+                        </div>
+                      )}
+
                       {/* MODE D: FELVÉTELI FELKÉSZÜLÉS */}
                       {classViewMode === 'admission' && (
                         <div className="w-full">
@@ -1742,6 +1767,7 @@ export default function ProfilePage() {
                     {([
                       ['grades', 'Évfolyamok'],
                       ['admission', 'Felvételi'],
+                      ['graduation', 'Érettségi'],
                       ['tasks', 'Feladataim'],
                       ['tournaments', 'Bajnokságok'],
                     ] as const).map(([k, label]) => (
@@ -1764,6 +1790,12 @@ export default function ProfilePage() {
                   {activitySub === 'admission' && (
                     <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
                       <MyAdmissionProgress embedded />
+                    </Suspense>
+                  )}
+
+                  {activitySub === 'graduation' && (
+                    <Suspense fallback={<div className="p-8 text-sm text-slate-500">Betöltés…</div>}>
+                      <MyGraduationProgress />
                     </Suspense>
                   )}
 

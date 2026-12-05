@@ -6,7 +6,7 @@ import { AdmissionLessonRenderer } from '../admission/lesson/AdmissionLessonRend
 import { ERETTSEGI_WORDING, ExamWordingContext } from '../admission/lesson/examWording';
 import { PracticeQuiz } from '../admission/quiz/PracticeQuiz';
 import { GRAD_LEVEL_LABEL, type GradLevel, type GraduationSubtopic } from './types';
-import { gradQuizKey, useGraduationQuizBest } from './progress/quizBest';
+import { gradQuizKey, useGraduationProgress } from './progress/graduationProgress';
 
 export type SubtopicTab = 'lesson' | 'examples' | 'quiz';
 
@@ -23,7 +23,7 @@ export function GraduationSubtopicView({
   initialTab?: SubtopicTab;
 }) {
   const [tab, setTab] = useState<SubtopicTab>(initialTab);
-  const { best, record } = useGraduationQuizBest();
+  const { quizzes, record, signedIn } = useGraduationProgress();
   const quiz = subtopic.practiceQuiz?.[level];
 
   // Altémaváltáskor a Tananyag fülről indulunk.
@@ -78,18 +78,21 @@ export function GraduationSubtopicView({
           <PracticeQuiz
             key={`${subtopic.id}-${level}`}
             best={{
-              1: best[gradQuizKey(subtopic.id, level, 1)],
-              2: best[gradQuizKey(subtopic.id, level, 2)],
-              3: best[gradQuizKey(subtopic.id, level, 3)],
+              1: quizzes[gradQuizKey(subtopic.id, level, 1)]?.best,
+              2: quizzes[gradQuizKey(subtopic.id, level, 2)]?.best,
+              3: quizzes[gradQuizKey(subtopic.id, level, 3)]?.best,
             }}
             title={`${number} ${subtopic.shortTitle ?? subtopic.title} – Gyakorló kvíz`}
             subtitle={`${quiz.easy.length + quiz.medium.length + quiz.hard.length} feladat 3 nehézségi szinten, ${GRAD_LEVEL_LABEL[level].toLowerCase()}.`}
             badge={`Érettségi • ${GRAD_LEVEL_LABEL[level]}`}
             set={quiz}
             onOpenTheory={() => setTab('lesson')}
-            onComplete={({ level: diff, percentage }) => {
-              const improved = record(gradQuizKey(subtopic.id, level, diff), percentage);
-              toast.success(`${diff}. szint kész: ${percentage}%${improved ? ' • új legjobb eredmény' : ''}`);
+            onComplete={({ level: diff, score, total, percentage, missed }) => {
+              const { gain, improved } = record(subtopic.id, level, diff, score, total, missed);
+              const extra = [improved && 'új legjobb eredmény', gain > 0 && `+${gain} XP`].filter(Boolean).join(' • ');
+              toast.success(`${diff}. szint kész: ${percentage}%${extra ? ` • ${extra}` : ''}`, {
+                description: signedIn ? 'Elmentve a profilodba.' : 'Ezen az eszközön elmentve. Jelentkezz be, hogy a profilodba is bekerüljön.',
+              });
             }}
           />
         )}

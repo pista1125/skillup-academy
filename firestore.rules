@@ -207,6 +207,27 @@ service cloud.firestore {
       allow delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
     }
 
+    // Érettségi felkészítő: gyakorló kvízek eredményei (egy dokumentum diákonként).
+    match /graduation_progress/{uid} {
+      allow read: if isSelf(uid) || isApprovedTeacher() || isAdmin();
+      allow create, update: if isSelf(uid) && request.resource.data.userId == uid;
+      allow delete: if isAdmin();
+    }
+
+    // Érettségi feladatsorok (OH) próbaírásai. Azonosító: "<userId>__<próbálkozás-id>".
+    match /graduation_exam_attempts/{docId} {
+      allow read: if isAdmin() || isApprovedTeacher() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create, update: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && docId.matches(request.auth.uid + "__.+")
+        && request.resource.data.total is int
+        && request.resource.data.max is int
+        && request.resource.data.total >= 0
+        && request.resource.data.total <= request.resource.data.max
+        && request.resource.data.max <= 115;
+      allow delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+    }
+
     match /competency_test_submissions/{submissionId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
