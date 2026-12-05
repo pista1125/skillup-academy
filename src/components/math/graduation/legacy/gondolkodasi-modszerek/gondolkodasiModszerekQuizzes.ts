@@ -1,4 +1,4 @@
-import { GraduationQuizQuestion } from '@/data/graduationContent';
+import { GraduationQuizQuestion } from '../graduationContent';
 
 // ============================================================================
 // TOPIC 1: Gondolkodási módszerek, halmazok, logika, kombinatorika, gráfok

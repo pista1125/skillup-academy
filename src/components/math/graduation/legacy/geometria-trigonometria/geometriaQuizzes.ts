@@ -1,4 +1,4 @@
-import { GraduationQuizQuestion } from '@/data/graduationContent';
+import { GraduationQuizQuestion } from '../graduationContent';
 
 // ============================================================================
 // TOPIC 3: Geometria, koordinátageometria, trigonometria
