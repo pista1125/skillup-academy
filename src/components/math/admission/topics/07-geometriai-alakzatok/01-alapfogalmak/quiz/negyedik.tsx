@@ -46,7 +46,7 @@ export const alapfogalmakQuizNegyedik: PracticeQuizSet = {
     },
     {
       id: 'galap4-e-4',
-      question: `Az alábbi ábrán az $O$ pontból induló vonal a $P$ ponton áthaladva tovább tart a nyíl irányába. Mi a pontos neve?`,
+      question: `Az alábbi ábrán az $O$ kezdőpontból induló vonal a $P$ ponton áthaladva végpont nélkül tovább tart. Mi a pontos neve?`,
       options: ['Szakasz', 'Félegyenes', 'Egyenes', 'Pontsor'],
       correctAnswer: 1,
       explanation: `Van egy kezdőpontja ($O$), és ettől kezdve csak **egy irányba** folytatódik a végtelenbe — ezért ez egy **félegyenes**.`,
@@ -56,7 +56,7 @@ export const alapfogalmakQuizNegyedik: PracticeQuizSet = {
           mode="single"
           singleKind="ray"
           pointLabels={['O', 'P']}
-          ariaLabel="O pontból induló, egy irányba nyíllal mutató vonal"
+          ariaLabel="O kezdőpontból induló, egy irányba végpont nélkül tovább futó vonal"
           maxWidth={340}
         />
       ),
@@ -92,10 +92,10 @@ export const alapfogalmakQuizNegyedik: PracticeQuizSet = {
     },
     {
       id: 'galap4-e-8',
-      question: `Az alábbi képen látható vonalon mindkét végén nyíl van. Melyik fogalmat ábrázolja?`,
+      question: `Az alábbi képen látható vonal mindkét irányban végpont nélkül folytatódik tovább. Melyik fogalmat ábrázolja?`,
       options: ['Szakaszt', 'Félegyenest', 'Egyenest', 'Csúcsot'],
       correctAnswer: 2,
-      explanation: `Mindkét irányban nyíl jelzi, hogy a vonal végtelenül tovább fut — ez az **egyenes** jele.`,
+      explanation: `Nincs egyik végén sem végpont, mindkét irányban végtelenül tovább fut — ez az **egyenes**.`,
       questionTypeBadge: 'Alakzat felismerése',
       figure: (
         <LineRaySegmentFigure
@@ -103,7 +103,7 @@ export const alapfogalmakQuizNegyedik: PracticeQuizSet = {
           singleKind="line"
           pointLabels={['A', 'B']}
           lineName="e"
-          ariaLabel="Mindkét végén nyíllal rajzolt vonal két ponttal"
+          ariaLabel="Mindkét irányban végpont nélkül folytatódó vonal két ponttal"
           maxWidth={340}
         />
       ),

@@ -58,7 +58,7 @@ b) Hogyan lehet még elnevezni az ábra betűivel, és megmérhető-e a hossza v
     figure: <LineRaySegmentFigure mode="single" singleKind="ray" pointLabels={['K', 'M']} maxWidth={360} />,
     steps: [
       {
-        text: `**a)** Figyeljük meg a két végét: a bal oldalon egy jól látható **kezdőpont ($K$)** áll, a jobb oldalon viszont **nyíl** mutatja, hogy a vonal a végtelenbe folytatódik ($M$ ponton áthaladva).`,
+        text: `**a)** Figyeljük meg a két végét: a bal oldalon egy jól látható **kezdőpont ($K$)** áll, a jobb oldalon viszont végpont nélkül, a végtelenbe folytatódik a vonal ($M$ ponton áthaladva).`,
       },
       {
         text: `Ezért ez egy **félegyenes**.`,

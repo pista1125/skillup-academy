@@ -1,4 +1,3 @@
-import { useId } from 'react';
 
 /** 7.2 Szögek és szögpárok – altéma-specifikus egyedi SVG-ábrák. */
 
@@ -169,8 +168,6 @@ export function AngleTypesFigure({
   ariaText?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const arrowId = `atf-arr-${uid}`;
 
   if (mode === 'basic') {
     const W = 510;
@@ -182,11 +179,6 @@ export function AngleTypesFigure({
     ];
     return (
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaText ?? 'Hegyesszög, derékszög és tompaszög összehasonlítása'} style={{ maxWidth }}>
-        <defs>
-          <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-            <path d="M 0 1 L 8 5 L 0 9 z" fill={SLATE} />
-          </marker>
-        </defs>
         <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
         {cards.map((c, idx) => {
           const rayLen = 64;
@@ -204,8 +196,8 @@ export function AngleTypesFigure({
                   <RightAngleMark vx={c.cx} vy={c.cy} ux={ux} uy={uy} wx={wx} wy={wy} r={22} color={c.color} />
                 </g>
               )}
-              <line x1={c.cx} y1={c.cy} x2={c.cx + rayLen} y2={c.cy} stroke={SLATE} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} />
-              <line x1={c.cx} y1={c.cy} x2={ex} y2={ey} stroke={SLATE} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} />
+              <line x1={c.cx} y1={c.cy} x2={c.cx + rayLen} y2={c.cy} stroke={SLATE} strokeWidth={2.2} />
+              <line x1={c.cx} y1={c.cy} x2={ex} y2={ey} stroke={SLATE} strokeWidth={2.2} />
               <circle cx={c.cx} cy={c.cy} r={3.5} fill={c.color} />
               <text x={89 + idx * 166} y={32} textAnchor="middle" fontSize={13} fontWeight={800} fill={c.color}>
                 {c.title}
@@ -233,11 +225,6 @@ export function AngleTypesFigure({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaText ?? 'A szögek hat fajtája: hegyesszög, derékszög, tompaszög, egyenesszög, homorúszög, teljesszög'} style={{ maxWidth }}>
-      <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-          <path d="M 0 1 L 8 5 L 0 9 z" fill={SLATE} />
-        </marker>
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
       {items.map((it, idx) => {
         const rayLen = it.kind === 'straight' ? 50 : it.kind === 'reflex' ? 40 : 54;
@@ -253,9 +240,9 @@ export function AngleTypesFigure({
             ) : (
               <AngleSector cx={it.cx} cy={it.cy} r={it.kind === 'full' ? 20 : 21} startDeg={0} endDeg={it.deg} color={it.color} />
             )}
-            <line x1={it.cx} y1={it.cy} x2={it.cx + rayLen} y2={it.cy} stroke={SLATE} strokeWidth={2} markerEnd={`url(#${arrowId})`} />
+            <line x1={it.cx} y1={it.cy} x2={it.cx + rayLen} y2={it.cy} stroke={SLATE} strokeWidth={2} />
             {it.kind !== 'full' && (
-              <line x1={it.cx} y1={it.cy} x2={ex} y2={ey} stroke={SLATE} strokeWidth={2} markerEnd={`url(#${arrowId})`} />
+              <line x1={it.cx} y1={it.cy} x2={ex} y2={ey} stroke={SLATE} strokeWidth={2} />
             )}
             <circle cx={it.cx} cy={it.cy} r={3.2} fill={it.color} />
             <text x={it.x + 79} y={it.y + 20} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={it.color}>
@@ -302,8 +289,6 @@ export function SingleAngleFigure({
   ariaText?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const arrowId = `saf-arr-${uid}`;
   const W = secondAngle ? 420 : 280;
   const H = 180;
   const cx = secondAngle ? 105 : 130;
@@ -339,8 +324,8 @@ export function SingleAngleFigure({
         ) : (
           <AngleSector cx={vx} cy={vy} r={28} startDeg={d1} endDeg={d2} color={col} label={lbl} labelR={44} />
         )}
-        <line x1={vx} y1={vy} x2={x1} y2={y1} stroke={SLATE} strokeWidth={2.3} markerEnd={`url(#${arrowId})`} />
-        <line x1={vx} y1={vy} x2={x2} y2={y2} stroke={SLATE} strokeWidth={2.3} markerEnd={`url(#${arrowId})`} />
+        <line x1={vx} y1={vy} x2={x1} y2={y1} stroke={SLATE} strokeWidth={2.3} />
+        <line x1={vx} y1={vy} x2={x2} y2={y2} stroke={SLATE} strokeWidth={2.3} />
         <circle cx={vx} cy={vy} r={3.8} fill={col} />
         {vLbl && (
           <text x={vx - 12} y={vy + 16} fontSize={12.5} fontWeight={800} fill={SLATE}>
@@ -353,11 +338,6 @@ export function SingleAngleFigure({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaText ?? 'Szög ábrázolása'} style={{ maxWidth }}>
-      <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-          <path d="M 0 1 L 8 5 L 0 9 z" fill={SLATE} />
-        </marker>
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
       {drawSingle(cx, cy, ray1Deg, ray2Deg, armLength, color, arcLabel, isRightAngle, showCornerHelper, vertexLabel)}
       {secondAngle &&
@@ -499,8 +479,6 @@ export function ProtractorFigure({
   ariaText?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const arrowId = `prf-arr-${uid}`;
   const W = 380;
   const H = 220;
   const cx = 190;
@@ -513,11 +491,6 @@ export function ProtractorFigure({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaText ?? 'Szögmérőn ábrázolt szög leolvasása'} style={{ maxWidth }}>
-      <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-          <path d="M 0 1 L 8 5 L 0 9 z" fill={ROSE} />
-        </marker>
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
 
       {/* Szögmérő félkör */}
@@ -579,8 +552,8 @@ export function ProtractorFigure({
         label={shownLabel}
         labelR={58}
       />
-      <line x1={cx} y1={cy} x2={x1} y2={y1} stroke={ROSE} strokeWidth={2.4} markerEnd={`url(#${arrowId})`} />
-      <line x1={cx} y1={cy} x2={x2} y2={y2} stroke={ROSE} strokeWidth={2.4} markerEnd={`url(#${arrowId})`} />
+      <line x1={cx} y1={cy} x2={x1} y2={y1} stroke={ROSE} strokeWidth={2.4} />
+      <line x1={cx} y1={cy} x2={x2} y2={y2} stroke={ROSE} strokeWidth={2.4} />
       <circle cx={cx} cy={cy} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1.3} />
     </svg>
   );

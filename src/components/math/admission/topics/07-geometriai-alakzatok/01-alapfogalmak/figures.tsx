@@ -1,4 +1,3 @@
-import { useId } from 'react';
 
 /** 7.1 Alapfogalmak: pont, egyenes, szakasz, párhuzamos és merőleges – egyedi SVG-ábrák. */
 
@@ -98,10 +97,6 @@ export function LineRaySegmentFigure({
   ariaLabel?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const arrowSlate = `arr-sl-${uid}`;
-  const arrowIndigo = `arr-in-${uid}`;
-  const arrowPurple = `arr-pu-${uid}`;
 
   if (mode === 'single') {
     const W = 380;
@@ -115,11 +110,6 @@ export function LineRaySegmentFigure({
         role="img"
         aria-label={ariaLabel ?? 'Geometriai alakzat ábrája'}
       >
-        <defs>
-          <marker id={arrowIndigo} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={INDIGO} />
-          </marker>
-        </defs>
         <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
 
         {singleKind === 'point' && (
@@ -140,8 +130,6 @@ export function LineRaySegmentFigure({
               y2={64}
               stroke={INDIGO}
               strokeWidth={2.5}
-              markerStart={`url(#${arrowIndigo})`}
-              markerEnd={`url(#${arrowIndigo})`}
             />
             <circle cx={125} cy={64} r={3.6} fill={SLATE} />
             <text x={125} y={48} textAnchor="middle" fontSize={14} fontWeight={700} fill={SLATE}>
@@ -166,7 +154,6 @@ export function LineRaySegmentFigure({
               y2={64}
               stroke={INDIGO}
               strokeWidth={2.5}
-              markerEnd={`url(#${arrowIndigo})`}
             />
             <circle cx={76} cy={64} r={4.4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
             <text x={76} y={46} textAnchor="middle" fontSize={14} fontWeight={700} fill={SLATE}>
@@ -206,17 +193,6 @@ export function LineRaySegmentFigure({
       role="img"
       aria-label={ariaLabel ?? 'Pont, egyenes, félegyenes és szakasz összehasonlítása'}
     >
-      <defs>
-        <marker id={arrowSlate} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={SLATE} />
-        </marker>
-        <marker id={arrowIndigo} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={INDIGO} />
-        </marker>
-        <marker id={arrowPurple} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={PURPLE} />
-        </marker>
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
 
       {showTitle && (
@@ -253,8 +229,6 @@ export function LineRaySegmentFigure({
           y2={2}
           stroke={INDIGO}
           strokeWidth={2.4}
-          markerStart={`url(#${arrowIndigo})`}
-          markerEnd={`url(#${arrowIndigo})`}
         />
         <text x={278} y={-8} fontSize={13} fontWeight={700} fontStyle="italic" fill={INDIGO}>
           e
@@ -278,7 +252,6 @@ export function LineRaySegmentFigure({
           y2={2}
           stroke={PURPLE}
           strokeWidth={2.4}
-          markerEnd={`url(#${arrowPurple})`}
         />
         <circle cx={142} cy={2} r={4.2} fill={PURPLE} stroke="#ffffff" strokeWidth={1} />
         <text x={142} y={-10} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
@@ -380,7 +353,6 @@ export function ParallelPerpendicularGridFigure({
   ariaLabel?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
   const u = 32;
   const padL = 26;
   const padR = 26;
@@ -429,22 +401,6 @@ export function ParallelPerpendicularGridFigure({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
-      <defs>
-        {(['slate', 'indigo', 'purple', 'emerald', 'rose', 'amber'] as FigureTone[]).map((tone) => (
-          <marker
-            key={tone}
-            id={`garr-${tone}-${uid}`}
-            viewBox="0 0 10 10"
-            refX="7"
-            refY="5"
-            markerWidth="5"
-            markerHeight="5"
-            orient="auto-start-reverse"
-          >
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={TONE_COLOR[tone]} />
-          </marker>
-        ))}
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
 
       {titleLines.map((line, i) => (
@@ -465,7 +421,6 @@ export function ParallelPerpendicularGridFigure({
       {defaultLines.map((ln, idx) => {
         const tone = ln.tone ?? 'indigo';
         const color = TONE_COLOR[tone];
-        const marker = ln.arrows ? `url(#garr-${tone}-${uid})` : undefined;
         const lx =
           ln.labelPos === 'start'
             ? X(ln.x1)
@@ -490,8 +445,6 @@ export function ParallelPerpendicularGridFigure({
               strokeWidth={2.4}
               strokeDasharray={ln.dashed ? '6 4' : undefined}
               strokeLinecap={ln.endpoints ? 'round' : undefined}
-              markerStart={ln.arrows ? marker : undefined}
-              markerEnd={ln.arrows ? marker : undefined}
             />
             {ln.endpoints && (
               <>
@@ -579,8 +532,6 @@ export function DistancePointLineFigure({
   ariaLabel?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const arrowId = `dpl-arr-${uid}`;
   const W = 420;
   const H = showLengths ? 236 : 206;
 
@@ -593,11 +544,6 @@ export function DistancePointLineFigure({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
-      <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={SLATE} />
-        </marker>
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
 
       <text x={20} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
@@ -612,8 +558,6 @@ export function DistancePointLineFigure({
         y2={ly}
         stroke={SLATE}
         strokeWidth={2.2}
-        markerStart={`url(#${arrowId})`}
-        markerEnd={`url(#${arrowId})`}
       />
       <text x={372} y={ly - 10} fontSize={13.5} fontWeight={700} fontStyle="italic" fill={SLATE}>
         e
@@ -700,8 +644,6 @@ export function ParallelDistanceFigure({
   ariaLabel?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const arrowId = `pd-arr-${uid}`;
   const W = 440;
   const H = hideFooter ? 178 : 216;
   const yTop = 58;
@@ -709,11 +651,6 @@ export function ParallelDistanceFigure({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
-      <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={INDIGO} />
-        </marker>
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
 
       <text x={20} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
@@ -728,8 +665,6 @@ export function ParallelDistanceFigure({
         y2={yTop}
         stroke={INDIGO}
         strokeWidth={2.4}
-        markerStart={`url(#${arrowId})`}
-        markerEnd={`url(#${arrowId})`}
       />
       <text x={392} y={yTop - 10} fontSize={13.5} fontWeight={700} fontStyle="italic" fill={INDIGO}>
         e
@@ -742,8 +677,6 @@ export function ParallelDistanceFigure({
         y2={yBot}
         stroke={INDIGO}
         strokeWidth={2.4}
-        markerStart={`url(#${arrowId})`}
-        markerEnd={`url(#${arrowId})`}
       />
       <text x={392} y={yBot + 18} fontSize={13.5} fontWeight={700} fontStyle="italic" fill={INDIGO}>
         f
@@ -829,9 +762,6 @@ export function LocusBandsFigure({
   ariaLabel?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const arrowSlate = `lb-sl-${uid}`;
-  const arrowPurple = `lb-pu-${uid}`;
   const W = 440;
   const H = 234;
 
@@ -898,14 +828,6 @@ export function LocusBandsFigure({
         role="img"
         aria-label={ariaLabel ?? 'Két ponthalmaz metszéspontjai: egyenestől adott távolságra és ponttól adott távolságra'}
       >
-        <defs>
-          <marker id={arrowSlate} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={SLATE} />
-          </marker>
-          <marker id={arrowPurple} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={PURPLE} />
-          </marker>
-        </defs>
         <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
         <text x={20} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
           Két feltétel együttes teljesülése (metszéspontok)
@@ -919,8 +841,6 @@ export function LocusBandsFigure({
           y2={midY}
           stroke={SLATE}
           strokeWidth={2}
-          markerStart={`url(#${arrowSlate})`}
-          markerEnd={`url(#${arrowSlate})`}
         />
         <text x={390} y={midY - 8} fontSize={13} fontWeight={700} fontStyle="italic" fill={SLATE}>
           e
@@ -935,8 +855,6 @@ export function LocusBandsFigure({
           stroke={PURPLE}
           strokeWidth={2}
           strokeDasharray="6 4"
-          markerStart={`url(#${arrowPurple})`}
-          markerEnd={`url(#${arrowPurple})`}
         />
         <text x={390} y={midY - d - 8} fontSize={12.5} fontWeight={700} fontStyle="italic" fill={PURPLE}>
           f₁
@@ -950,8 +868,6 @@ export function LocusBandsFigure({
           stroke={PURPLE}
           strokeWidth={2}
           strokeDasharray="6 4"
-          markerStart={`url(#${arrowPurple})`}
-          markerEnd={`url(#${arrowPurple})`}
         />
         <text x={390} y={midY + d + 16} fontSize={12.5} fontWeight={700} fontStyle="italic" fill={PURPLE}>
           f₂
@@ -1021,11 +937,6 @@ export function LocusBandsFigure({
         role="img"
         aria-label={ariaLabel ?? 'Az e egyenes és tőle adott távolságra megjelölt kérdőjel'}
       >
-        <defs>
-          <marker id={arrowSlate} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={SLATE} />
-          </marker>
-        </defs>
         <rect x={0} y={0} width={W} height={196} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
         <text x={20} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
           Az e egyenestől {dLabel} távolságra lévő pontok (?)
@@ -1039,8 +950,6 @@ export function LocusBandsFigure({
           y2={midY}
           stroke={SLATE}
           strokeWidth={2.2}
-          markerStart={`url(#${arrowSlate})`}
-          markerEnd={`url(#${arrowSlate})`}
         />
         <text x={388} y={midY - 8} fontSize={13.5} fontWeight={700} fontStyle="italic" fill={SLATE}>
           e
@@ -1068,14 +977,6 @@ export function LocusBandsFigure({
       role="img"
       aria-label={ariaLabel ?? 'Adott egyenestől adott távolságra lévő pontok halmaza: két párhuzamos egyenes'}
     >
-      <defs>
-        <marker id={arrowSlate} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={SLATE} />
-        </marker>
-        <marker id={arrowPurple} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={PURPLE} />
-        </marker>
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
       <text x={20} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
         Ponthalmaz: az e egyenestől {dLabel} távolságra lévő pontok
@@ -1089,8 +990,6 @@ export function LocusBandsFigure({
         y2={midY - d}
         stroke={PURPLE}
         strokeWidth={2.4}
-        markerStart={`url(#${arrowPurple})`}
-        markerEnd={`url(#${arrowPurple})`}
       />
       <text x={388} y={midY - d - 8} fontSize={13} fontWeight={700} fontStyle="italic" fill={PURPLE}>
         f₁
@@ -1104,8 +1003,6 @@ export function LocusBandsFigure({
         y2={midY}
         stroke={SLATE}
         strokeWidth={2.2}
-        markerStart={`url(#${arrowSlate})`}
-        markerEnd={`url(#${arrowSlate})`}
       />
       <text x={388} y={midY - 8} fontSize={13.5} fontWeight={700} fontStyle="italic" fill={SLATE}>
         e
@@ -1118,8 +1015,6 @@ export function LocusBandsFigure({
         y2={midY + d}
         stroke={PURPLE}
         strokeWidth={2.4}
-        markerStart={`url(#${arrowPurple})`}
-        markerEnd={`url(#${arrowPurple})`}
       />
       <text x={388} y={midY + d + 18} fontSize={13} fontWeight={700} fontStyle="italic" fill={PURPLE}>
         f₂
@@ -1176,8 +1071,6 @@ export function CollinearPointsFigure({
   ariaLabel?: string;
   maxWidth?: number;
 }) {
-  const uid = useId().replace(/:/g, '');
-  const arrowId = `col-arr-${uid}`;
   const W = 420;
   const H = title ? 132 : 108;
   const y = title ? 80 : 60;
@@ -1187,11 +1080,6 @@ export function CollinearPointsFigure({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
-      <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={INDIGO} />
-        </marker>
-      </defs>
       <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
       {title && (
         <text x={20} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
@@ -1205,8 +1093,6 @@ export function CollinearPointsFigure({
         y2={y}
         stroke={INDIGO}
         strokeWidth={2.4}
-        markerStart={`url(#${arrowId})`}
-        markerEnd={`url(#${arrowId})`}
       />
       <text x={378} y={y - 11} fontSize={13.5} fontWeight={700} fontStyle="italic" fill={INDIGO}>
         {lineName}
