@@ -7,16 +7,18 @@ síkidomok felismerése és tulajdonságai négyzethálón.
 
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
-| 7.1 | `01-alapfogalmak/` | Alapfogalmak: pont, egyenes, szakasz, párhuzamos és merőleges | ✓ | ✓ | ✓ | `a-geo-alapfogalmak` | hamarosan |
-| 7.2 | `02-szogek/` | Szögek és szögpárok | ✓ | ✓ | ✓ | `a-geo-szogek` | hamarosan |
-| 7.3 | `03-haromszogek/` | Háromszögek: fajták, belső és külső szögek | ✓ | ✓ | ✓ | `a-geo-haromszogek` | hamarosan |
-| 7.4 | `04-negyszogek-sokszogek/` | Négyszögek és sokszögek | ✓ | ✓ | ✓ | `a-geo-sikidomok` | hamarosan |
-| 7.5 | `05-kor/` | A kör és részei, Thalész-tétel | – | ✓ | ✓ | `a-geo-kor` | hamarosan |
-| 7.6 | `06-szogszamitas/` | Szögszámítás összetett ábrákon | – | – | ✓ | `a-geo-szogszamitas` | hamarosan |
-| 7.7 | `07-pitagorasz/` | Pitagorasz-tétel | – | – | ✓ | `a-geo-pitagorasz` | hamarosan |
+| 7.1 | `01-alapfogalmak/` | Alapfogalmak: pont, egyenes, szakasz, párhuzamos és merőleges | ✓ | ✓ | ✓ | `a-geo-alapfogalmak` | kész |
+| 7.2 | `02-szogek/` | Szögek és szögpárok | ✓ | ✓ | ✓ | `a-geo-szogek` | kész |
+| 7.3 | `03-haromszogek/` | Háromszögek: fajták, belső és külső szögek | ✓ | ✓ | ✓ | `a-geo-haromszogek` | kész |
+| 7.4 | `04-negyszogek-sokszogek/` | Négyszögek és sokszögek | ✓ | ✓ | ✓ | `a-geo-sikidomok` | kész |
+| 7.5 | `05-kor/` | A kör és részei, Thalész-tétel | – | ✓ | ✓ | `a-geo-kor` | kész |
+| 7.6 | `06-szogszamitas/` | Szögszámítás összetett ábrákon | – | – | ✓ | `a-geo-szogszamitas` | kész |
+| 7.7 | `07-pitagorasz/` | Pitagorasz-tétel | – | – | ✓ | `a-geo-pitagorasz` | kész |
 
-A „hamarosan” altémák a menüben „Hamarosan” címkével látszanak (`comingSoonSubtopic`), a tartalom helyén előzetes kártya áll.
-A régi, kezdetleges markdown-lecke 2026-12-03-án törölve; a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+Mind a 7 altéma (7.1–7.7) elkészült és aktív; a régi, kezdetleges markdown-lecke 2026-12-03-án törölve, a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+
+Az altéma-mappák felépítése megegyezik az 1–6. témakörével (`index.ts`, `theory.tsx`, `examples.tsx`, `figures.tsx`,
+`quiz/negyedik|hatodik|nyolcadik.tsx`).
 
 ## Határok
 

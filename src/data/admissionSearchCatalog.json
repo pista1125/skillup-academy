@@ -504,7 +504,7 @@
     "id": "a-geo-alapfogalmak",
     "number": "7.1",
     "title": "Alapfogalmak: pont, egyenes, szakasz, párhuzamos és merőleges",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -515,7 +515,7 @@
     "id": "a-geo-szogek",
     "number": "7.2",
     "title": "Szögek és szögpárok",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -526,7 +526,7 @@
     "id": "a-geo-haromszogek",
     "number": "7.3",
     "title": "Háromszögek: fajták, belső és külső szögek",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -537,7 +537,7 @@
     "id": "a-geo-sikidomok",
     "number": "7.4",
     "title": "Négyszögek és sokszögek",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -548,7 +548,7 @@
     "id": "a-geo-kor",
     "number": "7.5",
     "title": "A kör és részei, Thalész-tétel",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -558,7 +558,7 @@
     "id": "a-geo-szogszamitas",
     "number": "7.6",
     "title": "Szögszámítás összetett ábrákon",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -567,7 +567,7 @@
     "id": "a-geo-pitagorasz",
     "number": "7.7",
     "title": "Pitagorasz-tétel",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
