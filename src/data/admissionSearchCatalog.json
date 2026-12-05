@@ -447,8 +447,9 @@
     "id": "a-fug-negyzetalo",
     "number": "6.1",
     "title": "Tájékozódás négyzethálón, helymeghatározás",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
+     "8. osztályosoknak",
      "6. osztályosoknak",
      "4. osztályosoknak"
     ]
@@ -457,7 +458,7 @@
     "id": "a-fug-derékszogust",
     "number": "6.2",
     "title": "A derékszögű koordináta-rendszer, pontok ábrázolása",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -467,7 +468,7 @@
     "id": "a-fug-alakzatok",
     "number": "6.3",
     "title": "Alakzatok a koordináta-rendszerben",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -477,7 +478,7 @@
     "id": "a-fug-grafikonok",
     "number": "6.4",
     "title": "Hozzárendelések, táblázatok, grafikonok",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -487,7 +488,7 @@
     "id": "a-fug-linearis",
     "number": "6.5",
     "title": "Lineáris függvények",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
