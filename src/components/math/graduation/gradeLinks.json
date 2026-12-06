@@ -1,0 +1,1593 @@
+{
+ "e-halmazmuveletek": [
+  {
+   "grade": 9,
+   "topicId": "g9-kombinatorika-halmazok",
+   "topicTitle": "Kombinatorika, halmazok",
+   "sectionId": "g9-sec-halmazok",
+   "title": "Halmazok"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-kombinatorika-halmazok",
+   "topicTitle": "Kombinatorika, halmazok",
+   "sectionId": "g9-sec-halmaz-muveletek",
+   "title": "Halmazok uniója, metszete, különbsége"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-kombinatorika-halmazok",
+   "topicTitle": "Kombinatorika, halmazok",
+   "sectionId": "g9-sec-szitaformula",
+   "title": "A szitaformula"
+  }
+ ],
+ "e-szamhalmazok-intervallumok": [
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-muveletek-szamhalmazokban",
+   "title": "Műveletek számhalmazokban"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-kombinatorika-halmazok",
+   "topicTitle": "Kombinatorika, halmazok",
+   "sectionId": "g9-sec-intervallumok",
+   "title": "Intervallumok"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-szamhalmazok",
+   "title": "Számhalmazok"
+  }
+ ],
+ "e-logika": [
+  {
+   "grade": 10,
+   "topicId": "g10-logika",
+   "topicTitle": "Logika",
+   "sectionId": "g10-sec-igaz-vagy-hamis",
+   "title": "Igaz vagy hamis"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-logika",
+   "topicTitle": "Logika",
+   "sectionId": "g10-sec-allitas-es-tagadasa",
+   "title": "Állítás és tagadása"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-logika",
+   "topicTitle": "Logika",
+   "sectionId": "g10-sec-vagy-muvelet-es-muvelet",
+   "title": "VAGY művelet, ÉS művelet"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-logika",
+   "topicTitle": "Logika",
+   "sectionId": "g10-sec-igaz-vagy-hamis-tablazatba",
+   "title": "Igaz vagy hamis? Foglaljuk táblázatba!"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-logika",
+   "topicTitle": "Logika",
+   "sectionId": "g10-sec-allitas-es-megforditasa",
+   "title": "Állítás és megfordítása"
+  }
+ ],
+ "e-bizonyitas": [
+  {
+   "grade": 10,
+   "topicId": "g10-logika",
+   "topicTitle": "Logika",
+   "sectionId": "g10-sec-allitas-es-megforditasa",
+   "title": "Állítás és megfordítása"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-oszthatosag-es-logika",
+   "title": "Oszthatóság és logika"
+  }
+ ],
+ "e-osszeszamlalas": [
+  {
+   "grade": 9,
+   "topicId": "g9-kombinatorika-halmazok",
+   "topicTitle": "Kombinatorika, halmazok",
+   "sectionId": "g9-sec-hanyfelekeppen",
+   "title": "Hányféleképpen lehet?"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-kombinatorika-halmazok",
+   "topicTitle": "Kombinatorika, halmazok",
+   "sectionId": "g9-sec-szamzarak",
+   "title": "Számzárak"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-kombinatorika-halmazok",
+   "topicTitle": "Kombinatorika, halmazok",
+   "sectionId": "g9-sec-osszeszamlalas",
+   "title": "Folytatjuk az összeszámlálást"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-kombinatorika-grafok",
+   "topicTitle": "Kombinatorika, gráfok",
+   "sectionId": "g11-sec-comb-esetszetvalasztas",
+   "title": "Esetszétválasztás"
+  }
+ ],
+ "e-permutacio-variacio": [
+  {
+   "grade": 11,
+   "topicId": "g11-kombinatorika-grafok",
+   "topicTitle": "Kombinatorika, gráfok",
+   "sectionId": "g11-sec-comb-jelszavak",
+   "title": "Jelszavak"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-kombinatorika-grafok",
+   "topicTitle": "Kombinatorika, gráfok",
+   "sectionId": "g11-sec-comb-sorba-rendezes",
+   "title": "Sorba rendezés"
+  }
+ ],
+ "e-kombinacio": [
+  {
+   "grade": 11,
+   "topicId": "g11-kombinatorika-grafok",
+   "topicTitle": "Kombinatorika, gráfok",
+   "sectionId": "g11-sec-comb-nem-szamit-sorrend",
+   "title": "Amikor nem számít a kiválasztás sorrendje"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-kombinatorika-grafok",
+   "topicTitle": "Kombinatorika, gráfok",
+   "sectionId": "g11-sec-comb-binomialis-egyutthatok",
+   "title": "Binomiális együtthatók"
+  }
+ ],
+ "e-grafok": [
+  {
+   "grade": 9,
+   "topicId": "g9-kombinatorika-halmazok",
+   "topicTitle": "Kombinatorika, halmazok",
+   "sectionId": "g9-sec-grafok",
+   "title": "Gráfok"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-kombinatorika-grafok",
+   "topicTitle": "Kombinatorika, gráfok",
+   "sectionId": "g11-sec-comb-grafok-jellemzoi",
+   "title": "Gráfok jellemzői"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-kombinatorika-grafok",
+   "topicTitle": "Kombinatorika, gráfok",
+   "sectionId": "g11-sec-comb-kombinatorika-es-grafok",
+   "title": "Kombinatorika és gráfok"
+  }
+ ],
+ "e-graf-bizonyitasok": [
+  {
+   "grade": 11,
+   "topicId": "g11-kombinatorika-grafok",
+   "topicTitle": "Kombinatorika, gráfok",
+   "sectionId": "g11-sec-comb-grafok-jellemzoi",
+   "title": "Gráfok jellemzői"
+  }
+ ],
+ "e-oszthatosag": [
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-oszto-tobbszoros",
+   "title": "Osztó, többszörös"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-lnko-lkkt",
+   "title": "Legnagyobb közös osztó, legkisebb közös többszörös"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-oszthatosagi-szabalyok",
+   "title": "Oszthatósági szabályok, osztási maradékok"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-oszthatosagi-feladatok",
+   "title": "Oszthatósági feladatok"
+  }
+ ],
+ "e-szamrendszerek": [
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-szamrendszerek-1",
+   "title": "Számrendszerek I."
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-szamrendszerek-2",
+   "title": "Számrendszerek II."
+  }
+ ],
+ "e-valos-szamok": [
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-szamolas-tortekkel",
+   "title": "Számolás törtekkel"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-racionalis-irracionalis",
+   "title": "Racionális és irracionális számok"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-szamelmelet",
+   "topicTitle": "Számelmélet",
+   "sectionId": "g11-sec-num-racionalis-irracionalis",
+   "title": "Racionális számok, irracionális számok"
+  }
+ ],
+ "e-normalalak-kerekites": [
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-szamok-normalalakja",
+   "title": "Számok normálalakja"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-szamolas-normalalakkal",
+   "title": "Számolás normálalakkal"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hatvanyozas-negyzetgyok",
+   "topicTitle": "Hatványozás és négyzetgyök",
+   "sectionId": "g10-sec-szamok-normalalakja",
+   "title": "Számok normálalakja"
+  }
+ ],
+ "e-hatvanyozas": [
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-hatvanyozas",
+   "title": "Hatványozás"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hatvanyozas-negyzetgyok",
+   "topicTitle": "Hatványozás és négyzetgyök",
+   "sectionId": "g10-sec-hatvanyozas-ismetles",
+   "title": "A hatványozás (ismétlés)"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hatvanyozas-negyzetgyok",
+   "topicTitle": "Hatványozás és négyzetgyök",
+   "sectionId": "g10-sec-egesz-kitevoju-hatvanyok",
+   "title": "Egész kitevőjű hatványok"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-racionalis-szamok-1",
+   "title": "Racionális számok a kitevőben I."
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-racionalis-szamok-2",
+   "title": "Racionális számok a kitevőben II."
+  }
+ ],
+ "e-gyokok": [
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-negyzetgyok",
+   "title": "A négyzetgyök"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hatvanyozas-negyzetgyok",
+   "topicTitle": "Hatványozás és négyzetgyök",
+   "sectionId": "g10-sec-gyokvonas-azonossagai",
+   "title": "A gyökvonás azonosságai"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hatvanyozas-negyzetgyok",
+   "topicTitle": "Hatványozás és négyzetgyök",
+   "sectionId": "g10-sec-negyzetgyokos-feladatok",
+   "title": "Négyzetgyökös feladatok"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-szamok-n-edik-gyoke",
+   "title": "Számok n-edik gyöke"
+  }
+ ],
+ "e-logaritmus": [
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-logaritmus-fogalma",
+   "title": "A logaritmus fogalma"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-tizes-alapu-logaritmus",
+   "title": "A tízes alapú logaritmus használata"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-hatvany-gyok-logaritmus",
+   "title": "Hatvány, gyök, logaritmus"
+  }
+ ],
+ "e-betukifejezesek": [
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-betuk-szerepe",
+   "title": "A betűk szerepe a számolásban"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-algebrai-szamolas",
+   "title": "Számolás az algebrában"
+  }
+ ],
+ "e-nevezetes-azonossagok": [
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-nevezetes-szorzatok",
+   "title": "Nevezetes szorzatok"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-szorzatta-alakitas",
+   "title": "Szorzattá alakítás"
+  }
+ ],
+ "e-algebrai-tortek": [
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-szorzatta-alakitas",
+   "title": "Szorzattá alakítás"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-alaphalmaz-megoldashalmaz",
+   "title": "Alaphalmaz, értelmezési tartomány, megoldáshalmaz"
+  }
+ ],
+ "e-elsofoku-egyenletek": [
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-egyenletek-alap",
+   "title": "Egyenletek"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-egyenletek-megoldasa",
+   "title": "Egyenletek megoldása"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-problemamegoldas-egyenletekkel",
+   "title": "Problémamegoldás egyenletekkel"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-egyenlotlensegek",
+   "title": "Egyenlőtlenségek"
+  }
+ ],
+ "e-egyenletrendszerek": [
+  {
+   "grade": 9,
+   "topicId": "g9-egyenletek-azonossagok",
+   "topicTitle": "Egyenletek és azonosságok",
+   "sectionId": "g9-sec-ketismeretlenes-egyenletrendszer",
+   "title": "Elsőfokú kétismeretlenes egyenletrendszer"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egyenletrendszerek",
+   "topicTitle": "Egyenletrendszerek",
+   "sectionId": "g10-sec-egyenletrendszerek-grafikus",
+   "title": "Egyenletrendszerek grafikus megoldása"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egyenletrendszerek",
+   "topicTitle": "Egyenletrendszerek",
+   "sectionId": "g10-sec-egyenletrendszerek-algebrai",
+   "title": "Egyenletrendszerek megoldása algebrai módszerekkel"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egyenletrendszerek",
+   "topicTitle": "Egyenletrendszerek",
+   "sectionId": "g10-sec-egyenletrendszerek-osszetett",
+   "title": "Egyenletrendszerek"
+  }
+ ],
+ "e-masodfoku-egyenlet": [
+  {
+   "grade": 10,
+   "topicId": "g10-masodfoku-egyenletek",
+   "topicTitle": "Másodfokú egyenletek",
+   "sectionId": "g10-sec-quad-teljes-negyzet",
+   "title": "Teljes négyzetté kiegészítés"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-masodfoku-egyenletek",
+   "topicTitle": "Másodfokú egyenletek",
+   "sectionId": "g10-sec-quad-megoldokeplet",
+   "title": "A másodfokú egyenlet megoldóképlete"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-masodfoku-egyenletek",
+   "topicTitle": "Másodfokú egyenletek",
+   "sectionId": "g10-sec-quad-diszkriminans",
+   "title": "Diszkrimináns"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-masodfoku-egyenletek",
+   "topicTitle": "Másodfokú egyenletek",
+   "sectionId": "g10-sec-quad-szoveges-alap",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egyenletek-egyenlotlensegek",
+   "topicTitle": "Egyenletek és egyenlőtlenségek",
+   "sectionId": "g10-sec-eq-polinom-gyoktenyezos-alakja",
+   "title": "Polinom gyöktényezős alakja"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egyenletek-egyenlotlensegek",
+   "topicTitle": "Egyenletek és egyenlőtlenségek",
+   "sectionId": "g10-sec-eq-viete-formulak",
+   "title": "Ráadás – Viète-formulák!"
+  }
+ ],
+ "e-masodfoku-egyenlotlenseg": [
+  {
+   "grade": 10,
+   "topicId": "g10-egyenletek-egyenlotlensegek",
+   "topicTitle": "Egyenletek és egyenlőtlenségek",
+   "sectionId": "g10-sec-eq-masodfoku-egyenlotlensegek",
+   "title": "Másodfokú egyenlőtlenségek"
+  }
+ ],
+ "e-gyokos-abszolut-egyenletek": [
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-abszolut-egyenletek",
+   "title": "Abszolút értékes egyenletek"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egyenletek-egyenlotlensegek",
+   "topicTitle": "Egyenletek és egyenlőtlenségek",
+   "sectionId": "g10-sec-eq-gyokos-egyenletek",
+   "title": "Gyökös egyenletek"
+  }
+ ],
+ "e-exponencialis-egyenletek": [
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-folyamatok",
+   "title": "Exponenciális folyamatok"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-felezesi-ido",
+   "title": "Felezési idő"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-egyenlotlensegek",
+   "title": "Exponenciális egyenlőtlenségek"
+  }
+ ],
+ "e-logaritmusos-egyenletek": [
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-logaritmus-fogalma",
+   "title": "A logaritmus fogalma"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-hatvany-gyok-logaritmus",
+   "title": "Hatvány, gyök, logaritmus"
+  }
+ ],
+ "e-kozepertekek-parameter": [
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-szamtani-mertani-kozep",
+   "title": "Ráadás – Számtani közép, mértani közép"
+  }
+ ],
+ "e-aranyossag": [
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-aranyossag",
+   "title": "Arányosság"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-aranyos-osztas",
+   "title": "Arányos osztás"
+  }
+ ],
+ "e-szazalekszamitas": [
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-szazalekszamitas",
+   "title": "Százalékszámítás"
+  }
+ ],
+ "e-kamatos-kamat": [
+  {
+   "grade": 9,
+   "topicId": "g9-szamok-vilaga",
+   "topicTitle": "A számok világa",
+   "sectionId": "g9-sec-kamatos-kamat",
+   "title": "Kamatos kamat"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-penzugyi-szamitasok",
+   "title": "Pénzügyi számítások"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-folyamatok",
+   "title": "Exponenciális folyamatok"
+  }
+ ],
+ "e-hitel-megtakaritas": [
+  {
+   "grade": 10,
+   "topicId": "g10-masodfoku-egyenletek",
+   "topicTitle": "Másodfokú egyenletek",
+   "sectionId": "g10-sec-quad-szoveges-penzugy",
+   "title": "Pénzügyekkel kapcsolatos szöveges feladatok"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-penzugyek-1-tokebefektetesek",
+   "title": "Pénzügyi feladatok I. – tőkebefektetések"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-penzugyek-2-hitelek-es-kockazatok",
+   "title": "Pénzügyi feladatok II. – hitelek és kockázatok"
+  }
+ ],
+ "e-fuggveny-fogalma": [
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-fuggveny-fogalma",
+   "title": "A függvény fogalma"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-keszitsunk-grafikont",
+   "title": "Készítsünk grafikont!"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-fuggvenytranszformaciok",
+   "topicTitle": "Függvénytranszformációk",
+   "sectionId": "g10-sec-transz-konkret-problema",
+   "title": "Függvények egy-egy konkrét problémához"
+  }
+ ],
+ "e-alapfuggvenyek": [
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-aranyossagok-fuggvenye",
+   "title": "Az egyenes arányosság és a fordított arányosság függvénye"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-linearis-fuggvenyek",
+   "title": "Lineáris függvények"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-abszolut-fuggveny",
+   "title": "Abszolútérték-függvény"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-masodfoku-negyzetgyok",
+   "title": "Másodfokú függvény és a négyzetgyök-függvény"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-hatvany-gyok-logaritmus",
+   "topicTitle": "Hatvány, gyök, logaritmus",
+   "sectionId": "g11-sec-exp-fuggvenyek",
+   "title": "Exponenciális függvények"
+  }
+ ],
+ "e-fuggvenytranszformaciok": [
+  {
+   "grade": 10,
+   "topicId": "g10-fuggvenytranszformaciok",
+   "topicTitle": "Függvénytranszformációk",
+   "sectionId": "g10-sec-transz-fel-le-jobbra-balra",
+   "title": "„Fel”-, „le”, „jobbra”-, „balra”"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-fuggvenytranszformaciok",
+   "topicTitle": "Függvénytranszformációk",
+   "sectionId": "g10-sec-transz-sovanyabb-koverebb",
+   "title": "„Soványabb”, „kövérebb”"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-fuggvenytranszformaciok",
+   "topicTitle": "Függvénytranszformációk",
+   "sectionId": "g10-sec-transz-osszetett",
+   "title": "Összetett függvénytranszformációk"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-fuggvenytranszformaciok",
+   "topicTitle": "Függvénytranszformációk",
+   "sectionId": "g10-sec-transz-masodfoku-grafikonja",
+   "title": "Másodfokú függvények grafikonja"
+  }
+ ],
+ "e-fuggvenyjellemzes": [
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-fuggvenyek-jellemzese",
+   "title": "Függvények jellemzése"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-szelsoertekek",
+   "title": "Szélsőértékek"
+  }
+ ],
+ "e-sorozat-fogalma": [
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-szamsorozatok",
+   "title": "Számsorozatok"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-sorozatok-megadasa",
+   "title": "Sorozatok megadása"
+  }
+ ],
+ "e-szamtani-sorozat": [
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-szamtani-sorozatok",
+   "title": "Számtani sorozatok"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-szamtani-osszeg",
+   "title": "A számtani sorozat első n tagjának összege"
+  }
+ ],
+ "e-mertani-sorozat": [
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-mertani-sorozatok",
+   "title": "Mértani sorozatok"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-mertani-osszeg",
+   "title": "A mértani sorozat első n tagjának összege"
+  }
+ ],
+ "e-vegyes-sorozatok": [
+  {
+   "grade": 12,
+   "topicId": "g12-sorozatok",
+   "topicTitle": "Sorozatok",
+   "sectionId": "g12-sec-seq-vegyes-feladatok",
+   "title": "Vegyes feladatok"
+  }
+ ],
+ "e-geometriai-alapfogalmak": [
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-sik-geometria",
+   "title": "A sík geometriája"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-tavolsagok",
+   "title": "Távolságok"
+  }
+ ],
+ "e-haromszogek": [
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-altalanos-szimmetrikus-haromszogek",
+   "title": "Általános és szimmetrikus háromszögek"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-pitagorasz",
+   "title": "Pitagorasz tétele"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-kulonleges-derekszogu",
+   "title": "Különleges derékszögű háromszögek"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-nevezetes-vonalak-1",
+   "title": "A háromszög nevezetes vonalai és pontjai I."
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-nevezetes-vonalak-2",
+   "title": "A háromszög nevezetes vonalai és pontjai II."
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egybevagosag-kor",
+   "topicTitle": "Egybevágóság és kör",
+   "sectionId": "g10-sec-geo-haromszog-alapesetek",
+   "title": "Háromszögek egybevágóságának alapesetei"
+  }
+ ],
+ "e-negyszogek-sokszogek": [
+  {
+   "grade": 9,
+   "topicId": "g9-egybevagosag-negyszogek",
+   "topicTitle": "Egybevágóság, négyszögek",
+   "sectionId": "g9-sec-szimmetrikus-negyszogek",
+   "title": "Szimmetrikus négyszögek"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egybevagosag-kor",
+   "topicTitle": "Egybevágóság és kör",
+   "sectionId": "g10-sec-geo-sokszogek-es-korok",
+   "title": "Sokszögek és körök"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egybevagosag-kor",
+   "topicTitle": "Egybevágóság és kör",
+   "sectionId": "g10-sec-geo-gyakorlas-sokszogek",
+   "title": "Érintőtrapézok és szabályos sokszögek"
+  }
+ ],
+ "e-kor": [
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-a-kor",
+   "title": "A kör"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-thalesz",
+   "title": "Thalész tétele"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-thalesz-alkalmazas",
+   "title": "A Thalész-tétel alkalmazásai"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egybevagosag-kor",
+   "topicTitle": "Egybevágóság és kör",
+   "sectionId": "g10-sec-geo-kozepponti-szog-iv-cikk",
+   "title": "Középponti szög, körív, körcikk"
+  }
+ ],
+ "e-egybevagosag": [
+  {
+   "grade": 9,
+   "topicId": "g9-egybevagosag-negyszogek",
+   "topicTitle": "Egybevágóság, négyszögek",
+   "sectionId": "g9-sec-tengelyes-tukrozes",
+   "title": "Tengelyes tükrözés"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egybevagosag-negyszogek",
+   "topicTitle": "Egybevágóság, négyszögek",
+   "sectionId": "g9-sec-forgatas-kozeppontos-tukrozes",
+   "title": "Forgatás és középpontos tükrözés"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egybevagosag-negyszogek",
+   "topicTitle": "Egybevágóság, négyszögek",
+   "sectionId": "g9-sec-vektorok-eltolas",
+   "title": "Vektorok és az eltolás"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egybevagosag-negyszogek",
+   "topicTitle": "Egybevágóság, négyszögek",
+   "sectionId": "g9-sec-transzformaciok-gyakorlatban",
+   "title": "Egybevágósági transzformációk a gyakorlatban"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egybevagosag-kor",
+   "topicTitle": "Egybevágóság és kör",
+   "sectionId": "g10-sec-geo-egybevago-haromszogek",
+   "title": "Egybevágó háromszögek"
+  }
+ ],
+ "e-hasonlosag": [
+  {
+   "grade": 10,
+   "topicId": "g10-hasonlosag",
+   "topicTitle": "Hasonlóság",
+   "sectionId": "g10-sec-has-kozeppontos-hasonlosag",
+   "title": "Középpontos hasonlóság"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hasonlosag",
+   "topicTitle": "Hasonlóság",
+   "sectionId": "g10-sec-has-hasonlosag-alapjai",
+   "title": "Hasonlóság"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hasonlosag",
+   "topicTitle": "Hasonlóság",
+   "sectionId": "g10-sec-has-parhuzamos-szelok",
+   "title": "Ráadás – Párhuzamos szelők tétele"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hasonlosag",
+   "topicTitle": "Hasonlóság",
+   "sectionId": "g10-sec-has-haromszogek-hasonlosaga",
+   "title": "Háromszögek hasonlósága"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-hasonlosag",
+   "topicTitle": "Hasonlóság",
+   "sectionId": "g10-sec-has-magassag-befogotetel",
+   "title": "Ráadás – Magasságtétel, befogótétel"
+  }
+ ],
+ "e-kerulet-terulet": [
+  {
+   "grade": 9,
+   "topicId": "g9-bevezetes-geometriaba",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g9-sec-haromszog-kerulet-terulet",
+   "title": "Háromszögek kerülete és területe"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-egybevagosag-negyszogek",
+   "topicTitle": "Egybevágóság, négyszögek",
+   "sectionId": "g9-sec-negyszogek-terulete",
+   "title": "Nevezetes négyszögek területe"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egybevagosag-kor",
+   "topicTitle": "Egybevágóság és kör",
+   "sectionId": "g10-sec-geo-kor-kerulet-terulet",
+   "title": "A kör kerülete és területe"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-egybevagosag-kor",
+   "topicTitle": "Egybevágóság és kör",
+   "sectionId": "g10-sec-geo-gyakorlas-kor",
+   "title": "Körszámítások és összetett alakzatok"
+  }
+ ],
+ "e-derekszogu-haromszog": [
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-hegyesszog-tangense",
+   "title": "Hegyesszög tangense"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-szinusz-koszinusz",
+   "title": "Hegyesszög szinusza, koszinusza"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-tulajdonsagok",
+   "title": "A szögfüggvények tulajdonságai"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-hosszusagok-szogek",
+   "title": "Hosszúságok és szögek kiszámítása"
+  }
+ ],
+ "e-egysegkor": [
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-tompaszog-szinusz",
+   "title": "A tompaszög és a derékszög szinusza"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-tompaszog-koszinusz",
+   "title": "A tompaszög és a derékszög koszinusza"
+  }
+ ],
+ "e-szinusz-koszinusztetel": [
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-uj-teruletkeplet",
+   "title": "Új területképlet"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-szinusztetel",
+   "title": "A szinusztétel"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-koszinusztetel",
+   "title": "A koszinusztétel"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-trigonometria",
+   "topicTitle": "Trigonometria",
+   "sectionId": "g11-sec-trig-alkalmazasok",
+   "title": "Alkalmazások"
+  }
+ ],
+ "e-vektorok": [
+  {
+   "grade": 9,
+   "topicId": "g9-egybevagosag-negyszogek",
+   "topicTitle": "Egybevágóság, négyszögek",
+   "sectionId": "g9-sec-vektorok-eltolas",
+   "title": "Vektorok és az eltolás"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-vektorok-osszeadasa",
+   "title": "Vektorok összeadása"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-ket-vektor-kulonbsege",
+   "title": "Két vektor különbsége"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-vektorok-szamszorosa",
+   "title": "Vektorok számszorosa"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-vektorok-koordinatai",
+   "title": "Vektorok a koordináta-rendszerben"
+  }
+ ],
+ "e-pontok-tavolsag": [
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-tavolsag-kerulet-terulet",
+   "title": "Távolság, kerület, terület"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-felezopont",
+   "title": "Felezőpont"
+  }
+ ],
+ "e-egyenes-egyenlete": [
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-egyenesek-meredeksege",
+   "title": "Egyenesek meredeksége"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-az-egyenes-egyenlete",
+   "title": "Az egyenes egyenlete"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-meredekseg-iranytangens",
+   "title": "Meredekség, iránytangens"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-egyenesek-metszespontja",
+   "title": "Egyenesek metszéspontja"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-meroleges-parhuzamos",
+   "title": "Merőleges, párhuzamos egyenesek"
+  }
+ ],
+ "e-kor-egyenlete": [
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-a-kor-egyenlete",
+   "title": "A kör egyenlete"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-koordinatageometria",
+   "topicTitle": "Koordinátageometria",
+   "sectionId": "g11-sec-geo-korrel-kapcsolatos-feladatok",
+   "title": "Körrel kapcsolatos feladatok"
+  }
+ ],
+ "e-terelemek": [
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-terelemek-tavolsaga-ismetles",
+   "title": "Térelemek távolsága (ismétlés)"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-terelemek-hajlasszoge",
+   "title": "Térelemek hajlásszöge"
+  }
+ ],
+ "e-hasab-henger": [
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-a-hasab",
+   "title": "A hasáb"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-hasab-felszine-terfogata",
+   "title": "A hasáb felszíne és térfogata"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-a-henger",
+   "title": "A henger"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-henger-felszine-terfogata",
+   "title": "A henger felszíne és térfogata"
+  }
+ ],
+ "e-gula-kup": [
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-a-gula",
+   "title": "A gúla"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-gula-felszine-terfogata",
+   "title": "A gúla felszíne és térfogata"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-a-forgaskup",
+   "title": "A forgáskúp"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-forgaskup-felszine-terfogata",
+   "title": "A forgáskúp felszíne és térfogata"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-csonkagula-es-csonkakup",
+   "title": "A csonkagúla és a csonkakúp"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-csonkagula-csonkakup-felszine",
+   "title": "A csonkagúla és a csonkakúp felszíne"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-csonkagula-csonkakup-terfogata",
+   "title": "A csonkagúla és a csonkakúp térfogata"
+  }
+ ],
+ "e-gomb-osszetett-testek": [
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-gomb-szeletelese",
+   "title": "A gömb, a gömb szeletelése"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-gomb-felszine-terfogata",
+   "title": "A gömb felszíne és térfogata"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-hasonlo-testek",
+   "title": "Hasonló testek felszíne, térfogata"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-tergeometria",
+   "topicTitle": "Térgeometria",
+   "sectionId": "g12-sec-ter-hetkoznapi-eletben",
+   "title": "Térgeometria a hétköznapi életben"
+  }
+ ],
+ "e-adatok-diagramok": [
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-tablazatok",
+   "title": "Táblázatok"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-diagramok",
+   "title": "Diagramok"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-diagramok",
+   "title": "Diagramok"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-adatgyujtes",
+   "title": "Statisztikai adatgyűjtés"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-diagramok",
+   "title": "Diagramok"
+  }
+ ],
+ "e-kozepertekek-szoras": [
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-atlag-szamtani-kozep",
+   "title": "Átlag, számtani közép"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-statisztikai-jellemzok",
+   "title": "Számsokaságok statisztikai jellemzői"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-osztalyba-sorolas-atlagok",
+   "title": "Osztályba sorolás, átlagok átlaga"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-adatrendezes",
+   "title": "Adatrendezés – statisztikai jellemzők"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-dobozdiagram",
+   "title": "A dobozdiagram"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-szoras",
+   "title": "Adatsokaság szórása"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-jellemzok",
+   "title": "Statisztikai jellemzők"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-osztalykozepek",
+   "title": "Számítások osztályközepekkel"
+  }
+ ],
+ "e-statisztikai-elemzes": [
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-valtozasok-abrazolasa",
+   "title": "Változások ábrázolása"
+  },
+  {
+   "grade": 9,
+   "topicId": "g9-fuggvenyek",
+   "topicTitle": "Függvények",
+   "sectionId": "g9-sec-grafikonok-mindennapokban",
+   "title": "Grafikonok a mindennapokban"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-valtozasok",
+   "title": "Változások"
+  }
+ ],
+ "e-klasszikus-valoszinuseg": [
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-veletlen-relativ-gyakorisag",
+   "title": "Véletlen? – Relatív gyakoriság"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-megismerheto-veletlen",
+   "title": "Megismerhető véletlen"
+  },
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-biztos-lehetetlen-veletlen",
+   "title": "Biztos, lehetetlen, véletlen"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-valoszinuseg-ismetles",
+   "title": "Valószínűség – ismétlés"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-esemenyter",
+   "title": "Az eseménytér"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-esemeny-valoszinusege",
+   "title": "Esemény valószínűsége"
+  }
+ ],
+ "e-esemenyek": [
+  {
+   "grade": 10,
+   "topicId": "g10-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika és valószínűségszámítás",
+   "sectionId": "g10-sec-stat-valoszinuseg-gyakorlatban",
+   "title": "Valószínűség a gyakorlatban"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-esemenyek-osszege-szorzata",
+   "title": "Események összege és szorzata"
+  }
+ ],
+ "e-binomialis-eloszlas": [
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-visszateves-nelkul",
+   "title": "Visszatevés nélküli mintavétel"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-ugyanazt-tobbszor",
+   "title": "Ugyanazt többször"
+  },
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-visszateveses",
+   "title": "Visszatevéses mintavétel"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-mintavetelek",
+   "title": "Mintavételek"
+  }
+ ],
+ "e-varhato-ertek-geometriai": [
+  {
+   "grade": 11,
+   "topicId": "g11-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g11-sec-stat-varhato-ertek",
+   "title": "Várható érték"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-varhato-ertek",
+   "title": "A várható érték"
+  },
+  {
+   "grade": 12,
+   "topicId": "g12-statisztika-valoszinuseg",
+   "topicTitle": "Statisztika, valószínűségszámítás",
+   "sectionId": "g12-sec-stat-geometriai-valoszinuseg",
+   "title": "Geometriai valószínűség"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import { Hourglass } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { GRAD_LEVEL_LABEL, isEmeltOnly, type GradLevel, type GraduationSubtopic } from './types';
+import { GradeLinks } from './GradeLinks';
 
 /** Tervezett („Hamarosan”) altéma helyén megjelenő előzetes: mit fog tartalmazni az adott szinten. */
 export function SubtopicComingSoon({ subtopic, number, level }: { subtopic: GraduationSubtopic; number: string; level: GradLevel }) {
@@ -24,6 +25,7 @@ export function SubtopicComingSoon({ subtopic, number, level }: { subtopic: Grad
           {emelt && <Requirement label={kozep ? `${GRAD_LEVEL_LABEL.emelt} – többlet` : GRAD_LEVEL_LABEL.emelt} body={emelt} accent />}
         </>
       )}
+      <GradeLinks subtopicId={subtopic.id} />
     </ComingSoonCard>
   );
 }

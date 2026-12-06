@@ -7,6 +7,7 @@ import { ERETTSEGI_WORDING, ExamWordingContext } from '../admission/lesson/examW
 import { PracticeQuiz } from '../admission/quiz/PracticeQuiz';
 import { GRAD_LEVEL_LABEL, type GradLevel, type GraduationSubtopic } from './types';
 import { gradQuizKey, useGraduationProgress } from './progress/graduationProgress';
+import { GradeLinks } from './GradeLinks';
 
 export type SubtopicTab = 'lesson' | 'examples' | 'quiz';
 
@@ -59,12 +60,15 @@ export function GraduationSubtopicView({
 
       <div className="p-6 max-w-4xl mx-auto w-full text-left">
         {tab === 'lesson' && subtopic.lesson && (
-          <AdmissionLessonRenderer
-            key={`${subtopic.id}-${level}-lesson`}
-            blocks={subtopic.lesson}
-            examType={level}
-            onOpenExamples={subtopic.workedExamples ? () => setTab('examples') : undefined}
-          />
+          <>
+            <AdmissionLessonRenderer
+              key={`${subtopic.id}-${level}-lesson`}
+              blocks={subtopic.lesson}
+              examType={level}
+              onOpenExamples={subtopic.workedExamples ? () => setTab('examples') : undefined}
+            />
+            <GradeLinks subtopicId={subtopic.id} />
+          </>
         )}
         {tab === 'examples' && subtopic.workedExamples && (
           <AdmissionLessonRenderer
