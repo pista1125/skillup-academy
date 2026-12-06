@@ -1,9 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
+import { BackwardChain } from '../../01-gondolkodasi-modszerek/06-szoveges-strategiak/figures';
 import {
   BalanceScaleEquation,
+  BalanceSequence,
   EquationStepsFlow,
   FractionLcmCancelDiagram,
   SpecialCasesComparison,
+  TwoColumnCompare,
 } from './figures';
 
 // Szintek (ez az altéma a 6. és a 8. osztályos felvételin szerepel)
@@ -88,6 +91,31 @@ Elosztva $2$-vel: $x = 24 : 2 = \\mathbf{12}$.
   },
   {
     type: 'example',
+    title: 'Gondolt szám visszafelé',
+    difficulty: 1,
+    basedOn: 'Egyszerű egyenletek megoldása lebontogatással',
+    levels: HATODIK,
+    problem: `Lili gondolt egy számra. Megszorozta $4$-gyel, az eredményhez hozzáadott $7$-et, és így $43$-at kapott. Írd fel az egyenletet, és add meg, melyik számra gondolt Lili!`,
+    figure: <BackwardChain boxes={['?', '', '43']} ops={['· 4', '+ 7']} />,
+    steps: [
+      {
+        text: `Legyen a gondolt szám $x$. A műveletek sorrendjében: $4x + 7 = 43$.`,
+      },
+      {
+        text: `Bontsuk ki visszafelé: az utolsó művelet a $+7$ volt, ezt $-7$-tel csináljuk vissza, utána a $\\cdot 4$-et $: 4$-gyel.`,
+        figure: <BackwardChain boxes={['9', '36', '43']} ops={['· 4', '+ 7']} inverse={[': 4', '− 7']} />,
+      },
+      {
+        text: `$$
+4x = 43 - 7 = 36 \\implies x = 36 : 4 = \\mathbf{9}
+$$
+*Ellenőrzés a szövegben:* $9 \\cdot 4 = 36$, $36 + 7 = 43$ ✓.`,
+      },
+    ],
+    answer: `$4x + 7 = 43$, Lili a $9$-re gondolt.`,
+  },
+  {
+    type: 'example',
     title: 'Kétoldali egyenlet mérlegelvvel',
     difficulty: 1,
     basedOn: 'A mérlegelv és a kétoldali egyenletek',
@@ -159,6 +187,88 @@ $$`,
       },
     ],
     answer: `Egy doboz tömege 6 kg (x = 6).`,
+  },
+  {
+    type: 'example',
+    title: 'Krumpliszsákok a piaci mérlegen',
+    difficulty: 2,
+    basedOn: 'Egyenlet felírása mérlegről és gondolt számból',
+    levels: HATODIK,
+    problem: `Bence a piacon egy kétkarú mérlegen egyforma krumpliszsákokat mér. A bal serpenyőben $4$ zsák és egy $3\\text{ kg}$-os súly van, a jobb serpenyőben $1$ zsák és egy $18\\text{ kg}$-os súly. A mérleg egyensúlyban van. Hány kilogramm egy zsák krumpli?`,
+    figure: (
+      <BalanceScaleEquation
+        leftUnknownCount={4}
+        leftConstant={3}
+        rightUnknownCount={1}
+        rightConstant={18}
+        unknownLabel="?"
+        maxWidth={410}
+      />
+    ),
+    steps: [
+      {
+        text: `Legyen egy zsák tömege $x\\text{ kg}$. A bal serpenyő a bal oldal, a jobb serpenyő a jobb oldal:
+$$
+4x + 3 = x + 18
+$$`,
+      },
+      {
+        text: `Mindkét serpenyőből leveszünk egy zsákot, aztán $3\\text{ kg}$-ot, végül a maradékot $3$ egyenlő részre osztjuk:`,
+        figure: (
+          <BalanceSequence
+            steps={[
+              { left: [4, 3], right: [1, 18], equation: '4x + 3 = x + 18', op: '− x' },
+              { left: [3, 3], right: [0, 18], equation: '3x + 3 = 18', op: '− 3' },
+              { left: [3, 0], right: [0, 15], equation: '3x = 15', op: ': 3' },
+              { left: [1, 0], right: [0, 5], equation: 'x = 5' },
+            ]}
+            maxWidth={420}
+          />
+        ),
+      },
+      {
+        text: `*Ellenőrzés:* bal serpenyő $4 \\cdot 5 + 3 = 23\\text{ kg}$, jobb serpenyő $5 + 18 = 23\\text{ kg}$ ✓.`,
+      },
+    ],
+    answer: `Egy zsák krumpli 5 kg.`,
+  },
+  {
+    type: 'example',
+    title: 'Mínuszos zárójelek mindkét oldalon',
+    difficulty: 2,
+    basedOn: 'Zárójeles elsőfokú egyenletek',
+    levels: NYOLCADIK,
+    problem: `Oldd meg a valós számok halmazán:
+$$
+5(x - 2) - 2(3x - 4) = 3 - 2(x + 1)
+$$`,
+    steps: [
+      {
+        text: `Bontsuk fel a zárójeleket. Mindkét oldalon mínusz áll egy zárójel előtt: $-2(3x - 4) = -6x + 8$ és $-2(x + 1) = -2x - 2$.
+$$
+5x - 10 - 6x + 8 = 3 - 2x - 2
+$$`,
+      },
+      {
+        text: `Összevonás után a mérlegelv lépései:`,
+        figure: (
+          <EquationStepsFlow
+            steps={[
+              { equation: '5x − 10 − 6x + 8 = 3 − 2x − 2', op: 'összevonás', opKind: 'rewrite' },
+              { equation: '−x − 2 = 1 − 2x', op: '+ 2x' },
+              { equation: 'x − 2 = 1', op: '+ 2' },
+              { equation: 'x = 3', highlight: 'result' },
+            ]}
+            maxWidth={420}
+          />
+        ),
+      },
+      {
+        text: `Itt az $x$-eket a **bal** oldalra gyűjtöttük, mert ott nagyobb az együttható ($-1 > -2$), így pozitív marad az $x$ együtthatója.
+*Ellenőrzés:* $\\text{B.o.} = 5 \\cdot 1 - 2 \\cdot 5 = 5 - 10 = -5$; $\\text{J.o.} = 3 - 2 \\cdot 4 = 3 - 8 = -5$ ✓.`,
+      },
+    ],
+    answer: `x = 3.`,
   },
   {
     type: 'example',
@@ -301,10 +411,49 @@ $$`,
         text: `*Ellenőrzés az eredeti egyenletbe:*
 - $\\text{B.o.} = 5 \\cdot (6 - 2) + 18 = 5 \\cdot 4 + 18 = 20 + 18 = 38$
 - $\\text{J.o.} = 2 \\cdot (6 + 7) + 12 = 2 \\cdot 13 + 12 = 26 + 12 = 38$
+
 Mivel $\\text{B.o.} = \\text{J.o.}$, a megoldás helyes! ✓`,
       },
     ],
     answer: `x = 6.`,
+  },
+  {
+    type: 'example',
+    title: 'Panni gondolt száma',
+    difficulty: 3,
+    basedOn: 'Egyenlet felírása mérlegről és gondolt számból',
+    levels: HATODIK,
+    problem: `Panni gondolt egy számra. Ha a szám háromszorosánál $5$-tel kisebb számot megduplázza, ugyanannyit kap, mint ha a szám négyszereséhez $12$-t ad. Melyik számra gondolt Panni?`,
+    steps: [
+      {
+        text: `Fordítsuk le a szöveget darabonként! Legyen a gondolt szám $x$.
+- a szám háromszorosa: $3x$
+- annál $5$-tel kisebb: $3x - 5$
+- ezt megduplázza: $2 \\cdot (3x - 5)$
+- a szám négyszereséhez $12$-t ad: $4x + 12$
+
+Az egyenlet: $2 \\cdot (3x - 5) = 4x + 12$.`,
+      },
+      {
+        text: `Az $x$ mindkét oldalon szerepel, ezért felbontjuk a zárójelet, és a mérlegelvvel rendezünk:`,
+        figure: (
+          <EquationStepsFlow
+            steps={[
+              { equation: '2 · (3x − 5) = 4x + 12', op: 'zárójelbontás', opKind: 'rewrite' },
+              { equation: '6x − 10 = 4x + 12', op: '− 4x' },
+              { equation: '2x − 10 = 12', op: '+ 10' },
+              { equation: '2x = 22', op: ': 2' },
+              { equation: 'x = 11', highlight: 'result' },
+            ]}
+            maxWidth={420}
+          />
+        ),
+      },
+      {
+        text: `*Ellenőrzés a szövegben:* $3 \\cdot 11 = 33$, ennél $5$-tel kisebb a $28$, ennek kétszerese $56$. A másik oldal: $4 \\cdot 11 + 12 = 44 + 12 = 56$ ✓.`,
+      },
+    ],
+    answer: `$2(3x - 5) = 4x + 12$, Panni a $11$-re gondolt.`,
   },
   {
     type: 'example',
@@ -379,15 +528,68 @@ Ez **ellentmondás**, tehát az egyenletnek **nincs megoldása** ($\\emptyset$).
     ],
     answer: `a) Minden valós szám megoldás (azonosság); b) nincs megoldás (ellentmondás).`,
   },
+  {
+    type: 'example',
+    title: 'Milyen szám kerüljön a négyzetbe?',
+    difficulty: 3,
+    basedOn: 'Különleges esetek: azonosság és ellentmondás',
+    levels: NYOLCADIK,
+    problem: `Tekintsük a következő egyenletet, ahol a $\\square$ helyére egy számot írunk:
+$$
+3(x + 2) - x = 2x + \\square
+$$
+a) Milyen számot írjunk a $\\square$ helyére, hogy az egyenletnek **végtelen sok** megoldása legyen?
+b) Milyen számot írhatunk, hogy **ne legyen** megoldása?
+c) Elérhető-e, hogy **pontosan egy** megoldása legyen?`,
+    steps: [
+      {
+        text: `Egyszerűsítsük a bal oldalt: $3(x + 2) - x = 3x + 6 - x = 2x + 6$. Vessük össze a jobb oldallal:`,
+        figure: (
+          <TwoColumnCompare
+            left={{ title: 'B.o.', lines: ['3(x + 2) − x', '= 3x + 6 − x', '= 2x + 6'] }}
+            right={{ title: 'J.o.', lines: ['2x + □'] }}
+            result="B.o. − J.o. = 6 − □"
+            resultTone="neutral"
+            ariaLabel="A bal és a jobb oldal összevetése: a különbség nem függ x-től"
+            maxWidth={420}
+          />
+        ),
+      },
+      {
+        text: `A két oldalon ugyanannyi $x$ van ($2x$), ezért a $/ - 2x$ után az $x$ **mindig kiesik**, és $6 = \\square$ marad.
+- **a)** Ha $\\square = 6$, akkor $6 = 6$, ez azonosság: **minden valós szám** megoldás. (Próba: $x = 7$-re $\\text{B.o.} = 27 - 7 = 20$, $\\text{J.o.} = 14 + 6 = 20$ ✓.)
+- **b)** Ha $\\square$ **bármely $6$-tól különböző szám** (pl. $1$), akkor $6 = 1$, ellentmondás: nincs megoldás.`,
+      },
+      {
+        text: `**c)** Nem érhető el. Egyetlen megoldáshoz az kellene, hogy rendezés után $a \\cdot x = b$ maradjon $a \\neq 0$-val, de itt az $x$ együtthatója mindkét oldalon $2$, így a különbségük mindig $0$. A $\\square$ csak a számokon változtat, az $x$-eken nem.`,
+      },
+    ],
+    answer: `a) 6 (azonosság); b) bármely 6-tól különböző szám (ellentmondás); c) nem, az x mindig kiesik.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
-    title: 'Csak az egyik oldalon hajtja végre a műveletet',
+    title: 'Nem az ellentétes művelettel tünteti el a tagot',
     wrong: `„$3x + 5 = 20 \\implies 3x = 20 + 5 = 25$.”`,
     why: `A $+5$ eltüntetéséhez **kivonni** kell $5$-öt mindkét oldalból, nem hozzáadni! Ha összeadsz, a bal oldalon $3x + 10$ lenne.`,
     right: `$3x + 5 = 20 \\quad / - 5 \\implies 3x = 15 \\quad / : 3 \\implies x = 5$.`,
+  },
+  {
+    type: 'mistake',
+    levels: HATODIK,
+    title: 'Osztásnál csak az egyik tagot osztja',
+    wrong: `„$6x + 12 = 42 \\quad / : 6 \\implies x + 12 = 7$.”`,
+    why: `A mérlegelv szerint a **teljes** bal oldalt kell $6$-tal osztani, vagyis a $12$-t is: $(6x + 12) : 6 = x + 2$. Különben a két oldal már nem egyenlő.`,
+    right: `$6x + 12 = 42 \\quad / : 6 \\implies x + 2 = 7 \\implies x = 5$. (Vagy előbb $/ - 12$: $6x = 30$, $x = 5$.) Ellenőrzés: $30 + 12 = 42$ ✓.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Közbülső sorba helyettesít az ellenőrzésnél',
+    wrong: `„$3(x - 2) = x + 4 \\implies 3x - 2 = x + 4 \\implies 2x = 6 \\implies x = 3$. Ellenőrzés a második sorba: $3 \\cdot 3 - 2 = 7$ és $3 + 4 = 7$ ✓.”`,
+    why: `A hiba már a zárójelfelbontásnál történt ($3 \\cdot 2 = 6$, nem $2$). Ha a hibás sorba helyettesítesz, az ellenőrzés „igazolja” a hibát. Az eredeti egyenletben: $3 \\cdot (3 - 2) = 3 \\neq 7$.`,
+    right: `$3x - 6 = x + 4 \\implies 2x = 10 \\implies x = 5$. Ellenőrzés az **eredetibe**: $3 \\cdot (5 - 2) = 9$ és $5 + 4 = 9$ ✓.`,
   },
   {
     type: 'mistake',
@@ -399,10 +601,11 @@ Ez **ellentmondás**, tehát az egyenletnek **nincs megoldása** ($\\emptyset$).
   },
   {
     type: 'tip',
+    levels: NYOLCADIK,
     title: 'A 15 másodperces ellenőrző próba',
     body: `Ha bizonytalan vagy abban, hogy egy egyenletnek tényleg **végtelen sok** megoldása van-e, vagy **nincs** megoldása, helyettesíts be gyorsan fejben két egyszerű számot, például $x = 0$-t és $x = 1$-et az eredeti egyenletbe!
-- Ha **mindkettőre** igaz ($\\text{B.o.} = \\text{J.o.}$), szinte biztosan azonosság!
-- Ha **egyikre sem** igaz, de a kapott egyenlőség két oldala állandóan ugyanannyival tér el, akkor ellentmondás!`,
+- Ha **mindkettőre** igaz ($\\text{B.o.} = \\text{J.o.}$), egy elsőfokú egyenletnél ez biztosan azonosság.
+- Ha **egyikre sem** igaz, és a két oldal **mindkét számnál ugyanannyival** tér el, akkor ellentmondás.`,
   },
 
   // ── Így jöhet a felvételin ─────────────────────────────────
@@ -437,7 +640,7 @@ Vonjunk ki $2x$-et ($/ - 2x$): $x + 4 = 11$, majd vonjunk ki $4$-et ($/ - 4$): $
 *Ellenőrzés:* $3 \\cdot 7 + 4 = 25$ és $2 \\cdot 7 + 11 = 25$ ✓.`,
       },
     ],
-    answer: `a) x = 8; b) x = 6; c) 3x + 4 = 2x + 11, a keresett szám 7.`,
+    answer: `a) $x = 8$; b) $x = 6$; c) $3x + 4 = 2x + 11$, a keresett szám $7$.`,
     scoring: [
       `a) 1 pont: a helyes megoldásért ($x = 8$) és ellenőrzésért.`,
       `b) 2 pont: 1 pont a kétoldali rendezésért ($3x = 18$), 1 pont a helyes eredményért ($x = 6$) és ellenőrzésért.`,

@@ -473,3 +473,419 @@ export function AgeShiftTimeline({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 6. Szöveg → matematika fordítókártya (mondatonként)
+// ─────────────────────────────────────────────────────────────
+
+export function SentenceToEquation({
+  title = 'A szöveg mondatai és a matematikai alakjuk',
+  rows = [
+    { text: 'Gondoltam egy számra.', math: 'x' },
+    { text: 'Megszoroztam 3-mal,', math: '3x' },
+    { text: 'majd kivontam belőle 5-öt.', math: '3x − 5' },
+    { text: 'Így 31-et kaptam.', math: '3x − 5 = 31' },
+  ],
+  maxWidth = 460,
+}: {
+  title?: string;
+  rows?: { text: string; math: string }[];
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `ste-arrow-${uid}`;
+  const W = 460;
+  const rowH = 34;
+  const y0 = 30;
+  const H = y0 + rows.length * rowH + 8;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Szöveges mondatok átírása matematikai kifejezésekké, soronként" style={{ maxWidth }}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={AMBER} />
+        </marker>
+      </defs>
+      <text x={W / 2} y={17} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+      {rows.map((r, i) => {
+        const y = y0 + i * rowH;
+        const last = i === rows.length - 1;
+        return (
+          <g key={i}>
+            <rect x={12} y={y} width={262} height={rowH - 8} rx={6} fill={LILAC} stroke={PURPLE} strokeWidth={1.3} />
+            <text x={22} y={y + 17} fontSize={11.5} fontWeight={600} fill="#4c1d95">
+              {r.text}
+            </text>
+            <line x1={280} y1={y + 13} x2={312} y2={y + 13} stroke={AMBER} strokeWidth={2} markerEnd={`url(#${arrowId})`} />
+            <rect x={318} y={y} width={130} height={rowH - 8} rx={6} fill={last ? SOFT_EMERALD : SOFT_INDIGO} stroke={last ? EMERALD : INDIGO} strokeWidth={1.3} />
+            <text x={383} y={y + 18} textAnchor="middle" fontSize={13} fontWeight={800} fill={last ? '#065f46' : '#312e81'}>
+              {r.math}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Mi legyen az x? Két választás összevetése
+// ─────────────────────────────────────────────────────────────
+
+export function ChooseXCompare({ maxWidth = 460 }: { maxWidth?: number }) {
+  const W = 460;
+  const H = 196;
+  const cards = [
+    {
+      x: 10,
+      head: 'x = Peti pénze (a legkisebb)',
+      rows: [
+        ['Peti', 'x'],
+        ['Anna (3-szor annyi)', '3x'],
+        ['Bori (Annánál 4-gyel több)', '3x + 4'],
+      ],
+      foot: 'Csupa egész együttható',
+      stroke: EMERALD,
+      bg: SOFT_EMERALD,
+      text: '#065f46',
+    },
+    {
+      x: 236,
+      head: 'x = Anna pénze',
+      rows: [
+        ['Peti (Anna harmada)', 'x : 3'],
+        ['Anna', 'x'],
+        ['Bori (Annánál 4-gyel több)', 'x + 4'],
+      ],
+      foot: 'Tört jelenik meg: x : 3',
+      stroke: AMBER,
+      bg: SOFT_AMBER,
+      text: '#92400e',
+    },
+  ];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Két lehetséges választás az ismeretlenre: a legkisebb mennyiség választása egész kifejezéseket ad, a nagyobbé törtet" style={{ maxWidth }}>
+      {cards.map((c) => (
+        <g key={c.head}>
+          <rect x={c.x} y={8} width={214} height={180} rx={10} fill="#ffffff" stroke={c.stroke} strokeWidth={1.6} />
+          <rect x={c.x} y={8} width={214} height={30} rx={10} fill={c.bg} stroke={c.stroke} strokeWidth={1.6} />
+          <text x={c.x + 107} y={28} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={c.text}>
+            {c.head}
+          </text>
+          {c.rows.map(([who, expr], i) => (
+            <g key={who}>
+              <text x={c.x + 10} y={64 + i * 34} fontSize={10.5} fontWeight={600} fill={SLATE}>
+                {who}
+              </text>
+              <rect x={c.x + 150} y={48 + i * 34} width={56} height={24} rx={5} fill={i === 1 && c.x > 100 ? LILAC : i === 0 && c.x < 100 ? LILAC : SOFT_INDIGO} stroke={INDIGO} strokeWidth={1} />
+              <text x={c.x + 178} y={65 + i * 34} textAnchor="middle" fontSize={12.5} fontWeight={800} fill="#312e81">
+                {expr}
+              </text>
+            </g>
+          ))}
+          <rect x={c.x + 12} y={152} width={190} height={26} rx={6} fill={c.bg} stroke={c.stroke} strokeWidth={1.2} />
+          <text x={c.x + 107} y={169} textAnchor="middle" fontSize={11} fontWeight={700} fill={c.text}>
+            {c.foot}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Adattáblázat a modellezéshez (ki/mi, most, később, kifejezés)
+// ─────────────────────────────────────────────────────────────
+
+export function ModelTable({
+  title,
+  headers,
+  rows,
+  colWidths,
+  note,
+  ariaLabel = 'Adattáblázat: a szöveg adatai x-szel kifejezve',
+  maxWidth = 460,
+}: {
+  title?: string;
+  headers: string[];
+  rows: string[][];
+  colWidths?: number[];
+  note?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const x0 = 10;
+  const tw = W - 2 * x0;
+  const n = headers.length;
+  const widths = colWidths ?? [tw * 0.3, ...Array(n - 1).fill((tw * 0.7) / (n - 1))];
+  const xs = widths.reduce<number[]>((acc, w, i) => [...acc, acc[i] + w], [x0]);
+  const top = title ? 28 : 8;
+  const rowH = 30;
+  const tableH = rowH * (rows.length + 1);
+  const H = top + tableH + (note ? 44 : 10);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      {title && (
+        <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+          {title}
+        </text>
+      )}
+      <rect x={x0} y={top} width={tw} height={tableH} rx={8} fill="#ffffff" stroke={INDIGO} strokeWidth={1.4} />
+      <rect x={x0} y={top} width={tw} height={rowH} rx={8} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.4} />
+      {headers.map((h, j) => (
+        <text key={`h${j}`} x={xs[j] + widths[j] / 2} y={top + 19} textAnchor="middle" fontSize={11} fontWeight={800} fill="#312e81">
+          {h}
+        </text>
+      ))}
+      {rows.map((r, i) => {
+        const y = top + rowH * (i + 1);
+        return (
+          <g key={`r${i}`}>
+            <line x1={x0} y1={y} x2={x0 + tw} y2={y} stroke="#c7d2fe" strokeWidth={1} />
+            {r.map((cell, j) => {
+              const unknown = cell.includes('?');
+              const isX = /x|n/.test(cell) && j > 0;
+              return (
+                <text
+                  key={`c${j}`}
+                  x={xs[j] + widths[j] / 2}
+                  y={y + 20}
+                  textAnchor="middle"
+                  fontSize={j === 0 ? 11.5 : 12.5}
+                  fontWeight={j === 0 ? 700 : 800}
+                  fill={unknown ? ROSE : j === 0 ? SLATE : isX ? '#4c1d95' : SLATE}
+                >
+                  {cell}
+                </text>
+              );
+            })}
+          </g>
+        );
+      })}
+      {xs.slice(1, -1).map((x, j) => (
+        <line key={`v${j}`} x1={x} y1={top} x2={x} y2={top + tableH} stroke="#c7d2fe" strokeWidth={1} />
+      ))}
+      {note && (
+        <g>
+          <rect x={x0 + 10} y={top + tableH + 8} width={tw - 20} height={28} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.3} />
+          <text x={W / 2} y={top + tableH + 26} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#065f46">
+            {note}
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 9. Átpakolás: ugyanannyi kerül át, az egyik csökken, a másik nő
+// ─────────────────────────────────────────────────────────────
+
+export function TransferBalance({
+  nameA = 'A polc',
+  nameB = 'B polc',
+  beforeA = 'a',
+  beforeB = 'b',
+  amount = '6',
+  afterA = 'a − 6',
+  afterB = 'b + 6',
+  note = 'A különbség egyszerre 2 · 6 = 12-vel változik!',
+  maxWidth = 460,
+}: {
+  nameA?: string;
+  nameB?: string;
+  beforeA?: string;
+  beforeB?: string;
+  amount?: string;
+  afterA?: string;
+  afterB?: string;
+  note?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `tb-arrow-${uid}`;
+  const W = 460;
+  const H = 168;
+  const card = (x: number, head: string, a: string, b: string, bg: string, stroke: string, text: string) => (
+    <g>
+      <rect x={x} y={10} width={150} height={104} rx={10} fill={bg} stroke={stroke} strokeWidth={1.7} />
+      <text x={x + 75} y={30} textAnchor="middle" fontSize={12} fontWeight={800} fill={text}>
+        {head}
+      </text>
+      <rect x={x + 10} y={42} width={130} height={26} rx={5} fill="#ffffff" stroke={stroke} strokeWidth={1} />
+      <text x={x + 75} y={60} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {nameA}: {a}
+      </text>
+      <rect x={x + 10} y={78} width={130} height={26} rx={5} fill="#ffffff" stroke={stroke} strokeWidth={1} />
+      <text x={x + 75} y={96} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {nameB}: {b}
+      </text>
+    </g>
+  );
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Átpakolás: az egyik helyről elvett mennyiség a másikhoz adódik" style={{ maxWidth }}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={AMBER} />
+        </marker>
+      </defs>
+      {card(14, 'Előtte', beforeA, beforeB, LILAC, PURPLE, '#4c1d95')}
+      {card(296, 'Utána', afterA, afterB, SOFT_INDIGO, INDIGO, '#312e81')}
+      <line x1={170} y1={55} x2={290} y2={55} stroke={AMBER} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} />
+      <line x1={170} y1={91} x2={290} y2={91} stroke={AMBER} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} />
+      <rect x={196} y={33} width={68} height={18} rx={5} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1} />
+      <text x={230} y={46} textAnchor="middle" fontSize={11} fontWeight={800} fill="#9f1239">
+        − {amount}
+      </text>
+      <rect x={196} y={96} width={68} height={18} rx={5} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1} />
+      <text x={230} y={109} textAnchor="middle" fontSize={11} fontWeight={800} fill="#065f46">
+        + {amount}
+      </text>
+      <rect x={24} y={128} width={412} height={28} rx={7} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.3} />
+      <text x={230} y={146} textAnchor="middle" fontSize={11} fontWeight={700} fill="#92400e">
+        {note}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 10. Ellenőrzés: egyenletbe vagy a szövegbe?
+// ─────────────────────────────────────────────────────────────
+
+export function CheckTextVsEquation({ maxWidth = 460 }: { maxWidth?: number }) {
+  const W = 460;
+  const H = 236;
+  const lines = (x: number, ys: number[], items: string[], fill: string) =>
+    items.map((t, i) => (
+      <text key={t} x={x} y={ys[i]} fontSize={11} fontWeight={i === items.length - 1 ? 800 : 600} fill={i === items.length - 1 ? fill : SLATE}>
+        {t}
+      </text>
+    ));
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Hibás egyenlet: a saját egyenletébe visszahelyettesítve igaznak tűnik, a szövegbe visszaolvasva kiderül a hiba" style={{ maxWidth }}>
+      <rect x={10} y={6} width={440} height={44} rx={8} fill="#f8fafc" stroke={MUTED} strokeWidth={1.2} />
+      <text x={230} y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Dóri 6-tal kevesebb matricát gyűjtött, mint Bence kétszerese.
+      </text>
+      <text x={230} y={41} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Együtt 36 matricájuk van. Hibás felírás: Dóri = 2x + 6
+      </text>
+
+      <rect x={10} y={60} width={214} height={168} rx={10} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.5} />
+      <text x={117} y={80} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#9f1239">
+        Ellenőrzés az egyenletbe
+      </text>
+      {lines(22, [104, 126, 148, 170, 210], ['x + (2x + 6) = 36', '3x = 30, x = 10', 'Bence 10, Dóri 2 · 10 + 6 = 26', '10 + 26 = 36 ✓', 'Igaznak látszik, mégis rossz!'], ROSE)}
+
+      <rect x={236} y={60} width={214} height={168} rx={10} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.5} />
+      <text x={343} y={80} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#065f46">
+        Ellenőrzés a szövegben
+      </text>
+      {lines(248, [104, 126, 148, 170, 210], ['Bence 10 matricát gyűjtött.', 'Kétszerese 20, ennél 6-tal', 'kevesebb: 20 − 6 = 14.', 'Dóri viszont 26-ot kapott ✗', 'A szöveg leleplezi a hibát.'], EMERALD)}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 11. Kétjegyű szám helyiértékei egy ismeretlennel
+// ─────────────────────────────────────────────────────────────
+
+export function PlaceValueDigits({
+  tens = 'x',
+  ones = '9 − x',
+  value = '10x + (9 − x)',
+  example = 'Például: 47 = 10 · 4 + 7, nem 4 + 7',
+  maxWidth = 440,
+}: {
+  tens?: string;
+  ones?: string;
+  value?: string;
+  example?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 168;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Kétjegyű szám értéke: a tízes jegy tízszer annyit ér, mint az egyes jegy" style={{ maxWidth }}>
+      <text x={W / 2} y={17} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        A számjegy értéke a helyétől függ
+      </text>
+      <rect x={110} y={28} width={100} height={52} rx={8} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} />
+      <text x={160} y={44} textAnchor="middle" fontSize={10} fontWeight={700} fill={MUTED}>
+        tízesek helye
+      </text>
+      <text x={160} y={68} textAnchor="middle" fontSize={17} fontWeight={800} fill="#4c1d95">
+        {tens}
+      </text>
+      <rect x={230} y={28} width={100} height={52} rx={8} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={280} y={44} textAnchor="middle" fontSize={10} fontWeight={700} fill={MUTED}>
+        egyesek helye
+      </text>
+      <text x={280} y={68} textAnchor="middle" fontSize={17} fontWeight={800} fill="#312e81">
+        {ones}
+      </text>
+      <text x={160} y={100} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={PURPLE}>
+        × 10
+      </text>
+      <text x={280} y={100} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={INDIGO}>
+        × 1
+      </text>
+      <rect x={70} y={108} width={300} height={28} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.4} />
+      <text x={220} y={127} textAnchor="middle" fontSize={13} fontWeight={800} fill="#065f46">
+        A szám értéke: {value}
+      </text>
+      <text x={220} y={156} textAnchor="middle" fontSize={11} fontWeight={600} fill={MUTED}>
+        {example}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 12. Téglalap kerülete: a két szomszédos oldal a félkerület
+// ─────────────────────────────────────────────────────────────
+
+export function RectangleHalfPerimeter({
+  shortLabel = 'x',
+  longLabel = '3x − 5',
+  halfLabel = 'x + (3x − 5) = K : 2',
+  maxWidth = 420,
+}: {
+  shortLabel?: string;
+  longLabel?: string;
+  halfLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 420;
+  const H = 196;
+  const rx = 70;
+  const ry = 40;
+  const rw = 240;
+  const rh = 96;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Téglalap: a hosszabb és a rövidebb oldal összege a kerület fele" style={{ maxWidth }}>
+      <rect x={rx} y={ry} width={rw} height={rh} fill="#f8fafc" stroke={SLATE} strokeWidth={1.6} />
+      {/* felső és jobb oldal kiemelve: ez a félkerület */}
+      <path d={`M ${rx} ${ry} L ${rx + rw} ${ry} L ${rx + rw} ${ry + rh}`} fill="none" stroke={ROSE} strokeWidth={4} />
+      <text x={rx + rw / 2} y={ry - 10} textAnchor="middle" fontSize={13} fontWeight={800} fill="#9f1239">
+        {longLabel}
+      </text>
+      <text x={rx + rw + 10} y={ry + rh / 2 + 5} fontSize={13} fontWeight={800} fill="#9f1239">
+        {shortLabel}
+      </text>
+      <text x={rx + rw / 2} y={ry + rh + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={MUTED}>
+        {longLabel}
+      </text>
+      <text x={rx - 10} y={ry + rh / 2 + 5} textAnchor="end" fontSize={12} fontWeight={700} fill={MUTED}>
+        {shortLabel}
+      </text>
+      <rect x={40} y={160} width={340} height={28} rx={7} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.3} />
+      <text x={210} y={179} textAnchor="middle" fontSize={12} fontWeight={800} fill="#9f1239">
+        Piros út = félkerület: {halfLabel}
+      </text>
+    </svg>
+  );
+}

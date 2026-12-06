@@ -1,12 +1,15 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
+  BalanceScale,
   CrossGridPuzzle,
   InverseMachineChain,
   NumberPyramid,
+  PartWholeBar,
   ShapePuzzleCard,
 } from './figures';
 
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
+const NYOLCADIK: ExamType[] = ['9-osztaly'];
 const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
 
 export const hianyzoSzamExamples: LessonBlock[] = [
@@ -18,6 +21,7 @@ export const hianyzoSzamExamples: LessonBlock[] = [
       'Melyik számot rejti a $\\square$, ha $81 - \\square = 37$, illetve $(\\square \\cdot 3 + 11) : 2 = 19$?',
       'Határozd meg a $\\bigcirc$, $\\triangle$ és $\\square$ alakzatok értékét a képes egyenletekből!',
       'Töltsd ki a hiányzó számokat a számpiramisban vagy a számkeresztrejtvényben!',
+      'Hány dkg egy golyó, ha a mérleg egyensúlyban van?',
     ],
   },
   {
@@ -119,6 +123,88 @@ c) $(\\square + 9) \\cdot 4 = 20$`,
     answer: `A zöld négyzet értéke $9$ (a kör $13$, a háromszög $4$).`,
   },
 
+  {
+    type: 'example',
+    title: 'Az egész vagy a rész hiányzik?',
+    difficulty: 1,
+    basedOn: 'A műveletek kapcsolata: miért fordul meg a művelet?',
+    levels: NEGYEDIK,
+    problem: `Melyik számot rejti a $\\square$? Előbb döntsd el, hogy az egészet vagy egy részt keresed!
+a) $\\square - 47 = 26$
+b) $90 - \\square = 54$
+c) $\\square : 7 = 9$
+d) $56 : \\square = 8$`,
+    steps: [
+      { text: `**a)** A $\\square$ a kisebbítendő, vagyis az **egész**: a két részből rakjuk össze. $\\square = 26 + 47 = 73$. Ellenőrzés: $73 - 47 = 26$. ✓` },
+      {
+        text: `**b)** Az egész a $90$, a $\\square$ az elvett **rész**, a $54$ a maradék. Az egészből a maradékot elvéve az elvett részt kapjuk: $\\square = 90 - 54 = 36$. Ellenőrzés: $90 - 36 = 54$. ✓`,
+        figure: (
+          <PartWholeBar
+            whole="90"
+            wholeNote="kisebbítendő"
+            parts={[
+              { label: '36', w: 36, note: 'elvett rész' },
+              { label: '54', w: 54, note: 'maradék' },
+            ]}
+          />
+        ),
+      },
+      { text: `**c)** A $\\square$ az osztandó, vagyis az **egész**: $9$-szer $7$. $\\square = 9 \\cdot 7 = 63$. Ellenőrzés: $63 : 7 = 9$. ✓` },
+      { text: `**d)** A $\\square$ az osztó, egy **rész**: az $56$-ot osztjuk el a $8$-cal. $\\square = 56 : 8 = 7$. Ellenőrzés: $56 : 7 = 8$. ✓` },
+    ],
+    answer: `a) $73$; b) $36$; c) $63$; d) $7$.`,
+  },
+  {
+    type: 'example',
+    title: 'Mérleges rejtvény egyforma kockákkal',
+    difficulty: 1,
+    basedOn: 'Mérleges rejtvények',
+    levels: NEGYEDIK,
+    problem: `Bence mérlegének bal tányérján $4$ egyforma kocka és egy $7$ dkg-os súly van, a jobb tányéron egy $31$ dkg-os súly. A mérleg egyensúlyban van. Hány dkg egy kocka?`,
+    figure: (
+      <BalanceScale
+        left={[{ kind: 'square' }, { kind: 'square' }, { kind: 'square' }, { kind: 'square' }, { weight: '7' }]}
+        right={[{ weight: '31' }]}
+      />
+    ),
+    steps: [
+      {
+        text: `**1. lépés:** Mindkét tányérról levesszük a $7$ dkg-ot. A jobb oldalon $31 - 7 = 24$ dkg marad, a bal oldalon a $4$ kocka.`,
+        figure: (
+          <BalanceScale
+            left={[{ kind: 'square' }, { kind: 'square' }, { kind: 'square' }, { kind: 'square' }, { weight: '7', struck: true }]}
+            right={[{ weight: '24' }, { weight: '7', struck: true }]}
+          />
+        ),
+      },
+      { text: `**2. lépés:** $4$ kocka $24$ dkg, ezért egy kocka $24 : 4 = 6$ dkg.` },
+      { text: `**Ellenőrzés:** $4 \\cdot 6 + 7 = 24 + 7 = 31$. ✓` },
+    ],
+    answer: `Egy kocka $6$ dkg.`,
+  },
+  {
+    type: 'example',
+    title: 'Mérleg golyókkal mindkét tányéron',
+    difficulty: 1,
+    basedOn: 'Mérleges rejtvények',
+    levels: FELSO,
+    problem: `A mérleg bal tányérján $5$ egyforma golyó és egy $3$ dkg-os súly, a jobb tányéron $2$ ugyanilyen golyó és egy $18$ dkg-os súly van, és a mérleg egyensúlyban van. Hány dkg egy golyó? Írd fel betűvel is!`,
+    figure: (
+      <BalanceScale
+        left={[{ kind: 'circle' }, { kind: 'circle' }, { kind: 'circle' }, { kind: 'circle' }, { kind: 'circle' }, { weight: '3' }]}
+        right={[{ kind: 'circle' }, { kind: 'circle' }, { weight: '18' }]}
+      />
+    ),
+    steps: [
+      { text: `**Betűvel:** ha egy golyó $x$ dkg, akkor $5x + 3 = 2x + 18$.` },
+      { text: `**1. lépés:** Mindkét tányérról levesszük a $2$ golyót: $3x + 3 = 18$.` },
+      { text: `**2. lépés:** Mindkét tányérról levesszük a $3$ dkg-ot: $3x = 15$.` },
+      { text: `**3. lépés:** Három egyenlő részre osztjuk mindkét oldalt: $x = 5$.` },
+      { text: `**Ellenőrzés:** bal oldal $5 \\cdot 5 + 3 = 28$, jobb oldal $2 \\cdot 5 + 18 = 28$. ✓` },
+    ],
+    answer: `Egy golyó $5$ dkg.`,
+  },
+
   // ── Közepes feladatok (difficulty: 2) ──────────────────────────
   { type: 'section', title: 'Közepes feladatok' },
   {
@@ -151,7 +237,7 @@ c) $(\\square + 9) \\cdot 4 = 20$`,
     difficulty: 2,
     basedOn: 'Számpiramisok és keresztrejtvény-táblák',
     levels: NEGYEDIK,
-    problem: `Töltsd ki a keresztrejtvény-tábla hiányzó mezőit úgy, hogy mindkét vízszintes és mindkét függőleges műveletsor igaz legyen! Mennyi kerül a **jobb alsó** kérdőjel helyére?`,
+    problem: `Töltsd ki a keresztrejtvény-tábla hiányzó mezőit úgy, hogy minden vízszintes és minden függőleges műveletsor igaz legyen! Mennyi kerül a **jobb alsó** kérdőjel helyére?`,
     figure: (
       <CrossGridPuzzle
         grid={[
@@ -212,6 +298,94 @@ b) $85 - 3 \\cdot (\\square + 2) = 40$`,
     answer: `a) $\\square = 14$; b) $\\square = 13$.`,
   },
 
+  {
+    type: 'example',
+    title: 'Képes rejtvény tiszta sor nélkül',
+    difficulty: 2,
+    basedOn: 'Többismeretlenes alakzatrendszerek és különbségmódszer',
+    levels: NEGYEDIK,
+    problem: `Azonos alakzat azonos számot jelent. Melyik szám kerül a kérdőjel helyére?`,
+    figure: (
+      <ShapePuzzleCard
+        rows={[
+          { left: [{ kind: 'circle', opAfter: '+' }, { kind: 'triangle', opAfter: '+' }, { kind: 'triangle' }], right: '29' },
+          { left: [{ kind: 'circle', opAfter: '+' }, { kind: 'triangle' }], right: '18' },
+          { left: [{ kind: 'circle', opAfter: '·' }, { kind: 'triangle' }], right: '?' },
+        ]}
+      />
+    ),
+    steps: [
+      { text: `**1. lépés (összehasonlítás):** egyik sorban sincs csak egyféle alakzat. Az első sorban ott van a második sor teljes bal oldala ($\\bigcirc + \\triangle$), és még egy háromszög.` },
+      { text: `**2. lépés:** A többlet egy háromszög, és ez okozza a különbséget: $\\triangle = 29 - 18 = 11$.` },
+      { text: `**3. lépés:** A második sorból $\\bigcirc + 11 = 18$, így $\\bigcirc = 18 - 11 = 7$.` },
+      { text: `**4. lépés:** A kérdés: $\\bigcirc \\cdot \\triangle = 7 \\cdot 11 = 77$.` },
+      { text: `**Ellenőrzés:** $7 + 11 + 11 = 29$ és $7 + 11 = 18$. ✓` },
+    ],
+    answer: `A kérdőjel helyére $77$ kerül ($\\bigcirc = 7$, $\\triangle = 11$).`,
+  },
+  {
+    type: 'example',
+    title: 'Két mérleg, két alakzat',
+    difficulty: 2,
+    basedOn: 'Mérleges rejtvények',
+    levels: NEGYEDIK,
+    problem: `Az első mérleg szerint $2$ golyó ugyanannyit nyom, mint $1$ gúla. A második mérleg szerint egy gúla és egy golyó együtt $18$ dkg. Hány dkg egy golyó, és hány dkg egy gúla?`,
+    figure: (
+      <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
+        <BalanceScale left={[{ kind: 'circle' }, { kind: 'circle' }]} right={[{ kind: 'triangle' }]} title="1. mérleg" />
+        <BalanceScale left={[{ kind: 'triangle' }, { kind: 'circle' }]} right={[{ weight: '18' }]} title="2. mérleg" />
+      </div>
+    ),
+    steps: [
+      { text: `**1. lépés (csere):** az első mérleg szerint a gúla helyére tehetünk $2$ golyót, a mérleg egyensúlya nem változik.` },
+      { text: `**2. lépés:** A második mérlegen így $2 + 1 = 3$ golyó lesz a bal tányéron, és ez $18$ dkg. Egy golyó: $18 : 3 = 6$ dkg.` },
+      { text: `**3. lépés:** Egy gúla $2$ golyónyi: $2 \\cdot 6 = 12$ dkg.` },
+      { text: `**Ellenőrzés:** $6 + 6 = 12$ (első mérleg), $12 + 6 = 18$ (második mérleg). ✓` },
+    ],
+    answer: `Egy golyó $6$ dkg, egy gúla $12$ dkg.`,
+  },
+  {
+    type: 'example',
+    title: 'Gondoltam egy számra: negatív végeredmény',
+    difficulty: 2,
+    basedOn: 'Műveletek megfordítása és a kivonás–osztás csapda',
+    levels: FELSO,
+    problem: `Gondoltam egy számra. Hozzáadtam $15$-öt, az összeget megszoroztam $(-2)$-vel, és $-14$-et kaptam. Melyik számra gondoltam?`,
+    figure: (
+      <InverseMachineChain
+        startLabel="☐"
+        forwardOps={['+ 15', '· (−2)']}
+        reverseOps={['− 15', ': (−2)']}
+        endValue="−14"
+        hideUnknown={true}
+      />
+    ),
+    steps: [
+      { text: `**1. lépés (az utolsó művelet megfordítása):** a $(-2)$-vel szorzás után lett $-14$, tehát előtte $(-14) : (-2) = 7$ volt.` },
+      { text: `**2. lépés:** a $15$ hozzáadása után lett $7$, tehát előtte $7 - 15 = -8$ volt.` },
+      { text: `**Ellenőrzés elölről:** $-8 + 15 = 7$, $7 \\cdot (-2) = -14$. ✓` },
+      { text: `**Betűvel:** $(x + 15) \\cdot (-2) = -14 \\implies x + 15 = 7 \\implies x = -8$.` },
+    ],
+    answer: `A gondolt szám a $-8$.`,
+  },
+  {
+    type: 'example',
+    title: 'Törtrészes nyitott mondatok',
+    difficulty: 2,
+    basedOn: 'Műveletek megfordítása és a kivonás–osztás csapda',
+    levels: NYOLCADIK,
+    problem: `Melyik számot rejti a $\\square$?
+a) $\\frac{2}{3} \\cdot \\square - 5 = 19$
+b) $(\\square : 4 + 7) \\cdot 3 = 45$
+c) $5 - \\frac{3}{4} \\cdot \\square = -1$`,
+    steps: [
+      { text: `**a)** Az utolsó művelet a $-5$: $\\frac{2}{3} \\cdot \\square = 24$. A $\\frac{2}{3}$-dal szorzást a $\\frac{3}{2}$-del szorzás teszi jóvá: $\\square = 24 \\cdot \\frac{3}{2} = 36$. Ellenőrzés: $36$ harmada $12$, kétharmada $24$, és $24 - 5 = 19$. ✓` },
+      { text: `**b)** A legkülső művelet a $\\cdot 3$: $\\square : 4 + 7 = 15$. Utána $-7$: $\\square : 4 = 8$, végül $\\cdot 4$: $\\square = 32$. Ellenőrzés: $(32 : 4 + 7) \\cdot 3 = 15 \\cdot 3 = 45$. ✓` },
+      { text: `**c)** A $\\frac{3}{4} \\cdot \\square$ a kivonandó: $\\frac{3}{4} \\cdot \\square = 5 - (-1) = 6$. Innen $\\square = 6 \\cdot \\frac{4}{3} = 8$. Ellenőrzés: $5 - \\frac{3}{4} \\cdot 8 = 5 - 6 = -1$. ✓` },
+    ],
+    answer: `a) $36$; b) $32$; c) $8$.`,
+  },
+
   // ── Nehéz feladatok (difficulty: 3) ────────────────────────────
   { type: 'section', title: 'Nehéz feladatok' },
   {
@@ -245,12 +419,17 @@ b) $85 - 3 \\cdot (\\square + 2) = 40$`,
     difficulty: 3,
     basedOn: 'Alakzatok értéke: felvételi képes egyenletek',
     levels: NEGYEDIK,
-    problem: `Tudjuk, hogy:
-- $\\bigcirc + \\triangle = 25$
-- $\\bigcirc + \\square = 19$
-- $\\triangle + \\square = 22$
-
-Mennyi külön-külön a $\\bigcirc$, a $\\triangle$ és a $\\square$ értéke?`,
+    problem: `Az ábrán az azonos alakzatok azonos számot jelentenek. Mennyi külön-külön a kör ($\\bigcirc$), a háromszög ($\\triangle$) és a négyzet ($\\square$) értéke?`,
+    figure: (
+      <ShapePuzzleCard
+        rows={[
+          { left: [{ kind: 'circle', opAfter: '+' }, { kind: 'triangle' }], right: '25' },
+          { left: [{ kind: 'circle', opAfter: '+' }, { kind: 'square' }], right: '19' },
+          { left: [{ kind: 'triangle', opAfter: '+' }, { kind: 'square' }], right: '22' },
+        ]}
+        title="Egyik sorban sincs egyforma alakzat"
+      />
+    ),
     steps: [
       { text: `**1. lépés (összeadjuk mindhárom egyenletet):** ha összeadjuk a három bal oldalt, minden alakzat **kétszer** szerepel: $2 \\cdot (\\bigcirc + \\triangle + \\square) = 25 + 19 + 22 = 66$.` },
       { text: `**2. lépés:** Így a három különböző alakzat összege: $\\bigcirc + \\triangle + \\square = 66 : 2 = 33$.` },
@@ -312,6 +491,60 @@ Mennyi külön-külön a $\\bigcirc$, a $\\triangle$ és a $\\square$ értéke?`
     answer: `Alsó sor közepe: $3$; középső sor: $0$ és $10$.`,
   },
 
+  {
+    type: 'example',
+    title: 'Öt sor, négy alakzat',
+    difficulty: 3,
+    basedOn: 'Alakzatok értéke: felvételi képes egyenletek',
+    levels: NEGYEDIK,
+    problem: `Azonos alakzat azonos számot jelent. Mennyi a csillag és a háromszög összege, vagyis mi kerül a kérdőjel helyére?`,
+    figure: (
+      <ShapePuzzleCard
+        rows={[
+          { left: [{ kind: 'circle', opAfter: '+' }, { kind: 'circle', opAfter: '+' }, { kind: 'circle' }], right: '27' },
+          { left: [{ kind: 'triangle', opAfter: '+' }, { kind: 'circle', opAfter: '+' }, { kind: 'triangle' }], right: '25' },
+          { left: [{ kind: 'square', opAfter: '−' }, { kind: 'triangle' }], right: '6' },
+          { left: [{ kind: 'square', opAfter: '+' }, { kind: 'star', opAfter: '+' }, { kind: 'circle' }], right: '30' },
+          { left: [{ kind: 'star', opAfter: '+' }, { kind: 'triangle' }], right: '?' },
+        ]}
+      />
+    ),
+    steps: [
+      { text: `**1. sor:** három egyforma kör $27$, tehát egy kör $27 : 3 = 9$.` },
+      { text: `**2. sor:** két háromszög és egy kör $25$. A kör $9$, így a két háromszög együtt $25 - 9 = 16$, egy háromszög $16 : 2 = 8$. (Vigyázz, két háromszög van a sorban!)` },
+      { text: `**3. sor:** a négyzetből elvéve $8$-at $6$ marad. A négyzet az **egész**: $6 + 8 = 14$.` },
+      { text: `**4. sor:** $14 + \\text{csillag} + 9 = 30$, vagyis $23 + \\text{csillag} = 30$, a csillag $30 - 23 = 7$.` },
+      { text: `**A kérdés:** csillag $+$ háromszög $= 7 + 8 = 15$.` },
+      { text: `**Ellenőrzés:** $9 + 9 + 9 = 27$; $8 + 9 + 8 = 25$; $14 - 8 = 6$; $14 + 7 + 9 = 30$. ✓` },
+    ],
+    answer: `A kérdőjel helyére $15$ kerül (kör $9$, háromszög $8$, négyzet $14$, csillag $7$).`,
+  },
+  {
+    type: 'example',
+    title: 'Szorzós számpiramis',
+    difficulty: 3,
+    basedOn: 'Számpiramisok és keresztrejtvény-táblák',
+    levels: NYOLCADIK,
+    problem: `Az alábbi számpiramisban minden tégla az alatta lévő két szám **szorzata**, és minden szám pozitív egész. Határozd meg a hiányzó számokat!`,
+    figure: (
+      <NumberPyramid
+        rows={[
+          ['360'],
+          ['?', '?'],
+          ['2', '?', '5'],
+        ]}
+        ruleLabel="Minden tégla az alatta lévő két szám szorzata"
+      />
+    ),
+    steps: [
+      { text: `**1. lépés:** Jelölje az alsó középső számot $x$. A középső sor: $2x$ és $5x$.` },
+      { text: `**2. lépés:** A csúcs: $2x \\cdot 5x = 10 \\cdot x \\cdot x = 360$. Az $x$ itt is **kétszer** jut a csúcsba, csak most szorzóként, ezért a négyzete szerepel: $x \\cdot x = 36$.` },
+      { text: `**3. lépés:** Melyik pozitív egész szám önmagával szorozva $36$? $x = 6$. (Ha negatív számot is megengednénk, a $-6$ is jó lenne, ezért kellett a feltétel.)` },
+      { text: `**4. lépés:** A középső sor: $2 \\cdot 6 = 12$ és $6 \\cdot 5 = 30$. Ellenőrzés: $12 \\cdot 30 = 360$. ✓` },
+    ],
+    answer: `Alsó sor közepe: $6$; középső sor: $12$ és $30$.`,
+  },
+
   // ── Tipikus hibák ────────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
   {
@@ -323,9 +556,16 @@ Mennyi külön-külön a $\\bigcirc$, a $\\triangle$ és a $\\square$ értéke?`
   },
   {
     type: 'mistake',
+    title: 'A piramis hiányzó középső számát nem felezi',
+    wrong: `„A csúcs $38$, a két szélső alsó szám $9$ és $13$, tehát a középső $38 - 9 - 13 = 16$.”`,
+    why: `Az alsó középső szám mindkét középső téglába beleszámít, ezért a csúcsba **kétszer** jut fel. Ellenőrzéskor kiderül: $9 + 16 = 25$ és $16 + 13 = 29$, de $25 + 29 = 54$, nem $38$.`,
+    right: `A $16$ a középső szám **kétszerese**: a középső szám $16 : 2 = 8$. Ellenőrzés: $17 + 21 = 38$. ✓`,
+  },
+  {
+    type: 'mistake',
     title: 'Elfelejti, pontosan mit kérdez az alakzatrejtvény',
     levels: NEGYEDIK,
-    wrong: `„Megkaptam, hogy $\\bigcirc = 7$ és $\\triangle = 12$, beírom a $12$-t válaszként” — miközben a feladat a $\\triangle - \\bigcirc$ értékét kérdezte.`,
+    wrong: `„Megkaptam, hogy $\\bigcirc = 7$ és $\\triangle = 12$, beírom a $12$-t válaszként”, miközben a feladat a $\\triangle - \\bigcirc$ értékét kérdezte.`,
     why: `A felvételi feladatok végén gyakran nem egyetlen alakzatot, hanem két alakzat összegét, különbségét vagy szorzatát kérik.`,
     right: `Mindig olvasd el újra az utolsó mondatot: $\\triangle - \\bigcirc = 12 - 7 = 5$.`,
   },
@@ -334,7 +574,7 @@ Mennyi külön-külön a $\\bigcirc$, a $\\triangle$ és a $\\square$ értéke?`
     title: 'A visszafejtés sorrendjét felcseréli',
     levels: FELSO,
     wrong: `„A $3 \\cdot \\square - 5 = 22$ nyitott mondatban előbb osztok $3$-mal: $22 : 3$…”`,
-    why: `A műveleti sorrendben a szorzás az első, a kivonás az utolsó — ezért **visszafejtéskor a kivonással kell kezdeni**!`,
+    why: `A műveleti sorrendben a szorzás az első, a kivonás az utolsó, ezért **visszafejtéskor a kivonással kell kezdeni**!`,
     right: `Először $+5$: $3 \\cdot \\square = 22 + 5 = 27$, majd $: 3$: $\\square = 27 : 3 = 9$.`,
   },
   {

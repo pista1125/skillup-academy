@@ -192,6 +192,8 @@ export function BalanceScaleEquation({
 export interface EquationFlowStep {
   equation: string;
   op?: string;
+  /** 'rewrite': átírás (zárójelbontás, összevonás), nem mérlegelv-lépés: nincs „/” előtte, borostyán színű */
+  opKind?: 'balance' | 'rewrite';
   note?: string;
   highlight?: 'result' | 'normal';
 }
@@ -257,9 +259,18 @@ export function EquationStepsFlow({
             {st.op && (
               <g>
                 <line x1={280} y1={y + 16} x2={296} y2={y + 16} stroke={INDIGO} strokeWidth={1.6} markerEnd={`url(#${arrowId})`} />
-                <rect x={302} y={y + 3} width={122} height={26} rx={6} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.3} />
-                <text x={363} y={y + 20} textAnchor="middle" fontSize={12} fontWeight={700} fill="#312e81">
-                  / {st.op}
+                <rect
+                  x={302}
+                  y={y + 3}
+                  width={122}
+                  height={26}
+                  rx={6}
+                  fill={st.opKind === 'rewrite' ? SOFT_AMBER : SOFT_INDIGO}
+                  stroke={st.opKind === 'rewrite' ? AMBER : INDIGO}
+                  strokeWidth={1.3}
+                />
+                <text x={363} y={y + 20} textAnchor="middle" fontSize={st.opKind === 'rewrite' ? 11.5 : 12} fontWeight={700} fill={st.opKind === 'rewrite' ? '#92400e' : '#312e81'}>
+                  {st.opKind === 'rewrite' ? st.op : `/ ${st.op}`}
                 </text>
               </g>
             )}
@@ -313,7 +324,7 @@ export function SpecialCasesComparison({ maxWidth = 460 }: { maxWidth?: number }
     },
     {
       title: 'Ellentmondás',
-      badge: '0 · x = 5',
+      badge: '0 · x = −5',
       eq1: '2(x + 3) = 2x + 1',
       eq2: '2x + 6 = 2x + 1',
       eq3: '0 = −5',
@@ -445,6 +456,369 @@ export function FractionLcmCancelDiagram({
           ? 'Figyelem: a mínusz jel a törtvonal előtt az egész számlálóra hat!'
           : 'Vigyázat: −3 · (x − 1) = −3x + 3  (mindkét tag előjele megfordul!)'}
       </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5. Csomagolás: az ismeretlen a műveletek „rétegei” alatt
+// ─────────────────────────────────────────────────────────────
+
+const LAYER_TONES = [
+  { fill: SOFT_AMBER, stroke: AMBER, text: '#92400e' },
+  { fill: SOFT_INDIGO, stroke: INDIGO, text: '#312e81' },
+  { fill: SOFT_EMERALD, stroke: EMERALD, text: '#065f46' },
+];
+
+/**
+ * Az ismeretlen „becsomagolva”: `layers` a műveletek a végrehajtás sorrendjében
+ * (a belső réteg az első művelet). Az `unwrap` a kicsomagolás lépései a külső rétegtől befelé.
+ */
+export function WrappingLayers({
+  layers,
+  result,
+  unwrap,
+  unknownLabel = 'x',
+  maxWidth = 440,
+}: {
+  layers: string[];
+  result: string;
+  unwrap?: { op: string; value: string }[];
+  unknownLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `wrap-arrow-${uid}`;
+  const W = 440;
+  const n = layers.length;
+  const boxX = 10;
+  const boxY = 30;
+  const boxW = 236;
+  const coreH = 32;
+  const band = 22;
+  const bottom = 10;
+  const inset = 16;
+  const outerH = coreH + n * (band + bottom);
+  const H = boxY + outerH + 30;
+  const tone = (d: number) => LAYER_TONES[d % LAYER_TONES.length];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Az ismeretlen becsomagolva a műveletek rétegeibe, és a kicsomagolás visszafelé" style={{ maxWidth }}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 8 5 L 0 9 z" fill={ROSE} />
+        </marker>
+      </defs>
+      <text x={boxX} y={19} fontSize={11.5} fontWeight={700} fill={MUTED}>
+        Becsomagolva (a műveletek sorrendjében)
+      </text>
+      {layers.map((_, d) => {
+        const op = layers[n - 1 - d];
+        const t = tone(d);
+        const x = boxX + d * inset;
+        const y = boxY + d * band;
+        const w = boxW - 2 * d * inset;
+        const h = outerH - d * (band + bottom);
+        return (
+          <g key={`layer-${d}`}>
+            <rect x={x} y={y} width={w} height={h} rx={9} fill={t.fill} stroke={t.stroke} strokeWidth={1.7} />
+            <text x={x + 10} y={y + 15} fontSize={11.5} fontWeight={800} fill={t.text}>
+              {`${n - d}. művelet: ${op}`}
+            </text>
+          </g>
+        );
+      })}
+      <rect
+        x={boxX + n * inset}
+        y={boxY + n * band}
+        width={boxW - 2 * n * inset}
+        height={coreH}
+        rx={7}
+        fill={LILAC}
+        stroke={PURPLE}
+        strokeWidth={1.8}
+      />
+      <text x={boxX + boxW / 2} y={boxY + n * band + 21} textAnchor="middle" fontSize={15} fontWeight={800} fill="#4c1d95">
+        {unknownLabel}
+      </text>
+      <text x={boxX + boxW + 12} y={boxY + outerH / 2 + 7} fontSize={19} fontWeight={800} fill={SLATE}>
+        {`= ${result}`}
+      </text>
+
+      {unwrap && (
+        <g>
+          <text x={371} y={19} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={ROSE}>
+            Kicsomagolás
+          </text>
+          {unwrap.map((u, i) => {
+            const t = tone(i);
+            const y = boxY + i * 40;
+            return (
+              <g key={`un-${i}`}>
+                <rect x={318} y={y} width={106} height={28} rx={7} fill={t.fill} stroke={t.stroke} strokeWidth={1.5} />
+                <text x={371} y={y + 19} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={t.text}>
+                  {`${u.op}  →  ${u.value}`}
+                </text>
+                {i < unwrap.length - 1 && (
+                  <line x1={371} y1={y + 29} x2={371} y2={y + 38} stroke={ROSE} strokeWidth={1.6} markerEnd={`url(#${arrowId})`} />
+                )}
+              </g>
+            );
+          })}
+        </g>
+      )}
+      <text x={W / 2} y={H - 9} textAnchor="middle" fontSize={11} fontWeight={600} fill={MUTED}>
+        Kicsomagolni a legkülső réteggel kezdjük, az ellentétes művelettel.
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Mérlegsor: a mérlegelv lépései kis mérlegeken
+// ─────────────────────────────────────────────────────────────
+
+export interface BalanceSeqStep {
+  /** [ismeretlenek száma, állandó] a bal serpenyőben */
+  left: [number, number];
+  /** [ismeretlenek száma, állandó] a jobb serpenyőben */
+  right: [number, number];
+  equation: string;
+  /** a következő sorhoz vezető művelet (az utolsó sornál nincs) */
+  op?: string;
+}
+
+function MiniPan({ cx, panY, unknowns, constant, unknownLabel }: { cx: number; panY: number; unknowns: number; constant: number; unknownLabel: string }) {
+  const items: { isX: boolean; label: string }[] = [];
+  for (let i = 0; i < unknowns; i += 1) items.push({ isX: true, label: unknownLabel });
+  if (constant !== 0) items.push({ isX: false, label: `${constant}` });
+  const bw = 19;
+  const bh = 18;
+  const gap = 3;
+  const rows: (typeof items)[] = [];
+  for (let i = 0; i < items.length; i += 3) rows.push(items.slice(i, i + 3));
+  return (
+    <g>
+      {rows.map((row, r) => {
+        const total = row.length * bw + (row.length - 1) * gap;
+        return row.map((it, c) => {
+          const x = cx - total / 2 + c * (bw + gap);
+          const y = panY - 2 - bh - r * (bh + gap);
+          return (
+            <g key={`${r}-${c}`}>
+              <rect x={x} y={y} width={bw} height={bh} rx={4} fill={it.isX ? LILAC : SOFT_INDIGO} stroke={it.isX ? PURPLE : INDIGO} strokeWidth={1.3} />
+              <text x={x + bw / 2} y={y + 13} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={it.isX ? '#4c1d95' : '#312e81'}>
+                {it.label}
+              </text>
+            </g>
+          );
+        });
+      })}
+    </g>
+  );
+}
+
+export function BalanceSequence({
+  steps,
+  unknownLabel = 'x',
+  maxWidth = 440,
+}: {
+  steps: BalanceSeqStep[];
+  unknownLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `bseq-arrow-${uid}`;
+  const W = 440;
+  const rowH = 88;
+  const H = steps.length * rowH + 6;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="A mérlegelv lépései egymás alatti kis mérlegeken" style={{ maxWidth }}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 8 5 L 0 9 z" fill={INDIGO} />
+        </marker>
+      </defs>
+      {steps.map((st, i) => {
+        const oy = 6 + i * rowH;
+        const ox = 8;
+        const lx = ox + 42;
+        const rx = ox + 128;
+        const beamY = oy + 12;
+        const panY = oy + 62;
+        const isLast = i === steps.length - 1;
+        return (
+          <g key={`bs-${i}`}>
+            <rect x={ox - 4} y={oy - 2} width={W - 8} height={rowH - 8} rx={9} fill={isLast ? SOFT_EMERALD : '#f8fafc'} stroke={isLast ? EMERALD : '#e2e8f0'} strokeWidth={1.2} />
+            <polygon points={`${ox + 79},${oy + 74} ${ox + 91},${oy + 74} ${ox + 87},${beamY + 2} ${ox + 83},${beamY + 2}`} fill={MUTED} />
+            <rect x={ox + 65} y={oy + 72} width={40} height={5} rx={2.5} fill={SLATE} />
+            <line x1={lx} y1={beamY} x2={rx} y2={beamY} stroke={SLATE} strokeWidth={3} strokeLinecap="round" />
+            <circle cx={ox + 85} cy={beamY} r={3.5} fill={PURPLE} />
+            {[lx, rx].map((cx) => (
+              <g key={cx}>
+                <line x1={cx} y1={beamY} x2={cx - 36} y2={panY} stroke={MUTED} strokeWidth={1} />
+                <line x1={cx} y1={beamY} x2={cx + 36} y2={panY} stroke={MUTED} strokeWidth={1} />
+                <path d={`M ${cx - 38} ${panY} Q ${cx} ${panY + 9} ${cx + 38} ${panY} Z`} fill="#e2e8f0" stroke={SLATE} strokeWidth={1.3} />
+              </g>
+            ))}
+            <MiniPan cx={lx} panY={panY} unknowns={st.left[0]} constant={st.left[1]} unknownLabel={unknownLabel} />
+            <MiniPan cx={rx} panY={panY} unknowns={st.right[0]} constant={st.right[1]} unknownLabel={unknownLabel} />
+            <text x={268} y={oy + 44} textAnchor="middle" fontSize={14} fontWeight={800} fill={isLast ? '#065f46' : SLATE}>
+              {st.equation}
+            </text>
+            {st.op && (
+              <g>
+                <rect x={348} y={oy + 28} width={80} height={26} rx={6} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.3} />
+                <text x={388} y={oy + 45} textAnchor="middle" fontSize={12} fontWeight={800} fill="#92400e">
+                  {`/ ${st.op}`}
+                </text>
+                <line x1={388} y1={oy + 56} x2={388} y2={oy + rowH - 2} stroke={INDIGO} strokeWidth={1.5} markerEnd={`url(#${arrowId})`} />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Miért nem szabad 0-val szorozni vagy osztani?
+// ─────────────────────────────────────────────────────────────
+
+export function ZeroOperationTrap({ maxWidth = 440 }: { maxWidth?: number }) {
+  const W = 440;
+  const H = 212;
+  const cards = [
+    {
+      x: 8,
+      title: 'Szorzás 0-val: / · 0',
+      bg: SOFT_ROSE,
+      stroke: ROSE,
+      text: '#9f1239',
+      rows: [
+        { from: '3 = 5', fromNote: 'hamis', to: '0 = 0', toNote: 'igaz?!' },
+        { from: 'x = 4', fromNote: '1 megoldás', to: '0 = 0', toNote: 'minden szám?!' },
+      ],
+      footer: 'Minden különbség eltűnik.',
+    },
+    {
+      x: 228,
+      title: 'Osztás 0-val: / : 0',
+      bg: SOFT_AMBER,
+      stroke: AMBER,
+      text: '#92400e',
+      rows: [
+        { from: '12 : 0 = ?', fromNote: '', to: '? · 0 = 12', toNote: 'nincs ilyen' },
+        { from: '0 : 0 = ?', fromNote: '', to: '? · 0 = 0', toNote: 'bármi lehet' },
+      ],
+      footer: 'Nincs értelmezve.',
+    },
+  ];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mi történik, ha egy egyenletet 0-val szorzunk vagy osztunk" style={{ maxWidth }}>
+      {cards.map((c) => (
+        <g key={c.title}>
+          <rect x={c.x} y={8} width={204} height={196} rx={10} fill="#ffffff" stroke={c.stroke} strokeWidth={1.7} />
+          <rect x={c.x} y={8} width={204} height={32} rx={10} fill={c.bg} />
+          <rect x={c.x} y={30} width={204} height={10} fill={c.bg} />
+          <text x={c.x + 102} y={29} textAnchor="middle" fontSize={13} fontWeight={800} fill={c.text}>
+            {c.title}
+          </text>
+          {c.rows.map((r, i) => {
+            const y = 52 + i * 60;
+            return (
+              <g key={`${c.title}-${i}`}>
+                <text x={c.x + 102} y={y + 14} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={SLATE}>
+                  {r.fromNote ? `${r.from}   (${r.fromNote})` : r.from}
+                </text>
+                <text x={c.x + 102} y={y + 31} textAnchor="middle" fontSize={12} fontWeight={700} fill={MUTED}>
+                  ↓
+                </text>
+                <text x={c.x + 102} y={y + 48} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={c.text}>
+                  {`${r.to}   (${r.toNote})`}
+                </text>
+              </g>
+            );
+          })}
+          <rect x={c.x + 12} y={170} width={180} height={24} rx={6} fill={c.bg} />
+          <text x={c.x + 102} y={186} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={c.text}>
+            {c.footer}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Két oszlop összevetése (két megoldási út, illetve B.o. és J.o. ellenőrzése)
+// ─────────────────────────────────────────────────────────────
+
+export function TwoColumnCompare({
+  title,
+  left,
+  right,
+  result,
+  resultTone = 'ok',
+  ariaLabel = 'Két oszlop összevetése',
+  maxWidth = 440,
+}: {
+  title?: string;
+  left: { title: string; lines: string[] };
+  right: { title: string; lines: string[] };
+  result?: string;
+  resultTone?: 'ok' | 'bad' | 'neutral';
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const top = title ? 30 : 6;
+  const lineH = 25;
+  const n = Math.max(left.lines.length, right.lines.length);
+  const colH = 34 + n * lineH + 8;
+  const H = top + colH + (result ? 46 : 8);
+  const rt =
+    resultTone === 'ok'
+      ? { fill: SOFT_EMERALD, stroke: EMERALD, text: '#065f46' }
+      : resultTone === 'bad'
+        ? { fill: SOFT_ROSE, stroke: ROSE, text: '#9f1239' }
+        : { fill: SOFT_AMBER, stroke: AMBER, text: '#92400e' };
+  const cols = [
+    { x: 8, data: left, bg: SOFT_INDIGO, stroke: INDIGO, text: '#312e81' },
+    { x: 228, data: right, bg: LILAC, stroke: PURPLE, text: '#4c1d95' },
+  ];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      {title && (
+        <text x={W / 2} y={20} textAnchor="middle" fontSize={13} fontWeight={700} fill={SLATE}>
+          {title}
+        </text>
+      )}
+      {cols.map((c) => (
+        <g key={c.x}>
+          <rect x={c.x} y={top} width={204} height={colH} rx={9} fill="#ffffff" stroke={c.stroke} strokeWidth={1.5} />
+          <rect x={c.x} y={top} width={204} height={28} rx={9} fill={c.bg} />
+          <rect x={c.x} y={top + 18} width={204} height={10} fill={c.bg} />
+          <text x={c.x + 102} y={top + 19} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={c.text}>
+            {c.data.title}
+          </text>
+          {c.data.lines.map((ln, i) => (
+            <text key={`${c.x}-${i}`} x={c.x + 102} y={top + 50 + i * lineH} textAnchor="middle" fontSize={13} fontWeight={600} fill={SLATE}>
+              {ln}
+            </text>
+          ))}
+        </g>
+      ))}
+      {result && (
+        <g>
+          <rect x={110} y={top + colH + 10} width={220} height={30} rx={8} fill={rt.fill} stroke={rt.stroke} strokeWidth={1.6} />
+          <text x={220} y={top + colH + 30} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={rt.text}>
+            {result}
+          </text>
+        </g>
+      )}
     </svg>
   );
 }

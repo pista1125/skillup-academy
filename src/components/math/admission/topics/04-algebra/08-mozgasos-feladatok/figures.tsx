@@ -216,7 +216,7 @@ export function UnitConversionCard({ maxWidth = 450 }: { maxWidth?: number }) {
       {/* Alsó panel: perc → óra */}
       <rect x="10" y="110" width="430" height="106" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
       <text x="225" y="129" textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
-        Perc átváltása órába (osztás 60-nal!) — 1 óra 30 perc = 1,5 óra ≠ 1,3 óra
+        Perc átváltása órába (osztás 60-nal!): 1 óra 30 perc = 1,5 óra ≠ 1,3 óra
       </text>
 
       {timeChips.map((chip, idx) => {
@@ -786,6 +786,521 @@ export function DistanceTimeGraph({
           fontWeight={700}
           fill={INDIGO}
         >
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/** Szám magyar formátumban (tizedesvessző, legfeljebb 2 tizedes). */
+function fmtNum(x: number): string {
+  const r = Math.round(x * 100) / 100;
+  return String(r).replace('.', ',');
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5. s–v–t táblázat (a mozgásos feladat „adatlapja”)
+// ─────────────────────────────────────────────────────────────
+
+export interface MotionPlanRow {
+  label: string;
+  s: string;
+  v: string;
+  t: string;
+}
+
+/**
+ * Táblázat a mozgásos feladat adataihoz: soronként egy mozgó (vagy szakasz), oszlopok: út, sebesség, idő.
+ * A „?” tartalmú cella rózsaszín (ez a keresett adat).
+ */
+export function MotionPlanTable({
+  rows,
+  caption,
+  maxWidth = 440,
+}: {
+  rows: MotionPlanRow[];
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const captionLines = wrapSvgCaption(caption, 56);
+  const width = 440;
+  const headH = 30;
+  const rowH = 32;
+  const top = 8;
+  const tableBottom = top + headH + rows.length * rowH;
+  const height = tableBottom + 10 + (captionLines.length > 0 ? captionLines.length * 16 + 6 : 0);
+  const cols = [
+    { x: 10, w: 140 },
+    { x: 150, w: 92 },
+    { x: 242, w: 92 },
+    { x: 334, w: 96 },
+  ];
+  const heads = [
+    { text: '', fill: '#f8fafc', color: SLATE },
+    { text: 'út (s)', fill: LILAC, color: '#4c1d95' },
+    { text: 'sebesség (v)', fill: SOFT_INDIGO, color: '#312e81' },
+    { text: 'idő (t)', fill: SOFT_EMERALD, color: '#065f46' },
+  ];
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Út, sebesség és idő táblázata" style={{ maxWidth }}>
+      {heads.map((h, ci) => (
+        <g key={`h-${ci}`}>
+          <rect x={cols[ci].x} y={top} width={cols[ci].w} height={headH} fill={h.fill} stroke="#cbd5e1" strokeWidth={1.2} />
+          <text x={cols[ci].x + cols[ci].w / 2} y={top + 20} textAnchor="middle" fontSize={12} fontWeight={800} fill={h.color}>
+            {h.text}
+          </text>
+        </g>
+      ))}
+      {rows.map((r, ri) => {
+        const y = top + headH + ri * rowH;
+        const cells = [r.label, r.s, r.v, r.t];
+        return (
+          <g key={`r-${ri}`}>
+            {cells.map((c, ci) => {
+              const unknown = ci > 0 && c.includes('?');
+              return (
+                <g key={`c-${ri}-${ci}`}>
+                  <rect
+                    x={cols[ci].x}
+                    y={y}
+                    width={cols[ci].w}
+                    height={rowH}
+                    fill={unknown ? SOFT_ROSE : '#ffffff'}
+                    stroke="#cbd5e1"
+                    strokeWidth={1.2}
+                  />
+                  <text
+                    x={ci === 0 ? cols[ci].x + 10 : cols[ci].x + cols[ci].w / 2}
+                    y={y + 21}
+                    textAnchor={ci === 0 ? 'start' : 'middle'}
+                    fontSize={12.5}
+                    fontWeight={ci === 0 ? 700 : 800}
+                    fill={unknown ? ROSE : SLATE}
+                  >
+                    {c}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+      {captionLines.map((line, li) => (
+        <text key={`cap-${li}`} x={width / 2} y={tableBottom + 20 + li * 16} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Óránkénti szakaszok: miért s = v · t
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Az út egyenlő, egyórás darabokra bontva: minden órában `speed` km-t tesz meg a jármű,
+ * így `hours` óra alatt `hours · speed` km-t.
+ */
+export function HourlyStepsBar({
+  speed,
+  hours,
+  totalLabel,
+  caption,
+  maxWidth = 460,
+}: {
+  speed: number;
+  hours: number;
+  totalLabel?: string;
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const captionLines = wrapSvgCaption(caption, 58);
+  const width = 460;
+  const x0 = 30;
+  const x1 = 430;
+  const chunk = (x1 - x0) / hours;
+  const height = 150 + (captionLines.length > 0 ? captionLines.length * 16 + 4 : 0);
+  const total = totalLabel ?? `${hours} · ${fmtNum(speed)} = ${fmtNum(hours * speed)} km`;
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Az út egyórás szakaszokra bontva" style={{ maxWidth }}>
+      {Array.from({ length: hours }, (_, i) => (
+        <g key={`ch-${i}`}>
+          <rect
+            x={x0 + i * chunk}
+            y={34}
+            width={chunk}
+            height={30}
+            fill={i % 2 === 0 ? LILAC : SOFT_INDIGO}
+            stroke={i % 2 === 0 ? PURPLE : INDIGO}
+            strokeWidth={1.4}
+          />
+          <text x={x0 + (i + 0.5) * chunk} y={54} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+            {fmtNum(speed)} km
+          </text>
+          <text x={x0 + (i + 0.5) * chunk} y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill={MUTED}>
+            {i + 1}. óra
+          </text>
+        </g>
+      ))}
+      {Array.from({ length: hours + 1 }, (_, i) => (
+        <g key={`tk-${i}`}>
+          <line x1={x0 + i * chunk} y1={64} x2={x0 + i * chunk} y2={74} stroke={SLATE} strokeWidth={1.5} />
+          <text x={x0 + i * chunk} y={88} textAnchor="middle" fontSize={11} fontWeight={600} fill={MUTED}>
+            {i === 0 ? '0' : `${i} óra`}
+          </text>
+        </g>
+      ))}
+      <line x1={x0} y1={104} x2={x0} y2={116} stroke={SLATE} strokeWidth={1.6} />
+      <line x1={x1} y1={104} x2={x1} y2={116} stroke={SLATE} strokeWidth={1.6} />
+      <line x1={x0} y1={110} x2={x1} y2={110} stroke={SLATE} strokeWidth={1.6} />
+      <rect x={width / 2 - 90} y={98} width={180} height={24} rx={7} fill="#ffffff" stroke={PURPLE} strokeWidth={1.4} />
+      <text x={width / 2} y={114} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={PURPLE}>
+        {total}
+      </text>
+      {captionLines.map((line, li) => (
+        <text key={`cap-${li}`} x={width / 2} y={142 + li * 16} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Pillanatképek: hogyan változik a két jármű távolsága óráról órára
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Két mozgó helyzete több időpontban, soronként egy pillanatkép.
+ * - `meeting`: szemből, a kezdeti távolság `d`, a távolság óránként `v1 + v2`-vel csökken.
+ * - `catchup`: azonos irány, a lassabb (2.) `d`-vel előrébb van, a távolság óránként `v1 − v2`-vel csökken.
+ * - `apart`: egy pontból ellentétes irányba, a távolság óránként `v1 + v2`-vel nő.
+ */
+export function GapSnapshots({
+  mode,
+  v1,
+  v2,
+  d = 0,
+  times,
+  names = ['A', 'B'],
+  timeLabels,
+  caption,
+  maxWidth = 460,
+}: {
+  mode: 'meeting' | 'catchup' | 'apart';
+  v1: number;
+  v2: number;
+  d?: number;
+  times: number[];
+  names?: [string, string];
+  /** Soronkénti időfelirat (alapból „indulás”, „1 óra”, …). */
+  timeLabels?: string[];
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const captionLines = wrapSvgCaption(caption, 58);
+  const width = 460;
+  const trackL = 96;
+  const trackR = 440;
+  const rowH = 46;
+  const top = 34;
+  const tMax = Math.max(...times);
+  const pos = (t: number): [number, number] => {
+    if (mode === 'meeting') return [v1 * t, d - v2 * t];
+    if (mode === 'catchup') return [v1 * t, d + v2 * t];
+    return [-v1 * t, v2 * t];
+  };
+  const [lo, hi] =
+    mode === 'meeting'
+      ? [0, d]
+      : mode === 'catchup'
+        ? [0, Math.max(v1 * tMax, d + v2 * tMax)]
+        : [-v1 * tMax, v2 * tMax];
+  const toX = (p: number) => trackL + ((p - lo) / (hi - lo || 1)) * (trackR - trackL);
+  const height = top + times.length * rowH + 6 + (captionLines.length > 0 ? captionLines.length * 16 + 4 : 0);
+  const col2 = mode === 'catchup' ? AMBER : EMERALD;
+  const rateText =
+    mode === 'catchup'
+      ? `óránként ${fmtNum(v1)} − ${fmtNum(v2)} = ${fmtNum(v1 - v2)} km-rel közelebb`
+      : mode === 'meeting'
+        ? `óránként ${fmtNum(v1)} + ${fmtNum(v2)} = ${fmtNum(v1 + v2)} km-rel közelebb`
+        : `óránként ${fmtNum(v1)} + ${fmtNum(v2)} = ${fmtNum(v1 + v2)} km-rel távolabb`;
+  const aria =
+    mode === 'meeting'
+      ? 'Szembehaladás pillanatképei óráról órára'
+      : mode === 'catchup'
+        ? 'Utolérés pillanatképei óráról órára'
+        : 'Ellentétes irányú távolodás pillanatképei';
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={aria} style={{ maxWidth }}>
+      <text x={width / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={800} fill={ROSE}>
+        {rateText}
+      </text>
+      {times.map((t, ri) => {
+        const y = top + ri * rowH + 24;
+        const [p1, p2] = pos(t);
+        const [s1, s2] = pos(0);
+        const x1 = toX(p1);
+        const x2 = toX(p2);
+        const gap = Math.abs(p2 - p1);
+        const met = gap < 1e-9;
+        return (
+          <g key={`row-${ri}`}>
+            <text x={10} y={y + 4} fontSize={11.5} fontWeight={800} fill={SLATE}>
+              {timeLabels?.[ri] ?? (t === 0 ? 'indulás' : `${fmtNum(t)} óra`)}
+            </text>
+            <line x1={trackL} y1={y} x2={trackR} y2={y} stroke="#cbd5e1" strokeWidth={2} strokeLinecap="round" />
+            <line x1={toX(s1)} y1={y} x2={x1} y2={y} stroke={PURPLE} strokeWidth={4} strokeOpacity={0.35} />
+            <line x1={toX(s2)} y1={y} x2={x2} y2={y} stroke={col2} strokeWidth={4} strokeOpacity={0.35} />
+            {!met && (
+              <g>
+                <line x1={x1} y1={y - 12} x2={x2} y2={y - 12} stroke={ROSE} strokeWidth={1.4} strokeDasharray="4 3" />
+                <text x={(x1 + x2) / 2} y={y - 16} textAnchor="middle" fontSize={11} fontWeight={800} fill={ROSE}>
+                  {fmtNum(gap)} km
+                </text>
+              </g>
+            )}
+            <circle cx={x1} cy={y} r={9} fill={PURPLE} />
+            <text x={x1} y={y + 4} textAnchor="middle" fontSize={10.5} fontWeight={800} fill="#ffffff">
+              {names[0]}
+            </text>
+            {!met && (
+              <g>
+                <circle cx={x2} cy={y} r={9} fill={col2} />
+                <text x={x2} y={y + 4} textAnchor="middle" fontSize={10.5} fontWeight={800} fill="#ffffff">
+                  {names[1]}
+                </text>
+              </g>
+            )}
+            {met && (
+              <g>
+                <circle cx={x1} cy={y} r={13} fill="none" stroke={ROSE} strokeWidth={2} />
+                <text x={x1 < width / 2 ? x1 + 18 : x1 - 18} y={y - 12} textAnchor={x1 < width / 2 ? 'start' : 'end'} fontSize={11} fontWeight={800} fill={ROSE}>
+                  {mode === 'catchup' ? 'utoléri' : mode === 'apart' ? 'közös indulás' : 'találkoznak'}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+      {captionLines.map((line, li) => (
+        <text
+          key={`cap-${li}`}
+          x={width / 2}
+          y={top + times.length * rowH + 14 + li * 16}
+          textAnchor="middle"
+          fontSize={12}
+          fontWeight={700}
+          fill={INDIGO}
+        >
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Idősáv: menetszakaszok és pihenők egymás után (órával)
+// ─────────────────────────────────────────────────────────────
+
+export interface TimelineSegment {
+  label: string;
+  /** A szakasz hossza percben (a sáv arányos szélességéhez). */
+  minutes: number;
+  kind: 'move' | 'rest';
+  /** A sáv fölé írt időtartam (alapból „N perc”); „?” esetén rózsaszín. */
+  durationLabel?: string;
+  /** A sáv alá írt rövid adat, pl. „75 km, 90 km/h”. */
+  detail?: string;
+}
+
+function addClock(clock: string, minutes: number): string {
+  const [h, m] = clock.split(':').map(Number);
+  const tot = h * 60 + m + Math.round(minutes);
+  const hh = Math.floor(tot / 60) % 24;
+  const mm = tot % 60;
+  return `${hh}:${String(mm).padStart(2, '0')}`;
+}
+
+/**
+ * Egymás utáni menet- és pihenőszakaszok idősávja. `startClock` megadásakor a határokra kiírja az órát;
+ * `hideEnd` esetén a végpont órája „?” (ha a feladat éppen ezt kérdezi).
+ */
+export function SegmentTimeline({
+  segments,
+  startClock,
+  hideEnd = false,
+  caption,
+  maxWidth = 460,
+}: {
+  segments: TimelineSegment[];
+  startClock?: string;
+  hideEnd?: boolean;
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const captionLines = wrapSvgCaption(caption, 58);
+  const width = 460;
+  const x0 = 24;
+  const barW = 412;
+  const minW = 70;
+  const total = segments.reduce((a, s) => a + s.minutes, 0) || 1;
+  let widths = segments.map((s) => (s.minutes / total) * barW);
+  const small = widths.filter((w) => w < minW).length;
+  if (small > 0 && small < segments.length) {
+    const bigSum = widths.filter((w) => w >= minW).reduce((a, b) => a + b, 0);
+    const rest = barW - small * minW;
+    widths = widths.map((w) => (w < minW ? minW : (w / bigSum) * rest));
+  }
+  const xs: number[] = [x0];
+  widths.forEach((w) => xs.push(xs[xs.length - 1] + w));
+  const barY = 34;
+  const barH = 32;
+  const hasDetail = segments.some((s) => s.detail);
+  const clockY = barY + barH + (hasDetail ? 36 : 18);
+  const baseH = startClock ? clockY + 14 : barY + barH + (hasDetail ? 26 : 8);
+  const height = baseH + (captionLines.length > 0 ? captionLines.length * 16 + 8 : 4);
+  let cum = 0;
+  const clocks = startClock
+    ? [startClock, ...segments.map((s) => {
+        cum += s.minutes;
+        return addClock(startClock, cum);
+      })]
+    : [];
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Menetszakaszok és pihenők idősávja" style={{ maxWidth }}>
+      {segments.map((s, i) => {
+        const move = s.kind === 'move';
+        const dl = s.durationLabel ?? `${fmtNum(s.minutes)} perc`;
+        const q = dl.includes('?');
+        return (
+          <g key={`sg-${i}`}>
+            <rect
+              x={xs[i]}
+              y={barY}
+              width={widths[i]}
+              height={barH}
+              fill={move ? SOFT_INDIGO : SOFT_AMBER}
+              stroke={move ? INDIGO : AMBER}
+              strokeWidth={1.4}
+              strokeDasharray={move ? undefined : '5 3'}
+            />
+            <text x={xs[i] + widths[i] / 2} y={barY + 20} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={move ? '#312e81' : '#92400e'}>
+              {s.label}
+            </text>
+            <text x={xs[i] + widths[i] / 2} y={barY - 8} textAnchor="middle" fontSize={11} fontWeight={800} fill={q ? ROSE : SLATE}>
+              {dl}
+            </text>
+            {s.detail && (
+              <text x={xs[i] + widths[i] / 2} y={barY + barH + 16} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={MUTED}>
+                {s.detail}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {clocks.map((c, i) => {
+        const last = i === clocks.length - 1;
+        const q = last && hideEnd;
+        return (
+          <g key={`ck-${i}`}>
+            <line x1={xs[i]} y1={barY + barH} x2={xs[i]} y2={clockY - 12} stroke={MUTED} strokeWidth={1} strokeDasharray="2 2" />
+            <text
+              x={i === 0 ? Math.max(xs[i], 18) : last ? Math.min(xs[i], width - 18) : xs[i]}
+              y={clockY}
+              textAnchor="middle"
+              fontSize={11.5}
+              fontWeight={800}
+              fill={q ? ROSE : PURPLE}
+            >
+              {q ? '?' : c}
+            </text>
+          </g>
+        );
+      })}
+      {captionLines.map((line, li) => (
+        <text key={`cap-${li}`} x={width / 2} y={baseH + 14 + li * 16} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 9. Oda-vissza út vázlata
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Oda-vissza út: felül az odaút nyila, alul a visszaúté, középen a távolság, a célnál opcionális pihenő.
+ * Bármelyik felirat „?”-t tartalmazhat (rózsaszín keret).
+ */
+export function RoundTripSketch({
+  from = 'A',
+  to = 'B',
+  distanceLabel,
+  goLabel,
+  backLabel,
+  restLabel,
+  caption,
+  maxWidth = 460,
+}: {
+  from?: string;
+  to?: string;
+  distanceLabel: string;
+  goLabel: string;
+  backLabel: string;
+  restLabel?: string;
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const mGo = `rt-g-${uid}`;
+  const mBack = `rt-b-${uid}`;
+  const captionLines = wrapSvgCaption(caption, 58);
+  const width = 460;
+  const height = 168 + (captionLines.length > 0 ? captionLines.length * 16 + 4 : 0);
+  const pill = (x: number, y: number, w: number, text: string, fill: string, stroke: string, color: string) => {
+    const q = text.includes('?');
+    return (
+      <g>
+        <rect x={x - w / 2} y={y} width={w} height={22} rx={7} fill={q ? SOFT_ROSE : fill} stroke={q ? ROSE : stroke} strokeWidth={1.4} />
+        <text x={x} y={y + 15} textAnchor="middle" fontSize={12} fontWeight={800} fill={q ? ROSE : color}>
+          {text}
+        </text>
+      </g>
+    );
+  };
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Oda-vissza út vázlata" style={{ maxWidth }}>
+      <defs>
+        <marker id={mGo} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={PURPLE} />
+        </marker>
+        <marker id={mBack} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={EMERALD} />
+        </marker>
+      </defs>
+      {pill(230, 8, 190, goLabel, LILAC, PURPLE, '#4c1d95')}
+      <line x1={70} y1={42} x2={390} y2={42} stroke={PURPLE} strokeWidth={2.5} markerEnd={`url(#${mGo})`} />
+      <line x1={50} y1={80} x2={410} y2={80} stroke="#94a3b8" strokeWidth={3} strokeLinecap="round" />
+      {pill(230, 69, 120, distanceLabel, '#ffffff', '#cbd5e1', SLATE)}
+      <circle cx={50} cy={80} r={13} fill={PURPLE} />
+      <text x={50} y={85} textAnchor="middle" fontSize={12} fontWeight={800} fill="#ffffff">
+        {from}
+      </text>
+      <circle cx={410} cy={80} r={13} fill={EMERALD} />
+      <text x={410} y={85} textAnchor="middle" fontSize={12} fontWeight={800} fill="#ffffff">
+        {to}
+      </text>
+      <line x1={390} y1={118} x2={70} y2={118} stroke={EMERALD} strokeWidth={2.5} markerEnd={`url(#${mBack})`} />
+      {pill(230, 128, 190, backLabel, SOFT_EMERALD, EMERALD, '#065f46')}
+      {restLabel && pill(400, 128, 104, restLabel, SOFT_AMBER, AMBER, '#92400e')}
+      {captionLines.map((line, li) => (
+        <text key={`cap-${li}`} x={width / 2} y={168 + li * 16} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
           {line}
         </text>
       ))}

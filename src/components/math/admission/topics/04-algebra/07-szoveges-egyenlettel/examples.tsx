@@ -1,9 +1,13 @@
 import type { ExamType, LessonBlock } from '../../../types';
+import { TapeDiagram } from '../../01-gondolkodasi-modszerek/06-szoveges-strategiak/figures';
 import {
   AgeShiftTimeline,
   ConsecutiveNumbersDiagram,
+  ModelTable,
+  RectangleHalfPerimeter,
   RemainderEquationBar,
   TapeToEquationDiagram,
+  TransferBalance,
 } from './figures';
 
 // Szintek (ez az altéma a 6. és a 8. osztályos felvételin szerepel)
@@ -18,7 +22,7 @@ export const szovegesEgyenlettelExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin az egyenlettel megoldható szöveges feladatoknál az egyszerűbb **összeg–többszörös**, **egymást követő számok**, **átpakolós** és **életkoros** helyzetek jelennek meg. A kulcs a pontos jelölés ($x$ kiválasztása), a zárójelek helyes használata és a feladat szövegébe történő visszaellenőrzés.`,
+    body: `A 6. osztályos felvételin az egyenlettel megoldható szöveges feladatoknál az egyszerűbb **összeg–többszörös** (részes), **egymást követő számok**, **átpakolós**, **kétféle jegy vagy érme** és **életkoros** helyzetek jelennek meg. A kulcs a pontos jelölés ($x$ kiválasztása), a zárójelek helyes használata és a feladat szövegébe történő visszaellenőrzés.`,
     typicalTasks: [
       'Peti és Anna együtt $42$ matricát gyűjtött. Annának $6$-tal több van, mint Peti kétszerese. Hány van külön-külön?',
       'Három egymást követő egész szám összege $78$. Melyik a legnagyobb?',
@@ -72,6 +76,34 @@ b) Bori és az édesanyja életkorának összege most $48$ év. Az édesanyja po
   },
   {
     type: 'example',
+    title: 'Papírgyűjtés három osztályban',
+    difficulty: 1,
+    basedOn: 'Részes feladatok: szakaszos ábrából egyenlet',
+    levels: HATODIK,
+    problem: `A papírgyűjtésen a három hatodik osztály összesen $255\\text{ kg}$ papírt gyűjtött. A 6.b kétszer annyit gyűjtött, mint a 6.a, a 6.c pedig $15\\text{ kg}$-mal többet, mint a 6.a. Hány kilogramm papírt gyűjtött az egyes osztály?`,
+    figure: (
+      <TapeDiagram
+        unit={64}
+        labelWidth={50}
+        rows={[
+          { label: '6.a', segs: [{ w: 1, text: '?' }] },
+          { label: '6.b', segs: [{ w: 1 }, { w: 1 }] },
+          { label: '6.c', segs: [{ w: 1 }, { w: 0.7, text: '15', tone: 'extra' }] },
+        ]}
+        total="255 kg"
+      />
+    ),
+    steps: [
+      { text: `**1. Jelölés:** mindkét másik osztályt a 6.a-hoz hasonlítják, ezért legyen a 6.a által gyűjtött papír $x\\text{ kg}$.` },
+      { text: `**2. Kifejezések:** a 6.b $2x\\text{ kg}$-ot, a 6.c $(x + 15)\\text{ kg}$-ot gyűjtött. Az ábrán ez négy egyforma szakasz és egy $15$-ös többlet.` },
+      { text: `**3. Egyenlet:** $x + 2x + (x + 15) = 255$.` },
+      { text: `**4. Megoldás:** $4x + 15 = 255 \\implies 4x = 240 \\implies x = 60$. A 6.a $60\\text{ kg}$-ot, a 6.b $2 \\cdot 60 = 120\\text{ kg}$-ot, a 6.c $60 + 15 = 75\\text{ kg}$-ot gyűjtött.` },
+      { text: `**5. Ellenőrzés a szövegben:** a $120$ valóban kétszerese a $60$-nak, a $75$ valóban $15$-tel több a $60$-nál, és $60 + 120 + 75 = 255$. ✓` },
+    ],
+    answer: `A 6.a $60\\text{ kg}$, a 6.b $120\\text{ kg}$, a 6.c $75\\text{ kg}$ papírt gyűjtött.`,
+  },
+  {
+    type: 'example',
     title: 'Kétjegyű szám felírása egy ismeretlennel',
     difficulty: 1,
     basedOn: 'Páros, páratlan és kétjegyű számok',
@@ -122,6 +154,34 @@ b) Bori és az édesanyja életkorának összege most $48$ év. Az édesanyja po
   },
   {
     type: 'example',
+    title: 'Mozijegyek kétféle áron',
+    difficulty: 2,
+    basedOn: 'Kétféle dolog: darabszám és érték',
+    problem: `Egy sportegyesület $24$ mozijegyet vett a csapatnak. A gyerekjegy $1400\\text{ Ft}$, a felnőttjegy $2100\\text{ Ft}$ volt, és összesen $38\\,500\\text{ Ft}$-ot fizettek. Hány gyerekjegyet és hány felnőttjegyet vettek?`,
+    steps: [
+      {
+        text: `**1. Jelölés és adattáblázat:** legyen a gyerekjegyek száma $x$. Mivel összesen $24$ jegy volt, a felnőttjegyek száma $24 - x$.`,
+        figure: (
+          <ModelTable
+            headers={['Jegy', 'Darab', 'Egy jegy (Ft)', 'Érték (Ft)']}
+            rows={[
+              ['gyerek', 'x', '1400', '1400x'],
+              ['felnőtt', '24 − x', '2100', '2100 · (24 − x)'],
+            ]}
+            colWidths={[90, 90, 110, 150]}
+            note="Összesen: 38 500 Ft"
+          />
+        ),
+      },
+      { text: `**2. Egyenlet:** a kétféle jegy ára együtt $38\\,500\\text{ Ft}$: $1400x + 2100 \\cdot (24 - x) = 38\\,500$.` },
+      { text: `**3. Megoldás:** a zárójel felbontása után $1400x + 50\\,400 - 2100x = 38\\,500$, azaz $50\\,400 - 700x = 38\\,500$. Ebből $700x = 11\\,900$, így $x = 17$. Gyerekjegy $17$, felnőttjegy $24 - 17 = 7$ darab.` },
+      { text: `**4. Ellenőrzés a szövegben:** $17 + 7 = 24$ jegy ✓; $17 \\cdot 1400 = 23\\,800$ és $7 \\cdot 2100 = 14\\,700$, együtt $38\\,500\\text{ Ft}$ ✓.` },
+      { text: `**Másik út (csere, 4.6):** ha mind a $24$ jegy felnőttjegy lenne, $24 \\cdot 2100 = 50\\,400\\text{ Ft}$ lenne az ár, ez $11\\,900$-zal több. Egy felnőttjegy gyerekjegyre cserélése $700\\text{ Ft}$-tal csökkenti az árat, így $11\\,900 : 700 = 17$ gyerekjegy kell. Ugyanaz, mint az egyenlet $50\\,400 - 700x$ sora.` },
+    ],
+    answer: `$17$ gyerekjegyet és $7$ felnőttjegyet vettek.`,
+  },
+  {
+    type: 'example',
     title: 'Téglalap kerülete és háromszög szögei egyenlettel',
     difficulty: 2,
     basedOn: 'Geometriai feladatok és a 7 pontos leírás',
@@ -130,7 +190,11 @@ b) Bori és az édesanyja életkorának összege most $48$ év. Az édesanyja po
 b) Egy háromszög második szöge kétszerese az elsőnek, a harmadik szöge pedig $20^\\circ$-kal nagyobb az elsőnél. Mekkorák a háromszög szögei?`,
     steps: [
       { text: `**a) Jelölés:** legyen a rövidebb oldal $x\\text{ cm}$, ekkor a hosszabb oldal $(3x - 5)\\text{ cm}$.` },
-      { text: `A kerület $K = 2(a + b)$, ezért $2(x + 3x - 5) = 54$. Osszunk $2$-vel (félkerület!): $4x - 5 = 27 \\implies 4x = 32 \\implies x = 8\\text{ cm}$. A hosszabb oldal: $3 \\cdot 8 - 5 = 19\\text{ cm}$. (Ellenőrzés: $2 \\cdot (8 + 19) = 54\\text{ cm}$.)` },
+      {
+        text: `A kerület $K = 2(a + b)$, ezért két szomszédos oldal összege a félkerület, $54 : 2 = 27\\text{ cm}$.`,
+        figure: <RectangleHalfPerimeter halfLabel="x + (3x − 5) = 54 : 2" />,
+      },
+      { text: `Egyenlettel: $2(x + 3x - 5) = 54$. Osszunk $2$-vel (félkerület!): $4x - 5 = 27 \\implies 4x = 32 \\implies x = 8\\text{ cm}$. A hosszabb oldal: $3 \\cdot 8 - 5 = 19\\text{ cm}$. (Ellenőrzés: $2 \\cdot (8 + 19) = 54\\text{ cm}$.)` },
       { text: `**b) Jelölés:** az első szög legyen $\\alpha = x^\\circ$, a második $\\beta = 2x^\\circ$, a harmadik $\\gamma = (x + 20)^\\circ$.` },
       { text: `A belső szögek összege $180^\\circ$: $x + 2x + (x + 20) = 180 \\implies 4x + 20 = 180 \\implies 4x = 160 \\implies x = 40^\\circ$. A szögek: $40^\\circ$, $80^\\circ$ és $60^\\circ$. (Ellenőrzés: $40^\\circ + 80^\\circ + 60^\\circ = 180^\\circ$.)` },
     ],
@@ -147,9 +211,9 @@ b) Egy háromszög második szöge kétszerese az elsőnek, a harmadik szöge pe
     steps: [
       { text: `**1. Jelölés:** legyen a teljes túratáv $x\\text{ km}$.` },
       { text: `**2. Részek felírása:**
-- 1. nap: $\\frac{1}{3}x$.
-- Az 1. nap utáni maradék: $x - \\frac{1}{3}x = \\frac{2}{3}x$.
-- 2. nap (a maradék $\\frac{3}{4}$-e): $\\frac{3}{4} \\cdot \\frac{2}{3}x = \\frac{1}{2}x$.` },
+- az első napon: $\\frac{1}{3}x$.
+- az első nap utáni maradék: $x - \\frac{1}{3}x = \\frac{2}{3}x$.
+- a második napon (a maradék $\\frac{3}{4}$-e): $\\frac{3}{4} \\cdot \\frac{2}{3}x = \\frac{1}{2}x$.` },
       { text: `**3. Egyenlet:** a három nap együtt adja a teljes $x$ utat: $\\frac{1}{3}x + \\frac{1}{2}x + 6 = x$.` },
       { text: `**4. Megoldás:** szorozzuk meg mindkét oldalt a közös nevezővel ($6$-tal): $2x + 3x + 36 = 6x \\implies 5x + 36 = 6x \\implies x = 36\\text{ km}$.` },
       { text: `**5. Ellenőrzés:** 1. nap $\\frac{1}{3}\\cdot 36 = 12\\text{ km}$ (marad $24\\text{ km}$); 2. nap $\\frac{3}{4}\\cdot 24 = 18\\text{ km}$; 3. napra marad $24 - 18 = 6\\text{ km}$.` },
@@ -178,6 +242,35 @@ b) Hány évvel ezelőtt volt az édesanyja **ötször** annyi idős, mint Lili?
   },
   {
     type: 'example',
+    title: 'Matricaátadás, amely után megfordul a sorrend',
+    difficulty: 3,
+    basedOn: 'Összeg, különbség, többszörös és egymást követő számok',
+    levels: HATODIK,
+    problem: `Emmának háromszor annyi matricája van, mint Daninak. Emma odaad Daninak $14$ matricát, és ezután Daninak $2$-vel több matricája lesz, mint Emmának. Hány matricája volt eredetileg Daninak és Emmának?`,
+    steps: [
+      {
+        text: `**1. Jelölés és kifejezések:** Emmát Danihoz hasonlítják, ezért legyen Dani matricáinak száma eredetileg $x$, Emmáé $3x$. Az átadás után Emmának $3x - 14$, Daninak $x + 14$ matricája lesz.`,
+        figure: (
+          <TransferBalance
+            nameA="Emma"
+            nameB="Dani"
+            beforeA="3x"
+            beforeB="x"
+            amount="14"
+            afterA="3x − 14"
+            afterB="x + 14"
+            note="Utána Dani 2-vel több: x + 14 = (3x − 14) + 2"
+          />
+        ),
+      },
+      { text: `**2. Egyenlet:** Az átadás után Dani matricáinak száma $2$-vel több, mint Emmáé, vagyis Dani matricái $=$ Emma matricái $+ 2$: $x + 14 = (3x - 14) + 2$.` },
+      { text: `**3. Megoldás:** $x + 14 = 3x - 12$. Kivonunk mindkét oldalból $x$-et, és hozzáadunk $12$-t: $26 = 2x$, így $x = 13$. Daninak eredetileg $13$, Emmának $3 \\cdot 13 = 39$ matricája volt.` },
+      { text: `**4. Ellenőrzés a szövegben:** $39$ valóban háromszorosa a $13$-nak ✓. Átadás után Emmának $39 - 14 = 25$, Daninak $13 + 14 = 27$ matricája lesz, és $27$ valóban $2$-vel több a $25$-nél ✓. (A sorrend megfordult: eddig Emmának volt több.)` },
+    ],
+    answer: `Daninak eredetileg $13$, Emmának $39$ matricája volt.`,
+  },
+  {
+    type: 'example',
     title: 'Törtrészek és maradék konstans összeggel',
     difficulty: 3,
     basedOn: 'Törtrészek és a maradék egyenletben',
@@ -188,11 +281,43 @@ b) Hány évvel ezelőtt volt az édesanyja **ötször** annyi idős, mint Lili?
       { text: `**2. A könyv után megmaradt pénz:** $x - \\left(\\frac{1}{3}x + 600\\right) = \\frac{2}{3}x - 600$.` },
       { text: `**3. A társasjáték ára (a maradék fele + 400):** $\\frac{1}{2}\\left(\\frac{2}{3}x - 600\\right) + 400 = \\frac{1}{3}x - 300 + 400 = \\frac{1}{3}x + 100$.` },
       { text: `**4. Egyenlet a megmaradt $2200\\text{ Ft}$-ra:** a könyv utáni maradékból kivonjuk a társasjáték árát:
-$$\\left(\\frac{2}{3}x - 600\\right) - \\left(\\frac{1}{3}x + 100\\right) = 2200$$
+$$
+\\left(\\frac{2}{3}x - 600\\right) - \\left(\\frac{1}{3}x + 100\\right) = 2200
+$$
 Figyelj a zárójel előtti mínuszra! $\\frac{2}{3}x - 600 - \\frac{1}{3}x - 100 = 2200 \\implies \\frac{1}{3}x - 700 = 2200 \\implies \\frac{1}{3}x = 2900 \\implies x = 8700$.` },
       { text: `**5. Ellenőrzés:** $8700$-ból a könyv $\\frac{8700}{3} + 600 = 2900 + 600 = 3500\\text{ Ft}$, marad $5200\\text{ Ft}$. A játék $\\frac{5200}{2} + 400 = 2600 + 400 = 3000\\text{ Ft}$, marad $5200 - 3000 = 2200\\text{ Ft}$.` },
     ],
     answer: `Tamásnak eredetileg $8700\\text{ Ft}$-ja volt.`,
+  },
+  {
+    type: 'example',
+    title: 'Nagymama és unokája: változó arány',
+    difficulty: 3,
+    basedOn: 'Életkoros feladatok egyenlettel',
+    levels: NYOLCADIK,
+    problem: `A nagymama most $5$-ször annyi idős, mint az unokája, Zoé. $12$ év múlva a nagymama már csak $3$-szor annyi idős lesz, mint Zoé.
+a) Hány éves most Zoé és a nagymama?
+b) Hány évvel ezelőtt volt a nagymama $9$-szer annyi idős, mint Zoé?`,
+    steps: [
+      {
+        text: `**a) Jelölés és adattáblázat:** a nagymama korát Zoéhoz hasonlítják, ezért legyen Zoé most $x$ éves. A nagymama most $5x$ éves.`,
+        figure: (
+          <ModelTable
+            headers={['Ki?', 'Most (év)', '12 év múlva (év)']}
+            rows={[
+              ['Zoé', 'x', 'x + 12'],
+              ['nagymama', '5x', '5x + 12'],
+            ]}
+            note="Még fel nem használt mondat: 12 év múlva 3-szor annyi"
+          />
+        ),
+      },
+      { text: `**Egyenlet:** $12$ év múlva a nagymama kora Zoé **akkori** korának háromszorosa: $5x + 12 = 3 \\cdot (x + 12)$.` },
+      { text: `**Megoldás:** $5x + 12 = 3x + 36 \\implies 2x = 24 \\implies x = 12$. Zoé most $12$, a nagymama $5 \\cdot 12 = 60$ éves. **Ellenőrzés a szövegben:** $60 = 5 \\cdot 12$ ✓; $12$ év múlva $24$ és $72$ évesek lesznek, és $72 = 3 \\cdot 24$ ✓.` },
+      { text: `**b)** Legyen a keresett idő $y$ év. Akkor Zoé $12 - y$, a nagymama $60 - y$ éves volt. Egyenlet: $60 - y = 9 \\cdot (12 - y)$, azaz $60 - y = 108 - 9y$. Mindkét oldalhoz $9y$-t adva és $60$-at kivonva: $8y = 48$, $y = 6$.` },
+      { text: `**Ellenőrzés a szövegben:** $6$ évvel ezelőtt Zoé $6$, a nagymama $54$ éves volt, és $54 = 9 \\cdot 6$ ✓. Az $y = 6$ értelmes is, mert kisebb Zoé mostani koránál.` },
+    ],
+    answer: `a) Zoé most $12$, a nagymama $60$ éves; b) $6$ évvel ezelőtt.`,
   },
   {
     type: 'example',
@@ -220,15 +345,22 @@ Egyenletük: $n + (n + 2) + (n + 4) + (n + 6) = 104 \\implies 4n + 12 = 104 \\im
   {
     type: 'mistake',
     title: 'Csak az x-et számolja ki, de a kérdés másik mennyiségre vonatkozik',
-    wrong: `„Két szám összege $50$, a nagyobbik $8$-cal több a kisebbnél. Melyik a nagyobb?” — $x + (x + 8) = 50 \\implies x = 21$. Válasz: $21$.`,
+    wrong: `„Két szám összege $50$, a nagyobbik $8$-cal több a kisebbnél. Melyik a nagyobb?” $x + (x + 8) = 50 \\implies x = 21$. Válasz: $21$.`,
     why: `Az $x = 21$ a **kisebbik** szám, a kérdés viszont a nagyobbikat ($x + 8$) kérdezte!`,
     right: `A nagyobbik szám $21 + 8 = 29$ (ellenőrzés: $21 + 29 = 50$).`,
   },
   {
     type: 'mistake',
+    title: 'A saját egyenletébe helyettesít vissza, ezért nem veszi észre a rossz felírást',
+    wrong: `„Bálint idén $7$-tel több könyvet olvasott, mint Lili. Együtt $41$ könyvet olvastak.” Diák: Lili $x$, Bálint $x - 7$; $2x - 7 = 41$, $x = 24$, Bálint $17$. Ellenőrzés: $24 + 17 = 41$ ✓.`,
+    why: `Az ellenőrzés csak azt mutatja, hogy a **hibás** egyenletet jól oldotta meg. A szövegbe visszaolvasva rögtön kiderül: Bálintnak $17$ könyve kevesebb, mint Lili $24$ könyve, pedig **$7$-tel többet** olvasott.`,
+    right: `Bálint $x + 7$ könyvet olvasott: $2x + 7 = 41$, $x = 17$. Lili $17$, Bálint $24$ könyvet olvasott. Szövegben: $24$ valóban $7$-tel több a $17$-nél, és $17 + 24 = 41$ ✓.`,
+  },
+  {
+    type: 'mistake',
     title: 'A maradék törtrésze helyett az egész törtrészét vonja le',
     levels: NYOLCADIK,
-    wrong: `„Elköltötte a pénze $\\frac{1}{3}$-át, majd a maradék $\\frac{1}{4}$-ét.” — Egyenlethez $\\frac{1}{3}x + \\frac{1}{4}x$-et ír.`,
+    wrong: `„Elköltötte a pénze $\\frac{1}{3}$-át, majd a maradék $\\frac{1}{4}$-ét.” Egyenlethez $\\frac{1}{3}x + \\frac{1}{4}x$-et ír.`,
     why: `A második törtrész **nem** a teljes $x$-nek, hanem a megmaradt $\\frac{2}{3}x$-nek a negyede!`,
     right: `A második rész: $\\frac{1}{4} \\cdot \\left(\\frac{2}{3}x\\right) = \\frac{1}{6}x$, így együtt $\\frac{1}{3}x + \\frac{1}{6}x = \\frac{1}{2}x$ fogyott el.`,
   },
@@ -252,14 +384,31 @@ b) Hány almát kell áttenni a második kosárból az elsőbe, hogy abban a ké
       { text: `**Jelölés:** legyen az első kosárban $x$ alma. Ekkor a másodikban $2x$, a harmadikban $2x - 6$ alma van.` },
       { text: `**Egyenlet és megoldás (a):** $x + 2x + (2x - 6) = 84 \\implies 5x - 6 = 84 \\implies 5x = 90 \\implies x = 18$.` },
       { text: `**Kosarak tartalma:** 1. kosár $18$ alma; 2. kosár $2 \\cdot 18 = 36$ alma; 3. kosár $36 - 6 = 30$ alma. (Ellenőrzés: $18 + 36 + 30 = 84$.)` },
-      { text: `**Átpakolás (b):** ha $y$ almát teszünk át a másodikból az elsőbe: $36 - y = 18 + y \\implies 18 = 2y \\implies y = 9$ alma (ekkor mindkettőben $27$ alma lesz).` },
+      {
+        text: `**Átpakolás (b):** ha $y$ almát teszünk át a másodikból az elsőbe, a másodikban $36 - y$, az elsőben $18 + y$ alma lesz. Ezek egyenlők: $36 - y = 18 + y \\implies 18 = 2y \\implies y = 9$ alma.`,
+        figure: (
+          <TransferBalance
+            nameA="2. kosár"
+            nameB="1. kosár"
+            beforeA="36"
+            beforeB="18"
+            amount="y"
+            afterA="36 − y"
+            afterB="18 + y"
+            note="Utána egyenlők: 36 − y = 18 + y"
+          />
+        ),
+      },
+      { text: `**Ellenőrzés a szövegben:** $9$ alma áttétele után a második kosárban $36 - 9 = 27$, az elsőben $18 + 9 = 27$ alma van, valóban ugyanannyi ✓. (Gyors ellenőrzés: a különbség $36 - 18 = 18$, ennek a fele $9$, mert minden áttett alma kétszer számít.)` },
+      { text: `**Válasz:** az első kosárban $18$, a másodikban $36$, a harmadikban $30$ alma van; a második kosárból $9$ almát kell áttenni az elsőbe.` },
     ],
     answer: `a) Az 1. kosárban $18$, a 2.-ban $36$, a 3.-ban $30$ alma van. b) $9$ almát kell áttenni.`,
     scoring: [
-      `1 pont: a három kosár almáinak helyes jelölése ($x$, $2x$, $2x - 6$).`,
-      `1 pont: az egyenlet felírása ($x + 2x + 2x - 6 = 84$).`,
-      `2 pont: az egyenlet megoldása ($x = 18$) és mindhárom kosár darabszáma ($18$, $36$, $30$).`,
-      `1 pont: a b) rész helyes megválaszolása ($9$ alma).`,
+      `1 pont: az ismeretlen jelölése (az első kosárban $x$ alma) és a másik két kosár kifejezése ($2x$ és $2x - 6$).`,
+      `1 pont: a helyes egyenlet ($x + 2x + (2x - 6) = 84$).`,
+      `1 pont: az egyenlet megoldása ($x = 18$).`,
+      `1 pont: a második és a harmadik kosár almái ($36$ és $30$), ellenőrzés a szövegben. Egyenlet nélküli, helyes gondolatmenetért (pl. szakaszos ábra) is jár az a) rész mind a 4 pontja.`,
+      `1 pont: b) helyes válasz indoklással ($9$ alma).`,
     ],
   },
   {
@@ -274,27 +423,47 @@ a) Hány könyvből állt a teljes szállítmány?
 b) Hány könyvet pakoltak fel az egyes heteken külön-külön?
 c) Az első vagy a második héten pakoltak fel többet, és mennyivel?`,
     steps: [
-      { text: `**1. Jelölés:** legyen a teljes szállítmány $x$ könyv. Az első héten felpakolt mennyiség $\\frac{2}{5}x$ könyv.` },
-      { text: `**2. Maradék és második hét:** az első hét utáni maradék $x - \\frac{2}{5}x = \\frac{3}{5}x$. A második héten ennek $\\frac{3}{4}$-ét és még $12$ könyvet pakoltak fel: $\\frac{3}{4} \\cdot \\frac{3}{5}x + 12 = \\frac{9}{20}x + 12$.` },
-      { text: `**3. Egyenlet felírása:** a három hét együtt adja a teljes szállítmányt:
-$$\\frac{2}{5}x + \\frac{9}{20}x + 12 + 33 = x$$` },
-      { text: `**4. Az egyenlet megoldása:** szorozzunk a közös nevezővel ($20$-szal):
-$$8x + 9x + 900 = 20x \\implies 17x + 900 = 20x \\implies 3x = 900 \\implies x = 300$$
-Tehát a teljes szállítmány **$300$ könyv**.` },
-      { text: `**5. Heti bontás (b) és összehasonlítás (c):**
-- 1. hét: $\\frac{2}{5} \\cdot 300 = 120$ könyv (marad $180$).
-- 2. hét: $\\frac{3}{4} \\cdot 180 + 12 = 135 + 12 = 147$ könyv.
-- 3. hét: $33$ könyv. (Ellenőrzés: $120 + 147 + 33 = 300$.)
-A **második héten** pakoltak fel többet, mégpedig $147 - 120 = 27$ könyvvel.` },
+      {
+        text: `**1. Adatok felírása (jelölés szöveggel):** *Legyen a teljes szállítmány $x$ darab könyv.* Az első héten $\\frac{2}{5}x$ könyvet pakoltak fel, utána $x - \\frac{2}{5}x = \\frac{3}{5}x$ maradt. A második héten ennek a $\\frac{3}{4}$-ét és még $12$ könyvet pakoltak fel: $\\frac{3}{4} \\cdot \\frac{3}{5}x + 12 = \\frac{9}{20}x + 12$ könyvet.`,
+        figure: (
+          <ModelTable
+            headers={['Hét', 'Felpakolt könyv (db)', 'Utána maradt (db)']}
+            rows={[
+              ['első', '2/5 · x', '3/5 · x'],
+              ['második', '3/4 · 3/5 · x + 12', '33'],
+            ]}
+            colWidths={[90, 190, 160]}
+            note="A harmadik hétre maradt: 33 könyv"
+          />
+        ),
+      },
+      { text: `**2. Egyenlet:** a három hét együtt a teljes szállítmányt adja:
+$$
+\\frac{2}{5}x + \\left(\\frac{9}{20}x + 12\\right) + 33 = x
+$$` },
+      { text: `**3. Az egyenlet megoldása (minden lépés látszik):** mindkét oldalt $20$-szal szorozzuk, majd rendezünk:
+$$
+\\begin{aligned}
+8x + 9x + 240 + 660 &= 20x \\\\
+17x + 900 &= 20x \\qquad | -17x \\\\
+900 &= 3x \\qquad | : 3 \\\\
+300 &= x
+\\end{aligned}
+$$
+**a) válasz:** a teljes szállítmány $300$ könyvből állt.` },
+      { text: `**4. A kérdezett mennyiségek (b és c):** az első héten $\\frac{2}{5} \\cdot 300 = 120$ könyvet pakoltak fel, maradt $180$. A második héten $\\frac{3}{4} \\cdot 180 + 12 = 135 + 12 = 147$ könyvet. A harmadik hétre $180 - 147 = 33$ könyv maradt. A második héten $147 - 120 = 27$ könyvvel többet pakoltak fel.` },
+      { text: `**5. Ellenőrzés a szövegben:** a $120$ valóban a $300$ kétötöde ✓; a maradék $180$, ennek háromnegyede $135$, és még $12$, az $147$ ✓; $300 - 120 - 147 = 33$ ✓, ennyi maradt a harmadik hétre, ahogy a szöveg mondja.` },
+      { text: `**6. Szöveges válasz:** *A szállítmány $300$ könyvből állt. Az első héten $120$, a második héten $147$, a harmadik héten $33$ könyvet pakoltak fel. A második héten pakoltak fel többet, $27$ könyvvel.*` },
+      { text: `**Másik helyes út:** a második hét utáni maradékra is felírható az egyenlet: $\\frac{3}{5}x - \\left(\\frac{9}{20}x + 12\\right) = 33$, azaz $\\frac{3}{20}x = 45$, $x = 300$. Visszafelé következtetéssel is célba érsz ($33 + 12 = 45$ a maradék negyede, így a maradék $180$, ez az egész háromötöde, tehát az egész $300$). A javítók minden helyes, leírt gondolatmenetet elfogadnak.` },
     ],
-    answer: `a) $300$ könyv; b) 1. héten $120$, 2. héten $147$, 3. héten $33$ könyv; c) a második héten, $27$ könyvvel többet.`,
+    answer: `a) $300$ könyv; b) az első héten $120$, a másodikon $147$, a harmadikon $33$ könyv; c) a második héten, $27$ könyvvel többet.`,
     scoring: [
-      `1 pont: az ismeretlen jelölése ($x$ könyv) és az első hét felírása ($\\frac{2}{5}x$).`,
-      `1 pont: az első hét utáni maradék ($\\frac{3}{5}x$) és a második hét mennyiségének ($\\frac{9}{20}x + 12$) felírása.`,
-      `1 pont: a teljes szállítmányra vonatkozó egyenlet helyes felírása.`,
-      `2 pont: az egyenlet rendezése és hibátlan megoldása ($x = 300$).`,
-      `1 pont: az első és a második heti mennyiségek kiszámítása ($120$ és $147$ könyv).`,
-      `1 pont: a c) kérdés megválaszolása és szöveges ellenőrzés ($27$ könyvvel több a második héten).`,
+      `1 pont: az ismeretlen szöveges jelölése (például „a teljes szállítmány $x$ könyv”) és az első heti mennyiség ($\\frac{2}{5}x$). Ez a pont akkor is jár, ha az adatokat táblázatban írja fel.`,
+      `1 pont: az első hét utáni maradék ($\\frac{3}{5}x$) és a második heti mennyiség ($\\frac{9}{20}x + 12$) helyes felírása.`,
+      `1 pont: a helyes egyenlet (bármelyik helyes alak elfogadható, pl. $\\frac{3}{20}x - 12 = 33$ is).`,
+      `2 pont: az egyenlet megoldása látható lépésekkel ($x = 300$). Ha a rendezés során egy számolási hibát vét, de azzal következetesen tovább dolgozik, 1 pont adható.`,
+      `1 pont: b) a heti mennyiségek ($120$, $147$ és $33$ könyv) és c) a különbség ($27$ könyv). Hibás $x$-ből következetesen számolt értékekért is jár ez a pont.`,
+      `1 pont: ellenőrzés a szövegben és szöveges válasz minden kérdésre. Visszafelé következtetéssel kapott, hibátlanul leírt megoldásért is jár mind a 7 pont.`,
     ],
   },
   {
