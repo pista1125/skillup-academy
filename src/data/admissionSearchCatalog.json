@@ -713,7 +713,7 @@
     "id": "a-mer-mertkegységek",
     "number": "10.1",
     "title": "Hosszúság, tömeg, űrtartalom: mértékegységek és átváltás",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -724,7 +724,7 @@
     "id": "a-mer-ido",
     "number": "10.2",
     "title": "Idő: időpont, időtartam",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -735,7 +735,7 @@
     "id": "a-mer-terulet-terfogat-egysegek",
     "number": "10.3",
     "title": "Terület és térfogat mértékegységei",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -745,7 +745,7 @@
     "id": "a-mer-kerulet-terulet",
     "number": "10.4",
     "title": "Kerület és terület: téglalap, négyzet, összetett alakzatok",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -756,7 +756,7 @@
     "id": "a-mer-sikidomok",
     "number": "10.5",
     "title": "Háromszög, paralelogramma, trapéz, deltoid területe",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -765,7 +765,7 @@
     "id": "a-mer-kor",
     "number": "10.6",
     "title": "A kör kerülete és területe",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -774,7 +774,7 @@
     "id": "a-mer-testek",
     "number": "10.7",
     "title": "Testek: felismerés, háló, nézetek, kiskocka-építmények",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -785,7 +785,7 @@
     "id": "a-mer-teglatest",
     "number": "10.8",
     "title": "Téglatest és kocka felszíne és térfogata",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -796,7 +796,7 @@
     "id": "a-mer-hasab-henger",
     "number": "10.9",
     "title": "Hasáb és henger",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]

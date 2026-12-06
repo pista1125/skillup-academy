@@ -7,18 +7,20 @@ a 4. osztályosoknál mértékegységek, négyzetrácsos terület, kiskocka-ép�
 
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
-| 10.1 | `01-mertekegysegek/` | Hosszúság, tömeg, űrtartalom: mértékegységek és átváltás | ✓ | ✓ | ✓ | `a-mer-mertkegységek` | hamarosan |
-| 10.2 | `02-ido/` | Idő: időpont, időtartam | ✓ | ✓ | ✓ | `a-mer-ido` | hamarosan |
-| 10.3 | `03-terulet-terfogat-mertekegysegei/` | Terület és térfogat mértékegységei | – | ✓ | ✓ | `a-mer-terulet-terfogat-egysegek` | hamarosan |
-| 10.4 | `04-kerulet-terulet/` | Kerület és terület: téglalap, négyzet, összetett alakzatok | ✓ | ✓ | ✓ | `a-mer-kerulet-terulet` | hamarosan |
-| 10.5 | `05-sikidomok-terulete/` | Háromszög, paralelogramma, trapéz, deltoid területe | – | – | ✓ | `a-mer-sikidomok` | hamarosan |
-| 10.6 | `06-kor-kerulete-terulete/` | A kör kerülete és területe | – | – | ✓ | `a-mer-kor` | hamarosan |
-| 10.7 | `07-testek-halo-nezetek/` | Testek: felismerés, háló, nézetek, kiskocka-építmények | ✓ | ✓ | ✓ | `a-mer-testek` | hamarosan |
-| 10.8 | `08-teglatest-kocka/` | Téglatest és kocka felszíne és térfogata | ✓ | ✓ | ✓ | `a-mer-teglatest` | hamarosan |
-| 10.9 | `09-hasab-henger/` | Hasáb és henger | – | – | ✓ | `a-mer-hasab-henger` | hamarosan |
+| 10.1 | `01-mertekegysegek/` | Hosszúság, tömeg, űrtartalom: mértékegységek és átváltás | ✓ | ✓ | ✓ | `a-mer-mertkegységek` | kész |
+| 10.2 | `02-ido/` | Idő: időpont, időtartam | ✓ | ✓ | ✓ | `a-mer-ido` | kész |
+| 10.3 | `03-terulet-terfogat-mertekegysegei/` | Terület és térfogat mértékegységei | – | ✓ | ✓ | `a-mer-terulet-terfogat-egysegek` | kész |
+| 10.4 | `04-kerulet-terulet/` | Kerület és terület: téglalap, négyzet, összetett alakzatok | ✓ | ✓ | ✓ | `a-mer-kerulet-terulet` | kész |
+| 10.5 | `05-sikidomok-terulete/` | Háromszög, paralelogramma, trapéz, deltoid területe | – | – | ✓ | `a-mer-sikidomok` | kész |
+| 10.6 | `06-kor-kerulete-terulete/` | A kör kerülete és területe | – | – | ✓ | `a-mer-kor` | kész |
+| 10.7 | `07-testek-halo-nezetek/` | Testek: felismerés, háló, nézetek, kiskocka-építmények | ✓ | ✓ | ✓ | `a-mer-testek` | kész |
+| 10.8 | `08-teglatest-kocka/` | Téglatest és kocka felszíne és térfogata | ✓ | ✓ | ✓ | `a-mer-teglatest` | kész |
+| 10.9 | `09-hasab-henger/` | Hasáb és henger | – | – | ✓ | `a-mer-hasab-henger` | kész |
 
-A „hamarosan” altémák a menüben „Hamarosan” címkével látszanak (`comingSoonSubtopic`), a tartalom helyén előzetes kártya áll.
-A régi, kezdetleges markdown-lecke 2026-12-03-án törölve; a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+Mind a 9 altéma (10.1–10.9) elkészült és aktív; a régi, kezdetleges markdown-lecke 2026-12-03-án törölve, a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+
+Az altéma-mappák felépítése megegyezik a 2–9. témakörével (`index.ts`, `theory.tsx`, `examples.tsx`, `figures.tsx`,
+`quiz/negyedik|hatodik|nyolcadik.tsx`).
 
 ## Határok
 
