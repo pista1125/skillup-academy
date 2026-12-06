@@ -3,7 +3,9 @@ import {
   AreaModelDistributive,
   DistributiveArrows,
   FactoringBridge,
+  GroupBoxes,
   NestedBracketLayers,
+  SubstitutionCheckTable,
 } from './figures';
 
 /**
@@ -13,11 +15,12 @@ import {
 export const zarojelExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
-    body: `A 8. osztályos központi felvételin a zárójelfelbontás és a kiemelés önálló feladatként (kifejezés egyszerűsítése, helyettesítési érték kiszámítása, oszthatóság igazolása) és **az egyenletek, szöveges feladatok kötelező első lépéseként** is szerepel. A legtöbb pont a **mínusz előjelek elrontása** miatt megy el — ha ezt az egy területet magabiztossá teszed, az algebrai feladatokban biztos pontokat szerzel.`,
+    body: `A 8. osztályos központi felvételin a zárójelfelbontás és a kiemelés önálló feladatként (kifejezés egyszerűsítése, helyettesítési érték kiszámítása, oszthatóság igazolása) és **az egyenletek, szöveges feladatok kötelező első lépéseként** is szerepel. A legtöbb pont a **mínusz előjelek elrontása** miatt megy el. Ha ezt az egy területet magabiztossá teszed, az algebrai feladatokban biztos pontokat szerzel. A „Kitekintés” jelű példák ($x^2$-es kiemelés, betűs nevező) túlmutatnak a felvételin.`,
     typicalTasks: [
-      'Bontsd fel a zárójeleket, és hozd a legegyszerűbb alakra: 3(2x − 5) − 2[x − (4 − x)]!',
-      'Alakítsd szorzattá kiemeléssel a 12x² − 18x és a 7a² + 7a kifejezéseket!',
-      'Egyszerűsítsd kiemeléssel a (8x² − 4x) / (4x) törtet, majd számítsd ki az értékét x = 5 esetén!',
+      'Bontsd fel a zárójeleket, és hozd a legegyszerűbb alakra: $3(2x - 5) - 2[x - (4 - x)]$!',
+      'Alakítsd szorzattá kiemeléssel: $18x - 24$ és $-5y + 5$!',
+      'Számold ki ügyesen: $37 \\cdot 46 + 37 \\cdot 54$!',
+      'Oldd meg az egyenletet: $3(x + 4) - 2(x - 1) = 20$!',
     ],
   },
 
@@ -136,6 +139,48 @@ $$`,
     ],
     answer: `a) $6(2x + 3)$; b) $5a(2a - 3)$; c) $4x(x + 1)$.`,
   },
+  {
+    type: 'example',
+    title: 'Ügyes fejszámolás kiemeléssel és kerek számmal',
+    difficulty: 1,
+    basedOn: 'Ügyes fejszámolás zárójellel és kiemeléssel',
+    problem: `Számold ki számológép nélkül, ügyesen!
+a) $27 \\cdot 13 + 27 \\cdot 87$
+b) $8 \\cdot 199$
+c) $56 \\cdot 35 - 56 \\cdot 25$`,
+    steps: [
+      {
+        text: `**a)** Mindkét szorzatban ott a $27$, ezért kiemeljük:
+$$
+27 \\cdot 13 + 27 \\cdot 87 = 27 \\cdot (13 + 87) = 27 \\cdot 100 = \\mathbf{2700}
+$$`,
+        figure: (
+          <AreaModelDistributive
+            heightLabel="27"
+            leftWidthLabel="13"
+            rightWidthLabel="87"
+            leftAreaLabel="27·13"
+            rightAreaLabel="27·87"
+            formulaLabel="27·13 + 27·87 = 27·(13 + 87) = 27·100"
+          />
+        ),
+      },
+      {
+        text: `**b)** A $199$ közel van a $200$-hoz: $199 = 200 - 1$. Bontsuk fel a zárójelet:
+$$
+8 \\cdot (200 - 1) = 8 \\cdot 200 - 8 \\cdot 1 = 1600 - 8 = \\mathbf{1592}
+$$`,
+      },
+      {
+        text: `**c)** Különbségnél is kiemelhető a közös $56$:
+$$
+56 \\cdot 35 - 56 \\cdot 25 = 56 \\cdot (35 - 25) = 56 \\cdot 10 = \\mathbf{560}
+$$
+*(Ellenőrzés: $56 \\cdot 35 = 1960$, $56 \\cdot 25 = 1400$, különbségük $560$. ✓)*`,
+      },
+    ],
+    answer: `a) $2700$; b) $1592$; c) $560$.`,
+  },
 
   // ── Közepes feladatok (difficulty: 2) ──────────────────────
   { type: 'section', title: 'Közepes feladatok' },
@@ -156,7 +201,18 @@ $$
 Vonjuk össze az $x$-es és a számtagokat:
 $$
 (6x - 4x - 5x) + (-3 - 8 + 5) = \\mathbf{-3x - 6}
-$$`,
+$$
+Ellenőrzés behelyettesítéssel: $x = 1$-re az eredeti $3 - 12 + 0 = -9$, az egyszerűsített $-3 - 6 = -9$; $x = 2$-re $9 - 16 - 5 = -12$ és $-6 - 6 = -12$. ✓`,
+        figure: (
+          <SubstitutionCheckTable
+            originalExpr="3(2x − 1) − 4(x + 2) + 5(1 − x)"
+            candidateExpr="−3x − 6"
+            rows={[
+              { x: '1', original: '−9', candidate: '−9', ok: true },
+              { x: '2', original: '−12', candidate: '−12', ok: true },
+            ]}
+          />
+        ),
       },
       {
         text: `**b)** Szorozzuk be a zárójelek belsejét az előttük álló egészekkel (a nevezők így kiesnek!):
@@ -242,12 +298,47 @@ $$`,
     ],
     answer: `a) $-3x(2x - 5)$; b) $4ab(3a - 2b + 1)$; c) $(a + 2)(x - 3)$.`,
   },
+  {
+    type: 'example',
+    title: 'Ceruzásdobozok: zárójeles egyenlet szövegből',
+    difficulty: 2,
+    basedOn: 'Zárójeles egyenletek és szöveges feladatok',
+    problem: `Dóri 3 nagy doboz ceruzát vett, mindegyikben 4-gyel több ceruza van, mint egy kis dobozban. Máté 2 közepes dobozt vett, mindegyikben 1-gyel kevesebb ceruza van, mint egy kis dobozban. Kettejüknek összesen 50 ceruzája lett. Hány ceruza van egy kis dobozban?`,
+    figure: (
+      <GroupBoxes
+        groups={[
+          { caption: 'Dóri: 3 nagy doboz', boxLabel: 'x + 4', count: 3, tone: 'purple' },
+          { caption: 'Máté: 2 közepes doboz', boxLabel: 'x − 1', count: 2, tone: 'emerald' },
+        ]}
+        totalLabel="összesen 50 ceruza"
+      />
+    ),
+    steps: [
+      {
+        text: `Legyen egy kis dobozban $x$ ceruza. Ekkor egy nagy dobozban $x + 4$, egy közepesben $x - 1$ ceruza van. Az egyforma dobozokat zárójellel írjuk fel:
+$$
+3(x + 4) + 2(x - 1) = 50
+$$`,
+      },
+      {
+        text: `Az első lépés a zárójelfelbontás. A második zárójel előtt $+2$ áll, így a $-1$-ből $-2$ lesz:
+$$
+3x + 12 + 2x - 2 = 50
+$$
+Összevonva: $5x + 10 = 50$, ebből $5x = 40$, tehát $x = 8$.`,
+      },
+      {
+        text: `Ellenőrzés a **szöveg** alapján: egy nagy dobozban $12$, egy közepesben $7$ ceruza van. Dóri: $3 \\cdot 12 = 36$, Máté: $2 \\cdot 7 = 14$, együtt $36 + 14 = 50$. ✓`,
+      },
+    ],
+    answer: `Egy kis dobozban $8$ ceruza van.`,
+  },
 
   // ── Nehéz feladatok (difficulty: 3) ────────────────────────
   { type: 'section', title: 'Nehéz feladatok' },
   {
     type: 'example',
-    title: 'Algebrai törtek egyszerűsítése kiemeléssel',
+    title: 'Kitekintés: algebrai törtek egyszerűsítése kiemeléssel',
     difficulty: 3,
     basedOn: 'Kifejezések egyszerűsítése és algebrai törtek',
     problem: `Egyszerűsítsd az alábbi kifejezéseket (feltételezve, hogy a nevezők nem nullák)!
@@ -312,7 +403,7 @@ Mivel $k$ egész szám, $k + 4$ is egész szám, így $6(k + 4)$ biztosan $6$-na
   },
   {
     type: 'example',
-    title: 'Téglalap oldalai és kerülete kiemeléssel',
+    title: 'Kitekintés: téglalap oldalai és kerülete kiemeléssel',
     difficulty: 3,
     basedOn: 'Kiemelés közös tényezővel',
     problem: `Egy téglalap területe $T = 6x^2 + 12x\\text{ cm}^2$ ($x > 0$), egyik oldalának hossza pedig $a = 3x\\text{ cm}$.
@@ -359,21 +450,21 @@ $$
   {
     type: 'mistake',
     title: 'Hiányos kiemelés vagy 0 hagyása teljes tag helyén',
-    wrong: `„$8x^2 - 8x = 4(2x^2 - 2x)$” vagy „$8x^2 - 8x = 8x(x - 0)$”`,
-    why: `Az első megoldás **nem teljes** (a $2x^2$ és $-2x$ még osztható $2x$-szel!), a másodikban pedig $8x : 8x = 1$ helyett $0$-t írtak, ami visszaszorozva $8x^2$-et adna, nem $8x^2 - 8x$-et.`,
-    right: `Teljes kiemeléssel: $8x^2 - 8x = 8x(x - 1)$.`,
+    wrong: `„$24x - 16 = 4(6x - 4)$” vagy „$8x - 8 = 8(x - 0)$”`,
+    why: `Az első megoldás **nem teljes**: a $6x$ és a $4$ még mindig osztható $2$-vel, mert nem a legnagyobb közös osztót ($8$) emelték ki. A másodikban $8 : 8 = 1$ helyett $0$-t írtak, ami visszaszorozva csak $8x$-et adna, nem $8x - 8$-at.`,
+    right: `Teljes kiemeléssel: $24x - 16 = 8(3x - 2)$ és $8x - 8 = 8(x - 1)$.`,
   },
   {
     type: 'mistake',
     title: 'Egyszerűsítés összeadásból kiemelés nélkül',
     wrong: `„$\\frac{9x + 6}{3} = 3x + 6$”`,
-    why: `Csak az első tagot osztották el 3-mal, a másodikat érintetlenül hagyták — pedig a törtvonal az **egész** számlálót osztja 3-mal!`,
+    why: `Csak az első tagot osztották el 3-mal, a másodikat érintetlenül hagyták. A törtvonal viszont az **egész** számlálót osztja 3-mal!`,
     right: `Kiemelve: $\\frac{9x + 6}{3} = \\frac{3(3x + 2)}{3} = 3x + 2$.`,
   },
   {
     type: 'tip',
     title: 'Az 1 másodperces visszaszorzás- és próbaszám-teszt',
-    body: `Kiemelés után **mindig** szorozd vissza fejben a zárójelet — ha az utolsó számjegynél $0$-t hagytál $1$ helyett, azonnal észreveszed, hogy hiányzik egy tag! Zárójelfelbontás után pedig helyettesíts be $x = 2$-t mindkét alakba: ha ugyanaz a szám jön ki, szinte biztosan hibátlan a munkád.`,
+    body: `Kiemelés után **mindig** szorozd vissza fejben a zárójelet: ha az utolsó tagnál $0$-t hagytál $1$ helyett, azonnal észreveszed, hogy hiányzik egy tag! Zárójelfelbontás után pedig helyettesíts be $x = 1$-et és $x = 2$-t mindkét alakba: ha mindkétszer ugyanaz a szám jön ki, szinte biztosan hibátlan a munkád.`,
   },
 
   // ── Így jöhet a felvételin (exam-task) ─────────────────────
@@ -384,13 +475,11 @@ $$
     points: 6,
     problem: `Oldd meg az alábbi algebrai részfeladatokat, és írd le a számolás menetét!
 a) Bontsd fel a zárójeleket, és hozd a legegyszerűbb alakra: $4(2x - 3) - 2(x - 5) - (3x + 1)$!
-b) Alakítsd teljes szorzattá kiemeléssel:
-   1) $12x^2 - 18x$
-   2) $-5y^2 + 5y$ (negatív főegyütthatóval emelj ki!)
-c) Egyszerűsítsd a kifejezést kiemelés segítségével ($x \\neq 0$):
-   $$
-   \\frac{8x^2 - 12x}{4x} + \\frac{6x + 9}{3}
-   $$`,
+b) Alakítsd teljes szorzattá kiemeléssel a $18x - 24$ és a $-5y + 5$ kifejezést! (A másodiknál negatív számot emelj ki.)
+c) Egyszerűsítsd a kifejezést kiemelés segítségével:
+$$
+\\frac{6x + 9}{3} - \\frac{10x - 4}{2}
+$$`,
     steps: [
       {
         text: `**a)** Bontsuk fel a három zárójelet (ügyelve a $-2$-re és a $-$ előjelre), majd vonjuk össze az egynemű tagokat:
@@ -403,22 +492,22 @@ $$`,
       },
       {
         text: `**b)** Teljes kiemeléssel:
-1) $\\text{LNKO}(12; 18) = 6$, közös változó $x$: $12x^2 - 18x = \\mathbf{6x(2x - 3)}$.
-2) Negatív főegyütthatóval $-5y$-t emelünk ki (vigyázva az $1$-re!): $-5y^2 + 5y = \\mathbf{-5y(y - 1)}$.`,
+- $\\text{LNKO}(18; 24) = 6$, ezért $18x - 24 = \\mathbf{6(3x - 4)}$. Visszaszorozva: $18x - 24$. ✓
+- Negatív számot, $-5$-öt emelünk ki, így a zárójelben mindkét előjel megfordul (és a $5 : 5 = 1$ marad!): $-5y + 5 = \\mathbf{-5(y - 1)}$. Visszaszorozva: $-5y + 5$. ✓`,
       },
       {
-        text: `**c)** Emeljünk ki a számlálókban, majd egyszerűsítsünk ($x \\neq 0$):
+        text: `**c)** Emeljünk ki a számlálókban, majd egyszerűsítsünk. A két tört közötti mínusz a második tört **egész** értékére vonatkozik, ezért azt zárójelbe tesszük:
 $$
-\\frac{4x(2x - 3)}{4x} + \\frac{3(2x + 3)}{3} = (2x - 3) + (2x + 3) = \\mathbf{4x}
+\\frac{3(2x + 3)}{3} - \\frac{2(5x - 2)}{2} = (2x + 3) - (5x - 2) = 2x + 3 - 5x + 2 = \\mathbf{-3x + 5}
 $$
-*(Ellenőrzés $x = 2$-re: $\\frac{32 - 24}{8} + \\frac{12 + 9}{3} = 1 + 7 = 8 = 4 \\cdot 2$. ✓)*`,
+*(Ellenőrzés $x = 2$-re: $\\frac{12 + 9}{3} - \\frac{20 - 4}{2} = 7 - 8 = -1$, és $-3 \\cdot 2 + 5 = -1$. ✓)*`,
       },
     ],
-    answer: `a) $3x - 3$; b) $6x(2x - 3)$ és $-5y(y - 1)$; c) $4x$.`,
+    answer: `a) $3x - 3$; b) $6(3x - 4)$ és $-5(y - 1)$; c) $-3x + 5$.`,
     scoring: [
       `a) 2 pont: 1 pont a hibátlan zárójelfelbontásért, 1 pont a helyes összevonásért ($3x - 3$).`,
-      `b) 2 pont: 1-1 pont a két teljes kiemelésért ($6x(2x - 3)$ és $-5y(y - 1)$).`,
-      `c) 2 pont: 1 pont a két tört számlálójának kiemeléséért és egyszerűsítéséért, 1 pont a $4x$ végeredményért.`,
+      `b) 2 pont: 1-1 pont a két teljes kiemelésért ($6(3x - 4)$ és $-5(y - 1)$).`,
+      `c) 2 pont: 1 pont a két tört egyszerűsítéséért ($2x + 3$ és $5x - 2$), 1 pont a második zárójel helyes felbontásáért és a $-3x + 5$ végeredményért.`,
     ],
   },
   {

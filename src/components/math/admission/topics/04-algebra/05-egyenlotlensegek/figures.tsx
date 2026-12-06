@@ -35,6 +35,9 @@ const COLOR_MAP = {
   rose: { stroke: ROSE, soft: SOFT_ROSE, text: '#9f1239' },
 } as const;
 
+/** Szám magyar írásmóddal: negatív előjel „−”, tizedesvessző. */
+const fmt = (v: number) => (v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', ',');
+
 // ─────────────────────────────────────────────────────────────
 // 1. Számegyenes egyenlőtlenségekhez (üres/teli végpont, félegyenes, korlátos intervallum)
 // ─────────────────────────────────────────────────────────────
@@ -220,6 +223,23 @@ export function InequalityNumberLine({
             strokeWidth={2.4}
           />
         </g>
+      )}
+
+      {/* Nem egész végpont felirata a karika fölött (pl. 4,5) */}
+      {[interval.from, interval.to].map((v, i) =>
+        v !== undefined && !ticks.includes(v) ? (
+          <text
+            key={`end-${i}`}
+            x={i === 0 ? fromX : toXVal}
+            y={rayY - 10}
+            textAnchor="middle"
+            fontSize={12}
+            fontWeight={700}
+            fill={palette.stroke}
+          >
+            {fmt(v)}
+          </text>
+        ) : null,
       )}
 
       {/* Egész megoldások kiemelése a tengelyen */}
@@ -460,6 +480,233 @@ export function AtLeastAtMostCards({ maxWidth = 460 }: { maxWidth?: number }) {
           </g>
         );
       })}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 4. Próbaszámok a számegyenesen (✓ igaz, ✗ hamis, = határpont)
+// ─────────────────────────────────────────────────────────────
+
+export interface TestPoint {
+  value: number;
+  /** 'ok' → igaz (✓), 'bad' → hamis (✗), 'edge' → határpont (= jel). */
+  status: 'ok' | 'bad' | 'edge';
+  /** Rövid felirat a jel fölé (pl. „belső”, „külső”). */
+  tag?: string;
+}
+
+/**
+ * Számegyenes kipróbált számokkal: minden pont fölött zöld pipa (igaz), piros x (hamis)
+ * vagy borostyán „=” (határpont: ott a két oldal egyenlő).
+ */
+export function TestPointsLine({
+  min,
+  max,
+  points,
+  boundary,
+  title,
+  footer,
+  maxWidth = 460,
+}: {
+  min: number;
+  max: number;
+  points: TestPoint[];
+  boundary?: number;
+  title?: string;
+  footer?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const W = 460;
+  const padX = 34;
+  const toX = (v: number) => padX + ((v - min) / (max - min)) * (W - padX * 2);
+  const hasTag = points.some((p) => p.tag);
+  const top = title ? 34 : 8;
+  const markY = top + (hasTag ? 30 : 18);
+  const axisY = markY + 30;
+  const H = axisY + (footer ? 66 : 34);
+  const ticks: number[] = [];
+  for (let v = min; v <= max; v++) ticks.push(v);
+  const look = {
+    ok: { sym: '✓', color: EMERALD, soft: SOFT_EMERALD },
+    bad: { sym: '✗', color: ROSE, soft: SOFT_ROSE },
+    edge: { sym: '=', color: AMBER, soft: SOFT_AMBER },
+  } as const;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title ?? 'Kipróbált számok a számegyenesen'} style={{ maxWidth }}>
+      <defs>
+        <marker id={`tp-axis-${uid}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={SLATE} />
+        </marker>
+      </defs>
+      {title && (
+        <text x={W / 2} y={22} textAnchor="middle" fontSize={13} fontWeight={700} fill={SLATE}>
+          {title}
+        </text>
+      )}
+      {boundary !== undefined && (
+        <line x1={toX(boundary)} y1={markY - 14} x2={toX(boundary)} y2={axisY + 8} stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 3" />
+      )}
+      <line x1={padX - 16} y1={axisY} x2={W - padX + 16} y2={axisY} stroke={SLATE} strokeWidth={1.8} markerEnd={`url(#tp-axis-${uid})`} />
+      {ticks.map((v) => (
+        <g key={v}>
+          <line x1={toX(v)} y1={axisY - 4} x2={toX(v)} y2={axisY + 4} stroke={v === 0 ? INDIGO : SLATE} strokeWidth={v === 0 ? 2 : 1.3} />
+          <text x={toX(v)} y={axisY + 20} textAnchor="middle" fontSize={11} fontWeight={v === 0 ? 700 : 500} fill={v === 0 ? INDIGO : MUTED}>
+            {fmt(v)}
+          </text>
+        </g>
+      ))}
+      {points.map((p) => {
+        const s = look[p.status];
+        const x = toX(p.value);
+        return (
+          <g key={`p-${p.value}`}>
+            {p.tag && (
+              <text x={x} y={markY - 20} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={s.color}>
+                {p.tag}
+              </text>
+            )}
+            <rect x={x - 11} y={markY - 13} width={22} height={20} rx={5} fill={s.soft} stroke={s.color} strokeWidth={1.3} />
+            <text x={x} y={markY + 2} textAnchor="middle" fontSize={14} fontWeight={800} fill={s.color}>
+              {s.sym}
+            </text>
+            <line x1={x} y1={markY + 7} x2={x} y2={axisY - 5} stroke={s.color} strokeWidth={1.1} />
+            <circle cx={x} cy={axisY} r={4.6} fill={s.color} stroke="#ffffff" strokeWidth={1.3} />
+          </g>
+        );
+      })}
+      {footer && (
+        <g>
+          <rect x={padX} y={axisY + 32} width={W - padX * 2} height={26} rx={7} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.2} />
+          <text x={W / 2} y={axisY + 49} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#312e81">
+            {footer}
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5. Egyenlet és egyenlőtlenség megoldása egymás alatt
+// ─────────────────────────────────────────────────────────────
+
+/** Felül az egyenlet egyetlen megoldása (egy pont), alul az egyenlőtlenségé (félegyenes). */
+export function EquationVsInequality({ maxWidth = 460 }: { maxWidth?: number }) {
+  const uid = useId().replace(/:/g, '');
+  const W = 460;
+  const H = 214;
+  const padX = 34;
+  const min = -2;
+  const max = 7;
+  const toX = (v: number) => padX + ((v - min) / (max - min)) * (W - padX * 2);
+  const ticks = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+
+  const axis = (y: number, key: string) => (
+    <g key={key}>
+      <line x1={padX - 16} y1={y} x2={W - padX + 16} y2={y} stroke={SLATE} strokeWidth={1.6} markerEnd={`url(#ev-axis-${uid})`} />
+      {ticks.map((v) => (
+        <g key={`${key}-${v}`}>
+          <line x1={toX(v)} y1={y - 4} x2={toX(v)} y2={y + 4} stroke={v === 0 ? INDIGO : SLATE} strokeWidth={v === 0 ? 2 : 1.2} />
+          <text x={toX(v)} y={y + 19} textAnchor="middle" fontSize={11} fontWeight={v === 4 || v === 0 ? 700 : 500} fill={v === 4 ? PURPLE : v === 0 ? INDIGO : MUTED}>
+            {fmt(v)}
+          </text>
+        </g>
+      ))}
+    </g>
+  );
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Az egyenlet megoldása egyetlen pont, az egyenlőtlenségé egy félegyenes" style={{ maxWidth }}>
+      <defs>
+        <marker id={`ev-axis-${uid}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={SLATE} />
+        </marker>
+        <marker id={`ev-ray-${uid}`} viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill={INDIGO} />
+        </marker>
+      </defs>
+
+      <rect x={padX} y={8} width={W - padX * 2} height={24} rx={6} fill={LILAC} />
+      <text x={W / 2} y={25} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#4c1d95">
+        Egyenlet: 3x − 5 = 7 → x = 4 (egyetlen szám)
+      </text>
+      {axis(72, 'eq')}
+      <circle cx={toX(4)} cy={72} r={6} fill={PURPLE} stroke="#ffffff" strokeWidth={1.5} />
+
+      <rect x={padX} y={112} width={W - padX * 2} height={24} rx={6} fill={SOFT_INDIGO} />
+      <text x={W / 2} y={129} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#312e81">
+        Egyenlőtlenség: 3x − 5 &lt; 7 → x &lt; 4 (végtelen sok szám)
+      </text>
+      <rect x={padX - 10} y={156} width={toX(4) - padX + 10} height={20} fill={SOFT_INDIGO} opacity={0.75} />
+      <line x1={toX(4)} y1={160} x2={padX - 8} y2={160} stroke={INDIGO} strokeWidth={3.2} strokeLinecap="round" markerEnd={`url(#ev-ray-${uid})`} />
+      <circle cx={toX(4)} cy={160} r={5.5} fill="#ffffff" stroke={INDIGO} strokeWidth={2.4} />
+      {axis(176, 'ineq')}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Különleges esetek: minden szám megoldás / nincs megoldás
+// ─────────────────────────────────────────────────────────────
+
+/** Két számegyenes: felül a teljes egyenes megoldás (azonosság), alul egyetlen pont sem (ellentmondás). */
+export function SpecialCasesLines({ maxWidth = 460 }: { maxWidth?: number }) {
+  const uid = useId().replace(/:/g, '');
+  const W = 460;
+  const H = 210;
+  const padX = 34;
+  const min = -4;
+  const max = 4;
+  const toX = (v: number) => padX + ((v - min) / (max - min)) * (W - padX * 2);
+  const ticks = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+
+  const axis = (y: number, key: string) => (
+    <g key={key}>
+      <line x1={padX - 16} y1={y} x2={W - padX + 16} y2={y} stroke={SLATE} strokeWidth={1.6} markerEnd={`url(#sc-axis-${uid})`} />
+      {ticks.map((v) => (
+        <g key={`${key}-${v}`}>
+          <line x1={toX(v)} y1={y - 4} x2={toX(v)} y2={y + 4} stroke={v === 0 ? INDIGO : SLATE} strokeWidth={v === 0 ? 2 : 1.2} />
+          <text x={toX(v)} y={y + 19} textAnchor="middle" fontSize={11} fill={v === 0 ? INDIGO : MUTED} fontWeight={v === 0 ? 700 : 500}>
+            {fmt(v)}
+          </text>
+        </g>
+      ))}
+    </g>
+  );
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Azonosság: minden valós szám megoldás. Ellentmondás: nincs megoldás." style={{ maxWidth }}>
+      <defs>
+        <marker id={`sc-axis-${uid}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={SLATE} />
+        </marker>
+        <marker id={`sc-r-${uid}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={EMERALD} />
+        </marker>
+        <marker id={`sc-l-${uid}`} viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill={EMERALD} />
+        </marker>
+      </defs>
+
+      <rect x={padX} y={8} width={W - padX * 2} height={24} rx={6} fill={SOFT_EMERALD} />
+      <text x={W / 2} y={25} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#065f46">
+        0 · x &lt; 5 → 0 &lt; 5 mindig igaz: minden valós szám megoldás
+      </text>
+      <rect x={padX - 12} y={52} width={W - padX * 2 + 24} height={20} fill={SOFT_EMERALD} opacity={0.75} />
+      <line x1={padX - 8} y1={56} x2={W - padX + 8} y2={56} stroke={EMERALD} strokeWidth={3.2} markerStart={`url(#sc-l-${uid})`} markerEnd={`url(#sc-r-${uid})`} />
+      {axis(72, 'all')}
+
+      <rect x={padX} y={114} width={W - padX * 2} height={24} rx={6} fill={SOFT_ROSE} />
+      <text x={W / 2} y={131} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#9f1239">
+        0 · x &gt; 3 → 0 &gt; 3 mindig hamis: nincs megoldás (∅)
+      </text>
+      <text x={W / 2} y={164} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={MUTED}>
+        egyetlen pont sincs kiszínezve
+      </text>
+      {axis(178, 'none')}
     </svg>
   );
 }

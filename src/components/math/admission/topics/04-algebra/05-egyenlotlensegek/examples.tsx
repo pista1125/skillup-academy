@@ -1,5 +1,5 @@
 import type { LessonBlock } from '../../../types';
-import { InequalityNumberLine, NegativeFlipDiagram } from './figures';
+import { InequalityNumberLine, NegativeFlipDiagram, TestPointsLine } from './figures';
 
 /**
  * 4.5 Egyenlőtlenségek – KIDOLGOZOTT FELADATOK (csak 8. osztályosoknak: '9-osztaly').
@@ -10,9 +10,9 @@ export const egyenlotlensegekExamples: LessonBlock[] = [
     type: 'exam-focus',
     body: `A 8. osztályos központi felvételin az egyenlőtlenségek többféle formában is felbukkannak: egyrészt önálló feladatként (**„mely egész számok elégítik ki az egyenlőtlenséget?”**, **„mi a legnagyobb egész megoldás?”**), másrészt számegyeneses ábrázolásként (üres vs. teli végpont), illetve **szöveges feladatokban** a *„legalább”* és *„legfeljebb”* kifejezésekkel. A leggyakoribb pontvesztés a **negatív számmal való szorzásnál/osztásnál** elmaradó jelfordítás, valamint a szigorú ($<, >$) és megengedő ($\\le, \\ge$) végpontok összekeverése.`,
     typicalTasks: [
-      'Oldd meg a 3(2x − 1) − 5(x + 2) > 4x − 1 egyenlőtlenséget, és add meg a legnagyobb egész megoldást!',
-      'Hány egész megoldása van a −5 < 3x + 4 ≤ 13 kettős egyenlőtlenségnek?',
-      'Egy 20 kérdéses teszten +5 és −2 pont jár a válaszokért. Legalább hány helyes válasz kell a 68 ponthoz?',
+      'Oldd meg a $3(2x - 1) - 5(x + 2) > 4x - 1$ egyenlőtlenséget, és add meg a legnagyobb egész megoldást!',
+      'Hány egész megoldása van a $-5 < 3x + 4 \\le 13$ kettős egyenlőtlenségnek?',
+      'Egy 20 kérdéses teszten $+5$ és $-2$ pont jár a válaszokért. Legalább hány helyes válasz kell a 68 ponthoz?',
     ],
   },
 
@@ -29,7 +29,9 @@ b) $2x + 3 \\ge -5$`,
     steps: [
       {
         text: `**a)** Adjunk mindkét oldalhoz $5$-öt, majd osszunk pozitív $3$-mal (a relációjel iránya **nem** változik):
+
 $$3x - 5 < 7 \\quad /+5 \\implies 3x < 12 \\quad /:3 \\implies \\mathbf{x < 4}$$
+
 A $4$-hez **üres karika ($\\circ$)** kerül, és a félegyenes **balra** mutat.`,
         figure: (
           <InequalityNumberLine
@@ -43,7 +45,9 @@ A $4$-hez **üres karika ($\\circ$)** kerül, és a félegyenes **balra** mutat.
       },
       {
         text: `**b)** Vonjunk ki $3$-at mindkét oldalból, majd osszunk pozitív $2$-vel (hiába negatív a jobb oldal, az osztó $+2 > 0$, tehát a jel **nem** fordul meg!):
+
 $$2x + 3 \\ge -5 \\quad /-3 \\implies 2x \\ge -8 \\quad /:2 \\implies \\mathbf{x \\ge -4}$$
+
 A $-4$-hez **teli pötty ($\\bullet$)** kerül, és a félegyenes **jobbra** mutat.`,
         figure: (
           <InequalityNumberLine
@@ -67,10 +71,12 @@ A $-4$-hez **teli pötty ($\\bullet$)** kerül, és a félegyenes **jobbra** mut
     steps: [
       {
         text: `Vonjunk ki $5$-öt mindkét oldalból:
+
 $$-4x + 5 \\le 17 \\quad /-5 \\implies -4x \\le 12$$`,
       },
       {
         text: `Osszuk el mindkét oldalt **$-4$-gyel**! Mivel **negatív** számmal osztunk, a $\\le$ jel megfordul $\\ge$-re:
+
 $$-4x \\le 12 \\quad /:(-4) \\implies \\mathbf{x \\ge -3}$$`,
         figure: <NegativeFlipDiagram />,
       },
@@ -102,6 +108,53 @@ $$-4x \\le 12 \\quad /:(-4) \\implies \\mathbf{x \\ge -3}$$`,
     ],
     answer: `A feltételeket kielégítő egész számok: $3, 4, 5$.`,
   },
+  {
+    type: 'example',
+    title: 'Egyenlet és egyenlőtlenség egymás mellett, hárompontos ellenőrzéssel',
+    difficulty: 1,
+    basedOn: 'Egyenlet és egyenlőtlenség: mi azonos, mi más?',
+    problem: `a) Oldd meg az $5 - 2x = 11$ egyenletet!
+b) Oldd meg az $5 - 2x \\ge 11$ egyenlőtlenséget a valós számok halmazán, és ellenőrizd a megoldást három számmal!`,
+    steps: [
+      {
+        text: `**a)** Vonjunk ki $5$-öt, majd osszunk $-2$-vel:
+
+$$5 - 2x = 11 \\quad /-5 \\implies -2x = 6 \\quad /:(-2) \\implies x = -3$$
+
+Az egyenletnél a $-2$-vel való osztás semmit nem fordít meg, mert az egyenlőségjelnek nincs iránya.`,
+      },
+      {
+        text: `**b)** Ugyanazok a lépések, de most a $-2$-vel való osztásnál a $\\ge$ jel $\\le$-re fordul:
+
+$$5 - 2x \\ge 11 \\quad /-5 \\implies -2x \\ge 6 \\quad /:(-2) \\implies \\mathbf{x \\le -3}$$
+
+A határpont ($-3$) éppen az a) rész megoldása, ahogy várható volt.`,
+      },
+      {
+        text: `**Ellenőrzés** az eredeti egyenlőtlenségbe helyettesítve:
+- határpont, $x = -3$: $5 - 2 \\cdot (-3) = 5 + 6 = 11$, és $11 \\ge 11$ igaz (egyenlőség) ✓;
+- belső pont, $x = -5$: $5 + 10 = 15 \\ge 11$ igaz ✓;
+- külső pont, $x = 0$: $5 \\ge 11$ hamis ✓, tehát a $0$ valóban nem megoldás.
+
+Ha a jelet elfelejtettük volna megfordítani ($x \\ge -3$), a $0$-nak igaznak kellett volna lennie, de nem az: a próba ezt azonnal megmutatja.`,
+        figure: (
+          <TestPointsLine
+            min={-6}
+            max={2}
+            boundary={-3}
+            points={[
+              { value: -5, status: 'ok', tag: 'belső' },
+              { value: -3, status: 'edge', tag: 'határ' },
+              { value: 0, status: 'bad', tag: 'külső' },
+            ]}
+            title="5 − 2x ≥ 11 ellenőrzése: x ≤ −3"
+            footer="A −3-nál egyenlőség, balra igaz, jobbra hamis"
+          />
+        ),
+      },
+    ],
+    answer: `a) $x = -3$; b) $x \\le -3$ (a $-3$ is megoldás).`,
+  },
 
   // ── Közepes feladatok (difficulty: 2) ──────────────────────
   { type: 'section', title: 'Közepes feladatok' },
@@ -111,19 +164,27 @@ $$-4x \\le 12 \\quad /:(-4) \\implies \\mathbf{x \\ge -3}$$`,
     difficulty: 2,
     basedOn: 'Egyenlőtlenségek megoldása és a negatív szorzás szabálya',
     problem: `Oldd meg a valós számok halmazán a
+
 $$3(2x - 1) - 5(x + 2) > 4x - 1$$
+
 egyenlőtlenséget, majd add meg a **legnagyobb egész** megoldást!`,
     steps: [
       {
         text: `Bontsuk fel a zárójeleket (figyelj a $-5$ előjelére!):
+
 $$6x - 3 - 5x - 10 > 4x - 1$$
+
 Vonjuk össze az egynemű tagokat a bal oldalon:
+
 $$x - 13 > 4x - 1$$`,
       },
       {
         text: `Rendezzük az $x$-eket egy oldalra: vonjunk ki $4x$-et és adjunk hozzá $13$-at:
+
 $$-3x > 12$$
+
 Most osszunk **$-3$-mal**, és **fordítsuk meg** a relációjelet:
+
 $$\\mathbf{x < -4}$$`,
       },
       {
@@ -139,20 +200,26 @@ $$\\mathbf{x < -4}$$`,
     difficulty: 2,
     basedOn: 'Egyenlőtlenségek megoldása és a negatív szorzás szabálya',
     problem: `Oldd meg az alábbi egyenlőtlenséget a valós számok halmazán!
+
 $$\\frac{2x + 1}{3} - \\frac{x - 4}{2} \\le 2$$`,
     steps: [
       {
         text: `Szorozzuk meg mindkét oldalt a nevezők legkisebb közös többszörösével, a **pozitív $6$-tal** (a $\\le$ jel iránya marad):
+
 $$6 \\cdot \\frac{2x + 1}{3} - 6 \\cdot \\frac{x - 4}{2} \\le 6 \\cdot 2$$
+
 $$2(2x + 1) - 3(x - 4) \\le 12$$`,
       },
       {
-        text: `Bontsuk fel a zárójeleket — vigyázz a második tagnál a $-3 \\cdot (-4) = +12$ előjelére:
+        text: `Bontsuk fel a zárójeleket, és vigyázz a második tagnál a $-3 \\cdot (-4) = +12$ előjelére:
+
 $$4x + 2 - 3x + 12 \\le 12$$
+
 $$x + 14 \\le 12 \\quad /-14 \\implies \\mathbf{x \\le -2}$$`,
       },
       {
         text: `**Ellenőrzés** a határértékre ($x = -2$):
+
 $$\\frac{2(-2) + 1}{3} - \\frac{-2 - 4}{2} = \\frac{-3}{3} - \\frac{-6}{2} = -1 - (-3) = 2 \\le 2 \\quad \\checkmark$$`,
       },
     ],
@@ -169,6 +236,7 @@ b) Hány **egész** megoldása van, és mennyi ezeknek az **összege**?`,
     steps: [
       {
         text: `**a)** Végezzük el ugyanazt a műveletet mindhárom részen: először vonjunk ki $4$-et, majd osszunk pozitív $3$-mal:
+
 $$-5 < 3x + 4 \\le 13 \\quad /-4 \\implies -9 < 3x \\le 9 \\quad /:3 \\implies \\mathbf{-3 < x \\le 3}$$`,
         figure: (
           <InequalityNumberLine
@@ -183,8 +251,11 @@ $$-5 < 3x + 4 \\le 13 \\quad /-4 \\implies -9 < 3x \\le 9 \\quad /:3 \\implies \
       },
       {
         text: `**b)** A $-3$ szigorú jel miatt kimarad, a $3$ viszont $\\le$ miatt beletartozik, tehát az egész megoldások:
+
 $$-2,\\ -1,\\ 0,\\ 1,\\ 2,\\ 3$$
+
 Ez **6 darab** egész szám. Összegük (a $-2$ és $+2$, valamint a $-1$ és $+1$ kiütik egymást):
+
 $$(-2 + 2) + (-1 + 1) + 0 + 3 = \\mathbf{3}$$`,
       },
     ],
@@ -203,14 +274,20 @@ b) Oldd meg a valós számok halmazán: $2(x - 3) + 5 > 2x + 1$!`,
     steps: [
       {
         text: `**a)** Először vonjunk ki $5$-öt mindhárom részből:
+
 $$-7 - 5 \\le -3x < 14 - 5 \\implies -12 \\le -3x < 9$$
+
 Most osszunk **$-3$-mal**! Mindkét relációjel megfordul:
+
 $$4 \\ge x > -3 \\quad \\text{vagyis} \\quad \\mathbf{-3 < x \\le 4}$$
-Az egész megoldások: $-2, -1, 0, 1, 2, 3, 4$ — ez összesen **7 darab** egész szám.`,
+
+Az egész megoldások: $-2, -1, 0, 1, 2, 3, 4$, ez összesen **7 darab** egész szám.`,
       },
       {
         text: `**b)** Bontsuk fel a zárójelet és rendezzük az egyenlőtlenséget:
+
 $$2x - 6 + 5 > 2x + 1 \\implies 2x - 1 > 2x + 1 \\quad /-2x \\implies -1 > 1$$
+
 Mivel a $-1 > 1$ állítás **hamis** (ellentmondás), egyetlen valós szám sem elégíti ki az egyenlőtlenséget: **nincs megoldás ($\\emptyset$)**.`,
       },
     ],
@@ -218,7 +295,7 @@ Mivel a $-1 > 1$ állítás **hamis** (ellentmondás), egyetlen valós szám sem
   },
   {
     type: 'example',
-    title: 'Pontverseny szöveges feladat — legalább hány jó válasz kell?',
+    title: 'Pontverseny szöveges feladat: legalább hány jó válasz kell?',
     difficulty: 3,
     basedOn: 'Szöveges feladatok egyenlőtlenséggel',
     problem: `Egy $20$ kérdésből álló matematikaversenyen minden helyes válasz **$+5$ pontot** ér, minden hibás válaszért pedig **$-2$ pont** jár. Anna **mind a $20$ kérdésre** válaszolt, és célja, hogy **legalább $68$ pontot** szerezzen. **Legalább hány** feladatot kell helyesen megoldania?`,
@@ -228,7 +305,9 @@ Mivel a $-1 > 1$ állítás **hamis** (ellentmondás), egyetlen valós szám sem
       },
       {
         text: `Írjuk fel Anna pontszámát, és állítsuk fel a *„legalább 68”* ($\\ge 68$) egyenlőtlenséget:
+
 $$5x - 2(20 - x) \\ge 68$$
+
 $$5x - 40 + 2x \\ge 68 \\implies 7x - 40 \\ge 68 \\implies 7x \\ge 108 \\implies x \\ge \\frac{108}{7} = 15\\frac{3}{7}$$`,
       },
       {
@@ -242,23 +321,77 @@ $$5x - 40 + 2x \\ge 68 \\implies 7x - 40 \\ge 68 \\implies 7x \\ge 108 \\implies
   },
   {
     type: 'example',
+    title: 'Osztálykirándulás: „legfeljebb” vagy „kevesebb mint”?',
+    difficulty: 3,
+    basedOn: 'Szöveges feladatok egyenlőtlenséggel',
+    problem: `A 8.b osztály kirándulni megy. A busz bérlése összesen $96\\,000\\text{ Ft}$, a múzeumi belépő fejenként $1800\\text{ Ft}$. A költségeket a résztvevő diákok egyenlő arányban fizetik, és az osztályfőnök azt szeretné, hogy egy diákra **legfeljebb** $5000\\text{ Ft}$ jusson.
+a) **Legalább** hány diáknak kell elmennie a kirándulásra?
+b) Hogyan változik a válasz, ha a fejenkénti költségnek **kevesebbnek kell lennie, mint** $5000\\text{ Ft}$?`,
+    steps: [
+      {
+        text: `Legyen a résztvevők száma $n$ (pozitív egész). A teljes költség $96\\,000 + 1800n$ forint. Ha mindenki legfeljebb $5000\\text{ Ft}$-ot fizet, akkor együtt legfeljebb $5000n$ forintot fizetnek, és ebből ki kell jönnie a teljes költségnek:
+
+$$96\\,000 + 1800n \\le 5000n$$
+
+Figyeld meg: a szövegben „legfeljebb” áll, a kérdés mégis „legalább”. Nem a kérdés szava dönt, hanem az egyenlőtlenség megoldása.`,
+      },
+      {
+        text: `**a)** Vonjunk ki $1800n$-et mindkét oldalból, majd osszunk pozitív $3200$-zal:
+
+$$96\\,000 \\le 3200n \\quad /:3200 \\implies 30 \\le n \\iff \\mathbf{n \\ge 30}$$
+
+A határszám egész, és a $\\le$ miatt a $30$ is jó: legalább **$30$ diák** kell.
+**Ellenőrzés:** $30$ diáknál $96\\,000 + 30 \\cdot 1800 = 150\\,000\\text{ Ft}$, ez fejenként $150\\,000 : 30 = 5000\\text{ Ft}$, éppen a megengedett. $29$ diáknál $148\\,200 : 29 \\approx 5110\\text{ Ft}$, ez már több.`,
+        figure: (
+          <InequalityNumberLine
+            min={26}
+            max={35}
+            interval={{ from: 30, fromInclusive: true, color: 'purple' }}
+            integerDots={[30, 31, 32, 33, 34, 35]}
+            title="a) legfeljebb 5000 Ft/fő: n ≥ 30"
+            footer="A 30 is jó (teli pötty): éppen 5000 Ft jut egy főre"
+          />
+        ),
+      },
+      {
+        text: `**b)** Most szigorú a feltétel: $96\\,000 + 1800n < 5000n \\implies 96\\,000 < 3200n \\implies n > 30$.
+A $30$ már nem jó (ott pontosan $5000\\text{ Ft}$ jutna egy főre, ami nem kevesebb $5000$-nél), ezért legalább **$31$ diák** kell. Ellenőrzés: $96\\,000 + 31 \\cdot 1800 = 151\\,800\\text{ Ft}$, fejenként $151\\,800 : 31 \\approx 4897\\text{ Ft} < 5000\\text{ Ft}$.`,
+        figure: (
+          <InequalityNumberLine
+            min={26}
+            max={35}
+            interval={{ from: 30, fromInclusive: false, color: 'indigo' }}
+            integerDots={[31, 32, 33, 34, 35]}
+            title="b) kevesebb mint 5000 Ft/fő: n > 30"
+            footer="A 30 kiesik (üres karika), az első jó egész a 31"
+          />
+        ),
+      },
+    ],
+    answer: `a) Legalább $30$ diáknak kell mennie; b) ekkor legalább $31$ diáknak.`,
+  },
+  {
+    type: 'example',
     title: 'Háromszög kerülete és a háromszög-egyenlőtlenség',
     difficulty: 3,
     basedOn: 'Szöveges feladatok egyenlőtlenséggel',
     problem: `Egy egyenlő szárú háromszög alapja $x\\text{ cm}$, a két szára pedig egyaránt $(2x - 3)\\text{ cm}$ hosszú. A háromszög kerülete **legfeljebb** $39\\text{ cm}$. Milyen **egész** szám lehet $x$, ha figyelembe vesszük, hogy a háromszög valóban megszerkeszthető legyen?`,
     steps: [
       {
-        text: `**1. feltétel — a kerület felső korlátja („legfeljebb 39”):**
+        text: `**Első feltétel: a kerület felső korlátja („legfeljebb 39”):**
+
 $$x + 2(2x - 3) \\le 39 \\implies x + 4x - 6 \\le 39 \\implies 5x \\le 45 \\implies x \\le 9$$`,
       },
       {
-        text: `**2. feltétel — a háromszög-egyenlőtlenség és az oldalak pozitivitása:**
+        text: `**Második feltétel: a háromszög-egyenlőtlenség és az oldalak pozitivitása:**
 Bármely két oldal összege szigorúan nagyobb a harmadiknál! A két szár összege legyen nagyobb az alapnál:
+
 $$(2x - 3) + (2x - 3) > x \\implies 4x - 6 > x \\implies 3x > 6 \\implies x > 2$$
+
 *(Ezzel az oldalak is pozitívak: $x > 2 > 0$ és $2x - 3 > 1 > 0$, és az alap + szár > szár is automatikusan teljesül, mert $x > 0$.)*`,
       },
       {
-        text: `A két feltételből: $2 < x \\le 9$. Mivel $x$ egész szám, $x \\in \\{3, 4, 5, 6, 7, 8, 9\\}$ — ez **7 különböző** egész érték lehet.
+        text: `A két feltételből: $2 < x \\le 9$. Mivel $x$ egész szám, $x \\in \\{3, 4, 5, 6, 7, 8, 9\\}$, ez **7 különböző** egész érték lehet.
 *(Vigyázz: $x = 2$ esetén az oldalak $2, 1, 1$ lennének, amiből nem lesz háromszög, mert $1 + 1 = 2$!)*`,
       },
     ],
@@ -285,7 +418,7 @@ $$(2x - 3) + (2x - 3) > x \\implies 4x - 6 > x \\implies 3x > 6 \\implies x > 2$
     type: 'mistake',
     title: 'Félreértett negatív határok a legkisebb/legnagyobb egész keresésénél',
     wrong: `„Ha $x < -4{,}2$, akkor a legnagyobb egész megoldás a $-4$.”`,
-    why: `A negatív számoknál a számegyenesen **balra** csökken az érték! A $-4$ jobbra van a $-4{,}2$-től, tehát $-4 > -4{,}2$ — vagyis a $-4$ **nem** kisebb $-4{,}2$-nél!`,
+    why: `A negatív számoknál a számegyenesen **balra** csökken az érték! A $-4$ jobbra van a $-4{,}2$-től, tehát $-4 > -4{,}2$, vagyis a $-4$ **nem** kisebb $-4{,}2$-nél!`,
     right: `Ha $x < -4{,}2$, a $-4{,}2$-től balra eső első egész szám a **$-5$**, ezért ez a legnagyobb egész megoldás.`,
   },
   {
@@ -298,7 +431,7 @@ $$(2x - 3) + (2x - 3) > x \\implies 4x - 6 > x \\implies 3x > 6 \\implies x > 2$
   { type: 'section', title: 'Így jöhet a felvételin' },
   {
     type: 'exam-task',
-    title: 'Egyenlőtlenségek a 8. osztályos felvételin — összetett feladat',
+    title: 'Egyenlőtlenségek a 8. osztályos felvételin: összetett feladat',
     points: 6,
     problem: `Oldd meg az alábbi három részfeladatot!
 a) Oldd meg a valós számok halmazán a $\\dfrac{3 - 2x}{4} > x - 3$ egyenlőtlenséget, és add meg a **legnagyobb egész** megoldást!
@@ -307,21 +440,31 @@ c) Peti $5000\\text{ Ft}$-tal ment a papírboltba. Vásárolt egy $1450\\text{ F
     steps: [
       {
         text: `**a)** Szorozzunk meg pozitív $4$-gyel:
+
 $$3 - 2x > 4x - 12$$
+
 Vonjunk ki $4x$-et és $3$-at:
+
 $$-6x > -15 \\quad /:(-6)$$
+
 Mivel negatív számmal osztunk, a jel megfordul:
+
 $$x < \\frac{15}{6} = 2{,}5$$
+
 A $2{,}5$-nél kisebb legnagyobb egész szám a **$2$**.`,
       },
       {
         text: `**b)** Vonjunk ki $1$-et mindhárom részből, majd osszunk $-2$-vel (a jelek megfordulnak!):
+
 $$-6 < -2x \\le 6 \\quad /:(-2) \\implies 3 > x \\ge -3 \\iff -3 \\le x < 3$$
+
 A $-3$ beletartozik, a $3$ nem, így az egész megoldások: **$-3, -2, -1, 0, 1, 2$** ($6$ darab).`,
       },
       {
         text: `**c)** Legyen a füzetek száma $x$ ($x \\in \\mathbb{N}$). A teljes költés legfeljebb $5000\\text{ Ft}$ lehet:
+
 $$1450 + 420x \\le 5000 \\implies 420x \\le 3550 \\implies x \\le \\frac{3550}{420} = 8\\frac{19}{42} \\approx 8{,}45$$
+
 Egész számú füzetet vehet, ezért lefelé kerekítve legfeljebb **$8$ füzetet** vásárolhat ($1450 + 8 \\cdot 420 = 4810\\text{ Ft} \\le 5000\\text{ Ft}$).`,
       },
     ],

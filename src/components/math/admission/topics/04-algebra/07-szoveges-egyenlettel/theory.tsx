@@ -413,7 +413,9 @@ Ha a két számjegyet **felcseréljük**, az új szám értéke **$10b + a$**.
     title: 'Az egész törtrésze vs. a maradék törtrésze',
     body: `Mindig figyeld, **minek** vesszük a törtrészét! Legyen a teljes mennyiség $x$:
 - **Ha mindkét rész az egészre vonatkozik** (*„az út $\\frac{1}{3}$-át, majd az út $\\frac{1}{4}$-ét tette meg”*):
-  $$\\frac{1}{3}x + \\frac{1}{4}x + \\text{maradék} = x$$
+  $$
+  \\frac{1}{3}x + \\frac{1}{4}x + \\text{maradék} = x
+  $$
 - **Ha a második rész a MARADÉKRA vonatkozik** (*„az út $\\frac{1}{3}$-át, majd a maradék $\\frac{3}{4}$-ét tette meg, és még $6\\text{ km}$ maradt”*):
   1. Első rész: $\\frac{1}{3}x$.
   2. Maradék az 1. rész után: $x - \\frac{1}{3}x = \\frac{2}{3}x$.
