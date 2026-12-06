@@ -1,16 +1,24 @@
-import { comingSoonSubtopic } from '../../../types';
+import type { AdmissionSubtopicContent } from '../../../types';
+import { sulyvonalTheory } from './theory';
+import { sulyvonalExamples } from './examples';
+import { sulyvonalQuizNyolcadik } from './quiz/nyolcadik';
 
 /**
- * 9.4 Súlyvonal, súlypont – HAMAROSAN: még tartalom nélkül, a menüben „Hamarosan” címkével látszik.
- * Ha elkészül: theory.tsx, examples.tsx, figures.tsx, quiz/negyedik|hatodik|nyolcadik.tsx
- * (minta: 01-gondolkodasi-modszerek/03-osszeszamolas/), és a comingSoonSubtopic helyett teljes AdmissionSubtopicContent.
+ * 9.4 Súlyvonal, súlypont (csak 8. osztályosoknak).
  */
-export const sulyvonalSubtopic = comingSoonSubtopic({
+export const sulyvonalSubtopic: AdmissionSubtopicContent = {
   id: 'a-hvon-sulyvonal',
   title: 'Súlyvonal, súlypont',
   shortTitle: 'Súlyvonal, súlypont',
+  level: 0,
   levels: ['9-osztaly'],
   requirements8th: '',
   requirements6th: '',
-  requirements9th: 'A súlyvonal (csúcsot a szemközti oldal felezőpontjával összekötő szakasz), a súlypont harmadolja a súlyvonalakat, a súlyvonal két egyenlő területű részre osztja a háromszöget.',
-});
+  requirements9th:
+    'A súlyvonal (csúcsot a szemközti oldal felezőpontjával összekötő szakasz), a súlypont harmadolja a súlyvonalakat, a súlyvonal két egyenlő területű részre osztja a háromszöget.',
+  lesson: sulyvonalTheory,
+  workedExamples: sulyvonalExamples,
+  practiceQuiz: {
+    '9-osztaly': sulyvonalQuizNyolcadik,
+  },
+};

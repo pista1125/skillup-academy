@@ -7,15 +7,17 @@ menüben rejtett (a menü elrejti azt a témakört, amelynek az adott szinten ni
 
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
-| 9.1 | `01-szakaszfelezo-meroleges/` | Szakaszfelező merőleges, a köré írt kör | – | ✓ | ✓ | `a-hvon-felezo-meroleges` | hamarosan |
-| 9.2 | `02-szogfelezo/` | Szögfelező, a beírt kör | – | ✓ | ✓ | `a-hvon-szogfelezo` | hamarosan |
-| 9.3 | `03-magassagvonal/` | Magasságvonal, magasságpont | – | ✓ | ✓ | `a-hvon-nevezetes` | hamarosan |
-| 9.4 | `04-sulyvonal/` | Súlyvonal, súlypont | – | – | ✓ | `a-hvon-sulyvonal` | hamarosan |
-| 9.5 | `05-kozepvonal/` | Középvonal | – | – | ✓ | `a-hvon-kozepvonal` | hamarosan |
-| 9.6 | `06-kulonleges-haromszogek/` | Nevezetes vonalak különleges háromszögekben | – | – | ✓ | `a-hvon-kulonleges` | hamarosan |
+| 9.1 | `01-szakaszfelezo-meroleges/` | Szakaszfelező merőleges, a köré írt kör | – | ✓ | ✓ | `a-hvon-felezo-meroleges` | kész |
+| 9.2 | `02-szogfelezo/` | Szögfelező, a beírt kör | – | ✓ | ✓ | `a-hvon-szogfelezo` | kész |
+| 9.3 | `03-magassagvonal/` | Magasságvonal, magasságpont | – | ✓ | ✓ | `a-hvon-nevezetes` | kész |
+| 9.4 | `04-sulyvonal/` | Súlyvonal, súlypont | – | – | ✓ | `a-hvon-sulyvonal` | kész |
+| 9.5 | `05-kozepvonal/` | Középvonal | – | – | ✓ | `a-hvon-kozepvonal` | kész |
+| 9.6 | `06-kulonleges-haromszogek/` | Nevezetes vonalak különleges háromszögekben | – | – | ✓ | `a-hvon-kulonleges` | kész |
 
-A „hamarosan” altémák a menüben „Hamarosan” címkével látszanak (`comingSoonSubtopic`), a tartalom helyén előzetes kártya áll.
-A régi, kezdetleges markdown-lecke 2026-12-03-án törölve; a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+Mind a 6 altéma (9.1–9.6) elkészült és aktív; a régi, kezdetleges markdown-lecke 2026-12-03-án törölve, a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+
+Az altéma-mappák felépítése megegyezik a 2–8. témakörével (`index.ts`, `theory.tsx`, `examples.tsx`, `figures.tsx`,
+`quiz/hatodik|nyolcadik.tsx`).
 
 ## Határok
 

@@ -649,7 +649,7 @@
     "id": "a-hvon-felezo-meroleges",
     "number": "9.1",
     "title": "Szakaszfelező merőleges, a köré írt kör",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -659,7 +659,7 @@
     "id": "a-hvon-szogfelezo",
     "number": "9.2",
     "title": "Szögfelező, a beírt kör",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -669,7 +669,7 @@
     "id": "a-hvon-nevezetes",
     "number": "9.3",
     "title": "Magasságvonal, magasságpont",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -679,7 +679,7 @@
     "id": "a-hvon-sulyvonal",
     "number": "9.4",
     "title": "Súlyvonal, súlypont",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -688,7 +688,7 @@
     "id": "a-hvon-kozepvonal",
     "number": "9.5",
     "title": "Középvonal",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
@@ -697,7 +697,7 @@
     "id": "a-hvon-kulonleges",
     "number": "9.6",
     "title": "Nevezetes vonalak különleges háromszögekben",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak"
     ]
