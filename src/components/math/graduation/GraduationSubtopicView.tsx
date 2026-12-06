@@ -8,6 +8,7 @@ import { PracticeQuiz } from '../admission/quiz/PracticeQuiz';
 import { GRAD_LEVEL_LABEL, type GradLevel, type GraduationSubtopic } from './types';
 import { gradQuizKey, useGraduationProgress } from './progress/graduationProgress';
 import { GradeLinks } from './GradeLinks';
+import { ExamOccurrences } from './taskMap/ExamOccurrences';
 
 export type SubtopicTab = 'lesson' | 'examples' | 'quiz';
 
@@ -67,6 +68,7 @@ export function GraduationSubtopicView({
               examType={level}
               onOpenExamples={subtopic.workedExamples ? () => setTab('examples') : undefined}
             />
+            <ExamOccurrences subtopicId={subtopic.id} level={level} />
             <GradeLinks subtopicId={subtopic.id} />
           </>
         )}

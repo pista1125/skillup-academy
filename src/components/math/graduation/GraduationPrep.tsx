@@ -9,13 +9,15 @@ import { EmeltBadge, SectionComingSoon, SubtopicComingSoon } from './GraduationC
 import { GraduationSubtopicView, type SubtopicTab } from './GraduationSubtopicView';
 import { GradExamArchive } from './archive/GradExamArchive';
 import { GraduationTools } from './tools/GraduationTools';
+import { GradTaskMap } from './taskMap/GradTaskMap';
+import { QuickTest } from './quick/QuickTest';
 
 interface GraduationPrepProps {
   onBack: () => void;
 }
 
 /** Fő nézetek: áttekintés, altéma, illetve az önálló menüpontok. */
-type View = 'overview' | 'subtopic' | 'papers' | 'mock' | 'oral' | 'tools';
+type View = 'overview' | 'subtopic' | 'papers' | 'map' | 'quick' | 'mock' | 'oral' | 'tools';
 
 const SECTIONS: { view: Exclude<View, 'overview' | 'subtopic'>; icon: string; label: string; tone: string; active: string }[] = [
   {
@@ -24,6 +26,20 @@ const SECTIONS: { view: Exclude<View, 'overview' | 'subtopic'>; icon: string; la
     label: 'Érettségi feladatsorok (OH, 2020–2026)',
     tone: 'border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200',
     active: 'bg-amber-500 text-white border-amber-400 shadow-md shadow-amber-900/30',
+  },
+  {
+    view: 'map',
+    icon: '🗺️',
+    label: 'Feladattérkép',
+    tone: 'border-orange-500/30 bg-orange-500/10 hover:bg-orange-500/20 text-orange-200',
+    active: 'bg-orange-500 text-white border-orange-400 shadow-md shadow-orange-900/30',
+  },
+  {
+    view: 'quick',
+    icon: '⚡',
+    label: 'Villámteszt',
+    tone: 'border-yellow-500/30 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-200',
+    active: 'bg-yellow-500 text-white border-yellow-400 shadow-md shadow-yellow-900/30',
   },
   {
     view: 'mock',
@@ -48,7 +64,7 @@ const SECTIONS: { view: Exclude<View, 'overview' | 'subtopic'>; icon: string; la
   },
 ];
 
-const SECTION_INFO: Record<'papers' | 'mock' | 'oral' | 'tools', { title: string; intro: string; items: string[] }> = {
+const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'mock' | 'oral' | 'tools', { title: string; intro: string; items: string[] }> = {
   papers: {
     title: 'Érettségi feladatsorok',
     intro: 'Az Oktatási Hivatal 2020–2026 közötti matematika-érettségi feladatsorai, közép- és emelt szinten, májusi és októberi vizsgaidőszakból.',
@@ -59,6 +75,8 @@ const SECTION_INFO: Record<'papers' | 'mock' | 'oral' | 'tools', { title: string
       'Eredményed százalékban és várható jegyben, a profilodba mentve',
     ],
   },
+  map: { title: 'Feladattérkép', intro: '', items: [] },
+  quick: { title: 'Villámteszt', intro: '', items: [] },
   mock: {
     title: 'Próbaérettségi',
     intro: 'Saját, a valódi vizsga szerkezetét követő feladatsorok, saját feladatokkal.',
@@ -135,7 +153,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
       if (isEmeltOnly(found.subtopic.levels) || isEmeltOnly(found.topic.levels)) setLevel('emelt');
     }
     const ful = p.get('ful');
-    if (ful === 'papers' || ful === 'mock' || ful === 'oral' || ful === 'tools') setView(ful);
+    if (ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'mock' || ful === 'oral' || ful === 'tools') setView(ful);
     if (found && (ful === 'quiz' || ful === 'examples')) setInitialTab(ful);
   }, []);
 
@@ -151,6 +169,17 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
     const first = visibleSubtopics(topic, level)[0];
     setSelectedTopicId(topic.id);
     if (first) setSelectedSubtopicId(first.id);
+    setView('subtopic');
+  };
+
+  /** Altéma megnyitása azonosító alapján (feladattérképről, villámteszt-eredményből). */
+  const openSubtopic = (subtopicId: string) => {
+    const found = findSubtopic(subtopicId);
+    if (!found) return;
+    if (isEmeltOnly(found.subtopic.levels) || isEmeltOnly(found.topic.levels)) setLevel('emelt');
+    setSelectedTopicId(found.topic.id);
+    setSelectedSubtopicId(found.subtopic.id);
+    setInitialTab('lesson');
     setView('subtopic');
   };
 
@@ -408,6 +437,8 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
           </div>
         )}
         {view === 'tools' && <GraduationTools level={level} />}
+        {view === 'map' && <GradTaskMap key={level} level={level} onOpenSubtopic={openSubtopic} />}
+        {view === 'quick' && <QuickTest key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {(view === 'mock' || view === 'oral') && <SectionComingSoon {...SECTION_INFO[view]} />}
       </main>
     </div>
