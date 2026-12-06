@@ -111,3 +111,11 @@ export function subtopicExamMatrix(level: GradLevel): Map<string, Map<string, Ce
 export const examShortTitle = (key: string) => examTitle(parseExamKey(key)).replace(/ – .*$/, '');
 /** „13. b)” feladathivatkozás. */
 export const taskRef = (n: number, label: string) => `${n}.${label ? ` ${label})` : ''}`;
+
+/** Egy feladat fő altémája (a legtöbb pontot érő részfeladat fő témája) és rövid leírása. */
+export function taskInfo(exam: string, n: number): { subtopic: string; summary: string } | null {
+  const t = EXAMS[exam]?.find((x) => x.n === n);
+  if (!t) return null;
+  const main = [...t.p].sort((a, b) => b.pt - a.pt)[0];
+  return { subtopic: main.st[0], summary: t.s };
+}

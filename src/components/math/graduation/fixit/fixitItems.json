@@ -1,0 +1,3528 @@
+[
+ {
+  "id": "fx-halmazmuveletek-1",
+  "subtopic": "e-halmazmuveletek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Foci és kosár egy osztályban",
+  "errorType": "Kívülállók elhagyása",
+  "problem": "Egy 30 fős osztályban 18 tanuló focizik, 14 kosárlabdázik, és 5 tanuló egyik sportot sem űzi. Hány tanuló űzi mindkét sportot?",
+  "steps": [
+   "Legyen $F$ a focizók, $K$ a kosarazók halmaza: $|F| = 18$, $|K| = 14$.",
+   "Legalább az egyik sportot mind a 30 tanuló űzi, tehát $|F \\cup K| = 30$.",
+   "A logikai szita szerint: $|F \\cap K| = |F| + |K| - |F \\cup K|$.",
+   "$|F \\cap K| = 18 + 14 - 30 = 2$, tehát 2 tanuló űzi mindkét sportot."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Legalább az egyik sportot $30 - 5 = 25$ tanuló űzi: $|F \\cup K| = 25$.",
+   "Legalább az egyik sportot $30 + 5 = 35$ tanuló űzi: $|F \\cup K| = 35$.",
+   "Legalább az egyik sportot $18 + 14 = 32$ tanuló űzi: $|F \\cup K| = 32$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az 5 tanuló, aki egyik sportot sem űzi, nincs benne az unióban, ezért $|F \\cup K| = 30 - 5 = 25$. Így $|F \\cap K| = 18 + 14 - 25 = 7$ tanuló űzi mindkét sportot."
+ },
+ {
+  "id": "fx-halmazmuveletek-2",
+  "subtopic": "e-halmazmuveletek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "A metszet komplementere",
+  "errorType": "Hibás De Morgan",
+  "problem": "Az alaphalmaz $U = \\{1; 2; 3; \\ldots; 10\\}$. Legyen $A$ a páros számok, $B$ a 3-mal osztható számok halmaza $U$-ban. Hány eleme van az $\\overline{A \\cap B}$ halmaznak?",
+  "steps": [
+   "$A = \\{2; 4; 6; 8; 10\\}$, $B = \\{3; 6; 9\\}$.",
+   "A De Morgan-azonosság szerint $\\overline{A \\cap B} = \\overline{A} \\cap \\overline{B}$.",
+   "$\\overline{A} = \\{1; 3; 5; 7; 9\\}$, $\\overline{B} = \\{1; 2; 4; 5; 7; 8; 10\\}$.",
+   "$\\overline{A} \\cap \\overline{B} = \\{1; 5; 7\\}$, tehát a halmaznak 3 eleme van."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A De Morgan-azonosság szerint $\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$.",
+   "A De Morgan-azonosság szerint $\\overline{A \\cap B} = A \\cup B$.",
+   "A De Morgan-azonosság szerint $\\overline{A \\cap B} = \\overline{A} \\setminus B$."
+  ],
+  "correctOption": 0,
+  "explanation": "A metszet komplementere a komplementerek uniója: $\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$. Mivel $A \\cap B = \\{6\\}$, a keresett halmaz $U \\setminus \\{6\\}$, amelynek 9 eleme van."
+ },
+ {
+  "id": "fx-szamhalmazok-intervallumok-1",
+  "subtopic": "e-szamhalmazok-intervallumok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Intervallumok különbsége",
+  "errorType": "Végpont rossz kezelése",
+  "problem": "Legyen $A = [-3;\\, 4[$ és $B = ]1;\\, 6]$. Add meg az $A \\setminus B$ halmazt, és határozd meg, hány egész szám van benne!",
+  "steps": [
+   "$A = \\{x \\in \\mathbb{R} \\mid -3 \\le x < 4\\}$, $B = \\{x \\in \\mathbb{R} \\mid 1 < x \\le 6\\}$.",
+   "$A \\setminus B$ az $A$ azon elemeiből áll, amelyek nincsenek $B$-ben.",
+   "Mivel $B$ bal végpontja nyitott, a különbség jobb végpontja is nyitott: $A \\setminus B = [-3;\\, 1[$.",
+   "A benne lévő egész számok: $-3, -2, -1, 0$, tehát 4 darab."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Mivel $1 \\notin B$, de $1 \\in A$, az 1 a különbségben van: $A \\setminus B = [-3;\\, 1]$.",
+   "Mivel $B$ bal végpontja nyitott, mindkét végpont nyitott: $A \\setminus B = ]-3;\\, 1[$.",
+   "Mivel $4 \\notin A$, a különbség: $A \\setminus B = [-3;\\, 4[$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az 1 nem eleme $B$-nek (nyitott végpont), de eleme $A$-nak, ezért az $A \\setminus B$ halmazhoz tartozik: $A \\setminus B = [-3;\\, 1]$. Ebben 5 egész szám van: $-3, -2, -1, 0, 1$."
+ },
+ {
+  "id": "fx-szamhalmazok-intervallumok-2",
+  "subtopic": "e-szamhalmazok-intervallumok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Legalább kételemű részhalmazok",
+  "errorType": "Üres halmaz kihagyása",
+  "problem": "A $H = \\{a; b; c; d; e\\}$ halmaznak hány legalább kételemű részhalmaza van?",
+  "steps": [
+   "Az 5 elemű halmaz összes részhalmazainak száma $2^5 = 32$.",
+   "A legalább kételeműek számát úgy kapjuk, hogy az összesből levonjuk a kevesebb mint kételemű részhalmazokat.",
+   "Az üres halmaz nem részhalmaz, így csak az egyelemű részhalmazokat kell levonni: ez 5 darab.",
+   "A keresett szám: $32 - 5 = 27$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Az üres halmaz is részhalmaz, így levonandó $1 + 5 = 6$ darab.",
+   "Levonandó az egyelemű és a kételemű részhalmazok száma: $5 + \\binom{5}{2} = 15$ darab.",
+   "Minden elem kétféleképpen hiányozhat, így levonandó $2 \\cdot 5 = 10$ darab."
+  ],
+  "correctOption": 0,
+  "explanation": "Az üres halmaz minden halmaznak részhalmaza, és a $2^5 = 32$ is tartalmazza. Le kell vonni az 1 üres és az 5 egyelemű részhalmazt: $32 - 6 = 26$."
+ },
+ {
+  "id": "fx-logika-1",
+  "subtopic": "e-logika",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Minden tanuló felelt",
+  "errorType": "Kvantor rossz tagadása",
+  "problem": "Tagadd az alábbi állítást: „Ebben a hónapban minden tanuló legalább egyszer felelt.”",
+  "steps": [
+   "Az állítás szerkezete: minden $x$ tanulóra igaz $P(x)$, ahol $P(x)$: „$x$ legalább egyszer felelt”.",
+   "A „minden $x$-re igaz $P(x)$” tagadása: „minden $x$-re hamis $P(x)$”.",
+   "$P(x)$ tagadása: „$x$ egyszer sem felelt”.",
+   "A tagadás: „Ebben a hónapban egyik tanuló sem felelt egyszer sem.”"
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A „minden $x$-re igaz $P(x)$” tagadása: „van olyan $x$, amelyre $P(x)$ hamis”.",
+   "A „minden $x$-re igaz $P(x)$” tagadása: „van olyan $x$, amelyre $P(x)$ igaz”.",
+   "A „minden $x$-re igaz $P(x)$” tagadása: „legfeljebb egy olyan $x$ van, amelyre $P(x)$ igaz”."
+  ],
+  "correctOption": 0,
+  "explanation": "Egy „minden” állítás már akkor hamis, ha egyetlen kivétel van, ezért tagadása „van olyan, amelyre nem igaz”. A helyes tagadás: „Van olyan tanuló, aki ebben a hónapban egyszer sem felelt.”"
+ },
+ {
+  "id": "fx-logika-2",
+  "subtopic": "e-logika",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Oszthatóság 6-tal és 3-mal",
+  "errorType": "Szükséges–elégséges csere",
+  "problem": "Legyen $A$: „az $n$ egész szám osztható 6-tal”, $B$: „az $n$ egész szám osztható 3-mal”. Milyen feltétele a 3-mal való oszthatóság a 6-tal való oszthatóságnak?",
+  "steps": [
+   "Az $A \\Rightarrow B$ állítás igaz, mert $6 = 2 \\cdot 3$, így a 6 többszörösei a 3-nak is többszörösei.",
+   "A megfordítás, $B \\Rightarrow A$, hamis: a 9 osztható 3-mal, de 6-tal nem.",
+   "Mivel $A \\Rightarrow B$ igaz, a 6-tal való oszthatóság szükséges feltétele a 3-mal való oszthatóságnak.",
+   "Tehát a 3-mal való oszthatóság elégséges (de nem szükséges) feltétele a 6-tal való oszthatóságnak."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Mivel $A \\Rightarrow B$ igaz, a 6-tal való oszthatóság elégséges feltétele a 3-mal való oszthatóságnak.",
+   "Mivel $A \\Rightarrow B$ igaz, a 6-tal való oszthatóság szükséges és elégséges feltétele a 3-mal való oszthatóságnak.",
+   "Mivel $B \\Rightarrow A$ hamis, a 6-tal való oszthatóság sem nem szükséges, sem nem elégséges feltétele a 3-mal való oszthatóságnak."
+  ],
+  "correctOption": 0,
+  "explanation": "Ha $A \\Rightarrow B$ igaz, akkor $A$ elégséges feltétele $B$-nek, $B$ pedig szükséges feltétele $A$-nak. Tehát a 3-mal való oszthatóság szükséges, de nem elégséges feltétele a 6-tal való oszthatóságnak."
+ },
+ {
+  "id": "fx-bizonyitas-1",
+  "subtopic": "e-bizonyitas",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Mindig prím-e $n^2 + n + 11$?",
+  "errorType": "Példa mint bizonyítás",
+  "problem": "Igaz-e, hogy minden $n$ pozitív egész számra az $n^2 + n + 11$ szám prím?",
+  "steps": [
+   "$n = 1$: $1 + 1 + 11 = 13$, prím.",
+   "$n = 2$: $4 + 2 + 11 = 17$, prím; $n = 3$: $9 + 3 + 11 = 23$, prím.",
+   "$n = 4$: $16 + 4 + 11 = 31$, prím; $n = 5$: $25 + 5 + 11 = 41$, prím.",
+   "Mivel öt egymás utáni esetben is prímet kaptunk, az állítás minden pozitív egész $n$-re igaz."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "Néhány példa nem bizonyít; $n = 10$-re $100 + 10 + 11 = 121 = 11^2$, ami nem prím, így az állítás hamis.",
+   "Elég még az $n = 6$ esetet ellenőrizni: $36 + 6 + 11 = 53$ prím, tehát az állítás igaz.",
+   "Mivel $n = 0$-ra is prímet kapunk (11), az állítás minden pozitív egész $n$-re igaz."
+  ],
+  "correctOption": 0,
+  "explanation": "Egy „minden $n$-re” állítást véges sok példa nem bizonyít, viszont egyetlen ellenpélda cáfolja. $n = 10$-re $121 = 11 \\cdot 11$, tehát az állítás hamis."
+ },
+ {
+  "id": "fx-bizonyitas-2",
+  "subtopic": "e-bizonyitas",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Páratlan számok összege",
+  "errorType": "Rossz következő tag",
+  "problem": "Bizonyítsd teljes indukcióval, hogy minden pozitív egész $n$-re $1 + 3 + 5 + \\ldots + (2n-1) = n^2$!",
+  "steps": [
+   "Kezdőlépés: $n = 1$-re a bal oldal $1$, a jobb oldal $1^2 = 1$, az állítás igaz.",
+   "Indukciós feltevés: valamely $k$-ra $1 + 3 + \\ldots + (2k-1) = k^2$.",
+   "Az $n = k+1$ esetben a következő tag $2k$, így az összeg $k^2 + 2k$.",
+   "Ez nem egyenlő $(k+1)^2 = k^2 + 2k + 1$-gyel, tehát az indukciós lépés nem végezhető el."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Az $n = k+1$ esetben a következő tag $2(k+1) - 1 = 2k + 1$, így az összeg $k^2 + 2k + 1$.",
+   "Az $n = k+1$ esetben a következő tag $2k - 1$, így az összeg $k^2 + 2k - 1$.",
+   "Az $n = k+1$ esetben a következő tag $k + 1$, így az összeg $k^2 + k + 1$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $(k+1)$-edik tagot a $2n - 1$ képletbe $n = k+1$-et helyettesítve kapjuk: $2k + 1$. Így az összeg $k^2 + 2k + 1 = (k+1)^2$, az indukciós lépés működik, az állítás minden $n$-re igaz."
+ },
+ {
+  "id": "fx-osszeszamlalas-1",
+  "subtopic": "e-osszeszamlalas",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Négyjegyű számok 7-essel",
+  "errorType": "Vezető nulla",
+  "problem": "Hány olyan négyjegyű pozitív egész szám van, amelynek számjegyei között legalább egy 7-es szerepel?",
+  "steps": [
+   "A négyjegyű számok száma: $9999 - 1000 + 1 = 9000$.",
+   "Komplementerrel számolunk: összes − (amelyben nincs 7-es).",
+   "Ha nincs 7-es, mind a négy helyre a 7-en kívüli 9 számjegy kerülhet: $9^4 = 6561$.",
+   "A keresett szám: $9000 - 6561 = 2439$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Ha nincs 7-es, az első jegy nem lehet 0 és 7 (8 lehetőség), a többi 9-féle: $8 \\cdot 9^3 = 5832$.",
+   "Ha nincs 7-es, minden helyre 8 számjegy kerülhet: $8^4 = 4096$.",
+   "Ha nincs 7-es, az első jegy 9-féle, a többi 8-féle: $9 \\cdot 8^3 = 4608$."
+  ],
+  "correctOption": 0,
+  "explanation": "Négyjegyű szám nem kezdődhet 0-val, ezért az első helyre csak 8 számjegy jöhet (1–9, a 7 kivételével). A 7-es nélküli számok száma $8 \\cdot 9^3 = 5832$, a keresett szám $9000 - 5832 = 3168$."
+ },
+ {
+  "id": "fx-osszeszamlalas-2",
+  "subtopic": "e-osszeszamlalas",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Osztható 2-vel, 3-mal vagy 5-tel",
+  "errorType": "Hiányos szita",
+  "problem": "Az $1, 2, \\ldots, 100$ számok közül hány osztható 2-vel, 3-mal vagy 5-tel (legalább az egyikkel)?",
+  "steps": [
+   "Jelölje $A_k$ a $k$-val osztható számok halmazát: $|A_2| = 50$, $|A_3| = 33$, $|A_5| = 20$.",
+   "Páronkénti metszetek: $|A_2 \\cap A_3| = 16$, $|A_2 \\cap A_5| = 10$, $|A_3 \\cap A_5| = 6$.",
+   "Szita: $|A_2 \\cup A_3 \\cup A_5| = 50 + 33 + 20 - 16 - 10 - 6$.",
+   "$|A_2 \\cup A_3 \\cup A_5| = 103 - 32 = 71$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Szita: $|A_2 \\cup A_3 \\cup A_5| = 50 + 33 + 20 - 16 - 10 - 6 + 3$, mert a 30-cal osztható számok száma 3.",
+   "Szita: $|A_2 \\cup A_3 \\cup A_5| = 50 + 33 + 20 - 16 - 10 - 6 - 3$, mert a 30-cal osztható számok száma 3.",
+   "Szita: $|A_2 \\cup A_3 \\cup A_5| = 50 + 33 + 20 - 3$, mert a 30-cal osztható számok száma 3."
+  ],
+  "correctOption": 0,
+  "explanation": "Három halmaznál a páronkénti metszetek levonása után a hármas metszetet vissza kell adni, különben a 30, 60, 90 egyszer sem számítódik. Helyesen: $103 - 32 + 3 = 74$."
+ },
+ {
+  "id": "fx-permutacio-variacio-1",
+  "subtopic": "e-permutacio-variacio",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "ALMAFA betűi M-mel kezdve",
+  "errorType": "Ismétlődés figyelmen kívül",
+  "problem": "Az ALMAFA szó betűiből hány különböző (nem feltétlenül értelmes) hatbetűs betűsor rakható ki, amely M betűvel kezdődik? Minden betűt pontosan egyszer használunk fel.",
+  "steps": [
+   "Az első helyre az M kerül, ez egyféleképpen lehetséges.",
+   "A maradék 5 betű: A, L, A, F, A – ebben az A háromszor szerepel.",
+   "A maradék 5 betű sorrendjeinek száma: $5! = 120$.",
+   "Összesen $1 \\cdot 120 = 120$ betűsor rakható ki."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A maradék 5 betű sorrendjeinek száma ismétléses permutációval: $\\dfrac{5!}{3!} = 20$.",
+   "A maradék 5 betű sorrendjeinek száma: $\\dfrac{5!}{3} = 40$.",
+   "A maradék 5 betű sorrendjeinek száma: $5! - 3! = 114$."
+  ],
+  "correctOption": 0,
+  "explanation": "A három A betű egymás közötti cseréje nem ad új betűsort, ezért az $5!$-t el kell osztani $3!$-sal. A helyes válasz $\\dfrac{120}{6} = 20$ betűsor."
+ },
+ {
+  "id": "fx-permutacio-variacio-2",
+  "subtopic": "e-permutacio-variacio",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Kerek asztal, két barát egymás mellett",
+  "errorType": "Körben ülés forgatása",
+  "problem": "Hat ember, köztük Anna és Bence, egy kerek asztal köré ül le. Az elforgatással egymásba vihető ültetéseket azonosnak tekintjük. Hányféleképpen ülhetnek le, ha Anna és Bence egymás mellett ül?",
+  "steps": [
+   "Anna és Bence párosát egy egységnek tekintjük, így 5 egységet kell az asztal köré ültetni.",
+   "Az 5 egység körbe ültetése: $5! = 120$-féleképpen lehetséges.",
+   "A páros belső sorrendje (Anna–Bence vagy Bence–Anna): $2! = 2$.",
+   "Összesen $120 \\cdot 2 = 240$ ültetés."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Az 5 egység körbe ültetése: $(5-1)! = 24$-féleképpen lehetséges.",
+   "Az 5 egység körbe ültetése: $\\dfrac{5!}{2} = 60$-féleképpen lehetséges.",
+   "Az 5 egység körbe ültetése: $(6-1)! = 120$-féleképpen lehetséges."
+  ],
+  "correctOption": 0,
+  "explanation": "Körben az elforgatások azonosak, ezért $n$ egység $(n-1)!$-féleképpen ültethető le: az 5 egység $4! = 24$-féleképpen. Összesen $24 \\cdot 2 = 48$ ültetés."
+ },
+ {
+  "id": "fx-kombinacio-1",
+  "subtopic": "e-kombinacio",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Két lány és egy fiú",
+  "errorType": "Sorrend számít/nem",
+  "problem": "Egy csoportban 7 lány és 5 fiú van. Háromfős, egyenrangú tagokból álló küldöttséget választanak, amelyben 2 lány és 1 fiú van. Hányféleképpen tehetik ezt meg?",
+  "steps": [
+   "A két lányt a 7 lány közül, a fiút az 5 fiú közül kell kiválasztani.",
+   "A két lány kiválasztása: $7 \\cdot 6 = 42$-féleképpen lehetséges.",
+   "A fiú kiválasztása: 5-féleképpen lehetséges.",
+   "A szorzási szabály szerint összesen $42 \\cdot 5 = 210$ küldöttség lehetséges."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A két lány kiválasztása, a sorrendre való tekintet nélkül: $\\binom{7}{2} = \\dfrac{7 \\cdot 6}{2} = 21$-féleképpen lehetséges.",
+   "A két lány kiválasztása: $7 + 6 = 13$-féleképpen lehetséges.",
+   "A két lány kiválasztása: $7^2 = 49$-féleképpen lehetséges."
+  ],
+  "correctOption": 0,
+  "explanation": "A küldöttség tagjai egyenrangúak, így a két lány sorrendje nem számít: a $7 \\cdot 6$ minden párost kétszer számol. Helyesen $\\binom{7}{2} \\cdot 5 = 21 \\cdot 5 = 105$ küldöttség lehetséges."
+ },
+ {
+  "id": "fx-kombinacio-2",
+  "subtopic": "e-kombinacio",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Az $x^3$ együtthatója",
+  "errorType": "Együttható hatványa",
+  "problem": "Mennyi az $x^3$-ös tag együtthatója a $(2x - 1)^5$ kifejezés kifejtésében?",
+  "steps": [
+   "A binomiális tétel szerint az általános tag: $\\binom{5}{k} (2x)^{k} (-1)^{5-k}$.",
+   "Az $x^3$-ös tagnál $k = 3$.",
+   "Ez a tag: $\\binom{5}{3} \\cdot 2x^3 \\cdot (-1)^2$.",
+   "Az együttható: $10 \\cdot 2 \\cdot 1 = 20$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Ez a tag: $\\binom{5}{3} \\cdot (2x)^3 \\cdot (-1)^2 = \\binom{5}{3} \\cdot 8x^3$.",
+   "Ez a tag: $\\binom{5}{3} \\cdot 2x^3 \\cdot (-1)^3$.",
+   "Ez a tag: $\\binom{5}{2} \\cdot 2^2 x^3 \\cdot (-1)^2$."
+  ],
+  "correctOption": 0,
+  "explanation": "A hatványozás a $2x$ szorzat mindkét tényezőjére vonatkozik: $(2x)^3 = 8x^3$, nem $2x^3$. Az együttható $10 \\cdot 8 \\cdot 1 = 80$."
+ },
+ {
+  "id": "fx-grafok-1",
+  "subtopic": "e-grafok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Hány él hiányzik a teljes gráfhoz?",
+  "errorType": "Fokszámösszeg felezése",
+  "problem": "Egy 8 csúcsú egyszerű gráf csúcsainak fokszámai: $3, 3, 2, 2, 4, 1, 3, 2$. Hány élt kell még behúzni, hogy a gráf teljes gráf legyen?",
+  "steps": [
+   "A fokszámok összege: $3 + 3 + 2 + 2 + 4 + 1 + 3 + 2 = 20$.",
+   "Minden fokszám egy élt jelent, így a gráfnak 20 éle van.",
+   "A 8 csúcsú teljes gráf éleinek száma: $\\dfrac{8 \\cdot 7}{2} = 28$.",
+   "Hiányzó élek: $28 - 20 = 8$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Minden él két csúcs fokszámába számít bele, így a gráfnak $20 : 2 = 10$ éle van.",
+   "Minden él két csúcsot köt össze, így a gráfnak $20 \\cdot 2 = 40$ éle van.",
+   "A csúcsok számát le kell vonni, így a gráfnak $20 - 8 = 12$ éle van."
+  ],
+  "correctOption": 0,
+  "explanation": "A fokszámok összege az élek számának kétszerese, mert minden él két végpontnál is számít. A gráfnak 10 éle van, így $28 - 10 = 18$ élt kell még behúzni."
+ },
+ {
+  "id": "fx-grafok-2",
+  "subtopic": "e-grafok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "A komplementer gráf élszáma",
+  "errorType": "Hurokél beszámítása",
+  "problem": "Egy 6 csúcsú egyszerű gráf csúcsainak fokszámai: $1, 2, 2, 3, 3, 5$. Hány éle van a gráf komplementerének?",
+  "steps": [
+   "Az eredeti gráf fokszámai: $1, 2, 2, 3, 3, 5$; a csúcsok száma 6.",
+   "A komplementerben egy csúcs fokszáma $6 - d$, ahol $d$ az eredeti fokszáma.",
+   "A komplementer fokszámai: $5, 4, 4, 3, 3, 1$; ezek összege 20.",
+   "A komplementer éleinek száma: $20 : 2 = 10$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A komplementerben egy csúcs fokszáma $5 - d$, mert a csúcs önmagával nincs összekötve.",
+   "A komplementerben egy csúcs fokszáma $d - 1$, mert egy élt elveszít.",
+   "A komplementerben egy csúcs fokszáma $15 - d$, mert a teljes gráfnak 15 éle van."
+  ],
+  "correctOption": 0,
+  "explanation": "Egy csúcsot legfeljebb a többi $n - 1 = 5$ csúccsal köthetünk össze, ezért a komplementerbeli fokszám $5 - d$: $4, 3, 3, 2, 2, 0$, összegük 14, így 7 él van. Ellenőrzés: a $K_6$ 15 éléből az eredeti gráf $16 : 2 = 8$ élt használ, $15 - 8 = 7$."
+ },
+ {
+  "id": "fx-graf-bizonyitasok-1",
+  "subtopic": "e-graf-bizonyitasok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Hány levele van a fának?",
+  "errorType": "Fa élszáma",
+  "problem": "Egy fában 3 csúcs fokszáma 3, 2 csúcs fokszáma 2, az összes többi csúcs levél (fokszáma 1). Hány levele van a fának?",
+  "steps": [
+   "Legyen a levelek száma $L$; ekkor a csúcsok száma $n = 5 + L$.",
+   "Egy $n$ csúcsú fának $n$ éle van, így $e = 5 + L$.",
+   "A fokszámok összege: $3 \\cdot 3 + 2 \\cdot 2 + L = 13 + L$, és ez az élszám kétszerese.",
+   "$13 + L = 2(5 + L)$, ebből $L = 3$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Egy $n$ csúcsú fának $n - 1$ éle van, így $e = 4 + L$.",
+   "Egy $n$ csúcsú fának $n + 1$ éle van, így $e = 6 + L$.",
+   "Egy $n$ csúcsú fának $2n$ éle van, így $e = 10 + 2L$."
+  ],
+  "correctOption": 0,
+  "explanation": "A fa körmentes összefüggő gráf, ezért $n$ csúcs esetén pontosan $n - 1$ éle van. Így $13 + L = 2(4 + L)$, ahonnan $L = 5$ (ellenőrzés: 10 csúcs, 9 él, fokszámösszeg $18$)."
+ },
+ {
+  "id": "fx-graf-bizonyitasok-2",
+  "subtopic": "e-graf-bizonyitasok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Azonos számú ismerős",
+  "errorType": "Skatulyaelv hiányos",
+  "problem": "Bizonyítsd be, hogy egy 6 fős társaságban mindig van két ember, akinek a társaságon belül ugyanannyi ismerőse van! (Az ismeretség kölcsönös.)",
+  "steps": [
+   "Modell: a 6 ember egy 6 csúcsú egyszerű gráf csúcsai, az ismeretségek az élek.",
+   "Egy csúcs fokszáma 0 és 5 között lehet, ez 6 lehetséges érték.",
+   "A 0 és az 5 fokszám egyszerre is előfordulhat, így mind a 6 érték lehetséges.",
+   "6 csúcs és 6 lehetséges érték van, így a skatulyaelv nem alkalmazható: lehet olyan társaság, ahol mindenkinek különböző számú ismerőse van."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A 0 és az 5 fokszám nem fordulhat elő egyszerre: aki mindenkit ismer, az a 0 fokú embert is ismerné.",
+   "A 0 fokszám nem fordulhat elő, mert egy társaságban mindenki ismer valakit.",
+   "Az 5 fokszám csak kétszer fordulhat elő, ezért csak 5 érték marad."
+  ],
+  "correctOption": 0,
+  "explanation": "Ha valakinek 5 ismerőse van, akkor mindenkit ismer, így senkinek sem lehet 0 ismerőse; tehát a 0 és az 5 közül legfeljebb az egyik fordul elő. Így legfeljebb 5 különböző fokszám jut 6 csúcsra, és a skatulyaelv szerint két csúcs fokszáma megegyezik – az állítás igaz."
+ },
+ {
+  "id": "fx-adatok-diagramok-1",
+  "subtopic": "e-adatok-diagramok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Kördiagram középponti szöge",
+  "errorType": "Százalék mint fok",
+  "problem": "Egy 30 fős osztályban megkérdezték, ki melyik sportot szereti legjobban: foci 12, kosárlabda 8, úszás 6, tenisz 4 fő. Kördiagramot készítenek. Mekkora középponti szögű körcikk tartozik az úszáshoz?",
+  "steps": [
+   "Az összes válasz: $12 + 8 + 6 + 4 = 30$.",
+   "Az úszás relatív gyakorisága: $\\dfrac{6}{30} = 0{,}2$, azaz $20\\%$.",
+   "A körcikk középponti szöge fokban megegyezik a százalékértékkel: $20^\\circ$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A körcikk középponti szöge a teljesszög $20\\%$-a: $0{,}2 \\cdot 360^\\circ = 72^\\circ$.",
+   "A körcikk középponti szöge az egyenesszög $20\\%$-a: $0{,}2 \\cdot 180^\\circ = 36^\\circ$.",
+   "A körcikk középponti szöge: $\\dfrac{360^\\circ}{6} = 60^\\circ$."
+  ],
+  "correctOption": 0,
+  "explanation": "A teljes kör ($360^\\circ$) felel meg a $100\\%$-nak, ezért a szög a relatív gyakoriság $360^\\circ$-szorosa. Az úszás körcikkének középponti szöge $72^\\circ$."
+ },
+ {
+  "id": "fx-adatok-diagramok-2",
+  "subtopic": "e-adatok-diagramok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Hisztogram különböző osztályokkal",
+  "errorType": "Osztályszélesség figyelmen kívül",
+  "problem": "Egy felmérésben a diákok iskolába járásának idejét (percben) osztályokba sorolták: $[0;\\,10[$: 8 fő, $[10;\\,20[$: 12 fő, $[20;\\,40[$: 16 fő. Hisztogramot készítenek. Melyik osztály oszlopa lesz a legmagasabb?",
+  "steps": [
+   "Az osztályok szélessége: 10, 10 és 20 perc.",
+   "A hisztogram oszlopainak magassága a gyakoriság: 8, 12 és 16.",
+   "A legmagasabb oszlop tehát a $[20;\\,40[$ osztályé."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A hisztogram oszlopainak magassága a gyakoriság osztva az osztályszélességgel: $0{,}8$; $1{,}2$ és $0{,}8$.",
+   "A hisztogram oszlopainak magassága a gyakoriság szorozva az osztályszélességgel: 80, 120 és 320.",
+   "A hisztogram oszlopainak magassága a relatív gyakoriság: $\\dfrac{8}{36}$, $\\dfrac{12}{36}$ és $\\dfrac{16}{36}$."
+  ],
+  "correctOption": 0,
+  "explanation": "Hisztogramon a gyakoriságot az oszlop területe mutatja, ezért különböző szélességű osztályoknál a magasság a gyakoriság és a szélesség hányadosa (sűrűség). A legmagasabb oszlop a $[10;\\,20[$ osztályé ($1{,}2$ fő/perc)."
+ },
+ {
+  "id": "fx-kozepertekek-szoras-1",
+  "subtopic": "e-kozepertekek-szoras",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Medián vagy átlag a nagyobb?",
+  "errorType": "Rendezés elmarad",
+  "problem": "Egy tanuló hat napon át feljegyezte, hány percet olvasott: $12, 5, 9, 20, 7, 1$. Melyik a nagyobb: az adatok mediánja vagy átlaga?",
+  "steps": [
+   "Az adatok száma 6, páros, ezért a medián a két középső adat átlaga.",
+   "A két középső adat a 3. és a 4.: 9 és 20.",
+   "A medián: $\\dfrac{9 + 20}{2} = 14{,}5$.",
+   "Az átlag: $\\dfrac{12 + 5 + 9 + 20 + 7 + 1}{6} = \\dfrac{54}{6} = 9$, tehát a medián a nagyobb."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Növekvő sorrendben: $1, 5, 7, 9, 12, 20$; a két középső adat 7 és 9.",
+   "Növekvő sorrendben: $1, 5, 7, 9, 12, 20$; a két középső adat 5 és 7.",
+   "A két középső adat a legkisebb és a legnagyobb: 1 és 20."
+  ],
+  "correctOption": 0,
+  "explanation": "A mediánt csak sorba rendezett adatokból lehet leolvasni. Rendezve a két középső adat 7 és 9, így a medián $8$, ami kisebb az átlagnál ($9$)."
+ },
+ {
+  "id": "fx-kozepertekek-szoras-2",
+  "subtopic": "e-kozepertekek-szoras",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Átlag és szórás transzformáció után",
+  "errorType": "Eltolás és szórás",
+  "problem": "Egy adatsor átlaga 12, szórása 3. Minden adatot megszorzunk 2-vel, majd mindegyikhez hozzáadunk 5-öt. Mennyi lesz az új adatsor átlaga és szórása?",
+  "steps": [
+   "A 2-vel való szorzás után az átlag is kétszeres: $24$.",
+   "Az 5 hozzáadása után az átlag 5-tel nő: $29$.",
+   "A 2-vel való szorzás után a szórás is kétszeres: $6$.",
+   "Az 5 hozzáadása után a szórás is 5-tel nő: $11$."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "Az 5 hozzáadása a szórást nem változtatja meg, az $6$ marad.",
+   "Az 5 hozzáadása után a szórás $5^2$-nel nő: $31$.",
+   "Az 5 hozzáadása után a szórás $\\sqrt{5}$-tel nő: $6 + \\sqrt{5}$."
+  ],
+  "correctOption": 0,
+  "explanation": "Ha minden adathoz ugyanazt a számot adjuk, az adatok és az átlag együtt tolódnak el, az átlagtól való eltérések nem változnak, így a szórás sem. Az új átlag $29$, a szórás $6$."
+ },
+ {
+  "id": "fx-statisztikai-elemzes-1",
+  "subtopic": "e-statisztikai-elemzes",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Duplájára nőtt az eladás?",
+  "errorType": "Csonkított tengely",
+  "problem": "Egy cég oszlopdiagramon mutatja be az eladásait: 2023-ban 400, 2024-ben 420 darabot adott el. A diagram függőleges tengelye 380-nál kezdődik. A hirdetés szerint „megduplázódott” az eladás. Hány százalékos volt valójában a növekedés?",
+  "steps": [
+   "A tengely 380-nál kezdődik, így a 2023-as oszlop magassága $400 - 380 = 20$ egység.",
+   "A 2024-es oszlop magassága $420 - 380 = 40$ egység.",
+   "A 2024-es oszlop kétszer olyan magas, tehát az eladás a duplájára, $100\\%$-kal nőtt."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A növekedést a valódi értékekből kell számolni: $\\dfrac{420 - 400}{400} = 0{,}05$, azaz $5\\%$.",
+   "A növekedés az oszlopmagasságokból: $\\dfrac{40 - 20}{40} = 0{,}5$, azaz $50\\%$.",
+   "A növekedés: $\\dfrac{420 - 400}{420} \\approx 0{,}048$, azaz kb. $4{,}8\\%$."
+  ],
+  "correctOption": 0,
+  "explanation": "Csonkított tengelynél az oszlopmagasságok aránya nem egyezik az értékek arányával, a diagram eltúlozza a változást. A tényleges növekedés $20$ darab a $400$-hoz képest, azaz $5\\%$."
+ },
+ {
+  "id": "fx-statisztikai-elemzes-2",
+  "subtopic": "e-statisztikai-elemzes",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Javult-e az évfolyam átlaga?",
+  "errorType": "Átlagok átlaga",
+  "problem": "Egy évfolyam két osztályból áll. Az A osztály 20 tanulójának matematikajegy-átlaga $4{,}0$, a B osztály 30 tanulójáé $3{,}5$. Tavaly az évfolyam átlaga $3{,}72$ volt. Javult-e az évfolyam átlaga?",
+  "steps": [
+   "Az évfolyam átlaga a két osztályátlag átlaga: $\\dfrac{4{,}0 + 3{,}5}{2} = 3{,}75$.",
+   "A tavalyi évfolyamátlag $3{,}72$ volt.",
+   "Mivel $3{,}75 > 3{,}72$, az évfolyam átlaga javult."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "Az évfolyam átlaga a létszámokkal súlyozott átlag: $\\dfrac{20 \\cdot 4{,}0 + 30 \\cdot 3{,}5}{50} = 3{,}7$.",
+   "Az évfolyam átlaga: $\\dfrac{20 \\cdot 3{,}5 + 30 \\cdot 4{,}0}{50} = 3{,}8$.",
+   "Az évfolyam átlaga a két osztályátlag mértani közepe: $\\sqrt{4{,}0 \\cdot 3{,}5} \\approx 3{,}74$."
+  ],
+  "correctOption": 0,
+  "explanation": "Különböző létszámú csoportoknál az átlagok egyszerű átlaga hamis eredményt ad; a létszámokkal súlyozni kell. Az évfolyam átlaga $\\dfrac{80 + 105}{50} = 3{,}7 < 3{,}72$, tehát az átlag romlott."
+ },
+ {
+  "id": "fx-klasszikus-valoszinuseg-1",
+  "subtopic": "e-klasszikus-valoszinuseg",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Két kocka, 8 az összeg",
+  "errorType": "Nem egyenlő esélyű esetek",
+  "problem": "Két szabályos dobókockával egyszerre dobunk. Mennyi a valószínűsége, hogy a dobott számok összege 8?",
+  "steps": [
+   "Az összeg 8 lehet így: $2 + 6$, $3 + 5$, $4 + 4$.",
+   "A dobott számpárok sorrendje nem számít: az összes eset 21 (15 különböző számpár és 6 dupla), a kedvező eset 3.",
+   "A valószínűség: $P = \\dfrac{3}{21} = \\dfrac{1}{7}$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A két kocka megkülönböztethető: az összes eset $6 \\cdot 6 = 36$, a kedvező: $(2;6), (6;2), (3;5), (5;3), (4;4)$, azaz 5.",
+   "A két kocka megkülönböztethető: az összes eset $6 \\cdot 6 = 36$, a kedvező eset 3.",
+   "Az összes eset 21, a kedvező: $(2;6), (6;2), (3;5), (5;3), (4;4)$, azaz 5."
+  ],
+  "correctOption": 0,
+  "explanation": "A 21 sorrend nélküli számpár nem egyenlően valószínű (a $\\{2;6\\}$ kétszer olyan esélyes, mint a $\\{4;4\\}$), így a klasszikus modell nem alkalmazható rájuk. A 36 rendezett pár egyenlő esélyű, ebből 5 kedvező: $P = \\dfrac{5}{36}$."
+ },
+ {
+  "id": "fx-klasszikus-valoszinuseg-2",
+  "subtopic": "e-klasszikus-valoszinuseg",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Két barát egymás mellett a sorban",
+  "errorType": "Blokk belső sorrendje",
+  "problem": "Öt ember, köztük Dóra és Ede, véletlenszerű sorrendben áll sorba. Mennyi a valószínűsége, hogy Dóra és Ede egymás mellett áll?",
+  "steps": [
+   "Az összes sorrend: $5! = 120$, ezek egyenlő valószínűek.",
+   "Dórát és Edét egy blokként kezeljük, így 4 egységet rendezünk sorba: $4! = 24$-féleképpen.",
+   "A blokk belső sorrendje nem számít, így a kedvező esetek száma 24.",
+   "A valószínűség: $P = \\dfrac{24}{120} = \\dfrac{1}{5}$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A blokkon belül Dóra–Ede és Ede–Dóra is lehet, így a kedvező esetek száma $2 \\cdot 24 = 48$.",
+   "A blokkon belül 4-féle sorrend lehet, így a kedvező esetek száma $4 \\cdot 24 = 96$.",
+   "A blokkot kétszer számoltuk, így a kedvező esetek száma $24 : 2 = 12$."
+  ],
+  "correctOption": 0,
+  "explanation": "A Dóra–Ede és az Ede–Dóra sorrend két különböző sorba állás, ezért a $4!$-t 2-vel szorozni kell. $P = \\dfrac{48}{120} = \\dfrac{2}{5}$."
+ },
+ {
+  "id": "fx-esemenyek-1",
+  "subtopic": "e-esemenyek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Legalább egy hatos három dobásból",
+  "errorType": "„Legalább egy” összeadva",
+  "problem": "Egy szabályos dobókockával háromszor dobunk. Mennyi a valószínűsége, hogy legalább egyszer hatost dobunk?",
+  "steps": [
+   "Egy dobásnál a hatos valószínűsége $\\dfrac{1}{6}$.",
+   "Három dobásnál a valószínűségek összeadódnak: $P = 3 \\cdot \\dfrac{1}{6} = \\dfrac{1}{2}$.",
+   "Tehát a legalább egy hatos esélye $50\\%$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Komplementerrel: egy hatos sem $\\left(\\dfrac{5}{6}\\right)^3$ eséllyel, így $P = 1 - \\left(\\dfrac{5}{6}\\right)^3 = \\dfrac{91}{216}$.",
+   "Három dobásnál a valószínűségek összeszorzódnak: $P = \\left(\\dfrac{1}{6}\\right)^3 = \\dfrac{1}{216}$.",
+   "Komplementerrel: $P = 1 - \\left(\\dfrac{1}{6}\\right)^3 = \\dfrac{215}{216}$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az „első/második/harmadik dobás hatos” események nem zárják ki egymást, ezért valószínűségeik nem adhatók össze (6 dobásnál így 1 jönne ki). Helyesen $1 - \\dfrac{125}{216} = \\dfrac{91}{216} \\approx 0{,}421$, azaz kb. $42\\%$."
+ },
+ {
+  "id": "fx-esemenyek-2",
+  "subtopic": "e-esemenyek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Szemüveges diák – lány-e?",
+  "errorType": "Feltétel felcserélése",
+  "problem": "Egy 30 fős osztályban 18 lány és 12 fiú van. A lányok közül 6, a fiúk közül 4 szemüveges. Véletlenszerűen kiválasztunk egy szemüveges diákot. Mennyi a valószínűsége, hogy lány?",
+  "steps": [
+   "Jelölje $L$: „lány”, $S$: „szemüveges”. A keresett valószínűség $P(L \\mid S)$.",
+   "$P(L \\cap S) = \\dfrac{6}{30} = \\dfrac{1}{5}$.",
+   "$P(L \\mid S) = \\dfrac{P(L \\cap S)}{P(L)} = \\dfrac{1/5}{18/30} = \\dfrac{1}{3}$.",
+   "Tehát a kiválasztott szemüveges diák $\\dfrac{1}{3}$ valószínűséggel lány."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$P(L \\mid S) = \\dfrac{P(L \\cap S)}{P(S)} = \\dfrac{1/5}{10/30} = \\dfrac{3}{5}$.",
+   "$P(L \\mid S) = \\dfrac{P(L \\cap S)}{P(L) \\cdot P(S)} = \\dfrac{1/5}{(3/5) \\cdot (1/3)} = 1$.",
+   "$P(L \\mid S) = P(L) \\cdot P(S) = \\dfrac{3}{5} \\cdot \\dfrac{1}{3} = \\dfrac{1}{5}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A feltételes valószínűségben a feltétel valószínűségével osztunk: $P(L \\mid S) = \\dfrac{P(L \\cap S)}{P(S)}$; a hibás lépés $P(S \\mid L)$-t számolta ki. A 10 szemüveges közül 6 lány, így $P = \\dfrac{3}{5}$."
+ },
+ {
+  "id": "fx-binomialis-eloszlas-1",
+  "subtopic": "e-binomialis-eloszlas",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Pontosan két hatos öt dobásból",
+  "errorType": "Hiányzó binomiális együttható",
+  "problem": "Egy szabályos dobókockával ötször dobunk. Mennyi a valószínűsége, hogy pontosan két hatost dobunk?",
+  "steps": [
+   "Egy dobásnál a hatos valószínűsége $p = \\dfrac{1}{6}$, a nem hatosé $\\dfrac{5}{6}$; a dobások függetlenek.",
+   "Pontosan két hatos valószínűsége: $P = \\left(\\dfrac{1}{6}\\right)^2 \\cdot \\left(\\dfrac{5}{6}\\right)^3$.",
+   "$P = \\dfrac{1}{36} \\cdot \\dfrac{125}{216} = \\dfrac{125}{7776} \\approx 0{,}016$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Pontosan két hatos valószínűsége: $P = \\binom{5}{2} \\cdot \\left(\\dfrac{1}{6}\\right)^2 \\cdot \\left(\\dfrac{5}{6}\\right)^3$.",
+   "Pontosan két hatos valószínűsége: $P = \\binom{5}{2} \\cdot \\left(\\dfrac{1}{6}\\right)^2$.",
+   "Pontosan két hatos valószínűsége: $P = 2 \\cdot \\left(\\dfrac{1}{6}\\right)^2 \\cdot \\left(\\dfrac{5}{6}\\right)^3$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $\\left(\\frac{1}{6}\\right)^2\\left(\\frac{5}{6}\\right)^3$ csak egy konkrét sorrend (pl. az első kettő hatos) valószínűsége; a két hatos helye $\\binom{5}{2} = 10$-féle lehet. Helyesen $P = \\dfrac{1250}{7776} \\approx 0{,}161$."
+ },
+ {
+  "id": "fx-binomialis-eloszlas-2",
+  "subtopic": "e-binomialis-eloszlas",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Hibás termékek visszatevés nélkül",
+  "errorType": "Visszatevés összekeverése",
+  "problem": "Egy 10 darabos szállítmányban 3 termék hibás. Véletlenszerűen kiveszünk 3 terméket (visszatevés nélkül). Mennyi a valószínűsége, hogy pontosan egy hibás van köztük?",
+  "steps": [
+   "Összesen 10 termék van, ebből 3 hibás és 7 jó; 3-at veszünk ki visszatevés nélkül.",
+   "Minden húzásnál a hibás valószínűsége $0{,}3$, ezért binomiális eloszlással számolunk.",
+   "$P = \\binom{3}{1} \\cdot 0{,}3 \\cdot 0{,}7^2 = 3 \\cdot 0{,}3 \\cdot 0{,}49 = 0{,}441$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Visszatevés nélkül a húzások nem függetlenek, ezért hipergeometrikus eloszlással számolunk: $P = \\dfrac{\\binom{3}{1}\\binom{7}{2}}{\\binom{10}{3}}$.",
+   "Hipergeometrikus eloszlással számolunk: $P = \\dfrac{\\binom{3}{1}\\binom{7}{1}}{\\binom{10}{3}}$.",
+   "Minden húzásnál a hibás valószínűsége $0{,}3$, de a sorrend nem számít, így $P = 0{,}3 \\cdot 0{,}7^2$."
+  ],
+  "correctOption": 0,
+  "explanation": "Visszatevés nélkül minden húzás után megváltozik az összetétel, így a binomiális modell nem alkalmazható. Helyesen $P = \\dfrac{3 \\cdot 21}{120} = \\dfrac{63}{120} = \\dfrac{21}{40} = 0{,}525$."
+ },
+ {
+  "id": "fx-varhato-ertek-geometriai-1",
+  "subtopic": "e-varhato-ertek-geometriai",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Megéri-e a kockajáték?",
+  "errorType": "Tét elfelejtése",
+  "problem": "Egy játékban 200 Ft a részvételi díj. Egy szabályos kockával dobunk: hatosnál 900 Ft-ot, ötösnél 300 Ft-ot fizetnek, egyébként semmit. Mennyi a játékos nettó nyereményének várható értéke, és előnyös-e számára a játék?",
+  "steps": [
+   "A nettó nyeremény hatosnál $900 - 200 = 700$ Ft, ötösnél $300 - 200 = 100$ Ft.",
+   "A többi 4 esetben nem nyerünk semmit, ezek nettó értéke 0 Ft.",
+   "$E = \\dfrac{700 + 100 + 4 \\cdot 0}{6} = \\dfrac{800}{6} \\approx 133$ Ft.",
+   "Mivel a várható nettó nyeremény pozitív, a játék előnyös a játékos számára."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A többi 4 esetben elveszítjük a 200 Ft-os részvételi díjat, ezek nettó értéke $-200$ Ft.",
+   "A többi 4 esetben a részvételi díj felét veszítjük el, ezek nettó értéke $-100$ Ft.",
+   "A többi 4 esetben összesen 800 Ft-ot veszítünk, ezek nettó értéke egyenként $-800$ Ft."
+  ],
+  "correctOption": 0,
+  "explanation": "A részvételi díjat minden esetben kifizetjük, ezért nyeremény nélkül a nettó eredmény $-200$ Ft. Így $E = \\dfrac{700 + 100 - 800}{6} = 0$ Ft: a játék igazságos, nem előnyös a játékos számára."
+ },
+ {
+  "id": "fx-varhato-ertek-geometriai-2",
+  "subtopic": "e-varhato-ertek-geometriai",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Céltábla közepe",
+  "errorType": "Hossz- és területarány",
+  "problem": "Egy 20 cm sugarú kör alakú céltábla közepén egy vele koncentrikus, 5 cm sugarú kör van. Egy lövés véletlenszerűen, egyenletes eloszlással talál a céltáblára. Mennyi a valószínűsége, hogy a belső körbe talál?",
+  "steps": [
+   "Geometriai valószínűséggel számolunk: kedvező terület osztva a teljes területtel.",
+   "A két kör területének aránya megegyezik a sugarak arányával: $\\dfrac{5}{20} = \\dfrac{1}{4}$.",
+   "Tehát $P = \\dfrac{1}{4} = 0{,}25$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A két kör területének aránya: $\\dfrac{5^2\\pi}{20^2\\pi} = \\dfrac{25}{400} = \\dfrac{1}{16}$.",
+   "A két kör területének aránya: $\\dfrac{5^2\\pi}{20^2\\pi - 5^2\\pi} = \\dfrac{1}{15}$.",
+   "A két kör területének aránya: $\\dfrac{2 \\cdot 5\\pi}{2 \\cdot 20\\pi} = \\dfrac{1}{4}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A kör területe a sugár négyzetével arányos, így a területek aránya a sugárarány négyzete: $\\left(\\dfrac{1}{4}\\right)^2$. Helyesen $P = \\dfrac{1}{16} = 0{,}0625$."
+ },
+ {
+  "id": "fx-oszthatosag-1",
+  "subtopic": "e-oszthatosag",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Mikor indulnak újra együtt?",
+  "errorType": "LNKO–LKKT csere",
+  "problem": "Két busz ugyanarról a megállóról indul: az egyik 12, a másik 18 percenként. Reggel $8{:}00$-kor együtt indultak. Mikor indulnak legközelebb ismét együtt?",
+  "steps": [
+   "Prímtényezős felbontás: $12 = 2^2 \\cdot 3$, $18 = 2 \\cdot 3^2$.",
+   "Az együttes indulások között eltelt idő a legnagyobb közös osztó: $(12;18) = 2 \\cdot 3 = 6$ perc.",
+   "Tehát legközelebb $8{:}06$-kor indulnak együtt."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Az együttes indulások között eltelt idő a legkisebb közös többszörös: $[12;18] = 2^2 \\cdot 3^2 = 36$ perc.",
+   "Az együttes indulások között eltelt idő a két szám szorzata: $12 \\cdot 18 = 216$ perc.",
+   "Az együttes indulások között eltelt idő a két szám összege: $12 + 18 = 30$ perc."
+  ],
+  "correctOption": 0,
+  "explanation": "Olyan időpont kell, amely mindkét menetidőnek többszöröse, ez a legkisebb közös többszörös: $[12;18] = 36$ perc. A buszok legközelebb $8{:}36$-kor indulnak együtt."
+ },
+ {
+  "id": "fx-oszthatosag-2",
+  "subtopic": "e-oszthatosag",
+  "levels": [
+   "emelt"
+  ],
+  "title": "A 360 osztóinak száma",
+  "errorType": "Osztószám-képlet",
+  "problem": "Hány pozitív osztója van a $360$-nak?",
+  "steps": [
+   "Prímtényezős felbontás: $360 = 2^3 \\cdot 3^2 \\cdot 5$.",
+   "Az osztók száma a kitevők szorzata: $3 \\cdot 2 \\cdot 1 = 6$.",
+   "Tehát a $360$-nak $6$ pozitív osztója van."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Az osztók száma a kitevők összege: $3 + 2 + 1 = 6$.",
+   "Az osztók száma: $(3+1) + (2+1) + (1+1) = 9$.",
+   "Az osztók száma: $(3+1)(2+1)(1+1) = 24$."
+  ],
+  "correctOption": 2,
+  "explanation": "Egy osztóban a $2$ kitevője $0, 1, 2, 3$ (4 lehetőség), a $3$-é $0, 1, 2$ (3 lehetőség), az $5$-é $0, 1$ (2 lehetőség) lehet, ezért a kitevőket eggyel növelve kell összeszorozni: $4 \\cdot 3 \\cdot 2 = 24$ osztó van."
+ },
+ {
+  "id": "fx-szamrendszerek-1",
+  "subtopic": "e-szamrendszerek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Kettesből tízesbe",
+  "errorType": "Helyiérték-eltolás",
+  "problem": "Írd át a $1011010_2$ számot tízes számrendszerbe!",
+  "steps": [
+   "A szám 7 jegyű; a jegyekhez balról jobbra csökkenő helyiértékek tartoznak.",
+   "A legnagyobb helyiérték $2^7 = 128$, így a helyiértékek: $128, 64, 32, 16, 8, 4, 2$.",
+   "Az 1-es jegyek helyén álló helyiértékek összege: $128 + 32 + 16 + 4 = 180$.",
+   "Tehát $1011010_2 = 180$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A helyiértékek a jegyek sorszámai: $7, 6, 5, 4, 3, 2, 1$.",
+   "A legnagyobb helyiérték $2^6 = 64$, így a helyiértékek: $64, 32, 16, 8, 4, 2, 1$.",
+   "A legnagyobb helyiérték $2 \\cdot 7 = 14$, így a helyiértékek: $14, 12, 10, 8, 6, 4, 2$."
+  ],
+  "correctOption": 1,
+  "explanation": "Az utolsó jegy helyiértéke $2^0 = 1$, ezért 7 jegy esetén az első jegyé $2^6 = 64$. Így $1011010_2 = 64 + 16 + 8 + 2 = 90$."
+ },
+ {
+  "id": "fx-szamrendszerek-2",
+  "subtopic": "e-szamrendszerek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Összeadás ötös számrendszerben",
+  "errorType": "Elmaradt átvitel",
+  "problem": "Végezd el az összeadást ötös számrendszerben: $243_5 + 134_5$.",
+  "steps": [
+   "Egyesek: $3 + 4 = 7 = 1 \\cdot 5 + 2$; leírjuk a $2$-t, és $1$ átvitel marad.",
+   "Ötösök: $4 + 3 = 7 = 1 \\cdot 5 + 2$; leírjuk a $2$-t, és $1$ átvitel marad.",
+   "Huszonötösök: $2 + 1 + 1 = 4$.",
+   "Az összeg: $422_5$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Ötösök: $4 + 3 + 1 = 8$; leírjuk a $8$-at, nincs átvitel.",
+   "Ötösök: $4 + 3 = 7$; leírjuk a $7$-et, nincs átvitel.",
+   "Ötösök: $4 + 3 + 1 = 8 = 1 \\cdot 5 + 3$; leírjuk a $3$-at, és $1$ átvitel marad."
+  ],
+  "correctOption": 2,
+  "explanation": "Az egyeseknél keletkezett $1$ átvitelt az ötösök oszlopában hozzá kell adni: $4 + 3 + 1 = 8 = 1 \\cdot 5 + 3$. A helyes összeg $432_5$; ellenőrzés tízes számrendszerben: $73 + 44 = 117 = 4 \\cdot 25 + 3 \\cdot 5 + 2$."
+ },
+ {
+  "id": "fx-valos-szamok-1",
+  "subtopic": "e-valos-szamok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Abszolútértékek összege",
+  "errorType": "Abszolútérték előjele",
+  "problem": "Számítsd ki pontosan: $|\\sqrt5 - 3| + |\\sqrt5 - 2|$.",
+  "steps": [
+   "$\\sqrt5 \\approx 2{,}24$, ezért $\\sqrt5 - 2 > 0$, így $|\\sqrt5 - 2| = \\sqrt5 - 2$.",
+   "Hasonlóan $|\\sqrt5 - 3| = \\sqrt5 - 3$.",
+   "Az összeg: $(\\sqrt5 - 3) + (\\sqrt5 - 2) = 2\\sqrt5 - 5$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$\\sqrt5 - 3 < 0$, ezért $|\\sqrt5 - 3| = 3 - \\sqrt5$.",
+   "$|\\sqrt5 - 3| = \\sqrt5 + 3$.",
+   "$\\sqrt5 - 3 < 0$, ezért $|\\sqrt5 - 3| = -\\sqrt5 - 3$."
+  ],
+  "correctOption": 0,
+  "explanation": "Negatív szám abszolútértéke az ellentettje: mivel $\\sqrt5 < 3$, $|\\sqrt5 - 3| = 3 - \\sqrt5$. Az összeg $(3 - \\sqrt5) + (\\sqrt5 - 2) = 1$."
+ },
+ {
+  "id": "fx-valos-szamok-2",
+  "subtopic": "e-valos-szamok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Szakaszos tizedes tört törtként",
+  "errorType": "Szakasz félreolvasása",
+  "problem": "Írd fel két egész szám hányadosaként a $0{,}2\\dot7 = 0{,}2777\\ldots$ számot!",
+  "steps": [
+   "A $0{,}2\\dot7$ végtelen szakaszos tizedes tört, a szakasz a $7$.",
+   "A szakaszos tizedes tört a szakasz per annyi $9$-es: $0{,}2\\dot7 = \\dfrac{27}{99}$.",
+   "Egyszerűsítve: $\\dfrac{27}{99} = \\dfrac{3}{11}$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$0{,}2\\dot7 = \\dfrac{27}{90}$.",
+   "Legyen $x = 0{,}2777\\ldots$; ekkor $100x = 27{,}777\\ldots$ és $10x = 2{,}777\\ldots$, így $90x = 25$, $x = \\dfrac{25}{90}$.",
+   "$0{,}2\\dot7 = \\dfrac{27}{100}$."
+  ],
+  "correctOption": 1,
+  "explanation": "A „szakasz per kilences” szabály csak akkor működik, ha a szakasz rögtön a tizedesvessző után kezdődik; itt csak a $7$ ismétlődik. $100x - 10x = 25$ miatt $x = \\dfrac{25}{90} = \\dfrac{5}{18}$."
+ },
+ {
+  "id": "fx-normalalak-kerekites-1",
+  "subtopic": "e-normalalak-kerekites",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "A napfény útja",
+  "errorType": "Normálalak-eltolás",
+  "problem": "A Nap és a Föld távolsága kb. $1{,}5 \\cdot 10^8$ km, a fény sebessége kb. $3 \\cdot 10^5$ km/s. Mennyi idő alatt ér a napfény a Földre?",
+  "steps": [
+   "Idő = út : sebesség, így $t = \\dfrac{1{,}5 \\cdot 10^8}{3 \\cdot 10^5}$ s.",
+   "$t = 0{,}5 \\cdot 10^3$ s.",
+   "Normálalakban: $0{,}5 \\cdot 10^3 = 5 \\cdot 10^4$ s.",
+   "Ez kb. $5 \\cdot 10^4 : 60 \\approx 833$ perc."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Normálalakban: $0{,}5 \\cdot 10^3 = 5 \\cdot 10^3$ s.",
+   "A $0{,}5 \\cdot 10^3$ már normálalak, nem kell átírni.",
+   "Normálalakban: $0{,}5 \\cdot 10^3 = 5 \\cdot 10^2$ s."
+  ],
+  "correctOption": 2,
+  "explanation": "Ha az együtthatót $10$-zel szorozzuk, a kitevőt eggyel csökkenteni kell: $0{,}5 \\cdot 10^3 = 5 \\cdot 10^2 = 500$ s. Ez kb. $500 : 60 \\approx 8{,}3$ perc."
+ },
+ {
+  "id": "fx-normalalak-kerekites-2",
+  "subtopic": "e-normalalak-kerekites",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Matricák a falon",
+  "errorType": "Területegység-váltás",
+  "problem": "Egy $2{,}5\\ \\text{m}^2$ felületű lapot $50\\ \\text{cm}^2$-es matricákkal fednek le hézag és átfedés nélkül. Hány matrica kell?",
+  "steps": [
+   "Azonos mértékegységre, cm²-re váltunk.",
+   "$1\\ \\text{m} = 100\\ \\text{cm}$, így $2{,}5\\ \\text{m}^2 = 250\\ \\text{cm}^2$.",
+   "A matricák száma: $250 : 50 = 5$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$1\\ \\text{m}^2 = 1000\\ \\text{cm}^2$, így $2{,}5\\ \\text{m}^2 = 2500\\ \\text{cm}^2$.",
+   "$1\\ \\text{m}^2 = 100^2\\ \\text{cm}^2 = 10\\,000\\ \\text{cm}^2$, így $2{,}5\\ \\text{m}^2 = 25\\,000\\ \\text{cm}^2$.",
+   "$1\\ \\text{m}^2 = 2 \\cdot 100\\ \\text{cm}^2$, így $2{,}5\\ \\text{m}^2 = 500\\ \\text{cm}^2$."
+  ],
+  "correctOption": 1,
+  "explanation": "Területnél a hosszváltószám négyzetével kell szorozni: $1\\ \\text{m}^2 = 100 \\cdot 100\\ \\text{cm}^2 = 10\\,000\\ \\text{cm}^2$. Így $25\\,000 : 50 = 500$ matrica kell."
+ },
+ {
+  "id": "fx-hatvanyozas-1",
+  "subtopic": "e-hatvanyozas",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Szorzat hatványa",
+  "errorType": "Együttható hatványa",
+  "problem": "Hozd egyszerűbb alakra ($a \\ne 0$): $\\dfrac{(2a^3)^2 \\cdot a^{-4}}{8a}$.",
+  "steps": [
+   "$(2a^3)^2 = 2a^6$.",
+   "$2a^6 \\cdot a^{-4} = 2a^{6-4} = 2a^2$.",
+   "Osztva $8a$-val: $\\dfrac{2a^2}{8a} = \\dfrac{a}{4}$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$(2a^3)^2 = 4a^5$.",
+   "$(2a^3)^2 = 2a^9$.",
+   "$(2a^3)^2 = 4a^6$."
+  ],
+  "correctOption": 2,
+  "explanation": "Szorzat hatványozásakor minden tényezőt hatványozni kell, az együtthatót is: $(2a^3)^2 = 2^2 \\cdot a^6 = 4a^6$. Így $\\dfrac{4a^6 \\cdot a^{-4}}{8a} = \\dfrac{4a^2}{8a} = \\dfrac{a}{2}$."
+ },
+ {
+  "id": "fx-hatvanyozas-2",
+  "subtopic": "e-hatvanyozas",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Törtkitevős hatványok",
+  "errorType": "Negatív kitevő",
+  "problem": "Számítsd ki: $8^{-\\frac23} + 27^{\\frac13}$.",
+  "steps": [
+   "$27^{\\frac13} = \\sqrt[3]{27} = 3$.",
+   "$8^{-\\frac23} = -8^{\\frac23} = -\\left(\\sqrt[3]{8}\\right)^2 = -4$.",
+   "Az összeg: $-4 + 3 = -1$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$8^{-\\frac23} = \\dfrac{1}{8^{\\frac23}} = \\dfrac{1}{\\left(\\sqrt[3]{8}\\right)^2} = \\dfrac14$.",
+   "$8^{-\\frac23} = -\\dfrac23 \\cdot 8 = -\\dfrac{16}{3}$.",
+   "$8^{-\\frac23} = \\dfrac{1}{\\sqrt{8^3}} = \\dfrac{1}{\\sqrt{512}}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A negatív kitevő reciprokot jelent, nem negatív előjelet: $a^{-k} = \\dfrac{1}{a^k}$, így $8^{-\\frac23} = \\dfrac14$. Az összeg $\\dfrac14 + 3 = 3{,}25$."
+ },
+ {
+  "id": "fx-gyokok-1",
+  "subtopic": "e-gyokok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Gyökös kifejezés értéke",
+  "errorType": "Gyök tagonként",
+  "problem": "Számítsd ki pontosan: $\\sqrt{48} - \\sqrt{12} + \\sqrt{16 + 9}$.",
+  "steps": [
+   "$\\sqrt{48} = \\sqrt{16 \\cdot 3} = 4\\sqrt3$.",
+   "$\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt3$.",
+   "$\\sqrt{16 + 9} = \\sqrt{16} + \\sqrt9 = 4 + 3 = 7$.",
+   "Összesen: $4\\sqrt3 - 2\\sqrt3 + 7 = 2\\sqrt3 + 7$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$\\sqrt{16 + 9} = \\sqrt{16} \\cdot \\sqrt9 = 12$.",
+   "$\\sqrt{16 + 9} = \\dfrac{16 + 9}{2} = 12{,}5$.",
+   "$\\sqrt{16 + 9} = \\sqrt{25} = 5$."
+  ],
+  "correctOption": 2,
+  "explanation": "Összegből nem lehet tagonként gyököt vonni ($\\sqrt{a+b} \\ne \\sqrt a + \\sqrt b$), előbb össze kell adni: $\\sqrt{25} = 5$. Az eredmény $2\\sqrt3 + 5$."
+ },
+ {
+  "id": "fx-gyokok-2",
+  "subtopic": "e-gyokok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Gyöktelenítés konjugálttal",
+  "errorType": "Csak a nevező bővítése",
+  "problem": "Hozd egyszerűbb alakra: $\\dfrac{4}{\\sqrt5 - 1} - \\sqrt5$.",
+  "steps": [
+   "A nevező gyöktelenítéséhez $(\\sqrt5 + 1)$-gyel szorzunk: $\\dfrac{4}{(\\sqrt5 - 1)(\\sqrt5 + 1)}$.",
+   "A nevező: $(\\sqrt5 - 1)(\\sqrt5 + 1) = (\\sqrt5)^2 - 1^2 = 4$, így a tört értéke $\\dfrac44 = 1$.",
+   "A kifejezés értéke: $1 - \\sqrt5$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "Bővítünk $(\\sqrt5 - 1)$-gyel: $\\dfrac{4(\\sqrt5 - 1)}{(\\sqrt5)^2 - 1^2}$.",
+   "Bővítünk $(\\sqrt5 + 1)$-gyel, a számlálót és a nevezőt is szorozva: $\\dfrac{4(\\sqrt5 + 1)}{(\\sqrt5 - 1)(\\sqrt5 + 1)}$.",
+   "Bővítünk $\\sqrt5$-tel: $\\dfrac{4\\sqrt5}{5 - 1}$."
+  ],
+  "correctOption": 1,
+  "explanation": "Bővítéskor a számlálót és a nevezőt is ugyanazzal kell szorozni, különben a tört értéke megváltozik. $\\dfrac{4(\\sqrt5 + 1)}{4} = \\sqrt5 + 1$, így a kifejezés értéke $\\sqrt5 + 1 - \\sqrt5 = 1$."
+ },
+ {
+  "id": "fx-logaritmus-1",
+  "subtopic": "e-logaritmus",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Logaritmus összegből",
+  "errorType": "Log összegre bontása",
+  "problem": "Számítsd ki: $\\log_2(8 + 8) - \\log_2 \\dfrac12$.",
+  "steps": [
+   "$\\log_2(8 + 8) = \\log_2 8 + \\log_2 8$.",
+   "$\\log_2 8 + \\log_2 8 = 3 + 3 = 6$.",
+   "$\\log_2 \\dfrac12 = -1$.",
+   "Az eredmény: $6 - (-1) = 7$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$\\log_2(8 + 8) = \\log_2 8 \\cdot \\log_2 8$.",
+   "$\\log_2(8 + 8) = \\log_2 16$.",
+   "$\\log_2(8 + 8) = 2 \\cdot 8$."
+  ],
+  "correctOption": 1,
+  "explanation": "Szorzat logaritmusa bontható összegre, összegé nem: $\\log_2(8 + 8) = \\log_2 16 = 4$. Az eredmény $4 - (-1) = 5$."
+ },
+ {
+  "id": "fx-logaritmus-2",
+  "subtopic": "e-logaritmus",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Áttérés más alapra",
+  "errorType": "Fordított áttérés",
+  "problem": "Számítsd ki: $\\log_4 32$.",
+  "steps": [
+   "Áttérünk $2$-es alapra: $\\log_4 32 = \\dfrac{\\log_2 4}{\\log_2 32}$.",
+   "$\\log_2 4 = 2$ és $\\log_2 32 = 5$.",
+   "Tehát $\\log_4 32 = \\dfrac25$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$\\log_4 32 = \\log_2 32 - \\log_2 4$.",
+   "$\\log_4 32 = \\dfrac{\\log_2 32}{4}$.",
+   "$\\log_4 32 = \\dfrac{\\log_2 32}{\\log_2 4}$."
+  ],
+  "correctOption": 2,
+  "explanation": "Az áttérés képlete $\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$: az eredeti szám logaritmusa kerül a számlálóba. Így $\\log_4 32 = \\dfrac52$; ellenőrzés: $4^{\\frac52} = 2^5 = 32$."
+ },
+ {
+  "id": "fx-betukifejezesek-1",
+  "subtopic": "e-betukifejezesek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Trapézképlet átrendezése",
+  "errorType": "Képletrendezés",
+  "problem": "A trapéz területe $T = \\dfrac{(a + c) \\cdot m}{2}$. Fejezd ki $c$-t, majd számítsd ki, ha $T = 30\\ \\text{cm}^2$, $a = 7$ cm, $m = 5$ cm.",
+  "steps": [
+   "Mindkét oldalt $2$-vel szorozva: $2T = (a + c) \\cdot m$.",
+   "Osztva $m$-mel: $\\dfrac{2T}{m} = a + c$.",
+   "Kivonva $a$-t: $c = \\dfrac{2T - a}{m}$.",
+   "Behelyettesítve: $c = \\dfrac{60 - 7}{5} = 10{,}6$ cm."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Kivonva $a$-t: $c = \\dfrac{2T}{m} + a$.",
+   "Kivonva $a$-t: $c = \\dfrac{2T}{m - a}$.",
+   "Kivonva $a$-t: $c = \\dfrac{2T}{m} - a$."
+  ],
+  "correctOption": 2,
+  "explanation": "Az $a$-t a teljes $\\dfrac{2T}{m}$ értékből kell kivonni, nem a számlálóból: $c = \\dfrac{2T}{m} - a$. Behelyettesítve $c = 12 - 7 = 5$ cm."
+ },
+ {
+  "id": "fx-betukifejezesek-2",
+  "subtopic": "e-betukifejezesek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Polinomok különbsége",
+  "errorType": "Kivonás előjele",
+  "problem": "Végezd el a kivonást, majd számítsd ki a kifejezés értékét $x = -1$ esetén: $(3x^2 - 2x + 1) - (x^2 - 4x - 5)$.",
+  "steps": [
+   "Zárójelbontás: $3x^2 - 2x + 1 - x^2 - 4x - 5$.",
+   "Összevonás: $2x^2 - 6x - 4$.",
+   "Helyettesítési érték $x = -1$-nél: $2 + 6 - 4 = 4$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "Zárójelbontás: $3x^2 - 2x + 1 - x^2 + 4x - 5$.",
+   "Zárójelbontás: $3x^2 - 2x + 1 - x^2 + 4x + 5$.",
+   "Zárójelbontás: $3x^2 - 2x + 1 + x^2 - 4x - 5$."
+  ],
+  "correctOption": 1,
+  "explanation": "A mínuszjel a zárójel minden tagjának előjelét megváltoztatja: $-(x^2 - 4x - 5) = -x^2 + 4x + 5$. Az összevont alak $2x^2 + 2x + 6$, értéke $x = -1$-nél $2 - 2 + 6 = 6$."
+ },
+ {
+  "id": "fx-nevezetes-azonossagok-1",
+  "subtopic": "e-nevezetes-azonossagok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Kéttagú összeg négyzete",
+  "errorType": "Hiányzó kétszeres szorzat",
+  "problem": "Hozd egyszerűbb alakra: $(2x + 3)^2 - (2x - 1)(2x + 1)$.",
+  "steps": [
+   "$(2x + 3)^2 = 4x^2 + 9$.",
+   "$(2x - 1)(2x + 1) = 4x^2 - 1$.",
+   "A különbség: $4x^2 + 9 - (4x^2 - 1) = 10$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$(2x + 3)^2 = 4x^2 + 6x + 9$.",
+   "$(2x + 3)^2 = 4x^2 + 12x + 9$.",
+   "$(2x + 3)^2 = 2x^2 + 12x + 9$."
+  ],
+  "correctOption": 1,
+  "explanation": "$(a + b)^2 = a^2 + 2ab + b^2$, a kétszeres szorzat nem hagyható el: $(2x + 3)^2 = 4x^2 + 12x + 9$. Az eredmény $4x^2 + 12x + 9 - 4x^2 + 1 = 12x + 10$."
+ },
+ {
+  "id": "fx-nevezetes-azonossagok-2",
+  "subtopic": "e-nevezetes-azonossagok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Minimum teljes négyzettel",
+  "errorType": "Teljes négyzet korrekciója",
+  "problem": "Teljes négyzetté alakítással határozd meg az $x^2 - 6x + 13$ kifejezés legkisebb értékét!",
+  "steps": [
+   "$x^2 - 6x = (x - 3)^2 + 9$.",
+   "Így $x^2 - 6x + 13 = (x - 3)^2 + 22$.",
+   "Mivel $(x - 3)^2 \\ge 0$, a legkisebb érték $22$, ezt $x = 3$-nál veszi fel."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$x^2 - 6x = (x - 3)^2 - 9$.",
+   "$x^2 - 6x = (x - 6)^2 - 36$.",
+   "$x^2 - 6x = (x - 3)^2$."
+  ],
+  "correctOption": 0,
+  "explanation": "$(x - 3)^2 = x^2 - 6x + 9$, ezért a többletként megjelenő $9$-et le kell vonni: $x^2 - 6x = (x - 3)^2 - 9$. Így $x^2 - 6x + 13 = (x - 3)^2 + 4$, a legkisebb érték $4$ ($x = 3$-nál)."
+ },
+ {
+  "id": "fx-algebrai-tortek-1",
+  "subtopic": "e-algebrai-tortek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Tört egyszerűsítése",
+  "errorType": "Tagonkénti egyszerűsítés",
+  "problem": "Egyszerűsítsd a törtet, és add meg az értelmezési tartományát: $\\dfrac{x^2 - 9}{x^2 + 3x}$.",
+  "steps": [
+   "Értelmezési tartomány: $x^2 + 3x \\ne 0$, azaz $x \\ne 0$ és $x \\ne -3$.",
+   "Egyszerűsítünk $x^2$-tel: $\\dfrac{x^2 - 9}{x^2 + 3x} = \\dfrac{-9}{3x}$.",
+   "$\\dfrac{-9}{3x} = -\\dfrac{3}{x}$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Egyszerűsítünk $x$-szel: $\\dfrac{x - 9}{x + 3}$.",
+   "Szorzattá alakítunk: $\\dfrac{(x - 3)^2}{x(x + 3)}$.",
+   "Szorzattá alakítunk: $\\dfrac{(x - 3)(x + 3)}{x(x + 3)}$."
+  ],
+  "correctOption": 2,
+  "explanation": "Csak közös szorzótényezővel lehet egyszerűsíteni, egyes tagokkal nem; előbb szorzattá kell alakítani. $\\dfrac{(x - 3)(x + 3)}{x(x + 3)} = \\dfrac{x - 3}{x}$, ahol $x \\ne 0$ és $x \\ne -3$."
+ },
+ {
+  "id": "fx-algebrai-tortek-2",
+  "subtopic": "e-algebrai-tortek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Törtek különbsége",
+  "errorType": "Bővítés elmarad",
+  "problem": "Hozd közös nevezőre és egyszerűsítsd: $\\dfrac{2}{x - 1} - \\dfrac{x + 3}{x^2 - 1}$.",
+  "steps": [
+   "Értelmezési tartomány: $x \\ne 1$ és $x \\ne -1$.",
+   "Közös nevező: $x^2 - 1 = (x - 1)(x + 1)$.",
+   "Közös nevezőre hozva: $\\dfrac{2 - (x + 3)}{(x - 1)(x + 1)}$.",
+   "$= \\dfrac{-x - 1}{(x - 1)(x + 1)} = \\dfrac{-(x + 1)}{(x - 1)(x + 1)} = -\\dfrac{1}{x - 1}$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Közös nevezőre hozva: $\\dfrac{2(x + 1) - (x + 3)}{(x - 1)(x + 1)}$.",
+   "Közös nevezőre hozva: $\\dfrac{2(x - 1) - (x + 3)}{(x - 1)(x + 1)}$.",
+   "Közös nevezőre hozva: $\\dfrac{2 - (x + 3)(x + 1)}{(x - 1)(x + 1)}$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az első tört nevezőjét $(x + 1)$-gyel bővítettük, ezért a számlálóját is szorozni kell vele: $\\dfrac{2(x + 1) - (x + 3)}{(x - 1)(x + 1)} = \\dfrac{x - 1}{(x - 1)(x + 1)} = \\dfrac{1}{x + 1}$ ($x \\ne \\pm 1$)."
+ },
+ {
+  "id": "fx-elsofoku-egyenletek-1",
+  "subtopic": "e-elsofoku-egyenletek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Pozitív egész megoldások",
+  "errorType": "Elmaradt irányváltás",
+  "problem": "Oldd meg a valós számok halmazán, és add meg a pozitív egész megoldásokat: $-3x + 5 \\ge 2x - 10$.",
+  "steps": [
+   "Rendezve: $-3x - 2x \\ge -10 - 5$.",
+   "$-5x \\ge -15$.",
+   "Osztva $(-5)$-tel: $x \\ge 3$.",
+   "A pozitív egész megoldások: $3, 4, 5, \\ldots$"
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Osztva $(-5)$-tel: $x \\ge -3$.",
+   "Osztva $(-5)$-tel: $x \\le -3$.",
+   "Osztva $(-5)$-tel: $x \\le 3$."
+  ],
+  "correctOption": 2,
+  "explanation": "Negatív számmal osztva az egyenlőtlenség iránya megfordul: $-5x \\ge -15 \\iff x \\le 3$. A pozitív egész megoldások: $1, 2, 3$."
+ },
+ {
+  "id": "fx-elsofoku-egyenletek-2",
+  "subtopic": "e-elsofoku-egyenletek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Két cső tölti a medencét",
+  "errorType": "Egyoldalú szorzás",
+  "problem": "Egy medencét az A cső egyedül 6 óra, a B cső egyedül 3 óra alatt tölt meg. Mennyi idő alatt telik meg, ha egyszerre használják mindkettőt?",
+  "steps": [
+   "Jelölje $t$ (óra) az együttes töltés idejét.",
+   "Az A cső óránként a medence $\\dfrac16$, a B cső $\\dfrac13$ részét tölti meg.",
+   "$t$ óra alatt együtt a teljes medencét töltik meg: $\\dfrac{t}{6} + \\dfrac{t}{3} = 1$.",
+   "Közös nevezővel: $\\dfrac{t + 2t}{6} = 1$, így $3t = 1$, $t = \\dfrac13$.",
+   "Tehát $\\dfrac13$ óra, azaz $20$ perc alatt telik meg."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "Közös nevezővel: $\\dfrac{t + 2t}{9} = 1$, így $3t = 9$, $t = 3$.",
+   "Közös nevezővel: $\\dfrac{t + 2t}{6} = 1$, így $3t = 6$, $t = 2$.",
+   "Közös nevezővel: $\\dfrac{t + t}{9} = 1$, így $t = 4{,}5$."
+  ],
+  "correctOption": 1,
+  "explanation": "A mérlegelv szerint mindkét oldalt szorozni kell $6$-tal: $3t = 6$, nem $3t = 1$. A medence $2$ óra alatt telik meg (ellenőrzés: $\\dfrac26 + \\dfrac23 = 1$)."
+ },
+ {
+  "id": "fx-egyenletrendszerek-1",
+  "subtopic": "e-egyenletrendszerek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Behelyettesítő módszer",
+  "errorType": "Átrendezési előjelhiba",
+  "problem": "Oldd meg az egyenletrendszert: $2x + 3y = 12$ és $4x - y = 10$.",
+  "steps": [
+   "A második egyenletből kifejezzük $y$-t: $y = 10 - 4x$.",
+   "Behelyettesítve az elsőbe: $2x + 3(10 - 4x) = 12$.",
+   "$2x + 30 - 12x = 12$, azaz $-10x = -18$, $x = 1{,}8$.",
+   "$y = 10 - 4 \\cdot 1{,}8 = 2{,}8$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "A második egyenletből: $y = 10 + 4x$.",
+   "A második egyenletből: $y = -4x - 10$.",
+   "A második egyenletből: $y = 4x - 10$."
+  ],
+  "correctOption": 2,
+  "explanation": "$4x - y = 10$-ből $-y = 10 - 4x$, és $(-1)$-gyel szorozva $y = 4x - 10$. Behelyettesítve $2x + 12x - 30 = 12$, így $x = 3$ és $y = 2$ (ellenőrzés: $6 + 6 = 12$, $12 - 2 = 10$)."
+ },
+ {
+  "id": "fx-egyenletrendszerek-2",
+  "subtopic": "e-egyenletrendszerek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Nemlineáris rendszer",
+  "errorType": "Elvesztett megoldáspár",
+  "problem": "Oldd meg a valós számpárok halmazán: $x^2 + y^2 = 29$ és $x + y = 7$.",
+  "steps": [
+   "A második egyenletből $y = 7 - x$.",
+   "Behelyettesítve: $x^2 + (7 - x)^2 = 29$, azaz $2x^2 - 14x + 20 = 0$, vagyis $x^2 - 7x + 10 = 0$.",
+   "A megoldóképlettel $x_1 = 5$, $x_2 = 2$.",
+   "Mivel $x$ és $y$ szerepe szimmetrikus, a megoldás: $x = 5$, $y = 2$."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "Mindkét $x$-hez $y = 7 - 5 = 2$ tartozik: $(5;2)$ és $(2;2)$.",
+   "$x_1 = 5$-höz $y_1 = 2$, $x_2 = 2$-höz $y_2 = 5$ tartozik: két megoldáspár van, $(5;2)$ és $(2;5)$.",
+   "A megoldás $x = 5$ vagy $x = 2$, $y$ pedig tetszőleges."
+  ],
+  "correctOption": 1,
+  "explanation": "Mindkét $x$-értékhez külön ki kell számolni $y$-t; a szimmetria éppen azt jelenti, hogy a felcserélt pár is megoldás. A megoldások: $(5;2)$ és $(2;5)$."
+ },
+ {
+  "id": "fx-masodfoku-egyenlet-1",
+  "subtopic": "e-masodfoku-egyenlet",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Megoldóképlet negatív b-vel",
+  "errorType": "A −b előjele",
+  "problem": "Oldd meg a valós számok halmazán: $2x^2 - 7x + 3 = 0$.",
+  "steps": [
+   "Az együtthatók: $a = 2$, $b = -7$, $c = 3$.",
+   "Diszkrimináns: $D = (-7)^2 - 4 \\cdot 2 \\cdot 3 = 49 - 24 = 25$.",
+   "$x_{1,2} = \\dfrac{-7 \\pm 5}{4}$.",
+   "$x_1 = -\\dfrac12$, $x_2 = -3$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$x_{1,2} = \\dfrac{-7 \\pm 5}{2}$.",
+   "$x_{1,2} = \\dfrac{7 \\pm 25}{4}$.",
+   "$x_{1,2} = \\dfrac{7 \\pm 5}{4}$."
+  ],
+  "correctOption": 2,
+  "explanation": "A képletben $-b$ áll, és $b = -7$ miatt $-b = 7$: $x_{1,2} = \\dfrac{7 \\pm 5}{4}$. A gyökök $x_1 = 3$ és $x_2 = \\dfrac12$."
+ },
+ {
+  "id": "fx-masodfoku-egyenlet-2",
+  "subtopic": "e-masodfoku-egyenlet",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Reciprokok összege",
+  "errorType": "Viète előjele",
+  "problem": "Az $x^2 + 5x - 14 = 0$ egyenlet gyökei $x_1$ és $x_2$. Számítsd ki $\\dfrac{1}{x_1} + \\dfrac{1}{x_2}$ értékét a gyökök kiszámítása nélkül!",
+  "steps": [
+   "$\\dfrac{1}{x_1} + \\dfrac{1}{x_2} = \\dfrac{x_1 + x_2}{x_1 x_2}$.",
+   "A Viète-formulák: $x_1 + x_2 = \\dfrac{b}{a} = 5$, $x_1 x_2 = \\dfrac{c}{a} = -14$.",
+   "Tehát $\\dfrac{1}{x_1} + \\dfrac{1}{x_2} = \\dfrac{5}{-14} = -\\dfrac{5}{14}$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A Viète-formulák: $x_1 + x_2 = -5$, $x_1 x_2 = 14$.",
+   "A Viète-formulák: $x_1 + x_2 = -\\dfrac{b}{a} = -5$, $x_1 x_2 = \\dfrac{c}{a} = -14$.",
+   "A Viète-formulák: $x_1 + x_2 = \\dfrac{c}{a} = -14$, $x_1 x_2 = \\dfrac{b}{a} = 5$."
+  ],
+  "correctOption": 1,
+  "explanation": "A gyökök összege $-\\dfrac{b}{a}$, nem $\\dfrac{b}{a}$. Így $\\dfrac{-5}{-14} = \\dfrac{5}{14}$ (ellenőrzés: a gyökök $2$ és $-7$, $\\dfrac12 - \\dfrac17 = \\dfrac{5}{14}$)."
+ },
+ {
+  "id": "fx-masodfoku-egyenlotlenseg-1",
+  "subtopic": "e-masodfoku-egyenlotlenseg",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Lefelé nyíló parabola",
+  "errorType": "Nyílásirány",
+  "problem": "Oldd meg a valós számok halmazán: $-x^2 + 2x + 8 \\ge 0$.",
+  "steps": [
+   "A $-x^2 + 2x + 8 = 0$ egyenlet gyökei: $x_1 = -2$, $x_2 = 4$.",
+   "A parabola felfelé nyílik, ezért a kifejezés a gyökökön kívül nemnegatív.",
+   "Megoldás: $x \\le -2$ vagy $x \\ge 4$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A parabola lefelé nyílik, ezért a kifejezés a gyökökön kívül nemnegatív.",
+   "A főegyüttható negatív, a parabola lefelé nyílik, ezért a kifejezés a gyökök között nemnegatív.",
+   "A parabola felfelé nyílik, ezért a kifejezés a gyökök között nemnegatív."
+  ],
+  "correctOption": 1,
+  "explanation": "Az $x^2$ együtthatója $-1 < 0$, így a parabola lefelé nyílik, és a két gyök között van az $x$-tengely felett. A megoldás: $-2 \\le x \\le 4$, azaz $[-2;\\,4]$."
+ },
+ {
+  "id": "fx-masodfoku-egyenlotlenseg-2",
+  "subtopic": "e-masodfoku-egyenlotlenseg",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Hányados előjele",
+  "errorType": "Szorzás ismeretlennel",
+  "problem": "Oldd meg a valós számok halmazán: $\\dfrac{x - 3}{x + 2} \\le 0$.",
+  "steps": [
+   "Mindkét oldalt $(x + 2)$-vel szorozzuk: $x - 3 \\le 0$.",
+   "Tehát $x \\le 3$.",
+   "A nevező nem lehet $0$, ezért $x \\ne -2$: a megoldás $x \\le 3$, $x \\ne -2$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "Mindkét oldalt $(x + 2)$-vel szorozzuk, és megfordítjuk a relációt: $x - 3 \\ge 0$.",
+   "A tört akkor nempozitív, ha a számláló nempozitív: $x - 3 \\le 0$.",
+   "Előjelvizsgálat: a tört akkor $\\le 0$, ha a számláló $0$, vagy a számláló és a nevező ellentétes előjelű (a nevező nem $0$)."
+  ],
+  "correctOption": 2,
+  "explanation": "Ismeretlent tartalmazó kifejezéssel nem szorozhatunk, mert nem tudjuk az előjelét. Előjelvizsgálattal: $x - 3 \\le 0$ és $x + 2 > 0$ (a fordított eset lehetetlen), így a megoldás $-2 < x \\le 3$."
+ },
+ {
+  "id": "fx-gyokos-abszolut-egyenletek-1",
+  "subtopic": "e-gyokos-abszolut-egyenletek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Négyzetgyökös egyenlet",
+  "errorType": "Hamis gyök",
+  "problem": "Oldd meg a valós számok halmazán: $\\sqrt{x + 7} = x + 1$.",
+  "steps": [
+   "Négyzetre emelve: $x + 7 = x^2 + 2x + 1$.",
+   "Rendezve: $x^2 + x - 6 = 0$.",
+   "A gyökök: $x_1 = 2$, $x_2 = -3$.",
+   "Tehát az egyenlet megoldásai: $x = 2$ és $x = -3$."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "Ellenőrzés: $x = -3$-ra $\\sqrt4 = 2 \\ne -2$, ezért az egyenletnek nincs megoldása.",
+   "Mivel csak $x + 7 \\ge 0$ kell, azaz $x \\ge -7$, mindkét gyök megoldás.",
+   "Ellenőrzés: $x = 2$-re $\\sqrt9 = 3 = 2 + 1$; $x = -3$-ra $\\sqrt4 = 2 \\ne -2$, így csak $x = 2$ a megoldás."
+  ],
+  "correctOption": 2,
+  "explanation": "A négyzetre emelés nem ekvivalens átalakítás, hamis gyök keletkezhet, ezért ellenőrizni kell (vagy kikötni: $x + 1 \\ge 0$). Az $x = -3$ hamis gyök, az egyetlen megoldás $x = 2$."
+ },
+ {
+  "id": "fx-gyokos-abszolut-egyenletek-2",
+  "subtopic": "e-gyokos-abszolut-egyenletek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Abszolútérték esetekkel",
+  "errorType": "Esetfeltétel kihagyása",
+  "problem": "Oldd meg a valós számok halmazán: $|x - 3| = 2x$.",
+  "steps": [
+   "Ha $x \\ge 3$: $x - 3 = 2x$, ahonnan $x = -3$.",
+   "Ha $x < 3$: $-(x - 3) = 2x$, azaz $3 - x = 2x$, ahonnan $x = 1$.",
+   "Tehát a megoldások: $x = -3$ és $x = 1$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Az $x = 1$ nem felel meg az $x < 3$ feltételnek, így csak $x = -3$ a megoldás.",
+   "Az $x = -3$ nem felel meg az $x \\ge 3$ feltételnek, így az egyetlen megoldás $x = 1$.",
+   "Mindkét érték megoldás, mert az abszolútértékes egyenletnek mindig két megoldása van."
+  ],
+  "correctOption": 1,
+  "explanation": "Minden esetben csak az esetfeltételnek megfelelő gyök fogadható el. Az $x = -3$ nem teljesíti az $x \\ge 3$ feltételt (és $|-6| = 6 \\ne -6$), így az egyetlen megoldás $x = 1$."
+ },
+ {
+  "id": "fx-exponencialis-egyenletek-1",
+  "subtopic": "e-exponencialis-egyenletek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Kiemeléses exponenciális",
+  "errorType": "Hatvány szétbontása",
+  "problem": "Oldd meg a valós számok halmazán: $2^{x+3} - 2^x = 56$.",
+  "steps": [
+   "$2^{x+3} = 2^x + 2^3 = 2^x + 8$.",
+   "Behelyettesítve: $2^x + 8 - 2^x = 56$.",
+   "Ebből $8 = 56$, ami ellentmondás, tehát nincs megoldás."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$2^{x+3} = 2^{3x}$.",
+   "$2^{x+3} = 2^x \\cdot 2^3 = 8 \\cdot 2^x$.",
+   "$2^{x+3} = 2^x + 3$."
+  ],
+  "correctOption": 1,
+  "explanation": "Azonos alapú hatványok szorzatánál adódnak össze a kitevők: $2^{x+3} = 2^x \\cdot 2^3$. Így $8 \\cdot 2^x - 2^x = 7 \\cdot 2^x = 56$, $2^x = 8$, tehát $x = 3$."
+ },
+ {
+  "id": "fx-exponencialis-egyenletek-2",
+  "subtopic": "e-exponencialis-egyenletek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Új ismeretlen bevezetése",
+  "errorType": "Hibás helyettesítés",
+  "problem": "Oldd meg a valós számok halmazán: $4^x - 3 \\cdot 2^x - 4 = 0$.",
+  "steps": [
+   "Legyen $a = 2^x$, ahol $a > 0$.",
+   "Ekkor $4^x = 2a$, így az egyenlet: $2a - 3a - 4 = 0$.",
+   "Ebből $-a = 4$, azaz $a = -4$.",
+   "Mivel $a > 0$, az egyenletnek nincs megoldása."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Ekkor $4^x = (2^x)^2 = a^2$, így az egyenlet: $a^2 - 3a - 4 = 0$.",
+   "Ekkor $4^x = a^4$, így az egyenlet: $a^4 - 3a - 4 = 0$.",
+   "Ekkor $4^x = 2^{x+2} = 4a$, így az egyenlet: $4a - 3a - 4 = 0$."
+  ],
+  "correctOption": 0,
+  "explanation": "$4^x = (2^2)^x = (2^x)^2 = a^2$, nem $2a$. Az $a^2 - 3a - 4 = 0$ gyökei $a = 4$ és $a = -1$; az utóbbi nem lehet ($2^x > 0$), így $2^x = 4$, $x = 2$."
+ },
+ {
+  "id": "fx-logaritmusos-egyenletek-1",
+  "subtopic": "e-logaritmusos-egyenletek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Logaritmus definíciója",
+  "errorType": "Alap–kitevő csere",
+  "problem": "Oldd meg a valós számok halmazán: $\\log_3(2x + 1) = 2$.",
+  "steps": [
+   "Értelmezési tartomány: $2x + 1 > 0$, azaz $x > -\\dfrac12$.",
+   "A logaritmus definíciója szerint: $2x + 1 = 2^3 = 8$.",
+   "$2x = 7$, $x = 3{,}5$.",
+   "$3{,}5 > -\\dfrac12$, tehát a megoldás $x = 3{,}5$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A logaritmus definíciója szerint: $2x + 1 = 3 \\cdot 2 = 6$.",
+   "A logaritmus definíciója szerint: $2x + 1 = 3^2 = 9$.",
+   "A logaritmus definíciója szerint: $2x + 1 = \\log_2 3$."
+  ],
+  "correctOption": 1,
+  "explanation": "$\\log_3 b = 2$ azt jelenti, hogy $3$-at a $2$. hatványra emelve kapjuk $b$-t: $2x + 1 = 3^2 = 9$. Így $x = 4$, ami az értelmezési tartományba esik."
+ },
+ {
+  "id": "fx-logaritmusos-egyenletek-2",
+  "subtopic": "e-logaritmusos-egyenletek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Logaritmusos egyenlőtlenség",
+  "errorType": "Csökkenő log-függvény",
+  "problem": "Oldd meg a valós számok halmazán: $\\log_{\\frac12}(x - 1) > -2$.",
+  "steps": [
+   "Értelmezési tartomány: $x - 1 > 0$, azaz $x > 1$.",
+   "$-2 = \\log_{\\frac12} 4$, mert $\\left(\\dfrac12\\right)^{-2} = 4$.",
+   "Így $\\log_{\\frac12}(x - 1) > \\log_{\\frac12} 4$, ahonnan $x - 1 > 4$.",
+   "$x > 5$, ez teljesíti az $x > 1$ feltételt, tehát a megoldás $x > 5$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Így $\\log_{\\frac12}(x - 1) > \\log_{\\frac12} 4$, ahonnan $x - 1 > -2$.",
+   "Így $\\log_{\\frac12}(x - 1) > \\log_{\\frac12} 4$, ahonnan $x - 1 < \\dfrac14$.",
+   "A $\\dfrac12$ alapú logaritmus szigorúan csökkenő, ezért $\\log_{\\frac12}(x - 1) > \\log_{\\frac12} 4$-ből $x - 1 < 4$."
+  ],
+  "correctOption": 2,
+  "explanation": "$1$-nél kisebb alap esetén a logaritmusfüggvény csökkenő, ezért a reláció iránya megfordul: $x - 1 < 4$. Az értelmezési tartománnyal együtt a megoldás $1 < x < 5$."
+ },
+ {
+  "id": "fx-kozepertekek-parameter-1",
+  "subtopic": "e-kozepertekek-parameter",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Minimum számtani–mértani középpel",
+  "errorType": "Hiányzó kettes osztó",
+  "problem": "Mennyi az $x + \\dfrac{9}{x}$ kifejezés legkisebb értéke, ha $x > 0$?",
+  "steps": [
+   "A két tag, $x$ és $\\dfrac9x$ pozitív, szorzatuk $x \\cdot \\dfrac9x = 9$ állandó.",
+   "A számtani és mértani közép közötti egyenlőtlenség szerint: $x + \\dfrac9x \\ge \\sqrt{x \\cdot \\dfrac9x} = 3$.",
+   "Egyenlőség akkor van, ha $x = \\dfrac9x$, azaz $x = 3$; a legkisebb érték $3$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A közepek közötti egyenlőtlenség szerint: $x + \\dfrac9x \\ge 2 \\cdot 9 = 18$.",
+   "A közepek közötti egyenlőtlenség szerint: $\\dfrac{x + \\frac9x}{2} \\ge x \\cdot \\dfrac9x = 9$.",
+   "A közepek közötti egyenlőtlenség szerint: $\\dfrac{x + \\frac9x}{2} \\ge \\sqrt{x \\cdot \\dfrac9x} = 3$, így $x + \\dfrac9x \\ge 6$."
+  ],
+  "correctOption": 2,
+  "explanation": "A számtani közép a két tag összegének a fele: $\\dfrac{a + b}{2} \\ge \\sqrt{ab}$, ezért $x + \\dfrac9x \\ge 2 \\cdot 3 = 6$. A legkisebb érték $6$, ezt $x = 3$-nál veszi fel ($3 + 3 = 6$)."
+ },
+ {
+  "id": "fx-kozepertekek-parameter-2",
+  "subtopic": "e-kozepertekek-parameter",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Paraméteres elsőfokú egyenlet",
+  "errorType": "Osztás nullával",
+  "problem": "Oldd meg a $(p - 2)x = p^2 - 4$ egyenletet a $p$ valós paraméter minden értékére!",
+  "steps": [
+   "Szorzattá alakítva: $(p - 2)x = (p - 2)(p + 2)$.",
+   "Osztva $(p - 2)$-vel: $x = p + 2$.",
+   "Tehát minden $p$ esetén egyetlen megoldás van: $x = p + 2$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Ha $p = 2$, nincs megoldás; ha $p \\ne 2$, osztva $(p - 2)$-vel: $x = p + 2$.",
+   "Ha $p \\ne 2$, osztva $(p - 2)$-vel: $x = p + 2$; ha $p = 2$, az egyenlet $0 \\cdot x = 0$, minden valós $x$ megoldás.",
+   "Osztva $(p - 2)$-vel: $x = p - 2$."
+  ],
+  "correctOption": 1,
+  "explanation": "Csak nem nulla kifejezéssel oszthatunk, ezért a $p = 2$ esetet külön kell vizsgálni. Ha $p \\ne 2$, az egyetlen megoldás $x = p + 2$; ha $p = 2$, akkor $0 \\cdot x = 0$, így minden valós szám megoldás."
+ },
+ {
+  "id": "fx-aranyossag-1",
+  "subtopic": "e-aranyossag",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Több munkás, kevesebb nap",
+  "errorType": "Arányosság iránya",
+  "problem": "Egy kerítést 6 munkás 12 nap alatt fest le. Hány nap alatt végez ugyanezzel a munkával 8 ugyanolyan tempóban dolgozó munkás?",
+  "steps": [
+   "A munkások száma $6$-ról $8$-ra, azaz $\\dfrac{8}{6} = \\dfrac{4}{3}$-szorosára nő.",
+   "A napok száma ezért szintén $\\dfrac{4}{3}$-szorosára nő.",
+   "$12 \\cdot \\dfrac{4}{3} = 16$.",
+   "Tehát 8 munkás 16 nap alatt végez."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A napok száma 2-vel csökken, mert 2-vel több munkás dolgozik.",
+   "A napok száma $\\dfrac{1}{3}$-ával csökken, mert a munkások száma $\\dfrac{1}{3}$-ával nő.",
+   "Több munkás rövidebb idő alatt végez (fordított arányosság), ezért a napok száma $\\dfrac{3}{4}$-szeresére változik."
+  ],
+  "correctOption": 2,
+  "explanation": "A munkások száma és a munkanapok száma fordítottan arányos: a szorzatuk állandó, $6 \\cdot 12 = 72$ munkásnap. Így 8 munkásnak $72 : 8 = 9$ nap kell."
+ },
+ {
+  "id": "fx-aranyossag-2",
+  "subtopic": "e-aranyossag",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Erdő területe a térképen",
+  "errorType": "Területarány",
+  "problem": "Egy $1 : 25\\,000$ méretarányú térképen egy erdő területe $8\\ \\text{cm}^2$. Mekkora az erdő valódi területe $\\text{km}^2$-ben?",
+  "steps": [
+   "A méretarány szerint a térképen $1$ cm a valóságban $25\\,000$ cm, azaz $250$ m.",
+   "A területek aránya is $1 : 25\\,000$, így a valódi terület $8 \\cdot 25\\,000 = 200\\,000\\ \\text{cm}^2$.",
+   "$200\\,000\\ \\text{cm}^2 = 20\\ \\text{m}^2 = 0{,}00002\\ \\text{km}^2$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A területek aránya a méretarány négyzete, $1 : 25\\,000^2$, így a valódi terület $8 \\cdot 250^2\\ \\text{m}^2 = 500\\,000\\ \\text{m}^2$.",
+   "A területek aránya $1 : (2 \\cdot 25\\,000)$, így a valódi terület $8 \\cdot 50\\,000 = 400\\,000\\ \\text{cm}^2$.",
+   "A területek aránya $1 : 25\\,000^3$, így a valódi terület $8 \\cdot 250^3\\ \\text{m}^2$."
+  ],
+  "correctOption": 0,
+  "explanation": "Hasonló alakzatoknál a területek aránya a hasonlósági arány négyzete: $1\\ \\text{cm}^2$ a térképen $250 \\cdot 250 = 62\\,500\\ \\text{m}^2$ a valóságban. Így a valódi terület $8 \\cdot 62\\,500 = 500\\,000\\ \\text{m}^2 = 0{,}5\\ \\text{km}^2$."
+ },
+ {
+  "id": "fx-szazalekszamitas-1",
+  "subtopic": "e-szazalekszamitas",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Áremelés, majd leárazás",
+  "errorType": "Százalékok összeadása",
+  "problem": "Egy $8000$ Ft-os cipő árát $25\\%$-kal megemelték, majd később az új árat $20\\%$-kal csökkentették. Mennyi lett a cipő ára?",
+  "steps": [
+   "Az első változás szorzója $1{,}25$, a másodiké $0{,}8$.",
+   "A két változás együtt $+25\\% - 20\\% = +5\\%$, így az együttes szorzó $1{,}05$.",
+   "Az új ár $8000 \\cdot 1{,}05 = 8400$ Ft.",
+   "Tehát a cipő végül $400$ Ft-tal drágább lett."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A két változás együttes szorzója $1{,}25 + 0{,}8 = 2{,}05$.",
+   "A két változás együttes szorzója $1{,}25 \\cdot 0{,}8 = 1$.",
+   "A két változás együttes szorzója $1{,}25 - 0{,}8 = 0{,}45$."
+  ],
+  "correctOption": 1,
+  "explanation": "Egymás utáni százalékos változásoknál a szorzókat összeszorozzuk, mert a második változás már a megemelt árra vonatkozik: $1{,}25 \\cdot 0{,}8 = 1$. A cipő ára tehát ismét $8000$ Ft."
+ },
+ {
+  "id": "fx-szazalekszamitas-2",
+  "subtopic": "e-szazalekszamitas",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Nettó ár a bruttóból",
+  "errorType": "Rossz alap",
+  "problem": "Egy termék bruttó ára $12\\,700$ Ft, amely $27\\%$ ÁFÁ-t tartalmaz. Mennyi a termék nettó ára, és mennyi benne az ÁFA?",
+  "steps": [
+   "Az ÁFA a nettó árra rakódik, így a bruttó ár a nettó ár $127\\%$-a.",
+   "A nettó árat úgy kapjuk, hogy a bruttó árból levonjuk annak $27\\%$-át: $12\\,700 \\cdot 0{,}73 = 9271$ Ft.",
+   "Az ÁFA összege: $12\\,700 - 9271 = 3429$ Ft."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A nettó ár: $12\\,700 \\cdot 1{,}27 = 16\\,129$ Ft.",
+   "A nettó ár: $12\\,700 : 0{,}73 \\approx 17\\,397$ Ft.",
+   "A nettó ár: $12\\,700 : 1{,}27 = 10\\,000$ Ft."
+  ],
+  "correctOption": 2,
+  "explanation": "A $27\\%$ a nettó árnak (az alapnak) a $27\\%$-a, nem a bruttóé, ezért a bruttó árat $1{,}27$-dal kell osztani. A nettó ár $10\\,000$ Ft, az ÁFA $2700$ Ft."
+ },
+ {
+  "id": "fx-kamatos-kamat-1",
+  "subtopic": "e-kamatos-kamat",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Betét 3 év után",
+  "errorType": "Egyszerű kamat",
+  "problem": "Valaki $200\\,000$ Ft-ot helyez el bankban évi $5\\%$-os kamatos kamatra. Mennyi pénze lesz 3 év múlva, ha közben nem vesz ki és nem tesz be pénzt?",
+  "steps": [
+   "Évente az aktuális összeg $1{,}05$-szörösére nő.",
+   "3 év alatt a növekedés $3 \\cdot 5\\% = 15\\%$, így a szorzó $1{,}15$.",
+   "A végösszeg: $200\\,000 \\cdot 1{,}15 = 230\\,000$ Ft."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "3 év alatt a szorzó $1{,}05^3 = 1{,}157625$.",
+   "3 év alatt a szorzó $1{,}05 \\cdot 3 = 3{,}15$.",
+   "3 év alatt a szorzó $1{,}5^3 = 3{,}375$."
+  ],
+  "correctOption": 0,
+  "explanation": "Kamatos kamatnál a kamat is kamatozik, ezért az évi szorzót a hatványra kell emelni, nem a százalékokat összeadni. A végösszeg $200\\,000 \\cdot 1{,}05^3 = 231\\,525$ Ft."
+ },
+ {
+  "id": "fx-kamatos-kamat-2",
+  "subtopic": "e-kamatos-kamat",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Mikor felére csökken az érték?",
+  "errorType": "Reláció iránya",
+  "problem": "Egy gép értéke évente $20\\%$-kal csökken. Legkevesebb hány teljes év múlva lesz az értéke az eredeti érték felénél kisebb?",
+  "steps": [
+   "$n$ év múlva az érték az eredeti $0{,}8^n$-szerese, így a feltétel: $0{,}8^n < 0{,}5$.",
+   "Mindkét oldal tízes alapú logaritmusát véve: $n \\cdot \\lg 0{,}8 < \\lg 0{,}5$.",
+   "$\\lg 0{,}8$-del osztva: $n < \\dfrac{\\lg 0{,}5}{\\lg 0{,}8} \\approx 3{,}11$.",
+   "Tehát legfeljebb 3 év múlva lesz a gép értéke az eredeti felénél kisebb."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$\\lg 0{,}8$-del osztva: $n < \\dfrac{\\lg 0{,}8}{\\lg 0{,}5} \\approx 0{,}32$.",
+   "Mivel $\\lg 0{,}8 < 0$, az osztáskor a reláció megfordul: $n > \\dfrac{\\lg 0{,}5}{\\lg 0{,}8} \\approx 3{,}11$.",
+   "$\\lg 0{,}8$-del osztva: $n > \\dfrac{0{,}5}{0{,}8} = 0{,}625$."
+  ],
+  "correctOption": 1,
+  "explanation": "Negatív számmal ($\\lg 0{,}8 \\approx -0{,}097$) osztva az egyenlőtlenség iránya megfordul: $n > 3{,}11$. A legkisebb ilyen egész $n = 4$; ellenőrzés: $0{,}8^3 = 0{,}512$, de $0{,}8^4 = 0{,}4096 < 0{,}5$."
+ },
+ {
+  "id": "fx-hitel-megtakaritas-1",
+  "subtopic": "e-hitel-megtakaritas",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Hitel két egyenlő részletben",
+  "errorType": "Részletek kamatozása",
+  "problem": "Egy $210\\,000$ Ft-os kölcsönt évi $10\\%$-os kamatos kamat mellett két egyenlő részletben, az első és a második év végén kell visszafizetni. Mekkora egy részlet?",
+  "steps": [
+   "Ha nem fizetnénk semmit, a tartozás 2 év alatt $1{,}1^2 = 1{,}21$-szeresére nőne: $210\\,000 \\cdot 1{,}21 = 254\\,100$ Ft.",
+   "Ezt két egyenlő részletben kell visszafizetni, így egy részlet $x = 254\\,100 : 2 = 127\\,050$ Ft.",
+   "Tehát az évi törlesztőrészlet $127\\,050$ Ft, összesen $254\\,100$ Ft-ot fizetünk vissza."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Az első részlet a második év végéig még 1 évig kamatozik, ezért $1{,}1x + x = 254\\,100$, azaz $x = 254\\,100 : 2{,}1 = 121\\,000$ Ft.",
+   "Mindkét részlet 2 évig kamatozik, ezért $1{,}21x + x = 254\\,100$, azaz $x = 254\\,100 : 2{,}21 \\approx 114\\,977$ Ft.",
+   "A kamat csak az első évre jár, ezért $x = 210\\,000 \\cdot 1{,}1 : 2 = 115\\,500$ Ft."
+  ],
+  "correctOption": 0,
+  "explanation": "Az első év végén befizetett részlet csökkenti a tartozást, ezért az összevetésnél a második év végéig még egy évig kamatozik: $1{,}1x + x = 254\\,100$. Így $x = 121\\,000$ Ft (ellenőrzés: $231\\,000 - 121\\,000 = 110\\,000$, ennek $1{,}1$-szerese $121\\,000$), összesen $242\\,000$ Ft-ot fizetünk vissza."
+ },
+ {
+  "id": "fx-hitel-megtakaritas-2",
+  "subtopic": "e-hitel-megtakaritas",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Év eleji befizetések",
+  "errorType": "Kamatozási idő",
+  "problem": "Valaki 3 éven át minden év elején $100\\,000$ Ft-ot tesz egy évi $4\\%$-os kamatos kamatozású számlára. Mennyi pénz lesz a számlán a 3. év végén?",
+  "steps": [
+   "Az első befizetés 3 évig, a második 2 évig, a harmadik 1 évig kamatozik.",
+   "A 3. év végén a számlán $100\\,000 \\cdot (1{,}04^2 + 1{,}04 + 1)$ Ft lesz.",
+   "A zárójelben egy háromtagú mértani sorozat összege áll: $\\dfrac{1{,}04^3 - 1}{1{,}04 - 1} = 3{,}1216$.",
+   "Így a végösszeg $312\\,160$ Ft."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A 3. év végén a számlán $300\\,000 \\cdot 1{,}04^3$ Ft lesz.",
+   "A 3. év végén a számlán $100\\,000 \\cdot 1{,}04^3 \\cdot 3$ Ft lesz.",
+   "A 3. év végén a számlán $100\\,000 \\cdot (1{,}04^3 + 1{,}04^2 + 1{,}04)$ Ft lesz."
+  ],
+  "correctOption": 2,
+  "explanation": "Az év eleji befizetés még abban az évben is kamatozik, ezért a kitevők $3$, $2$ és $1$, nem $2$, $1$ és $0$. A végösszeg $100\\,000 \\cdot 1{,}04 \\cdot 3{,}1216 = 324\\,646{,}4 \\approx 324\\,646$ Ft."
+ },
+ {
+  "id": "fx-fuggveny-fogalma-1",
+  "subtopic": "e-fuggveny-fogalma",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Parabola értékkészlete",
+  "errorType": "Csúcs kihagyása",
+  "problem": "Adja meg az $f(x) = x^2 - 4x + 1$ függvény értékkészletét, ha az értelmezési tartománya a $[0;\\,5]$ intervallum!",
+  "steps": [
+   "Teljes négyzetté alakítva: $f(x) = (x-2)^2 - 3$.",
+   "Az értelmezési tartomány végpontjaiban: $f(0) = 1$ és $f(5) = 6$.",
+   "Az értékkészlet a végpontokban felvett értékek közötti intervallum: $R_f = [1;\\,6]$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Az értékkészlet: $R_f = [-3;\\,1]$, a csúcs és a bal végpont között.",
+   "A parabola csúcsa, $x = 2$ benne van a $[0;\\,5]$ intervallumban, ott a minimum $f(2) = -3$; így $R_f = [-3;\\,6]$.",
+   "A parabola minimuma $-3$, ezért $R_f = [-3;\\,+\\infty[$."
+  ],
+  "correctOption": 1,
+  "explanation": "A függvény nem monoton a $[0;\\,5]$ intervallumon: $x = 2$-ig csökken, utána nő. A legkisebb értéket a csúcsban veszi fel ($-3$), a legnagyobbat az $x = 5$-ben ($6$), így $R_f = [-3;\\,6]$."
+ },
+ {
+  "id": "fx-fuggveny-fogalma-2",
+  "subtopic": "e-fuggveny-fogalma",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Gyök és logaritmus egy törtben",
+  "errorType": "Nevező nem nulla",
+  "problem": "Adja meg az $f(x) = \\dfrac{\\sqrt{6 - x}}{\\lg(x - 2)}$ képlettel megadott függvény legbővebb értelmezési tartományát a valós számok halmazán!",
+  "steps": [
+   "A gyökjel alatt nemnegatív szám áll: $6 - x \\ge 0$, azaz $x \\le 6$.",
+   "A logaritmus argumentuma pozitív: $x - 2 > 0$, azaz $x > 2$.",
+   "További feltétel nincs, így $D_f = \\,]2;\\,6]$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A nevező nem lehet 0: $x \\ne 2$; így $D_f = \\,]2;\\,6]$.",
+   "A nevező pozitív kell legyen: $\\lg(x - 2) > 0$, azaz $x > 3$; így $D_f = \\,]3;\\,6]$.",
+   "A nevező nem lehet 0: $\\lg(x - 2) \\ne 0$, azaz $x \\ne 3$; így $D_f = \\,]2;\\,3[\\, \\cup \\,]3;\\,6]$."
+  ],
+  "correctOption": 2,
+  "explanation": "A tört nevezője nem lehet nulla, és $\\lg(x-2) = 0$ pontosan akkor, ha $x - 2 = 1$, vagyis $x = 3$. A legbővebb értelmezési tartomány tehát $]2;\\,3[\\, \\cup \\,]3;\\,6]$; a nevező negatív is lehet."
+ },
+ {
+  "id": "fx-alapfuggvenyek-1",
+  "subtopic": "e-alapfuggvenyek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Gyökfüggvény és egyenes metszése",
+  "errorType": "Hamis gyök",
+  "problem": "Hol metszi egymást az $f(x) = \\sqrt{x}$ és a $g(x) = x - 2$ függvény grafikonja?",
+  "steps": [
+   "A metszéspontban $\\sqrt{x} = x - 2$.",
+   "Négyzetre emelve: $x = x^2 - 4x + 4$, azaz $x^2 - 5x + 4 = 0$.",
+   "A másodfokú egyenlet gyökei: $x_1 = 1$ és $x_2 = 4$.",
+   "Mindkét gyök megfelel, így két metszéspont van: $(1;\\,1)$ és $(4;\\,2)$."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "Ellenőrzés: $x = 4$-nél $g(4) = 2 \\ne \\sqrt{4}$, így csak az $(1;\\,1)$ metszéspont marad.",
+   "Ellenőrzés: $x = 1$-nél $\\sqrt{1} = 1$, de $g(1) = -1$, így csak a $(4;\\,2)$ metszéspont létezik.",
+   "Mindkét gyök megfelel, a metszéspontok: $(1;\\,-1)$ és $(4;\\,2)$."
+  ],
+  "correctOption": 1,
+  "explanation": "A négyzetre emelés nem ekvivalens átalakítás, hamis gyököt hozhat be, ezért ellenőrizni kell. Az $x = 1$ hamis gyök ($\\sqrt{1} = 1 \\ne -1$), így egyetlen metszéspont van: $(4;\\,2)$."
+ },
+ {
+  "id": "fx-alapfuggvenyek-2",
+  "subtopic": "e-alapfuggvenyek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Koszinuszfüggvény minimuma",
+  "errorType": "Fok és radián",
+  "problem": "Adja meg az $f(x) = 3\\cos x - 1$ függvény minimumhelyét és minimumát, ha $x \\in [0;\\,2\\pi]$!",
+  "steps": [
+   "A $\\cos x$ legkisebb értéke $-1$.",
+   "Ezt a $[0;\\,2\\pi]$ intervallumon az $x = 180$ helyen veszi fel.",
+   "A minimum értéke: $3 \\cdot (-1) - 1 = -4$.",
+   "Tehát a minimumhely $x = 180$, a minimum $-4$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Ezt a $[0;\\,2\\pi]$ intervallumon az $x = \\pi$ helyen veszi fel.",
+   "Ezt a $[0;\\,2\\pi]$ intervallumon az $x = \\dfrac{3\\pi}{2}$ helyen veszi fel.",
+   "Ezt a $[0;\\,2\\pi]$ intervallumon az $x = 0$ és az $x = 2\\pi$ helyen veszi fel."
+  ],
+  "correctOption": 0,
+  "explanation": "Az értelmezési tartomány radiánban van megadva, ezért a minimumhelyet is radiánban kell megadni: a $180°$ megfelelője $\\pi$ (az $x = 180$ radián nincs is benne a $[0;\\,2\\pi]$ intervallumban). A minimumhely $x = \\pi$, a minimum $-4$."
+ },
+ {
+  "id": "fx-fuggvenytranszformaciok-1",
+  "subtopic": "e-fuggvenytranszformaciok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Eltolt parabola csúcsa",
+  "errorType": "Eltolás iránya",
+  "problem": "Hol van a $g(x) = (x + 3)^2 - 2$ függvény grafikonjának csúcspontja?",
+  "steps": [
+   "A $g$ grafikonja az $f(x) = x^2$ grafikonjából két eltolással kapható.",
+   "Az $x + 3$ miatt a parabola 3 egységgel jobbra tolódik.",
+   "A $-2$ miatt a parabola 2 egységgel lefelé tolódik.",
+   "A csúcspont tehát $(3;\\,-2)$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Az $x + 3$ miatt a parabola 3 egységgel felfelé tolódik.",
+   "Az $x + 3$ miatt a parabola 3 egységgel lefelé tolódik.",
+   "Az $x + 3$ miatt a parabola 3 egységgel balra tolódik."
+  ],
+  "correctOption": 2,
+  "explanation": "Az $f(x + c)$ grafikonja $c > 0$ esetén $c$ egységgel balra tolódik, hiszen ugyanazt az értéket $3$-mal kisebb $x$-nél veszi fel. A csúcspont $(-3;\\,-2)$."
+ },
+ {
+  "id": "fx-fuggvenytranszformaciok-2",
+  "subtopic": "e-fuggvenytranszformaciok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Zsugorítás, majd eltolás",
+  "errorType": "Transzformációk sorrendje",
+  "problem": "Az $f(x) = \\sqrt{x}$ grafikonjából milyen transzformációkkal kapható a $g(x) = \\sqrt{2x - 6}$ grafikonja, és melyik pontból indul a $g$ grafikonja?",
+  "steps": [
+   "A $g$ grafikonja az $f$-éből egy $x$-tengely menti zsugorítással és egy vízszintes eltolással kapható.",
+   "Először az $x$-tengely mentén a felére zsugorítunk: így kapjuk a $\\sqrt{2x}$ grafikonját.",
+   "Ezután 6 egységgel jobbra tolunk, hiszen a gyök alatt $-6$ áll.",
+   "A grafikon kezdőpontja így $(6;\\,0)$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Ezután 3 egységgel jobbra tolunk, mert $\\sqrt{2x - 6} = \\sqrt{2(x - 3)}$.",
+   "Ezután 6 egységgel balra tolunk, mert a $-6$ ellentettje $+6$.",
+   "Ezután 12 egységgel jobbra tolunk, mert a zsugorítás miatt $2 \\cdot 6 = 12$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $\\sqrt{2x}$ grafikonját $c$-vel jobbra tolva $\\sqrt{2(x - c)} = \\sqrt{2x - 2c}$ adódik, így $2c = 6$, $c = 3$. A $6$-tal való eltolás a $\\sqrt{2x - 12}$ függvényt adná. A grafikon kezdőpontja $(3;\\,0)$, hiszen $g(3) = 0$."
+ },
+ {
+  "id": "fx-fuggvenyjellemzes-1",
+  "subtopic": "e-fuggvenyjellemzes",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Lefelé nyíló parabola maximuma",
+  "errorType": "Hely és érték",
+  "problem": "Adja meg az $f(x) = -2(x + 1)^2 + 3$ ($x \\in \\mathbb{R}$) függvény szélsőértékének helyét és értékét, valamint a monotonitását!",
+  "steps": [
+   "Az $f$ grafikonja parabola, csúcspontja $(-1;\\,3)$.",
+   "A főegyüttható negatív, ezért a parabola lefelé nyílik, így $f$-nek maximuma van.",
+   "A maximum helye $x = 3$, értéke $-1$.",
+   "$f$ a $]-\\infty;\\,3]$ intervallumon nő, a $[3;\\,+\\infty[$ intervallumon csökken."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A maximum helye $x = 1$, értéke $3$.",
+   "A maximum helye $x = -1$, értéke $-2$.",
+   "A maximum helye $x = -1$, értéke $3$."
+  ],
+  "correctOption": 2,
+  "explanation": "A szélsőérték helye a csúcspont első koordinátája (ahol a függvény felveszi), értéke a második koordináta. A maximum helye $x = -1$, értéke $3$; $f$ a $]-\\infty;\\,-1]$ intervallumon nő, a $[-1;\\,+\\infty[$ intervallumon csökken."
+ },
+ {
+  "id": "fx-fuggvenyjellemzes-2",
+  "subtopic": "e-fuggvenyjellemzes",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Páratlan-e a harmadfokú függvény?",
+  "errorType": "Paritás vizsgálata",
+  "problem": "Páros, páratlan vagy egyik sem az $f(x) = x^3 - x + 1$ ($x \\in \\mathbb{R}$) függvény?",
+  "steps": [
+   "$f(-x) = (-x)^3 - (-x) + 1 = -x^3 + x + 1$.",
+   "$f(-x) \\ne f(x)$ (például $f(-2) = -5$, de $f(2) = 7$), így $f$ nem páros.",
+   "$-f(x) = -x^3 + x + 1$, ez megegyezik $f(-x)$-szel, tehát $f$ páratlan.",
+   "Így $f$ grafikonja az origóra szimmetrikus."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$-f(x) = -x^3 - x - 1 \\ne f(-x)$, tehát $f$ nem páratlan, hanem páros.",
+   "$-f(x) = -x^3 + x - 1 \\ne f(-x)$ (például $f(-2) = -5$, de $-f(2) = -7$), tehát $f$ nem páratlan.",
+   "$-f(x) = -x^3 + x - 1$, és mivel $f(-x) = -f(x) + 2$, $f$ páratlan."
+  ],
+  "correctOption": 1,
+  "explanation": "A $-f(x)$ képzésekor minden tag előjele megváltozik, a konstans tagé is: $-f(x) = -x^3 + x - 1$. Ez nem egyenlő $f(-x)$-szel, így $f$ se nem páros, se nem páratlan (grafikonja a $(0;\\,1)$ pontra szimmetrikus, nem az origóra)."
+ },
+ {
+  "id": "fx-osszetett-inverz-1",
+  "subtopic": "e-osszetett-inverz",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Belső és külső függvény",
+  "errorType": "Összetétel sorrendje",
+  "problem": "Legyen $f(x) = 2x + 1$ és $g(x) = x^2$ ($x \\in \\mathbb{R}$). Adja meg az $f(g(x))$ hozzárendelési szabályát, és számítsa ki $f(g(3))$ értékét!",
+  "steps": [
+   "Az $f(g(x))$ összetett függvényben a belső függvény $g$, a külső $f$.",
+   "$f(g(x)) = (2x + 1)^2 = 4x^2 + 4x + 1$.",
+   "$f(g(3)) = 36 + 12 + 1 = 49$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$f(g(x)) = (2x)^2 + 1 = 4x^2 + 1$.",
+   "$f(g(x)) = 2x^2 + 1$.",
+   "$f(g(x)) = 2x \\cdot x^2 + 1 = 2x^3 + 1$."
+  ],
+  "correctOption": 1,
+  "explanation": "Az $f(g(x))$ kiszámításakor az $f$ képletébe $x$ helyére $g(x) = x^2$ kerül: $f(g(x)) = 2x^2 + 1$. A $(2x + 1)^2$ a fordított sorrendű $g(f(x))$ lenne. Így $f(g(3)) = 2 \\cdot 9 + 1 = 19$."
+ },
+ {
+  "id": "fx-osszetett-inverz-2",
+  "subtopic": "e-osszetett-inverz",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Parabolaág inverze",
+  "errorType": "Rossz gyökág",
+  "problem": "Az $f(x) = x^2 - 4x + 7$ függvény értelmezési tartománya $]-\\infty;\\,2]$. Adja meg $f$ inverzét, és számítsa ki $f^{-1}(12)$ értékét!",
+  "steps": [
+   "Teljes négyzetté alakítva $f(x) = (x - 2)^2 + 3$; a $]-\\infty;\\,2]$ intervallumon $f$ szigorúan csökken, értékkészlete $[3;\\,+\\infty[$, tehát van inverze.",
+   "Az $y = (x - 2)^2 + 3$ egyenletből: $(x - 2)^2 = y - 3$.",
+   "Gyököt vonva: $x - 2 = \\sqrt{y - 3}$, azaz $x = 2 + \\sqrt{y - 3}$.",
+   "Tehát $f^{-1}(x) = 2 + \\sqrt{x - 3}$ ($x \\ge 3$), és $f^{-1}(12) = 5$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Gyököt vonva: $x - 2 = \\pm\\sqrt{y - 3}$, azaz $x = 2 \\pm \\sqrt{y - 3}$.",
+   "Gyököt vonva: $x - 2 = \\sqrt{y} - \\sqrt{3}$, azaz $x = 2 + \\sqrt{y} - \\sqrt{3}$.",
+   "Mivel $x \\le 2$, $x - 2 \\le 0$, ezért $x - 2 = -\\sqrt{y - 3}$, azaz $x = 2 - \\sqrt{y - 3}$."
+  ],
+  "correctOption": 2,
+  "explanation": "$\\sqrt{(x-2)^2} = |x - 2|$, és az értelmezési tartományon $x - 2 \\le 0$, ezért a negatív gyökágat kell venni. Így $f^{-1}(x) = 2 - \\sqrt{x - 3}$ ($x \\ge 3$) és $f^{-1}(12) = -1$; ellenőrzés: $f(-1) = 1 + 4 + 7 = 12$ (az $5$ nincs is benne $f$ értelmezési tartományában)."
+ },
+ {
+  "id": "fx-sorozat-fogalma-1",
+  "subtopic": "e-sorozat-fogalma",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Hányadik tag a 2,75?",
+  "errorType": "Zárójel felbontása",
+  "problem": "Az $(a_n)$ sorozat $n$-edik tagja $a_n = \\dfrac{3n + 1}{n + 2}$. Hányadik tagja a sorozatnak a $2{,}75$?",
+  "steps": [
+   "Megoldandó az $\\dfrac{3n + 1}{n + 2} = 2{,}75$ egyenlet a pozitív egészek halmazán.",
+   "$(n + 2)$-vel szorozva: $3n + 1 = 2{,}75n + 2$.",
+   "Rendezve: $0{,}25n = 1$, azaz $n = 4$.",
+   "Tehát a sorozat 4. tagja $2{,}75$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$(n + 2)$-vel szorozva: $3n + 1 = 2{,}75n + 2{,}75$.",
+   "$(n + 2)$-vel szorozva: $3n + 1 = 2{,}75n + 5{,}5$.",
+   "$(n + 2)$-vel szorozva: $3n + 1 = 2{,}75 + n + 2$."
+  ],
+  "correctOption": 1,
+  "explanation": "A $2{,}75$-öt a zárójel mindkét tagjával szorozni kell: $2{,}75(n + 2) = 2{,}75n + 5{,}5$. Ebből $0{,}25n = 4{,}5$, $n = 18$; ellenőrzés: $a_{18} = \\dfrac{55}{20} = 2{,}75$."
+ },
+ {
+  "id": "fx-sorozat-fogalma-2",
+  "subtopic": "e-sorozat-fogalma",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Monotonitás bizonyítása",
+  "errorType": "Hibás behelyettesítés",
+  "problem": "Vizsgálja meg az $a_n = \\dfrac{2n + 3}{n + 1}$ ($n \\in \\mathbb{N}^+$) sorozat monotonitását!",
+  "steps": [
+   "Az $a_{n+1} - a_n$ különbség előjelét vizsgáljuk.",
+   "$a_{n+1} = \\dfrac{2n + 5}{n + 1}$.",
+   "$a_{n+1} - a_n = \\dfrac{2n + 5}{n + 1} - \\dfrac{2n + 3}{n + 1} = \\dfrac{2}{n + 1}$.",
+   "Ez minden $n$-re pozitív, tehát a sorozat szigorúan monoton nő."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$a_{n+1} = \\dfrac{2n + 3}{n + 1} + 1 = \\dfrac{3n + 4}{n + 1}$.",
+   "$a_{n+1} = \\dfrac{2n + 4}{n + 2}$.",
+   "$a_{n+1} = \\dfrac{2(n + 1) + 3}{(n + 1) + 1} = \\dfrac{2n + 5}{n + 2}$."
+  ],
+  "correctOption": 2,
+  "explanation": "Az $a_{n+1}$ képzésekor $n$ helyére MINDENHOL $n + 1$-et kell írni, a nevezőben is. Ekkor $a_{n+1} - a_n = \\dfrac{(2n+5)(n+1) - (2n+3)(n+2)}{(n+1)(n+2)} = \\dfrac{-1}{(n+1)(n+2)} < 0$, tehát a sorozat szigorúan monoton csökken (pl. $a_1 = 2{,}5$, $a_2 \\approx 2{,}33$)."
+ },
+ {
+  "id": "fx-szamtani-sorozat-1",
+  "subtopic": "e-szamtani-sorozat",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Két tagból az összeg",
+  "errorType": "Felezés elmarad",
+  "problem": "Egy számtani sorozat 3. tagja 11, 7. tagja 27. Mennyi a sorozat első 10 tagjának összege?",
+  "steps": [
+   "$a_7 - a_3 = 4d = 27 - 11 = 16$, így $d = 4$.",
+   "$a_1 = a_3 - 2d = 11 - 8 = 3$.",
+   "$a_{10} = a_1 + 9d = 3 + 36 = 39$.",
+   "$S_{10} = (a_1 + a_{10}) \\cdot 10 = 42 \\cdot 10 = 420$."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "$S_{10} = \\dfrac{a_1 + a_{10}}{2} \\cdot 9 = 21 \\cdot 9 = 189$.",
+   "$S_{10} = \\dfrac{a_{10} - a_1}{2} \\cdot 10 = 18 \\cdot 10 = 180$.",
+   "$S_{10} = \\dfrac{a_1 + a_{10}}{2} \\cdot 10 = 21 \\cdot 10 = 210$."
+  ],
+  "correctOption": 2,
+  "explanation": "Az összegképletben az első és az utolsó tag számtani közepét (átlagát) szorozzuk a tagok számával: $S_n = \\dfrac{a_1 + a_n}{2} \\cdot n$. A felezés nélkül minden tagot kétszer számolnánk. A helyes összeg $S_{10} = 210$."
+ },
+ {
+  "id": "fx-szamtani-sorozat-2",
+  "subtopic": "e-szamtani-sorozat",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Három szám összege és szorzata",
+  "errorType": "Negatív gyök elhagyása",
+  "problem": "Három szám egy számtani sorozat egymást követő tagjai. Összegük 21, szorzatuk 231. Melyik ez a három szám (ebben a sorrendben)?",
+  "steps": [
+   "Legyenek a számok $a - d$, $a$ és $a + d$.",
+   "Összegük $3a = 21$, így $a = 7$.",
+   "Szorzatuk: $(7 - d) \\cdot 7 \\cdot (7 + d) = 231$, azaz $49 - d^2 = 33$.",
+   "$d^2 = 16$, így $d = 4$.",
+   "A számok: $3$, $7$, $11$, és ez az egyetlen megoldás."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "$d^2 = 16$, így $d = 4$ vagy $d = -4$.",
+   "$d^2 = 16$, így $d = 8$.",
+   "$d^2 = 16$, így $d = 2$ vagy $d = -2$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az $x^2 = 16$ egyenletnek két megoldása van: $4$ és $-4$; a differencia negatív is lehet. Két sorozat felel meg: $3,\\ 7,\\ 11$ és $11,\\ 7,\\ 3$ (mindkettőnél az összeg 21, a szorzat 231)."
+ },
+ {
+  "id": "fx-mertani-sorozat-1",
+  "subtopic": "e-mertani-sorozat",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Hányados két tagból",
+  "errorType": "Hatvány mint szorzat",
+  "problem": "Egy mértani sorozat 2. tagja 6, 5. tagja 162. Mennyi a sorozat 7. tagja?",
+  "steps": [
+   "$a_5 = a_2 \\cdot q^3$, így $q^3 = \\dfrac{162}{6} = 27$.",
+   "$q = 27 : 3 = 9$.",
+   "$a_7 = a_5 \\cdot q^2 = 162 \\cdot 81 = 13\\,122$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$q = \\sqrt{27} \\approx 5{,}2$.",
+   "$q = 27^3 = 19\\,683$.",
+   "$q = \\sqrt[3]{27} = 3$."
+  ],
+  "correctOption": 2,
+  "explanation": "A $q^3 = 27$ egyenletből köbgyökvonással kapjuk $q$-t, nem 3-mal való osztással: $q = 3$. Így $a_7 = 162 \\cdot 3^2 = 1458$ (a sorozat: $2,\\ 6,\\ 18,\\ 54,\\ 162,\\ 486,\\ 1458$)."
+ },
+ {
+  "id": "fx-mertani-sorozat-2",
+  "subtopic": "e-mertani-sorozat",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Összeg negatív hányadossal",
+  "errorType": "Negatív alap hatványa",
+  "problem": "Egy mértani sorozat első tagja 3, hányadosa $-2$. Mennyi az első 6 tag összege?",
+  "steps": [
+   "Az összegképlet: $S_6 = a_1 \\cdot \\dfrac{q^6 - 1}{q - 1}$.",
+   "$q^6 = (-2)^6 = -64$.",
+   "$S_6 = 3 \\cdot \\dfrac{-64 - 1}{-2 - 1} = 3 \\cdot \\dfrac{-65}{-3} = 65$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$q^6 = (-2)^6 = 64$.",
+   "$q^6 = (-2) \\cdot 6 = -12$.",
+   "$q^6 = -2^6 = -64$."
+  ],
+  "correctOption": 0,
+  "explanation": "Negatív szám páros kitevőjű hatványa pozitív: $(-2)^6 = 64$. Így $S_6 = 3 \\cdot \\dfrac{64 - 1}{-3} = -63$; ellenőrzés: $3 - 6 + 12 - 24 + 48 - 96 = -63$."
+ },
+ {
+  "id": "fx-vegyes-sorozatok-1",
+  "subtopic": "e-vegyes-sorozatok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Számtaniból mértani",
+  "errorType": "Számtani–mértani csere",
+  "problem": "Három szám egy számtani sorozat egymást követő tagjai, összegük 15. Ha az elsőhöz 1-et, a másodikhoz 3-at, a harmadikhoz 9-et adunk, egy mértani sorozat egymást követő tagjait kapjuk. Melyik ez a három szám?",
+  "steps": [
+   "Összegük 15, így a középső tag 5: a számok $5 - d$, $5$, $5 + d$.",
+   "A megnövelt számok: $6 - d$, $8$, $14 + d$.",
+   "Ezek mértani sorozatot alkotnak, ezért $2 \\cdot 8 = (6 - d) + (14 + d)$.",
+   "Ebből $16 = 20$, ami ellentmondás, tehát nincs ilyen három szám."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Ezek mértani sorozatot alkotnak, ezért $8^2 = (6 - d)(14 + d)$.",
+   "Ezek mértani sorozatot alkotnak, ezért $8 = (6 - d)(14 + d)$.",
+   "Ezek mértani sorozatot alkotnak, ezért $8^2 = (6 - d) + (14 + d)$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $2b = a + c$ a számtani sorozat feltétele; mértani sorozatnál a középső tag négyzete a szomszédok szorzata: $b^2 = ac$. Ebből $d^2 + 8d - 20 = 0$, $d = 2$ vagy $d = -10$, így a számok $3,\\ 5,\\ 7$ (ebből $4,\\ 8,\\ 16$) vagy $15,\\ 5,\\ -5$ (ebből $16,\\ 8,\\ 4$)."
+ },
+ {
+  "id": "fx-vegyes-sorozatok-2",
+  "subtopic": "e-vegyes-sorozatok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Az 1., 3. és 9. tag mértani",
+  "errorType": "Osztás ismeretlennel",
+  "problem": "Egy számtani sorozat első tagja 2. A sorozat 1., 3. és 9. tagja ebben a sorrendben egy mértani sorozat egymást követő tagjai. Mekkora lehet a számtani sorozat differenciája?",
+  "steps": [
+   "$a_3 = 2 + 2d$ és $a_9 = 2 + 8d$.",
+   "A mértani sorozat feltétele: $(2 + 2d)^2 = 2 \\cdot (2 + 8d)$.",
+   "Rendezve: $4d^2 + 8d + 4 = 4 + 16d$, azaz $4d^2 = 8d$.",
+   "$d$-vel osztva: $4d = 8$, így $d = 2$.",
+   "Az egyetlen megoldás $d = 2$; a három tag $2$, $6$, $18$."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "$d$-vel osztva: $4 = 8d$, így $d = \\dfrac{1}{2}$.",
+   "Kiemelve: $4d(d - 2) = 0$, így $d = 0$ vagy $d = 2$.",
+   "$4d^2 = 8d$, így $d^2 = 2$, azaz $d = \\pm\\sqrt{2}$."
+  ],
+  "correctOption": 1,
+  "explanation": "Ismeretlennel csak akkor szabad osztani, ha az nem lehet 0; itt a $d = 0$ is megoldás. Rendezés és kiemelés után $d = 0$ (a tagok $2,\\ 2,\\ 2$, mértani $q = 1$-gyel) vagy $d = 2$ (a tagok $2,\\ 6,\\ 18$, $q = 3$)."
+ },
+ {
+  "id": "fx-vegtelen-mertani-sor-1",
+  "subtopic": "e-vegtelen-mertani-sor",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Szakaszos tizedes tört",
+  "errorType": "Rossz hányados",
+  "problem": "Írja fel a $0{,}\\overline{36}$ szakaszos tizedes törtet két egész szám hányadosaként!",
+  "steps": [
+   "$0{,}\\overline{36} = 0{,}36 + 0{,}0036 + 0{,}000036 + \\dots$",
+   "Ez egy végtelen mértani sor, amelyben $a_1 = 0{,}36$ és $q = 0{,}1$.",
+   "Mivel $|q| < 1$, a sor összege $\\dfrac{a_1}{1 - q} = \\dfrac{0{,}36}{0{,}9} = 0{,}4 = \\dfrac{2}{5}$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Ez egy végtelen mértani sor, amelyben $a_1 = 0{,}36$ és $q = 0{,}0036$.",
+   "Ez egy végtelen mértani sor, amelyben $a_1 = 0{,}36$ és $q = 0{,}01$.",
+   "Ez egy végtelen mértani sor, amelyben $a_1 = 0{,}36$ és $q = 0{,}36$."
+  ],
+  "correctOption": 1,
+  "explanation": "A szakasz kétjegyű, ezért minden tag az előző századrésze: $q = \\dfrac{0{,}0036}{0{,}36} = 0{,}01$. Így az összeg $\\dfrac{0{,}36}{0{,}99} = \\dfrac{36}{99} = \\dfrac{4}{11}$."
+ },
+ {
+  "id": "fx-vegtelen-mertani-sor-2",
+  "subtopic": "e-vegtelen-mertani-sor",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Mikor konvergens a sor?",
+  "errorType": "Abszolút érték hiányzik",
+  "problem": "Mely valós $x$ értékekre konvergens az $1 + \\dfrac{x - 1}{2} + \\left(\\dfrac{x - 1}{2}\\right)^2 + \\dots$ végtelen sor? Mennyi az összege $x = 2$ esetén?",
+  "steps": [
+   "A sor mértani, $a_1 = 1$ és $q = \\dfrac{x - 1}{2}$.",
+   "A sor konvergens, ha $q < 1$, azaz $\\dfrac{x - 1}{2} < 1$.",
+   "Ebből $x < 3$, tehát a sor minden $x < 3$ esetén konvergens.",
+   "$x = 2$ esetén $q = \\dfrac{1}{2}$, az összeg $\\dfrac{1}{1 - \\frac{1}{2}} = 2$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A sor konvergens, ha $|q| \\le 1$, azaz $-1 \\le \\dfrac{x - 1}{2} \\le 1$.",
+   "A sor konvergens, ha $0 < q < 1$, azaz $0 < \\dfrac{x - 1}{2} < 1$.",
+   "A sor konvergens, ha $|q| < 1$, azaz $-1 < \\dfrac{x - 1}{2} < 1$."
+  ],
+  "correctOption": 2,
+  "explanation": "A végtelen mértani sor (ha $a_1 \\ne 0$) pontosan akkor konvergens, ha $|q| < 1$; például $x = -5$ esetén $q = -3$, és a sor divergens. A helyes feltétel $-1 < x < 3$; $x = 2$ esetén az összeg $2$."
+ },
+ {
+  "id": "fx-hatarertek-folytonossag-1",
+  "subtopic": "e-hatarertek-folytonossag",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Nulla per nulla alak",
+  "errorType": "0/0 alak",
+  "problem": "Létezik-e a $\\displaystyle\\lim_{x \\to 2} \\dfrac{x^2 - 4}{x - 2}$ határérték? Ha igen, mennyi?",
+  "steps": [
+   "$x = 2$-t behelyettesítve a számláló és a nevező is 0.",
+   "Mivel a nevező 0-hoz tart, a határérték nem létezik.",
+   "Tehát a függvény $x = 2$-ben nem folytonosítható."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$\\dfrac{0}{0} = 1$, így a határérték $1$.",
+   "A $\\dfrac{0}{0}$ alak határozatlan; egyszerűsítve $\\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$ ($x \\ne 2$), így a határérték $4$.",
+   "$\\dfrac{0}{0} = 0$, így a határérték $0$."
+  ],
+  "correctOption": 1,
+  "explanation": "Ha a számláló és a nevező is 0-hoz tart, a határértékről még semmit sem tudunk, át kell alakítani a kifejezést. Egyszerűsítés után $\\lim_{x \\to 2} (x + 2) = 4$, és a függvény $x = 2$-ben a $4$ értékkel folytonossá tehető."
+ },
+ {
+  "id": "fx-hatarertek-folytonossag-2",
+  "subtopic": "e-hatarertek-folytonossag",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Gyökös különbség a végtelenben",
+  "errorType": "Végtelen mínusz végtelen",
+  "problem": "Számítsa ki a $\\displaystyle\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2 + 6x} - x\\right)$ határértéket!",
+  "steps": [
+   "$x \\to +\\infty$ esetén $\\sqrt{x^2 + 6x} \\to +\\infty$ és $x \\to +\\infty$.",
+   "A két tag különbsége így $\\infty - \\infty = 0$-hoz tart.",
+   "Tehát $\\displaystyle\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2 + 6x} - x\\right) = 0$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Mivel $\\sqrt{x^2 + 6x} = x + \\sqrt{6x}$, a különbség $\\sqrt{6x} \\to +\\infty$.",
+   "Az $\\infty - \\infty$ alak határozatlan; gyöktelenítve $\\dfrac{6x}{\\sqrt{x^2 + 6x} - x} \\to +\\infty$.",
+   "Az $\\infty - \\infty$ alak határozatlan; gyöktelenítve $\\dfrac{6x}{\\sqrt{x^2 + 6x} + x} = \\dfrac{6}{\\sqrt{1 + \\frac{6}{x}} + 1} \\to 3$."
+  ],
+  "correctOption": 2,
+  "explanation": "Az $\\infty - \\infty$ határozatlan alak, nem feltétlenül 0. Az $\\sqrt{x^2 + 6x} + x$ kifejezéssel bővítve $\\dfrac{6x}{\\sqrt{x^2 + 6x} + x}$ adódik, majd $x$-szel egyszerűsítve a határérték $\\dfrac{6}{1 + 1} = 3$."
+ },
+ {
+  "id": "fx-derivalas-1",
+  "subtopic": "e-derivalas",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Szorzat deriváltja",
+  "errorType": "Szorzatszabály",
+  "problem": "Legyen $f(x) = (x^2 + 1)(2x - 3)$. Számítsa ki $f'(2)$ értékét!",
+  "steps": [
+   "$f(x)$ két függvény, az $x^2 + 1$ és a $2x - 3$ szorzata.",
+   "Szorzat deriváltja a deriváltak szorzata: $f'(x) = 2x \\cdot 2 = 4x$.",
+   "$f'(2) = 4 \\cdot 2 = 8$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$f'(x) = 2x(2x - 3) - (x^2 + 1) \\cdot 2 = 2x^2 - 6x - 2$.",
+   "$f'(x) = 2x(2x - 3) + (x^2 + 1) \\cdot 2 = 6x^2 - 6x + 2$.",
+   "$f'(x) = (2x + 1) \\cdot 2 = 4x + 2$."
+  ],
+  "correctOption": 1,
+  "explanation": "A szorzatszabály: $(uv)' = u'v + uv'$, a deriváltak szorzata nem a szorzat deriváltja. Így $f'(x) = 6x^2 - 6x + 2$ (ugyanez adódik a beszorzott $2x^3 - 3x^2 + 2x - 3$ alak deriválásával), és $f'(2) = 24 - 12 + 2 = 14$."
+ },
+ {
+  "id": "fx-derivalas-2",
+  "subtopic": "e-derivalas",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Érintő összetett függvényhez",
+  "errorType": "Láncszabály",
+  "problem": "Írja fel az $f(x) = (2x - 1)^3$ függvény grafikonjának $x = 1$ abszcisszájú pontjába húzott érintőjének egyenletét!",
+  "steps": [
+   "Az érintési pont: $f(1) = 1^3 = 1$, tehát $(1;\\,1)$.",
+   "$f'(x) = 3(2x - 1)^2$.",
+   "A meredekség: $f'(1) = 3 \\cdot 1^2 = 3$.",
+   "Az érintő egyenlete: $y - 1 = 3(x - 1)$, azaz $y = 3x - 2$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$f'(x) = 3(2x - 1)^2 \\cdot 2 = 6(2x - 1)^2$.",
+   "$f'(x) = 2(2x - 1)^2$.",
+   "$f'(x) = 3(2x - 1)^2 + 2$."
+  ],
+  "correctOption": 0,
+  "explanation": "Összetett függvénynél a külső függvény deriváltját meg kell szorozni a belső függvény deriváltjával (láncszabály): a $2x - 1$ deriváltja $2$. Így $f'(1) = 6$, az érintő egyenlete $y - 1 = 6(x - 1)$, azaz $y = 6x - 5$."
+ },
+ {
+  "id": "fx-fuggvenyvizsgalat-1",
+  "subtopic": "e-fuggvenyvizsgalat",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Szélsőérték a második deriválttal",
+  "errorType": "Második derivált",
+  "problem": "Határozza meg az $f(x) = x^3 - 3x^2 - 9x + 2$ függvény lokális szélsőértékeit!",
+  "steps": [
+   "$f'(x) = 3x^2 - 6x - 9 = 3(x + 1)(x - 3)$, zérushelyei $x = -1$ és $x = 3$.",
+   "$f''(x) = 6x - 6$, így $f''(-1) = -12$ és $f''(3) = 12$.",
+   "Ahol $f'' < 0$, ott minimum, ahol $f'' > 0$, ott maximum van: $x = -1$ minimumhely, $x = 3$ maximumhely.",
+   "A lokális minimum $f(-1) = 7$, a lokális maximum $f(3) = -25$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Mivel $f''(-1)$ és $f''(3)$ ellentétes előjelű, egyik pont sem szélsőértékhely.",
+   "Mindkét pont maximumhely, mert ott $f'(x) = 0$.",
+   "$f''(-1) < 0$, ezért $x = -1$ lokális maximumhely; $f''(3) > 0$, ezért $x = 3$ lokális minimumhely."
+  ],
+  "correctOption": 2,
+  "explanation": "Ha $f'(x_0) = 0$ és $f''(x_0) < 0$, a függvény ott konkáv, tehát lokális maximuma van; $f''(x_0) > 0$ esetén minimuma. (Gyanús is, hogy a „minimum” nagyobb a „maximumnál”.) Helyesen: lokális maximum $f(-1) = 7$, lokális minimum $f(3) = -25$."
+ },
+ {
+  "id": "fx-fuggvenyvizsgalat-2",
+  "subtopic": "e-fuggvenyvizsgalat",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Kert a fal mellett",
+  "errorType": "Hibás modell",
+  "problem": "Egy téglalap alakú kertet egyik oldalán egy hosszú fal határol, a másik három oldalát összesen 60 m hosszú kerítéssel kerítjük be. Mekkora lehet a kert legnagyobb területe?",
+  "steps": [
+   "Legyen a falra merőleges oldal $x$ m, a fallal párhuzamos oldal $y$ m.",
+   "A kerítés hossza: $2x + 2y = 60$, így $y = 30 - x$.",
+   "A terület: $T(x) = x(30 - x) = 30x - x^2$, ahol $0 < x < 30$.",
+   "$T'(x) = 30 - 2x = 0$, így $x = 15$; $T''(x) = -2 < 0$, tehát ez maximumhely.",
+   "A legnagyobb terület $T(15) = 15 \\cdot 15 = 225\\ \\text{m}^2$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A fal mentén nem kell kerítés: $x + y = 60$, így $y = 60 - x$.",
+   "A fal mentén nem kell kerítés: $2x + y = 60$, így $y = 60 - 2x$.",
+   "A fal mentén nem kell kerítés: $2x + y = 60$, így $y = 30 - 2x$."
+  ],
+  "correctOption": 1,
+  "explanation": "A fallal szemközti oldalra kell kerítés, a fal mentére nem, ezért a kerítés hossza $2x + y$. Így $T(x) = x(60 - 2x) = 60x - 2x^2$, $T'(x) = 60 - 4x = 0$ miatt $x = 15$, $y = 30$, és a legnagyobb terület $450\\ \\text{m}^2$."
+ },
+ {
+  "id": "fx-integralas-1",
+  "subtopic": "e-integralas",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Terület az x-tengely alatt is",
+  "errorType": "Előjeles terület",
+  "problem": "Mekkora az $f(x) = x^2 - 1$ függvény grafikonja és az $x$-tengely közötti terület a $[0;\\,2]$ intervallumon?",
+  "steps": [
+   "Az $f(x) = x^2 - 1$ egy primitív függvénye $F(x) = \\dfrac{x^3}{3} - x$.",
+   "A keresett terület: $T = \\displaystyle\\int_0^2 (x^2 - 1)\\,dx = F(2) - F(0)$.",
+   "$F(2) - F(0) = \\dfrac{8}{3} - 2 - 0 = \\dfrac{2}{3}$.",
+   "Tehát a terület $\\dfrac{2}{3}$ területegység."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$f$ a $[0;\\,1]$ szakaszon negatív, ezért $T = -\\displaystyle\\int_0^1 (x^2 - 1)\\,dx + \\displaystyle\\int_1^2 (x^2 - 1)\\,dx$.",
+   "A keresett terület: $T = \\displaystyle\\int_{-1}^2 (x^2 - 1)\\,dx$.",
+   "A keresett terület: $T = \\displaystyle\\int_0^1 (x^2 - 1)\\,dx + \\displaystyle\\int_1^2 (x^2 - 1)\\,dx$."
+  ],
+  "correctOption": 0,
+  "explanation": "A határozott integrál előjeles: ahol a grafikon az $x$-tengely alatt van ($0 < x < 1$), ott a terület negatív előjellel számít. Helyesen: $\\int_0^1 (x^2 - 1)\\,dx = -\\dfrac{2}{3}$, $\\int_1^2 (x^2 - 1)\\,dx = \\dfrac{4}{3}$, így a terület $\\dfrac{2}{3} + \\dfrac{4}{3} = 2$ területegység."
+ },
+ {
+  "id": "fx-integralas-2",
+  "subtopic": "e-integralas",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Primitív függvény negatív kitevővel",
+  "errorType": "Negatív kitevő",
+  "problem": "Számítsa ki a $\\displaystyle\\int_1^2 \\left(3x^2 + \\dfrac{2}{x^2}\\right) dx$ határozott integrál értékét!",
+  "steps": [
+   "Átírva: $\\dfrac{2}{x^2} = 2x^{-2}$.",
+   "Egy primitív függvény: $F(x) = x^3 + \\dfrac{2x^{-1}}{1} = x^3 + \\dfrac{2}{x}$.",
+   "$F(2) = 8 + 1 = 9$ és $F(1) = 1 + 2 = 3$.",
+   "Az integrál értéke: $F(2) - F(1) = 6$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Egy primitív függvény: $F(x) = x^3 + \\dfrac{2x^{-3}}{-3} = x^3 - \\dfrac{2}{3x^3}$.",
+   "Egy primitív függvény: $F(x) = x^3 + 2\\ln(x^2)$.",
+   "Egy primitív függvény: $F(x) = x^3 + \\dfrac{2x^{-1}}{-1} = x^3 - \\dfrac{2}{x}$."
+  ],
+  "correctOption": 2,
+  "explanation": "Az $x^n$ primitív függvénye $\\dfrac{x^{n+1}}{n+1}$; $n = -2$ esetén a kitevő és a nevező is $-1$, így $\\int 2x^{-2}\\,dx = -\\dfrac{2}{x} + C$. Ekkor $F(2) = 8 - 1 = 7$, $F(1) = 1 - 2 = -1$, az integrál értéke $8$."
+ },
+ {
+  "id": "fx-geometriai-alapfogalmak-1",
+  "subtopic": "e-geometriai-alapfogalmak",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Két metsző egyenes szögei",
+  "errorType": "Csúcs- és mellékszög",
+  "problem": "Két egyenes metszi egymást. A keletkező négy szög közül két csúcsszög nagysága $(3x + 10)^\\circ$ és $(5x - 30)^\\circ$. Mekkora a négy szög?",
+  "steps": [
+   "A csúcsszögek kiegészítő szögek, ezért $(3x + 10) + (5x - 30) = 180$.",
+   "$8x - 20 = 180$, ahonnan $x = 25$.",
+   "A két csúcsszög: $3 \\cdot 25 + 10 = 85^\\circ$ és $5 \\cdot 25 - 30 = 95^\\circ$.",
+   "A négy szög tehát $85^\\circ$, $95^\\circ$, $85^\\circ$, $95^\\circ$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "A csúcsszögek egyenlők, ezért $3x + 10 = 5x - 30$.",
+   "A csúcsszögek pótszögek, ezért $(3x + 10) + (5x - 30) = 90$.",
+   "A csúcsszögek különbsége $180^\\circ$, ezért $(5x - 30) - (3x + 10) = 180$."
+  ],
+  "correctOption": 0,
+  "explanation": "A csúcsszögek egyenlők; a mellékszögek (szomszédos szögek) összege $180^\\circ$. Így $3x + 10 = 5x - 30$, $x = 20$, a szögek $70^\\circ$, $110^\\circ$, $70^\\circ$, $110^\\circ$."
+ },
+ {
+  "id": "fx-geometriai-alapfogalmak-2",
+  "subtopic": "e-geometriai-alapfogalmak",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Ponttól és egyenestől adott távolságra",
+  "errorType": "Érintés kihagyása",
+  "problem": "A $P$ pont az $e$ egyenestől $4$ egység távolságra van. Hány olyan pont van a síkban, amely $P$-től $5$ egységre, $e$-től $1$ egységre van?",
+  "steps": [
+   "Az $e$-től $1$ egységre lévő pontok két, $e$-vel párhuzamos egyenest alkotnak: $f$ a $P$ felőli oldalon, $g$ a másik oldalon.",
+   "$f$ távolsága $P$-től $4 - 1 = 3$, $g$ távolsága $P$-től $4 + 1 = 5$ egység.",
+   "A $P$ középpontú, $5$ sugarú kör $f$-et $2$ pontban metszi, mert $3 < 5$.",
+   "$g$ távolsága $P$-től éppen $5$, ami nem kisebb a sugárnál, ezért a kör és $g$ közös pontjainak száma $0$.",
+   "Összesen $2$ ilyen pont van."
+  ],
+  "wrongStep": 3,
+  "options": [
+   "$g$ távolsága $P$-től $5$, ez megegyezik a sugárral, ezért a kör érinti $g$-t: $1$ közös pont.",
+   "$g$ távolsága $P$-től $5$, ezért a kör $g$-t is $2$ pontban metszi.",
+   "$g$ távolsága $P$-től $5$, ezért a kör $g$-t $4$ pontban metszi."
+  ],
+  "correctOption": 0,
+  "explanation": "Ha az egyenes távolsága a kör középpontjától pontosan a sugár, akkor az egyenes érinti a kört, egy közös pontjuk van. Így $2 + 1 = 3$ ilyen pont van."
+ },
+ {
+  "id": "fx-haromszogek-1",
+  "subtopic": "e-haromszogek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Hiányzó befogó és terület",
+  "errorType": "Átfogó felcserélése",
+  "problem": "Egy derékszögű háromszög egyik befogója $6$ cm, átfogója $10$ cm. Mekkora a másik befogó és a háromszög területe?",
+  "steps": [
+   "Az átfogó a derékszöggel szemközti, $10$ cm-es oldal.",
+   "A másik befogó: $b = \\sqrt{6^2 + 10^2} = \\sqrt{136} \\approx 11{,}66$ cm.",
+   "A terület: $T = \\dfrac{6 \\cdot b}{2} \\approx \\dfrac{6 \\cdot 11{,}66}{2} \\approx 34{,}99$ cm²."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$b = \\sqrt{10^2 - 6^2} = \\sqrt{64} = 8$ cm.",
+   "$b = 10 - 6 = 4$ cm.",
+   "$b = \\sqrt{10 + 6} = 4$ cm."
+  ],
+  "correctOption": 0,
+  "explanation": "A Pitagorasz-tételben az átfogó négyzete egyenlő a befogók négyzetösszegével, ezért a befogót kivonással kapjuk: $b = \\sqrt{100 - 36} = 8$ cm. A terület $T = \\dfrac{6 \\cdot 8}{2} = 24$ cm²."
+ },
+ {
+  "id": "fx-haromszogek-2",
+  "subtopic": "e-haromszogek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Szögfelező által levágott szakaszok",
+  "errorType": "Fordított oldalarány",
+  "problem": "Az $ABC$ háromszögben $AB = 12$ cm, $AC = 8$ cm, $BC = 10$ cm. Az $A$ csúcsból induló belső szögfelező a $BC$ oldalt a $D$ pontban metszi. Mekkora a $BD$ és a $DC$ szakasz?",
+  "steps": [
+   "A szögfelezőtétel szerint $BD : DC = AC : AB = 8 : 12 = 2 : 3$.",
+   "A $10$ cm-es $BC$ oldalt $2 + 3 = 5$ egyenlő részre osztjuk, egy rész $2$ cm.",
+   "$BD = 2 \\cdot 2 = 4$ cm és $DC = 3 \\cdot 2 = 6$ cm."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$BD : DC = AB : AC = 12 : 8 = 3 : 2$.",
+   "$BD : DC = 1 : 1$, mert a szögfelező felezi a szemközti oldalt.",
+   "$BD : DC = AB : BC = 12 : 10 = 6 : 5$."
+  ],
+  "correctOption": 0,
+  "explanation": "A szögfelező a szemközti oldalt a szomszédos oldalak arányában osztja: a $B$-hez eső szakasz az $AB$ oldalhoz tartozik, így $BD : DC = AB : AC = 3 : 2$. Ezért $BD = 6$ cm, $DC = 4$ cm."
+ },
+ {
+  "id": "fx-negyszogek-sokszogek-1",
+  "subtopic": "e-negyszogek-sokszogek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Átlók száma a szögösszegből",
+  "errorType": "Szögösszeg-képlet",
+  "problem": "Egy konvex sokszög belső szögeinek összege $1440^\\circ$. Hány átlója van a sokszögnek?",
+  "steps": [
+   "A belső szögek összege $n \\cdot 180^\\circ$, tehát $n \\cdot 180 = 1440$.",
+   "Ebből $n = 8$, a sokszög nyolcszög.",
+   "Az átlók száma $\\dfrac{n(n-3)}{2} = \\dfrac{8 \\cdot 5}{2} = 20$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "A belső szögek összege $(n - 2) \\cdot 180^\\circ$, tehát $(n - 2) \\cdot 180 = 1440$.",
+   "A belső szögek összege $(n - 3) \\cdot 180^\\circ$, tehát $(n - 3) \\cdot 180 = 1440$.",
+   "A belső szögek összege $n \\cdot 360^\\circ$, tehát $n \\cdot 360 = 1440$."
+  ],
+  "correctOption": 0,
+  "explanation": "Egy $n$-szög egy csúcsból húzott átlóival $n - 2$ háromszögre bontható, ezért a belső szögek összege $(n-2) \\cdot 180^\\circ$. Így $n = 10$, az átlók száma $\\dfrac{10 \\cdot 7}{2} = 35$."
+ },
+ {
+  "id": "fx-negyszogek-sokszogek-2",
+  "subtopic": "e-negyszogek-sokszogek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Érintőnégyszög hiányzó oldala",
+  "errorType": "Szomszédos oldalak",
+  "problem": "Az $ABCD$ érintőnégyszög oldalai: $AB = 7$ cm, $BC = x$, $CD = 9$ cm, $DA = 11$ cm. Mekkora $x$ és a négyszög kerülete?",
+  "steps": [
+   "Az érintőnégyszög tétele: $AB + BC = CD + DA$.",
+   "$7 + x = 9 + 11$.",
+   "$x = 13$ cm.",
+   "A kerület: $K = 7 + 13 + 9 + 11 = 40$ cm."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$AB + CD = BC + DA$.",
+   "$AB \\cdot CD = BC \\cdot DA$.",
+   "$AB + DA = BC + CD$."
+  ],
+  "correctOption": 0,
+  "explanation": "Érintőnégyszögben a szemközti oldalak összege egyenlő: $AB + CD = BC + DA$, azaz $16 = x + 11$, így $x = 5$ cm, és $K = 7 + 5 + 9 + 11 = 32$ cm."
+ },
+ {
+  "id": "fx-kor-1",
+  "subtopic": "e-kor",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Ívhossz a kerületi szögből",
+  "errorType": "Középponti szög felezve",
+  "problem": "Egy $18$ cm sugarú körben az $AB$ ívhez tartozó (az íven nem nyugvó) kerületi szög $35^\\circ$. Milyen hosszú az $AB$ ív?",
+  "steps": [
+   "A középponti szög a kerületi szög fele: $35^\\circ : 2 = 17{,}5^\\circ$.",
+   "Az ívhossz: $i = 2r\\pi \\cdot \\dfrac{\\alpha}{360^\\circ}$.",
+   "$i = 36\\pi \\cdot \\dfrac{17{,}5}{360} = 1{,}75\\pi \\approx 5{,}50$ cm."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "A középponti szög a kerületi szög kétszerese: $2 \\cdot 35^\\circ = 70^\\circ$.",
+   "A középponti szög egyenlő a kerületi szöggel: $35^\\circ$.",
+   "A középponti szög a kerületi szög kiegészítő szöge: $145^\\circ$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az azonos ívhez tartozó középponti szög a kerületi szög kétszerese, tehát $70^\\circ$. Így $i = 36\\pi \\cdot \\dfrac{70}{360} = 7\\pi \\approx 21{,}99$ cm."
+ },
+ {
+  "id": "fx-kor-2",
+  "subtopic": "e-kor",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Járda a kerek medence körül",
+  "errorType": "Körgyűrű rossz képlettel",
+  "problem": "Egy kör alakú medence sugara $6$ m. A medence körül végig $4$ m széles járda fut. Mekkora a járda területe?",
+  "steps": [
+   "A belső sugár $r = 6$ m, a külső sugár $R = 6 + 4 = 10$ m.",
+   "A járda területe: $T = \\pi (R - r)^2 = \\pi \\cdot 4^2 = 16\\pi$.",
+   "$T \\approx 50{,}27$ m²."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$T = R^2\\pi - r^2\\pi = 100\\pi - 36\\pi = 64\\pi$.",
+   "$T = 2R\\pi - 2r\\pi = 20\\pi - 12\\pi = 8\\pi$.",
+   "$T = \\pi (R + r)^2 = \\pi \\cdot 16^2 = 256\\pi$."
+  ],
+  "correctOption": 0,
+  "explanation": "A körgyűrű területe a nagy és a kis kör területének különbsége, $\\pi(R^2 - r^2)$, ami nem egyenlő $\\pi(R - r)^2$-nel. Helyesen $T = 64\\pi \\approx 201{,}06$ m²."
+ },
+ {
+  "id": "fx-egybevagosag-1",
+  "subtopic": "e-egybevagosag",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Tükrözés az y = 1 egyenesre",
+  "errorType": "Rossz tengelyre tükröz",
+  "problem": "Tükrözzük az $A(3; 5)$ és a $B(7; 2)$ pontot az $y = 1$ egyenletű egyenesre. Mik a képpontok koordinátái?",
+  "steps": [
+   "Az $y = 1$ egyenes vízszintes, ezért a tükrözéskor az $x$ koordináta nem változik.",
+   "Az $y$ koordináta az ellentettjére változik: $A'(3; -5)$.",
+   "Ugyanígy $B'(7; -2)$.",
+   "Ellenőrzés: $A'B' = \\sqrt{4^2 + 3^2} = 5 = AB$, a tükrözés távolságtartó."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A tengelytől mért távolság megmarad, ezért $y' = 2 \\cdot 1 - y$, így $A'(3; -3)$.",
+   "A tengelytől mért távolság megmarad, ezért $y' = 1 - y$, így $A'(3; -4)$.",
+   "A tengelytől mért távolság megmarad, ezért $y' = y - 2$, így $A'(3; 3)$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az ellentettre váltás az $x$ tengelyre ($y = 0$) való tükrözés; az $y = 1$ egyenesre $y' = 2 - y$. A képek $A'(3; -3)$ és $B'(7; 0)$. A távolság-ellenőrzés a rossz képekre is teljesül, ezért nem bizonyítja a helyességet."
+ },
+ {
+  "id": "fx-egybevagosag-2",
+  "subtopic": "e-egybevagosag",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Két párhuzamos tengelyre tükrözés",
+  "errorType": "Eltolás hossza",
+  "problem": "Egy pontot először a $t_1\\colon x = 1$, majd a $t_2\\colon x = 4$ egyenesre tükrözünk. Milyen transzformáció a két tükrözés egymásutánja, és hová kerül a $Q(10; -1)$ pont?",
+  "steps": [
+   "Két párhuzamos tengelyre vett tükrözés egymásutánja eltolás, a tengelyekre merőleges irányban, $t_1$-től $t_2$ felé.",
+   "Az eltolás hossza a két tengely távolsága, $3$, tehát az eltolás vektora $\\mathbf{v}(3; 0)$.",
+   "$Q(10; -1)$ képe $Q''(13; -1)$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Az eltolás hossza a tengelyek távolságának kétszerese, $6$, tehát $\\mathbf{v}(6; 0)$.",
+   "Az eltolás hossza a tengelyek távolságának fele, $1{,}5$, tehát $\\mathbf{v}(1{,}5; 0)$.",
+   "Az eltolás hossza a tengelyek távolsága, de visszafelé: $\\mathbf{v}(-3; 0)$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az eltolás vektora a tengelyek távolságának kétszerese. Ellenőrzés: $Q$ képe $t_1$-re $(-8; -1)$, ennek képe $t_2$-re $(16; -1)$. Tehát $\\mathbf{v}(6; 0)$ és $Q''(16; -1)$."
+ },
+ {
+  "id": "fx-hasonlosag-1",
+  "subtopic": "e-hasonlosag",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Hasonló háromszögek területe",
+  "errorType": "Területarány = λ",
+  "problem": "Két hasonló háromszög egymásnak megfelelő oldalai $5$ cm és $15$ cm hosszúak. A kisebbik háromszög területe $12$ cm². Mekkora a nagyobbik területe?",
+  "steps": [
+   "A hasonlóság aránya $\\lambda = \\dfrac{15}{5} = 3$.",
+   "A területek aránya is $\\lambda = 3$.",
+   "A nagyobbik háromszög területe $3 \\cdot 12 = 36$ cm²."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A területek aránya $\\lambda^2 = 9$.",
+   "A területek aránya $\\lambda^3 = 27$.",
+   "A területek aránya $2\\lambda = 6$."
+  ],
+  "correctOption": 0,
+  "explanation": "Hasonló síkidomok területének aránya a hasonlóság arányának négyzete. Így a nagyobbik terület $9 \\cdot 12 = 108$ cm²."
+ },
+ {
+  "id": "fx-hasonlosag-2",
+  "subtopic": "e-hasonlosag",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Befogó az átfogó szeleteiből",
+  "errorType": "Tételcsere",
+  "problem": "Egy derékszögű háromszög átfogóját az átfogóhoz tartozó magasság talppontja $4$ cm-es és $9$ cm-es szakaszra bontja. Milyen hosszú a rövidebb befogó?",
+  "steps": [
+   "Az átfogó $c = 4 + 9 = 13$ cm.",
+   "A rövidebb befogó a $4$ cm-es szelethez csatlakozik; a befogótétel szerint $a^2 = p \\cdot q = 4 \\cdot 9 = 36$.",
+   "$a = 6$ cm."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A befogótétel szerint $a^2 = c \\cdot p = 13 \\cdot 4 = 52$.",
+   "A befogótétel szerint $a^2 = c \\cdot q = 13 \\cdot 9 = 117$.",
+   "A befogótétel szerint $a^2 = p^2 + q^2 = 16 + 81 = 97$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $p \\cdot q$ szorzat a magasságtétel ($m^2 = pq$, itt $m = 6$ cm a magasság). A befogótétel: a befogó négyzete az átfogó és a befogó átfogóra eső vetületének szorzata, $a^2 = 13 \\cdot 4 = 52$, így $a = 2\\sqrt{13} \\approx 7{,}21$ cm."
+ },
+ {
+  "id": "fx-kerulet-terulet-1",
+  "subtopic": "e-kerulet-terulet",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Egyenlő szárú trapéz területe",
+  "errorType": "Szár magasság helyett",
+  "problem": "Egy egyenlő szárú trapéz párhuzamos oldalai $16$ cm és $6$ cm, szárai $13$ cm hosszúak. Mekkora a területe?",
+  "steps": [
+   "A trapéz területe: $T = \\dfrac{a + c}{2} \\cdot m$.",
+   "A magasság a szár hossza: $m = 13$ cm.",
+   "$T = \\dfrac{16 + 6}{2} \\cdot 13 = 11 \\cdot 13 = 143$ cm²."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A szár vetülete $\\dfrac{16 - 6}{2} = 5$ cm, így $m = \\sqrt{13^2 - 5^2} = 12$ cm.",
+   "A szár vetülete $5$ cm, így $m = 13 - 5 = 8$ cm.",
+   "A szár vetülete $5$ cm, így $m = \\sqrt{13^2 + 5^2} \\approx 13{,}93$ cm."
+  ],
+  "correctOption": 0,
+  "explanation": "A szár ferde, nem merőleges az alapokra, ezért nem azonos a magassággal. A magasság Pitagorasz-tétellel $m = 12$ cm, így $T = 11 \\cdot 12 = 132$ cm²."
+ },
+ {
+  "id": "fx-kerulet-terulet-2",
+  "subtopic": "e-kerulet-terulet",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Szabályos hatszög területe",
+  "errorType": "Rossz háromszögmagasság",
+  "problem": "Mekkora a $4$ cm oldalú szabályos hatszög területe?",
+  "steps": [
+   "A hatszög $6$ darab $4$ cm oldalú szabályos háromszögre bontható.",
+   "Egy ilyen háromszög magassága az oldal fele: $m = 2$ cm.",
+   "Egy háromszög területe $\\dfrac{4 \\cdot 2}{2} = 4$ cm².",
+   "A hatszög területe $6 \\cdot 4 = 24$ cm²."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Egy ilyen háromszög magassága $m = \\sqrt{4^2 - 2^2} = 2\\sqrt{3}$ cm.",
+   "Egy ilyen háromszög magassága az oldallal egyenlő: $m = 4$ cm.",
+   "Egy ilyen háromszög magassága $m = \\sqrt{4^2 + 2^2} = 2\\sqrt{5}$ cm."
+  ],
+  "correctOption": 0,
+  "explanation": "A magasság felezi az alapot, így Pitagorasz-tétellel $m = \\sqrt{16 - 4} = 2\\sqrt{3}$ cm. Egy háromszög területe $4\\sqrt{3}$ cm², a hatszögé $24\\sqrt{3} \\approx 41{,}57$ cm²."
+ },
+ {
+  "id": "fx-derekszogu-haromszog-1",
+  "subtopic": "e-derekszogu-haromszog",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Létra a falnak támasztva",
+  "errorType": "Szinusz–koszinusz csere",
+  "problem": "Egy $5$ m hosszú létrát a függőleges falnak támasztunk úgy, hogy a vízszintes talajjal $70^\\circ$-os szöget zár be. Milyen magasan ér a létra a falhoz?",
+  "steps": [
+   "A létra a derékszögű háromszög átfogója ($5$ m); a keresett magasság a $70^\\circ$-os szöggel szemközti befogó.",
+   "$h = 5 \\cdot \\cos 70^\\circ$.",
+   "$h \\approx 5 \\cdot 0{,}342 \\approx 1{,}71$ m."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$h = 5 \\cdot \\sin 70^\\circ$.",
+   "$h = 5 \\cdot \\operatorname{tg} 70^\\circ$.",
+   "$h = \\dfrac{5}{\\sin 70^\\circ}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A szöggel szemközti befogó és az átfogó hányadosa a szinusz, ezért $h = 5 \\sin 70^\\circ \\approx 4{,}70$ m. A koszinusz a szög melletti befogót (a létra talppontjának faltól mért távolságát, kb. $1{,}71$ m-t) adná."
+ },
+ {
+  "id": "fx-derekszogu-haromszog-2",
+  "subtopic": "e-derekszogu-haromszog",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Kocka testátlójának hajlásszöge",
+  "errorType": "Él a lapátló helyett",
+  "problem": "Egy kocka éle $6$ cm. Mekkora szöget zár be a kocka testátlója az alaplap síkjával?",
+  "steps": [
+   "A testátló, a testátló alaplapra eső merőleges vetülete és egy függőleges él derékszögű háromszöget alkot.",
+   "A keresett szög melletti befogó (a vetület) az alapél: $6$ cm; a szemközti befogó a függőleges él: $6$ cm.",
+   "$\\operatorname{tg} \\alpha = \\dfrac{6}{6} = 1$.",
+   "$\\alpha = 45^\\circ$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A szög melletti befogó (a vetület) az alaplap átlója: $6\\sqrt{2}$ cm; a szemközti befogó a függőleges él: $6$ cm.",
+   "A szög melletti befogó (a vetület) a testátló: $6\\sqrt{3}$ cm; a szemközti befogó a függőleges él: $6$ cm.",
+   "A szög melletti befogó (a vetület) az él fele: $3$ cm; a szemközti befogó a függőleges él: $6$ cm."
+  ],
+  "correctOption": 0,
+  "explanation": "A testátló alaplapra eső vetülete az alaplap átlója, nem egy él. Így $\\operatorname{tg} \\alpha = \\dfrac{6}{6\\sqrt{2}} = \\dfrac{1}{\\sqrt{2}}$, és $\\alpha \\approx 35{,}26^\\circ$."
+ },
+ {
+  "id": "fx-egysegkor-1",
+  "subtopic": "e-egysegkor",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Koszinusz a szinuszból, tompaszögre",
+  "errorType": "Előjel a negyedben",
+  "problem": "Tudjuk, hogy $\\sin \\alpha = \\dfrac{3}{5}$ és $90^\\circ < \\alpha < 180^\\circ$. Mennyi $\\cos \\alpha$ és $\\operatorname{tg} \\alpha$?",
+  "steps": [
+   "$\\cos^2 \\alpha = 1 - \\sin^2 \\alpha = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$.",
+   "$\\cos \\alpha = \\dfrac{4}{5}$.",
+   "$\\operatorname{tg} \\alpha = \\dfrac{\\sin \\alpha}{\\cos \\alpha} = \\dfrac{3}{4}$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A második síknegyedben a koszinusz negatív, így $\\cos \\alpha = -\\dfrac{4}{5}$.",
+   "A második síknegyedben a koszinusz pozitív, így $\\cos \\alpha = \\dfrac{16}{25}$.",
+   "A második síknegyedben a koszinusz negatív, így $\\cos \\alpha = -\\dfrac{16}{25}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A négyzetgyökvonás két lehetséges előjelet ad; tompaszögnél az egységkörön a pont első koordinátája negatív, ezért $\\cos \\alpha = -\\dfrac{4}{5}$, és $\\operatorname{tg} \\alpha = -\\dfrac{3}{4}$."
+ },
+ {
+  "id": "fx-egysegkor-2",
+  "subtopic": "e-egysegkor",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Ívhossz radiánnal",
+  "errorType": "Fok–radián átváltás",
+  "problem": "Egy $12$ cm sugarú körben mekkora a $150^\\circ$-os középponti szöghöz tartozó ív hossza? Számoljon az $i = r \\cdot \\alpha$ képlettel!",
+  "steps": [
+   "Az $i = r \\cdot \\alpha$ képletben $\\alpha$-t radiánban kell megadni.",
+   "$\\alpha = 150 \\cdot \\dfrac{\\pi}{360} = \\dfrac{5\\pi}{12}$.",
+   "$i = 12 \\cdot \\dfrac{5\\pi}{12} = 5\\pi \\approx 15{,}71$ cm."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$\\alpha = 150 \\cdot \\dfrac{\\pi}{180} = \\dfrac{5\\pi}{6}$.",
+   "$\\alpha = 150 \\cdot \\dfrac{180}{\\pi}$.",
+   "$\\alpha = \\dfrac{150}{\\pi}$."
+  ],
+  "correctOption": 0,
+  "explanation": "$180^\\circ$ felel meg $\\pi$ radiánnak (a $360^\\circ$ pedig $2\\pi$-nek), ezért $150^\\circ = \\dfrac{5\\pi}{6}$. Így $i = 12 \\cdot \\dfrac{5\\pi}{6} = 10\\pi \\approx 31{,}42$ cm."
+ },
+ {
+  "id": "fx-szinusz-koszinusztetel-1",
+  "subtopic": "e-szinusz-koszinusztetel",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Harmadik oldal tompaszög mellett",
+  "errorType": "cos 120° előjele",
+  "problem": "Egy háromszög két oldala $a = 5$ cm és $b = 3$ cm, az általuk közbezárt szög $\\gamma = 120^\\circ$. Milyen hosszú a harmadik oldal?",
+  "steps": [
+   "Koszinusztétel: $c^2 = a^2 + b^2 - 2ab \\cos \\gamma$.",
+   "$c^2 = 25 + 9 - 2 \\cdot 5 \\cdot 3 \\cdot \\cos 120^\\circ$.",
+   "$\\cos 120^\\circ = \\dfrac{1}{2}$, így $c^2 = 34 - 15 = 19$.",
+   "$c = \\sqrt{19} \\approx 4{,}36$ cm."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$\\cos 120^\\circ = -\\dfrac{1}{2}$, így $c^2 = 34 + 15 = 49$.",
+   "$\\cos 120^\\circ = -\\dfrac{\\sqrt{3}}{2}$, így $c^2 = 34 + 15\\sqrt{3}$.",
+   "$\\cos 120^\\circ = \\dfrac{\\sqrt{3}}{2}$, így $c^2 = 34 - 15\\sqrt{3}$."
+  ],
+  "correctOption": 0,
+  "explanation": "Tompaszög koszinusza negatív: $\\cos 120^\\circ = -\\cos 60^\\circ = -\\dfrac{1}{2}$. Így $c^2 = 49$, $c = 7$ cm – a tompaszöggel szemben valóban a leghosszabb oldal van."
+ },
+ {
+  "id": "fx-szinusz-koszinusztetel-2",
+  "subtopic": "e-szinusz-koszinusztetel",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Szinusztétel két megoldással",
+  "errorType": "Elveszett tompaszög",
+  "problem": "Egy háromszögben $a = 5$ cm, $b = 8$ cm, és az $a$ oldallal szemközti szög $\\alpha = 30^\\circ$. Mekkorák a háromszög további szögei?",
+  "steps": [
+   "Szinusztétel: $\\dfrac{\\sin \\beta}{\\sin \\alpha} = \\dfrac{b}{a}$.",
+   "$\\sin \\beta = \\dfrac{8 \\cdot 0{,}5}{5} = 0{,}8$.",
+   "$\\beta \\approx 53{,}13^\\circ$, és más megoldás nincs.",
+   "$\\gamma = 180^\\circ - 30^\\circ - 53{,}13^\\circ = 96{,}87^\\circ$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$\\beta_1 \\approx 53{,}13^\\circ$ vagy $\\beta_2 \\approx 180^\\circ - 53{,}13^\\circ = 126{,}87^\\circ$; mindkettő lehetséges, mert $30^\\circ + 126{,}87^\\circ < 180^\\circ$.",
+   "$\\beta \\approx 126{,}87^\\circ$, és más megoldás nincs, mert a nagyobb oldallal szemben tompaszög van.",
+   "$\\beta_1 \\approx 53{,}13^\\circ$ vagy $\\beta_2 \\approx -53{,}13^\\circ$."
+  ],
+  "correctOption": 0,
+  "explanation": "$\\sin \\beta = 0{,}8$-nak $0^\\circ$ és $180^\\circ$ között két megoldása van, és mivel $a < b$, mindkettő háromszöget ad. Két háromszög létezik: $\\beta \\approx 53{,}13^\\circ$, $\\gamma \\approx 96{,}87^\\circ$, illetve $\\beta \\approx 126{,}87^\\circ$, $\\gamma \\approx 23{,}13^\\circ$."
+ },
+ {
+  "id": "fx-trig-fuggvenyek-egyenletek-1",
+  "subtopic": "e-trig-fuggvenyek-egyenletek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "cos x = −1/2 egy perióduson",
+  "errorType": "Rossz szimmetria",
+  "problem": "Oldja meg a $\\cos x = -\\dfrac{1}{2}$ egyenletet a $[0^\\circ; 360^\\circ]$ intervallumon!",
+  "steps": [
+   "Egy megoldás: $x_1 = 120^\\circ$, mert $\\cos 120^\\circ = -\\dfrac{1}{2}$.",
+   "A másik megoldás: $x_2 = 180^\\circ - 120^\\circ = 60^\\circ$.",
+   "A megoldások: $x = 60^\\circ$ és $x = 120^\\circ$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A másik megoldás: $x_2 = 360^\\circ - 120^\\circ = 240^\\circ$.",
+   "A másik megoldás: $x_2 = 180^\\circ + 120^\\circ = 300^\\circ$.",
+   "A másik megoldás: $x_2 = 90^\\circ + 120^\\circ = 210^\\circ$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az $x \\mapsto 180^\\circ - x$ szimmetria a szinuszra igaz; a koszinusz az $x$ tengelyre szimmetrikus, így $\\cos(360^\\circ - x) = \\cos x$. A megoldások $120^\\circ$ és $240^\\circ$ (a $\\cos 60^\\circ = \\dfrac{1}{2}$ nem is megoldás)."
+ },
+ {
+  "id": "fx-trig-fuggvenyek-egyenletek-2",
+  "subtopic": "e-trig-fuggvenyek-egyenletek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Osztás sin x-szel",
+  "errorType": "Gyökvesztés osztással",
+  "problem": "Oldja meg a $2\\sin^2 x = \\sqrt{3} \\sin x$ egyenletet a $[0; 2\\pi[$ intervallumon!",
+  "steps": [
+   "Mindkét oldalt elosztjuk $\\sin x$-szel: $2\\sin x = \\sqrt{3}$.",
+   "$\\sin x = \\dfrac{\\sqrt{3}}{2}$.",
+   "A megoldások: $x = \\dfrac{\\pi}{3}$ és $x = \\dfrac{2\\pi}{3}$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "Nullára rendezünk és kiemelünk: $\\sin x \\,(2\\sin x - \\sqrt{3}) = 0$, így $\\sin x = 0$ vagy $\\sin x = \\dfrac{\\sqrt{3}}{2}$.",
+   "Elosztjuk $\\sin x$-szel, kikötve, hogy $\\sin x \\ne 0$: $2\\sin x = \\sqrt{3}$.",
+   "Négyzetre emelünk: $4\\sin^4 x = 3\\sin^2 x$, majd osztunk $\\sin^2 x$-szel: $\\sin^2 x = \\dfrac{3}{4}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $\\sin x$-szel való osztás elveszíti a $\\sin x = 0$ esetet. Kiemeléssel négy megoldást kapunk: $x = 0$, $\\dfrac{\\pi}{3}$, $\\dfrac{2\\pi}{3}$, $\\pi$."
+ },
+ {
+  "id": "fx-addicios-tetelek-1",
+  "subtopic": "e-addicios-tetelek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "sin 75° pontos értéke",
+  "errorType": "Szögfüggvény additívnak véve",
+  "problem": "Határozza meg $\\sin 75^\\circ$ pontos értékét!",
+  "steps": [
+   "$75^\\circ = 45^\\circ + 30^\\circ$.",
+   "$\\sin 75^\\circ = \\sin 45^\\circ + \\sin 30^\\circ$.",
+   "$\\sin 75^\\circ = \\dfrac{\\sqrt{2}}{2} + \\dfrac{1}{2} = \\dfrac{\\sqrt{2} + 1}{2} \\approx 1{,}21$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$\\sin 75^\\circ = \\sin 45^\\circ \\cos 30^\\circ + \\cos 45^\\circ \\sin 30^\\circ$.",
+   "$\\sin 75^\\circ = \\sin 45^\\circ \\cos 30^\\circ - \\cos 45^\\circ \\sin 30^\\circ$.",
+   "$\\sin 75^\\circ = \\cos 45^\\circ \\cos 30^\\circ - \\sin 45^\\circ \\sin 30^\\circ$."
+  ],
+  "correctOption": 0,
+  "explanation": "A szinusz nem additív: $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$ (az $1{,}21 > 1$ eredmény is jelzi a hibát). Helyesen $\\sin 75^\\circ = \\dfrac{\\sqrt{6} + \\sqrt{2}}{4} \\approx 0{,}966$."
+ },
+ {
+  "id": "fx-addicios-tetelek-2",
+  "subtopic": "e-addicios-tetelek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "tg 2α a tg α-ból",
+  "errorType": "Képletek összekeverése",
+  "problem": "Tudjuk, hogy $\\alpha$ hegyesszög és $\\operatorname{tg} \\alpha = 2$. Mennyi $\\operatorname{tg} 2\\alpha$, és hegyes- vagy tompaszög-e $2\\alpha$?",
+  "steps": [
+   "A kétszeres szög tangense: $\\operatorname{tg} 2\\alpha = \\dfrac{2\\operatorname{tg}\\alpha}{1 + \\operatorname{tg}^2\\alpha}$.",
+   "$\\operatorname{tg} 2\\alpha = \\dfrac{2 \\cdot 2}{1 + 4} = \\dfrac{4}{5}$.",
+   "Mivel $\\operatorname{tg} 2\\alpha > 0$ és $0^\\circ < 2\\alpha < 180^\\circ$, a $2\\alpha$ hegyesszög."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$\\operatorname{tg} 2\\alpha = \\dfrac{2\\operatorname{tg}\\alpha}{1 - \\operatorname{tg}^2\\alpha}$.",
+   "$\\operatorname{tg} 2\\alpha = 2\\operatorname{tg}\\alpha$.",
+   "$\\operatorname{tg} 2\\alpha = \\dfrac{\\operatorname{tg}\\alpha}{1 - \\operatorname{tg}^2\\alpha}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $\\dfrac{2\\operatorname{tg}\\alpha}{1 + \\operatorname{tg}^2\\alpha}$ kifejezés $\\sin 2\\alpha$-val egyenlő, nem a tangenssel. Helyesen $\\operatorname{tg} 2\\alpha = \\dfrac{4}{1 - 4} = -\\dfrac{4}{3}$, ezért $2\\alpha$ tompaszög ($2\\alpha \\approx 126{,}87^\\circ$)."
+ },
+ {
+  "id": "fx-vektorok-1",
+  "subtopic": "e-vektorok",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Két vektor hajlásszöge",
+  "errorType": "Hossz előjelhibával",
+  "problem": "Mekkora szöget zár be az $\\mathbf{a}(2; 1)$ és a $\\mathbf{b}(3; -1)$ vektor?",
+  "steps": [
+   "A skaláris szorzat: $\\mathbf{a} \\cdot \\mathbf{b} = 2 \\cdot 3 + 1 \\cdot (-1) = 5$.",
+   "$|\\mathbf{a}| = \\sqrt{2^2 + 1^2} = \\sqrt{5}$.",
+   "$|\\mathbf{b}| = \\sqrt{3^2 - 1^2} = \\sqrt{8}$.",
+   "$\\cos \\varphi = \\dfrac{5}{\\sqrt{5} \\cdot \\sqrt{8}} = \\dfrac{5}{\\sqrt{40}} \\approx 0{,}791$.",
+   "$\\varphi \\approx 37{,}76^\\circ$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$|\\mathbf{b}| = \\sqrt{3^2 + (-1)^2} = \\sqrt{10}$.",
+   "$|\\mathbf{b}| = 3 + (-1) = 2$.",
+   "$|\\mathbf{b}| = \\sqrt{3 - 1} = \\sqrt{2}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A negatív koordináta négyzete pozitív: $(-1)^2 = 1$, ezért $|\\mathbf{b}| = \\sqrt{10}$. Így $\\cos\\varphi = \\dfrac{5}{\\sqrt{50}} = \\dfrac{\\sqrt{2}}{2}$, és $\\varphi = 45^\\circ$."
+ },
+ {
+  "id": "fx-vektorok-2",
+  "subtopic": "e-vektorok",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Vektor felbontása két vektorra",
+  "errorType": "Koordináták keverése",
+  "problem": "Bontsa fel a $\\mathbf{c}(7; 0)$ vektort az $\\mathbf{a}(1; 2)$ és a $\\mathbf{b}(3; -1)$ vektorral párhuzamos összetevőkre, azaz keresse meg azt az $x$ és $y$ valós számot, amelyre $\\mathbf{c} = x\\mathbf{a} + y\\mathbf{b}$!",
+  "steps": [
+   "$\\mathbf{c} = x\\mathbf{a} + y\\mathbf{b}$ koordinátánként írandó fel.",
+   "Első koordináták: $x \\cdot 1 + y \\cdot 2 = 7$; második koordináták: $x \\cdot 3 + y \\cdot (-1) = 0$.",
+   "A második egyenletből $y = 3x$.",
+   "Behelyettesítve: $x + 6x = 7$, így $x = 1$ és $y = 3$, tehát $\\mathbf{c} = \\mathbf{a} + 3\\mathbf{b}$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Első koordináták: $x \\cdot 1 + y \\cdot 3 = 7$; második koordináták: $x \\cdot 2 + y \\cdot (-1) = 0$.",
+   "Első koordináták: $x \\cdot 1 + y \\cdot 2 = 0$; második koordináták: $x \\cdot 3 + y \\cdot (-1) = 7$.",
+   "Első koordináták: $x \\cdot 1 \\cdot 3 = 7$; második koordináták: $y \\cdot 2 \\cdot (-1) = 0$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az első egyenletbe mindkét vektor első koordinátája kerül ($1$ és $3$), a másodikba a második koordinátájuk ($2$ és $-1$). Így $y = 2x$, $7x = 7$, $x = 1$, $y = 2$, és valóban $\\mathbf{a} + 2\\mathbf{b} = (7; 0)$ (míg $\\mathbf{a} + 3\\mathbf{b} = (10; -1)$)."
+ },
+ {
+  "id": "fx-pontok-tavolsag-1",
+  "subtopic": "e-pontok-tavolsag",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Szakasz fölé írt kör",
+  "errorType": "Felezőpont különbséggel",
+  "problem": "Az $A(-2; 3)$ és $B(6; -5)$ pontok által meghatározott $AB$ szakasz a kör egyik átmérője. Mi a kör középpontja és sugara?",
+  "steps": [
+   "A középpont az $AB$ szakasz felezőpontja: $F\\left(\\dfrac{6 - (-2)}{2}; \\dfrac{-5 - 3}{2}\\right) = F(4; -4)$.",
+   "$AB = \\sqrt{(6 + 2)^2 + (-5 - 3)^2} = \\sqrt{128} = 8\\sqrt{2}$.",
+   "A sugár $r = \\dfrac{AB}{2} = 4\\sqrt{2}$, a középpont $(4; -4)$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$F\\left(\\dfrac{-2 + 6}{2}; \\dfrac{3 + (-5)}{2}\\right) = F(2; -1)$.",
+   "$F\\left(\\dfrac{-2 + 6}{3}; \\dfrac{3 + (-5)}{3}\\right) = F\\left(\\dfrac{4}{3}; -\\dfrac{2}{3}\\right)$.",
+   "$F\\left(\\dfrac{-2 - 6}{2}; \\dfrac{3 + 5}{2}\\right) = F(-4; 4)$."
+  ],
+  "correctOption": 0,
+  "explanation": "A felezőpont koordinátái a végpontok koordinátáinak számtani közepei (összeg, nem különbség, osztva 2-vel). A kör középpontja $F(2; -1)$, sugara $4\\sqrt{2}$."
+ },
+ {
+  "id": "fx-pontok-tavolsag-2",
+  "subtopic": "e-pontok-tavolsag",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Pont és egyenes távolsága",
+  "errorType": "Nullára rendezés hiánya",
+  "problem": "Mekkora a $P(5; 1)$ pont távolsága a $3x + 4y = 4$ egyenletű egyenestől?",
+  "steps": [
+   "A távolság képlete $Ax + By + C = 0$ alakú egyenesre: $d = \\dfrac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$.",
+   "Az egyenletből $A = 3$, $B = 4$, $C = 4$.",
+   "$d = \\dfrac{|15 + 4 + 4|}{\\sqrt{9 + 16}} = \\dfrac{23}{5} = 4{,}6$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Nullára rendezve $3x + 4y - 4 = 0$, így $A = 3$, $B = 4$, $C = -4$.",
+   "Nullára rendezve $3x + 4y - 4 = 0$, így $A = 4$, $B = 3$, $C = -4$.",
+   "Az egyenletből $A = 3$, $B = 4$, $C = 0$."
+  ],
+  "correctOption": 0,
+  "explanation": "A képlet a nullára rendezett alakra vonatkozik, ezért $C = -4$. Így $d = \\dfrac{|15 + 4 - 4|}{5} = 3$."
+ },
+ {
+  "id": "fx-egyenes-egyenlete-1",
+  "subtopic": "e-egyenes-egyenlete",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Merőleges egyenes egy ponton át",
+  "errorType": "Merőleges meredekség",
+  "problem": "Írja fel annak az egyenesnek az egyenletét, amely átmegy a $P(4; 3)$ ponton és merőleges az $y = 2x + 1$ egyenesre!",
+  "steps": [
+   "Az adott egyenes meredeksége $m = 2$.",
+   "A merőleges egyenes meredeksége $-2$.",
+   "$y - 3 = -2(x - 4)$.",
+   "$y = -2x + 11$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A merőleges egyenes meredeksége $-\\dfrac{1}{2}$.",
+   "A merőleges egyenes meredeksége $\\dfrac{1}{2}$.",
+   "A merőleges egyenes meredeksége $2$."
+  ],
+  "correctOption": 0,
+  "explanation": "Merőleges egyenesek meredekségének szorzata $-1$, ezért a merőleges meredeksége $-\\dfrac{1}{2}$ (nem csak az előjel vált). Így $y - 3 = -\\dfrac{1}{2}(x - 4)$, azaz $y = -\\dfrac{1}{2}x + 5$."
+ },
+ {
+  "id": "fx-egyenes-egyenlete-2",
+  "subtopic": "e-egyenes-egyenlete",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Egyenes két ponton át",
+  "errorType": "Meredekség fordítva",
+  "problem": "Írja fel az $A(-1; 4)$ és $B(3; -4)$ pontokon átmenő egyenes egyenletét $y = mx + b$ alakban!",
+  "steps": [
+   "A meredekség: $m = \\dfrac{x_B - x_A}{y_B - y_A} = \\dfrac{4}{-8} = -\\dfrac{1}{2}$.",
+   "Az $A$ ponton át: $y - 4 = -\\dfrac{1}{2}(x + 1)$.",
+   "$y = -\\dfrac{1}{2}x + \\dfrac{7}{2}$."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "$m = \\dfrac{y_B - y_A}{x_B - x_A} = \\dfrac{-8}{4} = -2$.",
+   "$m = \\dfrac{y_B + y_A}{x_B + x_A} = \\dfrac{0}{2} = 0$.",
+   "$m = \\dfrac{y_B - y_A}{x_A - x_B} = \\dfrac{-8}{-4} = 2$."
+  ],
+  "correctOption": 0,
+  "explanation": "A meredekség az $y$-változás osztva az $x$-változással. Helyesen $m = -2$, és $y - 4 = -2(x + 1)$, azaz $y = -2x + 2$. (Ellenőrzés: a hibás egyenesre $B$ nem illeszkedik, hiszen $x = 3$-nál $y = 2$ adódik.)"
+ },
+ {
+  "id": "fx-kor-egyenlete-1",
+  "subtopic": "e-kor-egyenlete",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Középpont és sugár leolvasása",
+  "errorType": "Középpont előjele",
+  "problem": "Határozza meg az $x^2 + y^2 - 6x + 4y - 12 = 0$ egyenletű kör középpontját és sugarát!",
+  "steps": [
+   "Teljes négyzetté alakítás: $(x - 3)^2 - 9 + (y + 2)^2 - 4 - 12 = 0$.",
+   "$(x - 3)^2 + (y + 2)^2 = 25$.",
+   "A középpont $K(-3; 2)$.",
+   "A sugár $r = \\sqrt{25} = 5$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A középpont $K(3; -2)$.",
+   "A középpont $K(3; 2)$.",
+   "A középpont $K(6; -4)$."
+  ],
+  "correctOption": 0,
+  "explanation": "Az $(x - u)^2 + (y - v)^2 = r^2$ alakból a középpont $K(u; v)$: az $(x - 3)$-ból $u = 3$, az $(y + 2) = (y - (-2))$-ből $v = -2$. A kör középpontja $K(3; -2)$, sugara $5$."
+ },
+ {
+  "id": "fx-kor-egyenlete-2",
+  "subtopic": "e-kor-egyenlete",
+  "levels": [
+   "emelt"
+  ],
+  "title": "A kör érintője adott pontban",
+  "errorType": "Sugár nem normálvektor",
+  "problem": "Írja fel az $(x - 1)^2 + (y - 2)^2 = 25$ egyenletű kör $P(4; 6)$ pontjában húzott érintőjének egyenletét!",
+  "steps": [
+   "$P$ a körön van, mert $(4 - 1)^2 + (6 - 2)^2 = 9 + 16 = 25$.",
+   "A középpont $K(1; 2)$, így $\\overrightarrow{KP} = (3; 4)$.",
+   "Az érintő irányvektora $\\overrightarrow{KP} = (3; 4)$, így normálvektora $\\mathbf{n}(4; -3)$.",
+   "Az érintő: $4x - 3y = 4 \\cdot 4 - 3 \\cdot 6$, azaz $4x - 3y = -2$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "Az érintő merőleges az érintési pontba húzott sugárra, ezért normálvektora $\\overrightarrow{KP} = (3; 4)$.",
+   "Az érintő párhuzamos a $KP$ sugárral, ezért normálvektora $(-4; 3)$.",
+   "Az érintő normálvektora a $P$ pont helyvektora, $(4; 6)$."
+  ],
+  "correctOption": 0,
+  "explanation": "A kör érintője merőleges az érintési pontba húzott sugárra, így a $\\overrightarrow{KP}$ vektor az érintő normálvektora. Az érintő: $3x + 4y = 3 \\cdot 4 + 4 \\cdot 6$, azaz $3x + 4y = 36$."
+ },
+ {
+  "id": "fx-parabola-1",
+  "subtopic": "e-parabola",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Fókusz és vezéregyenes",
+  "errorType": "Paraméter felezése",
+  "problem": "Adja meg az $y = \\dfrac{1}{8}x^2$ egyenletű parabola fókuszpontját és vezéregyenesét!",
+  "steps": [
+   "Átrendezve: $x^2 = 8y$.",
+   "Az $x^2 = 2py$ alakkal összevetve $2p = 8$, azaz $p = 4$.",
+   "A fókuszpont $F(0; p) = F(0; 4)$.",
+   "A vezéregyenes $y = -4$."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "A fókuszpont $F\\left(0; \\dfrac{p}{2}\\right) = F(0; 2)$.",
+   "A fókuszpont $F(0; 2p) = F(0; 8)$.",
+   "A fókuszpont $F\\left(0; \\dfrac{1}{8}\\right)$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $p$ paraméter a fókusz és a vezéregyenes távolsága, a tengelypont ezek között félúton van. Ezért $F(0; 2)$ és a vezéregyenes $y = -2$ (ellenőrzés: $x^2 = 4 \\cdot 2 \\cdot y = 8y$)."
+ },
+ {
+  "id": "fx-parabola-2",
+  "subtopic": "e-parabola",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Parabola és egyenes közös pontjai",
+  "errorType": "Átrendezési előjelhiba",
+  "problem": "Hány közös pontja van az $y = x^2 - 4x + 5$ parabolának és az $y = 2x - 4$ egyenesnek?",
+  "steps": [
+   "A közös pontokra $x^2 - 4x + 5 = 2x - 4$.",
+   "Nullára rendezve: $x^2 - 6x + 1 = 0$.",
+   "A diszkrimináns $D = 36 - 4 = 32 > 0$.",
+   "Két közös pont van, az egyenes szelő."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Nullára rendezve: $x^2 - 6x + 9 = 0$.",
+   "Nullára rendezve: $x^2 - 2x + 1 = 0$.",
+   "Nullára rendezve: $x^2 - 6x - 9 = 0$."
+  ],
+  "correctOption": 0,
+  "explanation": "A $-4$ átvitelekor $+4$ lesz: $5 + 4 = 9$. Így $x^2 - 6x + 9 = (x - 3)^2 = 0$, $D = 0$: egy közös pont van, $(3; 2)$, az egyenes érinti a parabolát."
+ },
+ {
+  "id": "fx-terelemek-1",
+  "subtopic": "e-terelemek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Téglatest testátlója",
+  "errorType": "Négyzetre emelés elmarad",
+  "problem": "Egy téglatest élei $3$ cm, $4$ cm és $12$ cm. Milyen hosszú a testátlója?",
+  "steps": [
+   "Az alaplap átlója: $e = \\sqrt{3^2 + 4^2} = 5$ cm.",
+   "A testátló, az alaplap átlója és a $12$ cm-es él derékszögű háromszöget alkot.",
+   "$d = \\sqrt{e + 12^2} = \\sqrt{5 + 144} = \\sqrt{149}$.",
+   "$d \\approx 12{,}21$ cm."
+  ],
+  "wrongStep": 2,
+  "options": [
+   "$d = \\sqrt{e^2 + 12^2} = \\sqrt{25 + 144} = 13$.",
+   "$d = e + 12 = 17$.",
+   "$d = \\sqrt{12^2 - e^2} = \\sqrt{119}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A Pitagorasz-tételben a lapátló négyzete szerepel, nem maga a lapátló. Helyesen $d = \\sqrt{3^2 + 4^2 + 12^2} = \\sqrt{169} = 13$ cm."
+ },
+ {
+  "id": "fx-terelemek-2",
+  "subtopic": "e-terelemek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Két sík hajlásszöge a kockában",
+  "errorType": "Nem merőleges szárak",
+  "problem": "Az $ABCDEFGH$ kocka élei $4$ cm hosszúak; alaplapja az $ABCD$ négyzet, és az $E$, $F$, $G$, $H$ csúcs rendre az $A$, $B$, $C$, $D$ csúcs fölött van. Mekkora szöget zár be a $BDE$ sík az $ABCD$ alaplap síkjával?",
+  "steps": [
+   "A két sík metszésvonala a $BD$ egyenes.",
+   "A hajlásszöget az $EBA$ szög adja, mert $EB$ a $BDE$ síkban, $AB$ pedig az alaplapban fekszik, és mindkettő átmegy a metszésvonal $B$ pontján.",
+   "Az $EBA$ derékszögű háromszögben $\\operatorname{tg} \\varphi = \\dfrac{AE}{AB} = \\dfrac{4}{4} = 1$.",
+   "$\\varphi = 45^\\circ$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Legyen $O$ a $BD$ felezőpontja; $AO \\perp BD$ és $EO \\perp BD$, ezért a hajlásszöget az $EOA$ szög adja.",
+   "A hajlásszöget az $EDA$ szög adja, mert $ED$ a $BDE$ síkban, $DA$ pedig az alaplapban fekszik.",
+   "A hajlásszöget az $EBD$ szög adja, mert mindkét szára a $BDE$ síkban van."
+  ],
+  "correctOption": 0,
+  "explanation": "Két sík hajlásszögéhez a metszésvonalra mindkét síkban merőleges félegyeneseket kell venni; $AB$ és $EB$ nem merőleges $BD$-re. Az $EOA$ háromszögben $AO = 2\\sqrt{2}$ cm, $\\operatorname{tg}\\varphi = \\dfrac{4}{2\\sqrt{2}} = \\sqrt{2}$, így $\\varphi \\approx 54{,}74^\\circ$."
+ },
+ {
+  "id": "fx-hasab-henger-1",
+  "subtopic": "e-hasab-henger",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Henger felszíne",
+  "errorType": "Átmérő sugár helyett",
+  "problem": "Egy henger alakú doboz alapkörének átmérője $6$ cm, magassága $10$ cm. Mekkora a felszíne?",
+  "steps": [
+   "Az alapkör sugara $r = 6$ cm.",
+   "A két alaplap területe: $2r^2\\pi = 72\\pi$.",
+   "A palást területe: $2r\\pi \\cdot m = 2 \\cdot 6 \\cdot \\pi \\cdot 10 = 120\\pi$.",
+   "A felszín: $A = 72\\pi + 120\\pi = 192\\pi \\approx 603{,}19$ cm²."
+  ],
+  "wrongStep": 0,
+  "options": [
+   "Az alapkör sugara az átmérő fele: $r = 3$ cm.",
+   "Az alapkör sugara az átmérő kétszerese: $r = 12$ cm.",
+   "Az alapkör sugara $r = \\dfrac{6}{\\pi}$ cm."
+  ],
+  "correctOption": 0,
+  "explanation": "A képletekben a sugár szerepel, ami az átmérő fele: $r = 3$ cm. Így $A = 2 \\cdot 9\\pi + 2 \\cdot 3\\pi \\cdot 10 = 18\\pi + 60\\pi = 78\\pi \\approx 245{,}04$ cm²."
+ },
+ {
+  "id": "fx-hasab-henger-2",
+  "subtopic": "e-hasab-henger",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Hány liter fér az akváriumba?",
+  "errorType": "Mértékegység-váltás",
+  "problem": "Egy téglatest alakú akvárium belső méretei $80$ cm, $40$ cm és $50$ cm. Hány liter víz kell ahhoz, hogy a $90\\%$-áig megtöltsük?",
+  "steps": [
+   "A térfogat: $V = 80 \\cdot 40 \\cdot 50 = 160\\,000$ cm³.",
+   "$1$ liter $= 100$ cm³, ezért $V = 1600$ liter.",
+   "A $90\\%$-a: $0{,}9 \\cdot 1600 = 1440$ liter."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "$1$ liter $= 1$ dm³ $= 1000$ cm³, ezért $V = 160$ liter.",
+   "$1$ liter $= 10$ cm³, ezért $V = 16\\,000$ liter.",
+   "$1$ liter $= 1\\,000\\,000$ cm³, ezért $V = 0{,}16$ liter."
+  ],
+  "correctOption": 0,
+  "explanation": "$1$ liter $1$ dm³, és $1$ dm³ $= 10 \\cdot 10 \\cdot 10 = 1000$ cm³ (a térfogatnál a váltószám a hosszúság váltószámának köbe). Így $V = 160$ liter, ennek $90\\%$-a $144$ liter."
+ },
+ {
+  "id": "fx-gula-kup-1",
+  "subtopic": "e-gula-kup",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Kúppalást kiterítése",
+  "errorType": "Magasság az alkotó helyett",
+  "problem": "Egy egyenes körkúp alapkörének sugara $6$ cm, magassága $8$ cm. Mekkora a kiterített palást (körcikk) középponti szöge?",
+  "steps": [
+   "Az alkotó: $a = \\sqrt{6^2 + 8^2} = 10$ cm.",
+   "A kiterített palást olyan körcikk, amelynek sugara a kúp magassága, $8$ cm.",
+   "A körcikk ívének hossza az alapkör kerülete: $2 \\cdot 6 \\cdot \\pi = 12\\pi$.",
+   "A középponti szög: $\\alpha = 360^\\circ \\cdot \\dfrac{12\\pi}{2 \\cdot 8 \\cdot \\pi} = 270^\\circ$."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A kiterített palást olyan körcikk, amelynek sugara a kúp alkotója, $10$ cm.",
+   "A kiterített palást olyan körcikk, amelynek sugara az alapkör sugara, $6$ cm.",
+   "A kiterített palást olyan körcikk, amelynek sugara az alapkör átmérője, $12$ cm."
+  ],
+  "correctOption": 0,
+  "explanation": "Kiterítéskor a palást minden pontja a csúcstól alkotónyi távolságra kerül, így a körcikk sugara az alkotó. Helyesen $\\alpha = 360^\\circ \\cdot \\dfrac{12\\pi}{20\\pi} = 216^\\circ$."
+ },
+ {
+  "id": "fx-gula-kup-2",
+  "subtopic": "e-gula-kup",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Csonka gúla térfogata",
+  "errorType": "Alaplapok átlagolása",
+  "problem": "Egy négyzet alapú egyenes csonka gúla alaplapjának éle $6$ cm, fedőlapjának éle $3$ cm, magassága $4$ cm. Mekkora a térfogata?",
+  "steps": [
+   "Az alaplap területe $T = 36$ cm², a fedőlapé $t = 9$ cm².",
+   "A térfogat: $V = m \\cdot \\dfrac{T + t}{2}$.",
+   "$V = 4 \\cdot \\dfrac{36 + 9}{2} = 90$ cm³."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A térfogat: $V = \\dfrac{m}{3}\\left(T + \\sqrt{Tt} + t\\right)$.",
+   "A térfogat: $V = \\dfrac{m}{3}(T + t)$.",
+   "A térfogat: $V = m \\cdot \\sqrt{Tt}$."
+  ],
+  "correctOption": 0,
+  "explanation": "A csonka gúla nem hasáb, térfogata nem az alaplapok átlagával számolható: $V = \\dfrac{m}{3}(T + \\sqrt{Tt} + t) = \\dfrac{4}{3}(36 + 18 + 9) = 84$ cm³."
+ },
+ {
+  "id": "fx-gomb-osszetett-testek-1",
+  "subtopic": "e-gomb-osszetett-testek",
+  "levels": [
+   "kozep",
+   "emelt"
+  ],
+  "title": "Gömb térfogata a felszínből",
+  "errorType": "Együttható elhagyva",
+  "problem": "Egy gömb felszíne $144\\pi$ cm². Mekkora a térfogata?",
+  "steps": [
+   "A felszín: $A = 4r^2\\pi = 144\\pi$.",
+   "Ebből $r^2 = 144$, tehát $r = 12$ cm.",
+   "A térfogat: $V = \\dfrac{4r^3\\pi}{3} = \\dfrac{4 \\cdot 1728\\pi}{3} = 2304\\pi$ cm³."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "Ebből $r^2 = \\dfrac{144}{4} = 36$, tehát $r = 6$ cm.",
+   "Ebből $r^2 = 144 \\cdot 4 = 576$, tehát $r = 24$ cm.",
+   "Ebből $r = \\dfrac{144}{4} = 36$ cm."
+  ],
+  "correctOption": 0,
+  "explanation": "A $4r^2\\pi = 144\\pi$ egyenletet $4\\pi$-vel kell osztani, így $r^2 = 36$, $r = 6$ cm. A térfogat $V = \\dfrac{4 \\cdot 216\\pi}{3} = 288\\pi \\approx 904{,}78$ cm³."
+ },
+ {
+  "id": "fx-gomb-osszetett-testek-2",
+  "subtopic": "e-gomb-osszetett-testek",
+  "levels": [
+   "emelt"
+  ],
+  "title": "Kocka köré írt gömb",
+  "errorType": "Lapátló a testátló helyett",
+  "problem": "Egy kocka éle $6$ cm. Mekkora a kocka köré írt gömb térfogata?",
+  "steps": [
+   "A köré írt gömb középpontja a kocka középpontja, és a gömb átmegy a kocka mind a nyolc csúcsán.",
+   "A gömb sugara a lapátló fele: $R = \\dfrac{6\\sqrt{2}}{2} = 3\\sqrt{2}$ cm.",
+   "$V = \\dfrac{4}{3}R^3\\pi = \\dfrac{4}{3} \\cdot 54\\sqrt{2}\\,\\pi = 72\\sqrt{2}\\,\\pi \\approx 319{,}9$ cm³."
+  ],
+  "wrongStep": 1,
+  "options": [
+   "A gömb sugara a testátló fele: $R = \\dfrac{6\\sqrt{3}}{2} = 3\\sqrt{3}$ cm.",
+   "A gömb sugara az él fele: $R = 3$ cm.",
+   "A gömb sugara a testátló: $R = 6\\sqrt{3}$ cm."
+  ],
+  "correctOption": 0,
+  "explanation": "A középpont a szemközti csúcsokat összekötő testátló felezőpontja, ezért $R = 3\\sqrt{3}$ cm (a lapátló fele az élekhez simuló gömb sugara lenne). $V = \\dfrac{4}{3} \\cdot 81\\sqrt{3}\\,\\pi = 108\\sqrt{3}\\,\\pi \\approx 587{,}7$ cm³."
+ }
+]

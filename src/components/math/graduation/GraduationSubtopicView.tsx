@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, ListChecks, PenLine } from 'lucide-react';
+import { BookOpen, ListChecks, PenLine, SearchCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { AdmissionLessonRenderer } from '../admission/lesson/AdmissionLessonRenderer';
@@ -9,6 +9,8 @@ import { GRAD_LEVEL_LABEL, type GradLevel, type GraduationSubtopic } from './typ
 import { gradQuizKey, useGraduationProgress } from './progress/graduationProgress';
 import { GradeLinks } from './GradeLinks';
 import { ExamOccurrences } from './taskMap/ExamOccurrences';
+import { logAnswers } from './errorLog/errorLog';
+import { fixItCount } from './fixit/GradFixIt';
 
 export type SubtopicTab = 'lesson' | 'examples' | 'quiz';
 
@@ -18,11 +20,14 @@ export function GraduationSubtopicView({
   number,
   level,
   initialTab = 'lesson',
+  onOpenFixIt,
 }: {
   subtopic: GraduationSubtopic;
   number: string;
   level: GradLevel;
   initialTab?: SubtopicTab;
+  /** a „Javítsd ki!” megnyitása erre az altémára szűrve */
+  onOpenFixIt?: () => void;
 }) {
   const [tab, setTab] = useState<SubtopicTab>(initialTab);
   const { quizzes, record, signedIn } = useGraduationProgress();
@@ -73,12 +78,26 @@ export function GraduationSubtopicView({
           </>
         )}
         {tab === 'examples' && subtopic.workedExamples && (
-          <AdmissionLessonRenderer
-            key={`${subtopic.id}-${level}-examples`}
-            blocks={subtopic.workedExamples}
-            examType={level}
-            onOpenTheory={() => setTab('lesson')}
-          />
+          <>
+            <AdmissionLessonRenderer
+              key={`${subtopic.id}-${level}-examples`}
+              blocks={subtopic.workedExamples}
+              examType={level}
+              onOpenTheory={() => setTab('lesson')}
+            />
+            {onOpenFixIt && fixItCount(subtopic.id, level) > 0 && (
+              <button
+                onClick={onOpenFixIt}
+                className="mt-8 w-full flex items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50 hover:bg-sky-100 p-4 text-left transition-colors"
+              >
+                <SearchCheck className="w-6 h-6 text-sky-600 shrink-0" />
+                <span className="flex-1">
+                  <span className="block font-black text-slate-800">Javítsd ki! – {fixItCount(subtopic.id, level)} hibakereső feladat</span>
+                  <span className="block text-sm text-slate-600">Egy diák megoldásában egy lépés hibás. Megtalálod?</span>
+                </span>
+              </button>
+            )}
+          </>
         )}
         {tab === 'quiz' && quiz && (
           <PracticeQuiz
@@ -95,6 +114,11 @@ export function GraduationSubtopicView({
             onOpenTheory={() => setTab('lesson')}
             onComplete={({ level: diff, score, total, percentage, missed }) => {
               const { gain, improved } = record(subtopic.id, level, diff, score, total, missed);
+              const asked = quiz[(['easy', 'medium', 'hard'] as const)[diff - 1]];
+              logAnswers(
+                level,
+                asked.map((q) => ({ id: `quiz:${subtopic.id}:${q.id}`, subtopic: subtopic.id, correct: !missed.includes(q.id) })),
+              );
               const extra = [improved && 'új legjobb eredmény', gain > 0 && `+${gain} XP`].filter(Boolean).join(' • ');
               toast.success(`${diff}. szint kész: ${percentage}%${extra ? ` • ${extra}` : ''}`, {
                 description: signedIn ? 'Elmentve a profilodba.' : 'Ezen az eszközön elmentve. Jelentkezz be, hogy a profilodba is bekerüljön.',

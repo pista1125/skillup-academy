@@ -6,6 +6,7 @@ import type { PracticeQuestion } from '../../admission/types';
 import { findSubtopic, graduationTopics, subtopicNumber, visibleSubtopics } from '../registry';
 import type { GradLevel } from '../types';
 import { pdfUrl } from '../archive/ohExams';
+import { logAnswers } from '../errorLog/errorLog';
 import { OH_QUICK, examShortTitle, parseExamKey, taskRef, type OhQuickItem } from '../taskMap/ohTaskMap';
 
 /**
@@ -104,6 +105,21 @@ function buildPools(level: GradLevel) {
   return { oh, quiz };
 }
 
+/** Egy kérdés visszakeresése az azonosítójából (hibanapló): „oh:…” vagy „quiz:{altéma}:{kérdés}”. */
+export function resolveQuickItem(id: string, level: GradLevel): QuickItem | null {
+  if (id.startsWith('oh:')) {
+    const item = OH_QUICK.find((q) => `oh:${q.id}` === id);
+    return item ? { kind: 'oh', id, subtopic: item.subtopic, seconds: Math.max(60, item.points * 75), item } : null;
+  }
+  if (id.startsWith('quiz:')) {
+    const [, subId, qId] = id.split(':');
+    const set = findSubtopic(subId)?.subtopic.practiceQuiz?.[level];
+    const q = set && [...set.easy, ...set.medium, ...set.hard].find((x) => x.id === qId);
+    return q ? { kind: 'mc', id, subtopic: subId, seconds: 60, q, order: shuffle(q.options.map((_, i) => i)) } : null;
+  }
+  return null;
+}
+
 function SubtopicLabel({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
   const f = findSubtopic(id);
   if (!f) return null;
@@ -118,10 +134,15 @@ export function QuickTest({
   level,
   onOpenSubtopic,
   onFinish,
+  fixedItems,
+  onClose,
 }: {
   level: GradLevel;
   onOpenSubtopic: (subtopicId: string) => void;
   onFinish?: (r: QuickTestResult, items: QuickItem[], answers: Answer[]) => void;
+  /** Rögzített kérdéssor (pl. „Hibáim gyakorlása”): beállítás nélkül indul, és nem kerül az előzmények közé. */
+  fixedItems?: QuickItem[];
+  onClose?: () => void;
 }) {
   const pools = useMemo(() => buildPools(level), [level]);
   const defaultSource: Source = pools.oh.length >= 10 ? 'oh' : 'quiz';
@@ -135,6 +156,19 @@ export function QuickTest({
   const [history, setHistory] = useState<QuickTestResult[]>(readHistory);
 
   const pool = source === 'oh' ? pools.oh : source === 'quiz' ? pools.quiz : [...pools.oh, ...pools.quiz];
+
+  const run = (picked: QuickItem[]) => {
+    setItems(picked);
+    setAnswers(picked.map(() => null));
+    setIdx(0);
+    setLeft(picked.reduce((s, it) => s + it.seconds, 0));
+    setPhase('run');
+  };
+
+  // rögzített kérdéssor: azonnal indul
+  useEffect(() => {
+    if (fixedItems?.length) run(shuffle(fixedItems).map((it) => (it.kind === 'mc' ? { ...it, order: shuffle(it.order) } : it)));
+  }, [fixedItems]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const start = () => {
     // altémánként legfeljebb 2 kérdés, hogy vegyes legyen
@@ -151,18 +185,17 @@ export function QuickTest({
       perSub.set(it.subtopic, c + 1);
       picked.push(it.kind === 'mc' ? { ...it, order: shuffle(it.order) } : it);
     }
-    setItems(picked);
-    setAnswers(picked.map(() => null));
-    setIdx(0);
-    setLeft(picked.reduce((s, it) => s + it.seconds, 0));
-    setPhase('run');
+    run(picked);
   };
 
   const finish = () => {
     const missed = items.filter((it, i) => !isCorrect(it, answers[i])).map((it) => it.id);
     const r: QuickTestResult = { at: new Date().toISOString(), level, source, score: items.length - missed.length, total: items.length, missed };
-    pushHistory(r);
-    setHistory(readHistory());
+    if (!fixedItems) {
+      pushHistory(r);
+      setHistory(readHistory());
+    }
+    logAnswers(level, items.map((it, i) => ({ id: it.id, subtopic: it.subtopic, correct: isCorrect(it, answers[i]) })));
     onFinish?.(r, items, answers);
     setPhase('done');
   };
@@ -180,6 +213,7 @@ export function QuickTest({
   const setAnswer = (a: Answer) => setAnswers((arr) => arr.map((x, i) => (i === idx ? a : x)));
 
   // ── Beállítás ──
+  if (phase === 'setup' && fixedItems) return null;
   if (phase === 'setup') {
     const sources: { id: Source; label: string; desc: string; n: number }[] = [
       { id: 'oh', label: 'Érettségi I. rész', desc: 'Valódi OH-feladatok 2020–2026-ból, számmal felelsz.', n: pools.oh.length },
@@ -280,8 +314,11 @@ export function QuickTest({
             <div className="font-black text-slate-800">{pct >= 80 ? 'Kiváló!' : pct >= 60 ? 'Szép munka!' : pct >= 40 ? 'Jó úton jársz!' : 'Gyakorolj még!'}</div>
             <div className="text-sm text-slate-600">Nézd át a hibás feladatokat, és nyisd meg a hozzájuk tartozó altémát!</div>
           </div>
-          <button onClick={() => setPhase('setup')} className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold flex items-center gap-2">
-            <RotateCcw className="w-4 h-4" /> Új villámteszt
+          <button
+            onClick={() => (onClose ? onClose() : setPhase('setup'))}
+            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold flex items-center gap-2"
+          >
+            <RotateCcw className="w-4 h-4" /> {onClose ? 'Vissza a hibanaplóhoz' : 'Új villámteszt'}
           </button>
         </div>
         <ol className="space-y-3">

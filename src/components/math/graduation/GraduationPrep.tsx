@@ -11,13 +11,15 @@ import { GradExamArchive } from './archive/GradExamArchive';
 import { GraduationTools } from './tools/GraduationTools';
 import { GradTaskMap } from './taskMap/GradTaskMap';
 import { QuickTest } from './quick/QuickTest';
+import { GradErrorLog } from './errorLog/GradErrorLog';
+import { GradFixIt } from './fixit/GradFixIt';
 
 interface GraduationPrepProps {
   onBack: () => void;
 }
 
 /** Fő nézetek: áttekintés, altéma, illetve az önálló menüpontok. */
-type View = 'overview' | 'subtopic' | 'papers' | 'map' | 'quick' | 'mock' | 'oral' | 'tools';
+type View = 'overview' | 'subtopic' | 'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools';
 
 const SECTIONS: { view: Exclude<View, 'overview' | 'subtopic'>; icon: string; label: string; tone: string; active: string }[] = [
   {
@@ -42,6 +44,20 @@ const SECTIONS: { view: Exclude<View, 'overview' | 'subtopic'>; icon: string; la
     active: 'bg-yellow-500 text-white border-yellow-400 shadow-md shadow-yellow-900/30',
   },
   {
+    view: 'errors',
+    icon: '📕',
+    label: 'Hibanapló',
+    tone: 'border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200',
+    active: 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-900/30',
+  },
+  {
+    view: 'fixit',
+    icon: '🔍',
+    label: 'Javítsd ki!',
+    tone: 'border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200',
+    active: 'bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-900/30',
+  },
+  {
     view: 'mock',
     icon: '🎯',
     label: 'Próbaérettségi',
@@ -64,7 +80,7 @@ const SECTIONS: { view: Exclude<View, 'overview' | 'subtopic'>; icon: string; la
   },
 ];
 
-const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'mock' | 'oral' | 'tools', { title: string; intro: string; items: string[] }> = {
+const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools', { title: string; intro: string; items: string[] }> = {
   papers: {
     title: 'Érettségi feladatsorok',
     intro: 'Az Oktatási Hivatal 2020–2026 közötti matematika-érettségi feladatsorai, közép- és emelt szinten, májusi és októberi vizsgaidőszakból.',
@@ -77,6 +93,8 @@ const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'mock' | 'oral' | 'tools
   },
   map: { title: 'Feladattérkép', intro: '', items: [] },
   quick: { title: 'Villámteszt', intro: '', items: [] },
+  errors: { title: 'Hibanapló', intro: '', items: [] },
+  fixit: { title: 'Javítsd ki!', intro: '', items: [] },
   mock: {
     title: 'Próbaérettségi',
     intro: 'Saját, a valódi vizsga szerkezetét követő feladatsorok, saját feladatokkal.',
@@ -118,6 +136,8 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
   const [selectedSubtopicId, setSelectedSubtopicId] = useState<string>(graduationTopics[0].subtopics[0].id);
   /** Mélylinkből érkező kezdő fül (pl. ?ful=quiz). */
   const [initialTab, setInitialTab] = useState<SubtopicTab>('lesson');
+  /** a „Javítsd ki!” szűrése egy altémára (az altéma oldaláról nyitva) */
+  const [fixitSubtopic, setFixitSubtopic] = useState<string | undefined>();
 
   const activeTopic = useMemo(
     () => graduationTopics.find((t) => t.id === selectedTopicId) ?? graduationTopics[0],
@@ -153,7 +173,8 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
       if (isEmeltOnly(found.subtopic.levels) || isEmeltOnly(found.topic.levels)) setLevel('emelt');
     }
     const ful = p.get('ful');
-    if (ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'mock' || ful === 'oral' || ful === 'tools') setView(ful);
+    if (ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'fixit' || ful === 'mock' || ful === 'oral' || ful === 'tools') setView(ful);
+    if (ful === 'fixit' && found) setFixitSubtopic(found.subtopic.id);
     if (found && (ful === 'quiz' || ful === 'examples')) setInitialTab(ful);
   }, []);
 
@@ -219,6 +240,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
               key={s.view}
               onClick={() => {
                 setView(s.view);
+                if (s.view === 'fixit') setFixitSubtopic(undefined);
                 setIsMobileMenuOpen(false);
                 if (isSidebarCollapsed) setIsSidebarCollapsed(false);
               }}
@@ -426,6 +448,10 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
             number={subtopicNumber(activeTopic, activeSubtopic)}
             level={level}
             initialTab={initialTab}
+            onOpenFixIt={() => {
+              setFixitSubtopic(activeSubtopic.id);
+              setView('fixit');
+            }}
           />
         )}
         {view === 'subtopic' && activeSubtopic && !hasContent(activeSubtopic) && (
@@ -439,6 +465,8 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
         {view === 'tools' && <GraduationTools level={level} />}
         {view === 'map' && <GradTaskMap key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'quick' && <QuickTest key={level} level={level} onOpenSubtopic={openSubtopic} />}
+        {view === 'errors' && <GradErrorLog key={level} level={level} onOpenSubtopic={openSubtopic} />}
+        {view === 'fixit' && <GradFixIt key={`${level}-${fixitSubtopic}`} level={level} initialSubtopic={fixitSubtopic} onOpenSubtopic={openSubtopic} />}
         {(view === 'mock' || view === 'oral') && <SectionComingSoon {...SECTION_INFO[view]} />}
       </main>
     </div>
