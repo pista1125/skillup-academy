@@ -1,5 +1,10 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { LineGraphFigure, MappingDiagramFigure, TableCardFigure } from './figures';
+import {
+  LineGraphFigure,
+  MappingDiagramFigure,
+  StoryMatchGraphsFigure,
+  TableCardFigure,
+} from './figures';
 
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
@@ -12,17 +17,17 @@ const ROSE = '#e11d48';
 const SUMMARY_HATODIK = [
   `**Hozzárendelés és szabály:** minden bemeneti értékhez ($x$) a megadott műveletsor szerint egy pontos kimeneti érték ($y$) tartozik.`,
   `**Szabály felismerése táblázatból:** nézd meg, mennyivel változik $y$, ha $x$ pontosan $1$-gyel nő, majd ellenőrizd a szabályt **legalább két-három oszlopon**!`,
-  `**Visszafelé számolás:** ha $y$-ból keressük $x$-et, a műveleteket fordított sorrendben, ellentétes művelettel végezzük el.`,
-  `**Pont- és vonalgrafikon:** a vízszintes tengelyen olvassuk le az első mennyiséget (gyakran az időt), a függőlegesen a hozzá tartozó értéket.`,
+  `**Visszafelé számolás és visszakeresés:** ha $y$-ból keressük $x$-et, a műveleteket fordított sorrendben, ellentétes művelettel végezzük el; grafikonon az adott $y$-tól vízszintesen haladunk a görbéig.`,
+  `**Pont- és vonalgrafikon:** a vízszintes tengelyen olvassuk le az első mennyiséget (gyakran az időt vagy darabszámot), a függőlegesen a hozzá tartozó értéket. Darabszámnál pontgrafikont, folyamatos változásnál vonalgrafikont használunk.`,
   `**Változás iránya a grafikonon:** az emelkedő szakasz növekedést, a süllyedő csökkenést, a **vízszintes szakasz** pedig állandóságot (pl. megállást vagy változatlan vízszintet) jelent.`,
 ];
 
 const SUMMARY_NYOLCADIK = [
-  `**Függvényjelölés ($f(x)$):** az $f(a)$ az $x = a$ helyhez tartozó függvényérték (behelyettesítés); az $f(x) = b$ kérdés viszont egy **egyenlet** a keresett $x$ bemenetre.`,
+  `**Függvényjelölés ($f(x)$) és értelmezési tartomány:** az értelmezési tartomány a megengedett $x$ bemenetek halmaza (pl. nem oszthatunk $0$-val). Az $f(a)$ behelyettesítés; az $f(x) = b$ visszakeresés (egyenlet).`,
   `**Pont illeszkedése:** a $P(x_0;\\ y_0)$ pont pontosan akkor van rajta a grafikonon, ha a szabályba $x_0$-t behelyettesítve valóban $y_0$-t kapunk.`,
-  `**Idő–út grafikon szakaszai:** a távolság–idő grafikonon a **vízszintes szakasz** pihenést (megállást), a **lefelé tartó szakasz** visszafordulást (hazafelé haladást) jelent.`,
+  `**Idő–út grafikon szakaszai:** a távolság–idő grafikonon a **vízszintes szakasz** pihenést (megállást), a **lefelé tartó szakasz** visszafordulást (hazafelé haladást), a **meredekség** pedig a sebességet jelenti.`,
   `**Sebesség és átlagsebesség:** egy-egy szakaszon $v = \\frac{\\Delta s}{\\Delta t}$; a teljes túra átlagsebessége pedig $\\frac{\\text{összes megtett út}}{\\text{teljes idő (a pihenőkkel együtt)}}$.`,
-  `**Találkozás és utolérés:** két utazó közös grafikonján a két görbe **metszéspontja** adja meg a találkozás pontos időpontját és helyét.`,
+  `**Találkozás és előzés:** két utazó közös grafikonján a két görbe **metszéspontja** adja meg a találkozás vagy előzés pontos időpontját és helyét.`,
 ];
 
 /**
@@ -33,22 +38,22 @@ export const grafikonokTheory: LessonBlock[] = [
   {
     type: 'text',
     levels: HATODIK,
-    body: `A mindennapokban rengeteg olyan helyzettel találkozunk, amikor két mennyiség összetartozik: például egy nap folyamán az órákhoz hőmérséklet tartozik, egy megtett úthoz idő, vagy egy szabálygép minden bedobott számhoz új számot ad ki. Ebben a leckében megtanuljuk leolvasni és elkészíteni az **értéktáblázatokat** és a **grafikonokat**, valamint felismerni a mögöttük rejlő szabályt.`,
+    body: `A mindennapokban rengeteg olyan helyzettel találkozunk, amikor két mennyiség összetartozik: például egy nap folyamán az órákhoz hőmérséklet tartozik, a megvett füzetek darabszámához fizetendő ár, vagy egy szabálygép minden bedobott számhoz új számot ad ki. Ebben a leckében megtanuljuk leolvasni és elkészíteni az **értéktáblázatokat**, a **pont- és vonalgrafikonokat**, valamint felismerni a mögöttük rejlő szabályt és történetet.`,
   },
   {
     type: 'text',
     levels: NYOLCADIK,
-    body: `A 8. osztályos központi felvételin az **idő–út grafikonok** elemzése és a **hozzárendelési szabályok** kezelése (behelyettesítés, táblázatkitöltés, szöveges következtetés) szinte minden évben önálló **4–5 pontos feladatként** jelenik meg. Különösen fontos, hogy magabiztosan számolj szakaszonkénti sebességet, felismerd a megállásokat és a visszafordulást, és ne hagyd ki a pihenőidőt a teljes átlagsebességből.`,
+    body: `A 8. osztályos központi felvételin az **idő–út grafikonok** elemzése és a **hozzárendelési szabályok** kezelése (értelmezési tartomány, behelyettesítés, visszakeresés, két utazó találkozása és előzése) szinte minden évben önálló **4–5 pontos feladatként** jelenik meg. Különösen fontos, hogy magabiztosan számolj szakaszonkénti sebességet, felismerd a megállásokat és a visszafordulást, és ne hagyd ki a pihenőidőt a teljes átlagsebességből.`,
   },
 
-  // ── 1. Hozzárendelés és a szabálygép ───────────────────────
-  { type: 'section', title: 'Hozzárendelés és a szabálygép' },
+  // ── 1. Hozzárendelés, nyíldiagram és a szabálygép ──────────
+  { type: 'section', title: 'Hozzárendelés, nyíldiagram és a szabálygép' },
   {
     type: 'definition',
     term: 'Hozzárendelés (bemenet és kimenet)',
-    body: `**Hozzárendelésről** beszélünk, ha két halmaz elemei között olyan kapcsolatot adunk meg, hogy minden bemeneti értékhez ($x$) **egyetlen** kimeneti érték ($y$) tartozik.
+    body: `**Hozzárendelésről** (függvényről) beszélünk, ha két halmaz elemei között olyan kapcsolatot adunk meg, hogy minden bemeneti értékhez ($x$) **egyetlen** kimeneti érték ($y$) tartozik.
 
-Képzelj el egy „szabálygépet”: balról bedobsz egy számot ($x$), a gép elvégzi rajta a megadott műveleteket (a **szabályt**), és jobboldalt kiadja az eredményt ($y$).`,
+Képzelj el egy „szabálygépet”: balról bedobsz egy számot ($x$), a gép elvégzi rajta a megadott műveleteket (a **szabályt**), és jobboldalt kiadja az eredményt ($y$). Ezt **nyíldiagrammal** is szemléltethetjük: minden bemenetből pontosan egy nyíl indul ki.`,
   },
   {
     type: 'figure',
@@ -69,25 +74,15 @@ Képzelj el egy „szabálygépet”: balról bedobsz egy számot ($x$), a gép 
   },
   {
     type: 'rule',
-    title: 'Szöveges szabályból képlet és visszafelé számolás',
-    body: `A szabályt többféleképpen is felírhatjuk:
-- **Szöveggel:** *„Gondolj egy számra, szorozd meg $3$-mal, majd vonj ki belőle $2$-t!”*
-- **Képlettel:** $x \\mapsto 3x - 2$ (vagy röviden $y = 3x - 2$).
-
-**Hogyan számolunk visszafelé (kimenetből bemenetre)?**
-Ha az $y = 13$ kimenetet kapjuk, fordítsuk meg a műveletek sorrendjét és irányát:
-1. Az utolsó lépés a „$-2$” volt $\\implies$ fordítottja: $+2$, tehát $13 + 2 = 15$.
-2. Az első lépés a „$\\cdot 3$” volt $\\implies$ fordítottja: $: 3$, tehát $15 : 3 = \\mathbf{5}$.
-*(Ellenőrzés előrefelé: $3 \\cdot 5 - 2 = 15 - 2 = 13$.)*`,
-  },
-  {
-    type: 'tip',
-    title: 'Mindig végezz próbabehelyettesítést visszaszámolás után!',
-    body: `Amikor kiszámoltad a hiányzó bemenetet ($x$), dobd vissza fejben a „gépbe”! Ha ugyanazt a kimenetet ($y$) kapod vissza, mint amit a feladat adott, a válaszod biztosan jó.`,
+    title: 'Szöveges szabályból képlet',
+    body: `Ugyanazt a szabályt többféleképpen is leírhatjuk:
+- **Egylépéses szabály:** *„Adj hozzá $5$-öt!”* $\\implies y = x + 5$, vagy *„Szorozd meg $4$-gyel!”* $\\implies y = 4x$.
+- **Kétlépéses szabály:** *„Gondolj egy számra, szorozd meg $3$-mal, majd vonj ki belőle $2$-t!”* $\\implies x \\mapsto 3x - 2$ (röviden $y = 3x - 2$).
+- **Műveleti sorrend:** nem mindegy, hogy előbb szorzol és utána adsz hozzá ($3x + 2$), vagy előbb adsz hozzá és az összeget szorzod ($3(x + 2)$)!`,
   },
 
-  // ── 2. Értéktáblázat kitöltése és a szabály felismerése ────
-  { type: 'section', title: 'Értéktáblázat kitöltése és a szabály felismerése' },
+  // ── 2. Értéktáblázat kitöltése és a szabály felismerése (egylépéses és kétlépéses) ──
+  { type: 'section', title: 'Értéktáblázat kitöltése és a szabály felismerése (egylépéses és kétlépéses)' },
   {
     type: 'text',
     body: `Az összetartozó értékpárokat leggyakrabban **értéktáblázatba** rendezzük. A felső sorban szerepel a bemenet ($x$), az alsó sorban a hozzá tartozó kimenet ($y$).
@@ -120,9 +115,9 @@ Figyeld meg a táblázatot: minden alkalommal, amikor $x$ pontosan **$1$-gyel n�
   {
     type: 'rule',
     title: 'Három lépés a szabály felismeréséhez táblázatból',
-    body: `1. **Vizsgáld meg a növekményt:** ha $x$ $1$-gyel nő, mennyivel változik $y$? Ha mindig ugyanannyival (legyen ez $a$), akkor a szabályban szerepel az $a \\cdot x$ szorzat. *(Figyelem: ha $x$ nem egyesével lép a táblázatban, oszd el a különbséget az $x$-ek különbségével!)*
-2. **Nézd meg az $x = 0$ helyet (vagy vonj ki):** ha már tudod a szorzót, nézd meg, mennyit kell még hozzáadni vagy kivonni, hogy kijöjjön az $y$ érték!
-3. **Ellenőrizz minden oszlopot:** néha a szabály nem állandó növekedésű (például $x \\mapsto x^2$, azaz négyzetszámok: $1 \\to 1$, $2 \\to 4$, $3 \\to 9$, $4 \\to 16$). Ezért mindig legalább **három oszlopon** tesztelj!`,
+    body: `1. **Vizsgáld meg a növekményt:** ha $x$ $1$-gyel nő, mennyivel változik $y$? Ha mindig ugyanannyival (legyen ez $a$), akkor a szabályban szerepel az $a \\cdot x$ szorzat. *(Ha $x$ nem egyesével lép, hanem pl. kettesével, oszd el az $y$-különbséget az $x$-különbséggel!)*
+2. **Keresd meg az eltolást (állandó tagot):** ha már tudod a szorzót ($a$), nézd meg $x = 0$-nál (vagy bármelyik oszlopban), mennyit kell még hozzáadni vagy kivonni, hogy kijöjjön az $y$ érték! Ha ez $0$, akkor egylépéses ($y = ax$), különben kétlépéses ($y = ax + b$).
+3. **Ellenőrizz legalább három oszlopot:** néha a szabály nem állandó növekedésű (például négyzetszámok: $y = x^2$, ahol $1 \\to 1$, $2 \\to 4$, $3 \\to 9$, $4 \\to 16$).`,
   },
   {
     type: 'mistake',
@@ -132,22 +127,54 @@ Figyeld meg a táblázatot: minden alkalommal, amikor $x$ pontosan **$1$-gyel n�
     right: `Mindig ellenőrizd a többi oszlopot is! Ha a következő oszlopban $x = 3$-hoz $y = 8$ tartozik, akkor nem $3x$ ($= 9$), hanem **$y = 2x + 2$** a szabály.`,
   },
 
-  // ── 3. Pontgrafikon és vonalgrafikon olvasása (6. osztály) ─
-  { type: 'section', title: 'Pontgrafikon és vonalgrafikon olvasása', levels: HATODIK },
+  // ── 3. Pontgrafikon és vonalgrafikon olvasása (melyik tengelyen mi van?) ──
+  { type: 'section', title: 'Pontgrafikon és vonalgrafikon olvasása (melyik tengelyen mi van?)' },
   {
     type: 'definition',
-    levels: HATODIK,
     term: 'Pontgrafikon és vonalgrafikon',
-    body: `A két mennyiség kapcsolatát **grafikonon** is ábrázolhatjuk a koordináta-rendszerben: a vízszintes tengelyre kerül az első adat (például az idő vagy a darabszám), a függőlegesre a hozzá tartozó érték.
-- **Pontgrafikon:** ha a köztes értékeknek nincs értelme (például egész darabszámú füzetek ára: $1;\\ 2;\\ 3$ darab), a pontokat **nem kötjük össze**.
+    body: `A két mennyiség kapcsolatát **grafikonon** is ábrázolhatjuk a koordináta-rendszerben: a **vízszintes tengelyre** kerül az első, független adat (például az idő vagy a darabszám), a **függőleges tengelyre** a hozzá tartozó érték (hőmérséklet, ár, távolság).
+- **Pontgrafikon:** ha a köztes értékeknek nincs értelme (például egész darabszámú füzetek ára: $1;\\ 2;\\ 3$ darab — hiszen $2{,}5$ füzetet nem vehetsz!), a pontokat **nem kötjük össze**.
 - **Vonalgrafikon:** ha a mennyiség folyamatosan változik az időben (például hőmérséklet, víztartály szintje, megtett út), a pontokat egyenes szakaszokkal **összekötjük**, hogy a köztes időpontok is leolvashatók legyenek.`,
   },
   {
     type: 'figure',
-    levels: HATODIK,
     figure: (
       <LineGraphFigure
-        title="Téli napi hőmérséklet alakulása"
+        title="Pontgrafikon: füzetek darabszáma és ára"
+        xMin={0}
+        xMax={6}
+        xStep={1}
+        yMin={0}
+        yMax={2100}
+        yStep={350}
+        xLabel="Darabszám (db)"
+        yLabel="Fizetendő ár (Ft)"
+        connectPoints={false}
+        series={[
+          {
+            label: 'Füzetek ára',
+            color: EMERALD,
+            points: [
+              { x: 1, y: 350 },
+              { x: 2, y: 700 },
+              { x: 3, y: 1050 },
+              { x: 4, y: 1400 },
+              { x: 5, y: 1750 },
+            ],
+          },
+        ]}
+        annotations={[
+          { x: 3, y: 1050, text: '3 db → 1050 Ft', dx: 48, dy: 4, color: INDIGO },
+        ]}
+      />
+    ),
+    caption: 'Diszkrét pontgrafikon: csak egész darabszámokhoz (1, 2, 3, 4, 5) tartozik pont, a pontokat nem szabad összekötni!',
+  },
+  {
+    type: 'figure',
+    figure: (
+      <LineGraphFigure
+        title="Vonalgrafikon: téli napi hőmérséklet alakulása"
         xMin={6}
         xMax={18}
         xStep={2}
@@ -179,20 +206,21 @@ Figyeld meg a táblázatot: minden alkalommal, amikor $x$ pontosan **$1$-gyel n�
         ]}
       />
     ),
-    caption: 'A grafikonról leolvasható, mikor volt fagy ($0\\,^\\circ\\text{C}$ alatt), mikor érte el a csúcsot, és mikor maradt változatlan a hőmérséklet.',
+    caption: 'Folyamatos vonalgrafikon: az időpontok között is van hőmérséklet, ezért a pontokat összekötjük. Mindig előbb a tengelyek nevét és beosztását olvasd el!',
   },
+
+  // ── 4. Növekvő, csökkenő és állandó szakaszok értelmezése (hőmérséklet, víztartály) ──
+  { type: 'section', title: 'Növekvő, csökkenő és állandó szakaszok értelmezése (hőmérséklet, víztartály)' },
   {
     type: 'rule',
-    levels: HATODIK,
-    title: 'Mit árul el a vonal iránya a grafikonon?',
+    title: 'Mit árul el a vonal iránya és emelkedése a grafikonon?',
     body: `Amikor egy folyamatot (hőmérsékletet, tartály töltését–ürülését vagy egyszerű utazást) olvasol le a grafikonról, három irányt érdemes megkülönböztetni:
-- **Felfelé tartó szakasz:** a mennyiség **nő** (melegszik a levegő, telik a tartály, távolodunk az otthonunktól). Minél meredekebben emelkedik, annál **gyorsabban** nő.
-- **Vízszintes szakasz:** a mennyiség **nem változik** (állandó a hőmérséklet, elzárták a csapot, az utazó **megállt pihenni**).
-- **Lefelé tartó szakasz:** a mennyiség **csökken** (hűl a levegő, ürül a tartály, vagy az utazó közeledik hazafelé).`,
+- **Felfelé tartó (növekvő) szakasz:** a mennyiség **nő** (melegszik a levegő, telik a tartály, távolodunk az otthonunktól). Minél **meredekebben** emelkedik, annál **gyorsabban** nő!
+- **Vízszintes (állandó) szakasz:** a mennyiség **nem változik** (állandó a hőmérséklet, elzárták a csapot, az utazó **megállt pihenni**).
+- **Lefelé tartó (csökkenő) szakasz:** a mennyiség **csökken** (hűl a levegő, ürül a tartály, vagy az utazó közeledik hazafelé).`,
   },
   {
     type: 'figure',
-    levels: HATODIK,
     figure: (
       <LineGraphFigure
         title="Víztartály töltése és ürítése"
@@ -217,39 +245,32 @@ Figyeld meg a táblázatot: minden alkalommal, amikor $x$ pontosan **$1$-gyel n�
           },
         ]}
         annotations={[
-          { x: 1, y: 30, text: 'Töltés', dx: -26, dy: -8, color: INDIGO },
-          { x: 3, y: 50, text: 'Csap elzárva', dy: -10, color: EMERALD },
-          { x: 5, y: 35, text: 'Ürülés', dx: 26, dy: -8, color: ROSE },
+          { x: 1, y: 30, text: 'Töltés (+20 l/óra)', dx: -36, dy: -10, color: INDIGO },
+          { x: 3, y: 50, text: 'Csap elzárva (0 l/óra)', dy: -10, color: EMERALD },
+          { x: 5, y: 35, text: 'Ürülés (−15 l/óra)', dx: 34, dy: -10, color: ROSE },
         ]}
       />
     ),
-    caption: 'A tartályban induláskor is volt $10\\text{ liter}$ víz; $2$ óra alatt $50\\text{ literre}$ nőtt, majd $2$ óráig változatlan maradt, végül $20\\text{ literre}$ csökkent.',
-  },
-  {
-    type: 'tip',
-    levels: HATODIK,
-    title: 'Grafikon leolvasása két irányban (időből érték, értékből idő)',
-    body: `1. **Ha az időpontot tudod** (pl. *„Mekkora volt a hőmérséklet $10:00$-kor?”*): keresd meg a $10:00$-t a vízszintes tengelyen, menj függőlegesen felfelé a vonalig, majd vízszintesen balra a függőleges tengelyre ($1\\,^\\circ\\text{C}$).
-2. **Ha az értéket tudod** (pl. *„Mikor volt $0\\,^\\circ\\text{C}$ a hőmérséklet?”*): keresd meg a $0$-t a függőleges tengelyen, és haladj vízszintesen jobbra a görbe metszéspontjáig!`,
+    caption: 'A tartályban induláskor is volt $10\\text{ liter}$ víz; $2$ óra alatt $50\\text{ literre}$ nőtt ($20\\text{ l/óra}$), majd $2$ óráig változatlan maradt, végül $20\\text{ literre}$ csökkent ($15\\text{ l/óra}$).',
   },
 
-  // ── 4. Függvényjelölés és helyettesítési érték (8. osztály) ─
-  { type: 'section', title: 'Függvényjelölés és helyettesítési érték', levels: NYOLCADIK },
+  // ── 5. Függvényjelölés ($f(x)$), értelmezési tartomány és helyettesítési érték ──
+  {
+    type: 'section',
+    title: 'Függvényjelölés (f(x)), értelmezési tartomány és helyettesítési érték',
+    levels: NYOLCADIK,
+  },
   {
     type: 'definition',
     levels: NYOLCADIK,
-    term: 'Az f(x) jelölés és a függvényérték',
-    body: `Ha egy hozzárendelést egy $f$ betűvel jelölünk, akkor az $x$ bemenethez rendelt kimenetet **$f(x)$-szel** (ejtsd: *„ef iksz”*) jelöljük. Például az *„$x$-et szorozd meg $2$-vel, és adj hozzá $3$-at”* szabály írásmódja:
-
+    term: 'Az f(x) jelölés, értelmezési tartomány és értékkészlet',
+    body: `Ha egy hozzárendelést egy $f$ betűvel jelölünk, akkor az $x$ bemenethez rendelt kimenetet **$f(x)$-szel** (ejtsd: *„ef iksz”*) jelöljük. Például:
 $$
 f(x) = 2x + 3
 $$
-
-- **Függvényérték számítása:** mit ad a szabály az $x = 4$ helyen? Helyettesítsünk $4$-et az $x$ helyére:
-  $$f(4) = 2 \\cdot 4 + 3 = 11$$
-- **Bemenet keresése (egyenlettel):** melyik $x$-re lesz $f(x) = 15$? Írjuk fel az egyenletet:
-  $$2x + 3 = 15 \\implies 2x = 12 \\implies x = 6$$
-- **Pont illeszkedése:** a $P(x_0;\\ y_0)$ pont akkor van rajta a grafikonon, ha $f(x_0) = y_0$. Például $P(-2;\\ -1)$ rajta van, mert $f(-2) = 2 \\cdot (-2) + 3 = -1$.`,
+- **Értelmezési tartomány ($D_f$):** azon $x$ bemeneti számok halmaza, amelyekre a szabály értelmezhető (vagy amelyeket a feladat megenged, pl. egész számok, vagy $x \\neq 0$ tört nevezőjében).
+- **Helyettesítési érték (függvényérték):** mit ad a szabály az $x = 4$ helyen? Helyettesítsünk $4$-et az $x$ helyére: $f(4) = 2 \\cdot 4 + 3 = 11$.
+- **Pont illeszkedése:** a $P(x_0;\\ y_0)$ pont pontosan akkor van rajta a grafikonon, ha $f(x_0) = y_0$. Például $P(-2;\\ -1)$ rajta van, mert $f(-2) = 2 \\cdot (-2) + 3 = -1$.`,
   },
   {
     type: 'figure',
@@ -272,6 +293,88 @@ $$
     caption: 'Az $f(x)$ írásmód tömören kifejezi, hogy a kimenet az $x$ értékétől függ.',
   },
   {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: (
+      <TableCardFigure
+        title="Nemlineáris példa: g(x) = x² − 4 (zárójelezd a negatív számot!)"
+        topLabel="x"
+        bottomLabel="g(x)"
+        columns={[
+          { top: '−3', bottom: '5' },
+          { top: '−2', bottom: '0' },
+          { top: '0', bottom: '−4' },
+          { top: '2', bottom: '0' },
+          { top: '3', bottom: '5' },
+        ]}
+        ruleHint="g(−3) = (−3)² − 4 = 9 − 4 = 5 (és g(3) is 5!)"
+      />
+    ),
+    caption: 'Különböző bemenetekhez tartozhat ugyanaz a kimenet (pl. g(-3) = g(3) = 5), ez továbbra is szabályos függvény!',
+  },
+  {
+    type: 'tip',
+    levels: NYOLCADIK,
+    title: 'Zárójel negatív szám behelyettesítésénél!',
+    body: `Ha a szabályban hatvány vagy kivonás szerepel (például $g(x) = x^2 - 4$), negatív szám behelyettesítésekor **mindig tegyél zárójelet**:
+- $g(-3) = (-3)^2 - 4 = 9 - 4 = 5$ (**helyes**, mert a $-3$-at emeljük négyzetre!)
+- $-3^2 - 4 = -9 - 4 = -13$ (**hibás**, ha lemarad a zárójel!).`,
+  },
+
+  // ── 6. Visszakeresés: melyik $x$-hez tartozik adott $y$? ────
+  { type: 'section', title: 'Visszakeresés: melyik x-hez tartozik adott y?' },
+  {
+    type: 'rule',
+    title: 'Kimenetből bemenetre: visszaszámolás, egyenlet és vízszintes segédvonal',
+    body: `Gyakran fordított kérdést kapsz: nem az $x$-et adják meg, hanem az **$y$ eredményt**, és meg kell keresned, **melyik $x$-hez** tartozik!
+1. **Szabálygépnél visszafelé számolás (6. o.):** fordítsd meg a műveletek sorrendjét és irányát! Ha $y = 3x - 2$ és $y = 13$, akkor előbb $+2$ ($13 + 2 = 15$), majd $: 3$ ($15 : 3 = 5$).
+2. **Egyenlettel (8. o.):** ha $f(x) = 3x - 2$, és $f(x) = 13$, írd fel és oldd meg a $3x - 2 = 13 \\implies 3x = 15 \\implies x = 5$ egyenletet!
+3. **Grafikonról visszakeresés:** keresd meg a megadott $y$-értéket a **függőleges tengelyen**, húzz onnan egy **vízszintes segédvonalat**, és nézd meg, hol metszi a grafikont! **Figyelem:** egy vízszintes vonal **többször is** metszheti a grafikont (több jó $x$-érték is lehet!).`,
+  },
+  {
+    type: 'figure',
+    figure: (
+      <LineGraphFigure
+        title="Visszakeresés grafikonról: mikor volt pontosan 4 °C?"
+        xMin={6}
+        xMax={18}
+        xStep={2}
+        xGridStep={1}
+        yMin={0}
+        yMax={8}
+        yStep={2}
+        xTickLabels={{ 6: '6:00', 8: '8:00', 10: '10:00', 12: '12:00', 14: '14:00', 16: '16:00', 18: '18:00' }}
+        xLabel="Időpont"
+        yLabel="Hőmérséklet (°C)"
+        guideLines={[
+          { x1: 6, y1: 4, x2: 16, y2: 4, color: ROSE },
+          { x1: 10, y1: 0, x2: 10, y2: 4, color: ROSE },
+          { x1: 16, y1: 0, x2: 16, y2: 4, color: ROSE },
+        ]}
+        series={[
+          {
+            label: 'Hőmérséklet',
+            color: PURPLE,
+            points: [
+              { x: 6, y: 1 },
+              { x: 8, y: 2 },
+              { x: 10, y: 4 },
+              { x: 12, y: 7 },
+              { x: 14, y: 6 },
+              { x: 16, y: 4 },
+              { x: 18, y: 2 },
+            ],
+          },
+        ]}
+        annotations={[
+          { x: 10, y: 4, text: '10:00', dx: -16, dy: -10, color: ROSE },
+          { x: 16, y: 4, text: '16:00', dx: 18, dy: -10, color: ROSE },
+        ]}
+      />
+    ),
+    caption: 'A függőleges tengelyen a 4 °C-tól húzott vízszintes segédvonal kétszer metszi a görbét: délelőtt 10:00-kor és délután 16:00-kor is 4 °C volt!',
+  },
+  {
     type: 'mistake',
     levels: NYOLCADIK,
     title: 'Összekeveri az f(5) kérdést az f(x) = 5 egyenlettel',
@@ -279,17 +382,13 @@ $$
     why: `A diák az $f(5)$-öt számolta ki ($x = 5$-öt helyettesített be), holott a feladat az **eredményről** árulta el, hogy $5$, és a bemenetet ($x$-et) kérdezte!`,
     right: `Ha $f(x) = 5$, akkor a szabály egyenlő $5$-tel: $3x - 1 = 5 \\implies 3x = 6 \\implies x = 2$. *(Ellenőrzés: $f(2) = 3 \\cdot 2 - 1 = 5$.)*`,
   },
-  {
-    type: 'tip',
-    levels: NYOLCADIK,
-    title: 'Zárójel negatív szám behelyettesítésénél!',
-    body: `Ha a szabályban hatvány vagy kivonás szerepel (például $f(x) = x^2 - 4$), negatív szám behelyettesítésekor **mindig tegyél zárójelet**:
-- $f(-3) = (-3)^2 - 4 = 9 - 4 = 5$ (**helyes**, mert a $-3$-at emeljük négyzetre!)
-- $-3^2 - 4 = -9 - 4 = -13$ (**hibás**, ha lemarad a zárójel!).`,
-  },
 
-  // ── 5. Szakaszos idő–út grafikon, sebesség és találkozás (8. osztály) ─
-  { type: 'section', title: 'Szakaszos idő–út grafikon, sebesség és találkozás', levels: NYOLCADIK },
+  // ── 7. Szakaszos idő–út grafikon: sebesség, megállás, visszafordulás ──
+  {
+    type: 'section',
+    title: 'Szakaszos idő–út grafikon: sebesség, megállás, visszafordulás',
+    levels: NYOLCADIK,
+  },
   {
     type: 'rule',
     levels: NYOLCADIK,
@@ -341,19 +440,35 @@ $$
     caption: 'A grafikonon $9:00$–$9:30$ és $11:30$–$12:00$ között pihenő van (összesen $60\\text{ perc}$). A teljes megtett út $42 + 42 = 84\\text{ km}$, a teljes idő $6\\text{ óra}$, így a teljes átlagsebesség $84 : 6 = 14\\text{ km/h}$.',
   },
   {
+    type: 'mistake',
+    levels: NYOLCADIK,
+    title: 'Kihagyja a pihenőidőt vagy a visszaút hosszát az átlagsebességből',
+    wrong: `„A túrázó $42\\text{ km}$-re ment, $1$ órát pihent, majd hazaért. A menetidő $5\\text{ óra}$, így a teljes átlagsebessége $42 : 5 = 8{,}4\\text{ km/h}$.”`,
+    why: `Két hiba is van egyszerre! Egyrészt a hazaút is $42\\text{ km}$, tehát a **teljes megtett út** $42 + 42 = 84\\text{ km}$. Másrészt a teljes túra idejébe a **pihenőidőt is bele kell számítani** ($6\\text{ óra}$).`,
+    right: `$v_{\\text{átlag}} = \\frac{84\\text{ km}}{6\\text{ óra}} = 14\\text{ km/h}$.`,
+  },
+
+  // ── 8. Két grafikon egy rendszerben: találkozás és előzés ──
+  {
+    type: 'section',
+    title: 'Két grafikon egy rendszerben: találkozás és előzés',
+    levels: NYOLCADIK,
+  },
+  {
     type: 'rule',
     levels: NYOLCADIK,
-    title: 'Két utazó találkozása és utolérése grafikonon',
-    body: `Ha ugyanazon a koordináta-rendszeren **két különböző mozgó test** (például egy kerékpáros és egy gyalogos, vagy két autó) grafikonja szerepel (lásd a **4.8** mozgásos leckét is):
-- A két görbe **metszéspontjában** ugyanabban az időpontban ugyanannyi a távolságuk az origótól — tehát itt **találkoznak** (ha szembe jönnek) vagy itt **éri utol** a gyorsabb a lassabbat (ha azonos irányba mennek)!
-- A két vonal közötti **függőleges távolság** egy adott időpontban pontosan megmutatja, hány kilométerre vannak egymástól abban a pillanatban.`,
+    title: 'Metszéspont = találkozás vagy előzés; függőleges rés = köztük lévő távolság',
+    body: `Ha ugyanazon a koordináta-rendszeren **két különböző mozgó test** (például egy gyalogos és egy kerékpáros, vagy két autó) grafikonja szerepel (lásd a **4.8** mozgásos leckét is):
+- **Metszéspont:** ugyanabban az időpontban ugyanannyi a távolságuk az indulóponttól — tehát itt **találkoznak** (ha egymással szemben haladnak: az egyik emelkedik, a másik süllyed), vagy itt **előzi meg / éri utol** a gyorsabb a lassabbat (ha mindkettő emelkedik)!
+- **Függőleges távolság két vonal között:** egy adott időpontban pontosan megmutatja, hány kilométerre vannak egymástól abban a pillanatban.
+- **Melyik a gyorsabb?** Amelyik vonal **meredekebb** ugyanabban a tengelyrendszerben!`,
   },
   {
     type: 'figure',
     levels: NYOLCADIK,
     figure: (
       <LineGraphFigure
-        title="Utolérés a grafikonon: gyalogos és kerékpáros"
+        title="Utolérés és előzés: gyalogos és kerékpáros"
         xMin={0}
         xMax={4}
         xStep={1}
@@ -383,19 +498,73 @@ $$
           },
         ]}
         annotations={[
-          { x: 3, y: 15, text: 'Utolérés (3 óra; 15 km)', dx: -44, dy: -12, color: ROSE },
+          { x: 3, y: 15, text: 'Utolérés (3 óra; 15 km)', dx: -46, dy: -12, color: ROSE },
         ]}
       />
     ),
-    caption: 'A gyalogos $0$-kor indul $5\\text{ km/h}$-val, a kerékpáros $2$ órával később $15\\text{ km/h}$-val. A két egyenes $(3;\\ 15)$-ben metszi egymást: $3$ óra múlva, $15\\text{ km}$-re éri utol.',
+    caption: 'A gyalogos $0$-kor indul $5\\text{ km/h}$-val, a kerékpáros $2$ órával később $15\\text{ km/h}$-val. A két egyenes $(3;\\ 15)$-ben metszi egymást: $3$ óra múlva, $15\\text{ km}$-re éri utol és előzi meg.',
+  },
+
+  // ── 9. Grafikon-történet összepárosítás és tipikus olvasási csapdák ──
+  { type: 'section', title: 'Grafikon-történet összepárosítás és tipikus olvasási csapdák' },
+  {
+    type: 'rule',
+    title: 'Hogyan párosíts össze egy történetet a hozzá tartozó grafikonnal?',
+    body: `Gyakori felvételi feladat, hogy egy rövid történethez 3–4 grafikon közül kell kiválasztani az igazit (számok nélkül, pusztán a **forma** alapján). Négy dolgot ellenőrizz sorban:
+1. **Honnan indul?** $0$-ból indul-e (pl. üres tartály, otthonról indulás), vagy pozitív értékről (pl. már félig teli tartály)?
+2. **Vannak-e megállások?** Minden pihenő / elzárt csap egy **vízszintes szakasz**.
+3. **Változik-e a sebesség (a vonal dőlése)?** Gyorsabb haladás = **meredekebb** egyenes; lassabb haladás = **laposabb** egyenes.
+4. **Hová érkezik a végén?** Ha visszatér a kiindulópontra, a grafikon visszajön $0$-ra!`,
   },
   {
-    type: 'mistake',
-    levels: NYOLCADIK,
-    title: 'Kihagyja a pihenőidőt vagy a visszaút hosszát az átlagsebességből',
-    wrong: `„A túrázó $42\\text{ km}$-re ment, $1$ órát pihent, majd hazaért. A menetidő $5\\text{ óra}$, így a teljes átlagsebessége $42 : 5 = 8{,}4\\text{ km/h}$.”`,
-    why: `Két hiba is van egyszerre! Egyrészt a hazaút is $42\\text{ km}$, tehát a **teljes megtett út** $42 + 42 = 84\\text{ km}$. Másrészt a teljes túra idejébe a **pihenőidőt is bele kell számítani** ($6\\text{ óra}$).`,
-    right: `$v_{\\text{átlag}} = \\frac{84\\text{ km}}{6\\text{ óra}} = 14\\text{ km/h}$.`,
+    type: 'figure',
+    figure: (
+      <StoryMatchGraphsFigure
+        title="Három különböző mozgás története"
+        xLabel="Idő"
+        yLabel="Távolság"
+        panels={[
+          {
+            label: 'A) Gyors, majd pihen',
+            subtitle: 'meredek → vízszintes',
+            color: PURPLE,
+            points: [
+              [0, 0],
+              [4, 8],
+              [10, 8],
+            ],
+          },
+          {
+            label: 'B) Egyenletes',
+            subtitle: 'állandó sebesség',
+            color: EMERALD,
+            points: [
+              [0, 0],
+              [10, 8],
+            ],
+          },
+          {
+            label: 'C) Lassú, majd gyorsít',
+            subtitle: 'lapos → meredek',
+            color: INDIGO,
+            points: [
+              [0, 0],
+              [6, 3],
+              [10, 9],
+            ],
+          },
+        ]}
+        caption="Ugyanakkora idő alatt a grafikon alakja azonnal elárulja a mozgás ritmusát."
+      />
+    ),
+    caption: 'A történet-grafikon feladatoknál előbb a kiindulópontot, majd a vízszintes szakaszokat és a vonal emelkedésének változását vizsgáld!',
+  },
+  {
+    type: 'tip',
+    title: 'A 3 leggyakoribb grafikonolvasási csapda',
+    body: `- **Tengelyek felcserélése:** mindig olvasd el a tengelyek nevét és mértékegységét (pl. *óra* vs. *perc*, *km* vs. *m*).
+- **Nem egyesével növekvő beosztás:** ha a tengelyen $0, 20, 40$ szerepel és köztük $2$ rácsköz van, akkor $1$ kis rácsköz $10$-et ér, nem $1$-et!
+- **A lefelé menő szakasz NEM lejtő!** Egy idő–távolság grafikonon a lefelé tartó szakasz **visszafordulást (hazafelé haladást)** jelent, nem pedig azt, hogy a kerékpáros hegyről gurul le!`,
   },
 
   // ── Összefoglalás ──────────────────────────────────────────
@@ -449,12 +618,12 @@ $$
     type: 'link',
     levels: HATODIK,
     target: 'examples',
-    body: `Nézd meg a Kidolgozott feladatok fülön a táblázatos szabálykeresést, a hőmérsékleti grafikont és a 6. osztályos mintafeladatot!`,
+    body: `Nézd meg a Kidolgozott feladatok fülön a táblázatos szabálykeresést, a pont- és vonalgrafikonokat, a történet-párosítást és a 6. osztályos mintafeladatot!`,
   },
   {
     type: 'link',
     levels: NYOLCADIK,
     target: 'examples',
-    body: `Nézd meg a Kidolgozott feladatok fülön a függvényérték-számításokat, a találkozási grafikont és az OH-szintű idő–út felvételi mintafeladatot!`,
+    body: `Nézd meg a Kidolgozott feladatok fülön a függvényérték-számításokat, a visszakeresést, a találkozási/előzési grafikont és az OH-szintű idő–út felvételi mintafeladatot!`,
   },
 ];

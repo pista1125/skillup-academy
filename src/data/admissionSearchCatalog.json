@@ -812,7 +812,7 @@
     "id": "a-stat-adatok",
     "number": "11.1",
     "title": "Adatok gyűjtése és rendezése, táblázatok",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -823,7 +823,7 @@
     "id": "a-stat-diagramok",
     "number": "11.2",
     "title": "Diagramok olvasása és készítése",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak",
@@ -834,7 +834,7 @@
     "id": "a-stat-jellemzok",
     "number": "11.3",
     "title": "Középértékek: átlag, medián, módusz, terjedelem",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"
@@ -844,7 +844,7 @@
     "id": "a-stat-valoszinuseg",
     "number": "11.4",
     "title": "Valószínűség: esély, gyakoriság, klasszikus valószínűség",
-    "comingSoon": true,
+    "comingSoon": false,
     "levels": [
      "8. osztályosoknak",
      "6. osztályosoknak"

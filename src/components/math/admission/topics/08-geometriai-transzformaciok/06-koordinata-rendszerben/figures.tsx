@@ -1534,3 +1534,527 @@ export function CoordPolygonTransformFigure({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 6. Tükrözés az y = x egyenesre (koordináták felcserélése)
+// ─────────────────────────────────────────────────────────────
+
+export function CoordDiagonalReflectionFigure({
+  px = 4,
+  py = 1,
+  xMin = -1,
+  xMax = 5,
+  yMin = -1,
+  yMax = 5,
+  title = 'Tükrözés az y = x egyenesre: (x; y) → (y; x)',
+  ariaLabel,
+  maxWidth = 430,
+}: {
+  px?: number;
+  py?: number;
+  xMin?: number;
+  xMax?: number;
+  yMin?: number;
+  yMax?: number;
+  title?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const axisId = `cdiag-ax-${uid}`;
+  const grid = makeGrid(xMin, xMax, yMin, yMax, Boolean(title), maxWidth);
+  const { W, H, X, Y } = grid;
+
+  const qx = py;
+  const qy = px;
+  const mx = (px + qx) / 2;
+  const my = (py + qy) / 2;
+  const dMin = Math.max(xMin, yMin);
+  const dMax = Math.min(xMax, yMax);
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      role="img"
+      aria-label={ariaLabel ?? title}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={axisId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={SLATE} />
+        </marker>
+      </defs>
+
+      <CoordGridBase
+        xMin={xMin}
+        xMax={xMax}
+        yMin={yMin}
+        yMax={yMax}
+        grid={grid}
+        axisMarkerId={axisId}
+        title={title}
+      />
+
+      {/* Nyílmentes y = x tükörtengely */}
+      <line
+        data-mirror-axis="true"
+        x1={X(dMin)}
+        y1={Y(dMin)}
+        x2={X(dMax)}
+        y2={Y(dMax)}
+        stroke={ROSE}
+        strokeWidth={2.4}
+        strokeDasharray="6 4"
+      />
+      <text
+        x={X(dMax) - 8}
+        y={Y(dMax) + 16}
+        textAnchor="end"
+        fontSize={11.5}
+        fontWeight={800}
+        fill={ROSE}
+        stroke="#ffffff"
+        strokeWidth={3}
+        paintOrder="stroke"
+      >
+        y = x
+      </text>
+
+      {/* Összekötő szakasz és derékszög a tengelyen */}
+      <line
+        x1={X(px)}
+        y1={Y(py)}
+        x2={X(qx)}
+        y2={Y(qy)}
+        stroke={EMERALD}
+        strokeWidth={1.7}
+        strokeDasharray="4 3"
+      />
+      {px !== py && (
+        <RightAngleMark
+          vx={X(mx)}
+          vy={Y(my)}
+          ux={1}
+          uy={-1}
+          wx={px > py ? 1 : -1}
+          wy={px > py ? 1 : -1}
+          r={10}
+          stroke={ROSE}
+        />
+      )}
+
+      {/* Eredeti P pont */}
+      <circle cx={X(px)} cy={Y(py)} r={5.2} fill={PURPLE} stroke="#ffffff" strokeWidth={1.6} />
+      <text
+        x={X(px) + 8}
+        y={Y(py) + 15}
+        textAnchor="start"
+        fontSize={12}
+        fontWeight={800}
+        fill="#4c1d95"
+        stroke="#ffffff"
+        strokeWidth={3}
+        paintOrder="stroke"
+      >
+        {`P(${fmt(px)}; ${fmt(py)})`}
+      </text>
+
+      {/* Kép P' pont */}
+      <circle cx={X(qx)} cy={Y(qy)} r={5.2} fill={EMERALD} stroke="#ffffff" strokeWidth={1.6} />
+      <text
+        x={X(qx) + 8}
+        y={Y(qy) - 8}
+        textAnchor="start"
+        fontSize={12}
+        fontWeight={800}
+        fill="#065f46"
+        stroke="#ffffff"
+        strokeWidth={3}
+        paintOrder="stroke"
+      >
+        {`P'(${fmt(qx)}; ${fmt(qy)})`}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Origó körüli +90°, -90° és 180° forgatások egy ábrán (síknegyedekkel)
+// ─────────────────────────────────────────────────────────────
+
+export function CoordOriginRotationsAllFigure({
+  px = 3,
+  py = 1,
+  xMax = 4,
+  yMax = 4,
+  title = 'Origó körüli forgatások: +90°, −90° és 180°',
+  ariaLabel,
+  maxWidth = 440,
+}: {
+  px?: number;
+  py?: number;
+  xMax?: number;
+  yMax?: number;
+  title?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const axisId = `cora-ax-${uid}`;
+  const rotCcwId = `cora-ccw-${uid}`;
+  const rotCwId = `cora-cw-${uid}`;
+  const grid = makeGrid(-xMax, xMax, -yMax, yMax, Boolean(title), maxWidth);
+  const { W, H, X, Y } = grid;
+
+  const p90 = { x: -py, y: px };
+  const p180 = { x: -px, y: -py };
+  const pm90 = { x: py, y: -px };
+
+  const ox = X(0);
+  const oy = Y(0);
+  const v0x = X(px) - ox;
+  const v0y = Y(py) - oy;
+  const d = Math.hypot(v0x, v0y) || 1;
+  const rCcw = 28;
+  const rCw = 22;
+
+  const a0x = r2(ox + (v0x / d) * rCcw);
+  const a0y = r2(oy + (v0y / d) * rCcw);
+  const v90x = X(p90.x) - ox;
+  const v90y = Y(p90.y) - oy;
+  const a90x = r2(ox + (v90x / d) * rCcw);
+  const a90y = r2(oy + (v90y / d) * rCcw);
+
+  const b0x = r2(ox + (v0x / d) * rCw);
+  const b0y = r2(oy + (v0y / d) * rCw);
+  const vm90x = X(pm90.x) - ox;
+  const vm90y = Y(pm90.y) - oy;
+  const bm90x = r2(ox + (vm90x / d) * rCw);
+  const bm90y = r2(oy + (vm90y / d) * rCw);
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      role="img"
+      aria-label={ariaLabel ?? title}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={axisId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={SLATE} />
+        </marker>
+        <marker id={rotCcwId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={EMERALD} />
+        </marker>
+        <marker id={rotCwId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={ROSE} />
+        </marker>
+      </defs>
+
+      <CoordGridBase
+        xMin={-xMax}
+        xMax={xMax}
+        yMin={-yMax}
+        yMax={yMax}
+        grid={grid}
+        axisMarkerId={axisId}
+        title={title}
+        showOriginRightAngle={false}
+      />
+
+      {/* Síknegyed jelölések halványan */}
+      <text x={X(xMax - 0.5)} y={Y(yMax - 0.6)} fontSize={13} fontWeight={800} fill="#cbd5e1" textAnchor="end">I.</text>
+      <text x={X(-xMax + 0.5)} y={Y(yMax - 0.6)} fontSize={13} fontWeight={800} fill="#cbd5e1" textAnchor="start">II.</text>
+      <text x={X(-xMax + 0.5)} y={Y(-yMax + 0.6)} fontSize={13} fontWeight={800} fill="#cbd5e1" textAnchor="start">III.</text>
+      <text x={X(xMax - 0.5)} y={Y(-yMax + 0.6)} fontSize={13} fontWeight={800} fill="#cbd5e1" textAnchor="end">IV.</text>
+
+      {/* Sugarak */}
+      <line x1={ox} y1={oy} x2={X(px)} y2={Y(py)} stroke={PURPLE} strokeWidth={1.6} strokeDasharray="4 3" />
+      <line x1={ox} y1={oy} x2={X(p90.x)} y2={Y(p90.y)} stroke={EMERALD} strokeWidth={1.6} strokeDasharray="4 3" />
+      <line x1={ox} y1={oy} x2={X(p180.x)} y2={Y(p180.y)} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" />
+      <line x1={ox} y1={oy} x2={X(pm90.x)} y2={Y(pm90.y)} stroke={ROSE} strokeWidth={1.6} strokeDasharray="4 3" />
+
+      {/* Forgatási ívek */}
+      <path
+        data-arrow-kind="rotation"
+        d={`M ${a0x} ${a0y} A ${rCcw} ${rCcw} 0 0 0 ${a90x} ${a90y}`}
+        fill="none"
+        stroke={EMERALD}
+        strokeWidth={2}
+        markerEnd={`url(#${rotCcwId})`}
+      />
+      <path
+        data-arrow-kind="rotation"
+        d={`M ${b0x} ${b0y} A ${rCw} ${rCw} 0 0 1 ${bm90x} ${bm90y}`}
+        fill="none"
+        stroke={ROSE}
+        strokeWidth={2}
+        markerEnd={`url(#${rotCwId})`}
+      />
+
+      {/* Pontok */}
+      <circle cx={X(px)} cy={Y(py)} r={5.2} fill={PURPLE} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(px) + 7} y={Y(py) - 8} fontSize={11.5} fontWeight={800} fill="#4c1d95" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        {`P(${fmt(px)}; ${fmt(py)})`}
+      </text>
+
+      <circle cx={X(p90.x)} cy={Y(p90.y)} r={5} fill={EMERALD} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(p90.x) - 7} y={Y(p90.y) - 8} textAnchor="end" fontSize={11} fontWeight={800} fill="#065f46" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        {`+90°: (${fmt(p90.x)}; ${fmt(p90.y)})`}
+      </text>
+
+      <circle cx={X(p180.x)} cy={Y(p180.y)} r={5} fill={AMBER} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(p180.x) - 7} y={Y(p180.y) + 16} textAnchor="end" fontSize={11} fontWeight={800} fill="#92400e" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        {`180°: (${fmt(p180.x)}; ${fmt(p180.y)})`}
+      </text>
+
+      <circle cx={X(pm90.x)} cy={Y(pm90.y)} r={5} fill={ROSE} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(pm90.x) + 7} y={Y(pm90.y) + 15} textAnchor="start" fontSize={11} fontWeight={800} fill="#9f1239" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        {`−90°: (${fmt(pm90.x)}; ${fmt(pm90.y)})`}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Középpontos tükrözés tetszőleges C(x0; y0) pontra (felezőponti lépés)
+// ─────────────────────────────────────────────────────────────
+
+export function CoordPointReflectionCenterFigure({
+  px = -1,
+  py = 3,
+  cx = 2,
+  cy = 1,
+  xMin = -2,
+  xMax = 6,
+  yMin = -2,
+  yMax = 4,
+  title = 'Középpontos tükrözés a C(2; 1) pontra',
+  ariaLabel,
+  maxWidth = 440,
+}: {
+  px?: number;
+  py?: number;
+  cx?: number;
+  cy?: number;
+  xMin?: number;
+  xMax?: number;
+  yMin?: number;
+  yMax?: number;
+  title?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const axisId = `cprc-ax-${uid}`;
+  const grid = makeGrid(xMin, xMax, yMin, yMax, Boolean(title), maxWidth);
+  const { W, H, X, Y } = grid;
+
+  const dx = cx - px;
+  const dy = cy - py;
+  const qx = cx + dx;
+  const qy = cy + dy;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      role="img"
+      aria-label={ariaLabel ?? title}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={axisId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={SLATE} />
+        </marker>
+      </defs>
+
+      <CoordGridBase
+        xMin={xMin}
+        xMax={xMax}
+        yMin={yMin}
+        yMax={yMax}
+        grid={grid}
+        axisMarkerId={axisId}
+        title={title}
+      />
+
+      {/* Lépcsők: P -> C és C -> P' */}
+      <line x1={X(px)} y1={Y(py)} x2={X(cx)} y2={Y(py)} stroke={INDIGO} strokeWidth={1.5} strokeDasharray="4 3" />
+      <line x1={X(cx)} y1={Y(py)} x2={X(cx)} y2={Y(cy)} stroke={INDIGO} strokeWidth={1.5} strokeDasharray="4 3" />
+      <RightAngleMark vx={X(cx)} vy={Y(py)} ux={dx > 0 ? -1 : 1} uy={0} wx={0} wy={dy > 0 ? -1 : 1} r={9} stroke={INDIGO} />
+
+      <line x1={X(cx)} y1={Y(cy)} x2={X(qx)} y2={Y(cy)} stroke={EMERALD} strokeWidth={1.5} strokeDasharray="4 3" />
+      <line x1={X(qx)} y1={Y(cy)} x2={X(qx)} y2={Y(qy)} stroke={EMERALD} strokeWidth={1.5} strokeDasharray="4 3" />
+      <RightAngleMark vx={X(qx)} vy={Y(cy)} ux={dx > 0 ? -1 : 1} uy={0} wx={0} wy={dy > 0 ? -1 : 1} r={9} stroke={EMERALD} />
+
+      {/* Összekötő szakasz PP' */}
+      <line x1={X(px)} y1={Y(py)} x2={X(qx)} y2={Y(qy)} stroke={AMBER} strokeWidth={2} />
+
+      {/* Lépés címkék */}
+      <text x={(X(px) + X(cx)) / 2} y={Y(py) - 6} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={INDIGO} stroke="#ffffff" strokeWidth={2.5} paintOrder="stroke">
+        {dx >= 0 ? `+${fmt(dx)}` : fmt(dx)}
+      </text>
+      <text x={X(cx) + 12} y={(Y(py) + Y(cy)) / 2 + 3} textAnchor="start" fontSize={10.5} fontWeight={700} fill={INDIGO} stroke="#ffffff" strokeWidth={2.5} paintOrder="stroke">
+        {dy >= 0 ? `+${fmt(dy)}` : fmt(dy)}
+      </text>
+      <text x={(X(cx) + X(qx)) / 2} y={Y(cy) - 6} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={EMERALD} stroke="#ffffff" strokeWidth={2.5} paintOrder="stroke">
+        {dx >= 0 ? `+${fmt(dx)}` : fmt(dx)}
+      </text>
+      <text x={X(qx) + 12} y={(Y(cy) + Y(qy)) / 2 + 3} textAnchor="start" fontSize={10.5} fontWeight={700} fill={EMERALD} stroke="#ffffff" strokeWidth={2.5} paintOrder="stroke">
+        {dy >= 0 ? `+${fmt(dy)}` : fmt(dy)}
+      </text>
+
+      {/* Pontok */}
+      <circle cx={X(px)} cy={Y(py)} r={5.2} fill={PURPLE} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(px) - 7} y={Y(py) - 8} textAnchor="end" fontSize={11.5} fontWeight={800} fill="#4c1d95" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        {`P(${fmt(px)}; ${fmt(py)})`}
+      </text>
+
+      <circle cx={X(cx)} cy={Y(cy)} r={5.2} fill={AMBER} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(cx) - 8} y={Y(cy) + 15} textAnchor="end" fontSize={11.5} fontWeight={800} fill="#92400e" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        {`C(${fmt(cx)}; ${fmt(cy)})`}
+      </text>
+
+      <circle cx={X(qx)} cy={Y(qy)} r={5.2} fill={EMERALD} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(qx) - 8} y={Y(qy) + 16} textAnchor="end" fontSize={11.5} fontWeight={800} fill="#065f46" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        {`P'(${fmt(qx)}; ${fmt(qy)})`}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 9. Transzformációk összetétele: a sorrend NEM felcserélhető!
+//    P(1; 2): (1) x-tengelyre tükrözés -> (1; -2), majd v(0; +3) -> A(1; 1)
+//             (2) v(0; +3) -> (1; 5), majd x-tengelyre tükrözés -> B(1; -5)
+// ─────────────────────────────────────────────────────────────
+
+export function CoordCompositionOrderFigure({
+  title = 'A sorrend számít: tükrözés + eltolás ≠ eltolás + tükrözés',
+  ariaLabel,
+  maxWidth = 440,
+}: {
+  title?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const axisId = `cco-ax-${uid}`;
+  const vecAId = `cco-va-${uid}`;
+  const vecBId = `cco-vb-${uid}`;
+  const grid = makeGrid(-3, 5, -5, 5, Boolean(title), maxWidth);
+  const { W, H, X, Y } = grid;
+
+  // Út 1 (zöld, balra eltolva x = 1): P(1;2) -> P1(1;-2) -> A(1;1)
+  // Út 2 (piros, szemléltetéshez P(3;2) -> Q1(3;5) -> B(3;-5) — vagy ugyanabból P(1;2) kis vízszintes eltolás nélkül x=1-en,
+  // de a jobb olvashatóság kedvéért az 1. utat P(1;2)-n, a 2. utat pedig mellette P(1;2)-ből enyhén jobbra ívelés helyett két külön kiindulópont nélkül x=1-en)
+  // Let's use x = 2 for P(2; 2), route 1 uses x = 2 slightly offset visually? Better: exact coordinates!
+  // Let's use P(1; 2) -> x-tengely -> (1; -2) -> v(2; 3) -> A(3; 1)
+  // vs. P(1; 2) -> v(2; 3) -> (3; 5) -> x-tengely -> B(3; -5)!
+  // That has ZERO overlap and exact mathematical coordinates!
+  const P = { x: 1, y: 2 };
+  const P1 = { x: 1, y: -2 };
+  const A = { x: 3, y: 1 };
+  const Q1 = { x: 3, y: 5 };
+  const B = { x: 3, y: -5 };
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      role="img"
+      aria-label={ariaLabel ?? title}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={axisId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={SLATE} />
+        </marker>
+        <marker id={vecAId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={EMERALD} />
+        </marker>
+        <marker id={vecBId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={ROSE} />
+        </marker>
+      </defs>
+
+      <CoordGridBase
+        xMin={-3}
+        xMax={5}
+        yMin={-5}
+        yMax={5}
+        grid={grid}
+        axisMarkerId={axisId}
+        title={title}
+        highlightXColor={INDIGO}
+      />
+
+      {/* Nyílmentes x-tengely kiemelés */}
+      <line
+        data-mirror-axis="true"
+        x1={X(-3)}
+        y1={Y(0)}
+        x2={X(5)}
+        y2={Y(0)}
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeDasharray="6 3"
+      />
+
+      {/* 1. sorrend (zöld): előbb x-tengelyre tükrözés, majd v(2; 3) eltolás */}
+      <line x1={X(P.x)} y1={Y(P.y)} x2={X(P1.x)} y2={Y(P1.y)} stroke={EMERALD} strokeWidth={1.8} strokeDasharray="4 3" />
+      <line
+        data-arrow-kind="vector"
+        x1={X(P1.x)}
+        y1={Y(P1.y)}
+        x2={X(A.x)}
+        y2={Y(A.y)}
+        stroke={EMERALD}
+        strokeWidth={2.2}
+        markerEnd={`url(#${vecAId})`}
+      />
+
+      {/* 2. sorrend (rózsaszín): előbb v(2; 3) eltolás, majd x-tengelyre tükrözés */}
+      <line
+        data-arrow-kind="vector"
+        x1={X(P.x)}
+        y1={Y(P.y)}
+        x2={X(Q1.x)}
+        y2={Y(Q1.y)}
+        stroke={ROSE}
+        strokeWidth={2.2}
+        markerEnd={`url(#${vecBId})`}
+      />
+      <line x1={X(Q1.x)} y1={Y(Q1.y)} x2={X(B.x)} y2={Y(B.y)} stroke={ROSE} strokeWidth={1.8} strokeDasharray="4 3" />
+
+      {/* Pontok */}
+      <circle cx={X(P.x)} cy={Y(P.y)} r={5.2} fill={PURPLE} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(P.x) - 8} y={Y(P.y) - 8} textAnchor="end" fontSize={11.5} fontWeight={800} fill="#4c1d95" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        P(1; 2)
+      </text>
+
+      <circle cx={X(P1.x)} cy={Y(P1.y)} r={4.2} fill={EMERALD} stroke="#ffffff" strokeWidth={1.4} />
+      <text x={X(P1.x) - 8} y={Y(P1.y) + 14} textAnchor="end" fontSize={10.5} fontWeight={700} fill="#065f46" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        P₁(1; -2)
+      </text>
+
+      <circle cx={X(A.x)} cy={Y(A.y)} r={5.2} fill={EMERALD} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(A.x) + 8} y={Y(A.y) - 6} textAnchor="start" fontSize={11.5} fontWeight={800} fill="#065f46" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        1.: A(3; 1)
+      </text>
+
+      <circle cx={X(Q1.x)} cy={Y(Q1.y)} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1.4} />
+      <text x={X(Q1.x) + 8} y={Y(Q1.y) + 4} textAnchor="start" fontSize={10.5} fontWeight={700} fill="#9f1239" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        Q₁(3; 5)
+      </text>
+
+      <circle cx={X(B.x)} cy={Y(B.y)} r={5.2} fill={ROSE} stroke="#ffffff" strokeWidth={1.6} />
+      <text x={X(B.x) + 8} y={Y(B.y) + 4} textAnchor="start" fontSize={11.5} fontWeight={800} fill="#9f1239" stroke="#ffffff" strokeWidth={3} paintOrder="stroke">
+        2.: B(3; -5)
+      </text>
+    </svg>
+  );
+}

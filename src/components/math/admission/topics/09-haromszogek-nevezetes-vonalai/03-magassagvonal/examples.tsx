@@ -1,9 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   AltitudeAngleChasingFigure,
+  AltitudeEqualAreaStripFigure,
   AltitudeInverseSideFigure,
   AltitudeTypesComparisonFigure,
   IdentifyAltitudeQuizFigure,
+  IsoscelesAltitudeFigure,
+  ObtuseAltitudeAngleFigure,
   OrthocenterLocationFigure,
 } from './figures';
 
@@ -17,21 +20,23 @@ export const magassagExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin a háromszög magasságával kapcsolatos feladatokban felismerést (melyik szakasz merőleges az oldal egyenesére), tompaszögű és derékszögű háromszögben a magasság helyzetének megállapítását, illetve a magasság által létrehozott derékszögű háromszögek **szögszámítását** kérik. Fontos tudni azt is, hogyan függ össze egy oldal hossza és a hozzá tartozó magasság!`,
+    body: `A 6. osztályos felvételin a háromszög magasságával kapcsolatos feladatokban felismerést (melyik szakasz merőleges az oldal egyenesére), tompaszögű és derékszögű háromszögben a magasság helyzetének megállapítását, a magasság által létrehozott derékszögű háromszögek **szögszámítását**, valamint az oldal–magasság **fordított arányát** és az azonos alap + azonos magasság **területi összehasonlítását** kérik.`,
     typicalTasks: [
       'Melyik berajzolt szakasz a megadott oldalhoz tartozó magasság?',
       'Hova esik a magasság talppontja hegyes-, derék- és tompaszögű háromszögben?',
-      'Számítsd ki a magasság által kettéosztott szög részeit a derékszögű segédháromszögből!',
+      'Számítsd ki a magasság által létrehozott derékszögű segédháromszögek szögeit!',
+      'Hasonlítsd össze két oldal magasságát az a · mₐ = b · mᵦ összefüggéssel!',
     ],
   },
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin a **magasságpont ($M$) helyzete** (hegyesszögű, derékszögű, tompaszögű háromszög), a **magasságvonalas szögszámítás** (derékszögű segédháromszögek és a $CT_bMT_a$ négyszög szögei), valamint az $a \\cdot m_a = b \\cdot m_b$ **fordított arányosság** alkalmazása a leggyakoribb kérdéstípus.`,
+    body: `A 8. osztályos felvételin a **magasságpont ($M$) helyzete** (hegyesszögű, derékszögű, tompaszögű háromszög), a **magasságvonalas szögszámítás** (derékszögű segédháromszögek, külső magasság és a $CT_bMT_a$ négyszög $\\sphericalangle AMB = 180^\\circ - \\gamma$ összefüggése), az $a \\cdot m_a = b \\cdot m_b = c \\cdot m_c$ **fordított arányosság**, valamint az **egyenlő szárú háromszög** magasságának szimmetriája a leggyakoribb kérdéstípus.`,
     typicalTasks: [
       'Hol helyezkedik el a magasságpont különböző típusú háromszögekben?',
       'Mekkora szöget zár be két magasságvonal a magasságpontnál, ha adott a szemközti szög?',
       'Mekkora a másik oldalhoz tartozó magasság, ha adott két oldal és az egyik magasság ($a \\cdot m_a = b \\cdot m_b$)?',
+      'Hogyan használjuk az egyenlő szárú háromszög alaphoz tartozó magasságát oldal- és szögszámításban?',
     ],
   },
 
@@ -63,6 +68,53 @@ Melyik szakasz a háromszög $AB$ oldalához tartozó **magassága**?`,
   },
   {
     type: 'example',
+    title: 'Külső magasság felismerése tompaszögű háromszögben',
+    difficulty: 1,
+    basedOn: 'A magasság helyzete hegyes-, derék- és tompaszögű háromszögben',
+    levels: HATODIK,
+    problem: `Az $ABC$ tompaszögű háromszögben a $B$ csúcsnál tompaszög van. Az $AB$ oldalt jobbra meghosszabbítottuk, és a $C$ csúcsból több szakaszt is húztunk az $AB$ egyenesére: $CP$ az $AB$ oldal felezőpontjába, $CR$ az $AB$ meghosszabbítására ferdén, $CT$ pedig merőlegesen ($CT \\perp AB$) érkezik.
+Melyik szakasz az $AB$ oldalhoz tartozó magasság, és miért esik kívülre?`,
+    figure: (
+      <IdentifyAltitudeQuizFigure
+        variant="obtuse"
+        title="Melyik szakasz a tompaszögű háromszög AB oldalához tartozó magassága?"
+      />
+    ),
+    steps: [
+      {
+        text: `A magasság mindig **merőleges** a szemközti oldal **egyenesére**, függetlenül attól, hogy a talppont az oldalszakaszon belülre vagy kívülre esik.`,
+      },
+      {
+        text: `Mivel $\\sphericalangle ABC$ tompaszög ($> 90^\\circ$), a $C$-ből az $AB$ egyenesére bocsátott merőleges a $B$ csúcson túli meghosszabbításra esik: ez a **$CT$ szakasz**.`,
+      },
+    ],
+    answer: `Az $AB$ oldalhoz tartozó magasság a **$CT$ szakasz** (külső magasság a $B$-nél lévő tompaszög miatt).`,
+  },
+  {
+    type: 'example',
+    title: 'Derékszögű háromszög két befogója mint magasság',
+    difficulty: 1,
+    basedOn: 'A magasság helyzete hegyes-, derék- és tompaszögű háromszögben',
+    problem: `Egy $ABC$ derékszögű háromszögben a derékszög a $C$ csúcsnál van. Az $AC$ befogó hossza $5\\text{ cm}$, a $BC$ befogó hossza $12\\text{ cm}$, az $AB$ átfogó pedig $13\\text{ cm}$.
+Mekkora az $AC$ oldalhoz tartozó $m_b$ magasság, és mekkora a $BC$ oldalhoz tartozó $m_a$ magasság?`,
+    figure: (
+      <AltitudeTypesComparisonFigure
+        mode="right-single"
+        title="Derékszögű háromszög befogói mint magasságok"
+      />
+    ),
+    steps: [
+      {
+        text: `Mivel a $C$ csúcsnál $90^\\circ$-os szög van, az $AC$ és a $BC$ befogók **merőlegesek egymásra** ($AC \\perp BC$).`,
+      },
+      {
+        text: `Ezért az $AC$ ($b$) oldalhoz tartozó magasság maga a $BC$ befogó ($m_b = 12\\text{ cm}$), a $BC$ ($a$) oldalhoz tartozó magasság pedig maga az $AC$ befogó ($m_a = 5\\text{ cm}$).`,
+      },
+    ],
+    answer: `$m_b = \\mathbf{12\\text{ cm}}$ és $m_a = \\mathbf{5\\text{ cm}}$.`,
+  },
+  {
+    type: 'example',
     title: 'Derékszögű háromszög magasságai és magasságpontja',
     difficulty: 1,
     basedOn: 'A magasságpont helye hegyes-, derék- és tompaszögű háromszögben',
@@ -85,6 +137,34 @@ b) Melyik pont a háromszög **magasságpontja** ($M$)?`,
       },
     ],
     answer: `a) $m_b = \\mathbf{8\\text{ cm}}$, $m_a = \\mathbf{6\\text{ cm}}$; b) a magasságpont a **$C$ derékszögű csúcs**.`,
+  },
+  {
+    type: 'example',
+    title: 'Egyenlő szárú háromszög alaphoz tartozó magassága',
+    difficulty: 1,
+    basedOn: 'Magasságvonal egyenlő szárú és szabályos háromszögben',
+    problem: `Egy egyenlő szárú $ABC$ háromszögben $AC = BC$, az $AB$ alap hossza $14\\text{ cm}$, a $C$ csúcsnál lévő szög pedig $\\gamma = 50^\\circ$. Meghúzzuk az $AB$ alapra bocsátott $CT_c$ magasságot.
+a) Mekkora az $AT_c$ szakasz hossza?
+b) Mekkora a $\\sphericalangle ACT_c$ és az $\\alpha$ szög?`,
+    figure: (
+      <IsoscelesAltitudeFigure
+        baseLabel="AB = 14 cm"
+        legLabel="AC = BC"
+        title="Az alaphoz tartozó magasság felezi az alapot és a csúcsszöget"
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Egyenlő szárú háromszögben az alaphoz tartozó $CT_c$ magasság egyben szimmetriatengely, ezért felezi az $AB$ alapot:
+$$AT_c = \\frac{AB}{2} = \\frac{14}{2} = \\mathbf{7\\text{ cm}}.$$`,
+      },
+      {
+        text: `**b)** A szimmetria miatt a $CT_c$ magasság felezi a $C$-nél lévő csúcsszöget is:
+$$\\sphericalangle ACT_c = \\frac{50^\\circ}{2} = \\mathbf{25^\\circ}.$$
+Az $AT_cC$ derékszögű háromszögből pedig $\\alpha = 90^\\circ - 25^\\circ = \\mathbf{65^\\circ}$.`,
+      },
+    ],
+    answer: `a) $AT_c = \\mathbf{7\\text{ cm}}$; b) $\\sphericalangle ACT_c = \\mathbf{25^\\circ}$ és $\\alpha = \\mathbf{65^\\circ}$.`,
   },
 
   // ── 2. Közepes feladatok (difficulty: 2) ──────────────────────────────────
@@ -124,13 +204,15 @@ $$\\sphericalangle BCT_c = 90^\\circ - 64^\\circ = \\mathbf{26^\\circ}.$$
     type: 'example',
     title: 'Tompaszögű háromszög külső magassága',
     difficulty: 2,
-    basedOn: 'A magasság megrajzolása és helyzete',
+    basedOn: 'A magasság helyzete hegyes-, derék- és tompaszögű háromszögben',
     levels: HATODIK,
     problem: `Az $ABC$ háromszögben a $B$ csúcsnál tompaszög van: $\\sphericalangle ABC = 124^\\circ$. Meghúzzuk a $C$ csúcsból az $AB$ oldal egyenesére bocsátott $CT_c$ magasságot (így $T_c$ az $AB$ szakasz $B$-n túli meghosszabbítására esik).
 Mekkora a $\\sphericalangle T_cBC$ és a $\\sphericalangle BCT_c$ szög?`,
     figure: (
-      <AltitudeTypesComparisonFigure
-        mode="obtuse-single"
+      <ObtuseAltitudeAngleFigure
+        obtuseLabel="124°"
+        exteriorLabel="?"
+        askedLabel="?"
         title="Külső magasság és az alapon keletkező mellékszög"
       />
     ),
@@ -178,6 +260,52 @@ $$\\sphericalangle AMB = \\mathbf{116^\\circ}.$$`,
     ],
     answer: `$\\sphericalangle AMB = \\mathbf{116^\\circ}$.`,
   },
+  {
+    type: 'example',
+    title: 'Közös alap és párhuzamos egyenes: területek összehasonlítása',
+    difficulty: 2,
+    basedOn: 'Magasság és terület fogalmi kapcsolata',
+    problem: `Az $e$ egyenes párhuzamos az $AB$ szakasszal. Az $e$ egyenesen felvettünk három különböző pontot ($C_1$, $C_2$, $C_3$), így három háromszög jött létre: $\\triangle ABC_1$ hegyesszögű, $\\triangle ABC_2$ derékszögű, $\\triangle ABC_3$ pedig tompaszögű.
+Melyik háromszög területe a legnagyobb? Indokold a válaszodat!`,
+    figure: <AltitudeEqualAreaStripFigure />,
+    steps: [
+      {
+        text: `Mindhárom háromszögnek **közös az $AB$ alapja**.`,
+      },
+      {
+        text: `Mivel $C_1, C_2, C_3$ az $AB$-vel **párhuzamos $e$ egyenesen** fekszenek, mindhárom csúcs azonos merőleges távolságra van az $AB$ egyenestől — vagyis mindhárom háromszög $AB$ oldalhoz tartozó **$m_c$ magassága egyenlő**!`,
+      },
+      {
+        text: `Azonos alaphoz és azonos magassághoz **egyenlő területű** háromszögek tartoznak, tehát egyik sem nagyobb a másiknál.`,
+      },
+    ],
+    answer: `Mindhárom háromszög **területe egyenlő**, mert közös az $AB$ alapjuk és egyenlő a hozzá tartozó $m_c$ magasságuk.`,
+  },
+  {
+    type: 'example',
+    title: 'Háromszög fajtájának megállapítása a magasságpont helyzetéből',
+    difficulty: 2,
+    basedOn: 'A magasságpont helye hegyes-, derék- és tompaszögű háromszögben',
+    levels: NYOLCADIK,
+    problem: `Három különböző háromszögről csak ennyit árultak el:
+- Az **első** háromszög magasságpontja egybeesik az egyik csúcsával.
+- A **második** háromszög két magasságának talppontja az oldalak meghosszabbítására esik.
+- A **harmadik** háromszög magasságpontja a háromszög belsejében van.
+Osztályozd mindhárom háromszöget a szögei alapján!`,
+    figure: <OrthocenterLocationFigure triangleType="obtuse" />,
+    steps: [
+      {
+        text: `**Első háromszög:** a magasságpont pontosan akkor esik egybe egy csúccsal, ha az ott találkozó két oldal merőleges egymásra — tehát ez **derékszögű háromszög**.`,
+      },
+      {
+        text: `**Második háromszög:** pontosan akkor esik két magasság talppontja az oldalak meghosszabbítására (és $M$ kívülre), ha a háromszögnek van tompaszöge — tehát ez **tompaszögű háromszög**.`,
+      },
+      {
+        text: `**Harmadik háromszög:** az $M$ magasságpont kizárólag **hegyesszögű háromszögben** található a háromszög belsejében.`,
+      },
+    ],
+    answer: `1. **derékszögű**, 2. **tompaszögű**, 3. **hegyesszögű** háromszög.`,
+  },
 
   // ── 3. Haladó feladatok (difficulty: 3) ───────────────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
@@ -185,7 +313,7 @@ $$\\sphericalangle AMB = \\mathbf{116^\\circ}.$$`,
     type: 'example',
     title: 'Két oldal és magasság összehasonlítása (6. osztály)',
     difficulty: 3,
-    basedOn: 'Szögek és a magasság szerepe a háromszögben',
+    basedOn: 'Oldalhossz és magasság fordított kapcsolata',
     levels: HATODIK,
     problem: `Egy háromszög két oldala $a = 12\\text{ cm}$ és $b = 8\\text{ cm}$. Az $a$ oldalhoz tartozó magasság hossza $m_a = 4\\text{ cm}$.
 Mekkora a $b$ oldalhoz tartozó $m_b$ magasság hossza?`,
@@ -231,10 +359,64 @@ A $b$ oldal hossza pedig:
 $$b \\cdot 9{,}6 = 96 \\implies b = \\mathbf{10\\text{ cm}}.$$`,
       },
       {
-        text: `Ellenőrzés: a $10\\text{ cm}$, $10\\text{ cm}$, $12\\text{ cm}$ oldalú egyenlő szárú háromszög létezik ($10 + 10 > 12$), az $m_c = 8\\text{ cm}$ magasság pedig a fél alappal ($6\\text{ cm}$) és a $10\\text{ cm}$-es szárral derékszögű háromszöget alkot ($6^2 + 8^2 = 10^2$).`,
+        text: `Ellenőrzés: a $10\\text{ cm}$, $10\\text{ cm}$, $12\\text{ cm}$ oldalú egyenlő szárú háromszög létezik ($10 + 10 > 12$), és a két egyenlő szárhoz ($a = b = 10\\text{ cm}$) valóban egyenlő magasság ($m_a = m_b = 9{,}6\\text{ cm}$) tartozik!`,
       },
     ],
     answer: `$m_a = \\mathbf{9{,}6\\text{ cm}}$ és $b = \\mathbf{10\\text{ cm}}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Szögszámítás külső magassággal tompaszögű háromszögben (8. osztály)',
+    difficulty: 3,
+    basedOn: 'Szögszámítás magasságvonalakkal és a magasságponttal',
+    levels: NYOLCADIK,
+    problem: `Egy $ABC$ tompaszögű háromszögben $\\alpha = 34^\\circ$ és $\\beta = 118^\\circ$. Meghúzzuk a $C$ csúcsból az $AB$ oldal meghosszabbítására bocsátott $CT_c$ külső magasságot, valamint a $B$ csúcsból az $AC$ oldalra bocsátott $BT_b$ magasságot.
+a) Mekkora a $\\sphericalangle BCT_c$ szög?
+b) Mekkora a $\\sphericalangle CBT_b$ szög?`,
+    figure: (
+      <ObtuseAltitudeAngleFigure
+        obtuseLabel="118°"
+        exteriorLabel="62°"
+        askedLabel="?"
+        title="Külső magasság és belső magasság szögei tompaszögű háromszögben"
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** A $B$ csúcsnál a külső szög a $118^\\circ$-os tompaszög mellékszöge:
+$$\\sphericalangle T_cBC = 180^\\circ - 118^\\circ = 62^\\circ.$$
+A $BT_cC$ derékszögű háromszögből:
+$$\\sphericalangle BCT_c = 90^\\circ - 62^\\circ = \\mathbf{28^\\circ}.$$`,
+      },
+      {
+        text: `**b)** Előbb számítsuk ki a $\\gamma$ szöget az $ABC$ háromszögben:
+$$\\gamma = 180^\\circ - (34^\\circ + 118^\\circ) = 28^\\circ.$$
+Mivel $BT_b \\perp AC$ és $T_b$ az $AC$ oldalon belül van (mind $\\alpha$, mind $\\gamma$ hegyesszög), a $BT_bC$ derékszögű háromszögből:
+$$\\sphericalangle CBT_b = 90^\\circ - 28^\\circ = \\mathbf{62^\\circ}.$$`,
+      },
+    ],
+    answer: `a) $\\sphericalangle BCT_c = \\mathbf{28^\\circ}$; b) $\\sphericalangle CBT_b = \\mathbf{62^\\circ}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Három oldal hosszából a három magasság aránya és sorrendje',
+    difficulty: 3,
+    basedOn: 'Oldalhossz és magasság fordított kapcsolata',
+    problem: `Egy háromszög oldalai $a = 6\\text{ cm}$, $b = 8\\text{ cm}$ és $c = 12\\text{ cm}$.
+a) Állítsd növekvő sorrendbe a három magasságot ($m_a, m_b, m_c$)!
+b) Határozd meg a három magasság $m_a : m_b : m_c$ arányát a legegyszerűbb egész számokkal!`,
+    steps: [
+      {
+        text: `**a)** Mivel a hosszabb oldalhoz mindig rövidebb magasság tartozik, és $a < b < c$ ($6 < 8 < 12$), a magasságok sorrendje pontosan fordított:
+$$m_c < m_b < m_a.$$`,
+      },
+      {
+        text: `**b)** Tudjuk, hogy $6 \\cdot m_a = 8 \\cdot m_b = 12 \\cdot m_c$. Válasszuk a közös szorzatot a $6$, $8$ és $12$ legkisebb közös többszörösének, vagyis $24$-nek (vagy $24k$-nak)! Ekkor:
+$$m_a = \\frac{24k}{6} = 4k, \\qquad m_b = \\frac{24k}{8} = 3k, \\qquad m_c = \\frac{24k}{12} = 2k.$$
+Tehát $m_a : m_b : m_c = \\mathbf{4 : 3 : 2}$.`,
+      },
+    ],
+    answer: `a) $m_c < m_b < m_a$; b) $m_a : m_b : m_c = \\mathbf{4 : 3 : 2}$.`,
   },
 
   // ── Tipikus hibák ─────────────────────────────────────────────────────────
@@ -246,6 +428,29 @@ $$b \\cdot 9{,}6 = 96 \\implies b = \\mathbf{10\\text{ cm}}.$$`,
     wrong: `„Ha a $C$ csúcsból húzott függőleges nem éri el az $AB$ szakaszt, akkor nem lehet magasságot rajzolni az $AB$ oldalhoz.”`,
     why: `A magasságvonal nemcsak az oldalszakaszra, hanem a szemközti oldal **egyenesére** bocsátott merőleges!`,
     right: `Mindig hosszabbítsd meg az oldalt szaggatott vonallal, és arra bocsáss derékszöget a csúcsból!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Egyenes arányossággal számolja a magasságot fordított helyett',
+    wrong: `„Ha a $b$ oldal feleakkora, mint az $a$ oldal, akkor a $b$ oldalhoz tartozó $m_b$ magasság is feleakkora lesz, mint $m_a$.”`,
+    why: `Mivel $a \\cdot m_a = b \\cdot m_b$ állandó, ha az egyik tényező a felére csökken, a másiknak a **kétszeresére** kell nőnie!`,
+    right: `Mindig ellenőrizd: a **rövidebb oldalhoz hosszabb magasság** tartozik ($a : b = m_b : m_a$).`,
+  },
+  {
+    type: 'mistake',
+    title: 'Derékszögű háromszög magasságpontját az átfogó felezőpontjába teszi',
+    levels: NYOLCADIK,
+    wrong: `„Derékszögű háromszögben az $M$ magasságpont az $AB$ átfogó felezőpontja.”`,
+    why: `Az átfogó felezőpontja a **köré írt kör középpontja** ($O$), nem a magasságpont! A két befogó éppen a derékszögű csúcsban merőleges egymásra.`,
+    right: `Derékszögű háromszög **magasságpontja** mindig maga a **derékszögű csúcs** ($M = C$).`,
+  },
+  {
+    type: 'mistake',
+    title: 'Hegyesszögű háromszögben az AMB szöget egyenlőnek veszi γ-val',
+    levels: NYOLCADIK,
+    wrong: `„Ha $\\gamma = 64^\\circ$, akkor a magasságpontnál lévő $\\sphericalangle AMB$ is $64^\\circ$.”`,
+    why: `A $CT_bMT_a$ négyszögben két $90^\\circ$-os szög van, így a másik két szemközti szög ($\\gamma$ és $\\sphericalangle T_bMT_a$) összege **$180^\\circ$**, nem pedig egyenlők!`,
+    right: `Hegyesszögű háromszögben $\\sphericalangle AMB = 180^\\circ - \\gamma$ (itt $180^\\circ - 64^\\circ = \\mathbf{116^\\circ}$).`,
   },
   {
     type: 'tip',

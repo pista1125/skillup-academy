@@ -1,8 +1,10 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   AnalogClockFigure,
-  FractionDecimalHourBarFigure,
+  SpeedTimeConversionFigure,
   TimelineJumpFigure,
+  TimetableTransferFigure,
+  TimeZoneShiftFigure,
 } from './figures';
 
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
@@ -36,11 +38,11 @@ export const idoExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos központi felvételin az időszámítás két területen vizsgázik: egyrészt a **tizedes tört alakban adott időegységek** helyes átszámításában ($1{,}25\\text{ óra} = 1\\text{ óra } 15\\text{ perc}$), másrészt szöveges feladatokban (**időzóna-különbség**, illetve az idő átszámítása **mozgásos feladatokhoz**).`,
+    body: `A 8. osztályos központi felvételin az időszámítás két területen vizsgázik: egyrészt a **tizedes tört alakban adott időegységek** helyes átszámításában ($1{,}25\\text{ óra} = 1\\text{ óra } 15\\text{ perc}$), másrészt szöveges feladatokban (**időzóna-különbség**, illetve az idő és sebesség átszámítása **mozgásos feladatokhoz**).`,
     typicalTasks: [
       'Tizedes órák és percek átszámítása vegyes alakba és fordítva.',
       'Egyszerű időzónás utazási feladatok (pl. Budapest–London vagy Budapest–New York).',
-      'Időkülönbség és mértékegység-váltás sebességes, találkozásos szöveges feladatokban.',
+      'Időkülönbség, perc → óra és km/h ↔ m/s átváltás mozgásos szöveges feladatokban.',
     ],
   },
 
@@ -50,7 +52,7 @@ export const idoExamples: LessonBlock[] = [
     type: 'example',
     title: 'Mutatós óra leolvasása és időtartam ugyanazon a napon',
     difficulty: 1,
-    basedOn: 'Az idő mértékegységei és az óra leolvasása',
+    basedOn: 'Időpont, időtartam és az óra leolvasása',
     levels: NEGYEDIK,
     problem: `Bori $14:20$-kor kezdett el zongorázni, és az órára nézve pontosan akkor fejezte be a gyakorlást, amikor a délutáni óra mutatói az ábrán látható helyzetben álltak.
 a) Hány óra van az ábrán látható délutáni órán ($24$ órás formában)?
@@ -80,6 +82,29 @@ b) Hány percig gyakorolt Bori?`,
   },
   {
     type: 'example',
+    title: 'Alapvető időátváltások hét, nap, óra és perc között',
+    difficulty: 1,
+    basedOn: 'Az idő mértékegységei és a 60-as váltószám',
+    levels: NEGYEDIK,
+    problem: `Pótold a hiányzó számokat!
+a) $3\\text{ hét } 4\\text{ nap} = \\square\\text{ nap}$
+b) $2\\text{ nap } 6\\text{ óra} = \\square\\text{ óra}$
+c) $145\\text{ perc} = \\square\\text{ óra } \\square\\text{ perc}$`,
+    steps: [
+      {
+        text: `**a)** $1\\text{ hét} = 7\\text{ nap}$, így $3\\text{ hét} = 21\\text{ nap}$. Összesen: $21 + 4 = \\mathbf{25\\text{ nap}}$.`,
+      },
+      {
+        text: `**b)** $1\\text{ nap} = 24\\text{ óra}$, így $2\\text{ nap} = 48\\text{ óra}$. Összesen: $48 + 6 = \\mathbf{54\\text{ óra}}$.`,
+      },
+      {
+        text: `**c)** $2\\text{ óra} = 120\\text{ perc}$, a maradék $145 - 120 = 25\\text{ perc}$, tehát $\\mathbf{2\\text{ óra } 25\\text{ perc}}$.`,
+      },
+    ],
+    answer: `a) $25\\text{ nap}$; b) $54\\text{ óra}$; c) $2\\text{ óra } 25\\text{ perc}$.`,
+  },
+  {
+    type: 'example',
     title: 'Átváltás 60-as váltószámmal és óra törtrésze',
     difficulty: 1,
     basedOn: 'Törtrészek órából és percből',
@@ -103,9 +128,30 @@ c) $270\\text{ perc} = \\square\\text{ óra } \\square\\text{ perc}$`,
   },
   {
     type: 'example',
+    title: 'Másodpercből percbe és óra törtrészeinek összehasonlítása',
+    difficulty: 1,
+    basedOn: 'Törtrészek órából és percből',
+    levels: HATODIK,
+    problem: `a) Hány perc és hány másodperc $400\\text{ mp}$?
+b) Melyik hosszabb: $\\frac{2}{3}\\text{ óra}$ vagy $\\frac{3}{5}\\text{ óra}$, és hány perccel?`,
+    steps: [
+      {
+        text: `**a)** $6 \\cdot 60 = 360\\text{ mp}$, a maradék $400 - 360 = 40\\text{ mp}$, tehát $\\mathbf{6\\text{ perc } 40\\text{ mp}}$.`,
+      },
+      {
+        text: `**b)** Számoljuk ki mindkettőt percben:
+- $\\frac{2}{3}\\text{ óra} = (60 : 3) \\cdot 2 = 40\\text{ perc}$
+- $\\frac{3}{5}\\text{ óra} = (60 : 5) \\cdot 3 = 36\\text{ perc}$
+Tehát a $\\frac{2}{3}\\text{ óra}$ a hosszabb, pontosan $40 - 36 = \\mathbf{4\\text{ perccel}}$.`,
+      },
+    ],
+    answer: `a) $6\\text{ perc } 40\\text{ mp}$; b) $\\frac{2}{3}\\text{ óra}$ a hosszabb, $4\\text{ perccel}$.`,
+  },
+  {
+    type: 'example',
     title: 'Tizedes tört alakban adott idő átszámítása',
     difficulty: 1,
-    basedOn: 'Vegyes alakok és tizedes törtként megadott idő',
+    basedOn: 'Tizedes törtként megadott idő átváltása',
     levels: NYOLCADIK,
     problem: `Számítsd át órára és percre (vagy percre és másodpercre), illetve tizedes órára!
 a) $2{,}35\\text{ óra} = \\square\\text{ óra } \\square\\text{ perc}$
@@ -131,7 +177,7 @@ c) $1\\text{ óra } 18\\text{ perc} = \\square\\text{ óra}$`,
     type: 'example',
     title: 'Érkezési idő és egyszerű buszmenetrend',
     difficulty: 2,
-    basedOn: 'Menetrendek olvasása',
+    basedOn: 'Menetrendek és átszállásos feladatok',
     levels: NEGYEDIK,
     problem: `Az alábbi táblázat egy kirándulóbusz menetrendjét mutatja:
 
@@ -170,7 +216,7 @@ Várakozási idő $09:10$-től $10:00$-ig: $60 - 10 = \\mathbf{50\\text{ perc}}$
     type: 'example',
     title: 'Éjfélen átnyúló utazás és menetrendi átszállás',
     difficulty: 2,
-    basedOn: 'Átváltás 60-as váltószámmal és éjfél átlépése',
+    basedOn: 'Időtartam számítása egész órára ugrással és éjfélen át',
     levels: HATODIK,
     problem: `Egy nemzetközi éjszakai vonat $22:45$-kor indul Budapestről, és másnap reggel $07:15$-kor érkezik meg a célállomásra.
 a) Mennyi ideig tartott az utazás?
@@ -201,6 +247,29 @@ Az érkezési időhöz adjunk $24$ percet: $07:15 + 24\\text{ perc} = \\mathbf{0
   },
   {
     type: 'example',
+    title: 'Időtartam kivonása 60-as kölcsönkéréssel',
+    difficulty: 2,
+    basedOn: 'Tipikus 60-as és 100-as csapdák és ellenőrzés',
+    levels: HATODIK,
+    problem: `Egy kerékpárverseny első szakasza $2\\text{ óra } 15\\text{ percig}$, a második szakasza pedig $1\\text{ óra } 48\\text{ percig}$ tartott.
+a) Mennyi időt versenyzett a győztes összesen?
+b) Mennyivel volt hosszabb az első szakasz a másodiknál?`,
+    steps: [
+      {
+        text: `**a)** Adjuk össze az órákat és a perceket külön:
+$(2 + 1)\\text{ óra} + (15 + 48)\\text{ perc} = 3\\text{ óra } 63\\text{ perc}$.
+Mivel $63\\text{ perc} = 1\\text{ óra } 3\\text{ perc}$, az összes idő: $\\mathbf{4\\text{ óra } 3\\text{ perc}}$.`,
+      },
+      {
+        text: `**b)** Kivonáskor a $15$ percből nem tudjuk kivonni a $48$ percet, ezért kérjünk kölcsön $1$ órát ($60$ percet):
+$2\\text{ óra } 15\\text{ perc} = 1\\text{ óra } 75\\text{ perc}$.
+Így a különbség: $(1 - 1)\\text{ óra} + (75 - 48)\\text{ perc} = \\mathbf{27\\text{ perc}}$.`,
+      },
+    ],
+    answer: `a) $4\\text{ óra } 3\\text{ perc}$; b) $27\\text{ perccel}$.`,
+  },
+  {
+    type: 'example',
     title: 'Repülőút időzóna-eltolódással',
     difficulty: 2,
     basedOn: 'Időzónák egyszerű esetben',
@@ -208,6 +277,12 @@ Az érkezési időhöz adjunk $24$ percet: $07:15 + 24\\text{ perc} = \\mathbf{0
     problem: `Budapest és Dubaj között $+3$ óra az időeltolódás (amikor Budapesten $12:00$ óra van, Dubajban már $15:00$). Egy repülőgép helyi idő szerint $14:25$-kor száll fel Budapestről, és $5\\text{ óra } 45\\text{ perc}$ múlva landol Dubajban.
 a) Hány óra van Budapesten a leszállás pillanatában?
 b) Hány óra van helyi idő szerint Dubajban a leszállás pillanatában?`,
+    figure: (
+      <TimeZoneShiftFigure
+        title="Időeltolódás Budapest és Dubaj között (+3 óra)"
+        maxWidth={470}
+      />
+    ),
     steps: [
       {
         text: `**a)** Adjuk hozzá a repülési időt a budapesti induláshoz:
@@ -221,6 +296,28 @@ $$20:10 + 3\\text{ óra} = \\mathbf{23:10}\\text{ (dubaji helyi idő)}.$$`,
     ],
     answer: `a) $20:10$; b) $23:10$.`,
   },
+  {
+    type: 'example',
+    title: 'Sebesség átváltása km/h és m/s között',
+    difficulty: 2,
+    basedOn: 'Idő a mozgásos feladatokban',
+    levels: NYOLCADIK,
+    problem: `a) Egy autó $90\\text{ km/h}$ sebességgel halad az autópályán. Hány métert tesz meg $1$ másodperc alatt, illetve $15$ másodperc alatt?
+b) Egy sprinter $100\\text{ métert}$ $10$ másodperc alatt fut le. Hány $\\text{km/h}$ az átlagsebessége?`,
+    figure: <SpeedTimeConversionFigure maxWidth={470} />,
+    steps: [
+      {
+        text: `**a)** Váltsuk át a $90\\text{ km/h}$-t $\\text{m/s}$-ba ($: 3{,}6$):
+$$90 : 3{,}6 = \\mathbf{25\\text{ m/s}}.$$
+Ez azt jelenti, hogy $1$ másodperc alatt $25\\text{ métert}$, $15$ másodperc alatt pedig $15 \\cdot 25 = \\mathbf{375\\text{ métert}}$ tesz meg.`,
+      },
+      {
+        text: `**b)** A sprinter sebessége: $v = \\frac{100\\text{ m}}{10\\text{ s}} = 10\\text{ m/s}$.
+Váltsuk át $\\text{km/h}$-ba ($\\cdot 3{,}6$): $10 \\cdot 3{,}6 = \\mathbf{36\\text{ km/h}}$.`,
+      },
+    ],
+    answer: `a) $25\\text{ m}$ ($25\\text{ m/s}$), $15$ mp alatt $375\\text{ m}$; b) $36\\text{ km/h}$.`,
+  },
 
   // ── 3. Haladó feladatok (difficulty: 3) ───────────────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
@@ -228,7 +325,7 @@ $$20:10 + 3\\text{ óra} = \\mathbf{23:10}\\text{ (dubaji helyi idő)}.$$`,
     type: 'example',
     title: 'Késő vonat és pontos időpont visszaszámolása',
     difficulty: 3,
-    basedOn: 'Időtartam számítása és érkezési idő',
+    basedOn: 'Időtartam számítása egész órára ugrással és éjfélen át',
     levels: NEGYEDIK,
     problem: `Zoli egy $1\\text{ óra } 25\\text{ perces}$ mozifilmre ment. A film előtt $10\\text{ percig}$ reklámokat vetítettek, és a mozi végén $16:50$-kor lépett ki az ajtón.
 a) Hány óra hány perckor kezdődött a vetítés (a reklámokkal együtt)?
@@ -250,9 +347,9 @@ Hazaérkezése ($16:50 + 25\\text{ perc}$): $16:50 + 10\\text{ perc} + 15\\text{
   },
   {
     type: 'example',
-    title: 'Átszállásos menetrend és átlagos utazási idő',
+    title: 'Átszállásos menetrend és teljes utazási idő',
     difficulty: 3,
-    basedOn: 'Menetrendek, átszállások és várakozási idő',
+    basedOn: 'Menetrendek és átszállásos feladatok',
     levels: HATODIK,
     problem: `Marci Szegedre utazik busszal és vonattal. A busz $07:48$-kor indul a faluból, és $37\\text{ perc}$ alatt ér a vasútállomásra. Az állomásról az alábbi vonatok indulnak:
 - 1. vonat: $08:20 \\to 09:55$
@@ -260,6 +357,7 @@ Hazaérkezése ($16:50 + 25\\text{ perc}$): $16:50 + 10\\text{ perc} + 15\\text{
 - 3. vonat: $09:05 \\to 10:30$
 a) Mikor ér Marci a vasútállomásra, és melyik a legkorábbi vonat, amelyet elér (ha az átszálláshoz legalább $10\\text{ perc}$ kell)?
 b) Mennyi a teljes utazási ideje a faluból Szegedre (a várakozással együtt)?`,
+    figure: <TimetableTransferFigure maxWidth={470} />,
     steps: [
       {
         text: `**a)** A busz érkezése: $07:48 + 37\\text{ perc} = 07:48 + 12\\text{ perc} + 25\\text{ perc} = \\mathbf{08:25}$.
@@ -280,7 +378,7 @@ Teljes idő: $\\mathbf{2\\text{ óra } 22\\text{ perc}}$.`,
     type: 'example',
     title: 'Mozgásos feladat és tizedes idő átszámítása',
     difficulty: 3,
-    basedOn: 'Időátváltás a mozgásos feladatokban',
+    basedOn: 'Idő a mozgásos feladatokban',
     levels: NYOLCADIK,
     problem: `Egy kerékpáros $08:20$-kor indul, és $24\\text{ km/óra}$ átlagsebességgel teker $30\\text{ km}$-t egy pihenőhelyig, ahol $0{,}4\\text{ órát}$ pihen. Ezután még $18\\text{ km}$-t tesz meg $20\\text{ km/óra}$ sebességgel.
 a) Mennyi időt töltött a kerékpáros összesen az úton (a pihenővel együtt), órában tizedes törtként?
@@ -301,8 +399,30 @@ $0{,}55 \\cdot 60 = 33\\text{ perc}$, tehát a teljes időtartam $2\\text{ óra 
     ],
     answer: `a) $2{,}55\\text{ óra}$; b) $10:53$-kor.`,
   },
+  {
+    type: 'example',
+    title: 'Időzóna-visszaszámolás keletről nyugatra és éjfél átlépése',
+    difficulty: 3,
+    basedOn: 'Időzónák egyszerű esetben',
+    levels: NYOLCADIK,
+    problem: `New Yorkban $6$ órával kevesebb van, mint Budapesten ($-6$ óra). Egy éjszakai járat helyi idő szerint $19:45$-kor indul New Yorkból, és a repülési idő $8{,}5\\text{ óra}$.
+a) Hány óra van New Yorkban a leszállás pillanatában (melyik napon)?
+b) Hány óra van helyi idő szerint Budapesten a leszálláskor?`,
+    steps: [
+      {
+        text: `**a)** A $8{,}5\\text{ óra} = 8\\text{ óra } 30\\text{ perc}$.
+New York-i idő szerint: $19:45 + 8\\text{ óra } 30\\text{ perc} = 27:75 = 28:15$.
+Mivel egy nap $24$ óra, $28:15 - 24:00 = \\mathbf{04:15}$ (másnap hajnalban).`,
+      },
+      {
+        text: `**b)** Budapesten $6$ órával **több** van, mint New Yorkban ($+6$ óra):
+$$04:15 + 6\\text{ óra} = \\mathbf{10:15}\\text{ (másnap délelőtt, budapesti idő)}.$$`,
+      },
+    ],
+    answer: `a) Másnap $04:15$; b) másnap $10:15$.`,
+  },
 
-  // ── Tipikus hibák ──────────────────────────────────────────────────────────
+  // ── Tipikus hibák (4 db) ──────────────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
@@ -313,11 +433,12 @@ $0{,}55 \\cdot 60 = 33\\text{ perc}$, tehát a teljes időtartam $2\\text{ óra 
     right: `Ha a rövid mutató a $9$-es és a $10$-es között van, az óra még mindig **$9$** (mert még nem érte el a $10$-est)!`,
   },
   {
-    type: 'tip',
-    title: 'A „23:60” trükk éjfél átlépésekor (6. osztály)',
+    type: 'mistake',
+    title: 'Elfelejti a várakozási időt átszálláskor',
     levels: HATODIK,
-    body: `Ha $21:47$-től éjfélig ($24:00$) akarod kiszámolni az időt, ne $24:00$-ból próbálj kivonni! Írd át fejben a $24:00$-t úgy, hogy **$23\\text{ óra } 60\\text{ perc}$** ($23:60$). Így rögtön külön vonhatod ki az órákat és a perceket:
-$$(23 - 21)\\text{ óra} = 2\\text{ óra}, \\qquad (60 - 47)\\text{ perc} = 13\\text{ perc} \\implies \\mathbf{2\\text{ óra } 13\\text{ perc}}!$$`,
+    wrong: `„Ha a busz $30$ perc, a vonat $1$ óra $10$ perc, akkor a teljes utazás $1$ óra $40$ perc, függetlenül attól, mennyit vártam az állomáson.”`,
+    why: `Az átszálláskor eltöltött várakozási idő is része a teljes utazási időtartamnak! Csak akkor egyezik meg a kettő, ha külön a „menetidőt” (utazással töltött időt) kérdezik.`,
+    right: `Teljes utazási idő $= \\text{végső érkezés} - \\text{első indulás}$ (ez automatikusan tartalmazza a várakozást is!).`,
   },
   {
     type: 'mistake',
@@ -325,10 +446,25 @@ $$(23 - 21)\\text{ óra} = 2\\text{ óra}, \\qquad (60 - 47)\\text{ perc} = 13\\
     levels: NYOLCADIK,
     wrong: `„Ha Budapesten $12:00$ van és New Yorkban $06:00$ ($-6$ óra eltérés), akkor egy $15:00$-kor New Yorkból induló és $8$ órás repülés után $23:00 - 6:00 = 17:00$-kor szállunk le Budapesten.”`,
     why: `Budapest **keletebbre** van New Yorktól, ezért Budapesten $6$ órával **több** van ($+6$ óra), nem kevesebb!`,
-    right: `New Yorki idő szerint $15:00 + 8\\text{ óra} = 23:00$-kor szállunk le, ami Budapesten $+6$ órával több, azaz másnap reggel **$05:00$**!`,
+    right: `New York-i idő szerint $15:00 + 8\\text{ óra} = 23:00$-kor szállunk le, ami Budapesten $+6$ órával több, azaz másnap reggel **$05:00$**!`,
+  },
+  {
+    type: 'mistake',
+    title: 'A 20 percet 0,2 órának írja be a sebességképletbe',
+    levels: NYOLCADIK,
+    wrong: `„$60\\text{ km/h}$ sebességgel $20$ perc alatt $60 \\cdot 0{,}2 = 12\\text{ km}$-t tesz meg az autó.”`,
+    why: `A $0{,}2\\text{ óra}$ nem $20$ perc, hanem $0{,}2 \\cdot 60 = 12\\text{ perc}$! A $20\\text{ perc}$ az órának a **harmada** ($\\frac{20}{60} = \\frac{1}{3}\\text{ óra}$).`,
+    right: `$20\\text{ perc} = \\frac{1}{3}\\text{ óra}$, így a megtett út $60 \\cdot \\frac{1}{3} = \\mathbf{20\\text{ km}}$.`,
+  },
+  {
+    type: 'tip',
+    title: 'A „23:60” trükk éjfél átlépésekor (6. osztály)',
+    levels: HATODIK,
+    body: `Ha $21:47$-től éjfélig ($24:00$) akarod kiszámolni az időt, ne $24:00$-ból próbálj kivonni! Írd át fejben a $24:00$-t úgy, hogy **$23\\text{ óra } 60\\text{ perc}$** ($23:60$). Így rögtön külön vonhatod ki az órákat és a perceket:
+$$(23 - 21)\\text{ óra} = 2\\text{ óra}, \\qquad (60 - 47)\\text{ perc} = 13\\text{ perc} \\implies \\mathbf{2\\text{ óra } 13\\text{ perc}}!$$`,
   },
 
-  // ── Így jöhet a felvételin ────────────────────────────────────────────────
+  // ── Így jöhet a felvételin (MEGLÉVŐK VÁLTOZATLANUL) ───────────────────────
   { type: 'section', title: 'Így jöhet a felvételin' },
   {
     type: 'exam-task',

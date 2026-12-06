@@ -861,3 +861,430 @@ export function GridDistanceMidpointFigure({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 4. Tengelypárhuzamos egyenesek (x = c és y = c) ábrája
+// ─────────────────────────────────────────────────────────────
+
+export function ParallelLinesFigure({
+  xMin = -4,
+  xMax = 5,
+  yMin = -3,
+  yMax = 4,
+  vLines = [],
+  hLines = [],
+  points = [],
+  polygon,
+  title,
+  ariaLabel,
+  maxWidth = 440,
+}: {
+  xMin?: number;
+  xMax?: number;
+  yMin?: number;
+  yMax?: number;
+  vLines?: { x: number; label?: string; color?: PointColor }[];
+  hLines?: { y: number; label?: string; color?: PointColor }[];
+  points?: PlottedPoint[];
+  polygon?: [number, number][];
+  title?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const axisArrId = `pl-ax-${uid}`;
+
+  const cols = xMax - xMin;
+  const rows = yMax - yMin;
+  const padX = 28;
+  const padTop = title ? 32 : 16;
+  const padBottom = 22;
+  const u = Math.min(34, Math.floor((440 - padX * 2) / Math.max(cols, 1)));
+  const W = cols * u + padX * 2;
+  const H = rows * u + padTop + padBottom;
+
+  const X = (x: number) => padX + (x - xMin) * u;
+  const Y = (y: number) => padTop + (yMax - y) * u;
+  const fmt = (n: number) => String(n).replace('.', ',');
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={ariaLabel ?? title ?? 'Tengelypárhuzamos egyenesek a koordináta-rendszerben'}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={axisArrId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={SLATE} />
+        </marker>
+      </defs>
+
+      {title && (
+        <text x={W / 2} y={19} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* Rács */}
+      {Array.from({ length: cols + 1 }, (_, i) => xMin + i).map((tx) => (
+        <line key={`vx-${tx}`} x1={X(tx)} x2={X(tx)} y1={Y(yMax)} y2={Y(yMin)} stroke={GRID} strokeWidth={1} />
+      ))}
+      {Array.from({ length: rows + 1 }, (_, i) => yMin + i).map((ty) => (
+        <line key={`hy-${ty}`} x1={X(xMin)} x2={X(xMax)} y1={Y(ty)} y2={Y(ty)} stroke={GRID} strokeWidth={1} />
+      ))}
+
+      {/* Opcionális sokszög (pl. téglalap) */}
+      {polygon && polygon.length >= 3 && (
+        <polygon
+          points={polygon.map(([px, py]) => `${X(px)},${Y(py)}`).join(' ')}
+          fill={SOFT_INDIGO}
+          fillOpacity={0.5}
+          stroke={INDIGO}
+          strokeWidth={2}
+        />
+      )}
+
+      {/* Tengelyek */}
+      {yMin <= 0 && yMax >= 0 && (
+        <line x1={X(xMin) - 6} x2={X(xMax) + 10} y1={Y(0)} y2={Y(0)} stroke={SLATE} strokeWidth={1.7} markerEnd={`url(#${axisArrId})`} />
+      )}
+      {xMin <= 0 && xMax >= 0 && (
+        <line x1={X(0)} x2={X(0)} y1={Y(yMin) + 6} y2={Y(yMax) - 10} stroke={SLATE} strokeWidth={1.7} markerEnd={`url(#${axisArrId})`} />
+      )}
+      {yMin <= 0 && yMax >= 0 && (
+        <text x={X(xMax) + 13} y={Y(0) + 4} fontSize={12.5} fontWeight={800} fontStyle="italic" fill={SLATE}>
+          x
+        </text>
+      )}
+      {xMin <= 0 && xMax >= 0 && (
+        <text x={X(0) + 8} y={Y(yMax) - 4} fontSize={12.5} fontWeight={800} fontStyle="italic" fill={SLATE}>
+          y
+        </text>
+      )}
+
+      {Array.from({ length: cols + 1 }, (_, i) => xMin + i).map(
+        (tx) =>
+          tx !== 0 && (
+            <text key={`xt-${tx}`} x={X(tx)} y={Y(0) + 13} textAnchor="middle" fontSize={10} fontWeight={600} fill={MUTED}>
+              {tx}
+            </text>
+          ),
+      )}
+      {Array.from({ length: rows + 1 }, (_, i) => yMin + i).map(
+        (ty) =>
+          ty !== 0 && (
+            <text key={`yt-${ty}`} x={X(0) - 6} y={Y(ty) + 3.5} textAnchor="end" fontSize={10} fontWeight={600} fill={MUTED}>
+              {ty}
+            </text>
+          ),
+      )}
+
+      {/* Függőleges egyenesek (x = c) */}
+      {vLines.map((vl, idx) => {
+        const th = colorHex(vl.color ?? 'indigo');
+        return (
+          <g key={`vl-${idx}`}>
+            <line x1={X(vl.x)} y1={Y(yMax) - 4} x2={X(vl.x)} y2={Y(yMin) + 4} stroke={th.fill} strokeWidth={2.4} strokeDasharray="6 3" />
+            {vl.label && (
+              <text
+                x={X(vl.x) + 6}
+                y={Y(yMax) + 12}
+                fontSize={11.5}
+                fontWeight={800}
+                fill={th.text}
+                stroke="#ffffff"
+                strokeWidth={3}
+                paintOrder="stroke"
+              >
+                {vl.label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+
+      {/* Vízszintes egyenesek (y = c) */}
+      {hLines.map((hl, idx) => {
+        const th = colorHex(hl.color ?? 'emerald');
+        return (
+          <g key={`hl-${idx}`}>
+            <line x1={X(xMin) - 4} y1={Y(hl.y)} x2={X(xMax) + 4} y2={Y(hl.y)} stroke={th.fill} strokeWidth={2.4} strokeDasharray="6 3" />
+            {hl.label && (
+              <text
+                x={X(xMax) - 4}
+                y={Y(hl.y) - 6}
+                textAnchor="end"
+                fontSize={11.5}
+                fontWeight={800}
+                fill={th.text}
+                stroke="#ffffff"
+                strokeWidth={3}
+                paintOrder="stroke"
+              >
+                {hl.label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+
+      {/* Pontok */}
+      {points.map((pt) => {
+        const th = colorHex(pt.color ?? 'purple');
+        const px = X(pt.x);
+        const py = Y(pt.y);
+        const labelStr = pt.showCoords ? `${pt.label}(${fmt(pt.x)}; ${fmt(pt.y)})` : pt.label;
+        return (
+          <g key={`${pt.label}-${pt.x}-${pt.y}`}>
+            <circle cx={px} cy={py} r={5} fill={th.fill} stroke="#ffffff" strokeWidth={1.6} />
+            <text
+              x={px + (pt.dx ?? 8)}
+              y={py + (pt.dy ?? -8)}
+              fontSize={11.5}
+              fontWeight={800}
+              fill={th.text}
+              stroke="#ffffff"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
+              {labelStr}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5. Ferde szakasz hossza derékszögű segédháromszöggel (8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function DiagonalDistanceFigure({
+  ax = -1,
+  ay = -1,
+  bx = 3,
+  by = 2,
+  xMin = -3,
+  xMax = 5,
+  yMin = -2,
+  yMax = 4,
+  labelA = 'A',
+  labelB = 'B',
+  showLegs = true,
+  showHypotenuseLabel = true,
+  hypotenuseText,
+  title,
+  ariaLabel,
+  maxWidth = 440,
+}: {
+  ax?: number;
+  ay?: number;
+  bx?: number;
+  by?: number;
+  xMin?: number;
+  xMax?: number;
+  yMin?: number;
+  yMax?: number;
+  labelA?: string;
+  labelB?: string;
+  showLegs?: boolean;
+  showHypotenuseLabel?: boolean;
+  hypotenuseText?: string;
+  title?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const axisArrId = `dd-ax-${uid}`;
+
+  const cols = xMax - xMin;
+  const rows = yMax - yMin;
+  const padX = 28;
+  const padTop = title ? 32 : 16;
+  const padBottom = 22;
+  const u = Math.min(34, Math.floor((440 - padX * 2) / Math.max(cols, 1)));
+  const W = cols * u + padX * 2;
+  const H = rows * u + padTop + padBottom;
+
+  const X = (x: number) => padX + (x - xMin) * u;
+  const Y = (y: number) => padTop + (yMax - y) * u;
+  const fmt = (n: number) => String(n).replace('.', ',');
+
+  const dx = Math.abs(bx - ax);
+  const dy = Math.abs(by - ay);
+  const dist = Math.hypot(dx, dy);
+  const distStr = hypotenuseText ?? (Number.isInteger(dist) ? `d = ${dist}` : `d = √${dx * dx + dy * dy}`);
+
+  // Derékszög csúcsa: C(bx; ay)
+  const cx = X(bx);
+  const cy = Y(ay);
+  const sx = ax < bx ? -1 : 1;
+  const sy = by > ay ? -1 : 1;
+  const raR = Math.min(14, u * 0.48);
+  const sweep = sx * sy === 1 ? 1 : 0;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={ariaLabel ?? title ?? 'Ferde szakasz távolsága a koordináta-rendszerben'}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={axisArrId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={SLATE} />
+        </marker>
+      </defs>
+
+      {title && (
+        <text x={W / 2} y={19} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* Rács */}
+      {Array.from({ length: cols + 1 }, (_, i) => xMin + i).map((tx) => (
+        <line key={`vx-${tx}`} x1={X(tx)} x2={X(tx)} y1={Y(yMax)} y2={Y(yMin)} stroke={GRID} strokeWidth={1} />
+      ))}
+      {Array.from({ length: rows + 1 }, (_, i) => yMin + i).map((ty) => (
+        <line key={`hy-${ty}`} x1={X(xMin)} x2={X(xMax)} y1={Y(ty)} y2={Y(ty)} stroke={GRID} strokeWidth={1} />
+      ))}
+
+      {/* Tengelyek */}
+      {yMin <= 0 && yMax >= 0 && (
+        <line x1={X(xMin) - 6} x2={X(xMax) + 10} y1={Y(0)} y2={Y(0)} stroke={SLATE} strokeWidth={1.7} markerEnd={`url(#${axisArrId})`} />
+      )}
+      {xMin <= 0 && xMax >= 0 && (
+        <line x1={X(0)} x2={X(0)} y1={Y(yMin) + 6} y2={Y(yMax) - 10} stroke={SLATE} strokeWidth={1.7} markerEnd={`url(#${axisArrId})`} />
+      )}
+      {yMin <= 0 && yMax >= 0 && (
+        <text x={X(xMax) + 13} y={Y(0) + 4} fontSize={12.5} fontWeight={800} fontStyle="italic" fill={SLATE}>
+          x
+        </text>
+      )}
+      {xMin <= 0 && xMax >= 0 && (
+        <text x={X(0) + 8} y={Y(yMax) - 4} fontSize={12.5} fontWeight={800} fontStyle="italic" fill={SLATE}>
+          y
+        </text>
+      )}
+      {Array.from({ length: cols + 1 }, (_, i) => xMin + i).map(
+        (tx) =>
+          tx !== 0 && (
+            <text key={`xt-${tx}`} x={X(tx)} y={Y(0) + 13} textAnchor="middle" fontSize={10} fontWeight={600} fill={MUTED}>
+              {tx}
+            </text>
+          ),
+      )}
+      {Array.from({ length: rows + 1 }, (_, i) => yMin + i).map(
+        (ty) =>
+          ty !== 0 && (
+            <text key={`yt-${ty}`} x={X(0) - 6} y={Y(ty) + 3.5} textAnchor="end" fontSize={10} fontWeight={600} fill={MUTED}>
+              {ty}
+            </text>
+          ),
+      )}
+
+      {/* Segédháromszög befogói és magyar derékszögjel (negyedkörív + pont) */}
+      {showLegs && dx > 0 && dy > 0 && (
+        <g>
+          <polygon
+            points={`${X(ax)},${Y(ay)} ${X(bx)},${Y(ay)} ${X(bx)},${Y(by)}`}
+            fill={SOFT_EMERALD}
+            fillOpacity={0.35}
+          />
+          <line x1={X(ax)} y1={Y(ay)} x2={X(bx)} y2={Y(ay)} stroke={EMERALD} strokeWidth={2.2} strokeDasharray="5 3" />
+          <line x1={X(bx)} y1={Y(ay)} x2={X(bx)} y2={Y(by)} stroke={INDIGO} strokeWidth={2.2} strokeDasharray="5 3" />
+
+          {/* Magyar derékszögjel: negyedkörív + középponti pont */}
+          <path
+            d={`M ${cx + sx * raR} ${cy} A ${raR} ${raR} 0 0 ${sweep} ${cx} ${cy + sy * raR}`}
+            fill="none"
+            stroke={SLATE}
+            strokeWidth={1.6}
+          />
+          <circle cx={cx + sx * raR * 0.42} cy={cy + sy * raR * 0.42} r={1.8} fill={SLATE} />
+
+          {/* Befogók feliratai */}
+          <text
+            x={(X(ax) + X(bx)) / 2}
+            y={Y(ay) + (by > ay ? 16 : -8)}
+            textAnchor="middle"
+            fontSize={11}
+            fontWeight={800}
+            fill="#065f46"
+            stroke="#ffffff"
+            strokeWidth={3}
+            paintOrder="stroke"
+          >
+            {`Δx = ${fmt(dx)}`}
+          </text>
+          <text
+            x={X(bx) + (bx > ax ? 10 : -10)}
+            y={(Y(ay) + Y(by)) / 2 + 4}
+            textAnchor={bx > ax ? 'start' : 'end'}
+            fontSize={11}
+            fontWeight={800}
+            fill="#312e81"
+            stroke="#ffffff"
+            strokeWidth={3}
+            paintOrder="stroke"
+          >
+            {`Δy = ${fmt(dy)}`}
+          </text>
+        </g>
+      )}
+
+      {/* Ferde AB szakasz (átfogó) */}
+      <line x1={X(ax)} y1={Y(ay)} x2={X(bx)} y2={Y(by)} stroke={PURPLE} strokeWidth={2.8} />
+
+      {showHypotenuseLabel && (
+        <text
+          x={(X(ax) + X(bx)) / 2 - (bx > ax ? 14 : -14)}
+          y={(Y(ay) + Y(by)) / 2 - 8}
+          textAnchor="middle"
+          fontSize={12}
+          fontWeight={800}
+          fill="#4c1d95"
+          stroke="#ffffff"
+          strokeWidth={3.5}
+          paintOrder="stroke"
+        >
+          {distStr}
+        </text>
+      )}
+
+      {/* A és B pont */}
+      <circle cx={X(ax)} cy={Y(ay)} r={5.2} fill={PURPLE} stroke="#ffffff" strokeWidth={1.6} />
+      <text
+        x={X(ax) + (ax <= bx ? -8 : 8)}
+        y={Y(ay) + (ay <= by ? 15 : -8)}
+        textAnchor={ax <= bx ? 'end' : 'start'}
+        fontSize={11.5}
+        fontWeight={800}
+        fill="#4c1d95"
+        stroke="#ffffff"
+        strokeWidth={3}
+        paintOrder="stroke"
+      >
+        {`${labelA}(${fmt(ax)}; ${fmt(ay)})`}
+      </text>
+
+      <circle cx={X(bx)} cy={Y(by)} r={5.2} fill={PURPLE} stroke="#ffffff" strokeWidth={1.6} />
+      <text
+        x={X(bx) + (bx >= ax ? 8 : -8)}
+        y={Y(by) + (by >= ay ? -8 : 15)}
+        textAnchor={bx >= ax ? 'start' : 'end'}
+        fontSize={11.5}
+        fontWeight={800}
+        fill="#4c1d95"
+        stroke="#ffffff"
+        strokeWidth={3}
+        paintOrder="stroke"
+      >
+        {`${labelB}(${fmt(bx)}; ${fmt(by)})`}
+      </text>
+    </svg>
+  );
+}

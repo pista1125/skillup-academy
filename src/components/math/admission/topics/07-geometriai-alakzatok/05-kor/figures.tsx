@@ -1147,3 +1147,314 @@ export function CircleAngleQuizFigure({
     />
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 6. Egyenes és kör kölcsönös helyzete (külső, érintő, szelő)
+// ─────────────────────────────────────────────────────────────
+
+export function LineCirclePositionsFigure({ maxWidth = 540 }: { maxWidth?: number }) {
+  const W = 540;
+  const H = 205;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Egyenes és kör három kölcsönös helyzete: külső egyenes, érintő és szelő"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      {/* 1. Külső egyenes */}
+      <g>
+        <text x={90} y={24} textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+          Külső egyenes (0 pont)
+        </text>
+        <circle cx={90} cy={88} r={42} fill="rgba(100,116,139,0.08)" stroke={SLATE} strokeWidth={2.1} />
+        <circle cx={90} cy={88} r={3} fill={SLATE} />
+        <text x={78} y={85} fontSize={11} fontWeight={800} fill={SLATE}>O</text>
+        {/* Egyenes nyíl nélkül */}
+        <line x1={24} y1={148} x2={156} y2={148} stroke={MUTED} strokeWidth={2.2} />
+        <text x={150} y={142} fontSize={11} fontWeight={700} fill={MUTED}>e</text>
+        {/* Távolság d > r */}
+        <line x1={90} y1={88} x2={90} y2={148} stroke={INDIGO} strokeWidth={1.6} strokeDasharray="4 3" />
+        <RightAngleMark vx={90} vy={148} ux={1} uy={0} wx={0} wy={-1} r={11} color={INDIGO} />
+        <text x={96} y={122} fontSize={10.5} fontWeight={700} fill={INDIGO}>d</text>
+        <text x={90} y={175} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={SLATE}>d &gt; r</text>
+        <text x={90} y={192} textAnchor="middle" fontSize={10} fill={MUTED}>nincs közös pont</text>
+      </g>
+
+      <line x1={180} y1={20} x2={180} y2={192} stroke={GRID} strokeWidth={1.2} />
+
+      {/* 2. Érintő */}
+      <g>
+        <text x={270} y={24} textAnchor="middle" fontSize={12} fontWeight={800} fill={ROSE}>
+          Érintő (1 közös pont)
+        </text>
+        <circle cx={270} cy={92} r={44} fill="rgba(225,29,72,0.07)" stroke={SLATE} strokeWidth={2.1} />
+        <circle cx={270} cy={92} r={3} fill={SLATE} />
+        <text x={257} y={90} fontSize={11} fontWeight={800} fill={SLATE}>O</text>
+        {/* Érintő egyenes nyíl nélkül */}
+        <line x1={202} y1={136} x2={338} y2={136} stroke={ROSE} strokeWidth={2.3} />
+        <text x={332} y={130} fontSize={11} fontWeight={700} fill={ROSE}>e</text>
+        {/* Sugár OT ⊥ e */}
+        <line x1={270} y1={92} x2={270} y2={136} stroke={PURPLE} strokeWidth={2} />
+        <RightAngleMark vx={270} vy={136} ux={1} uy={0} wx={0} wy={-1} r={12} color={ROSE} />
+        <circle cx={270} cy={136} r={3.5} fill={ROSE} />
+        <text x={270} y={151} textAnchor="middle" fontSize={11} fontWeight={800} fill={ROSE}>T</text>
+        <text x={258} y={118} fontSize={10.5} fontWeight={700} fill={PURPLE}>r</text>
+        <text x={270} y={175} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ROSE}>d = r</text>
+        <text x={270} y={192} textAnchor="middle" fontSize={10} fill={MUTED}>OT ⊥ e az érintési pontban</text>
+      </g>
+
+      <line x1={360} y1={20} x2={360} y2={192} stroke={GRID} strokeWidth={1.2} />
+
+      {/* 3. Szelő */}
+      <g>
+        <text x={450} y={24} textAnchor="middle" fontSize={12} fontWeight={800} fill={EMERALD}>
+          Szelő (2 közös pont)
+        </text>
+        <circle cx={450} cy={92} r={44} fill="rgba(5,150,105,0.08)" stroke={SLATE} strokeWidth={2.1} />
+        <circle cx={450} cy={92} r={3} fill={SLATE} />
+        <text x={438} y={88} fontSize={11} fontWeight={800} fill={SLATE}>O</text>
+        {/* Szelő egyenes nyíl nélkül */}
+        <line x1={382} y1={116} x2={518} y2={116} stroke={EMERALD} strokeWidth={2.3} />
+        <text x={512} y={110} fontSize={11} fontWeight={700} fill={EMERALD}>e</text>
+        {/* Távolság d < r */}
+        <line x1={450} y1={92} x2={450} y2={116} stroke={INDIGO} strokeWidth={1.7} strokeDasharray="4 2" />
+        <RightAngleMark vx={450} vy={116} ux={1} uy={0} wx={0} wy={-1} r={10} color={INDIGO} />
+        {/* Metszéspontok A, B: dx = sqrt(44^2 - 24^2) ≈ 36.88 */}
+        <circle cx={413.1} cy={116} r={3.5} fill={EMERALD} />
+        <circle cx={486.9} cy={116} r={3.5} fill={EMERALD} />
+        <text x={404} y={131} fontSize={10.5} fontWeight={800} fill={EMERALD}>A</text>
+        <text x={491} y={131} fontSize={10.5} fontWeight={800} fill={EMERALD}>B</text>
+        <text x={450} y={175} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={EMERALD}>d &lt; r</text>
+        <text x={450} y={192} textAnchor="middle" fontSize={10} fill={MUTED}>az AB szakasz húr a körben</text>
+      </g>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Külső pontból húzott két érintőszakasz egyenlősége (8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function TwoTangentsDeltoidFigure({ maxWidth = 420 }: { maxWidth?: number }) {
+  const W = 420;
+  const H = 215;
+  const cx = 126;
+  const cy = 104;
+  const r = 64;
+  const px = 342;
+  const py = 104;
+  // cos(theta) = r / (px - cx) = 64 / 216
+  const d = px - cx;
+  const cosT = r / d;
+  const sinT = Math.sqrt(1 - cosT * cosT);
+  const ax = cx + r * cosT;
+  const ay = cy - r * sinT;
+  const bx = cx + r * cosT;
+  const by = cy + r * sinT;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Külső P pontból a körhöz húzott PA és PB érintőszakaszok egyenlő hosszúak, OAPB szimmetrikus deltoid"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      <circle cx={cx} cy={cy} r={r} fill="rgba(79,70,229,0.06)" stroke={SLATE} strokeWidth={2.1} />
+
+      {/* Szimmetriatengely OP */}
+      <line x1={cx} y1={cy} x2={px} y2={py} stroke={MUTED} strokeWidth={1.6} strokeDasharray="5 4" />
+
+      {/* Sugarak OA, OB */}
+      <line x1={cx} y1={cy} x2={ax} y2={ay} stroke={PURPLE} strokeWidth={2.1} />
+      <line x1={cx} y1={cy} x2={bx} y2={by} stroke={PURPLE} strokeWidth={2.1} />
+      <EqualTick x1={cx} y1={cy} x2={ax} y2={ay} count={1} color={PURPLE} />
+      <EqualTick x1={cx} y1={cy} x2={bx} y2={by} count={1} color={PURPLE} />
+
+      {/* Érintőszakaszok PA, PB (nyíl nélkül!) */}
+      <line x1={ax} y1={ay} x2={px} y2={py} stroke={ROSE} strokeWidth={2.4} />
+      <line x1={bx} y1={by} x2={px} y2={py} stroke={ROSE} strokeWidth={2.4} />
+      <EqualTick x1={ax} y1={ay} x2={px} y2={py} count={2} color={ROSE} />
+      <EqualTick x1={bx} y1={by} x2={px} y2={py} count={2} color={ROSE} />
+
+      {/* Derékszögek A-nál és B-nél */}
+      <RightAngleMark vx={ax} vy={ay} ux={cx - ax} uy={cy - ay} wx={px - ax} wy={py - ay} r={13} color={ROSE} />
+      <RightAngleMark vx={bx} vy={by} ux={px - bx} uy={py - by} wx={cx - bx} wy={cy - by} r={13} color={ROSE} />
+
+      {/* Pontok és feliratok */}
+      <circle cx={cx} cy={cy} r={3.5} fill={SLATE} />
+      <circle cx={ax} cy={ay} r={3.8} fill={ROSE} />
+      <circle cx={bx} cy={by} r={3.8} fill={ROSE} />
+      <circle cx={px} cy={py} r={3.8} fill={INDIGO} />
+
+      <text x={cx - 12} y={cy + 4} textAnchor="end" fontSize={12.5} fontWeight={800} fill={SLATE}>O</text>
+      <text x={ax} y={ay - 10} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={ROSE}>A</text>
+      <text x={bx} y={by + 16} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={ROSE}>B</text>
+      <text x={px + 10} y={py + 4} fontSize={12.5} fontWeight={800} fill={INDIGO}>P</text>
+
+      <text x={122} y={66} fontSize={11} fontWeight={700} fill={PURPLE}>r</text>
+      <text x={122} y={149} fontSize={11} fontWeight={700} fill={PURPLE}>r</text>
+      <text x={256} y={62} fontSize={11} fontWeight={800} fill={ROSE}>PA = PB</text>
+
+      <text x={W / 2} y={200} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={SLATE}>
+        PA = PB,   OA ⊥ PA,   OB ⊥ PB   és   AOB∠ + APB∠ = 180°
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Két kör kölcsönös helyzete a centrális alapján (8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function TwoCirclesCentralisFigure({ maxWidth = 540 }: { maxWidth?: number }) {
+  const W = 540;
+  const H = 205;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Két kör kölcsönös helyzete a középpontok távolsága és a sugarak összege vagy különbsége alapján"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      {/* 1. Kívül különálló */}
+      <g>
+        <rect x={8} y={10} width={125} height={185} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+        <text x={70} y={29} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={SLATE}>Különálló (0 pont)</text>
+        <circle cx={42} cy={92} r={24} fill="rgba(79,70,229,0.08)" stroke={INDIGO} strokeWidth={1.9} />
+        <circle cx={104} cy={92} r={18} fill="rgba(5,150,105,0.08)" stroke={EMERALD} strokeWidth={1.9} />
+        <line x1={42} y1={92} x2={104} y2={92} stroke={ROSE} strokeWidth={1.7} strokeDasharray="3 2" />
+        <circle cx={42} cy={92} r={2.6} fill={INDIGO} />
+        <circle cx={104} cy={92} r={2.6} fill={EMERALD} />
+        <text x={70} y={154} textAnchor="middle" fontSize={11} fontWeight={800} fill={ROSE}>d &gt; r₁ + r₂</text>
+        <text x={70} y={173} textAnchor="middle" fontSize={9.5} fill={MUTED}>nem érnek össze</text>
+      </g>
+
+      {/* 2. Kívülről érintkező */}
+      <g>
+        <rect x={141} y={10} width={125} height={185} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+        <text x={203} y={29} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={INDIGO}>Kívülről érintkező</text>
+        <circle cx={180} cy={92} r={26} fill="rgba(79,70,229,0.08)" stroke={INDIGO} strokeWidth={1.9} />
+        <circle cx={225} cy={92} r={19} fill="rgba(5,150,105,0.08)" stroke={EMERALD} strokeWidth={1.9} />
+        <line x1={180} y1={92} x2={225} y2={92} stroke={ROSE} strokeWidth={1.8} />
+        <circle cx={180} cy={92} r={2.6} fill={INDIGO} />
+        <circle cx={225} cy={92} r={2.6} fill={EMERALD} />
+        <circle cx={206} cy={92} r={3} fill={ROSE} />
+        <text x={203} y={154} textAnchor="middle" fontSize={11} fontWeight={800} fill={INDIGO}>d = r₁ + r₂</text>
+        <text x={203} y={173} textAnchor="middle" fontSize={9.5} fill={MUTED}>1 közös érintési pont</text>
+      </g>
+
+      {/* 3. Metsző */}
+      <g>
+        <rect x={274} y={10} width={125} height={185} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+        <text x={336} y={29} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={EMERALD}>Metsző (2 pont)</text>
+        <circle cx={320} cy={92} r={28} fill="rgba(79,70,229,0.08)" stroke={INDIGO} strokeWidth={1.9} />
+        <circle cx={352} cy={92} r={22} fill="rgba(5,150,105,0.08)" stroke={EMERALD} strokeWidth={1.9} />
+        <line x1={320} y1={92} x2={352} y2={92} stroke={ROSE} strokeWidth={1.8} />
+        <circle cx={320} cy={92} r={2.6} fill={INDIGO} />
+        <circle cx={352} cy={92} r={2.6} fill={EMERALD} />
+        <text x={336} y={154} textAnchor="middle" fontSize={10.2} fontWeight={800} fill={EMERALD}>|r₁−r₂| &lt; d &lt; r₁+r₂</text>
+        <text x={336} y={173} textAnchor="middle" fontSize={9.5} fill={MUTED}>2 közös metszéspont</text>
+      </g>
+
+      {/* 4. Belülről érintkező */}
+      <g>
+        <rect x={407} y={10} width={125} height={185} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+        <text x={469} y={29} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={PURPLE}>Belülről érintkező</text>
+        <circle cx={466} cy={92} r={34} fill="rgba(79,70,229,0.07)" stroke={INDIGO} strokeWidth={1.9} />
+        <circle cx={481} cy={92} r={19} fill="rgba(5,150,105,0.10)" stroke={EMERALD} strokeWidth={1.9} />
+        <line x1={466} y1={92} x2={481} y2={92} stroke={ROSE} strokeWidth={1.8} />
+        <circle cx={466} cy={92} r={2.6} fill={INDIGO} />
+        <circle cx={481} cy={92} r={2.6} fill={EMERALD} />
+        <circle cx={500} cy={92} r={3} fill={ROSE} />
+        <text x={469} y={154} textAnchor="middle" fontSize={11} fontWeight={800} fill={PURPLE}>d = |r₁ − r₂|</text>
+        <text x={469} y={173} textAnchor="middle" fontSize={9.5} fill={MUTED}>1 közös pont belül</text>
+      </g>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 9. Húr és az egyenlő szárú sugár-háromszög felező merőlegese
+// ─────────────────────────────────────────────────────────────
+
+export function ChordRadiusIsoscelesFigure({ maxWidth = 390 }: { maxWidth?: number }) {
+  const W = 390;
+  const H = 220;
+  const cx = 195;
+  const cy = 104;
+  const r = 74;
+  // Húr y = 148 -> dy = 44 -> dx = sqrt(74^2 - 44^2) = sqrt(5476 - 1936) = sqrt(3540) ≈ 59.5
+  const ax = cx - 59.5;
+  const ay = 148;
+  const bx = cx + 59.5;
+  const by = 148;
+  const mx = cx;
+  const my = 148;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Húrhoz tartozó egyenlő szárú OAB sugár-háromszög és a középpontból bocsátott merőleges felezőpontja"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      <circle cx={cx} cy={cy} r={r} fill="rgba(79,70,229,0.06)" stroke={SLATE} strokeWidth={2.1} />
+
+      {/* OAB háromszög kitöltése */}
+      <polygon
+        points={`${cx},${cy} ${ax},${ay} ${bx},${by}`}
+        fill="rgba(124,58,237,0.10)"
+        stroke="none"
+      />
+
+      {/* Sugarak OA és OB */}
+      <line x1={cx} y1={cy} x2={ax} y2={ay} stroke={PURPLE} strokeWidth={2.2} />
+      <line x1={cx} y1={cy} x2={bx} y2={by} stroke={PURPLE} strokeWidth={2.2} />
+      <EqualTick x1={cx} y1={cy} x2={ax} y2={ay} count={1} color={PURPLE} />
+      <EqualTick x1={cx} y1={cy} x2={bx} y2={by} count={1} color={PURPLE} />
+
+      {/* Húr AB */}
+      <line x1={ax} y1={ay} x2={bx} y2={by} stroke={INDIGO} strokeWidth={2.4} />
+      <EqualTick x1={ax} y1={ay} x2={mx} y2={my} count={2} color={INDIGO} />
+      <EqualTick x1={mx} y1={my} x2={bx} y2={by} count={2} color={INDIGO} />
+
+      {/* Középpontból húzott merőleges OM */}
+      <line x1={cx} y1={cy} x2={mx} y2={my} stroke={EMERALD} strokeWidth={1.8} strokeDasharray="4 3" />
+      <RightAngleMark vx={mx} vy={my} ux={1} uy={0} wx={0} wy={-1} r={12} color={EMERALD} />
+
+      {/* Egyenlő alapszögek */}
+      <AngleArc vx={ax} vy={ay} ux={bx - ax} uy={0} wx={cx - ax} wy={cy - ay} r={20} color={ROSE} />
+      <AngleArc vx={bx} vy={by} ux={cx - bx} uy={cy - by} wx={ax - bx} wy={0} r={20} color={ROSE} />
+      <text x={ax + 26} y={ay - 6} fontSize={11.5} fontWeight={800} fill={ROSE}>α</text>
+      <text x={bx - 33} y={by - 6} fontSize={11.5} fontWeight={800} fill={ROSE}>α</text>
+
+      {/* Pontok és nevek */}
+      <circle cx={cx} cy={cy} r={3.5} fill={SLATE} />
+      <circle cx={ax} cy={ay} r={3.5} fill={INDIGO} />
+      <circle cx={bx} cy={by} r={3.5} fill={INDIGO} />
+      <circle cx={mx} cy={my} r={3} fill={EMERALD} />
+
+      <text x={cx} y={cy - 10} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>O</text>
+      <text x={ax - 12} y={ay + 12} fontSize={12.5} fontWeight={800} fill={INDIGO}>A</text>
+      <text x={bx + 6} y={by + 12} fontSize={12.5} fontWeight={800} fill={INDIGO}>B</text>
+      <text x={mx} y={my + 16} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={EMERALD}>F</text>
+      <text x={cx - 38} y={cy + 20} fontSize={11} fontWeight={700} fill={PURPLE}>r</text>
+      <text x={cx + 31} y={cy + 20} fontSize={11} fontWeight={700} fill={PURPLE}>r</text>
+
+      <text x={W / 2} y={204} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={SLATE}>
+        OA = OB = r  ⇒  OAB egyenlő szárú, és OF ⊥ AB felezi a húrt!
+      </text>
+    </svg>
+  );
+}

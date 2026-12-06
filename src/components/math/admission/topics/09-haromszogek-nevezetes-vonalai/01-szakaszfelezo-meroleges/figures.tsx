@@ -939,3 +939,469 @@ export function BisectorCandidateLinesFigure({
     </svg>
   );
 }
+
+/**
+ * 6. Félsíkokra bontás: melyik végponthoz van közelebb egy pont? (QA < QB, PA = PB, RB < RA).
+ */
+export function PerpBisectorHalfPlanesFigure({
+  title = 'A felezőmerőleges két félsíkra bontja a síkot',
+  footer = 'Bal félsík: QA < QB (A-hoz közelebb). Az f egyenesen: PA = PB. Jobb félsík: RB < RA.',
+  ariaLabel = 'AB szakasz felezőmerőlegese két félsíkra bontja a síkot Q, P és R pontokkal',
+  maxWidth = 440,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 252;
+  const ax = 90;
+  const bx = 350;
+  const yAB = 174;
+  const fx = (ax + bx) / 2; // 220
+  const Q = { x: 130, y: 92 };
+  const P = { x: fx, y: 82 };
+  const R = { x: 316, y: 98 };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bal és jobb félsík színezése */}
+      <rect x={18} y={38} width={fx - 18} height={178} fill="rgba(79, 70, 229, 0.06)" stroke="none" />
+      <rect x={fx} y={38} width={422 - fx} height={178} fill="rgba(217, 119, 6, 0.07)" stroke="none" />
+
+      <text x={118} y={56} textAnchor="middle" fontSize={11} fontWeight={700} fill={INDIGO}>
+        A-hoz közelebbi félsík
+      </text>
+      <text x={322} y={56} textAnchor="middle" fontSize={11} fontWeight={700} fill={AMBER}>
+        B-hez közelebbi félsík
+      </text>
+
+      {/* f felezőmerőleges */}
+      <line x1={fx} y1={38} x2={fx} y2={216} stroke={ROSE} strokeWidth={2.2} />
+      <text x={fx + 8} y={52} fontSize={13} fontWeight={700} fontStyle="italic" fill={ROSE}>
+        f
+      </text>
+
+      {/* AB szakasz */}
+      <line x1={ax} y1={yAB} x2={bx} y2={yAB} stroke={INDIGO} strokeWidth={2.5} strokeLinecap="round" />
+      <TickMarks x1={ax} y1={yAB} x2={fx} y2={yAB} count={1} color={INDIGO} />
+      <TickMarks x1={fx} y1={yAB} x2={bx} y2={yAB} count={1} color={INDIGO} />
+      <RightAngleMark vx={fx} vy={yAB} ux={1} uy={0} wx={0} wy={-1} r={12} color={EMERALD} />
+
+      {/* Q (bal félsík) */}
+      <line x1={Q.x} y1={Q.y} x2={ax} y2={yAB} stroke={INDIGO} strokeWidth={1.6} strokeDasharray="4 3" />
+      <line x1={Q.x} y1={Q.y} x2={bx} y2={yAB} stroke={MUTED} strokeWidth={1.3} strokeDasharray="3 4" />
+      <circle cx={Q.x} cy={Q.y} r={4.2} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+      <text x={Q.x - 10} y={Q.y - 6} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        Q
+      </text>
+
+      {/* P (az f egyenesen) */}
+      <line x1={P.x} y1={P.y} x2={ax} y2={yAB} stroke={ROSE} strokeWidth={1.6} strokeDasharray="5 3" />
+      <line x1={P.x} y1={P.y} x2={bx} y2={yAB} stroke={ROSE} strokeWidth={1.6} strokeDasharray="5 3" />
+      <circle cx={P.x} cy={P.y} r={4.4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={P.x + 10} y={P.y - 4} fontSize={12.5} fontWeight={700} fill={ROSE}>
+        P
+      </text>
+
+      {/* R (jobb félsík) */}
+      <line x1={R.x} y1={R.y} x2={bx} y2={yAB} stroke={AMBER} strokeWidth={1.6} strokeDasharray="4 3" />
+      <line x1={R.x} y1={R.y} x2={ax} y2={yAB} stroke={MUTED} strokeWidth={1.3} strokeDasharray="3 4" />
+      <circle cx={R.x} cy={R.y} r={4.2} fill={AMBER} stroke="#ffffff" strokeWidth={1} />
+      <text x={R.x + 10} y={R.y - 6} fontSize={12.5} fontWeight={700} fill={AMBER}>
+        R
+      </text>
+
+      {/* A, F, B pontok */}
+      <circle cx={ax} cy={yAB} r={4} fill={INDIGO} />
+      <text x={ax - 10} y={yAB + 16} textAnchor="end" fontSize={13} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={fx} cy={yAB} r={3.5} fill={EMERALD} />
+      <text x={fx + 9} y={yAB + 16} fontSize={12} fontWeight={700} fill={EMERALD}>
+        F
+      </text>
+      <circle cx={bx} cy={yAB} r={4} fill={INDIGO} />
+      <text x={bx + 10} y={yAB + 16} fontSize={13} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+
+      <text x={18} y={238} fontSize={10.8} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Háromszög egyik oldalának felezőmerőlegese metszi a másik oldalt: EA = EC egyenlő szárú rész-háromszög.
+ */
+export function PerpBisectorTriangleSideFigure({
+  angleCLabel = '40°',
+  eaLabel = 'EA',
+  ecLabel = 'EC',
+  title = 'Oldalfelező merőleges a háromszögben: egyenlő szárú rész-háromszög',
+  footer = 'E rajta van AC felezőmerőlegesén, ezért EA = EC (az AEC háromszög egyenlő szárú).',
+  ariaLabel = 'ABC háromszög az AC oldal felezőmerőlegesével, amely E pontban metszi BC-t',
+  maxWidth = 440,
+}: {
+  angleCLabel?: string;
+  eaLabel?: string;
+  ecLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 256;
+  const A = { x: 96, y: 198 };
+  const B = { x: 210, y: 198 };
+  const C = { x: 354, y: 62 };
+
+  const F = midpoint(A, C);
+  const acx = C.x - A.x;
+  const acy = C.y - A.y;
+  const acLen = Math.hypot(acx, acy);
+  // Egységnormális BC felé (jobbra-lefelé)
+  const nx = -acy / acLen;
+  const ny = acx / acLen;
+
+  // F + s*n metszi C + t*(B - C) egyenest
+  const bcx = B.x - C.x;
+  const bcy = B.y - C.y;
+  const det = nx * (-bcy) - ny * (-bcx);
+  const rhsX = C.x - F.x;
+  const rhsY = C.y - F.y;
+  const s = (rhsX * (-bcy) - rhsY * (-bcx)) / det;
+  const E = { x: F.x + s * nx, y: F.y + s * ny };
+
+  const lineStart = { x: F.x - 28 * nx, y: F.y - 28 * ny };
+  const lineEnd = { x: E.x + 24 * nx, y: E.y + 24 * ny };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* ABC háromszög */}
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.08)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+
+      {/* AC felezőmerőlegese (f) */}
+      <line x1={lineStart.x} y1={lineStart.y} x2={lineEnd.x} y2={lineEnd.y} stroke={ROSE} strokeWidth={2} strokeDasharray="5 3" />
+      <text x={lineEnd.x + 6} y={lineEnd.y + 4} fontSize={12.5} fontWeight={700} fontStyle="italic" fill={ROSE}>
+        f
+      </text>
+
+      <RightAngleMark vx={F.x} vy={F.y} ux={acx} uy={acy} wx={nx} wy={ny} r={11} color={EMERALD} />
+      <TickMarks x1={A.x} y1={A.y} x2={F.x} y2={F.y} count={1} color={INDIGO} />
+      <TickMarks x1={F.x} y1={F.y} x2={C.x} y2={C.y} count={1} color={INDIGO} />
+
+      {/* EA szakasz (egyenlő EC-vel) */}
+      <line x1={E.x} y1={E.y} x2={A.x} y2={A.y} stroke={PURPLE} strokeWidth={2.1} />
+      <TickMarks x1={E.x} y1={E.y} x2={A.x} y2={A.y} count={2} color={PURPLE} />
+      <TickMarks x1={E.x} y1={E.y} x2={C.x} y2={C.y} count={2} color={PURPLE} />
+
+      {/* Alapszögek C-nél és A-nál (AEC egyenlő szárú) */}
+      <AngleArc vx={C.x} vy={C.y} ux={A.x - C.x} uy={A.y - C.y} wx={E.x - C.x} wy={E.y - C.y} r={28} color={AMBER} />
+      <AngleArc vx={A.x} vy={A.y} ux={E.x - A.x} uy={E.y - A.y} wx={C.x - A.x} wy={C.y - A.y} r={28} color={AMBER} />
+      <text x={C.x - 42} y={C.y + 28} textAnchor="end" fontSize={11.5} fontWeight={700} fill={AMBER}>
+        {angleCLabel}
+      </text>
+
+      <text x={(E.x + A.x) / 2 - 4} y={(E.y + A.y) / 2 + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        {eaLabel}
+      </text>
+      <text x={(E.x + C.x) / 2 + 14} y={(E.y + C.y) / 2 + 8} fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        {ecLabel}
+      </text>
+
+      {/* Pontok */}
+      <circle cx={A.x} cy={A.y} r={4} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 15} textAnchor="end" fontSize={13} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={4} fill={INDIGO} />
+      <text x={B.x + 10} y={B.y + 15} fontSize={13} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={4} fill={INDIGO} />
+      <text x={C.x} y={C.y - 10} textAnchor="middle" fontSize={13} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+      <circle cx={F.x} cy={F.y} r={3.5} fill={EMERALD} />
+      <text x={F.x - 12} y={F.y - 4} textAnchor="end" fontSize={12} fontWeight={700} fill={EMERALD}>
+        F
+      </text>
+      <circle cx={E.x} cy={E.y} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={E.x + 12} y={E.y - 4} fontSize={12.5} fontWeight={700} fill={ROSE}>
+        E
+      </text>
+
+      <text x={18} y={242} fontSize={10.8} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. Szöveges / szerkesztési feladatok:
+ *    - mode="road-meeting" (6. o.): egy adott egyenes (út) pontja, amely egyenlő távol van A-tól és B-től.
+ *    - mode="three-points" (8. o.): három nem egy egyenesen fekvő ponton átmenő kör szerkesztése.
+ */
+export function ThreePointsCircleConstructionFigure({
+  mode = 'three-points',
+  title,
+  footer,
+  ariaLabel = 'Egyenlő távolságra lévő pont szerkesztése szakaszfelező merőlegessel',
+  maxWidth = 440,
+}: {
+  mode?: 'road-meeting' | 'three-points';
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 260;
+
+  if (mode === 'road-meeting') {
+    const roadY = 192;
+    const A = { x: 122, y: 78 };
+    const B = { x: 314, y: 126 };
+    const F = midpoint(A, B);
+    const abx = B.x - A.x;
+    const aby = B.y - A.y;
+    // Normális lefelé az út felé: (-aby, abx)
+    const nx = -aby;
+    const ny = abx;
+    const s = (roadY - F.y) / ny;
+    const M = { x: F.x + s * nx, y: roadY };
+    const nLen = Math.hypot(nx, ny);
+    const unx = nx / nLen;
+    const uny = ny / nLen;
+    const fStart = { x: F.x - 42 * unx, y: F.y - 42 * uny };
+    const fEnd = { x: M.x + 26 * unx, y: M.y + 26 * uny };
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+        <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+          {title ?? 'Találkozási pont az úton: M egyenlő távol A-tól és B-től'}
+        </text>
+
+        {/* Egyenes út (e) */}
+        <line x1={38} y1={roadY} x2={402} y2={roadY} stroke={SLATE} strokeWidth={2.6} strokeLinecap="round" />
+        <text x={392} y={roadY - 8} textAnchor="end" fontSize={12} fontWeight={700} fontStyle="italic" fill={SLATE}>
+          e (út)
+        </text>
+
+        {/* AB szakasz */}
+        <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke={INDIGO} strokeWidth={2} strokeDasharray="4 3" />
+
+        {/* AB felezőmerőlegese */}
+        <line x1={fStart.x} y1={fStart.y} x2={fEnd.x} y2={fEnd.y} stroke={ROSE} strokeWidth={2.2} />
+        <text x={fStart.x + 8} y={fStart.y + 8} fontSize={12.5} fontWeight={700} fontStyle="italic" fill={ROSE}>
+          f
+        </text>
+        <RightAngleMark vx={F.x} vy={F.y} ux={abx} uy={aby} wx={unx} wy={uny} r={11} color={EMERALD} />
+
+        {/* MA és MB távolságok */}
+        <line x1={M.x} y1={M.y} x2={A.x} y2={A.y} stroke={PURPLE} strokeWidth={1.9} />
+        <line x1={M.x} y1={M.y} x2={B.x} y2={B.y} stroke={PURPLE} strokeWidth={1.9} />
+        <TickMarks x1={M.x} y1={M.y} x2={A.x} y2={A.y} count={2} color={PURPLE} />
+        <TickMarks x1={M.x} y1={M.y} x2={B.x} y2={B.y} count={2} color={PURPLE} />
+
+        <circle cx={A.x} cy={A.y} r={4.3} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+        <text x={A.x - 10} y={A.y - 6} textAnchor="end" fontSize={13} fontWeight={700} fill={INDIGO}>
+          A
+        </text>
+        <circle cx={B.x} cy={B.y} r={4.3} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+        <text x={B.x + 10} y={B.y - 6} fontSize={13} fontWeight={700} fill={INDIGO}>
+          B
+        </text>
+        <circle cx={F.x} cy={F.y} r={3.5} fill={EMERALD} />
+        <text x={F.x + 10} y={F.y - 6} fontSize={12} fontWeight={700} fill={EMERALD}>
+          F
+        </text>
+        <circle cx={M.x} cy={M.y} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+        <text x={M.x - 12} y={M.y + 18} textAnchor="end" fontSize={13} fontWeight={800} fill={ROSE}>
+          M
+        </text>
+
+        <text x={18} y={246} fontSize={10.8} fill={MUTED}>
+          {footer ?? 'Az AB szakasz felezőmerőlegese az M pontban metszi az e utat: itt MA = MB.'}
+        </text>
+      </svg>
+    );
+  }
+
+  // three-points mode (8. o.)
+  const kx = 220;
+  const ky = 142;
+  const r = 76;
+  const A = { x: kx + r * Math.cos((152 * Math.PI) / 180), y: ky + r * Math.sin((152 * Math.PI) / 180) };
+  const B = { x: kx + r * Math.cos((24 * Math.PI) / 180), y: ky + r * Math.sin((24 * Math.PI) / 180) };
+  const C = { x: kx + r * Math.cos((-78 * Math.PI) / 180), y: ky + r * Math.sin((-78 * Math.PI) / 180) };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title ?? 'Három ponton átmenő kör megszerkesztése két felezőmerőlegessel'}
+      </text>
+
+      <circle cx={kx} cy={ky} r={r} fill="rgba(124, 58, 237, 0.05)" stroke={PURPLE} strokeWidth={1.9} />
+
+      {/* AB és BC szakaszok */}
+      <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke={INDIGO} strokeWidth={2} />
+      <line x1={B.x} y1={B.y} x2={C.x} y2={C.y} stroke={INDIGO} strokeWidth={2} />
+
+      {/* Két oldalfelező merőleges elég K megtalálásához! */}
+      <BisectorLineToK p1={A} p2={B} kx={kx} ky={ky} color={ROSE} showRightAngle markSize={10} />
+      <BisectorLineToK p1={B} p2={C} kx={kx} ky={ky} color={ROSE} showRightAngle markSize={10} />
+
+      {/* Sugarak */}
+      <line x1={kx} y1={ky} x2={A.x} y2={A.y} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" />
+      <line x1={kx} y1={ky} x2={B.x} y2={B.y} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" />
+      <line x1={kx} y1={ky} x2={C.x} y2={C.y} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" />
+
+      <circle cx={A.x} cy={A.y} r={4.2} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+      <text x={A.x - 10} y={A.y + 10} textAnchor="end" fontSize={13} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={4.2} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+      <text x={B.x + 10} y={B.y + 10} fontSize={13} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={4.2} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+      <text x={C.x + 6} y={C.y - 10} fontSize={13} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+
+      <circle cx={kx} cy={ky} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={kx - 10} y={ky - 8} textAnchor="end" fontSize={13} fontWeight={800} fill={ROSE}>
+        K
+      </text>
+
+      <text x={18} y={246} fontSize={10.8} fill={MUTED}>
+        {footer ?? 'Két szakaszfelező merőleges metszéspontja (K) egyenlő távol van A-tól, B-től és C-től.'}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 9. Tompaszögű háromszög külső K középpontja és sugarakkal alkotott egyenlő szárú háromszögek.
+ */
+export function CircumcenterObtuseAngleFigure({
+  gammaLabel = '115°',
+  akbLabel = '130°',
+  title = 'Tompaszögű háromszög: a K középpont a háromszögön kívül esik',
+  footer = 'K az AB oldal C-vel átellenes oldalán van; KA = KB = KC = R.',
+  ariaLabel = 'Tompaszögű ABC háromszög külső K köré írt kör középpontjával és sugaraival',
+  maxWidth = 440,
+}: {
+  gammaLabel?: string;
+  akbLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 258;
+  const kx = 220;
+  const ky = 152;
+  const r = 74;
+  const A = { x: kx + r * Math.cos((-155 * Math.PI) / 180), y: ky + r * Math.sin((-155 * Math.PI) / 180) };
+  const B = { x: kx + r * Math.cos((-25 * Math.PI) / 180), y: ky + r * Math.sin((-25 * Math.PI) / 180) };
+  const C = { x: kx + r * Math.cos((-102 * Math.PI) / 180), y: ky + r * Math.sin((-102 * Math.PI) / 180) };
+  const F = midpoint(A, B);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <circle cx={kx} cy={ky} r={r} fill="none" stroke="rgba(124, 58, 237, 0.35)" strokeWidth={1.7} strokeDasharray="4 3" />
+
+      <polygon
+        points={`${A.x.toFixed(1)},${A.y.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)} ${C.x.toFixed(1)},${C.y.toFixed(1)}`}
+        fill="rgba(79, 70, 229, 0.1)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+
+      {/* AB felezőmerőlegese K-n át */}
+      <line x1={F.x} y1={F.y - 16} x2={kx} y2={ky + 20} stroke={EMERALD} strokeWidth={1.5} strokeDasharray="4 3" />
+      <RightAngleMark vx={F.x} vy={F.y} ux={1} uy={0} wx={0} wy={1} r={10} color={EMERALD} />
+
+      {/* Sugarak KA, KB, KC */}
+      <line x1={kx} y1={ky} x2={A.x} y2={A.y} stroke={ROSE} strokeWidth={1.9} />
+      <line x1={kx} y1={ky} x2={B.x} y2={B.y} stroke={ROSE} strokeWidth={1.9} />
+      <line x1={kx} y1={ky} x2={C.x} y2={C.y} stroke={ROSE} strokeWidth={1.6} strokeDasharray="4 3" />
+      <TickMarks x1={kx} y1={ky} x2={A.x} y2={A.y} count={1} color={ROSE} />
+      <TickMarks x1={kx} y1={ky} x2={B.x} y2={B.y} count={1} color={ROSE} />
+
+      <AngleArc vx={C.x} vy={C.y} ux={A.x - C.x} uy={A.y - C.y} wx={B.x - C.x} wy={B.y - C.y} r={18} color={AMBER} />
+      <text x={C.x + 2} y={C.y + 30} textAnchor="middle" fontSize={11} fontWeight={700} fill={AMBER}>
+        {gammaLabel}
+      </text>
+
+      <AngleArc
+        vx={kx}
+        vy={ky}
+        ux={B.x - kx}
+        uy={B.y - ky}
+        wx={A.x - kx}
+        wy={A.y - ky}
+        r={20}
+        color={PURPLE}
+        fill="rgba(124, 58, 237, 0.14)"
+      />
+      <text x={kx + 28} y={ky + 20} fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        {akbLabel}
+      </text>
+
+      <circle cx={A.x} cy={A.y} r={4} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 6} textAnchor="end" fontSize={13} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={4} fill={INDIGO} />
+      <text x={B.x + 10} y={B.y + 6} fontSize={13} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={4} fill={INDIGO} />
+      <text x={C.x - 8} y={C.y - 8} textAnchor="end" fontSize={13} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+      <circle cx={kx} cy={ky} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={kx - 12} y={ky + 16} textAnchor="end" fontSize={13} fontWeight={800} fill={ROSE}>
+        K
+      </text>
+
+      <text x={18} y={244} fontSize={10.8} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}

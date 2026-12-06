@@ -555,3 +555,466 @@ export function DryMatterBalance({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. CommutativeOrderDiagram: Felcserélhetőség (+20% majd −20% vs. −20% majd +20%)
+// ─────────────────────────────────────────────────────────────
+
+export function CommutativeOrderDiagram({
+  title = 'A sorrend felcserélhető: (+20%, −20%) = (−20%, +20%)',
+  startLabel = '100 Ft',
+  topMidLabel = '120 Ft',
+  bottomMidLabel = '80 Ft',
+  endLabel = '96 Ft',
+  topStep1 = '+20% (· 1,2)',
+  topStep2 = '−20% (· 0,8)',
+  bottomStep1 = '−20% (· 0,8)',
+  bottomStep2 = '+20% (· 1,2)',
+  footer = '1,2 · 0,8 = 0,8 · 1,2 = 0,96 → mindkét sorrendben −4%!',
+  maxWidth = 460,
+}: {
+  title?: string;
+  startLabel?: string;
+  topMidLabel?: string;
+  bottomMidLabel?: string;
+  endLabel?: string;
+  topStep1?: string;
+  topStep2?: string;
+  bottomStep1?: string;
+  bottomStep2?: string;
+  footer?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrE = `co-arr-e-${uid}`;
+  const arrR = `co-arr-r-${uid}`;
+  const W = 460;
+  const H = 216;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ maxWidth }}>
+      <defs>
+        <marker id={arrE} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={EMERALD} />
+        </marker>
+        <marker id={arrR} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={ROSE} />
+        </marker>
+      </defs>
+
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bal doboz: Kezdő */}
+      <rect x={16} y={76} width={78} height={54} rx={10} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.8} />
+      <text x={55} y={96} textAnchor="middle" fontSize={10} fontWeight={700} fill="#312e81">
+        Kezdeti ár
+      </text>
+      <text x={55} y={117} textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+        {startLabel}
+      </text>
+
+      {/* Felső út */}
+      <path d="M 96 92 L 178 56" fill="none" stroke={EMERALD} strokeWidth={2} markerEnd={`url(#${arrE})`} />
+      <rect x={100} y={36} width={76} height={20} rx={5} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.1} />
+      <text x={138} y={50} textAnchor="middle" fontSize={10} fontWeight={800} fill="#065f46">
+        {topStep1}
+      </text>
+
+      <rect x={184} y={34} width={92} height={44} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.6} />
+      <text x={230} y={51} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#4c1d95">
+        1. lépés után
+      </text>
+      <text x={230} y={69} textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+        {topMidLabel}
+      </text>
+
+      <path d="M 278 56 L 360 92" fill="none" stroke={ROSE} strokeWidth={2} markerEnd={`url(#${arrR})`} />
+      <rect x={284} y={36} width={76} height={20} rx={5} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.1} />
+      <text x={322} y={50} textAnchor="middle" fontSize={10} fontWeight={800} fill="#9f1239">
+        {topStep2}
+      </text>
+
+      {/* Alsó út */}
+      <path d="M 96 114 L 178 148" fill="none" stroke={ROSE} strokeWidth={2} markerEnd={`url(#${arrR})`} />
+      <rect x={100} y={146} width={76} height={20} rx={5} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.1} />
+      <text x={138} y={160} textAnchor="middle" fontSize={10} fontWeight={800} fill="#9f1239">
+        {bottomStep1}
+      </text>
+
+      <rect x={184} y={126} width={92} height={44} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.6} />
+      <text x={230} y={143} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#4c1d95">
+        1. lépés után
+      </text>
+      <text x={230} y={161} textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+        {bottomMidLabel}
+      </text>
+
+      <path d="M 278 148 L 360 114" fill="none" stroke={EMERALD} strokeWidth={2} markerEnd={`url(#${arrE})`} />
+      <rect x={284} y={146} width={76} height={20} rx={5} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.1} />
+      <text x={322} y={160} textAnchor="middle" fontSize={10} fontWeight={800} fill="#065f46">
+        {bottomStep2}
+      </text>
+
+      {/* Jobb doboz: Végső */}
+      <rect x={366} y={76} width={78} height={54} rx={10} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.8} />
+      <text x={405} y={96} textAnchor="middle" fontSize={10} fontWeight={700} fill="#92400e">
+        Végső ár
+      </text>
+      <text x={405} y={117} textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+        {endLabel}
+      </text>
+
+      {/* Alsó sáv */}
+      <rect x={16} y={178} width={428} height={28} rx={7} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.2} />
+      <text x={W / 2} y={196} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#312e81">
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. ReverseChainDiagram: Visszaszámolás több lépésen át
+// ─────────────────────────────────────────────────────────────
+
+export function ReverseChainDiagram({
+  title = 'Visszaszámolás több lépésen át (osztás az összetett szorzóval)',
+  startLabel = '100 000 Ft',
+  endLabel = '99 000 Ft',
+  fwd1 = '· 1,10 (+10%)',
+  fwd2 = '· 0,90 (−10%)',
+  combinedDiv = ': 0,99  (mert 1,10 · 0,90 = 0,99)',
+  maxWidth = 460,
+}: {
+  title?: string;
+  startLabel?: string;
+  endLabel?: string;
+  fwd1?: string;
+  fwd2?: string;
+  combinedDiv?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const fwdArr = `rc-fwd-${uid}`;
+  const backArr = `rc-back-${uid}`;
+  const W = 460;
+  const H = 186;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ maxWidth }}>
+      <defs>
+        <marker id={fwdArr} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={INDIGO} />
+        </marker>
+        <marker id={backArr} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={ROSE} />
+        </marker>
+      </defs>
+
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bal: Eredeti ár */}
+      <rect x={16} y={48} width={104} height={60} rx={10} fill={LILAC} stroke={PURPLE} strokeWidth={1.8} />
+      <text x={68} y={68} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#4c1d95">
+        Eredeti ár (x)
+      </text>
+      <text x={68} y={92} textAnchor="middle" fontSize={14} fontWeight={800} fill="#4c1d95">
+        {startLabel}
+      </text>
+
+      {/* Előre két lépés */}
+      <line x1={124} y1={66} x2={220} y2={66} stroke={INDIGO} strokeWidth={2.2} markerEnd={`url(#${fwdArr})`} />
+      <rect x={128} y={36} width={92} height={22} rx={6} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.2} />
+      <text x={174} y={51} textAnchor="middle" fontSize={10.5} fontWeight={800} fill="#065f46">
+        {fwd1}
+      </text>
+
+      <circle cx={230} cy={66} r={5} fill={INDIGO} />
+
+      <line x1={238} y1={66} x2={334} y2={66} stroke={INDIGO} strokeWidth={2.2} markerEnd={`url(#${fwdArr})`} />
+      <rect x={240} y={36} width={92} height={22} rx={6} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.2} />
+      <text x={286} y={51} textAnchor="middle" fontSize={10.5} fontWeight={800} fill="#9f1239">
+        {fwd2}
+      </text>
+
+      {/* Jobb: Végső ár */}
+      <rect x={340} y={48} width={104} height={60} rx={10} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.8} />
+      <text x={392} y={68} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#92400e">
+        Végső ár
+      </text>
+      <text x={392} y={92} textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+        {endLabel}
+      </text>
+
+      {/* Alsó visszafelé ív: osztás az összetett szorzóval */}
+      <path d="M 392 112 L 392 142 L 68 142 L 68 114" fill="none" stroke={ROSE} strokeWidth={2.3} markerEnd={`url(#${backArr})`} />
+      <rect x={108} y={128} width={244} height={26} rx={7} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.4} />
+      <text x={230} y={145} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#9f1239">
+        Visszafelé: {combinedDiv}
+      </text>
+
+      <text x={W / 2} y={176} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MUTED}>
+        Vagy lépésenként visszafelé: 99 000 : 0,90 = 110 000, majd 110 000 : 1,10 = 100 000 Ft
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. GeometryScalingDiagram: Geometriai méretváltozások (téglalap & négyzet)
+// ─────────────────────────────────────────────────────────────
+
+export function GeometryScalingDiagram({
+  title = 'Téglalap és négyzet területének változása oldalváltozásnál',
+  maxWidth = 460,
+}: {
+  title?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 198;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ maxWidth }}>
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bal panel: Téglalap (+25% hossz, −20% szélesség → terület = 100%) */}
+      <rect x={16} y={32} width={208} height={124} rx={10} fill="#f8fafc" stroke={INDIGO} strokeWidth={1.4} />
+      <text x={120} y={50} textAnchor="middle" fontSize={11} fontWeight={800} fill="#312e81">
+        Téglalap: T = a · b
+      </text>
+
+      {/* Eredeti téglalap */}
+      <rect x={44} y={66} width={96} height={60} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} opacity={0.85} />
+      {/* Új téglalap (1,25a × 0,8b) */}
+      <rect x={44} y={78} width={120} height={48} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.8} strokeDasharray="4 2" opacity={0.78} />
+
+      <text x={92} y={62} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#4c1d95">
+        a (100%)
+      </text>
+      <text x={174} y={104} fontSize={9.5} fontWeight={800} fill="#065f46">
+        0,8b
+      </text>
+      <text x={104} y={140} textAnchor="middle" fontSize={10} fontWeight={800} fill="#065f46">
+        1,25a · 0,8b = 1,00 · ab (0%!)
+      </text>
+
+      {/* Jobb panel: Négyzet (+10% oldal → +21% terület) */}
+      <rect x={236} y={32} width={208} height={124} rx={10} fill="#f8fafc" stroke={PURPLE} strokeWidth={1.4} />
+      <text x={340} y={50} textAnchor="middle" fontSize={11} fontWeight={800} fill="#4c1d95">
+        Négyzet: T = a² (+10% oldal)
+      </text>
+
+      {/* Új nagyobb négyzet */}
+      <rect x={294} y={60} width={77} height={77} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.7} />
+      {/* Eredeti négyzet benne */}
+      <rect x={294} y={67} width={70} height={70} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.6} />
+      <text x={329} y={106} textAnchor="middle" fontSize={11} fontWeight={800} fill="#312e81">
+        100%
+      </text>
+      <text x={386} y={98} fontSize={10} fontWeight={800} fill="#92400e">
+        +21%
+      </text>
+      <text x={340} y={150} textAnchor="middle" fontSize={10} fontWeight={800} fill="#92400e">
+        1,1² = 1,21 (kockánál 1,1³ = 1,331)
+      </text>
+
+      {/* Alsó összefoglaló */}
+      <rect x={16} y={164} width={428} height={26} rx={7} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.2} />
+      <text x={W / 2} y={181} textAnchor="middle" fontSize={11} fontWeight={800} fill="#312e81">
+        Hossz/kerület: · k   |   Terület/felszín: · k²   |   Térfogat: · k³
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. CompoundInterestChart: Egyszerű kamat vs. Kamatos kamat (1–3 év)
+// ─────────────────────────────────────────────────────────────
+
+export function CompoundInterestChart({
+  title = '100 000 Ft évi 10%-kal: egyszerű kamat vs. kamatos kamat',
+  maxWidth = 460,
+}: {
+  title?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 206;
+  const baseY = 152;
+  const years = [
+    { label: '0. év', simple: 100, compound: 100, diff: '' },
+    { label: '1. év', simple: 110, compound: 110, diff: '+0' },
+    { label: '2. év', simple: 120, compound: 121, diff: '+1 000' },
+    { label: '3. év', simple: 130, compound: 133.1, diff: '+3 100' },
+  ];
+  const scale = (val: number) => Math.round(((val - 80) / 60) * 95);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ maxWidth }}>
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Jelmagyarázat */}
+      <rect x={86} y={26} width={12} height={12} rx={3} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.3} />
+      <text x={104} y={36} fontSize={10.5} fontWeight={700} fill="#312e81">
+        Egyszerű kamat (+10e/év)
+      </text>
+      <rect x={256} y={26} width={12} height={12} rx={3} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.3} />
+      <text x={274} y={36} fontSize={10.5} fontWeight={700} fill="#065f46">
+        Kamatos kamat (· 1,1ⁿ)
+      </text>
+
+      {/* Alapvonal */}
+      <line x1={28} y1={baseY} x2={432} y2={baseY} stroke={SLATE} strokeWidth={1.4} />
+
+      {years.map((yr, idx) => {
+        const gx = 46 + idx * 98;
+        const hSimple = scale(yr.simple);
+        const hComp = scale(yr.compound);
+        return (
+          <g key={yr.label}>
+            <rect x={gx} y={baseY - hSimple} width={30} height={hSimple} rx={4} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.4} />
+            <text x={gx + 15} y={baseY - hSimple - 5} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#312e81">
+              {yr.simple}e
+            </text>
+
+            <rect x={gx + 34} y={baseY - hComp} width={30} height={hComp} rx={4} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.5} />
+            <text x={gx + 49} y={baseY - hComp - 5} textAnchor="middle" fontSize={9.5} fontWeight={800} fill="#065f46">
+              {yr.compound}e
+            </text>
+
+            <text x={gx + 32} y={baseY + 15} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={SLATE}>
+              {yr.label}
+            </text>
+            {yr.diff && (
+              <text x={gx + 32} y={baseY + 28} textAnchor="middle" fontSize={9} fontWeight={700} fill={AMBER}>
+                {yr.diff} Ft
+              </text>
+            )}
+          </g>
+        );
+      })}
+
+      {/* Alsó sáv */}
+      <rect x={16} y={184} width={428} height={20} rx={5} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1} />
+      <text x={W / 2} y={198} textAnchor="middle" fontSize={10.5} fontWeight={800} fill="#92400e">
+        3 év után a „kamat kamata” már +3 100 Ft többletet ad (+33,1% vs. +30%)!
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 9. DilutionEvaporationDiagram: Hígítás (víz hozzáadása) vs. Töményítés (elpárolgás)
+// ─────────────────────────────────────────────────────────────
+
+export function DilutionEvaporationDiagram({
+  title = 'Hígítás és töményítés: az oldott anyag tömege állandó!',
+  maxWidth = 460,
+}: {
+  title?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrL = `de-l-${uid}`;
+  const arrR = `de-r-${uid}`;
+  const W = 460;
+  const H = 196;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ maxWidth }}>
+      <defs>
+        <marker id={arrL} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={INDIGO} />
+        </marker>
+        <marker id={arrR} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={ROSE} />
+        </marker>
+      </defs>
+
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bal: Hígított oldat */}
+      <rect x={16} y={44} width={116} height={102} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={74} y={63} textAnchor="middle" fontSize={11} fontWeight={800} fill="#312e81">
+        Hígított oldat
+      </text>
+      <text x={74} y={84} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={SLATE}>
+        300 g (10%)
+      </text>
+      <rect x={28} y={96} width={92} height={22} rx={5} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.2} />
+      <text x={74} y={111} textAnchor="middle" fontSize={11} fontWeight={800} fill="#92400e">
+        30 g só
+      </text>
+      <text x={74} y={136} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={MUTED}>
+        270 g víz
+      </text>
+
+      {/* Közép: Kiindulási oldat */}
+      <rect x={172} y={44} width={116} height={102} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.8} />
+      <text x={230} y={63} textAnchor="middle" fontSize={11} fontWeight={800} fill="#4c1d95">
+        Kiindulási oldat
+      </text>
+      <text x={230} y={84} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={SLATE}>
+        200 g (15%)
+      </text>
+      <rect x={184} y={96} width={92} height={22} rx={5} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.2} />
+      <text x={230} y={111} textAnchor="middle" fontSize={11} fontWeight={800} fill="#92400e">
+        30 g só
+      </text>
+      <text x={230} y={136} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={MUTED}>
+        170 g víz
+      </text>
+
+      {/* Jobb: Töményített oldat */}
+      <rect x={328} y={44} width={116} height={102} rx={9} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.7} />
+      <text x={386} y={63} textAnchor="middle" fontSize={11} fontWeight={800} fill="#9f1239">
+        Töményített oldat
+      </text>
+      <text x={386} y={84} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={SLATE}>
+        150 g (20%)
+      </text>
+      <rect x={340} y={96} width={92} height={22} rx={5} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.2} />
+      <text x={386} y={111} textAnchor="middle" fontSize={11} fontWeight={800} fill="#92400e">
+        30 g só
+      </text>
+      <text x={386} y={136} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={MUTED}>
+        120 g víz
+      </text>
+
+      {/* Nyíl balra: +100 g víz */}
+      <line x1={170} y1={82} x2={136} y2={82} stroke={INDIGO} strokeWidth={2.2} markerEnd={`url(#${arrL})`} />
+      <text x={152} y={73} textAnchor="middle" fontSize={9.5} fontWeight={800} fill="#312e81">
+        +100g
+      </text>
+      <text x={152} y={96} textAnchor="middle" fontSize={9} fontWeight={700} fill="#312e81">
+        víz
+      </text>
+
+      {/* Nyíl jobbra: −50 g víz */}
+      <line x1={290} y1={82} x2={324} y2={82} stroke={ROSE} strokeWidth={2.2} markerEnd={`url(#${arrR})`} />
+      <text x={308} y={73} textAnchor="middle" fontSize={9.5} fontWeight={800} fill="#9f1239">
+        −50g
+      </text>
+      <text x={308} y={96} textAnchor="middle" fontSize={9} fontWeight={700} fill="#9f1239">
+        víz
+      </text>
+
+      {/* Alsó sáv */}
+      <rect x={16} y={158} width={428} height={28} rx={7} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.2} />
+      <text x={W / 2} y={176} textAnchor="middle" fontSize={11} fontWeight={800} fill="#92400e">
+        Csak a víz mennyisége változik: a 30 g só mindhárom pohárban ugyanannyi!
+      </text>
+    </svg>
+  );
+}

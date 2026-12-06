@@ -546,3 +546,313 @@ export function FractionDecimalHourBarFigure({
     </svg>
   );
 }
+
+/**
+ * 5. Átszállásos menetrend és várakozási idő időszalagja.
+ */
+export function TimetableTransferFigure({
+  leg1Label = 'Busz (37 perc)',
+  waitLabel = 'Várakozás (17 p)',
+  leg2Label = 'Vonat (1 óra 28 p)',
+  times = ['07:48', '08:25', '08:42', '10:10'],
+  totalLabel = 'Teljes idő: 2 óra 22 perc',
+  title = 'Átszállásos utazás felbontása',
+  footer = 'A teljes utazási időbe a két járat közötti várakozási idő is beleszámít!',
+  ariaLabel = 'Átszállásos menetrend időszalagja busz, várakozás és vonat szakaszokkal',
+  maxWidth = 520,
+}: {
+  leg1Label?: string;
+  waitLabel?: string;
+  leg2Label?: string;
+  times?: [string, string, string, string];
+  totalLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const lineArrowId = `ttf-a-${uid}`;
+  const W = 520;
+  const H = 224;
+  const x0 = 36;
+  const x1 = 166;
+  const x2 = 284;
+  const x3 = 468;
+  const barY = 74;
+  const barH = 40;
+  const axisY = 148;
+
+  const xs = [x0, x1, x2, x3];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <defs>
+        <marker id={lineArrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill={SLATE} />
+        </marker>
+      </defs>
+
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <rect x={18} y={36} width={210} height={24} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.3} />
+      <text x={123} y={52} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={EMERALD}>
+        {totalLabel}
+      </text>
+
+      {/* Három szakasz */}
+      <rect x={x0} y={barY} width={x1 - x0 - 4} height={barH} rx={7} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.6} />
+      <text x={(x0 + x1 - 4) / 2} y={barY + 24} textAnchor="middle" fontSize={11} fontWeight={700} fill={INDIGO}>
+        {leg1Label}
+      </text>
+
+      <rect x={x1} y={barY} width={x2 - x1 - 4} height={barH} rx={7} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.6} />
+      <text x={(x1 + x2 - 4) / 2} y={barY + 24} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={AMBER}>
+        {waitLabel}
+      </text>
+
+      <rect x={x2} y={barY} width={x3 - x2} height={barH} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.6} />
+      <text x={(x2 + x3) / 2} y={barY + 24} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        {leg2Label}
+      </text>
+
+      {/* Vízszintes időegyenes */}
+      <line
+        data-arrow-kind="timeline"
+        x1={24}
+        y1={axisY}
+        x2={494}
+        y2={axisY}
+        stroke={SLATE}
+        strokeWidth={2}
+        markerEnd={`url(#${lineArrowId})`}
+      />
+
+      {xs.map((px, i) => (
+        <g key={`${times[i]}-${i}`}>
+          <line x1={px} y1={barY + barH + 4} x2={px} y2={axisY + 6} stroke={MUTED} strokeWidth={1.2} strokeDasharray="3 2" />
+          <circle cx={px} cy={axisY} r={4} fill={i === 1 || i === 2 ? AMBER : INDIGO} stroke="#ffffff" strokeWidth={1} />
+          <text x={px} y={axisY + 24} textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+            {times[i]}
+          </text>
+        </g>
+      ))}
+
+      <text x={18} y={H - 12} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 6. Egyszerű időzóna-térkép (nyugat felé −, kelet felé +).
+ */
+export function TimeZoneShiftFigure({
+  cities = [
+    { name: 'New York', offset: '−6 óra', time: '06:00', highlight: false },
+    { name: 'London', offset: '−1 óra', time: '11:00', highlight: false },
+    { name: 'Budapest', offset: '0 óra', time: '12:00', highlight: true },
+    { name: 'Dubaj', offset: '+3 óra', time: '15:00', highlight: false },
+    { name: 'Tokió', offset: '+8 óra', time: '20:00', highlight: false },
+  ],
+  title = 'Időzónák: ugyanabban a pillanatban mennyi az idő?',
+  footer = 'Nyugat felé kevesebb (−), kelet felé több (+) a helyi idő a budapestihez képest.',
+  ariaLabel = 'Öt város helyi ideje ugyanabban a pillanatban nyugatról keletre haladva',
+  maxWidth = 520,
+}: {
+  cities?: { name: string; offset: string; time: string; highlight?: boolean }[];
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `tzsf-a-${uid}`;
+  const W = 520;
+  const H = 228;
+  const cardW = 86;
+  const cardH = 88;
+  const gap = 12;
+  const totalW = cities.length * cardW + (cities.length - 1) * gap;
+  const startX = (W - totalW) / 2;
+  const cardY = 66;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill={EMERALD} />
+        </marker>
+      </defs>
+
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <text x={24} y={48} fontSize={11} fontWeight={700} fill={ROSE}>
+        Nyugat (korábbi óra: −)
+      </text>
+      <text x={W - 24} y={48} textAnchor="end" fontSize={11} fontWeight={700} fill={EMERALD}>
+        Kelet (későbbi óra: +)
+      </text>
+
+      {cities.map((c, i) => {
+        const bx = startX + i * (cardW + gap);
+        const cx = bx + cardW / 2;
+        const isBp = Boolean(c.highlight);
+        return (
+          <g key={c.name}>
+            <rect
+              x={bx}
+              y={cardY}
+              width={cardW}
+              height={cardH}
+              rx={8}
+              fill={isBp ? SOFT_INDIGO : SOFT_SLATE}
+              stroke={isBp ? INDIGO : SLATE}
+              strokeWidth={isBp ? 2 : 1.3}
+            />
+            <text x={cx} y={cardY + 22} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={isBp ? INDIGO : SLATE}>
+              {c.name}
+            </text>
+            <text x={cx} y={cardY + 47} textAnchor="middle" fontSize={15} fontWeight={800} fill={SLATE}>
+              {c.time}
+            </text>
+            <text
+              x={cx}
+              y={cardY + 71}
+              textAnchor="middle"
+              fontSize={11}
+              fontWeight={700}
+              fill={isBp ? INDIGO : c.offset.startsWith('+') ? EMERALD : ROSE}
+            >
+              {c.offset}
+            </text>
+          </g>
+        );
+      })}
+
+      <line
+        data-arrow-kind="timeline"
+        x1={42}
+        y1={178}
+        x2={W - 42}
+        y2={178}
+        stroke={EMERALD}
+        strokeWidth={2}
+        markerEnd={`url(#${arrowId})`}
+      />
+      <text x={W / 2} y={196} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={EMERALD}>
+        Nyugatról keletre haladva nő a helyi idő
+      </text>
+
+      <text x={18} y={H - 10} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Sebesség- és időátváltás mozgásos feladatokban (km/h ↔ m/s és perc → óra).
+ */
+export function SpeedTimeConversionFigure({
+  title = 'Mozgásos feladatok: s = v · t és sebesség-átváltás',
+  footer = 'Ha v km/h-ban adott, a t időt órában add meg (pl. 15 perc = 0,25 óra, 20 perc = 1/3 óra)!',
+  ariaLabel = 'Sebesség-átváltás km/h és m/s között 3,6-os váltószámmal, valamint gyakori perc-óra értékek',
+  maxWidth = 520,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowRightId = `stcf-r-${uid}`;
+  const arrowLeftId = `stcf-l-${uid}`;
+  const W = 520;
+  const H = 236;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <defs>
+        <marker id={arrowRightId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill={ROSE} />
+        </marker>
+        <marker id={arrowLeftId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill={EMERALD} />
+        </marker>
+      </defs>
+
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bal oldal: km/h <-> m/s átváltás */}
+      <rect x={26} y={76} width={92} height={42} rx={8} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={72} y={102} textAnchor="middle" fontSize={15} fontWeight={800} fill={INDIGO}>
+        km/h
+      </text>
+
+      <rect x={218} y={76} width={92} height={42} rx={8} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.7} />
+      <text x={264} y={102} textAnchor="middle" fontSize={15} fontWeight={800} fill={EMERALD}>
+        m/s
+      </text>
+
+      <path
+        data-arrow-kind="conversion"
+        d="M 122 76 Q 168 44 214 76"
+        fill="none"
+        stroke={ROSE}
+        strokeWidth={1.9}
+        markerEnd={`url(#${arrowRightId})`}
+      />
+      <text x={168} y={54} textAnchor="middle" fontSize={12} fontWeight={800} fill={ROSE}>
+        : 3,6
+      </text>
+
+      <path
+        data-arrow-kind="conversion"
+        d="M 214 120 Q 168 152 122 120"
+        fill="none"
+        stroke={EMERALD}
+        strokeWidth={1.9}
+        markerEnd={`url(#${arrowLeftId})`}
+      />
+      <text x={168} y={154} textAnchor="middle" fontSize={12} fontWeight={800} fill={EMERALD}>
+        × 3,6
+      </text>
+
+      {/* Jobb oldal: s = v * t kártya */}
+      <rect x={338} y={48} width={156} height={106} rx={9} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.5} />
+      <text x={416} y={72} textAnchor="middle" fontSize={13} fontWeight={800} fill={SLATE}>
+        Képletek:
+      </text>
+      <text x={416} y={96} textAnchor="middle" fontSize={13} fontWeight={800} fill={INDIGO}>
+        s = v · t
+      </text>
+      <text x={416} y={118} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        t = s : v
+      </text>
+      <text x={416} y={140} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        v = s : t
+      </text>
+
+      {/* Alsó példa sáv */}
+      <rect x={26} y={168} width={468} height={32} rx={7} fill={SOFT_SLATE} stroke={BORDER} strokeWidth={1.2} />
+      <text x={260} y={189} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        Példa: 36 km/h = 10 m/s  ·  72 km/h = 20 m/s  ·  18 km/h = 5 m/s
+      </text>
+
+      <text x={18} y={H - 12} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}

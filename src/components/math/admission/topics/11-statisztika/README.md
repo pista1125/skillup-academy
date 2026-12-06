@@ -7,13 +7,12 @@ legnagyobb változás); a 4. osztályosoknál az 5. (oszlop- és képdiagram, t�
 
 | # | Mappa | Altéma | 4. | 6. | 8. | id | Állapot |
 |---|-------|--------|----|----|----|----|---------|
-| 11.1 | `01-adatok-tablazatok/` | Adatok gyűjtése és rendezése, táblázatok | ✓ | ✓ | ✓ | `a-stat-adatok` | hamarosan |
-| 11.2 | `02-diagramok/` | Diagramok olvasása és készítése | ✓ | ✓ | ✓ | `a-stat-diagramok` | hamarosan |
-| 11.3 | `03-kozepertekek/` | Középértékek: átlag, medián, módusz, terjedelem | – | ✓ | ✓ | `a-stat-jellemzok` | hamarosan |
-| 11.4 | `04-valoszinuseg/` | Valószínűség: esély, gyakoriság, klasszikus valószínűség | – | ✓ | ✓ | `a-stat-valoszinuseg` | hamarosan |
+| 11.1 | `01-adatok-tablazatok/` | Adatok gyűjtése és rendezése, táblázatok | ✓ | ✓ | ✓ | `a-stat-adatok` | kész |
+| 11.2 | `02-diagramok/` | Diagramok olvasása és készítése | ✓ | ✓ | ✓ | `a-stat-diagramok` | kész |
+| 11.3 | `03-kozepertekek/` | Középértékek: átlag, medián, módusz, terjedelem | – | ✓ | ✓ | `a-stat-jellemzok` | kész |
+| 11.4 | `04-valoszinuseg/` | Valószínűség: esély, gyakoriság, klasszikus valószínűség | – | ✓ | ✓ | `a-stat-valoszinuseg` | kész |
 
-A „hamarosan” altémák a menüben „Hamarosan” címkével látszanak (`comingSoonSubtopic`), a tartalom helyén előzetes kártya áll.
-A régi, kezdetleges markdown-lecke 2026-12-03-án törölve; a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
+Mind a 4 altéma (11.1–11.4) elkészült és aktív; a régi, kezdetleges markdown-lecke 2026-12-03-án törölve, a régi kvízkérdések (`legacyQuizzes.ts`) forrásanyagként maradnak.
 
 ## Határok
 

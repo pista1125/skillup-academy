@@ -1111,3 +1111,440 @@ export function CollinearPointsFigure({
     </svg>
   );
 }
+
+/**
+ * 7. Szakasz felezőpontja (AF = FB) és szakaszok összeadása (AC = AB + BC).
+ */
+export function SegmentMidpointFigure({
+  mode = 'both',
+  ariaLabel = 'Szakasz felezőpontja és szakaszok összeadása',
+  maxWidth = 460,
+}: {
+  mode?: 'both' | 'midpoint' | 'addition';
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = mode === 'both' ? 214 : 116;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {(mode === 'both' || mode === 'midpoint') && (
+        <g>
+          <text x={20} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+            Szakasz felezőpontja (AF = FB)
+          </text>
+          <line x1={60} y1={64} x2={400} y2={64} stroke={INDIGO} strokeWidth={2.8} strokeLinecap="round" />
+          {/* Egyenlőség-jelölő vonalkák */}
+          <line x1={145} y1={57} x2={145} y2={71} stroke={EMERALD} strokeWidth={2.2} />
+          <line x1={315} y1={57} x2={315} y2={71} stroke={EMERALD} strokeWidth={2.2} />
+          {/* Végpontok és felezőpont */}
+          <circle cx={60} cy={64} r={4.4} fill={SLATE} stroke="#ffffff" strokeWidth={1} />
+          <circle cx={230} cy={64} r={4.8} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+          <circle cx={400} cy={64} r={4.4} fill={SLATE} stroke="#ffffff" strokeWidth={1} />
+          <text x={60} y={48} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={SLATE}>
+            A
+          </text>
+          <text x={230} y={48} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={ROSE}>
+            F
+          </text>
+          <text x={400} y={48} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={SLATE}>
+            B
+          </text>
+          <text x={145} y={88} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+            3 cm
+          </text>
+          <text x={315} y={88} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+            3 cm
+          </text>
+        </g>
+      )}
+
+      {mode === 'both' && <line x1={20} y1={108} x2={440} y2={108} stroke={GRID} strokeWidth={1} />}
+
+      {(mode === 'both' || mode === 'addition') && (
+        <g transform={mode === 'both' ? 'translate(0, 106)' : undefined}>
+          <text x={20} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+            Szakaszok összege egy egyenesen (AC = AB + BC)
+          </text>
+          <line x1={60} y1={62} x2={200} y2={62} stroke={PURPLE} strokeWidth={2.8} strokeLinecap="round" />
+          <line x1={200} y1={62} x2={400} y2={62} stroke={AMBER} strokeWidth={2.8} strokeLinecap="round" />
+          <circle cx={60} cy={62} r={4.2} fill={SLATE} />
+          <circle cx={200} cy={62} r={4.2} fill={SLATE} />
+          <circle cx={400} cy={62} r={4.2} fill={SLATE} />
+          <text x={60} y={47} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={SLATE}>
+            A
+          </text>
+          <text x={200} y={47} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={SLATE}>
+            B
+          </text>
+          <text x={400} y={47} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={SLATE}>
+            C
+          </text>
+          <text x={130} y={82} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={PURPLE}>
+            AB = 2,5 cm
+          </text>
+          <text x={300} y={82} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={AMBER}>
+            BC = 3,5 cm
+          </text>
+          <text x={230} y={99} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+            AC = 2,5 + 3,5 = 6 cm
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/**
+ * 8. Egyenesek kölcsönös helyzete: metsző, párhuzamos és merőleges.
+ */
+export function LinePositionsFigure({
+  ariaLabel = 'Egyenesek kölcsönös helyzete: metsző, párhuzamos és merőleges egyenesek',
+  maxWidth = 510,
+}: {
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 510;
+  const H = 176;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {/* 1. Metsző */}
+      <rect x={14} y={14} width={152} height={148} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={90} y={34} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={AMBER}>
+        Metsző
+      </text>
+      <line x1={30} y1={116} x2={150} y2={62} stroke={INDIGO} strokeWidth={2.3} />
+      <line x1={32} y1={66} x2={148} y2={114} stroke={AMBER} strokeWidth={2.3} />
+      <circle cx={90} cy={89} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={90} y={77} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={ROSE}>
+        M
+      </text>
+      <text x={90} y={146} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        1 közös pontjuk van
+      </text>
+
+      {/* 2. Párhuzamos */}
+      <rect x={179} y={14} width={152} height={148} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={255} y={34} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        Párhuzamos (e ∥ f)
+      </text>
+      <line x1={196} y1={84} x2={314} y2={62} stroke={INDIGO} strokeWidth={2.3} />
+      <line x1={196} y1={116} x2={314} y2={94} stroke={INDIGO} strokeWidth={2.3} />
+      <text x={306} y={56} fontSize={12} fontStyle="italic" fontWeight={700} fill={INDIGO}>
+        e
+      </text>
+      <text x={306} y={113} fontSize={12} fontStyle="italic" fontWeight={700} fill={INDIGO}>
+        f
+      </text>
+      <text x={255} y={146} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        0 közös pont (nem metszik)
+      </text>
+
+      {/* 3. Merőleges */}
+      <rect x={344} y={14} width={152} height={148} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={420} y={34} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={EMERALD}>
+        Merőleges (g ⊥ h)
+      </text>
+      <line x1={362} y1={96} x2={478} y2={96} stroke={EMERALD} strokeWidth={2.3} />
+      <line x1={420} y1={48} x2={420} y2={132} stroke={ROSE} strokeWidth={2.3} />
+      <RightAngleMark vx={420} vy={96} ux={1} uy={0} wx={0} wy={-1} r={14} color={SLATE} />
+      <text x={470} y={88} fontSize={12} fontStyle="italic" fontWeight={700} fill={EMERALD}>
+        g
+      </text>
+      <text x={430} y={58} fontSize={12} fontStyle="italic" fontWeight={700} fill={ROSE}>
+        h
+      </text>
+      <text x={420} y={146} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        derékszögben metszenek
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 9. Átlós párhuzamos és merőleges egyenesek négyzethálón (lépcsőszabály).
+ */
+export function GridSlopeParallelPerpFigure({
+  ariaLabel = 'Átlós párhuzamos és merőleges egyenesek négyzethálón a lépcsőszabály szemléltetésével',
+  maxWidth = 450,
+}: {
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const cols = 10;
+  const rows = 5;
+  const u = 34;
+  const padL = 24;
+  const padT = 36;
+  const W = cols * u + 48;
+  const H = rows * u + 66;
+  const X = (gx: number) => padL + gx * u;
+  const Y = (gy: number) => padT + (rows - gy) * u;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={22} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Lépcsőszabály négyzethálón: átlós párhuzamos és merőleges
+      </text>
+
+      {Array.from({ length: cols + 1 }, (_, i) => (
+        <line key={`c-${i}`} x1={X(i)} x2={X(i)} y1={Y(0)} y2={Y(rows)} stroke={GRID} strokeWidth={1} />
+      ))}
+      {Array.from({ length: rows + 1 }, (_, j) => (
+        <line key={`r-${j}`} x1={X(0)} x2={X(cols)} y1={Y(j)} y2={Y(j)} stroke={GRID} strokeWidth={1} />
+      ))}
+
+      {/* e: (1,1) -> (5,3) lépés: +2 jobbra, +1 fel */}
+      <line x1={X(0.5)} y1={Y(0.75)} x2={X(5.5)} y2={Y(3.25)} stroke={INDIGO} strokeWidth={2.5} />
+      <text x={X(5.3)} y={Y(3.55)} fontSize={13} fontStyle="italic" fontWeight={700} fill={INDIGO}>
+        e
+      </text>
+      {/* Lépcső e-hez */}
+      <path d={`M ${X(1)} ${Y(1)} L ${X(3)} ${Y(1)} L ${X(3)} ${Y(2)}`} fill="none" stroke={INDIGO} strokeWidth={1.5} strokeDasharray="4 3" />
+      <text x={X(2)} y={Y(0.55)} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={INDIGO}>
+        2 jobbra, 1 fel
+      </text>
+
+      {/* f || e: (1,3) -> (5,5) */}
+      <line x1={X(0.5)} y1={Y(2.75)} x2={X(5.5)} y2={Y(5.25)} stroke={INDIGO} strokeWidth={2.5} />
+      <text x={X(5.3)} y={Y(4.75)} fontSize={13} fontStyle="italic" fontWeight={700} fill={INDIGO}>
+        f
+      </text>
+
+      {/* g ⊥ e: (7,1) -> (5,5), irány (-1, 2), metszés e-vel nincs, húzzuk (7,2)-n át: (8,0) -> (6,4), vagy e-vel metsző m: (3,2)-n át (4,0)->(2,4) */}
+      {/* Jobb oldalon külön merőleges pár: p (6,2)->(10,4) (+2,+1) és q (8,3)-nál (-1,+2) => (9,1)->(7,5) */}
+      <line x1={X(6)} y1={Y(2)} x2={X(10)} y2={Y(4)} stroke={EMERALD} strokeWidth={2.5} />
+      <line x1={X(9)} y1={Y(1)} x2={X(7)} y2={Y(5)} stroke={ROSE} strokeWidth={2.5} />
+      <RightAngleMark vx={X(8)} vy={Y(3)} ux={2} uy={-1} wx={-1} wy={-2} r={13} color={SLATE} />
+      <text x={X(9.7)} y={Y(4.3)} fontSize={13} fontStyle="italic" fontWeight={700} fill={EMERALD}>
+        p
+      </text>
+      <text x={X(7.35)} y={Y(4.75)} fontSize={13} fontStyle="italic" fontWeight={700} fill={ROSE}>
+        q
+      </text>
+
+      <text x={18} y={H - 10} fontSize={11} fill={MUTED}>
+        Azonos lépés (+2, +1): e ∥ f. Felcserélt, ellenkező lépés (+2, +1) és (−1, +2): p ⊥ q.
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 10. Tranzitivitás és merőlegességi láncszabályok.
+ */
+export function TransitivityLinesFigure({
+  ariaLabel = 'Párhuzamossági és merőlegességi láncszabályok',
+  maxWidth = 480,
+}: {
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 480;
+  const H = 196;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {/* Bal panel: e || f és m ⊥ e => m ⊥ f */}
+      <rect x={14} y={14} width={218} height={168} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={123} y={33} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        Ha e ∥ f és m ⊥ e, akkor m ⊥ f
+      </text>
+      <line x1={32} y1={72} x2={212} y2={72} stroke={INDIGO} strokeWidth={2.3} />
+      <line x1={32} y1={126} x2={212} y2={126} stroke={INDIGO} strokeWidth={2.3} />
+      <line x1={110} y1={46} x2={110} y2={156} stroke={ROSE} strokeWidth={2.3} />
+      <RightAngleMark vx={110} vy={72} ux={1} uy={0} wx={0} wy={-1} r={12} color={SLATE} />
+      <RightAngleMark vx={110} vy={126} ux={1} uy={0} wx={0} wy={-1} r={12} color={EMERALD} />
+      <text x={204} y={64} fontSize={12.5} fontStyle="italic" fontWeight={700} fill={INDIGO}>
+        e
+      </text>
+      <text x={204} y={118} fontSize={12.5} fontStyle="italic" fontWeight={700} fill={INDIGO}>
+        f
+      </text>
+      <text x={120} y={56} fontSize={12.5} fontStyle="italic" fontWeight={700} fill={ROSE}>
+        m
+      </text>
+      <text x={123} y={172} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        Közös merőleges mindkét párhuzamosra
+      </text>
+
+      {/* Jobb panel: g ⊥ e és h ⊥ e => g || h */}
+      <rect x={248} y={14} width={218} height={168} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={357} y={33} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        Ha g ⊥ e és h ⊥ e, akkor g ∥ h
+      </text>
+      <line x1={266} y1={128} x2={448} y2={128} stroke={SLATE} strokeWidth={2.3} />
+      <line x1={320} y1={52} x2={320} y2={156} stroke={EMERALD} strokeWidth={2.3} />
+      <line x1={396} y1={52} x2={396} y2={156} stroke={EMERALD} strokeWidth={2.3} />
+      <RightAngleMark vx={320} vy={128} ux={1} uy={0} wx={0} wy={-1} r={12} color={SLATE} />
+      <RightAngleMark vx={396} vy={128} ux={1} uy={0} wx={0} wy={-1} r={12} color={SLATE} />
+      <text x={442} y={120} fontSize={12.5} fontStyle="italic" fontWeight={700} fill={SLATE}>
+        e
+      </text>
+      <text x={329} y={64} fontSize={12.5} fontStyle="italic" fontWeight={700} fill={EMERALD}>
+        g
+      </text>
+      <text x={405} y={64} fontSize={12.5} fontStyle="italic" fontWeight={700} fill={EMERALD}>
+        h
+      </text>
+      <text x={357} y={172} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        Ugyanarra merőlegesek: párhuzamosak
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 11. Egyenesek maximális metszéspont-száma a síkon (3 egyenes -> 3, 4 egyenes -> 6).
+ */
+export function MaxIntersectionsFigure({
+  ariaLabel = 'Három egyenes legfeljebb 3, négy egyenes legfeljebb 6 metszéspontot hoz létre',
+  maxWidth = 480,
+}: {
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 480;
+  const H = 196;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {/* 3 egyenes -> 3 metszéspont */}
+      <rect x={14} y={14} width={218} height={168} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={123} y={34} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        3 egyenes → legfeljebb 3 pont
+      </text>
+      <line x1={38} y1={134} x2={208} y2={134} stroke={INDIGO} strokeWidth={2} />
+      <line x1={58} y1={150} x2={146} y2={50} stroke={EMERALD} strokeWidth={2} />
+      <line x1={188} y1={150} x2={100} y2={50} stroke={PURPLE} strokeWidth={2} />
+      <circle cx={72.08} cy={134} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <circle cx={173.92} cy={134} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <circle cx={123} cy={76.14} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={123} y={172} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        3 · 2 / 2 = 3 metszéspont
+      </text>
+
+      {/* 4 egyenes -> 6 metszéspont */}
+      <rect x={248} y={14} width={218} height={168} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={357} y={34} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        4 egyenes → legfeljebb 6 pont
+      </text>
+      {(() => {
+        const segs: [number, number, number, number, string][] = [
+          [264, 106, 448, 148, INDIGO],
+          [290, 156, 366, 52, EMERALD],
+          [424, 156, 348, 52, PURPLE],
+          [264, 148, 448, 90, AMBER],
+        ];
+        const pts: [number, number][] = [];
+        for (let i = 0; i < segs.length; i++) {
+          for (let j = i + 1; j < segs.length; j++) {
+            const [x1, y1, x2, y2] = segs[i];
+            const [x3, y3, x4, y4] = segs[j];
+            const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+            if (Math.abs(denom) > 1e-6) {
+              const px = ((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / denom;
+              const py = ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / denom;
+              if (px >= 254 && px <= 460 && py >= 42 && py <= 162) {
+                pts.push([px, py]);
+              }
+            }
+          }
+        }
+        return (
+          <g>
+            {segs.map(([x1, y1, x2, y2, col], idx) => (
+              <line key={`s4-${idx}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={col} strokeWidth={1.9} />
+            ))}
+            {pts.map(([px, py], idx) => (
+              <circle key={`p4-${idx}`} cx={Number(px.toFixed(1))} cy={Number(py.toFixed(1))} r={3.8} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+            ))}
+          </g>
+        );
+      })()}
+      <text x={357} y={172} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        4 · 3 / 2 = 6 metszéspont
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 12. Síkbeli szerkesztési alapok: merőleges és párhuzamos rajzolása derékszögű vonalzóval.
+ */
+export function RulerConstructionFigure({
+  ariaLabel = 'Merőleges és párhuzamos egyenes szerkesztése derékszögű vonalzóval és sínvonalzóval',
+  maxWidth = 490,
+}: {
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 490;
+  const H = 204;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {/* Bal panel: Merőleges bocsátása P pontból e-re */}
+      <rect x={14} y={14} width={224} height={176} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={126} y={33} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        1. Merőleges P-ből az e egyenesre
+      </text>
+      {/* e alapegyenes */}
+      <line x1={30} y1={144} x2={222} y2={144} stroke={SLATE} strokeWidth={2.2} />
+      <text x={214} y={136} fontSize={12} fontStyle="italic" fontWeight={700} fill={SLATE}>
+        e
+      </text>
+      {/* Derékszögű vonalzó (<polygon>, nem <rect>) */}
+      <polygon points="104,144 196,144 104,64" fill="rgba(79, 70, 229, 0.12)" stroke={INDIGO} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points="118,132 162,132 118,92" fill="#f8fafc" stroke={INDIGO} strokeWidth={1.1} />
+      {/* Merőleges vonal P-n át */}
+      <line x1={104} y1={54} x2={104} y2={160} stroke={EMERALD} strokeWidth={2.4} />
+      <RightAngleMark vx={104} vy={144} ux={1} uy={0} wx={0} wy={-1} r={13} color={EMERALD} />
+      <circle cx={104} cy={78} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={92} y={82} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        P
+      </text>
+      <text x={126} y={178} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        Egyik befogó e-n, másik átmegy P-n
+      </text>
+
+      {/* Jobb panel: Párhuzamos eltolás sínvonalzóval */}
+      <rect x={252} y={14} width={224} height={176} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={364} y={33} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        2. Párhuzamos eltolás sínnel
+      </text>
+      {/* Sínvonalzó bal oldalon (<polygon>) */}
+      <polygon points="274,50 296,50 296,162 274,162" fill="rgba(217, 119, 6, 0.16)" stroke={AMBER} strokeWidth={1.7} />
+      {/* Kiinduló helyzet szaggatottan */}
+      <polygon points="296,144 388,144 296,100" fill="none" stroke={MUTED} strokeWidth={1.3} strokeDasharray="4 3" />
+      {/* Eltolt derékszögű vonalzó P-nél */}
+      <polygon points="296,92 388,92 296,48" fill="rgba(79, 70, 229, 0.12)" stroke={INDIGO} strokeWidth={1.8} strokeLinejoin="round" />
+      {/* e és f párhuzamosok */}
+      <line x1={296} y1={144} x2={460} y2={144} stroke={SLATE} strokeWidth={2.2} />
+      <line x1={296} y1={92} x2={460} y2={92} stroke={PURPLE} strokeWidth={2.4} />
+      <circle cx={380} cy={92} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={380} y={82} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        P
+      </text>
+      <text x={450} y={136} fontSize={12} fontStyle="italic" fontWeight={700} fill={SLATE}>
+        e
+      </text>
+      <text x={450} y={84} fontSize={12} fontStyle="italic" fontWeight={700} fill={PURPLE}>
+        f
+      </text>
+      <text x={364} y={178} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        Csúsztasd a vonalzót a sín mentén P-ig
+      </text>
+    </svg>
+  );
+}

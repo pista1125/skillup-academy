@@ -1,9 +1,11 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   DirectProportionArrows,
+  InverseProportionArrows,
   InverseProportionBlocks,
   ProportionGraphCompare,
   ProportionTableCard,
+  WorkStageTimeline,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -16,7 +18,7 @@ export const aranyossagExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NEGYEDIK,
-    body: `A 4. osztályos felvételin az **egyenes arányosság** többnyire vásárlási, csomagolási vagy egyenletes haladási szöveges feladatokban jelenik meg. A biztos pontokhoz elég két dolog: **először számolj le $1$ egységre** (ha nem közvetlen többszörös), majd **ellenőrizd, hogy egyáltalán arányos-e** a helyzet (nincs-e benne fix alapdíj vagy állandó különbség)!`,
+    body: `A 4. osztályos felvételin az **egyenes arányosság** többnyire vásárlási, csomagolási vagy egyenletes haladási szöveges feladatokban jelenik meg. A biztos pontokhoz elég két dolog: **először számolj le $1$ egységre** (vagy közös osztóra, ha gyorsabb), majd **ellenőrizd, hogy egyáltalán arányos-e** a helyzet (nincs-e benne fix alapdíj vagy állandó különbség)!`,
     typicalTasks: [
       'Ha 4 egyforma csomagban 36 matrica van, hány matrica van 7 ilyen csomagban?',
       'Egy 3 kg-os kosár eper 2400 Ft. Mennyibe kerül 5 kg eper, és hány kg-ot kapunk 4000 Ft-ért?',
@@ -36,7 +38,7 @@ export const aranyossagExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin az arányosság az egyik leggyakoribb alapeszköz: előfordul **táblázatok és grafikonok elemzésében** (4. és 6. feladat típus), **többlépcsős munka- és készletfeladatokban** (amikor útközben változik a munkások vagy állatok száma), valamint a százalékszámítás és a méretarány előkészítéseként.`,
+    body: `A 8. osztályos felvételin az arányosság az egyik leggyakoribb alapeszköz: előfordul **táblázatok és grafikonok elemzésében** (4. és 6. feladat típus), **többlépcsős munka- és készletfeladatokban** (amikor útközben változik a munkások vagy állatok száma), valamint a **hármasszabály**, a százalékszámítás és a méretarány előkészítéseként.`,
     typicalTasks: [
       'Állapítsd meg táblázatból vagy grafikonból, hogy egyenes, fordított vagy nem arányos a kapcsolat!',
       '12 munkás 10 nap alatt végez egy felújítással; 4 nap után 4 munkás elmegy. Hány napig tart a maradék munka?',
@@ -46,6 +48,48 @@ export const aranyossagExamples: LessonBlock[] = [
 
   // ── Alapfeladatok (difficulty: 1) ──────────────────────────
   { type: 'section', title: 'Alapfeladatok' },
+  {
+    type: 'example',
+    title: 'Egyenes arányosság táblázatban és közvetlen szorzás',
+    difficulty: 1,
+    basedOn: 'Az egyenes arányosság lényege',
+    levels: NEGYEDIK,
+    problem: `Egy írószerboltban minden egyforma dobozban ugyanannyi színes ceruza van. Tudjuk, hogy **$3$ dobozban $36$ ceruza** található.
+a) Hány ceruza van **$6$ dobozban** és **$12$ dobozban**?
+b) Hány dobozban van pontosan **$60$ ceruza**?`,
+    steps: [
+      {
+        text: `**a)** Mivel a dobozok egyformák, a dobozok száma és a ceruzák száma **egyenesen arányos**.
+- $6$ doboz pontosan a **kétszerese** a $3$ doboznak ($\\cdot 2$), tehát: $36 \\cdot 2 = \\mathbf{72\\text{ ceruza}}$.
+- $12$ doboz a kétszerese a $6$ doboznak (vagy $4$-szerese a $3$ doboznak), tehát: $72 \\cdot 2 = \\mathbf{144\\text{ ceruza}}$.`,
+        figure: (
+          <ProportionTableCard
+            title="Ceruzák egyforma dobozokban"
+            row1Header="Doboz (db)"
+            row2Header="Ceruza (db)"
+            badgeText="Egyenes arány"
+            badgeTone="emerald"
+            cols={[
+              { top: '1', bottom: '12' },
+              { top: '3', bottom: '36' },
+              { top: '6', bottom: '72' },
+              { top: '?', bottom: '60' },
+            ]}
+            footer="1 dobozban 36 : 3 = 12 ceruza van."
+          />
+        ),
+      },
+      {
+        text: `**b)** Számoljuk ki **$1$ doboz** tartalmát: $36 : 3 = 12$ ceruza.
+Nézzük meg, hányszor van meg a $12$ a $60$-ban:
+$$
+60 : 12 = \\mathbf{5\\text{ doboz}}.
+$$
+*(Ellenőrzés: $5 \\cdot 12 = 60$ ceruza. ✓)*`,
+      },
+    ],
+    answer: `a) $6$ dobozban $72$, $12$ dobozban $144$ ceruza van; b) $5$ dobozban van $60$ ceruza.`,
+  },
   {
     type: 'example',
     title: 'Egységre következtetés nyilas táblával',
@@ -96,6 +140,32 @@ $$
   },
   {
     type: 'example',
+    title: 'Pénzváltás és egyenletes haladás egységre következtetéssel',
+    difficulty: 1,
+    basedOn: 'Egységre következtetés és a nyilas táblázat',
+    levels: HATODIK,
+    problem: `a) Egy pénzváltónál kezelési költség nélkül **$5$ euróért $1950\\text{ Ft}$-ot** kapunk. Hány forintot kapunk **$12$ euróért**?
+b) Egy vonat állandó sebességgel haladva **$4$ óra** alatt **$340\\text{ km}$-t** tesz meg. Mennyi idő alatt tesz meg **$595\\text{ km}$-t**?`,
+    steps: [
+      {
+        text: `**a) Pénzváltás:** kezelési költség nélkül a forint összege **egyenesen arányos** az euró mennyiségével.
+- $1$ euró értéke: $1950 : 5 = 390\\text{ Ft}$.
+- $12$ euró értéke: $12 \\cdot 390 = 10 \\cdot 390 + 2 \\cdot 390 = 3900 + 780 = \\mathbf{4680\\text{ Ft}}$.`,
+      },
+      {
+        text: `**b) Egyenletes haladás:** állandó sebességnél a megtett út és az eltelt idő **egyenesen arányos**.
+- $1$ óra alatt megtett út (sebesség): $340 : 4 = 85\\text{ km}$.
+- $595\\text{ km}$ megtételéhez szükséges idő:
+$$
+595 : 85 = \\mathbf{7\\text{ óra}}.
+$$
+*(Ellenőrzés: $7 \\cdot 85 = 560 + 35 = 595\\text{ km}$. ✓)*`,
+      },
+    ],
+    answer: `a) $12$ euróért $4680\\text{ Ft}$-ot kapunk; b) $595\\text{ km}$-t $7$ óra alatt tesz meg a vonat.`,
+  },
+  {
+    type: 'example',
     title: 'Fordított arányosság: festők és napok száma',
     difficulty: 1,
     basedOn: 'A fordított arányosság',
@@ -137,6 +207,32 @@ $$
 
   // ── Közepes feladatok (difficulty: 2) ──────────────────────
   { type: 'section', title: 'Közepes feladatok' },
+  {
+    type: 'example',
+    title: 'Közös osztós gyorsítás: recept átméretezése',
+    difficulty: 2,
+    basedOn: 'Közös osztós és többszörös gyorsítás',
+    levels: NEGYEDIK,
+    problem: `Egy palacsintarecept szerint **$6$ adag** palacsintához **$420\\text{ g}$ liszt** és **$9\\text{ dl}$ tej** szükséges.
+a) Mennyi liszt és mennyi tej kell **$4$ adag** palacsintához?
+b) Mennyi liszt és tej kell **$10$ adag** palacsintához? *(Használd a közös osztós gyorsítást!)*`,
+    steps: [
+      {
+        text: `**a)** A $6$, a $4$ és a $10$ közös osztója a **$2$**, ezért elég **$2$ adagra** lemenni ($: 3$):
+- Liszt $2$ adaghoz: $420 : 3 = 140\\text{ g}$.
+- Tej $2$ adaghoz: $9 : 3 = 3\\text{ dl}$.
+Ebből **$4$ adaghoz** ($\\cdot 2$):
+- Liszt: $140 \\cdot 2 = \\mathbf{280\\text{ g}}$, tej: $3 \\cdot 2 = \\mathbf{6\\text{ dl}}$.`,
+      },
+      {
+        text: `**b)** A $2$ adag értékeiből **$10$ adagra** egyetlen szorzással ($\\cdot 5$) jutunk el:
+- Liszt: $140 \\cdot 5 = \\mathbf{700\\text{ g}}$.
+- Tej: $3 \\cdot 5 = \\mathbf{15\\text{ dl}}$ (azaz $1{,}5\\text{ liter}$).
+*(Észreveheted azt is, hogy $10\\text{ adag} = 6\\text{ adag} + 4\\text{ adag}$: $420 + 280 = 700\\text{ g}$ és $9 + 6 = 15\\text{ dl}$. ✓)*`,
+      },
+    ],
+    answer: `a) $4$ adaghoz $280\\text{ g}$ liszt és $6\\text{ dl}$ tej; b) $10$ adaghoz $700\\text{ g}$ liszt és $15\\text{ dl}$ tej kell.`,
+  },
   {
     type: 'example',
     title: 'Táblázat ellenőrzése: arányos vagy sem?',
@@ -189,9 +285,58 @@ $$
   },
   {
     type: 'example',
+    title: 'Sebesség és menetidő: fordított arányosság nyilas táblával',
+    difficulty: 2,
+    basedOn: 'A fordított arányosság',
+    levels: FELSO,
+    problem: `Egy kirándulóbusz két város közötti távolságot **$60\\text{ km/h}$** átlagsebességgel **$4$ óra** alatt tesz meg.
+a) Mennyi idő alatt tenné meg ugyanezt az utat **$80\\text{ km/h}$** átlagsebességgel?
+b) Mekkora átlagsebességgel kellene haladnia, ha **$2\\text{ óra } 30\\text{ perc}$** ($2{,}5$ óra) alatt szeretne odaérni?`,
+    steps: [
+      {
+        text: `**a)** Mivel az út hossza állandó, **nagyobb sebességgel kevesebb idő** alatt ér oda a busz → **fordított arányosság**!
+Az állandó szorzat itt a két város távolsága:
+$$
+60 \\cdot 4 = 240\\text{ km}.
+$$`,
+        figure: (
+          <InverseProportionArrows
+            topLeft="60 km/h"
+            topRight="4 óra"
+            midLeft="1 km/h"
+            midRight="240 óra"
+            botLeft="80 km/h"
+            botRight="3 óra"
+            op1Left=": 60"
+            op1Right="· 60"
+            op2Left="· 80"
+            op2Right=": 80"
+            footer="A távolság állandó: 60 · 4 = 80 · 3 = 240 km."
+          />
+        ),
+      },
+      {
+        text: `$80\\text{ km/h}$ sebességgel a menetidő:
+$$
+240 : 80 = \\mathbf{3\\text{ óra}}.
+$$`,
+      },
+      {
+        text: `**b)** Váltsuk át az időt órába: $2\\text{ óra } 30\\text{ perc} = 2{,}5\\text{ óra}$.
+A szükséges sebesség:
+$$
+240 : 2{,}5 = 480 : 5 = \\mathbf{96\\text{ km/h}}.
+$$
+*(Ellenőrzés: $96 \\cdot 2{,}5 = 96 \\cdot 2 + 48 = 192 + 48 = 240\\text{ km}$. ✓)*`,
+      },
+    ],
+    answer: `a) $3$ óra alatt; b) $96\\text{ km/h}$ átlagsebességgel kellene haladnia.`,
+  },
+  {
+    type: 'example',
     title: 'Kettős próba: ugyanabban a szövegben egyenes és fordított',
     difficulty: 2,
-    basedOn: 'Egyenes vagy fordított? Táblázatok és csapdák',
+    basedOn: 'Egyenes vagy fordított? Felismerés szövegből és csapdák',
     levels: HATODIK,
     problem: `Egy cukrászüzemben **$4$ egyforma csomagológép $6$ óra** alatt **$1200$ doboz** bonbont csomagol be.
 a) Mennyi idő alatt csomagol be **$3$ ilyen gép** ugyanannyi ($1200$) dobozt?
@@ -261,7 +406,7 @@ Tehát $? = 7 \\cdot 350 = \\mathbf{2450}$. (Grafikonja origón átmenő egyenes
     type: 'example',
     title: 'Közös osztóra ugrás és ár-összehasonlítás',
     difficulty: 3,
-    basedOn: 'Egységre következtetés és a nyilas táblázat',
+    basedOn: 'Közös osztós és többszörös gyorsítás',
     levels: NEGYEDIK,
     problem: `Az A boltban **$6$ csomag** gyümölcslé **$2100\\text{ Ft}$-ba** kerül. A B boltban ugyanabból a gyümölcsléből **$4$ csomag $1480\\text{ Ft}$-ba** kerül.
 a) Mennyibe kerül **$9$ csomag** gyümölcslé az **A boltban**?
@@ -293,7 +438,7 @@ Tehát az **A boltban $240\\text{ Ft}$-tal olcsóbb** a $12$ csomag gyümölcsl�
     type: 'example',
     title: 'Takarmánykészlet változó létszámmal (6. osztály)',
     difficulty: 3,
-    basedOn: 'Egyenes vagy fordított? Táblázatok és csapdák',
+    basedOn: 'Egyenes vagy fordított? Felismerés szövegből és csapdák',
     levels: HATODIK,
     problem: `Egy tanyán **$12$ lónak $15$ napra** elegendő széna van a pajtában. **Még a legelején** (az etetés megkezdése előtt) eladnak **$2$ lovat**, vagyis csak $10$ ló marad, **majd $6$ nap múlva** hoznak **$5$ új lovat**. Összesen **hány napra** lesz így elég a széna?`,
     steps: [
@@ -322,9 +467,40 @@ $$
   },
   {
     type: 'example',
+    title: 'Kétszeres összetett arányosság: gépek, órák és alkatrészek',
+    difficulty: 3,
+    basedOn: 'Hármasszabály és összetett munkavégzési feladatok',
+    levels: NYOLCADIK,
+    problem: `Egy üzemben **$3$ egyforma CNC-gép $4$ óra** alatt összesen **$240$ alkatrészt** gyárt le.
+a) Hány alkatrészt gyárt le **$5$ ilyen gép $6$ óra** alatt?
+b) Hány óra alatt gyárt le **$4$ ilyen gép $400$ alkatrészt**?`,
+    steps: [
+      {
+        text: `**a)** Számoljuk ki a közös alapegységet: mennyit gyárt **$1$ gép $1$ óra alatt**!
+- $3$ gép $4$ óra alatt $\\to 240$ db
+- $1$ gép $4$ óra alatt ($: 3$) $\\to 80$ db
+- $1$ gép $1$ óra alatt ($: 4$) $\\to 20$ db.
+Ebből **$5$ gép $6$ óra alatt**:
+$$
+20 \\cdot 5 \\cdot 6 = \\mathbf{600\\text{ alkatrész}}.
+$$`,
+      },
+      {
+        text: `**b)** $4$ gép $1$ óra alatt $4 \\cdot 20 = 80$ alkatrészt gyárt le.
+A $400$ alkatrészhez szükséges idő:
+$$
+400 : 80 = \\mathbf{5\\text{ óra}}.
+$$
+*(Ellenőrzés: $4\\text{ gép} \\cdot 5\\text{ óra} \\cdot 20\\text{ db/(gép·óra)} = 400$ db. ✓)*`,
+      },
+    ],
+    answer: `a) $600$ alkatrészt; b) $5$ óra alatt gyártanak le $400$ alkatrészt.`,
+  },
+  {
+    type: 'example',
     title: 'Kettős váltás: munkások érkezése munka közben (8. osztály)',
     difficulty: 3,
-    basedOn: 'Állandó hányados, állandó szorzat és grafikonok',
+    basedOn: 'Hármasszabály és összetett munkavégzési feladatok',
     levels: NYOLCADIK,
     problem: `Egy építkezésen **$9$ munkás** egy feladatot **$16$ nap** alatt tudna elvégezni. **$4$ nap** közös munka után azonban megbetegszik **$3$ munkás**, ezért a többiek egyedül folytatják $5$ napig. A $9$. nap végén megérkezik **$4$ új munkás** segíteni. **Összesen hány nap** alatt készül el a teljes feladat?`,
     steps: [
@@ -333,6 +509,18 @@ $$
 $$
 9 \\cdot 16 = 144\\text{ munkanap.}
 $$`,
+        figure: (
+          <WorkStageTimeline
+            title="Építkezés szakaszai (144 munkanap)"
+            totalWorkLabel="Teljes munka: 9 · 16 = 144 munkanap"
+            stage1Title="1–2. szakasz (9 nap)"
+            stage1Detail="36 + 30 = 66 munkanap"
+            stage1Share={0.46}
+            stage2Title="Maradék: 78 munkanap"
+            stage2Detail="10 munkás · 7,8 nap"
+            footer="Összesen: 4 + 5 + 7,8 = 16,8 nap."
+          />
+        ),
       },
       {
         text: `Követjük az egyes szakaszokban elvégzett munkát:
@@ -349,6 +537,36 @@ Eddig elkészült: $36 + 30 = 66$ munkanap, összesen $4 + 5 = 9$ nap telt el.`,
       },
     ],
     answer: `A teljes feladat **$16{,}8$ nap** alatt készül el (vagyis a $17$. napon fejezik be).`,
+  },
+  {
+    type: 'example',
+    title: 'Csapdák felismerése és ellenőrzés: állandó idő, fix díj, arányosság',
+    difficulty: 3,
+    basedOn: 'Arányosság ellenőrzési stratégiák',
+    levels: FELSO,
+    problem: `Az alábbi három rövid kérdés közül mindegyik másképp működik! Döntsd el, melyik **egyenes**, melyik **fordított** és melyik **nem arányos**, majd számold ki a választ!
+a) Egy kerti kötélre kiteregetett **$5$ póló $3$ óra** alatt szárad meg a napon. Mennyi idő alatt szárad meg **$10$ ugyanolyan póló** egyszerre kiterítve?
+b) Egy szerelő **$4000\\text{ Ft}$ kiszállási díjat** és óránként **$6000\\text{ Ft}$ munkadíjat** kér. Ha $2$ óra munka $16\\,000\\text{ Ft}$, mennyi $4$ óra munka?
+c) **$8$ csap $45$ perc** alatt tölt meg egy tartályt. Hány **óra** alatt tölti meg **$5$ ilyen csap**?`,
+    steps: [
+      {
+        text: `**a) Nem arányos (állandó idő):** a nap egyszerre szárítja mind a $10$ pólót, így a száradási idő nem duplázódik és nem is feleződik — ugyanúgy **$3$ óra** alatt száradnak meg!`,
+      },
+      {
+        text: `**b) Nem arányos (fix alapdíj):** a $4000\\text{ Ft}$-os kiszállási díjat csak **egyszer** kell kifizetni!
+$$
+4000 + 4 \\cdot 6000 = 4000 + 24\\,000 = \\mathbf{28\\,000\\text{ Ft}} \\quad (\\text{nem } 32\\,000\\text{ Ft!}).
+$$`,
+      },
+      {
+        text: `**c) Fordított arányosság + mértékegység-váltás:**
+Teljes munka: $8 \\cdot 45 = 360$ csap-perc.
+$5$ csappal: $360 : 5 = 72\\text{ perc}$.
+Váltsuk át **órába**: $72\\text{ perc} = 60\\text{ perc} + 12\\text{ perc} = 1\\text{ óra } 12\\text{ perc} = \\mathbf{1{,}2\\text{ óra}}$.
+*(Visszaellenőrzés: $5 \\cdot 72 = 360 = 8 \\cdot 45$. ✓)*`,
+      },
+    ],
+    answer: `a) Nem arányos, $3$ óra; b) nem arányos, $28\\,000\\text{ Ft}$; c) fordított arányosság, $1{,}2$ óra ($1$ óra $12$ perc).`,
   },
 
   // ── Tipikus hibák ──────────────────────────────────────────
@@ -368,6 +586,14 @@ Eddig elkészült: $36 + 30 = 66$ munkanap, összesen $4 + 5 = 9$ nap telt el.`,
     wrong: `„Ha $6$ gép $12$ óra alatt végez, akkor $4$ gép $12 : 6 \\cdot 4 = 8$ óra alatt végez.”`,
     why: `Ha **kevesebb** gép dolgozik ($6 \\to 4$), akkor **nem lehet rövidebb** a munkaidő ($12 \\to 8$)! Ez fordított arányosság.`,
     right: `Teljes munka: $6 \\cdot 12 = 72$ gép-óra. $4$ géppel: $72 : 4 = \\mathbf{18\\text{ óra}}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'A maradék időt és a teljes munkaidőt összekeveri',
+    levels: FELSO,
+    wrong: `„$8$ munkás $3$ napig dolgozott, a maradék munka $6$ munkással még $12$ napig tartott — tehát a válasz a teljes munkaidőre: $12$ nap.”`,
+    why: `A $12$ nap csak a **maradék** munkához szükséges idő! A kérdés viszont gyakran a **teljes** munkaidőre (az elejétől a végéig) kérdez rá.`,
+    right: `Mindig húzd alá a kérdésben a *„még hány napig”* vagy az *„összesen hány napig”* szavakat! Teljes idő: $3 + 12 = \\mathbf{15\\text{ nap}}$.`,
   },
   {
     type: 'mistake',

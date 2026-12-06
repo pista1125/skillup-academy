@@ -718,3 +718,377 @@ export function GluedCubeCompositeFigure({
     </svg>
   );
 }
+
+
+/**
+ * 5. Téglatest és kocka élösszege: 4(a + b + c) és 12a színkódolt élcsoportokkal.
+ */
+export function CuboidEdgeSumFigure({
+  aLabel = '4 · a',
+  bLabel = '4 · b',
+  cLabel = '4 · c',
+  cubeLabel = '12 · a',
+  title = 'A téglatest és a kocka éleinek összege',
+  footer = 'A téglatest 12 éle 3 négyes csoportba osztható: 4(a + b + c). A kocka mind a 12 éle egyenlő: 12a.',
+  ariaLabel = 'Téglatest és kocka színkódolt élekkel az élösszeg kiszámításához',
+  maxWidth = 500,
+}: {
+  aLabel?: string;
+  bLabel?: string;
+  cLabel?: string;
+  cubeLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 500;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 228 + footerExtra;
+
+  // Bal oldali téglatest
+  const ox = 46;
+  const oy = 84;
+  const w = 132;
+  const h = 80;
+  const dx = 42;
+  const dy = 26;
+
+  // Jobb oldali kocka
+  const cx = 318;
+  const cy = 82;
+  const s = 82;
+  const cdx = 34;
+  const cdy = 24;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Téglatest élei 3 színnel */}
+      {/* 4 db a (vízszintes, INDIGO) */}
+      <line x1={ox} y1={oy} x2={ox + w} y2={oy} stroke={INDIGO} strokeWidth={2.5} />
+      <line x1={ox} y1={oy + h} x2={ox + w} y2={oy + h} stroke={INDIGO} strokeWidth={2.5} />
+      <line x1={ox + dx} y1={oy - dy} x2={ox + w + dx} y2={oy - dy} stroke={INDIGO} strokeWidth={2.5} />
+      <line x1={ox + dx} y1={oy + h - dy} x2={ox + w + dx} y2={oy + h - dy} stroke={INDIGO} strokeWidth={1.6} strokeDasharray="4 3" />
+
+      {/* 4 db b (mélység, PURPLE) */}
+      <line x1={ox} y1={oy} x2={ox + dx} y2={oy - dy} stroke={PURPLE} strokeWidth={2.5} />
+      <line x1={ox + w} y1={oy} x2={ox + w + dx} y2={oy - dy} stroke={PURPLE} strokeWidth={2.5} />
+      <line x1={ox + w} y1={oy + h} x2={ox + w + dx} y2={oy + h - dy} stroke={PURPLE} strokeWidth={2.5} />
+      <line x1={ox} y1={oy + h} x2={ox + dx} y2={oy + h - dy} stroke={PURPLE} strokeWidth={1.6} strokeDasharray="4 3" />
+
+      {/* 4 db c (függőleges, ROSE) */}
+      <line x1={ox} y1={oy} x2={ox} y2={oy + h} stroke={ROSE} strokeWidth={2.5} />
+      <line x1={ox + w} y1={oy} x2={ox + w} y2={oy + h} stroke={ROSE} strokeWidth={2.5} />
+      <line x1={ox + w + dx} y1={oy - dy} x2={ox + w + dx} y2={oy + h - dy} stroke={ROSE} strokeWidth={2.5} />
+      <line x1={ox + dx} y1={oy - dy} x2={ox + dx} y2={oy + h - dy} stroke={ROSE} strokeWidth={1.6} strokeDasharray="4 3" />
+
+      <RightAngleMark vx={ox} vy={oy + h} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+
+      <text x={ox + w / 2} y={oy + h + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {aLabel}
+      </text>
+      <text x={ox + w + dx / 2 + 12} y={oy + h - dy / 2 + 10} fontSize={12} fontWeight={700} fill={PURPLE}>
+        {bLabel}
+      </text>
+      <text x={ox - 10} y={oy + h / 2 + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={ROSE}>
+        {cLabel}
+      </text>
+
+      {/* Jobbra: Kocka (minden éle EMERALD) */}
+      <line x1={cx} y1={cy + s} x2={cx + cdx} y2={cy + s - cdy} stroke={EMERALD} strokeWidth={1.5} strokeDasharray="4 3" />
+      <line x1={cx + cdx} y1={cy - cdy} x2={cx + cdx} y2={cy + s - cdy} stroke={EMERALD} strokeWidth={1.5} strokeDasharray="4 3" />
+      <line x1={cx + cdx} y1={cy + s - cdy} x2={cx + s + cdx} y2={cy + s - cdy} stroke={EMERALD} strokeWidth={1.5} strokeDasharray="4 3" />
+
+      <polygon points={`${cx},${cy} ${cx + s},${cy} ${cx + s},${cy + s} ${cx},${cy + s}`} fill="rgba(5,150,105,0.08)" stroke={EMERALD} strokeWidth={2.2} strokeLinejoin="round" />
+      <polygon points={`${cx},${cy} ${cx + cdx},${cy - cdy} ${cx + s + cdx},${cy - cdy} ${cx + s},${cy}`} fill="rgba(5,150,105,0.14)" stroke={EMERALD} strokeWidth={2.2} strokeLinejoin="round" />
+      <polygon points={`${cx + s},${cy} ${cx + s + cdx},${cy - cdy} ${cx + s + cdx},${cy + s - cdy} ${cx + s},${cy + s}`} fill="rgba(5,150,105,0.11)" stroke={EMERALD} strokeWidth={2.2} strokeLinejoin="round" />
+      <RightAngleMark vx={cx} vy={cy + s} ux={1} uy={0} wx={0} wy={-1} r={10} color={INDIGO} />
+
+      <text x={cx + s / 2} y={cy + s + 18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={EMERALD}>
+        {cubeLabel}
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={214 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 6. Téglatest alakú akvárium / víztartály folyadékszinttel (V = a · b · h, 1 dm³ = 1 liter).
+ */
+export function WaterTankLevelFigure({
+  aLabel = 'a = 5 dm',
+  bLabel = 'b = 3 dm',
+  cLabel = 'c = 4 dm',
+  hLabel = 'h = 2,5 dm',
+  title = 'Vízszint téglatest alakú tartályban (1 dm³ = 1 liter)',
+  footer = 'A víz maga is egy téglatest: V(víz) = a · b · h, innen a vízmagasság h = V / (a · b).',
+  ariaLabel = 'Téglatest alakú akvárium vízszinttel és méretekkel',
+  maxWidth = 460,
+}: {
+  aLabel?: string;
+  bLabel?: string;
+  cLabel?: string;
+  hLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 236 + footerExtra;
+
+  const ox = 112;
+  const oy = 68;
+  const w = 156;
+  const totalH = 104;
+  const waterH = 62;
+  const dx = 52;
+  const dy = 28;
+  const wy = oy + totalH - waterH;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Rejtett hátsó élek */}
+      <line x1={ox} y1={oy + totalH} x2={ox + dx} y2={oy + totalH - dy} stroke={MUTED} strokeWidth={1.2} strokeDasharray="4 3" />
+      <line x1={ox + dx} y1={oy - dy} x2={ox + dx} y2={oy + totalH - dy} stroke={MUTED} strokeWidth={1.2} strokeDasharray="4 3" />
+      <line x1={ox + dx} y1={oy + totalH - dy} x2={ox + w + dx} y2={oy + totalH - dy} stroke={MUTED} strokeWidth={1.2} strokeDasharray="4 3" />
+
+      {/* Víztest */}
+      <polygon
+        points={`${ox},${wy} ${ox + w},${wy} ${ox + w},${oy + totalH} ${ox},${oy + totalH}`}
+        fill="rgba(56,189,248,0.26)"
+        stroke="#0284c7"
+        strokeWidth={1.4}
+      />
+      <polygon
+        points={`${ox + w},${wy} ${ox + w + dx},${wy - dy} ${ox + w + dx},${oy + totalH - dy} ${ox + w},${oy + totalH}`}
+        fill="rgba(56,189,248,0.20)"
+        stroke="#0284c7"
+        strokeWidth={1.4}
+      />
+      <polygon
+        points={`${ox},${wy} ${ox + dx},${wy - dy} ${ox + w + dx},${wy - dy} ${ox + w},${wy}`}
+        fill="rgba(56,189,248,0.36)"
+        stroke="#0284c7"
+        strokeWidth={1.8}
+        strokeLinejoin="round"
+      />
+
+      {/* Akvárium kerete */}
+      <polygon points={`${ox},${oy} ${ox + w},${oy} ${ox + w},${oy + totalH} ${ox},${oy + totalH}`} fill="none" stroke={INDIGO} strokeWidth={2} strokeLinejoin="round" />
+      <polyline points={`${ox},${oy} ${ox + dx},${oy - dy} ${ox + w + dx},${oy - dy} ${ox + w},${oy}`} fill="none" stroke={INDIGO} strokeWidth={2} strokeLinejoin="round" />
+      <polyline points={`${ox + w + dx},${oy - dy} ${ox + w + dx},${oy + totalH - dy} ${ox + w},${oy + totalH}`} fill="none" stroke={INDIGO} strokeWidth={2} strokeLinejoin="round" />
+
+      <RightAngleMark vx={ox} vy={oy + totalH} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+
+      <text x={ox + w / 2} y={oy + totalH + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {aLabel}
+      </text>
+      <text x={ox + w + dx / 2 + 12} y={oy + totalH - dy / 2 + 12} fontSize={12} fontWeight={700} fill={PURPLE}>
+        {bLabel}
+      </text>
+      <text x={ox + w + dx + 12} y={oy + totalH / 2 - dy / 2 + 4} fontSize={12} fontWeight={700} fill={SLATE}>
+        {cLabel}
+      </text>
+      <text x={ox - 10} y={wy + waterH / 2 + 4} textAnchor="end" fontSize={12} fontWeight={700} fill="#0284c7">
+        {hLabel}
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={222 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 7. Élhossz k-szoros növelésének hatása a felszínre (k²) és a térfogatra (k³).
+ */
+export function ScalingCubeComparisonFigure({
+  title = 'Az él duplázása (k = 2): felszín 4-szeres, térfogat 8-szoros!',
+  footer = 'Általánosan k-szoros élhossz esetén: felszín k²-szeres, térfogat k³-szoros.',
+  ariaLabel = 'Két kocka összehasonlítása az él kétszerezésének hatásával a felszínre és a térfogatra',
+  maxWidth = 500,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 500;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 228 + footerExtra;
+
+  // Balra: kis kocka (s = 40)
+  const lx = 74;
+  const ly = 114;
+  const s1 = 42;
+  const dx1 = 18;
+  const dy1 = 13;
+
+  // Jobbra: 2x nagy kocka (s = 84)
+  const rx = 270;
+  const ry = 72;
+  const s2 = 84;
+  const dx2 = 36;
+  const dy2 = 26;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Kis kocka */}
+      <polygon points={`${lx},${ly} ${lx + s1},${ly} ${lx + s1},${ly + s1} ${lx},${ly + s1}`} fill="rgba(79,70,229,0.14)" stroke={INDIGO} strokeWidth={2} strokeLinejoin="round" />
+      <polygon points={`${lx},${ly} ${lx + dx1},${ly - dy1} ${lx + s1 + dx1},${ly - dy1} ${lx + s1},${ly}`} fill="rgba(79,70,229,0.22)" stroke={INDIGO} strokeWidth={2} strokeLinejoin="round" />
+      <polygon points={`${lx + s1},${ly} ${lx + s1 + dx1},${ly - dy1} ${lx + s1 + dx1},${ly + s1 - dy1} ${lx + s1},${ly + s1}`} fill="rgba(79,70,229,0.18)" stroke={INDIGO} strokeWidth={2} strokeLinejoin="round" />
+      <RightAngleMark vx={lx} vy={ly + s1} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <text x={lx + s1 / 2} y={ly + s1 + 17} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        él = a
+      </text>
+      <text x={lx + s1 / 2} y={ly + s1 + 33} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        A = 6a² · V = a³
+      </text>
+
+      {/* Középen szöveges kiemelés */}
+      <text x={202} y={108} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+        k = 2
+      </text>
+      <text x={202} y={126} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={EMERALD}>
+        A: × 4
+      </text>
+      <text x={202} y={142} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={PURPLE}>
+        V: × 8
+      </text>
+
+      {/* Nagy kocka (2×2×2 osztással) */}
+      <polygon points={`${rx},${ry} ${rx + s2},${ry} ${rx + s2},${ry + s2} ${rx},${ry + s2}`} fill="rgba(5,150,105,0.12)" stroke={EMERALD} strokeWidth={2} strokeLinejoin="round" />
+      <polygon points={`${rx},${ry} ${rx + dx2},${ry - dy2} ${rx + s2 + dx2},${ry - dy2} ${rx + s2},${ry}`} fill="rgba(5,150,105,0.20)" stroke={EMERALD} strokeWidth={2} strokeLinejoin="round" />
+      <polygon points={`${rx + s2},${ry} ${rx + s2 + dx2},${ry - dy2} ${rx + s2 + dx2},${ry + s2 - dy2} ${rx + s2},${ry + s2}`} fill="rgba(5,150,105,0.16)" stroke={EMERALD} strokeWidth={2} strokeLinejoin="round" />
+      {/* Osztóvonalak az elülső, felső és jobb lapon */}
+      <line x1={rx + s2 / 2} y1={ry} x2={rx + s2 / 2} y2={ry + s2} stroke={EMERALD} strokeWidth={1.2} strokeDasharray="3 3" />
+      <line x1={rx} y1={ry + s2 / 2} x2={rx + s2} y2={ry + s2 / 2} stroke={EMERALD} strokeWidth={1.2} strokeDasharray="3 3" />
+      <line x1={rx + s2 / 2} y1={ry} x2={rx + s2 / 2 + dx2} y2={ry - dy2} stroke={EMERALD} strokeWidth={1.2} strokeDasharray="3 3" />
+      <line x1={rx + dx2 / 2} y1={ry - dy2 / 2} x2={rx + s2 + dx2 / 2} y2={ry - dy2 / 2} stroke={EMERALD} strokeWidth={1.2} strokeDasharray="3 3" />
+      <line x1={rx + s2 + dx2 / 2} y1={ry - dy2 / 2} x2={rx + s2 + dx2 / 2} y2={ry + s2 - dy2 / 2} stroke={EMERALD} strokeWidth={1.2} strokeDasharray="3 3" />
+      <line x1={rx + s2} y1={ry + s2 / 2} x2={rx + s2 + dx2} y2={ry + s2 / 2 - dy2} stroke={EMERALD} strokeWidth={1.2} strokeDasharray="3 3" />
+
+      <RightAngleMark vx={rx} vy={ry + s2} ux={1} uy={0} wx={0} wy={-1} r={10} color={INDIGO} />
+      <text x={rx + s2 / 2} y={ry + s2 + 17} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+        él = 2a
+      </text>
+      <text x={rx + s2 / 2} y={ry + s2 + 33} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        A = 4 · (6a²) · V = 8 · a³
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={214 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 8. Sarokkocka kivétele egy nagy kockából: 3 külső lap helyére 3 új belső lap kerül (felszín változatlan!).
+ */
+export function CornerCutoutSurfaceFigure({
+  title = 'Sarokkocka kivágása: a térfogat csökken, a felszín VÁLTOZATLAN!',
+  footer = '3 eltűnő külső négyzetlap helyett pontosan 3 új belső (zöld) négyzetlap nyílik meg: −3 + 3 = 0.',
+  ariaLabel = 'Sarokkocka kivágása utáni felszínváltozás szemléltetése',
+  maxWidth = 500,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 500;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 224 + footerExtra;
+
+  // Balra: teljes 2×2-es kocka (egy elülső-jobb-felső sarok pirossal jelölve)
+  const s = 38;
+  const dx = 18;
+  const dy = 12;
+  const lx = 58;
+  const ly = 72;
+
+  // Jobbra: kivágott sarok 3 új zöld lappal
+  const rx = 286;
+  const ry = 72;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Balra: teljes kocka, kivágandó sarok pirossal */}
+      <polygon points={`${lx},${ly} ${lx + 2 * s},${ly} ${lx + 2 * s},${ly + 2 * s} ${lx},${ly + 2 * s}`} fill="rgba(79,70,229,0.10)" stroke={INDIGO} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points={`${lx},${ly} ${lx + 2 * dx},${ly - 2 * dy} ${lx + 2 * s + 2 * dx},${ly - 2 * dy} ${lx + 2 * s},${ly}`} fill="rgba(79,70,229,0.18)" stroke={INDIGO} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points={`${lx + 2 * s},${ly} ${lx + 2 * s + 2 * dx},${ly - 2 * dy} ${lx + 2 * s + 2 * dx},${ly + 2 * s - 2 * dy} ${lx + 2 * s},${ly + 2 * s}`} fill="rgba(79,70,229,0.14)" stroke={INDIGO} strokeWidth={1.8} strokeLinejoin="round" />
+      {/* Kivágandó jobb-felső-elülső sarokkocka (piros) */}
+      <polygon points={`${lx + s},${ly} ${lx + 2 * s},${ly} ${lx + 2 * s},${ly + s} ${lx + s},${ly + s}`} fill="rgba(225,29,72,0.22)" stroke={ROSE} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points={`${lx + s},${ly} ${lx + s + dx},${ly - dy} ${lx + 2 * s + dx},${ly - dy} ${lx + 2 * s},${ly}`} fill="rgba(225,29,72,0.30)" stroke={ROSE} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points={`${lx + 2 * s},${ly} ${lx + 2 * s + dx},${ly - dy} ${lx + 2 * s + dx},${ly + s - dy} ${lx + 2 * s},${ly + s}`} fill="rgba(225,29,72,0.26)" stroke={ROSE} strokeWidth={1.8} strokeLinejoin="round" />
+      <RightAngleMark vx={lx} vy={ly + 2 * s} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <text x={lx + s} y={ly + 2 * s + 18} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+        −3 külső lap (piros)
+      </text>
+
+      {/* Középen egyenlőség */}
+      <text x={228} y={114} textAnchor="middle" fontSize={13} fontWeight={700} fill={SLATE}>
+        A változatlan
+      </text>
+      <text x={228} y={132} textAnchor="middle" fontSize={11} fill={EMERALD} fontWeight={700}>
+        (−3 + 3 = 0)
+      </text>
+
+      {/* Jobbra: kivágott sarok, 3 új zöld belső lap */}
+      <polygon points={`${rx},${ry} ${rx + s},${ry} ${rx + s},${ry + s} ${rx + 2 * s},${ry + s} ${rx + 2 * s},${ry + 2 * s} ${rx},${ry + 2 * s}`} fill="rgba(79,70,229,0.10)" stroke={INDIGO} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points={`${rx},${ry} ${rx + 2 * dx},${ry - 2 * dy} ${rx + 2 * s + 2 * dx},${ry - 2 * dy} ${rx + 2 * s + dx},${ry - dy} ${rx + s + dx},${ry - dy} ${rx + s},${ry}`} fill="rgba(79,70,229,0.18)" stroke={INDIGO} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points={`${rx + 2 * s},${ry + s} ${rx + 2 * s + dx},${ry + s - dy} ${rx + 2 * s + dx},${ry - dy} ${rx + 2 * s + 2 * dx},${ry - 2 * dy} ${rx + 2 * s + 2 * dx},${ry + 2 * s - 2 * dy} ${rx + 2 * s},${ry + 2 * s}`} fill="rgba(79,70,229,0.14)" stroke={INDIGO} strokeWidth={1.8} strokeLinejoin="round" />
+      {/* 3 új belső zöld lap */}
+      <polygon points={`${rx + s},${ry} ${rx + s + dx},${ry - dy} ${rx + s + dx},${ry + s - dy} ${rx + s},${ry + s}`} fill="rgba(5,150,105,0.24)" stroke={EMERALD} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points={`${rx + s + dx},${ry - dy} ${rx + 2 * s + dx},${ry - dy} ${rx + 2 * s + dx},${ry + s - dy} ${rx + s + dx},${ry + s - dy}`} fill="rgba(5,150,105,0.18)" stroke={EMERALD} strokeWidth={1.8} strokeLinejoin="round" />
+      <polygon points={`${rx + s},${ry + s} ${rx + s + dx},${ry + s - dy} ${rx + 2 * s + dx},${ry + s - dy} ${rx + 2 * s},${ry + s}`} fill="rgba(5,150,105,0.30)" stroke={EMERALD} strokeWidth={1.8} strokeLinejoin="round" />
+      <RightAngleMark vx={rx} vy={ry + 2 * s} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <text x={rx + s} y={ry + 2 * s + 18} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        +3 új belső lap (zöld)
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={210 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}

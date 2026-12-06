@@ -551,3 +551,261 @@ export function ProportionTableCard({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. Ellentétes nyilas következtetés (fordított arányosság)
+// ─────────────────────────────────────────────────────────────
+
+export function InverseProportionArrows({
+  topLeft,
+  topRight,
+  midLeft,
+  midRight,
+  botLeft,
+  botRight,
+  op1Left,
+  op1Right,
+  op2Left,
+  op2Right,
+  hideUnknown = false,
+  footer,
+  maxWidth = 450,
+}: {
+  topLeft: string;
+  topRight: string;
+  midLeft: string;
+  midRight: string;
+  botLeft: string;
+  botRight: string;
+  op1Left: string;
+  op1Right: string;
+  op2Left: string;
+  op2Right: string;
+  hideUnknown?: boolean;
+  footer?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrPurple = `ip-pur-${uid}`;
+  const arrRose = `ip-ros-${uid}`;
+  const arrIndigo = `ip-ind-${uid}`;
+  const arrEmerald = `ip-em-${uid}`;
+  const baseW = 450;
+  const W = Math.max(baseW, footer ? Math.ceil(footer.length * 6.4 + 36) : 0);
+  const xOff = (W - baseW) / 2;
+  const H = footer ? 222 : 198;
+
+  const shownBotRight = hideUnknown ? '?' : botRight;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Ellentétes nyilas következtetés fordított arányosságnál"
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={arrPurple} markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 z" fill={PURPLE} />
+        </marker>
+        <marker id={arrRose} markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 z" fill={ROSE} />
+        </marker>
+        <marker id={arrIndigo} markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 z" fill={INDIGO} />
+        </marker>
+        <marker id={arrEmerald} markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 z" fill={EMERALD} />
+        </marker>
+      </defs>
+
+      <g transform={`translate(${xOff}, 0)`}>
+        {/* 1. sor: adott */}
+        <rect x={48} y={14} width={140} height={36} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+        <text x={118} y={37} textAnchor="middle" fontSize={13} fontWeight={800} fill="#312e81">
+          {topLeft}
+        </text>
+        <line x1={194} y1={32} x2={256} y2={32} stroke={MUTED} strokeWidth={1.6} strokeDasharray="4 3" />
+        <rect x={262} y={14} width={140} height={36} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+        <text x={332} y={37} textAnchor="middle" fontSize={13} fontWeight={800} fill="#312e81">
+          {topRight}
+        </text>
+
+        {/* Nyilak 1 → 2 (ellentétes műveletek!) */}
+        <line x1={118} y1={54} x2={118} y2={78} stroke={PURPLE} strokeWidth={2} markerEnd={`url(#${arrPurple})`} />
+        <rect x={44} y={55} width={58} height={20} rx={5} fill={LILAC} stroke={PURPLE} strokeWidth={1.2} />
+        <text x={73} y={69} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#4c1d95">
+          {op1Left}
+        </text>
+
+        <text x={225} y={69} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={ROSE}>
+          ellentétes!
+        </text>
+
+        <line x1={332} y1={54} x2={332} y2={78} stroke={ROSE} strokeWidth={2} markerEnd={`url(#${arrRose})`} />
+        <rect x={348} y={55} width={58} height={20} rx={5} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.2} />
+        <text x={377} y={69} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#9f1239">
+          {op1Right}
+        </text>
+
+        {/* 2. sor: egység (1 gép / 1 munkás) */}
+        <rect x={48} y={84} width={140} height={36} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} />
+        <text x={118} y={107} textAnchor="middle" fontSize={13} fontWeight={800} fill="#4c1d95">
+          {midLeft}
+        </text>
+        <line x1={194} y1={102} x2={256} y2={102} stroke={MUTED} strokeWidth={1.6} strokeDasharray="4 3" />
+        <rect x={262} y={84} width={140} height={36} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} />
+        <text x={332} y={107} textAnchor="middle" fontSize={13} fontWeight={800} fill="#4c1d95">
+          {midRight}
+        </text>
+
+        {/* Nyilak 2 → 3 (ellentétes műveletek!) */}
+        <line x1={118} y1={124} x2={118} y2={148} stroke={INDIGO} strokeWidth={2} markerEnd={`url(#${arrIndigo})`} />
+        <rect x={44} y={125} width={58} height={20} rx={5} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.2} />
+        <text x={73} y={139} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#312e81">
+          {op2Left}
+        </text>
+
+        <text x={225} y={139} textAnchor="middle" fontSize={10.5} fontWeight={800} fill={ROSE}>
+          ellentétes!
+        </text>
+
+        <line x1={332} y1={124} x2={332} y2={148} stroke={EMERALD} strokeWidth={2} markerEnd={`url(#${arrEmerald})`} />
+        <rect x={348} y={125} width={58} height={20} rx={5} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.2} />
+        <text x={377} y={139} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#065f46">
+          {op2Right}
+        </text>
+
+        {/* 3. sor: keresett */}
+        <rect x={48} y={154} width={140} height={36} rx={9} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.8} />
+        <text x={118} y={177} textAnchor="middle" fontSize={13} fontWeight={800} fill="#065f46">
+          {botLeft}
+        </text>
+        <line x1={194} y1={172} x2={256} y2={172} stroke={MUTED} strokeWidth={1.6} strokeDasharray="4 3" />
+        <rect
+          x={262}
+          y={154}
+          width={140}
+          height={36}
+          rx={9}
+          fill={hideUnknown ? SOFT_AMBER : SOFT_EMERALD}
+          stroke={hideUnknown ? AMBER : EMERALD}
+          strokeWidth={1.8}
+        />
+        <text
+          x={332}
+          y={177}
+          textAnchor="middle"
+          fontSize={hideUnknown ? 15 : 13}
+          fontWeight={800}
+          fill={hideUnknown ? '#92400e' : '#065f46'}
+        >
+          {shownBotRight}
+        </text>
+      </g>
+
+      {footer && (
+        <text x={W / 2} y={212} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Összetett (többlépcsős) munkavégzés idővonala (8. osztály)
+// ─────────────────────────────────────────────────────────────
+
+export function WorkStageTimeline({
+  title,
+  totalWorkLabel,
+  stage1Title,
+  stage1Detail,
+  stage1Share,
+  stage2Title,
+  stage2Detail,
+  footer,
+  maxWidth = 460,
+}: {
+  title: string;
+  totalWorkLabel: string;
+  stage1Title: string;
+  stage1Detail: string;
+  stage1Share: number;
+  stage2Title: string;
+  stage2Detail: string;
+  footer?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = footer ? 190 : 168;
+  const pad = 20;
+  const barW = W - pad * 2;
+  const clampedShare = Math.min(0.68, Math.max(0.24, stage1Share));
+  const w1 = Math.round(barW * clampedShare);
+  const w2 = barW - w1;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Többlépcsős munkavégzés szakaszokra bontva"
+      style={{ maxWidth }}
+    >
+      <text x={W / 2} y={20} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Teljes munka felső kapocs */}
+      <path
+        d={`M ${pad + 2} 54 L ${pad + 2} 44 L ${W - pad - 2} 44 L ${W - pad - 2} 54`}
+        fill="none"
+        stroke={SLATE}
+        strokeWidth={1.6}
+      />
+      <rect x={W / 2 - 122} y={30} width={244} height={22} rx={11} fill="#f8fafc" stroke={SLATE} strokeWidth={1.3} />
+      <text x={W / 2} y={45} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={SLATE}>
+        {totalWorkLabel}
+      </text>
+
+      {/* 1. szakasz: már elvégzett munka */}
+      <rect x={pad} y={62} width={w1 - 3} height={58} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={pad + (w1 - 3) / 2} y={84} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#312e81">
+        {stage1Title}
+      </text>
+      <text x={pad + (w1 - 3) / 2} y={104} textAnchor="middle" fontSize={11} fontWeight={700} fill={INDIGO}>
+        {stage1Detail}
+      </text>
+
+      {/* 2. szakasz: maradék munka új létszámmal */}
+      <rect x={pad + w1 + 3} y={62} width={w2 - 3} height={58} rx={9} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.7} />
+      <text x={pad + w1 + 3 + (w2 - 3) / 2} y={84} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#065f46">
+        {stage2Title}
+      </text>
+      <text x={pad + w1 + 3 + (w2 - 3) / 2} y={104} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        {stage2Detail}
+      </text>
+
+      {/* Váltópont jelző */}
+      <line x1={pad + w1} y1={58} x2={pad + w1} y2={136} stroke={ROSE} strokeWidth={2} strokeDasharray="4 3" />
+      <rect x={Math.max(pad, Math.min(W - pad - 124, pad + w1 - 62))} y={134} width={124} height={22} rx={8} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.2} />
+      <text
+        x={Math.max(pad + 62, Math.min(W - pad - 62, pad + w1))}
+        y={149}
+        textAnchor="middle"
+        fontSize={10.5}
+        fontWeight={800}
+        fill="#9f1239"
+      >
+        Létszámváltás!
+      </text>
+
+      {footer && (
+        <text x={W / 2} y={178} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}

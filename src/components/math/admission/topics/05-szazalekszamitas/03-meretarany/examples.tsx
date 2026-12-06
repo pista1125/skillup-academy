@@ -1,7 +1,10 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   FloorPlanCompare,
+  GraphicScaleBarDiagram,
   MapScaleRuler,
+  ScaleSanityCheckCard,
+  TwoMapsCompare,
   UnitScaleLadder,
   ZoomScaleCard,
 } from './figures';
@@ -13,7 +16,7 @@ export const meretaranyExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin a méretarányos feladatok középpontjában a **térkép ↔ valóság kétirányú átszámítása**, a **$100\\,000\\text{ cm} = 1\\text{ km}$** és **$100\\text{ cm} = 1\\text{ m}$** átváltások biztos használata, a **grafikus léptékvonal** leolvasása, valamint az **egyszerű szoba- és telekalaprajzok** oldalhosszainak kiszámítása áll.`,
+    body: `A 6. osztályos felvételin a méretarányos feladatok középpontjában a **térkép ↔ valóság kétirányú átszámítása**, a **$100\\,000\\text{ cm} = 1\\text{ km}$** és **$100\\text{ cm} = 1\\text{ m}$** átváltások biztos használata, a **grafikus léptékvonal** leolvasása, **két különböző térkép összevetése**, valamint az **egyszerű szoba- és telekalaprajzok** oldalhosszainak kiszámítása áll.`,
     typicalTasks: [
       'Mennyi a két város valós távolsága kilométerben, ha az $1 : 50\\,000$-es térképen $7{,}4\\text{ cm}$-re vannak egymástól?',
       'Hány centiméter lesz egy $18\\text{ km}$-es túraútvonal az $1 : 150\\,000$ méretarányú térképen?',
@@ -23,7 +26,7 @@ export const meretaranyExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin a térképszámítás mellett megjelenik a **nagyítás** ($M : 1$, pl. $20 : 1$), a **méretarány meghatározása** adott távolságokból, **két különböző méretarányú térkép összehasonlítása** (fordított arányosság), valamint az alaprajzok **területaránya** ($1 : k^2$ — vigyázz, ne $1 : k$-val számolj!).`,
+    body: `A 8. osztályos felvételin a térképszámítás mellett megjelenik a **nagyítás** ($M : 1$, pl. $20 : 1$), a **méretarány meghatározása** adott távolságokból, **két különböző méretarányú térkép összehasonlítása** (fordított arányosság), valamint az alaprajzok **területaránya** ($1 : M^2$ — vigyázz, ne $1 : M$-mel számolj!).`,
     typicalTasks: [
       'A térképen $4{,}5\\text{ cm}$, a valóságban $18\\text{ km}$ a távolság — mi a térkép méretaránya?',
       'Egy $1 : 50\\,000$-es térképen $8\\text{ cm}$-es út hány $\\text{cm}$ egy $1 : 200\\,000$-es térképen?',
@@ -37,7 +40,7 @@ export const meretaranyExamples: LessonBlock[] = [
     type: 'example',
     title: 'Térképről valóságba és valóságból térképre',
     difficulty: 1,
-    basedOn: 'Számítás két irányba: térkép és valóság',
+    basedOn: 'Térképről a valóságra (szorzás)',
     problem: `a) Egy $1 : 50\\,000$ méretarányú turistatérképen két kilátó távolsága $7{,}6\\text{ cm}$. Hány kilométer ez a valóságban?
 b) Két város légvonalbeli távolsága $36\\text{ km}$. Hány centiméterre vannak egymástól egy $1 : 300\\,000$ méretarányú térképen?`,
     steps: [
@@ -72,7 +75,7 @@ b) Két város légvonalbeli távolsága $36\\text{ km}$. Hány centiméterre va
     type: 'example',
     title: 'Hosszúság-átváltások és léptékvonal leolvasása',
     difficulty: 1,
-    basedOn: 'Hosszúság-átváltás a méretarányban',
+    basedOn: 'Hosszúság-átváltás a méretarányban (cm ↔ m ↔ km)',
     problem: `a) Egy $1 : 25\\,000$ méretarányú térképen hány **méternek** felel meg $1\\text{ cm}$, és hány $\\text{cm}$ a valóságban $1\\text{ km}$?
 b) Egy térkép léptékvonalán $2\\text{ cm}$ hosszú szakasz fölött $1\\text{ km}$ áll. Mi ennek a térképnek a szám-méretaránya?`,
     steps: [
@@ -91,9 +94,52 @@ b) Egy térkép léptékvonalán $2\\text{ cm}$ hosszú szakasz fölött $1\\tex
   },
   {
     type: 'example',
+    title: 'Valóságból a térképre: bicikliút berajzolása',
+    difficulty: 1,
+    levels: HATODIK,
+    basedOn: 'Valóságból a térképre (osztás) és a méretarány kiszámítása',
+    problem: `Egy kerékpárút a valóságban $12{,}5\\text{ km}$ hosszú.
+a) Hány centiméter hosszú szakasz jelöli ezt az utat egy $1 : 250\\,000$ méretarányú térképen?
+b) Ugyanezen a térképen egy tó átmérője $1{,}4\\text{ cm}$. Hány méter a tó valós átmérője?`,
+    steps: [
+      {
+        text: `**a)** Az $1 : 250\\,000$ méretaránynál $1\\text{ cm}$ a térképen $250\\,000\\text{ cm} = 2500\\text{ m} = 2{,}5\\text{ km}$ a valóságban.`,
+      },
+      {
+        text: `A $12{,}5\\text{ km}$-hez osszunk $2{,}5$-del: $12{,}5 : 2{,}5 = 125 : 25 = 5\\text{ cm}$. (Ellenőrzés: $12{,}5\\text{ km} = 1\\,250\\,000\\text{ cm}$, és $1\\,250\\,000 : 250\\,000 = 5\\text{ cm}$.)`,
+      },
+      {
+        text: `**b)** Térképről valóságra szorzunk: $1{,}4 \\cdot 2500\\text{ m} = 3500\\text{ m}$ ($= 3{,}5\\text{ km}$).`,
+      },
+    ],
+    answer: `a) $5\\text{ cm}$; b) $3500\\text{ m}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Grafikus léptékvonal és makett hossza',
+    difficulty: 1,
+    basedOn: 'Alaprajzok és a grafikus léptékvonal',
+    problem: `a) Egy túratérkép grafikus léptékvonalán egy $4\\text{ cm}$-es szakaszhoz $2\\text{ km}$ tartozik. Hány kilométer a valóságban egy $7\\text{ cm}$-es térképi útvonal?
+b) Egy $1 : 50$ méretarányú mozdonymakett hossza $36\\text{ cm}$. Hány méter hosszú az igazi mozdony?`,
+    steps: [
+      {
+        text: `**a)** A léptékvonalról: $4\\text{ cm} \\leftrightarrow 2\\text{ km}$, tehát $1\\text{ cm} \\leftrightarrow 2 : 4 = 0{,}5\\text{ km}$ ($500\\text{ m}$).`,
+        figure: <GraphicScaleBarDiagram />,
+      },
+      {
+        text: `Így $7\\text{ cm}$ a valóságban $7 \\cdot 0{,}5 = 3{,}5\\text{ km}$.`,
+      },
+      {
+        text: `**b)** Az $1 : 50$ kicsinyítésnél a valós mozdony $50$-szer hosszabb: $36\\text{ cm} \\cdot 50 = 1800\\text{ cm} = 18\\text{ m}$.`,
+      },
+    ],
+    answer: `a) $3{,}5\\text{ km}$; b) $18\\text{ m}$.`,
+  },
+  {
+    type: 'example',
     title: 'Nagyított műszaki és biológiai rajzok',
     difficulty: 1,
-    basedOn: 'Kicsinyítés és nagyítás',
+    basedOn: 'Kicsinyítés és nagyítás (makett, mikroszkóp: M : 1)',
     levels: NYOLCADIK,
     problem: `a) Egy biológiakönyvben egy hangya $15 : 1$ nagyítású rajza látható. Ha a hangya valós hossza $4\\text{ mm}$, hány **centiméter** hosszú a rajzon?
 b) Egy óraalkatrész $20 : 1$ nagyítású műszaki rajzán egy fogaskerék átmérője $9\\text{ cm}$. Hány milliméter az alkatrész valós átmérője?`,
@@ -126,7 +172,7 @@ b) Egy óraalkatrész $20 : 1$ nagyítású műszaki rajzán egy fogaskerék át
     type: 'example',
     title: 'Szoba alaprajza és bútor elhelyezése',
     difficulty: 2,
-    basedOn: 'Alaprajzok és a léptékvonal',
+    basedOn: 'Alaprajzok és a grafikus léptékvonal',
     levels: HATODIK,
     problem: `Egy gyerekszoba $1 : 50$ méretarányú alaprajzán a szoba téglalap alakú: hossza $9\\text{ cm}$, szélessége $6{,}4\\text{ cm}$.
 a) Hány méter hosszú és hány méter széles a szoba a valóságban?
@@ -159,7 +205,7 @@ b) Befér-e a rövidebb fal mellé egy $3\\text{ m}$ hosszú szekrénysor, ha az
     type: 'example',
     title: 'Térképes útvonal és túraidejének kiszámítása',
     difficulty: 2,
-    basedOn: 'Számítás két irányba: térkép és valóság',
+    basedOn: 'Térképről a valóságra (szorzás)',
     problem: `Egy $1 : 40\\,000$ méretarányú turistatérképen egy három szakaszból álló körtúra hossza $12\\text{ cm}$, $8{,}5\\text{ cm}$ és $9{,}5\\text{ cm}$.
 a) Hány kilométer a teljes körtúra a valóságban?
 b) Mennyi idő alatt teszi meg a csoport ezt a túrát, ha átlagosan $4\\text{ km/h}$ sebességgel gyalogolnak (pihenők nélkül)?`,
@@ -181,9 +227,40 @@ b) Mennyi idő alatt teszi meg a csoport ezt a túrát, ha átlagosan $4\\text{ 
   },
   {
     type: 'example',
+    title: 'Két térkép összehasonlítása egyszerű léptékekkel (6. osztály)',
+    difficulty: 2,
+    levels: HATODIK,
+    basedOn: 'Két különböző méretarányú térkép összehasonlítása',
+    problem: `Két falu közötti erdei út egy $1 : 50\\,000$ méretarányú térképen $12\\text{ cm}$ hosszú.
+a) Hány kilométer hosszú ez az út a valóságban?
+b) Hány centiméter hosszú ugyanez az út egy $1 : 150\\,000$ méretarányú térképen?`,
+    steps: [
+      {
+        text: `**a)** Az $1 : 50\\,000$-es térképen $1\\text{ cm} \\leftrightarrow 50\\,000\\text{ cm} = 500\\text{ m} = 0{,}5\\text{ km}$. Ezért a valós táv: $12 \\cdot 0{,}5 = 6\\text{ km}$.`,
+        figure: (
+          <TwoMapsCompare
+            realDistance="6 km"
+            scale1="1 : 50 000"
+            length1="12 cm"
+            scale2="1 : 150 000"
+            length2="4 cm"
+          />
+        ),
+      },
+      {
+        text: `**b)** A második térképen ($1 : 150\\,000$) $1\\text{ cm} \\leftrightarrow 150\\,000\\text{ cm} = 1{,}5\\text{ km}$. Osztva: $6 : 1{,}5 = 4\\text{ cm}$.`,
+      },
+      {
+        text: `*Gyors ellenőrzés:* a $150\\,000$ pontosan $3$-szor nagyobb az $50\\,000$-nél, ezért a térképi szakasz $3$-szor rövidebb: $12 : 3 = 4\\text{ cm}$.`,
+      },
+    ],
+    answer: `a) $6\\text{ km}$; b) $4\\text{ cm}$.`,
+  },
+  {
+    type: 'example',
     title: 'Méretarány meghatározása és két térkép összehasonlítása',
     difficulty: 2,
-    basedOn: 'A méretarány meghatározása és térképek összehasonlítása',
+    basedOn: 'Valóságból a térképre (osztás) és a méretarány kiszámítása',
     levels: NYOLCADIK,
     problem: `Két falu közötti út a valóságban $14\\text{ km}$ hosszú, és egy térképen $3{,}5\\text{ cm}$-es szakaszként látszik.
 a) Határozd meg ennek a térképnek a méretarányát!
@@ -201,6 +278,28 @@ b) Hány centiméter hosszú lenne ugyanez az út egy $1 : 200\\,000$ méretará
     ],
     answer: `a) $1 : 400\\,000$; b) $7\\text{ cm}$.`,
   },
+  {
+    type: 'example',
+    title: 'Mikroszkópos nagyítás meghatározása és összehasonlítás',
+    difficulty: 2,
+    basedOn: 'Kicsinyítés és nagyítás (makett, mikroszkóp: M : 1)',
+    levels: NYOLCADIK,
+    problem: `Egy $0{,}25\\text{ mm}$ átmérőjű virágporszemet mikroszkóp alatt megrajzoltak, és a rajzon az átmérője $5\\text{ cm}$ lett.
+a) Milyen nagyítási méretarányban ($M : 1$) készült a rajz?
+b) Ugyanilyen nagyítás mellett hány centiméteresnek látszana egy $0{,}4\\text{ mm}$-es egysejtű?`,
+    steps: [
+      {
+        text: `**a)** Hozzuk azonos mértékegységre ($\\text{mm}$-re): a rajz átmérője $5\\text{ cm} = 50\\text{ mm}$, a valós átmérő $0{,}25\\text{ mm}$.`,
+      },
+      {
+        text: `Írjuk fel a $\\text{Rajz} : \\text{Valóság}$ arányt: $50 : 0{,}25$. Szorozzunk $4$-gyel, hogy hátul $1$ álljon: $200 : 1$. Tehát a nagyítás **$200 : 1$**.`,
+      },
+      {
+        text: `**b)** A $0{,}4\\text{ mm}$-es egysejtű $200$-szoros nagyításban: $0{,}4\\text{ mm} \\cdot 200 = 80\\text{ mm} = 8\\text{ cm}$.`,
+      },
+    ],
+    answer: `a) $200 : 1$; b) $8\\text{ cm}$.`,
+  },
 
   // ── Nehéz feladatok ────────────────────────────────────────
   { type: 'section', title: 'Nehéz feladatok' },
@@ -208,7 +307,7 @@ b) Hány centiméter hosszú lenne ugyanez az út egy $1 : 200\\,000$ méretará
     type: 'example',
     title: 'Kert alaprajza, kerítés és léptékváltás',
     difficulty: 3,
-    basedOn: 'Alaprajzok és a léptékvonal',
+    basedOn: 'Alaprajzok és a grafikus léptékvonal',
     levels: HATODIK,
     problem: `Egy téglalap alakú iskolaudvart kétféle alaprajzon is megrajzoltak. Az $1 : 250$ léptékű rajzon az udvar oldalai $16\\text{ cm}$ és $10\\text{ cm}$.
 a) Hány méter kerítés kell az udvar teljes körbekerítéséhez (a kapunak nem hagyunk ki helyet)?
@@ -233,7 +332,7 @@ b) Hány centiméter hosszúak lennének ugyanennek az udvarnak az oldalai egy $
     type: 'example',
     title: 'Alaprajz területe a méretarányból és fordítva',
     difficulty: 3,
-    basedOn: 'Alaprajz területe és a méretarány csapdája',
+    basedOn: 'Terület és méretarány — a négyzetes csapda (M²)',
     levels: NYOLCADIK,
     problem: `a) Egy $1 : 200$ méretarányú alaprajzon egy sportpálya területe $18\\text{ cm}^2$. Hány négyzetméter a pálya valós területe?
 b) Egy másik, téglalap alakú telek valós területe $1500\\text{ m}^2$. Hány $\\text{cm}^2$ a területe egy $1 : 500$ léptékű térképen?`,
@@ -271,7 +370,7 @@ b) Egy másik, téglalap alakú telek valós területe $1500\\text{ m}^2$. Hány
     type: 'example',
     title: 'Két térkép összehasonlítása és kerékpáros utazás',
     difficulty: 3,
-    basedOn: 'A méretarány meghatározása és térképek összehasonlítása',
+    basedOn: 'Két különböző méretarányú térkép összehasonlítása',
     levels: NYOLCADIK,
     problem: `Az $A$ és $B$ város közötti kerékpárút egy **$1 : 75\\,000$** méretarányú térképen $16\\text{ cm}$ hosszú.
 a) Hány centiméter hosszú ugyanez a kerékpárút egy **$1 : 120\\,000$** méretarányú térképen?
@@ -289,6 +388,31 @@ b) Reggel $9{:}00$-kor elindul két kerékpáros $A$-ból és $B$-ből egymássa
     ],
     answer: `a) $10\\text{ cm}$; b) $9{:}30$-kor találkoznak.`,
   },
+  {
+    type: 'example',
+    title: 'Hibavadászat és nagyságrendi ellenőrzés: térkép és burkolás',
+    difficulty: 3,
+    basedOn: 'Tipikus felvételi buktatók és nagyságrendi ellenőrzés',
+    problem: `Péter két méretarányos feladatot oldott meg, de mindkettőben hibázott. Keresd meg a hibát és számold ki a helyes választ!
+a) „Egy $1 : 200\\,000$-es térképen két település távolsága $3{,}5\\text{ cm}$. Mivel $3{,}5 \\cdot 200\\,000 = 700\\,000\\text{ cm}$, a két település $700\\text{ km}$-re van egymástól.”
+b) „Egy téglalap alakú szoba $1 : 50$-es alaprajzán a szoba oldalai $8\\text{ cm}$ és $6\\text{ cm}$, tehát a szoba területe $48\\text{ cm}^2$, ami $48 \\cdot 50 = 2400\\text{ cm}^2 = 0{,}24\\text{ m}^2$.”`,
+    steps: [
+      {
+        text: `**a) Hibakeresés:** $700\\text{ km}$ nagyobb, mint Magyarország kelet–nyugati szélessége — egy $3{,}5\\text{ cm}$-es szakasz egy $1 : 200\\,000$-es térképen biztosan nem lehet ennyi! Péter $1000$-rel osztott $100\\,000$ helyett ($3$ nullát vágott le $5$ helyett).`,
+        figure: <ScaleSanityCheckCard />,
+      },
+      {
+        text: `**a) Helyes válasz:** $700\\,000\\text{ cm} : 100\\,000 = 7\\text{ km}$. (Gyorspróba: $1\\text{ cm} \\leftrightarrow 2\\text{ km} \\implies 3{,}5 \\cdot 2 = 7\\text{ km}$.)`,
+      },
+      {
+        text: `**b) Hibakeresés:** egy $0{,}24\\text{ m}^2$-es szobába egyetlen szék sem férne be! Péter a területet csak $50$-nel szorozta meg $50^2 = 2500$ helyett.`,
+      },
+      {
+        text: `**b) Helyes válasz:** számoljuk ki oldalanként: $8\\text{ cm} \\cdot 50 = 400\\text{ cm} = 4\\text{ m}$ és $6\\text{ cm} \\cdot 50 = 300\\text{ cm} = 3\\text{ m}$. A valós terület tehát $4 \\cdot 3 = 12\\text{ m}^2$! (Területaránnyal: $48 \\cdot 50^2 = 120\\,000\\text{ cm}^2 = 12\\text{ m}^2$.)`,
+      },
+    ],
+    answer: `a) $7\\text{ km}$ ($5$ nullát kell levágni, nem $3$-at); b) $12\\text{ m}^2$ (mindkét oldalt szorozni kell $50$-nel, vagyis a területet $50^2 = 2500$-zal).`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
@@ -301,7 +425,21 @@ b) Reggel $9{:}00$-kor elindul két kerékpáros $A$-ból és $B$-ből egymássa
   },
   {
     type: 'mistake',
-    title: 'Alaprajz területének szorzása k-val k² helyett',
+    title: 'Valóságból térképre: szorzás az osztás helyett',
+    wrong: `„Egy $1 : 50\\,000$-es térképen hány $\\text{cm}$ a $6\\text{ km}$? Mivel $1\\text{ cm} = 0{,}5\\text{ km}$, ezért $6 \\cdot 0{,}5 = 3\\text{ cm}$.”`,
+    why: `Ha $1\\text{ cm}$ csak fél kilométert jelöl, akkor $6\\text{ km}$-hez **több** centiméter kell, mint $6$, nem pedig kevesebb!`,
+    right: `Osztani kell: $6 : 0{,}5 = 12\\text{ cm}$ (vagy $600\\,000\\text{ cm} : 50\\,000 = 12\\text{ cm}$).`,
+  },
+  {
+    type: 'mistake',
+    title: 'Különböző mértékegységek egyszerűsítése a méretarányban',
+    wrong: `„A térképen $3\\text{ cm}$, a valóságban $6\\text{ km}$ a távolság, tehát a méretarány $3 : 6 = 1 : 2$.”`,
+    why: `A méretarányban a kettőspont két oldalán **kötelezően azonos mértékegységnek** kell állnia! A $3\\text{ cm}$ és a $6\\text{ km}$ nem hasonlítható össze átváltás nélkül.`,
+    right: `$6\\text{ km} = 600\\,000\\text{ cm}$, így a méretarány $3 : 600\\,000 = 1 : 200\\,000$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Alaprajz területének szorzása M-mel M² helyett',
     levels: NYOLCADIK,
     wrong: `„Egy $1 : 100$-as alaprajzon a $15\\text{ cm}^2$-es szoba a valóságban $15 \\cdot 100 = 1500\\text{ cm}^2$.”`,
     why: `Egy szoba hossza **és** szélessége is $100$-szorosára nő a valóságban, ezért a terület $100 \\cdot 100 = 10\\,000$-szeresére változik!`,
@@ -395,6 +533,6 @@ c) A látogatóközpont téglalap alakú kiállítóterme egy $1 : 150$ méretar
     type: 'link',
     levels: NYOLCADIK,
     target: 'theory',
-    body: `Ha bármelyik mértékegység-váltást, a nagyítás szabályát vagy a területarány $1 : k^2$ összefüggését át szeretnéd nézni, térj vissza a Tananyag fülre!`,
+    body: `Ha bármelyik mértékegység-váltást, a nagyítás szabályát vagy a területarány $1 : M^2$ összefüggését át szeretnéd nézni, térj vissza a Tananyag fülre!`,
   },
 ];

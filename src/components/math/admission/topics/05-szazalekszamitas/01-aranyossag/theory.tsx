@@ -1,9 +1,11 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   DirectProportionArrows,
+  InverseProportionArrows,
   InverseProportionBlocks,
   ProportionGraphCompare,
   ProportionTableCard,
+  WorkStageTimeline,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -15,22 +17,23 @@ const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
 const SUMMARY_NEGYEDIK = [
   `**Egyenes arányosság:** két mennyiség akkor egyenesen arányos, ha **kétszer, háromszor** annyi az egyikből pontosan **kétszer, háromszor** annyi a másikból is (és a $0$-hoz $0$ tartozik).`,
   `**Egységre következtetés (2 lépés):** először számold ki **$1$ darab / $1\\text{ kg}$** értékét (osztással), majd szorozd meg a keresett mennyiséggel!`,
-  `**Közvetlen szorzás/osztás:** ha a keresett mennyiség pontos többszöröse az adottnak (pl. $3\\text{ doboz} \\to 6\\text{ doboz}$), elég egyetlen szorzás ($\\cdot 2$)!`,
-  `**Mikor NEM arányos?** Ha **fix alapdíj** van (pl. belépőjegy + óradíj), vagy két dolog **különbsége** állandó (pl. életkor-különbség), vagy a növekedés nem szabályos (pl. cipőméret és életkor).`,
+  `**Közvetlen szorzás és közös osztós gyorsítás:** ha a keresett mennyiség pontos többszöröse az adottnak ($3 \\to 6$), elég egyetlen szorzás ($\\cdot 2$); ha van közös osztójuk ($6 \\to 9$), elég arra lemenni ($6 \\to 3 \\to 9$)!`,
+  `**Mikor NEM arányos?** Ha **fix alapdíj** van (pl. belépőjegy + óradíj), vagy két dolog **különbsége** állandó (pl. életkor-különbség), vagy a növekedés nem szabályos (pl. cipőméret, négyzet területe).`,
+  `**Ellenőrzés:** mindig tedd fel a józanész-próbát (*„Többet vettem → többet fizetek?”*) és ellenőrizd a mértékegységeket!`,
 ];
 
 const SUMMARY_HATODIK = [
-  `**Egyenes arányosság:** ugyanannyiszorosára nő vagy csökken mindkét mennyiség ($\\text{nyilak egy irányba mutatnak: } \\cdot k \\text{ és } \\cdot k$). Példák: ár és tömeg, megtett út állandó sebességgel és idő.`,
+  `**Egyenes arányosság:** ugyanannyiszorosára nő vagy csökken mindkét mennyiség ($\\text{nyilak egy irányba mutatnak: } \\cdot k \\text{ és } \\cdot k$). Példák: ár és tömeg, megtett út állandó sebességgel és idő, pénzváltás.`,
   `**Fordított arányosság:** ha az egyik mennyiség **$k$-szorosára nő**, a másik a **$k$-ad részére csökken** ($\\text{nyilak ellentétesek: } \\cdot k \\text{ és } : k$). Példák: munkások száma és a munkaidő, csapok száma és a megtelt idő, sebesség és menetidő állandó úton.`,
   `**Egységre következtetés mindkét típusnál:** egyenesnél az **1 egység** értékét számoljuk ki osztással; fordítottnál az **1 munkás / 1 csap** idejét kapjuk meg **szorzással** (összes munkamennyiség)!`,
-  `**Csapdák kiszűrése:** mindig ellenőrizd a józan ésszel: *„Ha többen dolgoznak, gyorsabban végeznek vagy lassabban?”* Vigyázz a fix díjakra és a „már eltelt idő” típusú félreértésekre!`,
+  `**Csapdák kiszűrése:** mindig ellenőrizd a józan ésszel: *„Ha többen dolgoznak, gyorsabban végeznek vagy lassabban?”* Vigyázz a fix díjakra és az állandó idejű (pl. száradás) csapdákra!`,
 ];
 
 const SUMMARY_NYOLCADIK = [
   `**Egyenes arányosság képlete és grafikonja:** a két mennyiség **hányadosa állandó** ($\\frac{y}{x} = k$, azaz $y = k \\cdot x$). Grafikonja az **origón $(0; 0)$ átmenő egyenes**.`,
   `**Fordított arányosság képlete és grafikonja:** a két mennyiség **szorzata állandó** ($x \\cdot y = k$, azaz $y = \\frac{k}{x}$). Grafikonja csökkenő **hiperbola-ív**, amely nem éri el a tengelyeket.`,
   `**Nem arányos lineáris kapcsolat:** ha $y = a \\cdot x + b$ alakú ($b \\neq 0$, például fix alapdíj $+$ percdíj), a grafikon egyenes ugyan, de **nem megy át az origón**, így **nem** egyenes arányosság!`,
-  `**Többlépcsős feladatok (munka / takarmány változása):** először vond le a **már elvégzett munkát / elfogyasztott adagot**, és csak a **maradék munkamennyiségre** ($\\text{munkás} \\cdot \\text{nap}$) számolj az új létszámmal!`,
+  `**Hármasszabály és összetett munkafeladatok:** változó létszámnál vond le a **már elvégzett munkát** ($\\text{munkás} \\cdot \\text{nap}$), és a **maradék munkára** számolj az új létszámmal! Kétszeres arányosságnál (gép + idő → darabszám) lépésenként csak egyetlen mennyiséget változtass!`,
 ];
 
 /**
@@ -41,7 +44,7 @@ export const aranyossagTheory: LessonBlock[] = [
   {
     type: 'text',
     levels: NEGYEDIK,
-    body: `A mindennapi életben és a 4. osztályos felvételin is rengetegszer találkozol ilyen kérdésekkel: *„Ha $3\\text{ kg}$ alma $600\\text{ Ft}$, mennyibe kerül $5\\text{ kg}$ alma?”* vagy *„Ha $2$ csomagban $16$ matrica van, hány matrica van $5$ csomagban?”* Ebben a leckében megtanulod az **egyenes arányosság** fogalmát, az **egységre következtetés** biztos lépéseit, és azt is, hogyan vedd észre, ha két dolog **nem** arányos egymással!`,
+    body: `A mindennapi életben és a 4. osztályos felvételin is rengetegszer találkozol ilyen kérdésekkel: *„Ha $3\\text{ kg}$ alma $600\\text{ Ft}$, mennyibe kerül $5\\text{ kg}$ alma?”* vagy *„Ha $2$ csomagban $16$ matrica van, hány matrica van $5$ csomagban?”* Ebben a leckében megtanulod az **egyenes arányosság** fogalmát, az **egységre következtetés** és a **gyorsítások** biztos lépéseit, és azt is, hogyan vedd észre, ha két dolog **nem** arányos egymással!`,
   },
   {
     type: 'text',
@@ -51,7 +54,7 @@ export const aranyossagTheory: LessonBlock[] = [
   {
     type: 'text',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin az arányosság a **százalékszámítás**, a **méretarány**, a **mozgásos feladatok** és a **függvénygrafikonok** alapja. Ebben a leckében a józan következtetés mellett bevezetjük az **állandó hányados** ($\\frac{y}{x} = k$) és az **állandó szorzat** ($x \\cdot y = k$) pontos ismérvét, összehasonlítjuk a **grafikonokat**, és begyakoroljuk a közben változó létszámú, többlépcsős munkafeladatokat.`,
+    body: `A 8. osztályos felvételin az arányosság a **százalékszámítás**, a **méretarány**, a **mozgásos feladatok** és a **függvénygrafikonok** alapja. Ebben a leckében a józan következtetés mellett bevezetjük az **állandó hányados** ($\\frac{y}{x} = k$) és az **állandó szorzat** ($x \\cdot y = k$) pontos ismérvét, összehasonlítjuk a **grafikonokat**, és begyakoroljuk a **hármasszabályt** meg az **összetett, változó létszámú munkafeladatokat**.`,
   },
 
   // ── 1. Az egyenes arányosság lényege (Minden szint) ─────────
@@ -69,7 +72,28 @@ export const aranyossagTheory: LessonBlock[] = [
     body: `Nézzünk néhány klasszikus, mindennapi példát az egyenes arányosságra:
 - **Vásárlás egységáron:** $1$ füzet ára mindig ugyanannyi — ha $2$-szer több füzetet veszel, $2$-szer annyit fizetsz.
 - **Csomagolás egyforma dobozokba:** ha minden dobozban ugyanannyi ceruza van, akkor $3$-szor annyi dobozban $3$-szor annyi ceruza van.
-- **Egyenletes haladás (állandó sebességgel):** ha egy kerékpáros minden órában $15\\text{ km}$-t tesz meg, akkor $4$ óra alatt $4 \\cdot 15 = 60\\text{ km}$-t halad.`,
+- **Egyenletes haladás (állandó sebességgel):** ha egy kerékpáros minden órában $15\\text{ km}$-t tesz meg, akkor $4$ óra alatt $4 \\cdot 15 = 60\\text{ km}$-t halad.
+- **Receptek és adagok:** ha kétszer annyi palacsintát sütsz, minden hozzávalóból (liszt, tej, tojás) kétszer annyi kell.`,
+  },
+  {
+    type: 'figure',
+    figure: (
+      <ProportionTableCard
+        title="Arányossági táblázat (1 füzet = 250 Ft)"
+        row1Header="Füzet (db)"
+        row2Header="Ár (Ft)"
+        badgeText="Egyenes arány"
+        badgeTone="emerald"
+        cols={[
+          { top: '1', bottom: '250' },
+          { top: '2', bottom: '500' },
+          { top: '4', bottom: '1000' },
+          { top: '7', bottom: '1750' },
+        ]}
+        footer="Minden oszlopban az ár pontosan 250-szerese a darabszámnak."
+      />
+    ),
+    caption: 'Táblázatban egyenes arányosságnál minden oszlop ugyanazzal a szorzóval keletkezik: kétszer annyi füzet pontosan kétszer annyiba kerül.',
   },
   {
     type: 'tip',
@@ -83,7 +107,7 @@ export const aranyossagTheory: LessonBlock[] = [
   { type: 'section', title: 'Egységre következtetés és a nyilas táblázat' },
   {
     type: 'rule',
-    title: 'Az egységre következtetés két lépése',
+    title: 'Az egységre következtetés két biztos lépése',
     body: `Mit tegyünk, ha például azt tudjuk, hogy **$3\\text{ kg}$ alma $600\\text{ Ft}$**, és arra vagyunk kíváncsiak, mennyibe kerül **$5\\text{ kg}$ alma**? Mivel az $5$ nem többszöröse a $3$-nak, először „lemegyünk” **$1$ egységre**!
 
 1. **1. lépés — Egységre osztás:** számold ki, mennyibe kerül **$1\\text{ kg}$** alma:
@@ -93,7 +117,9 @@ export const aranyossagTheory: LessonBlock[] = [
 2. **2. lépés — Felszorzás a keresett mennyiségre:** szorozd meg az $1\\text{ kg}$ árát $5$-tel:
    $$
    200 \\cdot 5 = \\mathbf{1000\\text{ Ft}}.
-   $$`,
+   $$
+
+*Visszafelé feltett kérdésnél* (*„Hány kg almát kapunk $1400\\text{ Ft}$-ért?”*) az $1$ egység értékével ($200\\text{ Ft}$) **osztunk**: $1400 : 200 = \\mathbf{7\\text{ kg}}$.`,
   },
   {
     type: 'figure',
@@ -115,33 +141,6 @@ export const aranyossagTheory: LessonBlock[] = [
     caption: 'A nyilas következtetés egyenes arányosságnál: mindkét oszlopon ugyanazt a műveletet végezzük el.',
   },
   {
-    type: 'rule',
-    title: 'Gyorsítás: mikor nem kell lemenni 1-ig?',
-    body: `Ha a két mennyiség között **szép egész szorzó** van (vagy egyszerű közös osztójuk van), kihagyhatod az $1$-re osztást:
-- **Közvetlen többszörös:** *„$4$ dobozban $28$ kréta van. Hány kréta van $12$ dobozban?”* Mivel $12 = 3 \\cdot 4$, azonnal szorozhatsz $3$-mal: $28 \\cdot 3 = \\mathbf{84}$ kréta!
-- **Közös osztóra ugrás:** *„$6$ jegy $4200\\text{ Ft}$, mennyibe kerül $9$ jegy?”* A $6$ és a $9$ közös osztója a $3$: először felezzük ($3$ jegy $= 2100\\text{ Ft}$), majd háromszorozzuk ($9$ jegy $= 3 \\cdot 2100 = \\mathbf{6300\\text{ Ft}}$).`,
-  },
-  {
-    type: 'figure',
-    figure: (
-      <ProportionTableCard
-        title="Arányossági táblázat (1 db = 250 Ft)"
-        row1Header="Füzet (db)"
-        row2Header="Ár (Ft)"
-        badgeText="Egyenes arány"
-        badgeTone="emerald"
-        cols={[
-          { top: '1', bottom: '250' },
-          { top: '2', bottom: '500' },
-          { top: '4', bottom: '1000' },
-          { top: '7', bottom: '1750' },
-        ]}
-        footer="Minden oszlopban az ár pontosan 250-szerese a darabszámnak."
-      />
-    ),
-    caption: 'Táblázatban egyenes arányosságnál minden oszlop ugyanazzal a szorzóval keletkezik.',
-  },
-  {
     type: 'mistake',
     title: 'Szorzás helyett összeadással ugrik a következő értékre',
     wrong: `„Ha $3\\text{ kg}$ körte $900\\text{ Ft}$, akkor $5\\text{ kg}$ körte $900 + 2 = 902\\text{ Ft}$ (vagy mert $+2\\text{ kg}$ került hozzá, $+200\\text{ Ft}$).”`,
@@ -149,19 +148,79 @@ export const aranyossagTheory: LessonBlock[] = [
     right: `Először $1\\text{ kg}$ ára: $900 : 3 = 300\\text{ Ft}$, így $5\\text{ kg}$ ára $5 \\cdot 300 = \\mathbf{1500\\text{ Ft}}$ (vagy a plusz $2\\text{ kg}$ ára $2 \\cdot 300 = 600\\text{ Ft}$, így $900 + 600 = 1500\\text{ Ft}$).`,
   },
 
-  // ── 3. Mikor NEM arányos két mennyiség? (Minden szint) ─────
+  // ── 3. Közös osztós és többszörös gyorsítás (Minden szint) ──
+  { type: 'section', title: 'Közös osztós és többszörös gyorsítás' },
+  {
+    type: 'rule',
+    title: 'Nem mindig kell lemenni 1-ig! Két időspóroló trükk',
+    body: `A felvételin sokszor olyan számokat kapsz, amelyeknél az $1$-re való osztás nehézkes (akár törtet adna), viszont egy okos köztes ugrással fejszámolással is kijön a válasz:
+
+1. **Közvetlen többszörös (egylépéses szorzás vagy osztás):**
+   *„$4$ dobozban $28$ kréta van. Hány kréta van $12$ dobozban?”*
+   Mivel $12 = 3 \\cdot 4$, azonnal szorozhatsz $3$-mal: $28 \\cdot 3 = \\mathbf{84}$ kréta!
+2. **Közös osztóra ugrás (amikor az $1$ helyett pl. $2$-re, $3$-ra vagy $5$-re megyünk le):**
+   *„$6$ mozijegy $4200\\text{ Ft}$-ba kerül. Mennyibe kerül $9$ ugyanolyan jegy?”*
+   A $6$ és a $9$ legnagyobb közös osztója a **$3$**: először felezzük ($3$ jegy $= 2100\\text{ Ft}$), majd háromszorozzuk ($9$ jegy $= 3 \\cdot 2100 = \\mathbf{6300\\text{ Ft}}$).`,
+  },
+  {
+    type: 'figure',
+    figure: (
+      <DirectProportionArrows
+        topLeft="6 mozijegy"
+        topRight="4200 Ft"
+        midLeft="3 mozijegy"
+        midRight="2100 Ft"
+        botLeft="9 mozijegy"
+        botRight="6300 Ft"
+        op1Left=": 2"
+        op1Right=": 2"
+        op2Left="· 3"
+        op2Right="· 3"
+        footer="Közös osztó (3) használatával elég felezni, majd 3-mal szorozni!"
+      />
+    ),
+    caption: 'A közös osztós gyorsítás: 6 → 3 → 9 sokkal gyorsabb és kisebb a számolási hiba esélye, mint a 4200 : 6 · 9.',
+  },
+  {
+    type: 'tip',
+    title: 'Mikor különösen hasznos a közös osztós ugrás?',
+    body: `Akkor a leghasznosabb, ha az $1$ darab ára **nem egész szám**! Például: *„$4$ zsemle $150\\text{ Ft}$, mennyibe kerül $10$ zsemle?”* Itt $150 : 4 = 37{,}5\\text{ Ft}$ lenne, viszont ha **$2$ zsemlére** felezünk ($75\\text{ Ft}$), majd $5$-tel szorzunk, azonnal egész számokkal kapjuk meg: $5 \\cdot 75 = \\mathbf{375\\text{ Ft}}$!`,
+  },
+
+  // ── 4. Mikor NEM arányos két mennyiség? (Minden szint) ─────
   { type: 'section', title: 'Mikor NEM arányos két mennyiség?' },
   {
     type: 'rule',
-    title: 'A leggyakoribb nem arányos csapdák',
-    body: `A felvételin nagyon szeretik azt a kérdést: *„Melyik két mennyiség **nem** arányos egymással?”* Íme a négy klasszikus ellenpélda:
+    title: 'Az öt leggyakoribb nem arányos csapda a felvételin',
+    body: `A felvételin nagyon szeretik azt a kérdést: *„Melyik két mennyiség **nem** arányos egymással?”* Íme az öt klasszikus ellenpélda:
 
 | Helyzet | Miért NEM egyenesen arányos? |
 |---|---|
 | **Fix belépőjegy + óradíj** (pl. $1000\\text{ Ft}$ belépő $+ 500\\text{ Ft/óra}$) | $0$ órára is $1000\\text{ Ft}$ lenne ($0$-hoz nem $0$ tartozik!), és $2$ óra $2000\\text{ Ft}$, míg $4$ óra $3000\\text{ Ft}$ (nem duplázódik!). |
 | **Két testvér életkora** (pl. Anna $6$, Béla $10$ éves) | A **különbségük** állandó ($4$ év), nem a hányadosuk! $4$ év múlva $10$ és $14$ évesek — egyik sem lett kétszer annyi. |
+| **Négyzet oldala és területe** ($a \\to T = a \\cdot a$) | Ha a négyzet oldalát **kétszeresére** növeled ($3\\text{ cm} \\to 6\\text{ cm}$), a területe **$4$-szeresére** nő ($9\\text{ cm}^2 \\to 36\\text{ cm}^2$), nem $2$-szeresére! *(Viszont a kerülete $K = 4a$ egyenesen arányos!)* |
 | **Életkor és cipőméret / testmagasság** | Egy $10$ éves $140\\text{ cm}$-es gyerek $30$ évesen nem lesz $420\\text{ cm}$ magas! |
-| **Mennyiség + kedvezményes csomag** („$2$-t fizet, $3$-at kap”) | A darabonkénti ár csökken nagy csomagnál, így nem egyenes arányos a darabszámmal. |`,
+| **Kedvezményes csomag** („$2$-t fizet, $3$-at kap”) | A darabonkénti ár csökken nagy csomagnál, így nem állandó az egységár. |`,
+  },
+  {
+    type: 'figure',
+    figure: (
+      <ProportionTableCard
+        title="Csónakbérlés: 1000 Ft alapdíj + 800 Ft/óra"
+        row1Header="Idő (óra)"
+        row2Header="Teljes ár (Ft)"
+        badgeText="NEM arányos!"
+        badgeTone="rose"
+        cols={[
+          { top: '0', bottom: '1000' },
+          { top: '1', bottom: '1800' },
+          { top: '2', bottom: '2600' },
+          { top: '4', bottom: '4200' },
+        ]}
+        footer="0-hoz nem 0 tartozik, és 2 óra ára (2600) duplázva 5200 lenne, nem 4200!"
+      />
+    ),
+    caption: 'A fix alapdíj azonnal elárulja magát a táblázatban: 2 óra ára nem duplázódik meg 4 óránál.',
   },
   {
     type: 'mistake',
@@ -171,7 +230,7 @@ export const aranyossagTheory: LessonBlock[] = [
     right: `$4$ órára az ár: $1000 + 4 \\cdot 800 = 1000 + 3200 = \\mathbf{4200\\text{ Ft}}$. Mivel $4200 \\neq 2 \\cdot 2600$, a teljes díj **nem** egyenesen arányos az idővel.`,
   },
 
-  // ── 4. A fordított arányosság (6. és 8. osztály) ───────────
+  // ── 5. A fordított arányosság (6. és 8. osztály) ───────────
   {
     type: 'section',
     title: 'A fordított arányosság',
@@ -185,7 +244,7 @@ export const aranyossagTheory: LessonBlock[] = [
 - ahányszor **többszörösére nő** az egyik, pontosan ugyanannyiad **részére csökken** a másik (kétszer annyi → feleannyi; háromszor annyi → harmadannyi),
 - ahányszor **kisebbre csökken** az egyik, ugyanannyiszor **többszörösére nő** a másik (feleannyi → kétszer annyi).
 
-*Gondolj bele józan ésszel:* ha ugyanazt a kerítést festjük le, és **kétszer annyi** festő dolgozik ugyanakkora tempóban, akkor **feleannyi idő** alatt végeznek!`,
+*Gondolj bele józan ésszel:* ha ugyanazt a kerítést festjük le, és **kétszer annyi** festő dolgozik ugyanakkora tempóban, akkor **feleannyi idő** alatt végeznek! A két mennyiség **szorzata** (a teljes elvégzendő munka) végig **állandó** marad.`,
   },
   {
     type: 'figure',
@@ -208,23 +267,43 @@ export const aranyossagTheory: LessonBlock[] = [
     type: 'rule',
     title: 'Egységre következtetés fordított arányosságnál',
     levels: FELSO,
-    body: `Fordított arányosságnál is működik az „egységre következtetés”, csak itt az **1 munkás / 1 csap / 1 nap** értékét **szorzással** kapod meg!
+    body: `Fordított arányosságnál is működik az „egységre következtetés”, csak itt a két oszlopban **ellentétes műveleteket** végzünk — az **1 munkás / 1 csap** értékét **szorzással** kapod meg!
 
 *Példa:* **$3$ egyforma szivattyú $8$ óra** alatt üríti ki a medencét. Hány óra alatt üríti ki **$4$ ilyen szivattyú**?
-1. **1. lépés — Egységre (1 szivattyúra) következtetés:** ha $3$ helyett csak **$1$ szivattyú** dolgozik ($3$-szor kevesebb gép), akkor **$3$-szor tovább** tart a munka:
+1. **1. lépés — Egységre ($1$ szivattyúra) következtetés:** ha $3$ helyett csak **$1$ szivattyú** dolgozik ($: 3$), akkor **$3$-szor tovább** tart a munka ($\\cdot 3$):
    $$
    8 \\cdot 3 = 24\\text{ óra} \\quad (\\text{ez a teljes szivattyú-óra munka!}).
    $$
-2. **2. lépés — Szétosztás $4$ szivattyúra:** ha **$4$ szivattyú** dolgozik együtt ($4$-szer több gép), a $24$ órás munka a **$4$-ed részére** rövidül:
+2. **2. lépés — Szétosztás $4$ szivattyúra:** ha **$4$ szivattyú** dolgozik együtt ($\\cdot 4$), a $24$ órás munka a **$4$-ed részére** rövidül ($: 4$):
    $$
    24 : 4 = \\mathbf{6\\text{ óra}}.
    $$`,
   },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: (
+      <InverseProportionArrows
+        topLeft="3 szivattyú"
+        topRight="8 óra"
+        midLeft="1 szivattyú"
+        midRight="24 óra"
+        botLeft="4 szivattyú"
+        botRight="6 óra"
+        op1Left=": 3"
+        op1Right="· 3"
+        op2Left="· 4"
+        op2Right=": 4"
+        footer="Fordított arányosságnál bal és jobb oldalon ELLENTÉTES műveletet végzünk!"
+      />
+    ),
+    caption: 'Ellentétes nyilas tábla: ha a szivattyúk számát elosztjuk 3-mal, az időt meg kell szorozni 3-mal, majd a 4-gyel szorzás párja a 4-gyel osztás.',
+  },
 
-  // ── 5. Egyenes vagy fordított? Táblázatok és csapdák (6. és 8. osztály) ─
+  // ── 6. Egyenes vagy fordított? Felismerés szövegből és csapdák (6., 8. o.) ─
   {
     type: 'section',
-    title: 'Egyenes vagy fordított? Táblázatok és csapdák',
+    title: 'Egyenes vagy fordított? Felismerés szövegből és csapdák',
     levels: FELSO,
   },
   {
@@ -237,7 +316,8 @@ export const aranyossagTheory: LessonBlock[] = [
 |---|---|---|
 | Mi történik, ha az 1. mennyiség **duplázódik**? | A 2. mennyiség is **duplázódik** ($\\cdot 2$) | A 2. mennyiség **feleződik** ($: 2$) |
 | Nyilak iránya a táblázatban | **Azonos** művelet mindkét sorban ($\\cdot k$ és $\\cdot k$) | **Ellentétes** művelet ($\\cdot k$ és $: k$) |
-| Példák a felvételin | áru tömege és ára; gép üzemideje és legyártott darabszám; út és idő állandó sebességnél | munkások száma és a munka ideje; csapok száma és töltési idő; sebesség és menetidő adott úton; állatok száma és a takarmány napjainak száma |`,
+| Mi marad **állandó**? | Az $1$ egység ára / sebesség / hányados | A teljes munka / út / készlet (szorzat) |
+| Példák a felvételin | áru tömege és ára; gép üzemideje és legyártott darabszám; út és idő állandó sebességnél; pénzváltás | munkások száma és a munka ideje; csapok száma és töltési idő; sebesség és menetidő adott úton; állatok száma és a takarmány napjai |`,
   },
   {
     type: 'figure',
@@ -270,7 +350,7 @@ export const aranyossagTheory: LessonBlock[] = [
   },
   {
     type: 'tip',
-    title: 'Vigyázz a „nem változó” álcázott feladatokra!',
+    title: 'Vigyázz a „nem változó” álcázott logikai csapdákra!',
     levels: FELSO,
     body: `Néha logikai csapdát rejtenek a kérdésbe:
 - *„$3$ törülköző a napon $2$ óra alatt szárad meg. Hány óra alatt szárad meg $6$ törülköző egyszerre kiterítve?”*
@@ -279,7 +359,7 @@ export const aranyossagTheory: LessonBlock[] = [
   Válasz: **ugyanúgy $12$ perc alatt!** (A zenedarab hossza adott.) Mindig gondold végig a valós helyzetet!`,
   },
 
-  // ── 6. Állandó hányados, állandó szorzat és grafikonok (8. osztály) ─
+  // ── 7. Állandó hányados, állandó szorzat és grafikonok (8. osztály) ─
   {
     type: 'section',
     title: 'Állandó hányados, állandó szorzat és grafikonok',
@@ -289,7 +369,7 @@ export const aranyossagTheory: LessonBlock[] = [
     type: 'rule',
     title: 'A két arányosság pontos matematikai ismérve',
     levels: NYOLCADIK,
-    body: `Ha két pozitív mennyiséget $x$-szel és $y$-nal jelölünk, táblázatból vagy szövegből azonnal ellenőrizhetjük az arányosság típusát:
+    body: `Ha két pozitív mennyiséget $x$-szel és $y$-nal jelölünk, táblázatból vagy képletből azonnal ellenőrizhetjük az arányosság típusát:
 
 1. **Egyenes arányosság ($y = k \\cdot x$):**
    Minden összetartozó $(x; y)$ párnál a **hányados állandó**:
@@ -312,9 +392,38 @@ export const aranyossagTheory: LessonBlock[] = [
     caption: 'Grafikonról egy pillantás alatt felismerhető: az egyenes arányosság origón átmenő egyenes, a fordított arányosság csökkenő hiperbola-ív, míg az origót elkerülő egyenes (y = ax + b) NEM arányos!',
   },
   {
+    type: 'tip',
+    title: 'Hogyan tesztelj egy ismeretlen táblázatot 10 másodperc alatt?',
+    levels: NYOLCADIK,
+    body: `1. Oszd el $y$-t $x$-szel az első két oszlopban! Ha egyenlő ($\\frac{y_1}{x_1} = \\frac{y_2}{x_2}$), ellenőrizd a 3. oszlopot is → **egyenes arányosság** ($y = kx$).
+2. Ha a hányados nem egyezik, szorozd össze $x$-et és $y$-t! Ha egyenlő ($x_1 y_1 = x_2 y_2$), ellenőrizd a 3. oszlopot is → **fordított arányosság** ($x \\cdot y = k$).
+3. Ha **sem** a hányados, **sem** a szorzat nem állandó, akkor a kapcsolat **nem arányos** (például $y = ax + b$ fix díjas lineáris vagy $y = x^2$ négyzetes összefüggés)!`,
+  },
+
+  // ── 8. Hármasszabály és összetett munkavégzési feladatok (8. osztály) ─
+  {
+    type: 'section',
+    title: 'Hármasszabály és összetett munkavégzési feladatok',
+    levels: NYOLCADIK,
+  },
+  {
+    type: 'rule',
+    title: 'Hármasszabály (egyenlet felírása) és kétszeres összetett arányosság',
+    levels: NYOLCADIK,
+    body: `**1. Hármasszabály egyenlettel:** ha három adat adott és a negyedik ($x$) ismeretlen, egyetlen egyenlettel is felírhatod:
+- **Egyenes arányosságnál** a hányadosok egyenlők: $\\frac{y_1}{x_1} = \\frac{y_2}{x_2}$ (keresztbe szorozva: $y_1 \\cdot x_2 = y_2 \\cdot x_1$).
+- **Fordított arányosságnál** a szorzatok egyenlők: $x_1 \\cdot y_1 = x_2 \\cdot y_2$.
+
+**2. Összetett arányosság (amikor három mennyiség szerepel):**
+*Példa:* „$3$ egyforma gép $4$ óra alatt $240$ alkatrészt gyárt. Hány alkatrészt gyárt **$5$ gép $6$ óra** alatt?”
+*Titok:* egyszerre mindig csak **egyetlen** mennyiséget változtass (vagy számold ki **$1$ gép $1$ órai** teljesítményét)!
+- $1$ gép $1$ óra alatt: $240 : 3 : 4 = 20$ alkatrész.
+- $5$ gép $6$ óra alatt: $20 \\cdot 5 \\cdot 6 = \\mathbf{600}$ alkatrész!`,
+  },
+  {
     type: 'text',
     levels: NYOLCADIK,
-    body: `**Többlépcsős feladatok: amikor útközben változik a létszám!**
+    body: `**Többlépcsős munka- és készletfeladatok: amikor útközben változik a létszám!**
 A 8. osztályos felvételi egyik legkedveltebb típusa, amikor munka közben vagy takarmányozás közben **megváltozik** a munkások vagy az állatok száma.
 
 *Minta:* „$6$ munkás egy munkát $8$ nap alatt végez el. $2$ napig együtt dolgoznak, majd $2$-en elmennek. Hány napig tart még a **maradék** munka?”
@@ -323,6 +432,68 @@ A 8. osztályos felvételi egyik legkedveltebb típusa, amikor munka közben vag
 3. **Maradék munka:** $48 - 12 = 36$ munkanap *(vagyis a $6$ munkásnak még $8 - 2 = 6$ napja lett volna hátra: $6 \\cdot 6 = 36$ munkanap)*.
 4. **Új létszám:** $6 - 2 = 4$ munkás maradt.
 5. **Hátralévő idő:** $36 : 4 = \\mathbf{9\\text{ nap}}$ (tehát az egész munka összesen $2 + 9 = 11$ napig tartott).`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: (
+      <WorkStageTimeline
+        title="Változó létszámú munka szakaszokra bontása"
+        totalWorkLabel="Teljes munka: 6 · 8 = 48 munkanap"
+        stage1Title="1. szakasz (2 nap)"
+        stage1Detail="6 munkás · 2 nap = 12"
+        stage1Share={0.32}
+        stage2Title="Maradék: 36 munkanap"
+        stage2Detail="4 munkás · 9 nap = 36"
+        footer="A teljes munkaidő: 2 + 9 = 11 nap (a maradék munka 9 napig tart)."
+      />
+    ),
+    caption: 'A többlépcsős munkafeladatnál mindig válaszd szét a már elvégzett munkát és a maradék munkamennyiséget!',
+  },
+
+  // ── 9. Arányosság ellenőrzési stratégiák (Minden szint) ────
+  { type: 'section', title: 'Arányosság ellenőrzési stratégiák' },
+  {
+    type: 'rule',
+    levels: NEGYEDIK,
+    title: 'A 4 pontos biztos ellenőrzés a 4. osztályos felvételin',
+    body: `Mielőtt leírod a végső választ egy egyenes arányossági feladatnál, fuss végig ezen a 4 villámkérdésen:
+1. **Tényleg arányos?** Ellenőrizd, nincs-e benne fix alapdíj (pl. belépőjegy), állandó korkülönbség vagy kedvezményes csomag!
+2. **Irány-próba:** ha több csomagot/kilogrammot veszel, biztosan **nagyobb** számot kaptál? Ha kevesebbet, biztosan **kisebbet**?
+3. **Becslés:** ha $4\\text{ kg}$ barack $1800\\text{ Ft}$, akkor $7\\text{ kg}$ majdnem a duplája ($3600\\text{ Ft}$ alatt, $3000\\text{ Ft}$ felett) — a $3150\\text{ Ft}$ reális!
+4. **Mértékegység-egyeztetés:** ha az egyik adat $\\text{kg}$-ban, a másik $\\text{dkg}$-ban (vagy $\\text{óra}$ és $\\text{perc}$) szerepel, váltsd át ugyanabba az egységbe!`,
+  },
+  {
+    type: 'rule',
+    levels: FELSO,
+    title: 'A 4 pontos biztos ellenőrzés egyenes és fordított arányosságnál',
+    body: `A felvételin a legtöbb pontot nem a nehéz számolás, hanem az összekevert arányosság vagy a félreolvasott kérdés viszi el. Ellenőrizd ezt a 4 pontot:
+1. **Józanész-próba (irány):**
+   - *Egyenesnél:* több áru → **több** pénz; több idő → **több** legyártott darab.
+   - *Fordítottnál:* több munkás/csap → **kevesebb** idő; nagyobb sebesség → **kevesebb** menetidő.
+2. **Állandó visszaellenőrzése:** egyenesnél az egységár ($y : x$) mindkét sornál egyezzen; fordítottnál a szorzat ($x \\cdot y$) egyezzen!
+3. **Mértékegység:** az időt ne keverd ($1{,}5\\text{ óra} = 90\\text{ perc}$, nem $150\\text{ perc}$!), és a sebesség egységéhez ($\\text{km/h}$) igazítsd az időt!
+4. **Pontosan mit kérdeztek?** A *maradék* napok számát, a *teljes* munkaidőt, vagy azt, hogy *hány nappal* rövidült/hosszabbodott a munka?`,
+  },
+  {
+    type: 'figure',
+    figure: (
+      <ProportionTableCard
+        title="Gyors ellenőrzés táblázatból (1 csomag = 350 Ft)"
+        row1Header="Csomag (db)"
+        row2Header="Ár (Ft)"
+        badgeText="Ellenőrizve ✓"
+        badgeTone="indigo"
+        cols={[
+          { top: '2', bottom: '700' },
+          { top: '4', bottom: '1400' },
+          { top: '6', bottom: '2100' },
+          { top: '9', bottom: '3150' },
+        ]}
+        footer="Minden oszlopban az 1 csomag ára pontosan 350 Ft (700:2 = 2100:6 = 3150:9)."
+      />
+    ),
+    caption: 'A végeredmény visszaellenőrzése: oszd vissza a kapott árat a darabszámmal — ugyanazt az egységárat kell visszakapnod!',
   },
 
   // ── Összefoglaló kártyák ───────────────────────────────────

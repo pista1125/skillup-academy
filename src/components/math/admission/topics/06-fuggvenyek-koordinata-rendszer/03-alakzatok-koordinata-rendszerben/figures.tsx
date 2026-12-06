@@ -181,6 +181,64 @@ function GridAxes({
   );
 }
 
+function RightAngleMarker({
+  vx,
+  vy,
+  p1x,
+  p1y,
+  p2x,
+  p2y,
+  size = 14,
+  color = INDIGO,
+}: {
+  vx: number;
+  vy: number;
+  p1x: number;
+  p1y: number;
+  p2x: number;
+  p2y: number;
+  size?: number;
+  color?: string;
+}) {
+  const dx1 = p1x - vx;
+  const dy1 = p1y - vy;
+  const len1 = Math.hypot(dx1, dy1) || 1;
+  const u1x = dx1 / len1;
+  const u1y = dy1 / len1;
+
+  const dx2 = p2x - vx;
+  const dy2 = p2y - vy;
+  const len2 = Math.hypot(dx2, dy2) || 1;
+  const u2x = dx2 / len2;
+  const u2y = dy2 / len2;
+
+  const ax = vx + u1x * size;
+  const ay = vy + u1y * size;
+  const bx = vx + u2x * size;
+  const by = vy + u2y * size;
+
+  const cross = u1x * u2y - u1y * u2x;
+  const sweep = cross >= 0 ? 1 : 0;
+
+  const mx = u1x + u2x;
+  const my = u1y + u2y;
+  const mlen = Math.hypot(mx, my) || 1;
+  const dotX = vx + (mx / mlen) * (size * 0.52);
+  const dotY = vy + (my / mlen) * (size * 0.52);
+
+  return (
+    <g>
+      <path
+        d={`M ${ax} ${ay} A ${size} ${size} 0 0 ${sweep} ${bx} ${by}`}
+        fill="none"
+        stroke={color}
+        strokeWidth={1.6}
+      />
+      <circle cx={dotX} cy={dotY} r={1.8} fill={color} />
+    </g>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────
 // 1. Általános sokszög a koordináta-rendszerben
 // ─────────────────────────────────────────────────────────────
@@ -191,9 +249,11 @@ export function PolygonGridFigure({
   yMin = -3,
   yMax = 5,
   points,
+  extraPoints,
   polygon = true,
   diagonals,
   splitLines,
+  rightAngles,
   sideLabels,
   fill = 'rgba(124, 58, 237, 0.14)',
   stroke = PURPLE,
@@ -206,9 +266,11 @@ export function PolygonGridFigure({
   yMin?: number;
   yMax?: number;
   points: GridPoint[];
+  extraPoints?: GridPoint[];
   polygon?: boolean;
   diagonals?: [number, number][];
   splitLines?: { x1: number; y1: number; x2: number; y2: number; color?: string }[];
+  rightAngles?: { x: number; y: number; to1: [number, number]; to2: [number, number]; size?: number; color?: string }[];
   sideLabels?: { x: number; y: number; text: string; dx?: number; dy?: number; color?: string }[];
   fill?: string;
   stroke?: string;
@@ -277,6 +339,20 @@ export function PolygonGridFigure({
         />
       ))}
 
+      {rightAngles?.map((ra, idx) => (
+        <RightAngleMarker
+          key={`ra-${idx}`}
+          vx={X(ra.x)}
+          vy={Y(ra.y)}
+          p1x={X(ra.to1[0])}
+          p1y={Y(ra.to1[1])}
+          p2x={X(ra.to2[0])}
+          p2y={Y(ra.to2[1])}
+          size={ra.size ?? 14}
+          color={ra.color ?? INDIGO}
+        />
+      ))}
+
       {sideLabels?.map((sl, idx) => (
         <g key={`sl-${idx}`}>
           <rect
@@ -315,6 +391,30 @@ export function PolygonGridFigure({
               fontSize={12}
               fontWeight={800}
               fill={p.isUnknown ? ROSE : SLATE}
+              stroke="#ffffff"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
+              {label}
+            </text>
+          </g>
+        );
+      })}
+
+      {extraPoints?.map((p, idx) => {
+        const col = p.color ?? ROSE;
+        const label = p.showCoord ? `${p.name}(${p.x}; ${p.y})` : p.name;
+        const dx = p.dx ?? 7;
+        const dy = p.dy ?? -7;
+        return (
+          <g key={`ept-${idx}`}>
+            <circle cx={X(p.x)} cy={Y(p.y)} r={4.2} fill={col} stroke="#ffffff" strokeWidth={1.4} />
+            <text
+              x={X(p.x) + dx}
+              y={Y(p.y) + dy}
+              fontSize={11.5}
+              fontWeight={800}
+              fill={col}
               stroke="#ffffff"
               strokeWidth={3}
               paintOrder="stroke"
@@ -765,6 +865,181 @@ export function CompositeRectGridFigure({
           )}
         </g>
       ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5. Adott területű háromszög több lehetséges csúcsa (8. oszt.)
+// ─────────────────────────────────────────────────────────────
+
+export function GivenAreaSolutionsFigure({
+  xMin = -3,
+  xMax = 7,
+  yMin = -5,
+  yMax = 6,
+  baseA,
+  baseB,
+  candidateLinesY,
+  solutions,
+  heightLabel,
+  ariaText,
+  maxWidth = 440,
+}: {
+  xMin?: number;
+  xMax?: number;
+  yMin?: number;
+  yMax?: number;
+  baseA: GridPoint;
+  baseB: GridPoint;
+  candidateLinesY: number[];
+  solutions: GridPoint[];
+  heightLabel?: { x: number; y1: number; y2: number; text: string };
+  ariaText?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `gas-arr-${uid}`;
+  const { u, W, H, X, Y } = makePlaneGeometry(xMin, xMax, yMin, yMax, 400);
+  const fills = ['rgba(124, 58, 237, 0.14)', 'rgba(5, 150, 105, 0.14)', 'rgba(225, 29, 72, 0.13)'];
+  const strokes = [PURPLE, EMERALD, ROSE];
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={ariaText ?? 'Adott területű háromszög több lehetséges harmadik csúcsa'}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill={AXIS} />
+        </marker>
+      </defs>
+
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      <GridAxes xMin={xMin} xMax={xMax} yMin={yMin} yMax={yMax} u={u} X={X} Y={Y} arrowId={arrowId} />
+
+      {/* Párhuzamos egyenesek, amelyeken a harmadik csúcs feküdhet */}
+      {candidateLinesY.map((cy, idx) => (
+        <g key={`cl-${idx}`}>
+          <line
+            x1={X(xMin)}
+            y1={Y(cy)}
+            x2={X(xMax)}
+            y2={Y(cy)}
+            stroke={AMBER}
+            strokeWidth={1.8}
+            strokeDasharray="6 4"
+          />
+          <text
+            x={X(xMax) - 4}
+            y={Y(cy) - 5}
+            textAnchor="end"
+            fontSize={10}
+            fontWeight={800}
+            fill={AMBER}
+            stroke="#ffffff"
+            strokeWidth={2.5}
+            paintOrder="stroke"
+          >
+            {`y = ${cy}`}
+          </text>
+        </g>
+      ))}
+
+      {/* Megoldásháromszögek */}
+      {solutions.map((sol, idx) => (
+        <polygon
+          key={`tri-${idx}`}
+          points={`${X(baseA.x)},${Y(baseA.y)} ${X(baseB.x)},${Y(baseB.y)} ${X(sol.x)},${Y(sol.y)}`}
+          fill={fills[idx % fills.length]}
+          stroke={sol.color ?? strokes[idx % strokes.length]}
+          strokeWidth={1.9}
+          strokeLinejoin="round"
+        />
+      ))}
+
+      {/* Alap kiemelése */}
+      <line x1={X(baseA.x)} y1={Y(baseA.y)} x2={X(baseB.x)} y2={Y(baseB.y)} stroke={INDIGO} strokeWidth={2.8} />
+
+      {/* Magasság jelölése magyar derékszöggel */}
+      {heightLabel && (
+        <g>
+          <line
+            x1={X(heightLabel.x)}
+            y1={Y(heightLabel.y1)}
+            x2={X(heightLabel.x)}
+            y2={Y(heightLabel.y2)}
+            stroke={SLATE}
+            strokeWidth={1.5}
+            strokeDasharray="4 3"
+          />
+          <RightAngleMarker
+            vx={X(heightLabel.x)}
+            vy={Y(heightLabel.y1)}
+            p1x={X(baseB.x)}
+            p1y={Y(baseB.y)}
+            p2x={X(heightLabel.x)}
+            p2y={Y(heightLabel.y2)}
+            size={12}
+            color={SLATE}
+          />
+          <text
+            x={X(heightLabel.x) + 18}
+            y={(Y(heightLabel.y1) + Y(heightLabel.y2)) / 2 + 4}
+            fontSize={10.5}
+            fontWeight={800}
+            fill={SLATE}
+            stroke="#ffffff"
+            strokeWidth={3}
+            paintOrder="stroke"
+          >
+            {heightLabel.text}
+          </text>
+        </g>
+      )}
+
+      {/* Alap végpontjai */}
+      {[baseA, baseB].map((p) => (
+        <g key={p.name}>
+          <circle cx={X(p.x)} cy={Y(p.y)} r={4.3} fill={INDIGO} stroke="#ffffff" strokeWidth={1.4} />
+          <text
+            x={X(p.x) + (p.dx ?? 6)}
+            y={Y(p.y) + (p.dy ?? 14)}
+            fontSize={11.5}
+            fontWeight={800}
+            fill={SLATE}
+            stroke="#ffffff"
+            strokeWidth={3}
+            paintOrder="stroke"
+          >
+            {p.showCoord ? `${p.name}(${p.x}; ${p.y})` : p.name}
+          </text>
+        </g>
+      ))}
+
+      {/* Megoldáscsúcsok */}
+      {solutions.map((p, idx) => {
+        const col = p.color ?? strokes[idx % strokes.length];
+        return (
+          <g key={`sol-${idx}`}>
+            <circle cx={X(p.x)} cy={Y(p.y)} r={4.3} fill={col} stroke="#ffffff" strokeWidth={1.4} />
+            <text
+              x={X(p.x) + (p.dx ?? 6)}
+              y={Y(p.y) + (p.dy ?? -7)}
+              fontSize={11.5}
+              fontWeight={800}
+              fill={col}
+              stroke="#ffffff"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
+              {p.showCoord ? `${p.name}(${p.x}; ${p.y})` : p.name}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }

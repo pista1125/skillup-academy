@@ -1,5 +1,10 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { LineGraphFigure, MappingDiagramFigure, TableCardFigure } from './figures';
+import {
+  LineGraphFigure,
+  MappingDiagramFigure,
+  StoryMatchGraphsFigure,
+  TableCardFigure,
+} from './figures';
 
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
@@ -7,6 +12,7 @@ const NYOLCADIK: ExamType[] = ['9-osztaly'];
 const PURPLE = '#7c3aed';
 const INDIGO = '#4f46e5';
 const EMERALD = '#059669';
+const ROSE = '#e11d48';
 
 /**
  * 6.4 Hozzárendelések, táblázatok, grafikonok – KIDOLGOZOTT FELADATOK.
@@ -16,19 +22,19 @@ export const grafikonokExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin a **szabálygépek** (bemenet–kimenet), a **hiányos értéktáblázatok** és a **hétköznapi vonalgrafikonok** (hőmérséklet, tartály töltése–ürülése, egyszerű utazás) rendszeresen előfordulnak. Ügyelj arra, hogy mindig ellenőrizd a tengelyek beosztását (mennyit ér egy beosztás), és táblázatnál legalább két-három oszlopon próbáld ki a megtalált szabályt!`,
+    body: `A 6. osztályos felvételin a **szabálygépek** (bemenet–kimenet), a **hiányos értéktáblázatok**, a **pont- és vonalgrafikonok** (hőmérséklet, tartály töltése–ürülése, egyszerű utazás) és a **történet-grafikon párosítás** rendszeresen előfordulnak. Ügyelj arra, hogy mindig ellenőrizd a tengelyek beosztását, és táblázatnál legalább két-három oszlopon próbáld ki a megtalált szabályt!`,
     typicalTasks: [
       'Számold ki a gép kimenetét adott bemenethez, vagy számolj visszafelé a kimenetből!',
       'Töltsd ki az értéktáblázat hiányzó mezőit, és írd le szavakkal vagy képlettel a szabályt!',
-      'Olvasd le a grafikonról a legmagasabb/legalacsonyabb értéket, a vízszintes (változatlan) szakasz hosszát és két időpont közötti változást!',
+      'Olvasd le a grafikonról a legmagasabb/legalacsonyabb értéket, a vízszintes (változatlan) szakasz hosszát és az adott értékhez tartozó időpontokat!',
     ],
   },
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos központi felvételin az **idő–út grafikon** (gyakran a 4. vagy 10. feladatként) szinte minden évben megjelenik! Nem elég leolvasni a pontokat: ki kell számolnod a **pihenőidők összegét**, a köztes időpontban megtett utat, egy-egy szakasz **sebességét**, valamint a **teljes túra átlagsebességét** (a visszaúttal és a pihenőkkel együtt). Emellett a **függvényérték-számítás** ($f(a)$) és a **találkozási grafikonok** is fontosak.`,
+    body: `A 8. osztályos központi felvételin az **idő–út grafikon** (gyakran a 4. vagy 10. feladatként) szinte minden évben megjelenik! Nem elég leolvasni a pontokat: ki kell számolnod a **pihenőidők összegét**, a köztes időpontban megtett utat, egy-egy szakasz **sebességét**, valamint a **teljes túra átlagsebességét** (a visszaúttal és a pihenőkkel együtt). Emellett a **függvényérték-számítás** ($f(a)$), az **értelmezési tartomány** és a **találkozási/előzési grafikonok** is fontosak.`,
     typicalTasks: [
-      'Adott $f(x)$ szabály esetén számold ki $f(-3)$-at, vagy oldd meg az $f(x) = 17$ egyenletet!',
+      'Adott $f(x)$ szabály esetén számold ki $f(-3)$-at, vizsgáld az értelmezési tartományt, vagy oldd meg az $f(x) = 17$ egyenletet!',
       'Töltsd ki az értéktáblázatot, és döntsd el egy adott pontról, hogy rajta van-e a grafikonon!',
       'Számold ki egy szakaszos idő–út grafikonról az összes megtett utat, a pihenés idejét, egy szakasz sebességét és a teljes átlagsebességet!',
     ],
@@ -40,7 +46,7 @@ export const grafikonokExamples: LessonBlock[] = [
     type: 'example',
     title: 'Szabálygép: előre és visszafelé számolás',
     difficulty: 1,
-    basedOn: 'Hozzárendelés és a szabálygép',
+    basedOn: 'Hozzárendelés, nyíldiagram és a szabálygép',
     problem: `Egy szabálygép a bedobott $x$ számot megszorozza $4$-gyel, majd kivon belőle $3$-at ($y = 4x - 3$).
 a) Milyen számot ad ki a gép, ha $x = 6$-ot dobunk be?
 b) Milyen számot dobtunk be ($x$), ha a gép $29$-et adott ki?`,
@@ -68,7 +74,7 @@ b) Milyen számot dobtunk be ($x$), ha a gép $29$-et adott ki?`,
     title: 'Értéktáblázat kitöltése és szabályfelismerés',
     difficulty: 1,
     levels: HATODIK,
-    basedOn: 'Értéktáblázat kitöltése és a szabály felismerése',
+    basedOn: 'Értéktáblázat kitöltése és a szabály felismerése (egylépéses és kétlépéses)',
     problem: `Az alábbi táblázat egy összefüggés néhány értékpárját mutatja.
 a) Írd le a szabályt szavakkal és képlettel!
 b) Határozd meg a két hiányzó értéket ($A$ és $B$)!`,
@@ -98,10 +104,71 @@ b) Határozd meg a két hiányzó értéket ($A$ és $B$)!`,
   },
   {
     type: 'example',
+    title: 'Pontgrafikon olvasása: füzetek darabszáma és ára',
+    difficulty: 1,
+    levels: HATODIK,
+    basedOn: 'Pontgrafikon és vonalgrafikon olvasása (melyik tengelyen mi van?)',
+    problem: `Az alábbi pontgrafikon egy papírboltban a megvásárolt füzetek darabszáma és a fizetendő összeg kapcsolatát mutatja.
+a) Mennyibe kerül $4$ darab füzet, és mennyibe kerül $1$ darab?
+b) Hány darab füzetet tudunk venni pontosan $1400\\text{ Ft}$-ból?
+c) Miért nem szabad összekötni a pontokat egyenes vonallal?`,
+    figure: (
+      <LineGraphFigure
+        title="Füzetek darabszáma és fizetendő ár"
+        xMin={0}
+        xMax={6}
+        xStep={1}
+        yMin={0}
+        yMax={1750}
+        yStep={350}
+        xLabel="Darabszám (db)"
+        yLabel="Ár (Ft)"
+        connectPoints={false}
+        series={[
+          {
+            label: 'Ár',
+            color: EMERALD,
+            points: [
+              { x: 1, y: 350 },
+              { x: 2, y: 700 },
+              { x: 3, y: 1050 },
+              { x: 4, y: 1400 },
+              { x: 5, y: 1750 },
+            ],
+          },
+        ]}
+      />
+    ),
+    steps: [
+      { text: `**a)** A vízszintes tengelyen a $4$-eshez tartozó pont magassága a függőleges tengelyen **$1400\\text{ Ft}$**. Egy darab füzet ára ($x = 1$): **$350\\text{ Ft}$**.` },
+      { text: `**b)** A függőleges tengelyen az $1400\\text{ Ft}$-tól vízszintesen jobbra haladva a $(4;\\ 1400)$ pontot találjuk, tehát pontosan **$4$ darab** füzetet tudunk venni.` },
+      { text: `**c)** Füzetből csak egész darabszámot ($1, 2, 3 \\dots$) lehet vásárolni, köztes mennyiségnek (pl. $2{,}4$ füzet) nincs értelme, ezért **pontgrafikont** használunk.` },
+    ],
+    answer: `a) $1400\\text{ Ft}$ és $350\\text{ Ft}$; b) $4\\text{ db}$; c) mert csak egész darabszámok léteznek.`,
+  },
+  {
+    type: 'example',
+    title: 'Víztartály töltése és ürülése: növekvő, állandó és csökkenő szakaszok',
+    difficulty: 1,
+    levels: HATODIK,
+    basedOn: 'Növekvő, csökkenő és állandó szakaszok értelmezése (hőmérséklet, víztartály)',
+    problem: `Egy víztartályban lévő víz mennyiségét $6$ órán át figyelték: $0$-kor $10\\text{ liter}$ volt benne, $2$ óra alatt egyenletesen $50\\text{ literre}$ telt meg, a következő $2$ órában nem változott, majd az utolsó $2$ órában egyenletesen $20\\text{ literre}$ apadt.
+a) Hány liter víz folyt be óránként a töltés ideje alatt?
+b) Mely időszakban volt a grafikon vízszintes?
+c) Melyik volt gyorsabb: a töltés vagy az ürülés?`,
+    steps: [
+      { text: `**a)** A töltés $0$-tól $2$ óráig tartott ($2$ óra), ezalatt $50 - 10 = 40\\text{ liter}$ víz folyt be. Óránként tehát $40 : 2 = 20\\text{ liter/óra}$.` },
+      { text: `**b)** A **$2$. és a $4$. óra között** nem változott a vízmennyiség ($50\\text{ liter}$ maradt), ekkor vízszintes a grafikon.` },
+      { text: `**c)** Az ürülés a $4$. és a $6$. óra között ($2$ óra) $50 - 20 = 30\\text{ liter}$ volt, vagyis $30 : 2 = 15\\text{ liter/óra}$. Mivel $20 > 15$, a **töltés volt gyorsabb** (a grafikonon meredekebb).` },
+    ],
+    answer: `a) $20\\text{ liter/óra}$; b) a $2$. és $4$. óra között; c) a töltés ($20\\text{ l/óra} > 15\\text{ l/óra}$).`,
+  },
+  {
+    type: 'example',
     title: 'Függvényértékek számítása és egyenlet az f(x)-szel',
     difficulty: 1,
     levels: NYOLCADIK,
-    basedOn: 'Függvényjelölés és helyettesítési érték',
+    basedOn: 'Függvényjelölés (f(x)), értelmezési tartomány és helyettesítési érték',
     problem: `Adott két hozzárendelés szabálya: $f(x) = 3x - 5$ és $g(x) = x^2 - 2$.
 a) Mennyi $f(4)$ és $g(-3)$ értéke?
 b) Melyik $x$-re teljesül, hogy $f(x) = 16$?`,
@@ -120,7 +187,7 @@ b) Melyik $x$-re teljesül, hogy $f(x) = 16$?`,
     title: 'Hőmérsékleti vonalgrafikon leolvasása',
     difficulty: 2,
     levels: HATODIK,
-    basedOn: 'Pontgrafikon és vonalgrafikon olvasása',
+    basedOn: 'Pontgrafikon és vonalgrafikon olvasása (melyik tengelyen mi van?)',
     problem: `Az alábbi grafikon egy februári nap hőmérsékletét mutatja reggel $6:00$-tól este $18:00$-ig.
 a) Hány fok volt reggel $8:00$-kor és délben ($12:00$-kor)?
 b) Hány órakor volt a hőmérséklet pontosan $0\\,^\\circ\\text{C}$?
@@ -167,10 +234,53 @@ c) Hány fokkal emelkedett a hőmérséklet reggel $6:00$-tól a legmelegebb id�
   },
   {
     type: 'example',
+    title: 'Visszakeresés szabályból és grafikonról (több megoldás is lehetséges!)',
+    difficulty: 2,
+    basedOn: 'Visszakeresés: melyik x-hez tartozik adott y?',
+    problem: `a) Egy szabálygép képlete $y = 5x + 7$. Melyik $x$ bemenethez tartozik az $y = 42$ kimenet?
+b) Egy labda magasságát az idő függvényében az alábbi grafikon mutatja. Mely másodpercekben volt a labda pontosan **$6\\text{ méter}$** magasan?`,
+    figure: (
+      <LineGraphFigure
+        title="Feldobott labda magassága"
+        xMin={0}
+        xMax={6}
+        xStep={1}
+        yMin={0}
+        yMax={10}
+        yStep={2}
+        xLabel="Idő (másodperc)"
+        yLabel="Magasság (m)"
+        guideLines={[{ x1: 0, y1: 6, x2: 6, y2: 6, color: ROSE }]}
+        series={[
+          {
+            label: 'Magasság',
+            color: INDIGO,
+            points: [
+              { x: 0, y: 0 },
+              { x: 1, y: 6 },
+              { x: 2, y: 9 },
+              { x: 3, y: 9 },
+              { x: 4, y: 6 },
+              { x: 5, y: 0 },
+            ],
+          },
+        ]}
+      />
+    ),
+    steps: [
+      { text: `**a) Visszaszámolás:** az utolsó lépés a $+7$ volt $\\implies 42 - 7 = 35$. Az első lépés a $\\cdot 5$ volt $\\implies 35 : 5 = 7$. *(Ellenőrzés: $5 \\cdot 7 + 7 = 42$ ✓.)*` },
+      { text: `**b) Visszakeresés grafikonról:** a függőleges tengelyen a $6\\text{ m}$-nél húzott vízszintes szaggatott vonal **két pontban** metszi a grafikont:
+- felfelé menet az **$1$. másodpercben**,
+- lefelé menet a **$4$. másodpercben**.` },
+    ],
+    answer: `a) $x = 7$; b) az $1$. és a $4$. másodpercben.`,
+  },
+  {
+    type: 'example',
     title: 'Szabály felismerése ugró x-értékű táblázatból és pont illeszkedése',
     difficulty: 2,
     levels: NYOLCADIK,
-    basedOn: 'Értéktáblázat kitöltése és a szabály felismerése',
+    basedOn: 'Értéktáblázat kitöltése és a szabály felismerése (egylépéses és kétlépéses)',
     problem: `Egy hozzárendelés néhány értékpárját az alábbi táblázat tartalmazza.
 a) Add meg a hozzárendelési szabályt $f(x) = \\dots$ alakban!
 b) Rajta van-e a $P(-4;\\ -11)$ pont ennek a hozzárendelésnek a grafikonján?`,
@@ -197,10 +307,29 @@ b) Rajta van-e a $P(-4;\\ -11)$ pont ennek a hozzárendelésnek a grafikonján?`
   },
   {
     type: 'example',
+    title: 'Értelmezési tartomány, osztás nullával és helyettesítési érték',
+    difficulty: 2,
+    levels: NYOLCADIK,
+    basedOn: 'Függvényjelölés (f(x)), értelmezési tartomány és helyettesítési érték',
+    problem: `Legyen $h(x) = \\frac{24}{x - 2}$.
+a) Melyik valós szám **nem** tartozik a $h$ függvény értelmezési tartományába? Indokold!
+b) Számítsd ki $h(6)$ és $h(-2)$ értékét!
+c) Melyik $x$-re lesz $h(x) = 4$?`,
+    steps: [
+      { text: `**a) Értelmezési tartomány:** tört nevezője soha nem lehet $0$! Így $x - 2 \\neq 0 \\implies x \\neq 2$. Tehát a **$2$** nem tartozik az értelmezési tartományba.` },
+      { text: `**b) Helyettesítési értékek:**
+- $h(6) = \\frac{24}{6 - 2} = \\frac{24}{4} = 6$,
+- $h(-2) = \\frac{24}{-2 - 2} = \\frac{24}{-4} = -6$.` },
+      { text: `**c) Visszakeresés egyenlettel:** $\\frac{24}{x - 2} = 4 \\implies x - 2 = \\frac{24}{4} = 6 \\implies x = 8$. *(Ellenőrzés: $h(8) = \\frac{24}{8 - 2} = \\frac{24}{6} = 4$ ✓.)*` },
+    ],
+    answer: `a) $x = 2$ (mert ekkor a nevező $0$); b) $h(6) = 6$, $h(-2) = -6$; c) $x = 8$.`,
+  },
+  {
+    type: 'example',
     title: 'Szakaszos idő–út grafikon: megállás és szakaszonkénti sebesség',
     difficulty: 2,
     levels: NYOLCADIK,
-    basedOn: 'Szakaszos idő–út grafikon, sebesség és találkozás',
+    basedOn: 'Szakaszos idő–út grafikon: sebesség, megállás, visszafordulás',
     problem: `Dávid $9:00$-kor elindult otthonról biciklivel a nagymamájához, és délután hazatért. A grafikon az otthonától mért távolságát mutatja.
 a) Hány percig volt Dávid a nagymamájánál? *(ahol a legtávolabb pihent)*
 b) Mekkora volt Dávid sebessége $10:00$ és $11:00$ között?
@@ -249,7 +378,7 @@ c) Milyen messze volt otthonától $12:30$-kor?`,
     title: 'Szabály keresése páros értékekből és egyenletes növekedésből (6. osztály)',
     difficulty: 3,
     levels: HATODIK,
-    basedOn: 'Értéktáblázat kitöltése és a szabály felismerése',
+    basedOn: 'Értéktáblázat kitöltése és a szabály felismerése (egylépéses és kétlépéses)',
     problem: `Egy számolós játékban az $x$ bemenethez az alábbi táblázat szerint tartozik az $y$ kimenet:
 
 | $x$ | $2$ | $4$ | $6$ | $10$ |
@@ -270,10 +399,65 @@ b) Melyik $x$ bemenethez tartozik az $y = 53$ kimenet?`,
   },
   {
     type: 'example',
-    title: 'Két utazó találkozása és megelőzése az idő–út grafikonon (8. osztály)',
+    title: 'Grafikon-történet összepárosítása: melyik görbe írja le a sétát?',
+    difficulty: 3,
+    basedOn: 'Grafikon-történet összepárosítás és tipikus olvasási csapdák',
+    problem: `Olvasd el az alábbi történetet, és válaszd ki a három grafikon közül azt az **egyet**, amelyik pontosan illik hozzá! Indokold, miért hibás a másik kettő!
+
+*„Anna elindult otthonról a boltba, félúton megállt egy padon beszélgetni a barátnőjével, majd elindult tovább a bolt felé, és miután odaért, rögtön hazasietett.”*`,
+    figure: (
+      <StoryMatchGraphsFigure
+        title="Melyik grafikon írja le Anna útját?"
+        xLabel="Idő"
+        yLabel="Távolság"
+        panels={[
+          {
+            label: 'A) grafikon',
+            color: PURPLE,
+            points: [
+              [0, 0],
+              [3, 5],
+              [5, 5],
+              [7, 9],
+              [10, 0],
+            ],
+          },
+          {
+            label: 'B) grafikon',
+            color: EMERALD,
+            points: [
+              [0, 0],
+              [5, 9],
+              [7, 9],
+              [10, 0],
+            ],
+          },
+          {
+            label: 'C) grafikon',
+            color: INDIGO,
+            points: [
+              [0, 0],
+              [3, 5],
+              [5, 5],
+              [10, 9],
+            ],
+          },
+        ]}
+      />
+    ),
+    steps: [
+      { text: `**1. Félúton megállt:** a távolodás közben (mielőtt elérné a csúcsot) lennie kell egy **vízszintes szakasznak**! A **B) grafikon** csak a legvégén (a boltnál) tart szünetet, félúton nem — ezért B) kiesik.` },
+      { text: `**2. Hazasietett:** a végén a távolságnak vissza kell térnie **$0$-ra** (lefelé tartó szakasz)! A **C) grafikon** a boltnál végződik, nem jön vissza $0$-ra — ezért C) kiesik.` },
+      { text: `**3. Ellenőrzés az A) grafikonon:** $0$-ról indul, félúton vízszintes pihenő, majd tovább emelkedik a boltig, végül meredeken visszatér $0$-ra (hazasietett). Tehát az **A) grafikon** a helyes!` },
+    ],
+    answer: `Az **A) grafikon** illik a történethez (B-nél a megállás rossz helyen van, C-nél nem tér haza).`,
+  },
+  {
+    type: 'example',
+    title: 'Két utazó találkozása az idő–út grafikonon (8. osztály)',
     difficulty: 3,
     levels: NYOLCADIK,
-    basedOn: 'Szakaszos idő–út grafikon, sebesség és találkozás',
+    basedOn: 'Két grafikon egy rendszerben: találkozás és előzés',
     problem: `Panna és Gergő két $36\\text{ km}$-re lévő városból ($A$-ból és $B$-ből) indul el egymással szemben ugyanazon az úton. A grafikon az $A$ várostól mért távolságukat mutatja reggel $8:00$-tól.
 a) Ki indult később, és mennyivel?
 b) Hány órakor és az $A$ várostól hány km-re találkoztak?
@@ -319,6 +503,57 @@ c) Mekkora volt Gergő sebessége, és hány órára ért az $A$ városba?`,
     ],
     answer: `a) Gergő, $1$ órával később; b) $10:00$-kor, az $A$ várostól $18\\text{ km}$-re; c) $18\\text{ km/h}$, $11:00$-kor.`,
   },
+  {
+    type: 'example',
+    title: 'Utolérés és előzés pihenővel az idő–út grafikonon (8. osztály)',
+    difficulty: 3,
+    levels: NYOLCADIK,
+    basedOn: 'Két grafikon egy rendszerben: találkozás és előzés',
+    problem: `Marci és Levi ugyanabból a városból indul el kerékpárral egy $40\\text{ km}$-es túrára. Marci $8:00$-kor indul, $10:00$-kor $20\\text{ km}$-nél tart, majd $1$ órát pihen, végül $13:00$-ra ér célba. Levi $9:00$-kor indul, és végig egyenletes $10\\text{ km/h}$ sebességgel teker megállás nélkül.
+a) Mikor és hány kilométernél éri utol Levi a pihenő Marcit?
+b) Hány kilométerre vannak egymástól $10:00$-kor, illetve $12:00$-kor?`,
+    figure: (
+      <LineGraphFigure
+        title="Marci és Levi kerékpártúrája"
+        xMin={8}
+        xMax={13}
+        xStep={1}
+        yMin={0}
+        yMax={40}
+        yStep={10}
+        xTickLabels={{ 8: '8:00', 9: '9:00', 10: '10:00', 11: '11:00', 12: '12:00', 13: '13:00' }}
+        xLabel="Idő (óra)"
+        yLabel="Távolság a rajttól (km)"
+        series={[
+          {
+            label: 'Marci',
+            color: PURPLE,
+            points: [
+              { x: 8, y: 0 },
+              { x: 10, y: 20 },
+              { x: 11, y: 20 },
+              { x: 13, y: 40 },
+            ],
+          },
+          {
+            label: 'Levi',
+            color: EMERALD,
+            points: [
+              { x: 9, y: 0 },
+              { x: 13, y: 40 },
+            ],
+          },
+        ]}
+      />
+    ),
+    steps: [
+      { text: `**a) Utolérés:** Levi $9:00$-kor indul $10\\text{ km/h}$-val, így $10:00$-kor $10\\text{ km}$-nél, **$11:00$-kor** pedig pontosan **$20\\text{ km}$-nél** jár — éppen ott, ahol Marci befejezi a pihenőjét! Tehát **$11:00$-kor, $20\\text{ km}$-nél** éri utol.` },
+      { text: `**b) Köztük lévő távolság:**
+- $10:00$-kor Marci $20\\text{ km}$-nél, Levi $10\\text{ km}$-nél jár $\\implies 20 - 10 = 10\\text{ km}$ a távolságuk.
+- $11:00$-tól mindketten $10\\text{ km/h}$-val haladnak ($2$ óra alatt $20\\text{ km}$-t), ezért a két vonal **egybeesik**: $12:00$-kor mindketten $30\\text{ km}$-nél vannak, a távolságuk **$0\\text{ km}$** (együtt tekernek célba!).` },
+    ],
+    answer: `a) $11:00$-kor, $20\\text{ km}$-nél; b) $10:00$-kor $10\\text{ km}$, $12:00$-kor $0\\text{ km}$.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
@@ -331,11 +566,27 @@ c) Mekkora volt Gergő sebessége, és hány órára ért az $A$ városba?`,
   },
   {
     type: 'mistake',
+    title: 'Pontgrafikon pontjainak összekötése értelmetlen köztes értékeknél',
+    levels: HATODIK,
+    wrong: `„A grafikonon $1, 2, 3$ füzet ára szerepel, kössük össze egyenessel, így leolvasható $2{,}5$ füzet ára is!”`,
+    why: `Nem minden grafikon folytonos! Ha a vízszintes tengelyen egész darabszámok (füzetek, diákok, jegyek) szerepelnek, a fél vagy tized darabszámnak nincs értelme.`,
+    right: `Darabszámoknál **pontgrafikont** rajzolunk (csak pontok, vonal nélkül); folytonos időbeli változásoknál (hőmérséklet, vízszint, út) **vonalgrafikont**.`,
+  },
+  {
+    type: 'mistake',
     levels: NYOLCADIK,
     title: 'A hazaút végén 0 km-t mond teljes megtett útnak',
     wrong: `„A túrázó $14:00$-kor ismét a $0\\text{ km}$-nél van a grafikonon, tehát összesen $0\\text{ km}$-t ment, vagy csak $42\\text{ km}$-t.”`,
     why: `A függőleges tengely az **otthontól mért távolságot** mutatja, nem a kilométeróra állását! Ha elment $42\\text{ km}$-re és hazajött, kétszer tette meg a távot.`,
     right: `Összes megtett út $=$ odaút $+$ visszaút $= 42 + 42 = 84\\text{ km}$.`,
+  },
+  {
+    type: 'mistake',
+    levels: NYOLCADIK,
+    title: 'A lefelé tartó szakaszt lejtőnek, a meredekebb szakaszt hosszabb útnak hiszi',
+    wrong: `„A grafikon $12:00$-tól lefelé megy, tehát a biciklis lejtőn gurul lefelé.”`,
+    why: `Az idő–távolság grafikon **nem domborzati térkép**! A függőleges tengely a kiindulóponttól mért távolság, nem a tengerszint feletti magasság. A meredekség pedig a **sebességet** jelenti, nem az út hosszát.`,
+    right: `A lefelé tartó szakasz **visszafordulást (közeledést a kiindulóponthoz)** jelent; a meredekebb szakasz pedig **nagyobb sebességet**.`,
   },
   {
     type: 'tip',
@@ -460,12 +711,12 @@ $$v_{\\text{átlag}} = \\frac{84\\text{ km}}{6\\text{ óra}} = 14\\text{ km/h}$$
     type: 'link',
     levels: HATODIK,
     target: 'theory',
-    body: `Ha szeretnéd átismételni a szabálygép visszafelé számolását vagy a grafikonok irányait, térj vissza a Tananyag fülre!`,
+    body: `Ha szeretnéd átismételni a szabálygép visszafelé számolását, a pont- és vonalgrafikonokat vagy a történet-párosítást, térj vissza a Tananyag fülre!`,
   },
   {
     type: 'link',
     levels: NYOLCADIK,
     target: 'theory',
-    body: `Ha szeretnéd átismételni az $f(x)$ jelölést vagy a szakaszos idő–út grafikon szabályait, térj vissza a Tananyag fülre!`,
+    body: `Ha szeretnéd átismételni az $f(x)$ jelölést, az értelmezési tartományt, a visszakeresést vagy a szakaszos idő–út grafikon szabályait, térj vissza a Tananyag fülre!`,
   },
 ];

@@ -2,7 +2,11 @@ import type { ExamType, LessonBlock } from '../../../types';
 import {
   AxialReflectionPrincipleFigure,
   AxisAngleCalculationFigure,
+  AxisFinderPerpBisectorFigure,
+  DoubleReflectionFigure,
+  EverydaySymmetryFigure,
   GridReflectionFigure,
+  PolygonSymmetryAxesFigure,
   SymmetricLettersFigure,
 } from './figures';
 
@@ -116,6 +120,51 @@ $$A'B' = AB = \\mathbf{5\\text{ cm}}, \\qquad \\beta' = \\beta = \\mathbf{78^\\c
     ],
     answer: `a) $A'B' = 5\\text{ cm}$ és $\\beta' = 78^\\circ$; b) az **óramutató járásával megegyező** (ellentétes körüljárás).`,
   },
+  {
+    type: 'example',
+    title: 'Tükörtengely megtalálása két pontból',
+    difficulty: 1,
+    basedOn: 'A tükörtengely megtalálása: a szakaszfelező merőleges',
+    levels: HATODIK,
+    problem: `A $P$ pontot tükröztük egy ismeretlen $t$ tengelyre, így kaptuk a $P'$ pontot. A $PP'$ szakasz hossza $9\\text{ cm}$, és tudjuk, hogy egy $X$ pont rajta van a $t$ tükörtengelyen, $P$-től $6{,}5\\text{ cm}$ távolságra.
+a) Hogyan nevezzük a $t$ egyenest a $PP'$ szakaszhoz viszonyítva, és milyen messze van $P$ a $t$ tengelytől?
+b) Milyen messze van az $X$ pont a $P'$ ponttól?`,
+    figure: <AxisFinderPerpBisectorFigure maxWidth={410} />,
+    steps: [
+      {
+        text: `**a)** A $t$ tükörtengely pontosan a $PP'$ szakasz **felezőmerőlegese** ($PP' \\perp t$ és $PT = TP'$). Ezért a $P$ pont távolsága a $t$ tengelytől a teljes $PP'$ szakasz fele:
+$$PT = \\frac{9\\text{ cm}}{2} = \\mathbf{4{,}5\\text{ cm}}.$$`,
+      },
+      {
+        text: `**b)** A szakaszfelező merőleges minden pontja egyenlő távolságra van a szakasz két végpontjától ($P$-től és $P'$-től). Mivel $X \\in t$, ezért:
+$$XP' = XP = \\mathbf{6{,}5\\text{ cm}}.$$`,
+      },
+    ],
+    answer: `a) A $PP'$ szakasz **felezőmerőlegese**, a $P$ pont távolsága **$4{,}5\\text{ cm}$**; b) $XP' = \\mathbf{6{,}5\\text{ cm}}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Szabályos sokszögek és a kör szimmetriatengelyei',
+    difficulty: 1,
+    basedOn: 'Szabályos sokszögek és a kör szimmetriatengelyei',
+    levels: NYOLCADIK,
+    problem: `Hasonlítsd össze egy szabályos ötszög, egy szabályos tízszög és egy kör szimmetriatengelyeit!
+a) Hány szimmetriatengelye van a szabályos ötszögnek és hány a szabályos tízszögnek?
+b) A szabályos tízszög szimmetriatengelyei közül hány halad át két szemközti csúcson, és hány felez meg két szemközti oldalt?`,
+    figure: <PolygonSymmetryAxesFigure shape="regular-pentagon" title="Szabályos ötszög: 5 szimmetriatengely" maxWidth={290} />,
+    steps: [
+      {
+        text: `**a)** Minden szabályos $n$-szögnek pontosan $n$ szimmetriatengelye van, ezért:
+- a szabályos ötszögnek **$5$**,
+- a szabályos tízszögnek **$10$** szimmetriatengelye van (a körnek pedig **végtelen sok**).`,
+      },
+      {
+        text: `**b)** Páros oldalú szabályos $n$-szög esetén a tengelyek fele csúcsokon, másik fele szemközti oldalak felezőpontjain halad át:
+$$\\frac{10}{2} = \\mathbf{5}\\text{ átlós tengely (csúcs–csúcs)}, \\qquad \\frac{10}{2} = \\mathbf{5}\\text{ oldalfelező tengely}.$$`,
+      },
+    ],
+    answer: `a) Ötszög: **$5$**, tízszög: **$10$** (kör: végtelen sok); b) **$5$** csúcson átmenő és **$5$** oldalfelező tengely.`,
+  },
 
   // ── 2. Közepes feladatok (difficulty: 2) ──────────────────────────────────
   { type: 'section', title: 'Közepes feladatok' },
@@ -223,6 +272,52 @@ $$\\alpha = 180^\\circ - 90^\\circ - 28^\\circ = \\mathbf{62^\\circ}.$$
     ],
     answer: `a) $\\angle ACB = \\mathbf{56^\\circ}$; b) $\\alpha = \\mathbf{62^\\circ}$.`,
   },
+  {
+    type: 'example',
+    title: 'Számjegyek és szavak tengelyes szimmetriája',
+    difficulty: 2,
+    basedOn: 'Szimmetrikus alakzatok, betűk és szimmetriatengelyek',
+    levels: NEGYEDIK,
+    problem: `Nézd meg a szabályos nyomtatott számjegyeket: **0, 1, 3, 5, 8**, valamint a nagybetűvel írt szavakat: **AHA, BED, PAP**!
+a) Melyik számjegynek van pontosan **$2$** szimmetriatengelye?
+b) Melyik szó szimmetrikus **vízszintes** tükörtengelyre, és melyik **függőleges** tükörtengelyre?`,
+    figure: <EverydaySymmetryFigure maxWidth={410} />,
+    steps: [
+      {
+        text: `**a)** A számjegyek közül:
+- A **0** és a **8** függőlegesen is és vízszintesen is félbehajtható ($2$ szimmetriatengely).
+- A **3**-nak csak $1$ vízszintes szimmetriatengelye van; az **1**-nek és az **5**-nek nincs.`,
+      },
+      {
+        text: `**b)** Vizsgáljuk meg a szavakat:
+- A **BED** minden betűje (B, E, D) vízszintes tengelyre szimmetrikus, ezért a teljes **BED** szó **vízszintes** tengelyre szimmetrikus!
+- Az **AHA** középső betűje (H) és a szélső azonos betűi (A–A) is függőlegesen szimmetrikusak, így az **AHA** szó **függőleges** tengelyre szimmetrikus!
+- A **PAP** nem szimmetrikus, mert a P betű tükörképe fordított P.`,
+      },
+    ],
+    answer: `a) A **0** és a **8** számjegynek; b) vízszintesre a **BED**, függőlegesre az **AHA** szimmetrikus.`,
+  },
+  {
+    type: 'example',
+    title: 'Szakasz tükrözése tengelyre: metszéspont és fixpont',
+    difficulty: 2,
+    basedOn: 'Pont, szakasz és alakzat szerkesztése tengelyre',
+    levels: NYOLCADIK,
+    problem: `Az $AB$ szakasz hossza $10\\text{ cm}$, és a $t$ tükörtengely a szakaszt egy $M$ pontban metszi úgy, hogy $AM = 3{,}5\\text{ cm}$. Tükrözzük az $AB$ szakaszt a $t$ tengelyre, így kapjuk az $A'B'$ szakaszt!
+a) Melyik pont marad helyben a tükrözés során, és mekkora az $MB'$ szakasz hossza?
+b) Ha az $AB$ szakasz $32^\\circ$-os szöget zár be a $t$ tengellyel, mekkora hegyesszöget zár be egymással az $AB$ és az $A'B'$ egyenes?`,
+    steps: [
+      {
+        text: `**a)** Mivel az $M$ pont rajta van a $t$ tükörtengelyen, $M$ **fixpont** ($M' = M$). Az eredeti szakaszon $MB = AB - AM = 10 - 3{,}5 = 6{,}5\\text{ cm}$. A távolságtartás miatt:
+$$MB' = M'B' = MB = \\mathbf{6{,}5\\text{ cm}}.$$`,
+      },
+      {
+        text: `**b)** A szögtartás miatt a tükörkép $A'B'$ egyenes is pontosan $32^\\circ$-os szöget zár be a $t$ tengellyel annak túloldalán (a $t$ tengely a szögfelezőjük). Ezért az $AB$ és $A'B'$ egyenesek által bezárt hegyesszög:
+$$2 \\cdot 32^\\circ = \\mathbf{64^\\circ}.$$`,
+      },
+    ],
+    answer: `a) Az **$M$ pont** marad helyben, $MB' = \\mathbf{6{,}5\\text{ cm}}$; b) **$64^\\circ$**.`,
+  },
 
   // ── 3. Haladó feladatok (difficulty: 3) ───────────────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
@@ -299,6 +394,29 @@ $$\\angle ABM = 180^\\circ - 90^\\circ - 35^\\circ = \\mathbf{55^\\circ}.$$`,
     ],
     answer: `a) $\\angle ABC = \\angle ADC = \\mathbf{122^\\circ}$; b) az $ABM$ háromszög szögei **$35^\\circ$, $55^\\circ$ és $90^\\circ$**.`,
   },
+  {
+    type: 'example',
+    title: 'Két párhuzamos és két metsző tükörtengely hatása',
+    difficulty: 3,
+    basedOn: 'Két egymás utáni tengelyes tükrözés',
+    levels: NYOLCADIK,
+    problem: `Egy $F$ alakzatot két egymás utáni tengelyes tükrözéssel viszünk át az $F_2$ alakzatba.
+a) Az első esetben a $t_1$ és $t_2$ tengelyek párhuzamosak, és távolságuk $4{,}5\\text{ cm}$. Milyen egyetlen transzformációval egyenértékű a két tükrözés, és mekkora a távolsága?
+b) A második esetben a $t_1$ és $t_2$ tengelyek az $O$ pontban $35^\\circ$-os szögben metszik egymást. Milyen egyetlen transzformációt kapunk, és mi történik az $F$ alakzat körüljárási irányával?`,
+    figure: <DoubleReflectionFigure mode="intersecting" maxWidth={420} />,
+    steps: [
+      {
+        text: `**a)** Két párhuzamos tengelyre ($t_1 \\parallel t_2$) végzett egymás utáni tükrözés a tengelyekre merőleges irányú **eltolás**, amelynek nagysága a tengelyek távolságának kétszerese:
+$$2 \\cdot 4{,}5\\text{ cm} = \\mathbf{9\\text{ cm}}.$$`,
+      },
+      {
+        text: `**b)** Két $\\varphi = 35^\\circ$-os szögben metsző tengelyre végzett egymás utáni tükrözés az $O$ metszéspont körüli **$2\\varphi$ szögű elforgatás**:
+$$2 \\cdot 35^\\circ = \\mathbf{70^\\circ}.$$
+Mivel a körüljárási irány mindkét tükrözésnél megfordul, kétszeres megfordulás után **helyreáll** (megegyezik az eredeti $F$ alakzat körüljárásával).`,
+      },
+    ],
+    answer: `a) **$9\\text{ cm}$-es eltolás** a tengelyekre merőlegesen; b) $O$ körüli **$70^\\circ$-os elforgatás**, **változatlan** körüljárással.`,
+  },
 
   // ── Tipikus hibák ─────────────────────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
@@ -317,6 +435,22 @@ $$\\angle ABM = 180^\\circ - 90^\\circ - 35^\\circ = \\mathbf{55^\\circ}.$$`,
     wrong: `„A deltoidnak $2$ szimmetriatengelye van, mindkét átlója.”`,
     why: `Általános deltoid esetén csak a két egyforma oldal találkozását összekötő **egyik** átló szimmetriatengely; a másik átló két oldalán lévő két-két oldal hossza eltér!`,
     right: `Az általános deltoidnak pontosan **$1$** szimmetriatengelye van; csak akkor van $2$ tengelye, ha mind a négy oldala egyenlő (azaz **rombusz**).`,
+  },
+  {
+    type: 'mistake',
+    title: 'Összekeveri a pont tengelytől való távolságát a két pont távolságával',
+    levels: HATODIK,
+    wrong: `„Ha a $P$ pont $5\\text{ cm}$-re van a $t$ tükörtengelytől, akkor a $P'$ tükörképe $5\\text{ cm}$-re van $P$-től.”`,
+    why: `A $5\\text{ cm}$ csak a **tengelyig** mért távolság ($PT = 5\\text{ cm}$), de a $P'$ pont a tengely túloldalán még ugyanannyira van ($TP' = 5\\text{ cm}$)!`,
+    right: `A pont és a tükörképe közötti távolság mindig a tengelytől mért távolság **kétszerese**: $PP' = 2 \\cdot 5 = \\mathbf{10\\text{ cm}}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Két metsző tengely szögét nem szorozza meg kettővel',
+    levels: NYOLCADIK,
+    wrong: `„Ha $t_1$ és $t_2$ $45^\\circ$-os szöget zárnak be, a két tükrözés együtt $45^\\circ$-os elforgatás.”`,
+    why: `Az első tükrözés megkétszerezi a pont és $t_1$ közötti szöget, a második pedig a $t_2$-hez viszonyított szöget — a kettő összege mindig a tengelyek bezárt szögének **kétszerese**!`,
+    right: `Két $\\varphi$ szögű metsző tengelyre tükrözés mindig **$2\\varphi$** szögű elforgatás (tehát $45^\\circ$ esetén $2 \\cdot 45^\\circ = \\mathbf{90^\\circ}$-os elforgatás).`,
   },
   {
     type: 'tip',

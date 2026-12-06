@@ -1,10 +1,14 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
+  ChordRadiusIsoscelesFigure,
   CirclePartsFigure,
   CircleRegionsFigure,
   CircleTangentFigure,
+  LineCirclePositionsFigure,
   ThalesTheoremFigure,
+  TwoCirclesCentralisFigure,
   TwoCirclesRelationFigure,
+  TwoTangentsDeltoidFigure,
 } from './figures';
 
 // Szintek (a 7.5 altéma a 6. és a 8. osztályos felvételin szerepel)
@@ -123,11 +127,113 @@ Két körvonalon lévő pont egymástól mért távolsága **legfeljebb az átm�
     body: `Ha két pontról tudod, hogy az $O$ középpontú, $r$ sugarú körön fekszenek ($A$ és $B$), akkor automatikusan igaz, hogy $OA = OB = r$. Ezt akkor is felhasználhatod, ha a rajzon nincs külön odaírva, hogy a két szakasz egyforma hosszú!`,
   },
 
-  // ── 3. (6. osztály) Körök egymáshoz viszonyított helyzete ───
+  // ── 3. Körcikk és körszelet, középponti szög ────────────────
   {
     type: 'section',
-    levels: HATODIK,
-    title: 'Körök egymáshoz viszonyított helyzete és összehasonlítása',
+    title: 'Körcikk és körszelet, középponti szög',
+  },
+  {
+    type: 'definition',
+    term: 'Körcikk, körszelet és középponti szög',
+    body: `- **Körcikk:** a körlap azon része, amelyet **két sugár** és az általuk közrefogott **körív** határol (olyan, mint egy pizzaszelet vagy tortaszelet).
+- **Körszelet:** a körlap azon része, amelyet **egy húr** és a hozzátartozó **körív** határol.
+- **Középponti szög:** két, az $O$ középpontból induló sugár által bezárt szög ($\\alpha$). A teljes kör középponti szöge **$360^\\circ$**, a félköré **$180^\\circ$**, a negyedköré **$90^\\circ$**.`,
+  },
+  {
+    type: 'figure',
+    figure: <CircleRegionsFigure mode="sector-segment" />,
+    caption: 'A körcikket két sugár és egy körív, a körszeletet egy húr és egy körív határolja.',
+  },
+  {
+    type: 'rule',
+    title: 'Középponti szög és a kör részei',
+    body: `A középponti szög pontosan megmutatja, hogy a körcikk a teljes körlap mekkora részét foglalja el:
+- $180^\\circ$-os középponti szög $\\implies$ **félkör** (a körcikk és a körszelet itt egybeesik, mert a húr maga az átmérő!).
+- $90^\\circ$-os középponti szög $\\implies$ **negyedkör** (a kör $\\frac{1}{4}$ része).
+- $60^\\circ$-os középponti szög $\\implies$ a kör $\\frac{60}{360} = \\frac{1}{6}$ része (az $OAB$ háromszög ilyenkor **szabályos** háromszög, tehát a húr hossza éppen egyenlő a sugárral: $AB = r$!).`,
+  },
+
+  // ── 4. (8. osztály) Egyenes és kör kölcsönös helyzete ────────
+  {
+    type: 'section',
+    levels: NYOLCADIK,
+    title: 'Egyenes és kör kölcsönös helyzete: külső, érintő, szelő',
+  },
+  {
+    type: 'definition',
+    levels: NYOLCADIK,
+    term: 'Külső egyenes, érintő és szelő',
+    body: `Egy egyenesnek ($e$) és egy $O$ középpontú, $r$ sugarú körnek $0$, $1$ vagy $2$ közös pontja lehet. A helyzetet egyértelműen eldönti az $O$ középpontnak az $e$ egyenestől mért merőleges távolsága ($d$):
+
+| Közös pontok száma | Elnevezés | Távolság ($d$) és sugár ($r$) viszonya |
+|---|---|---|
+| **$0$** | **Külső egyenes** (nem metszi a kört) | $d > r$ |
+| **$1$** | **Érintő** (egyetlen közös pontja a $T$ érintési pont) | $d = r$ |
+| **$2$** | **Szelő** (a körön belüli szakasza egy húr) | $d < r$ |`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <LineCirclePositionsFigure />,
+    caption: 'Az egyenes és a kör kölcsönös helyzete a középponttól mért d távolság és az r sugár összehasonlításával.',
+  },
+
+  // ── 5. (8. osztály) Az érintő merőlegessége és érintőszakaszok ──
+  {
+    type: 'section',
+    levels: NYOLCADIK,
+    title: 'Az érintő merőlegessége a sugárra és az érintőszakaszok egyenlősége',
+  },
+  {
+    type: 'rule',
+    levels: NYOLCADIK,
+    title: 'Az érintő és az érintési sugár merőlegessége',
+    body: `A kör bármely $T$ pontjába húzott $e$ **érintő mindig merőleges** az érintési pontba húzott $OT$ sugárra:
+
+$$
+OT \\perp e \\qquad \\text{vagyis} \\qquad OTe\\sphericalangle = 90^\\circ
+$$
+
+Ha egy külső $P$ pontból érintőt húzunk a körhöz a $T$ érintési pontban, akkor az $OTP$ háromszög **derékszögű**, és a derékszög mindig a **$T$ érintési pontnál** van!`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <CircleTangentFigure mode="tangent" givenAngle="54°" unknownLabel="?" />,
+    caption: 'Mivel OT ⊥ e, az OTP háromszög T csúcsánál derékszög van, így a P-nél lévő szög 90° − 54° = 36°.',
+  },
+  {
+    type: 'rule',
+    levels: NYOLCADIK,
+    title: 'Külső pontból húzott két érintőszakasz egyenlősége',
+    body: `Ha egy körön kívüli $P$ pontból **mindkét érintőt** meghúzzuk a körhöz ($A$ és $B$ érintési pontokkal):
+1. **Az érintőszakaszok egyenlő hosszúak:** $PA = PB$.
+2. **Az $OAPB$ négyszög szimmetrikus deltoid**, amelyben $OAP\\sphericalangle = OBP\\sphericalangle = 90^\\circ$.
+3. Mivel a négyszög belső szögeinek összege $360^\\circ$, a középponti szög és a két érintő szöge mindig kiegészíti egymást $180^\\circ$-ra:
+   $$
+   AOB\\sphericalangle + APB\\sphericalangle = 180^\\circ.
+   $$
+4. Az $OP$ szakasz felezi az $AOB\\sphericalangle$ és az $APB\\sphericalangle$ szögeket is.`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <TwoTangentsDeltoidFigure />,
+    caption: 'Külső P pontból húzott két érintőszakasz egyenlő (PA = PB), és az OAPB deltoidban AOB∠ + APB∠ = 180°.',
+  },
+  {
+    type: 'mistake',
+    levels: NYOLCADIK,
+    title: 'Rossz csúcsba teszi a derékszöget az érintős háromszögben',
+    wrong: `„Az $OTP$ háromszögben az $O$ középpontnál vagy a $P$ külső pontnál van a derékszög.”`,
+    why: `A sugár az érintőre merőleges, és a két szakasz a **$T$ érintési pontban** találkozik! A $P$ külső pontnál az érintő és az $OP$ szakasz hegyesszöget zár be, a középpontnál pedig szintén hegyesszög van.`,
+    right: `A derékszög mindig a körvonalon lévő **$T$ érintési pontnál** van: $OTP\\sphericalangle = 90^\\circ$.`,
+  },
+
+  // ── 6. Két kör kölcsönös helyzete (6. és 8. osztály) ────────
+  {
+    type: 'section',
+    title: 'Két kör kölcsönös helyzete',
   },
   {
     type: 'text',
@@ -149,62 +255,36 @@ Két körvonalon lévő pont egymástól mért távolsága **legfeljebb az átm�
 - **Közös középpontú (koncentrikus) körök:** a középpontjuk megegyezik ($O$), a sugaraik különbözőek ($r_1 < r_2$). A két körvonal közötti távolság minden irányban pontosan $r_2 - r_1$.
 - **Sorba rendezett körök:** ha több egyforma vagy különböző kör egymás mellé van helyezve egy egyenes mentén átfedés nélkül, akkor a teljes szélességük az **átmérőik** összege ($d_1 + d_2 + \\dots$).`,
   },
-
-  // ── 3. (8. osztály) Körcikk, körszelet, szelő, érintő ───────
-  {
-    type: 'section',
-    levels: NYOLCADIK,
-    title: 'Körcikk, körszelet, szelő és az érintő merőlegessége',
-  },
-  {
-    type: 'definition',
-    levels: NYOLCADIK,
-    term: 'Körcikk és körszelet',
-    body: `- **Körcikk:** a körlap azon része, amelyet **két sugár** és az általuk közrefogott **körív** határol (olyan, mint egy pizzaszelet).
-- **Körszelet:** a körlap azon része, amelyet **egy húr** és a hozzátartozó **körív** határol.`,
-  },
-  {
-    type: 'figure',
-    levels: NYOLCADIK,
-    figure: <CircleRegionsFigure mode="sector-segment" />,
-    caption: 'A körcikket két sugár és egy ív, a körszeletet egy húr és egy ív határolja.',
-  },
-  {
-    type: 'definition',
-    levels: NYOLCADIK,
-    term: 'Egyenes és kör közös pontjai: szelő és érintő',
-    body: `Egy egyenesnek és egy körnek $0$, $1$ vagy $2$ közös pontja lehet:
-- **Szelő:** az az egyenes, amely **két pontban** metszi a kört (a körön belüli szakasza egy húr).
-- **Érintő:** az az egyenes, amelynek **pontosan egy közös pontja** van a körrel. Ezt az egyetlen közös pontot **érintési pontnak** ($T$) nevezzük.`,
-  },
   {
     type: 'rule',
     levels: NYOLCADIK,
-    title: 'Az érintő és az érintési sugár merőlegessége',
-    body: `A kör bármely $T$ pontjába húzott $e$ **érintő mindig merőleges** az érintési pontba húzott $OT$ sugárra:
+    title: 'Két kör helyzete a centrális és a sugarak alapján',
+    body: `Két kör középpontjainak távolságát ($d = O_1O_2$) **centrális távolságnak** nevezzük. A sugarak ($r_1, r_2$) összegével és különbségével összehasonlítva pontosan meghatározhatjuk a közös pontjaik számát:
 
-$$
-OT \\perp e \\qquad \\text{vagyis} \\qquad OTe\\sphericalangle = 90^\\circ
-$$
-
-Ha egy külső $P$ pontból érintőt húzunk a körhöz a $T$ érintési pontban, akkor az $OTP$ háromszög **derékszögű**, és a derékszög mindig a **$T$ érintési pontnál** van!`,
+| Két kör helyzete | Közös pontok | Feltétel ($d = O_1O_2$) |
+|---|---|---|
+| **Egymáson kívül különálló** | $0$ | $d > r_1 + r_2$ |
+| **Kívülről érintkező** | $1$ | $d = r_1 + r_2$ |
+| **Metsző** | $2$ | $\\lvert r_1 - r_2 \\rvert < d < r_1 + r_2$ |
+| **Belülről érintkező** | $1$ | $d = \\lvert r_1 - r_2 \\rvert$ ($r_1 \\neq r_2$) |
+| **Egymáson belül (különálló)** | $0$ | $d < \\lvert r_1 - r_2 \\rvert$ (ha $d = 0$: **koncentrikus**) |`,
   },
   {
     type: 'figure',
     levels: NYOLCADIK,
-    figure: <CircleTangentFigure mode="tangent" givenAngle="54°" unknownLabel="?" />,
-    caption: 'Mivel OT ⊥ e, az OTP háromszög T csúcsánál derékszög van, így a P-nél lévő szög 90° − 54° = 36°.',
+    figure: <TwoCirclesCentralisFigure />,
+    caption: 'A centrális távolság (d = O₁O₂) és a sugarak összegének/különbségének összevetése azonnal megadja a közös pontok számát.',
   },
   {
     type: 'mistake',
     levels: NYOLCADIK,
-    title: 'Rossz csúcsba teszi a derékszöget az érintős háromszögben',
-    wrong: `„Az $OTP$ háromszögben az $O$ középpontnál vagy a $P$ külső pontnál van a derékszög.”`,
-    why: `A sugár az érintőre merőleges, és a két szakasz a **$T$ érintési pontban** találkozik! A $P$ külső pontnál az érintő és az $OP$ szakasz hegyesszöget zár be, a középpontnál pedig szintén hegyesszög van.`,
-    right: `A derékszög mindig a körvonalon lévő **$T$ érintési pontnál** van: $OTP\\sphericalangle = 90^\\circ$.`,
+    title: 'Két érintkező körnél elfelejti a belülről érintkezés esetét',
+    wrong: `„Ha egy $7\\text{ cm}$ és egy $3\\text{ cm}$ sugarú kör érinti egymást, akkor a középpontjaik távolsága biztosan $7 + 3 = 10\\text{ cm}$.”`,
+    why: `Két különböző sugarú kör nem csak **kívülről** érintheti egymást! Ha a kisebbik kör a nagyobbikon belül helyezkedik el és egy pontban érinti, akkor a középpontjaik távolsága a sugarak **különbsége**.`,
+    right: `Érintkező köröknél mindig vizsgáld mindkét esetet: kívülről érintkezve $d = 7 + 3 = \\mathbf{10\\text{ cm}}$, belülről érintkezve $d = 7 - 3 = \\mathbf{4\\text{ cm}}$.`,
   },
 
-  // ── 4. (8. osztály) A Thalész-tétel és alkalmazása ──────────
+  // ── 7. (8. osztály) A Thalész-tétel és alkalmazása ──────────
   {
     type: 'section',
     levels: NYOLCADIK,
@@ -251,6 +331,76 @@ Tehát a $C$ csúcsnál lévő teljes szög ($\\alpha + \\beta$) pontosan **$90^
     levels: NYOLCADIK,
     title: 'Felismerési kulcs a felvételin: keresd az átmérőt!',
     body: `Amint egy körös ábrában azt látod, hogy egy szakasz **átmegy az $O$ középponton** (tehát átmérő), és mindkét végpontjából vezet egy-egy szakasz a körvonal egy közös $C$ pontjába, azonnal rajzold be a $C$ csúcsnál a **derékszög-jelölést**! Ezzel az $ABC$ háromszögben máris csak a két hegyesszög marad, amelyek összege $90^\\circ$.`,
+  },
+
+  // ── 8. (8. osztály) Húrok és egyenlő szárú sugár-háromszögek ──
+  {
+    type: 'section',
+    levels: NYOLCADIK,
+    title: 'Húrok és egyenlő szárú sugár-háromszögek',
+  },
+  {
+    type: 'rule',
+    levels: NYOLCADIK,
+    title: 'Minden húr egy egyenlő szárú háromszög alapja',
+    body: `Ha egy $O$ középpontú kör bármely $AB$ húrjának végpontjait összekötjük az $O$ középponttal, akkor a két sugár egyenlősége ($OA = OB = r$) miatt az $OAB$ háromszög **mindig egyenlő szárú**:
+- Az alapon fekvő két szög egyenlő: $OAB\\sphericalangle = OBA\\sphericalangle = \\alpha$.
+- A szárszög (a húrhoz tartozó középponti szög): $AOB\\sphericalangle = 180^\\circ - 2\\alpha$.
+- **Merőleges a középpontból:** a középpontból az $AB$ húrra bocsátott merőleges **felezi** a húrt ($AF = FB$) és felezi az $AOB\\sphericalangle$ középponti szöget is.`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <ChordRadiusIsoscelesFigure />,
+    caption: 'Az OA = OB = r sugarak egyenlő szárú háromszöget alkotnak az AB húrral, a középpontból húzott merőleges pedig pontosan felezi a húrt.',
+  },
+  {
+    type: 'tip',
+    levels: NYOLCADIK,
+    title: 'Húrszögek és Thalész-tétel egy ábrában',
+    body: `Ha egy feladatban nem adott az összes sugár, **nyugodtan húzd be** az $O$ középpontot a körvonalon lévő pontokkal összekötő sugarakat! Minden egyes új sugár egyenlő hosszúságú ($r$), így új **egyenlő szárú háromszögeket** kapsz, amelyekből sorban kiolvashatod a hiányzó szögeket.`,
+  },
+
+  // ── 9. Körös feladatok ellenőrzése és csapdák ───────────────
+  {
+    type: 'section',
+    title: 'Körös feladatok ellenőrzése és csapdák',
+  },
+  {
+    type: 'rule',
+    levels: HATODIK,
+    title: 'Három gyors ellenőrzési pont minden körös feladat végén',
+    body: `Mielőtt leírod a végeredményt, fuss végig ezen a három kérdésen:
+1. **Sugarat vagy átmérőt kérdeztek?** Mindig ellenőrizd a szövegben, hogy $r$-t (sugarat, körzőnyílást) vagy $d$-t (átmérőt) adott-e meg és melyiket kéri!
+2. **Körvonal vagy körlap?** A körvonalnál $OP = r$ kell, a körlapnál az $OP \\le r$ (belső pontok is) beleszámítanak!
+3. **Lehet-e ekkora húr?** Semmilyen húr nem lehet hosszabb az átmérőnél ($2r$).`,
+  },
+  {
+    type: 'rule',
+    levels: NYOLCADIK,
+    title: 'Négy gyors ellenőrzési pont minden körös feladat végén',
+    body: `Mielőtt leírod a végeredményt, fuss végig ezen a négy kérdésen:
+1. **Sugarat vagy átmérőt kérdeztek?** Mindig ellenőrizd a szövegben, hogy $r$-t (sugarat, körzőnyílást) vagy $d$-t (átmérőt) adott-e meg és melyiket kéri!
+2. **Körvonal vagy körlap?** A körvonalnál $OP = r$ kell, a körlapnál az $OP \\le r$ (belső pontok is) beleszámítanak!
+3. **Lehet-e ekkora húr?** Semmilyen húr nem lehet hosszabb az átmérőnél ($2r$).
+4. **Tényleg átmérő-e és hol a derékszög?** Thalész-tételt csak $O$-n áthaladó **átmérő** fölött alkalmazhatsz; érintőnél pedig a derékszög mindig a körvonalon lévő **$T$ érintési pontnál** van!`,
+  },
+  {
+    type: 'mistake',
+    levels: HATODIK,
+    title: 'Összekeveri két kör távolságánál a sugarakat az átmérőkkel',
+    wrong: `„Két $3\\text{ cm}$ sugarú kör egymás mellé téve összesen $3 + 3 = 6\\text{ cm}$ széles.”`,
+    why: `Egy kör teljes szélessége nem a sugara, hanem az **átmérője** ($d = 2r = 6\\text{ cm}$)! Két egymás melletti kör középpontjai vannak $3 + 3 = 6\\text{ cm}$-re egymástól, de a teljes szélességük mindkét kör két-két sugarát tartalmazza.`,
+    right: `Két $3\\text{ cm}$ sugarú kör egymás mellett $d_1 + d_2 = 6 + 6 = \\mathbf{12\\text{ cm}}$ széles!`,
+  },
+  {
+    type: 'tip',
+    levels: NYOLCADIK,
+    title: 'Szögszámítási stratégia körös felvételi ábrákhoz',
+    body: `Ha egy körös ábrán sok vonal keresztezi egymást, haladj ebben a biztos sorrendben:
+1. **Jelöld be az összes $90^\\circ$-os szöget:** minden érintési pontban ($OT \\perp e$) és minden átmérő fölötti kerületi csúcsnál (Thalész-tétel).
+2. **Jelöld be az egyenlő sugarakat ($r$):** az $O$-ból induló szakaszok egyenlő szárú háromszögeket alkotnak, amelyeknek az alapszögei egyenlők.
+3. **Alkalmazd a háromszög ($180^\\circ$) és négyszög ($360^\\circ$) szögösszegét** a hiányzó szögek lépésről lépésre történő kiszámításához!`,
   },
 
   // ── Összefoglalás ──────────────────────────────────────────
@@ -300,6 +450,32 @@ Tehát a $C$ csúcsnál lévő teljes szög ($\\alpha + \\beta$) pontosan **$90^
         correct: 1,
         feedback: `A **körszeletet** egy húr és egy körív határolja (a körcikket két sugár és egy körív).`,
       },
+      {
+        question: `Egy $6\\text{ cm}$ és egy $4\\text{ cm}$ sugarú kör középpontjainak távolsága $8\\text{ cm}$. Hány közös pontja van a két körnek?`,
+        levels: NYOLCADIK,
+        options: ['$0$ (különállók)', '$1$ (érintkezők)', '$2$ (metszők)'],
+        correct: 2,
+        feedback: `Mivel $\\lvert 6 - 4 \\rvert = 2 < 8 < 6 + 4 = 10$, a két kör **metszi egymást**, tehát **$2$ közös pontjuk** van.`,
+      },
+      {
+        question: `Egy körhöz a külső $P$ pontból két érintőt húztunk ($A$ és $B$ érintési pontokkal). Ha $PA = 9\\text{ cm}$ és $AOB\\sphericalangle = 124^\\circ$, mekkora $PB$ és az $APB\\sphericalangle$ szög?`,
+        levels: NYOLCADIK,
+        options: ['$9\\text{ cm}$ és $56^\\circ$', '$9\\text{ cm}$ és $62^\\circ$', '$18\\text{ cm}$ és $56^\\circ$'],
+        correct: 0,
+        feedback: `A két érintőszakasz egyenlő ($PB = PA = 9\\text{ cm}$), az érintők szöge pedig $180^\\circ - 124^\\circ = \\mathbf{56^\\circ}$.`,
+      },
     ],
+  },
+  {
+    type: 'link',
+    levels: HATODIK,
+    target: 'examples',
+    body: `Most nézd meg a Kidolgozott feladatok fülön a sugaras, átmérős és körvonal–körlap típusú felvételi feladatokat!`,
+  },
+  {
+    type: 'link',
+    levels: NYOLCADIK,
+    target: 'examples',
+    body: `Most nézd meg a Kidolgozott feladatok fülön a körös, érintős és Thalész-tételes felvételi feladatokat!`,
   },
 ];

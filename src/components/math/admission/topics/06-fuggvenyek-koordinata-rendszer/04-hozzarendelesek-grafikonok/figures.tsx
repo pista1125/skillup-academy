@@ -286,6 +286,7 @@ export function LineGraphFigure({
   title,
   caption,
   annotations,
+  guideLines,
   ariaLabel = 'Grafikon a két mennyiség kapcsolatáról',
   maxWidth = 460,
 }: {
@@ -307,6 +308,7 @@ export function LineGraphFigure({
   title?: string;
   caption?: string;
   annotations?: GraphPointAnnotation[];
+  guideLines?: { x1: number; y1: number; x2: number; y2: number; color?: string }[];
   ariaLabel?: string;
   maxWidth?: number;
 }) {
@@ -438,6 +440,20 @@ export function LineGraphFigure({
       <text x={padL + plotW} y={padT + plotH + 34} textAnchor="end" fontSize={11} fontWeight={800} fill={SLATE}>
         {xLabel}
       </text>
+
+      {/* Opcionális segédvonalak (pl. visszakereséshez) */}
+      {guideLines?.map((gl, gi) => (
+        <line
+          key={`gl-${gi}`}
+          x1={toX(gl.x1)}
+          y1={toY(gl.y1)}
+          x2={toX(gl.x2)}
+          y2={toY(gl.y2)}
+          stroke={gl.color ?? ROSE}
+          strokeWidth={1.8}
+          strokeDasharray="5 4"
+        />
+      ))}
 
       {/* Adatsorok */}
       {series.map((ser, si) => {
@@ -670,6 +686,129 @@ export function TableCardFigure({
           y={baseH + 6 + li * 16}
           textAnchor="middle"
           fontSize={11.5}
+          fontWeight={700}
+          fill={INDIGO}
+        >
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 4. Grafikon-történet összepárosítás (3 minigrafikon egymás mellett)
+// ─────────────────────────────────────────────────────────────
+
+export interface MiniGraphPanel {
+  label: string;
+  subtitle?: string;
+  color?: string;
+  points: [number, number][]; // normalizált 0..10 tartományban
+}
+
+export function StoryMatchGraphsFigure({
+  title = 'Melyik grafikon illik a történethez?',
+  xLabel = 'Idő',
+  yLabel = 'Távolság',
+  panels,
+  caption,
+  ariaLabel = 'Három grafikon összehasonlítása történet-összepárosításhoz',
+  maxWidth = 480,
+}: {
+  title?: string;
+  xLabel?: string;
+  yLabel?: string;
+  panels: MiniGraphPanel[];
+  caption?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const captionLines = wrapSvgCaption(caption, 60);
+  const W = 480;
+  const count = Math.max(1, panels.length);
+  const gap = 14;
+  const padX = 14;
+  const panelW = (W - padX * 2 - gap * (count - 1)) / count;
+  const topY = 30;
+  const panelH = 128;
+  const baseH = topY + panelH + 14;
+  const H = baseH + (captionLines.length > 0 ? 6 + captionLines.length * 15 : 0);
+  const palette = [PURPLE, EMERALD, INDIGO, ROSE];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        {title}
+      </text>
+
+      {panels.map((panel, pi) => {
+        const px = padX + pi * (panelW + gap);
+        const col = panel.color ?? palette[pi % palette.length];
+        const axL = px + 22;
+        const axR = px + panelW - 12;
+        const axT = topY + 24;
+        const axB = topY + panelH - 28;
+        const pw = axR - axL;
+        const ph = axB - axT;
+        const toX = (v: number) => axL + (v / 10) * pw;
+        const toY = (v: number) => axB - (v / 10) * ph;
+        const ptsAttr = panel.points.map(([x, y]) => `${toX(x)},${toY(y)}`).join(' ');
+
+        return (
+          <g key={`mp-${pi}`}>
+            <rect x={px} y={topY} width={panelW} height={panelH} rx={10} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.3} />
+            <text x={px + panelW / 2} y={topY + 15} textAnchor="middle" fontSize={11} fontWeight={800} fill={col}>
+              {panel.label}
+            </text>
+
+            {/* Rács */}
+            {[2.5, 5, 7.5, 10].map((g) => (
+              <g key={`mg-${pi}-${g}`}>
+                <line x1={axL} y1={toY(g)} x2={axR} y2={toY(g)} stroke={GRID} strokeWidth={0.8} />
+                <line x1={toX(g)} y1={axT} x2={toX(g)} y2={axB} stroke={GRID} strokeWidth={0.8} />
+              </g>
+            ))}
+
+            {/* Tengelyek */}
+            <line x1={axL} y1={axB} x2={axR + 4} y2={axB} stroke={SLATE} strokeWidth={1.5} />
+            <line x1={axL} y1={axB} x2={axL} y2={axT - 4} stroke={SLATE} strokeWidth={1.5} />
+            <text x={axR} y={axB + 11} textAnchor="end" fontSize={8.5} fontWeight={700} fill={MUTED}>
+              {xLabel}
+            </text>
+            <text x={axL - 4} y={axT - 5} textAnchor="start" fontSize={8.5} fontWeight={700} fill={MUTED}>
+              {yLabel}
+            </text>
+
+            {/* Görbe */}
+            <polyline
+              points={ptsAttr}
+              fill="none"
+              stroke={col}
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {panel.points.map(([x, y], idx) => (
+              <circle key={`mpt-${pi}-${idx}`} cx={toX(x)} cy={toY(y)} r={2.8} fill="#ffffff" stroke={col} strokeWidth={1.8} />
+            ))}
+
+            {panel.subtitle && (
+              <text x={px + panelW / 2} y={topY + panelH - 6} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={SLATE}>
+                {panel.subtitle}
+              </text>
+            )}
+          </g>
+        );
+      })}
+
+      {captionLines.map((line, li) => (
+        <text
+          key={`cap-${li}`}
+          x={W / 2}
+          y={baseH + 6 + li * 15}
+          textAnchor="middle"
+          fontSize={11}
           fontWeight={700}
           fill={INDIGO}
         >

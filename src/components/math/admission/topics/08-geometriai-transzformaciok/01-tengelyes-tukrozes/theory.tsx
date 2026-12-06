@@ -2,8 +2,12 @@ import type { ExamType, LessonBlock } from '../../../types';
 import {
   AxialReflectionPrincipleFigure,
   AxisAngleCalculationFigure,
+  AxisFinderPerpBisectorFigure,
   CompassReflectionFigure,
+  DoubleReflectionFigure,
+  EverydaySymmetryFigure,
   GridReflectionFigure,
+  OrientationReversalFigure,
   PolygonSymmetryAxesFigure,
   SymmetricLettersFigure,
 } from './figures';
@@ -22,16 +26,16 @@ const SUMMARY_NEGYEDIK = [
 
 const SUMMARY_HATODIK = [
   `**Tengelyes tükrözés definíciója:** egy $P$ pont $t$ tengelyre vonatkozó $P'$ tükörképe úgy adódik, hogy $PP' \\perp t$, és a $t$ tengely felezi a $PP'$ szakaszt ($PT = TP'$).`,
-  `**Fixpontok:** a $t$ tükörtengely minden egyes pontja helyben marad ($F' = F$).`,
-  `**Tulajdonságok:** a tengelyes tükrözés **távolság- és szögtartó**, ezért a szakaszok hossza, a szögek nagysága és az alakzat mérete nem változik.`,
-  `**Szimmetriatengelyek száma:** egyenlő szárú háromszög: $1$; szabályos háromszög: $3$; téglalap: $2$; négyzet: $4$; kör: **végtelen sok** (minden átmérője).`,
+  `**Tükörtengely megtalálása:** ha adott $P$ és $P'$, a $t$ tükörtengely a $PP'$ szakasz **felezőmerőlegese**; $t$ minden pontja egyenlő távolságra van $P$-től és $P'$-től.`,
+  `**Tulajdonságok:** a tengelyes tükrözés **távolság-, szög- és területtartó**, és pontosan a $t$ tükörtengely pontjai a **fixpontok** ($F' = F$).`,
+  `**Szimmetriatengelyek száma:** egyenlő szárú háromszög: $1$; téglalap: $2$; szabályos háromszög: $3$; négyzet: $4$; szabályos $n$-szög: $n$; kör: **végtelen sok**.`,
 ];
 
 const SUMMARY_NYOLCADIK = [
-  `**Tulajdonságok és körüljárás:** a tengelyes tükrözés távolság- és szögtartó, **megfordítja a körüljárási irányt** (pl. $ABC$ óramutatóval ellentétes $\\Rightarrow A'B'C'$ azzal egyező), és a tengely minden pontja fixpont.`,
-  `**Háromszögek és négyszögek szimmetriája:** az egyenlő szárú háromszög ($1$), a deltoid ($1$) és a húrtrapéz ($1$) egy, a téglalap ($2$) és a rombusz ($2$) két, a négyzet ($4$) négy tengelyre szimmetrikus; a szabályos $n$-szögnek pontosan **$n$** szimmetriatengelye van.`,
-  `**Tengelyen lévő pontok és szögfelezők:** a szimmetriatengely felezi az általa átmetszett csúcsok szögét, és merőlegesen felezi a rá merőleges oldalakat vagy átlókat.`,
-  `**Kettős tükrözés:** két párhuzamos tengelyre való egymás utáni tükrözés eltolást, két metsző tengelyre való egymás utáni tükrözés a metszéspont körüli elforgatást eredményez.`,
+  `**Tulajdonságok és körüljárás:** a tengelyes tükrözés távolság-, szög- és területtartó egybevágósági transzformáció, **megfordítja a körüljárási irányt** (pl. $ABC$ óramutatóval ellentétes $\\Rightarrow A'B'C'$ azzal egyező), és a tengely minden pontja fixpont.`,
+  `**Szerkesztés és tükörtengely:** $PP' \\perp t$ és $PT = TP'$; adott $P$ és $P'$ pontokból a tükörtengely a $PP'$ szakasz **felezőmerőlegeseként** szerkeszthető meg.`,
+  `**Háromszögek, négyszögek, szabályos sokszögek:** egyenlő szárú háromszög ($1$), deltoid ($1$), húrtrapéz ($1$), téglalap ($2$), rombusz ($2$), négyzet ($4$), általános paralelogramma ($0$), szabályos $n$-szög ($n$), kör (végtelen sok).`,
+  `**Szögszámítás és kettős tükrözés:** a szimmetriatengely felezi az általa átmetszett csúcsszöget és merőlegesen felezi a rá merőleges átlót/oldalt; két párhuzamos tengelyre tükrözés **$2d$** eltolás, két $\\varphi$ szögű metsző tengelyre tükrözés **$2\\varphi$** elforgatás.`,
 ];
 
 /**
@@ -46,15 +50,15 @@ export const tengelyesTheory: LessonBlock[] = [
   {
     type: 'text',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin már nemcsak négyzethálón számoljuk a lépéseket, hanem megértjük a **tengelyes tükrözés pontos geometriai szabályát** ($PP' \\perp t$ és egyenlő távolság), elsajátítjuk a **körzővel és vonalzóval történő szerkesztést**, és biztosan megadjuk az alapvető síkidomok szimmetriatengelyeinek számát.`,
+    body: `A 6. osztályos felvételin már nemcsak négyzethálón számoljuk a lépéseket, hanem megértjük a **tengelyes tükrözés pontos geometriai szabályát** ($PP' \\perp t$ és egyenlő távolság), elsajátítjuk a **körzővel és vonalzóval történő szerkesztést**, megtaláljuk a tükörtengelyt két tükörképpontból, és biztosan megadjuk a síkidomok, szabályos sokszögek és mindennapi jelek szimmetriatengelyeinek számát.`,
   },
   {
     type: 'text',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin a tengelyes tükrözés tulajdonságai (távolság- és szögtartás, **ellentétes körüljárás**, fixpontok) mellett a **háromszögek és speciális négyszögek** (deltoid, rombusz, húrtrapéz, téglalap, négyzet) tengelyes szimmetriáját használjuk **szögszámítási és szerkesztési feladatokban**.`,
+    body: `A 8. osztályos felvételin a tengelyes tükrözés összes tulajdonsága (távolság-, szög- és területtartás, **ellentétes körüljárás**, fixpontok, fixegyenesek) mellett kulcsfontosságú a **szakaszfelező merőleges szerkesztése**, a **háromszögek, speciális négyszögek és szabályos sokszögek** tengelyes szimmetriája, a **szögszámítás**, valamint a **két egymás utáni tengelyes tükrözés** eredményének felismerése.`,
   },
 
-  // ── 1. Tengelyes tükrözés és a tükörkép (Minden szint) ────────────────────
+  // ── 1. Tengelyes tükrözés és a tükörkép (Minden szint: 4., 6., 8.) ────────
   { type: 'section', title: 'Tengelyes tükrözés és a tükörkép' },
   {
     type: 'definition',
@@ -73,7 +77,7 @@ export const tengelyesTheory: LessonBlock[] = [
   {
     type: 'figure',
     figure: <AxialReflectionPrincipleFigure showFixedPoint />,
-    caption: 'A tükörtengely (t) felezi a pontot és tükörképét összekötő merőleges szakaszokat; a tengelyen lévő F pont helyben marad (F = F\').',
+    caption: "A tükörtengely (t) felezi a pontot és tükörképét összekötő merőleges szakaszokat; a tengelyen lévő F pont helyben marad (F = F').",
   },
   {
     type: 'mistake',
@@ -83,7 +87,7 @@ export const tengelyesTheory: LessonBlock[] = [
     right: `Mindig a **tengelyre merőlegesen** lépj át a túloldalra, és ellenőrizd a derékszöget!`,
   },
 
-  // ── 2. 4. osztály: Tükrözés négyzethálón ─────────────────────────────────
+  // ── 4. OSZTÁLY: 2. Tükrözés négyzethálón ─────────────────────────────────
   {
     type: 'section',
     levels: NEGYEDIK,
@@ -163,7 +167,7 @@ export const tengelyesTheory: LessonBlock[] = [
     caption: 'Átlós tükörtengelynél is derékszögben (a másik átló irányában) lépünk át a túloldalra.',
   },
 
-  // ── 3. 4. osztály: Szimmetrikus alakzatok, betűk és szimmetriatengelyek ───
+  // ── 4. OSZTÁLY: 3. Szimmetrikus alakzatok, betűk és szimmetriatengelyek ──
   {
     type: 'section',
     levels: NEGYEDIK,
@@ -204,7 +208,7 @@ export const tengelyesTheory: LessonBlock[] = [
     right: `A nem négyzet téglalapnak csak **$2$ szimmetriatengelye** van (a két szemközti oldal felezőpontjait összekötő egyenesek).`,
   },
 
-  // ── 2. 6. osztály: Tükrözés négyzethálón és szerkesztéssel ────────────────
+  // ── 6. OSZTÁLY: 2. Tükrözés négyzethálón és szerkesztéssel ───────────────
   {
     type: 'section',
     levels: HATODIK,
@@ -256,7 +260,7 @@ export const tengelyesTheory: LessonBlock[] = [
     caption: 'Ferde tükörtengely esetén is a tengelyre merőleges irányban mérjük az egyenlő távolságokat.',
   },
 
-  // ── 3. 6. osztály: Tulajdonságok és szimmetriatengelyek száma ─────────────
+  // ── 6. OSZTÁLY: 3. Tulajdonságok és szimmetriatengelyek száma ────────────
   {
     type: 'section',
     levels: HATODIK,
@@ -268,6 +272,7 @@ export const tengelyesTheory: LessonBlock[] = [
     title: 'A tengelyes tükrözés alapvető tulajdonságai',
     body: `- **Távolságtartó:** bármely szakasz és tükörképe egyenlő hosszú ($A'B' = AB$).
 - **Szögtartó:** bármely szög és tükörképe egyenlő nagyságú ($\\alpha' = \\alpha$).
+- **Területtartó:** egy sokszög és tükörképe egybevágó, ezért a kerületük és a területük is egyenlő.
 - **Merőlegesség és felezés:** ha $P \\notin t$, akkor $PP' \\perp t$, és a $t$ tengely felezi a $PP'$ szakaszt.
 - **Fixpontok:** pontosan a $t$ tükörtengely pontjai maradnak helyben ($F' = F$).`,
   },
@@ -291,7 +296,7 @@ export const tengelyesTheory: LessonBlock[] = [
     caption: 'A szabályos háromszög minden szimmetriatengelye átmegy egy csúcson és merőlegesen felezi a szemközti oldalt.',
   },
 
-  // ── 2. 8. osztály: Tulajdonságok és körüljárás ───────────────────────────
+  // ── 8. OSZTÁLY: 2. Tulajdonságok és körüljárás ───────────────────────────
   {
     type: 'section',
     levels: NYOLCADIK,
@@ -304,26 +309,75 @@ export const tengelyesTheory: LessonBlock[] = [
     body: `A tengelyes tükrözés **egybevágósági transzformáció**, amelynek pontos tulajdonságai:
 1. **Távolságtartó:** minden szakasz hossza változatlan marad ($A'B' = AB$).
 2. **Szögtartó:** minden szög nagysága változatlan marad ($\\angle A'B'C' = \\angle ABC$).
-3. **Megfordítja a körüljárási irányt:** ha az $ABC$ csúcsok sorrendje az óramutató járásával ellentétes, akkor az $A'B'C'$ tükörképen az óramutató járásával megegyező lesz (**ellentétes körüljárás**).
-4. **Fixpontjai:** a $t$ tükörtengely összes pontja (és csak azok).
-5. **Fixegyenesei:** maga a $t$ tengely pontonként is fix, valamint a $t$-re **merőleges** összes egyenes (egészként önmagába megy át).
-6. **Szerkesztés és szakaszfelező merőleges:** a $t$ tengely a $PP'$ szakasz **felezőmerőlegese**; ezért $t$ minden pontja egyenlő távolságra van $P$-től és $P'$-től!`,
+3. **Terület- és kerülettartó:** a tükörkép egybevágó az eredeti alakzattal, így a kerülete ($K' = K$) és a területe ($T' = T$) is megegyezik.
+4. **Megfordítja a körüljárási irányt:** ha az $ABC$ csúcsok sorrendje az óramutató járásával ellentétes, akkor az $A'B'C'$ tükörképen az óramutató járásával megegyező lesz (**ellentétes körüljárás**).
+5. **Fixpontjai:** a $t$ tükörtengely összes pontja (és csak azok).
+6. **Fixegyenesei:** maga a $t$ tengely pontonként is fix, valamint a $t$-re **merőleges** összes egyenes (egészként önmagába megy át).`,
   },
   {
     type: 'figure',
     levels: NYOLCADIK,
-    figure: <CompassReflectionFigure title="Szakaszfelező merőleges és tengelyes tükrözés kapcsolata" />,
-    caption: 'A t tengely a PP\' szakasz felezőmerőlegese: PP\' ⊥ t és PT = TP\'.',
+    figure: <OrientationReversalFigure />,
+    caption: "A körüljárási irány megfordulása: az ABC háromszög pozitív (óramutatóval ellentétes) körüljárásából az A'B'C' tükörképen negatív (óramutatóval megegyező) lesz.",
+  },
+
+  // ── 8. OSZTÁLY: 3. Pont, szakasz és alakzat szerkesztése tengelyre ───────
+  {
+    type: 'section',
+    levels: NYOLCADIK,
+    title: 'Pont, szakasz és alakzat szerkesztése tengelyre',
+  },
+  {
+    type: 'rule',
+    levels: NYOLCADIK,
+    title: 'Szerkesztési lépések körzővel és vonalzóval',
+    body: `- **Pont tükrözése ($P \\to P'$):** bocsássunk merőlegest $P$-ből a $t$ tengelyre (talppont $T$), majd a $TP$ távolságot mérjük át körzővel $T$-ből a merőleges túloldalára ($TP' = PT$).
+- **Szakasz tükrözése ($AB \\to A'B'$):** elég a két végpontot ($A$-t és $B$-t) tükrözni, majd összekötni $A'$-t és $B'$-t! Ha az $AB$ szakasz metszi a $t$ tengelyt egy $M$ pontban, akkor $M$ **fixpont** ($M' = M$), így az $A'B'$ tükörkép is pontosan az $M$ ponton halad át.
+- **Sokszög és kör tükrözése:** sokszögnél a csúcsokat tükrözzük és azonos sorrendben kötjük össze; körnél elég a $K$ középpontot tükrözni ($K'$), majd $K'$ középponttal az eredeti $r$ sugárral kört rajzolni!`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <CompassReflectionFigure title="Pont és szakasz szerkesztése merőleges állítással és körzővel" />,
+    caption: "A tükörkép szerkesztéséhez merőlegest állítunk a t tengelyre, majd körzővel átmérjük a PT távolságot a túloldalra.",
   },
   {
     type: 'tip',
     levels: NYOLCADIK,
-    title: 'Két egymás utáni tengelyes tükrözés (felvételi összefüggés)',
-    body: `- Ha egy alakzatot egymás után **kétszer** tükrözünk két **párhuzamos** tengelyre ($t_1 \\parallel t_2$), az eredmény a tengelyekre merőleges irányú, a tengelyek távolságának **kétszeresével** történő eltolás lesz (és a körüljárás kétszer megfordulva helyreáll).
-- Ha két **metsző** tengelyre tükrözünk egymás után (amelyek $\\varphi$ szöget zárnak be), az eredmény a metszéspont körüli **$2\\varphi$ szögű** elforgatás.`,
+    title: 'Metsző egyenesek és tengelyen lévő pontok',
+    body: `Ha egy $e$ egyenes az $M$ pontban metszi a $t$ tükörtengelyt, akkor a tükörképe ($e'$) szintén áthalad az $M$ ponton, és a $t$ tengely **felezi** az $e$ és $e'$ egyenesek által bezárt szöget!`,
   },
 
-  // ── 3. 8. osztály: Tengelyesen szimmetrikus háromszögek és négyszögek ─────
+  // ── 6. és 8. OSZTÁLY: 4. A tükörtengely megtalálása (szakaszfelező merőleges)
+  {
+    type: 'section',
+    levels: FELSO,
+    title: 'A tükörtengely megtalálása: a szakaszfelező merőleges',
+  },
+  {
+    type: 'definition',
+    levels: FELSO,
+    term: 'Szakaszfelező merőleges mint tükörtengely',
+    body: `Ha ismerjük egy $P$ pontot és annak $P'$ tükörképét ($P \\ne P'$), akkor a $t$ tükörtengely egyértelműen meghatározható: ez pontosan a **$PP'$ szakasz felezőmerőlegese** (az az egyenes, amely merőleges a $PP'$ szakaszra, és áthalad a $T$ felezőpontján).`,
+  },
+  {
+    type: 'rule',
+    levels: FELSO,
+    title: 'Hogyan szerkeszd meg a tükörtengelyt körzővel?',
+    body: `1. Kösd össze a $P$ és $P'$ pontokat!
+2. Válassz olyan körzőnyílást, amely **nagyobb a $PP'$ szakasz felénél** ($r > \\frac{PP'}{2}$)!
+3. Rajzolj egy-egy körívet $P$, illetve $P'$ középponttal a szakasz mindkét oldalán! Az ívek két metszéspontja legyen $M_1$ és $M_2$.
+4. Az $M_1M_2$ egyenes a $PP'$ szakasz **felezőmerőlegese** — ez a keresett $t$ tükörtengely!
+5. **Fontos tulajdonság:** a $t$ tengely minden egyes $X$ pontja **egyenlő távolságra** van $P$-től és $P'$-től ($XP = XP'$).`,
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <AxisFinderPerpBisectorFigure />,
+    caption: "Adott P és P' pontból két azonos sugarú körív metszéspontjai (M1, M2) pontosan kijelölik a t tükörtengelyt.",
+  },
+
+  // ── 8. OSZTÁLY: 5. Tengelyesen szimmetrikus háromszögek és négyszögek ────
   {
     type: 'section',
     levels: NYOLCADIK,
@@ -332,7 +386,7 @@ export const tengelyesTheory: LessonBlock[] = [
   {
     type: 'rule',
     levels: NYOLCADIK,
-    title: 'Sokszögek szimmetriatengelyei — teljes áttekintés',
+    title: 'Háromszögek és négyszögek szimmetriatengelyei — teljes áttekintés',
     body: `| Alakzat | Szimmetriatengelyek száma | A tengelyek helyzete |
 |---|---|---|
 | Általános háromszög | $0$ | — |
@@ -344,20 +398,13 @@ export const tengelyesTheory: LessonBlock[] = [
 | Deltoid | $1$ | a szimmetriaátló (két ellentétes szög felezője) |
 | Rombusz | $2$ | a két átló egyenese (merőlegesek!) |
 | Téglalap (nem négyzet) | $2$ | a két szemközti oldalpár felezőmerőlegese |
-| Négyzet | $4$ | $2$ oldalfelező merőleges + $2$ átló |
-| Szabályos $n$-szög | $n$ | páratlan $n$: csúcs–szemközti oldalfelező; páros $n$: $\\frac{n}{2}$ átló + $\\frac{n}{2}$ oldalfelező |`,
+| Négyzet | $4$ | $2$ oldalfelező merőleges + $2$ átló |`,
   },
   {
     type: 'figure',
     levels: NYOLCADIK,
     figure: <PolygonSymmetryAxesFigure shape="rhombus" title="Rombusz: 2 merőleges szimmetriatengely (az átlók)" maxWidth={300} />,
     caption: 'A rombusz szimmetriatengelyei az átlói, amelyek merőlegesen felezik egymást és felezik a belső szögeket.',
-  },
-  {
-    type: 'figure',
-    levels: NYOLCADIK,
-    figure: <PolygonSymmetryAxesFigure shape="regular-hexagon" title="Szabályos hatszög: 6 szimmetriatengely" maxWidth={300} />,
-    caption: 'A szabályos hatszögnek 3 csúcson átmenő (piros) és 3 oldalfelező (lila) szimmetriatengelye van — összesen 6.',
   },
   {
     type: 'mistake',
@@ -368,7 +415,68 @@ export const tengelyesTheory: LessonBlock[] = [
     right: `Az általános paralelogrammának **$0$ szimmetriatengelye** van (középpontos szimmetriája van, tengelyes csak akkor, ha téglalap vagy rombusz).`,
   },
 
-  // ── 4. 8. osztály: Tengelyes szimmetria a szögszámításban ────────────────
+  // ── 6. és 8. OSZTÁLY: 6. Szabályos sokszögek és a kör szimmetriatengelyei
+  {
+    type: 'section',
+    levels: FELSO,
+    title: 'Szabályos sokszögek és a kör szimmetriatengelyei',
+  },
+  {
+    type: 'rule',
+    levels: FELSO,
+    title: 'A szabályos n-szög és a kör szabálya',
+    body: `Minden **szabályos $n$-szögnek** (amelynek minden oldala és minden belső szöge egyenlő) pontosan **$n$ darab szimmetriatengelye** van:
+- **Páratlan $n$ esetén** (pl. szabályos háromszög: $3$, szabályos ötszög: $5$): minden szimmetriatengely egy **csúcson** és a szemközti oldal **felezőpontján** halad át.
+- **Páros $n$ esetén** (pl. négyzet: $4$, szabályos hatszög: $6$, szabályos nyolcszög: $8$): $\\frac{n}{2}$ tengely két **szemközti csúcsot** köt össze (átló), és $\\frac{n}{2}$ tengely két **szemközti oldal felezőpontját** köti össze!
+- **A kör:** minden középponton átmenő egyenese (minden átmérőjének egyenese) szimmetriatengely, ezért a körnek **végtelen sok** szimmetriatengelye van.`,
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <PolygonSymmetryAxesFigure shape="regular-hexagon" title="Szabályos hatszög: 6 szimmetriatengely (3 átló + 3 oldalfelező)" maxWidth={310} />,
+    caption: 'A szabályos hatszögnek 3 csúcson átmenő (piros) és 3 oldalfelező (lila) szimmetriatengelye van — összesen 6.',
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <PolygonSymmetryAxesFigure shape="circle" title="Kör: végtelen sok szimmetriatengely" maxWidth={300} />,
+    caption: 'A kör bármely középponton átmenő egyenesre tükrözve önmagába megy át.',
+  },
+
+  // ── 6. és 8. OSZTÁLY: 7. Betűk, számok és mindennapi tengelyes szimmetria
+  {
+    type: 'section',
+    levels: FELSO,
+    title: 'Betűk, számok és mindennapi tengelyes szimmetria',
+  },
+  {
+    type: 'text',
+    levels: FELSO,
+    body: `A felvételin gyakran szerepelnek **nyomtatott nagybetűk, számjegyek, szavak, közlekedési táblák vagy digitális órakijelzők** tengelyes szimmetriáját kérdező feladatok. Ilyenkor mindig a szabályos, nyomtatott formát vizsgáljuk!`,
+  },
+  {
+    type: 'rule',
+    levels: FELSO,
+    title: 'Betűk és számjegyek szimmetriatáblázata',
+    body: `| Kategória | $1$ függőleges tengely | $1$ vízszintes tengely | $2$ tengely (függ. + vízs.) | $0$ tengely |
+|---|---|---|---|---|
+| **Nagybetűk** | A, M, T, U, V, W, Y | B, C, D, E, K | H, I, O, X | F, G, J, L, N, P, Q, R, S, Z |
+| **Számjegyek** | — | $3$ (szabályos forma) | $0$, $8$ | $1, 2, 4, 5, 6, 7, 9$ |`,
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <EverydaySymmetryFigure />,
+    caption: 'A 0 és 8 számjegynek két, a szabályos 3-nak egy vízszintes, a pajzs/tábla formának egy függőleges szimmetriatengelye van.',
+  },
+  {
+    type: 'tip',
+    levels: FELSO,
+    title: 'Szavak és tükörírás vizsgálata',
+    body: `Egy több betűből álló szó akkor szimmetrikus **vízszintes** tengelyre, ha minden betűje külön-külön szimmetrikus vízszintes tengelyre (pl. **CODE**, **BED**, **HÍD**). **Függőleges** tengelyre pedig akkor szimmetrikus, ha előrefelé és visszafelé olvasva ugyanaz, és minden betűje függőlegesen szimmetrikus (pl. **MOM**, **TOT**, **AHA**)!`,
+  },
+
+  // ── 8. OSZTÁLY: 8. Tengelyes szimmetria a szögszámításban ────────────────
   {
     type: 'section',
     levels: NYOLCADIK,
@@ -377,7 +485,7 @@ export const tengelyesTheory: LessonBlock[] = [
   {
     type: 'rule',
     levels: NYOLCADIK,
-    title: 'Három arany-szabály szimmetrikus alakzatok szögeihez',
+    title: 'Három aranyszabály szimmetrikus alakzatok szögeihez',
     body: `1. **Tükörképszögek egyenlők:** a szimmetriatengely két oldalán egymásnak megfelelő szögek nagysága megegyezik (pl. egyenlő szárú háromszög alapon fekvő szögei, húrtrapéz alapjain fekvő szögpárok, deltoid két oldalcsúcsán lévő szögei).
 2. **A tengely szögfelező:** ha a szimmetriatengely áthalad egy csúcson (pl. deltoid, rombusz, egyenlő szárú háromszög szárszöge), akkor **felezi** az ott lévő belső szöget.
 3. **Merőleges metszés:** ha egy szakasz vagy átló két végpontja egymás tükörképe (pl. deltoid vagy rombusz másik átlója, egyenlő szárú háromszög alapja), akkor a szimmetriatengely **derékszögben ($90^\\circ$)** metszi azt!`,
@@ -395,13 +503,62 @@ export const tengelyesTheory: LessonBlock[] = [
     ),
     caption: 'A deltoid t szimmetriatengelye merőlegesen felezi a BD átlót, és B tükörképe D, ezért a B-nél és D-nél lévő szögek egyenlők.',
   },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: (
+      <AxisAngleCalculationFigure
+        variant="reflected-angle"
+        givenLabel="54°"
+        askedLabel="54°"
+        title="Tükrözött háromszögek megfelelő szögei egyenlők"
+      />
+    ),
+    caption: "A szögtartás miatt a tükörkép A' csúcsánál pontosan akkora szög van, mint az eredeti A csúcsnál.",
+  },
+
+  // ── 8. OSZTÁLY: 9. Két egymás utáni tengelyes tükrözés ───────────────────
+  {
+    type: 'section',
+    levels: NYOLCADIK,
+    title: 'Két egymás utáni tengelyes tükrözés',
+  },
+  {
+    type: 'rule',
+    levels: NYOLCADIK,
+    title: 'Párhuzamos és metsző tengelyek szabálya',
+    body: `Mi történik, ha egy alakzatot először a $t_1$, majd a kapott képet a $t_2$ tükörtengelyre tükrözzük? Mivel a körüljárási irány **kétszer fordul meg**, a végeredmény **körüljárástartó** transzformáció lesz!
+- **Párhuzamos tengelyek ($t_1 \\parallel t_2$, távolságuk $d$):** a két tükrözés egymás után egy olyan **eltolással** egyenértékű, amely merőleges a tengelyekre, $t_1$-től $t_2$ felé mutat, és a nagysága a tengelyek távolságának **kétszerese ($2d$)**!
+- **Metsző tengelyek ($t_1 \\cap t_2 = \\{O\\}$, bezárt szögük $\\varphi$):** a két tükrözés egymás után az $O$ metszéspont körüli **$2\\varphi$ szögű elforgatással** egyenértékű (a forgatás iránya $t_1$-től $t_2$ felé mutat).
+- **Merőleges tengelyek ($\\varphi = 90^\\circ$):** speciális esetként $2 \\cdot 90^\\circ = 180^\\circ$-os elforgatást, vagyis **$O$ pontra való középpontos tükrözést** kapunk!`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <DoubleReflectionFigure mode="parallel" />,
+    caption: 'Két d távolságú párhuzamos tengelyre végzett egymás utáni tükrözés 2d nagyságú eltolást ad.',
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <DoubleReflectionFigure mode="intersecting" />,
+    caption: 'Két φ szögben metsző tengelyre végzett egymás utáni tükrözés a metszéspont körüli 2φ szögű elforgatást ad.',
+  },
+  {
+    type: 'mistake',
+    levels: NYOLCADIK,
+    title: 'Elfelejti a kétszeres szorzót kettős tükrözésnél',
+    wrong: `„Ha két párhuzamos tükörtengely $3\\text{ cm}$-re van egymástól, akkor a kettős tükrözés $3\\text{ cm}$-es eltolás.”`,
+    why: `Az első tükrözés átviszi a pontot $t_1$ túloldalára, a második pedig tovább tükrözi $t_2$ túloldalára — a teljes elmozdulás mindig a tengelyek távolságának **kétszerese**!`,
+    right: `Mindig szorozz **$2$-vel**: párhuzamos tengelyeknél **$2d$** eltolás ($2 \\cdot 3 = 6\\text{ cm}$), metsző tengelyeknél **$2\\varphi$** elforgatás!`,
+  },
 
   // ── Összefoglaló kártyák ──────────────────────────────────────────────────
   { type: 'summary', levels: NEGYEDIK, items: SUMMARY_NEGYEDIK },
   { type: 'summary', levels: HATODIK, items: SUMMARY_HATODIK },
   { type: 'summary', levels: NYOLCADIK, items: SUMMARY_NYOLCADIK },
 
-  // ── Villámellenőrzés ──────────────────────────────────────────────────────
+  // ── Villámellenőrzés (8 kérdés) ───────────────────────────────────────────
   {
     type: 'check',
     questions: [
@@ -423,16 +580,27 @@ export const tengelyesTheory: LessonBlock[] = [
         question: `A $P$ pontot a $t$ egyenesre tükröztük, így kaptuk a $P'$ pontot. Melyik állítás **IGAZ** mindig?`,
         levels: HATODIK,
         options: [
-          'A $PP\'$ szakasz párhuzamos a $t$ tengellyel.',
-          'A $t$ tengely merőlegesen felezi a $PP\'$ szakaszt.',
-          'A $PP\'$ szakasz minden pontja fixpont.',
+          "A $PP'$ szakasz párhuzamos a $t$ tengellyel.",
+          "A $t$ tengely merőlegesen felezi a $PP'$ szakaszt.",
+          "A $PP'$ szakasz minden pontja fixpont.",
         ],
         correct: 1,
         feedback: `Ha $P \\notin t$, akkor $PP' \\perp t$, és a $t$ tengely pontosan **felezi** a $PP'$ szakaszt ($PT = TP'$).`,
       },
       {
+        question: `Adott a $P$ és a $P'$ pont. Hogyan kapjuk meg azt a $t$ tükörtengelyt, amelyre $P$ tükörképe $P'$?`,
+        levels: FELSO,
+        options: [
+          "A $PP'$ szakaszon átmenő egyenessel",
+          "A $PP'$ szakasz felezőmerőlegesével",
+          "A $P$ ponton átmenő merőlegessel",
+        ],
+        correct: 1,
+        feedback: `Mivel $PP' \\perp t$ és $PT = TP'$, a $t$ tükörtengely pontosan a $PP'$ szakasz **felezőmerőlegese**.`,
+      },
+      {
         question: `Hány szimmetriatengelye van egy **szabályos nyolcszögnek**?`,
-        levels: NYOLCADIK,
+        levels: FELSO,
         options: ['$4$', '$8$', '$16$'],
         correct: 1,
         feedback: `Minden szabályos $n$-szögnek pontosan **$n$** szimmetriatengelye van, tehát a szabályos nyolcszögnek **$8$** ($4$ átló és $4$ oldalfelező egyenes).`,
@@ -444,11 +612,25 @@ export const tengelyesTheory: LessonBlock[] = [
         correct: 1,
         feedback: `A deltoid két szimmetriatengelyen kívüli csúcsa egymás tükörképe, ezért a két szög egyenlő: **$115^\\circ$**.`,
       },
+      {
+        question: `Két párhuzamos tükörtengely távolsága $3{,}5\\text{ cm}$. Mekkora eltolással egyenértékű az erre a két tengelyre végzett egymás utáni tükrözés?`,
+        levels: NYOLCADIK,
+        options: ['$3{,}5\\text{ cm}$', '$7\\text{ cm}$', '$1{,}75\\text{ cm}$'],
+        correct: 1,
+        feedback: `Két párhuzamos tengelyre tükrözés a távolságuk **kétszeresével** történő eltolás: $2 \\cdot 3{,}5 = \\mathbf{7\\text{ cm}}$.`,
+      },
+      {
+        question: `Két metsző tükörtengely $40^\\circ$-os szöget zár be. Mekkora szögű elforgatást ad a két tengelyre végzett egymás utáni tükrözés?`,
+        levels: NYOLCADIK,
+        options: ['$20^\\circ$', '$40^\\circ$', '$80^\\circ$'],
+        correct: 2,
+        feedback: `Két $\\varphi$ szögű metsző tengelyre végzett egymás utáni tükrözés a metszéspont körüli **$2\\varphi$** szögű elforgatás: $2 \\cdot 40^\\circ = \\mathbf{80^\\circ}$.`,
+      },
     ],
   },
   {
     type: 'link',
     target: 'examples',
-    body: `Nézd meg a Kidolgozott feladatok fülön a négyzethálós, szerkesztéses, szimmetriatengely-számolós és szögszámításos mintapéldákat!`,
+    body: `Nézd meg a Kidolgozott feladatok fülön a négyzethálós, szerkesztéses, szimmetriatengely-számolós, szögszámításos és kettős tükrözéses mintapéldákat!`,
   },
 ];

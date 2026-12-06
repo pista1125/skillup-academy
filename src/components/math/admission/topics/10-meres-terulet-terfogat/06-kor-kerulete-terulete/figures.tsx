@@ -830,3 +830,394 @@ export function CompositeRoundedFigure({
     </svg>
   );
 }
+
+/**
+ * 6. A π szemléltetése: a körvonal kigörgetve 3 teljes átmérő + kb. 0,14 átmérő hosszú.
+ */
+export function CircleUnrolledPiFigure({
+  title,
+  footer,
+  ariaLabel = 'A kör kerülete kigörgetve körülbelül 3,14-szerese az átmérőnek',
+  maxWidth = 480,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 480;
+  const baseH = 228;
+  const cx = 74;
+  const cy = 96;
+  const R = 38;
+  const dPx = 2 * R; // 76 px
+  const lineX = 48;
+  const lineY = 166;
+  const seg = 112; // 1 átmérő egység a kigörgetett szakaszon
+  const piEnd = lineX + seg * 3.14;
+  const titleText = title ?? 'Honnan jön a π ≈ 3,14? A körvonal hossza mindig d · π';
+  const footerLines = wrapFooterLines(
+    footer ?? 'Bármely kör kerületét elosztva az átmérőjével mindig ugyanazt a π ≈ 3,14 számot kapjuk.',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      {/* Kör bal oldalon */}
+      <circle cx={cx} cy={cy} r={R} fill="rgba(79, 70, 229, 0.12)" stroke={INDIGO} strokeWidth={2.5} />
+      <line x1={cx - R} y1={cy} x2={cx + R} y2={cy} stroke={ROSE} strokeWidth={2.3} />
+      <circle cx={cx} cy={cy} r={3.2} fill={SLATE} />
+      <text x={cx} y={cy - 8} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+        d
+      </text>
+
+      {/* Magyarázó szöveg jobbra a körtől */}
+      <text x={144} y={84} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Ha a körvonalat egyenesbe kigörgetjük:
+      </text>
+      <text x={144} y={106} fontSize={12} fontWeight={700} fill={INDIGO}>
+        K = 3 · d + 0,14 · d ≈ 3,14 · d = d · π
+      </text>
+      <text x={144} y={126} fontSize={11} fill={MUTED}>
+        Pontos alak: K = dπ = 2rπ (π = 3,14159...)
+      </text>
+
+      {/* Kigörgetett körvonal szakasz */}
+      <line x1={lineX} y1={lineY} x2={lineX + seg} y2={lineY} stroke={INDIGO} strokeWidth={3.2} />
+      <line x1={lineX + seg} y1={lineY} x2={lineX + 2 * seg} y2={lineY} stroke={PURPLE} strokeWidth={3.2} />
+      <line x1={lineX + 2 * seg} y1={lineY} x2={lineX + 3 * seg} y2={lineY} stroke={INDIGO} strokeWidth={3.2} />
+      <line x1={lineX + 3 * seg} y1={lineY} x2={piEnd} y2={lineY} stroke={ROSE} strokeWidth={3.6} />
+
+      {/* Osztásvonalkák */}
+      {[0, 1, 2, 3].map((k) => (
+        <line
+          key={k}
+          x1={lineX + k * seg}
+          y1={lineY - 8}
+          x2={lineX + k * seg}
+          y2={lineY + 8}
+          stroke={SLATE}
+          strokeWidth={1.8}
+        />
+      ))}
+      <line x1={piEnd} y1={lineY - 8} x2={piEnd} y2={lineY + 8} stroke={ROSE} strokeWidth={2.2} />
+
+      <text x={lineX + seg * 0.5} y={lineY + 22} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        1 · d
+      </text>
+      <text x={lineX + seg * 1.5} y={lineY + 22} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        2 · d
+      </text>
+      <text x={lineX + seg * 2.5} y={lineY + 22} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        3 · d
+      </text>
+      <text x={piEnd + 18} y={lineY + 4} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        +0,14d
+      </text>
+      <text x={cx + dPx * 0} y={146} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        K
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={210 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 7. Nevezetes körcikkek összehasonlítása: 90° (1/4), 120° (1/3), 60° (1/6).
+ */
+export function SectorAnglesTableFigure({
+  title,
+  footer,
+  ariaLabel = 'Nevezetes középponti szögű körcikkek: 90 fok, 120 fok és 60 fok',
+  maxWidth = 480,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 480;
+  const baseH = 228;
+  const R = 48;
+  const cy = 114;
+  const centers = [88, 240, 392];
+  const titleText = title ?? 'Nevezetes körcikkek: a teljes kör (α / 360°)-ad részei';
+  const footerLines = wrapFooterLines(
+    footer ?? 'Az ívhossz és a körcikk területe is pontosan ugyanakkora törtrésze a teljes körnek!',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  // 120 fok végpontja
+  const rad120 = (120 * Math.PI) / 180;
+  const x120 = centers[1] + R * Math.cos(rad120);
+  const y120 = cy - R * Math.sin(rad120);
+
+  // 60 fok végpontja
+  const rad60 = (60 * Math.PI) / 180;
+  const x60 = centers[2] + R * Math.cos(rad60);
+  const y60 = cy - R * Math.sin(rad60);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      {/* 1. 90 fok = 1/4 */}
+      <circle cx={centers[0]} cy={cy} r={R} fill="rgba(100,116,139,0.06)" stroke={BORDER} strokeWidth={1.6} />
+      <path
+        d={`M ${centers[0]} ${cy} L ${centers[0] + R} ${cy} A ${R} ${R} 0 0 0 ${centers[0]} ${cy - R} Z`}
+        fill="rgba(79,70,229,0.2)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+      />
+      <RightAngleMark vx={centers[0]} vy={cy} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+      <text x={centers[0]} y={54} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        90° = 1/4 kör
+      </text>
+      <text x={centers[0]} y={182} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        T = r²π / 4
+      </text>
+
+      {/* 2. 120 fok = 1/3 */}
+      <circle cx={centers[1]} cy={cy} r={R} fill="rgba(100,116,139,0.06)" stroke={BORDER} strokeWidth={1.6} />
+      <path
+        d={`M ${centers[1]} ${cy} L ${centers[1] + R} ${cy} A ${R} ${R} 0 0 0 ${x120.toFixed(1)} ${y120.toFixed(1)} Z`}
+        fill="rgba(124,58,237,0.2)"
+        stroke={PURPLE}
+        strokeWidth={2.2}
+      />
+      <text x={centers[1]} y={54} textAnchor="middle" fontSize={12} fontWeight={700} fill={PURPLE}>
+        120° = 1/3 kör
+      </text>
+      <text x={centers[1]} y={182} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        T = r²π / 3
+      </text>
+
+      {/* 3. 60 fok = 1/6 */}
+      <circle cx={centers[2]} cy={cy} r={R} fill="rgba(100,116,139,0.06)" stroke={BORDER} strokeWidth={1.6} />
+      <path
+        d={`M ${centers[2]} ${cy} L ${centers[2] + R} ${cy} A ${R} ${R} 0 0 0 ${x60.toFixed(1)} ${y60.toFixed(1)} Z`}
+        fill="rgba(217,119,6,0.22)"
+        stroke={AMBER}
+        strokeWidth={2.2}
+      />
+      <text x={centers[2]} y={54} textAnchor="middle" fontSize={12} fontWeight={700} fill={AMBER}>
+        60° = 1/6 kör
+      </text>
+      <text x={centers[2]} y={182} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        T = r²π / 6
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={210 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 8. Sugár megváltoztatása (r → 2r) vagy gördülő kerék egy fordulata.
+ */
+export function CircleScalingAndWheelFigure({
+  mode = 'scaling',
+  title,
+  footer,
+  ariaLabel = 'A kör sugarának kétszerezése vagy egy gördülő kerék megtett útja',
+  maxWidth = 480,
+}: {
+  mode?: 'scaling' | 'wheel';
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 480;
+  const baseH = 232;
+
+  if (mode === 'wheel') {
+    const wx1 = 104;
+    const wx2 = 376;
+    const wy = 114;
+    const R = 42;
+    const roadY = wy + R;
+    const titleText = title ?? 'Gördülő kerék: 1 teljes fordulat = 1 kerület (s = d · π)';
+    const footerLines = wrapFooterLines(
+      footer ?? 'Ha a kerék n-szer fordul meg, a megtett út s = n · d · π; fordítva: n = s / (d · π).',
+      W,
+    );
+    const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+        <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+          {titleText}
+        </text>
+
+        {/* Út */}
+        <line x1={38} y1={roadY} x2={442} y2={roadY} stroke={SLATE} strokeWidth={2.2} />
+        {/* Kiinduló kerék */}
+        <circle cx={wx1} cy={wy} r={R} fill="rgba(79,70,229,0.12)" stroke={INDIGO} strokeWidth={2.5} />
+        <line x1={wx1} y1={wy - R} x2={wx1} y2={wy + R} stroke={ROSE} strokeWidth={2} />
+        <circle cx={wx1} cy={roadY} r={4.2} fill={ROSE} />
+        <text x={wx1 + 10} y={wy + 4} fontSize={12} fontWeight={700} fill={ROSE}>
+          d
+        </text>
+
+        {/* Végső kerék (1 fordulat után) */}
+        <circle cx={wx2} cy={wy} r={R} fill="rgba(124,58,237,0.1)" stroke={PURPLE} strokeWidth={2.2} strokeDasharray="5 3" />
+        <circle cx={wx2} cy={roadY} r={4.2} fill={ROSE} />
+
+        {/* Megtett út jelölése nyíl nélkül */}
+        <line x1={wx1} y1={roadY + 18} x2={wx2} y2={roadY + 18} stroke={EMERALD} strokeWidth={2.4} />
+        <line x1={wx1} y1={roadY + 12} x2={wx1} y2={roadY + 24} stroke={EMERALD} strokeWidth={2.2} />
+        <line x1={wx2} y1={roadY + 12} x2={wx2} y2={roadY + 24} stroke={EMERALD} strokeWidth={2.2} />
+        <text x={(wx1 + wx2) / 2} y={roadY + 34} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+          1 fordulat = K = d · π
+        </text>
+        <text x={(wx1 + wx2) / 2} y={wy + 4} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={MUTED}>
+          n fordulat: s = n · K
+        </text>
+
+        {footerLines.map((line, i) => (
+          <text key={i} x={18} y={214 + i * 14} fontSize={10.8} fill={MUTED}>
+            {line}
+          </text>
+        ))}
+      </svg>
+    );
+  }
+
+  // mode === 'scaling'
+  const c1x = 122;
+  const c2x = 326;
+  const cy = 114;
+  const r1 = 30;
+  const r2 = 60;
+  const titleText = title ?? 'Ha a sugár 2-szeresére nő: K′ = 2·K, de T′ = 4·T!';
+  const footerLines = wrapFooterLines(
+    footer ?? 'Általánosan: k-szoros sugárnál a kerület k-szorosára, a terület k²-szeresére változik.',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      {/* Kis kör (r) */}
+      <circle cx={c1x} cy={cy} r={r1} fill="rgba(79,70,229,0.16)" stroke={INDIGO} strokeWidth={2.4} />
+      <line x1={c1x} y1={cy} x2={c1x + r1} y2={cy} stroke={ROSE} strokeWidth={2.2} />
+      <circle cx={c1x} cy={cy} r={3} fill={SLATE} />
+      <text x={c1x + r1 / 2} y={cy - 6} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+        r
+      </text>
+      <text x={c1x} y={182} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        K és T
+      </text>
+
+      {/* Nagy kör (2r) */}
+      <circle cx={c2x} cy={cy} r={r2} fill="rgba(225,29,72,0.12)" stroke={ROSE} strokeWidth={2.5} />
+      <line x1={c2x} y1={cy} x2={c2x + r2} y2={cy} stroke={ROSE} strokeWidth={2.3} />
+      <circle cx={c2x} cy={cy} r={3.5} fill={SLATE} />
+      <text x={c2x + r2 / 2} y={cy - 7} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        2r
+      </text>
+      <text x={c2x} y={194} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={ROSE}>
+        K′ = 2·K, T′ = 4·T
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={214 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 9. Négyzet csúcsain átmenő kör: a négyzet átlója = a kör átmérője (d = 2r).
+ */
+export function SquareInsideCircleFigure({
+  rLabel = 'r = 5 cm',
+  title,
+  footer,
+  ariaLabel = 'Négyzet négy csúcsán átmenő kör, amelynek átmérője a négyzet átlója',
+  maxWidth = 460,
+}: {
+  rLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const baseH = 236;
+  const cx = 230;
+  const cy = 116;
+  const R = 68;
+  const half = R / Math.SQRT2;
+  const titleText = title ?? 'Négyzet csúcsain átmenő kör: a négyzet átlója = 2r';
+  const footerLines = wrapFooterLines(
+    footer ?? 'A négyzet területe az átlójából azonnal kijön: T = d² / 2 = (2r)² / 2 = 2r²!',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      <circle cx={cx} cy={cy} r={R} fill="rgba(79,70,229,0.12)" stroke={INDIGO} strokeWidth={2.4} />
+      <rect
+        x={cx - half}
+        y={cy - half}
+        width={2 * half}
+        height={2 * half}
+        fill="#ffffff"
+        stroke={PURPLE}
+        strokeWidth={2.3}
+      />
+      {/* Átló = átmérő */}
+      <line x1={cx - half} y1={cy + half} x2={cx + half} y2={cy - half} stroke={ROSE} strokeWidth={2.2} strokeDasharray="5 3" />
+      <circle cx={cx} cy={cy} r={3.5} fill={SLATE} />
+      <RightAngleMark vx={cx - half} vy={cy + half} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+
+      <text x={cx + 22} y={cy - 18} fontSize={12} fontWeight={700} fill={ROSE}>
+        {rLabel}
+      </text>
+      <text x={cx + R + 16} y={cy + 4} fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        d = 2r
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={216 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}

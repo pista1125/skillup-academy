@@ -610,3 +610,238 @@ export function BalanceScaleMassFigure({
     </svg>
   );
 }
+
+/**
+ * 5. Tizedesvessző eltolása helyiérték-táblán (szorzás jobbra, osztás balra).
+ */
+export function DecimalShiftPlaceValueFigure({
+  direction = 'right',
+  sourceLabel = '2,45 km',
+  factorLabel = '× 1000 (3 helyiérték jobbra)',
+  resultLabel = '2450 m',
+  digits = ['2', '4', '5', '0'],
+  fromCommaAfter = 0,
+  toCommaAfter = 3,
+  title = 'Tizedesvessző eltolása átváltáskor',
+  footer = 'Annyi helyiértékkel lép a tizedesvessző, ahány nulla van a váltószámban.',
+  ariaLabel = 'Helyiérték-dobozok a tizedesvessző eltolásának szemléltetésére átváltáskor',
+  maxWidth = 500,
+}: {
+  direction?: 'right' | 'left';
+  sourceLabel?: string;
+  factorLabel?: string;
+  resultLabel?: string;
+  digits?: string[];
+  fromCommaAfter?: number;
+  toCommaAfter?: number;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `dspv-a-${uid}`;
+  const W = 500;
+  const H = 228;
+  const accent = direction === 'right' ? ROSE : EMERALD;
+  const softAccent = direction === 'right' ? SOFT_ROSE : SOFT_EMERALD;
+
+  const boxW = 46;
+  const boxH = 42;
+  const gap = 14;
+  const n = digits.length;
+  const totalW = n * boxW + (n - 1) * gap;
+  const startX = (W - totalW) / 2;
+  const boxY = 98;
+
+  const commaX = (afterIdx: number) => startX + afterIdx * (boxW + gap) + boxW + gap / 2;
+  const xStart = commaX(fromCommaAfter);
+  const xEnd = commaX(toCommaAfter);
+  const xMid = (xStart + xEnd) / 2;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill={accent} />
+        </marker>
+      </defs>
+
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Felső összefoglaló sáv */}
+      <rect x={24} y={36} width={120} height={28} rx={7} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.4} />
+      <text x={84} y={55} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={INDIGO}>
+        {sourceLabel}
+      </text>
+
+      <text x={250} y={54} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={accent}>
+        {factorLabel}
+      </text>
+
+      <rect x={356} y={36} width={120} height={28} rx={7} fill={softAccent} stroke={accent} strokeWidth={1.4} />
+      <text x={416} y={55} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={accent}>
+        {resultLabel}
+      </text>
+
+      {/* Számjegy dobozok */}
+      {digits.map((d, i) => {
+        const bx = startX + i * (boxW + gap);
+        return (
+          <g key={`${d}-${i}`}>
+            <rect x={bx} y={boxY} width={boxW} height={boxH} rx={8} fill={SOFT_SLATE} stroke={SLATE} strokeWidth={1.5} />
+            <text x={bx + boxW / 2} y={boxY + 27} textAnchor="middle" fontSize={18} fontWeight={800} fill={SLATE}>
+              {d}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Kiinduló tizedesvessző */}
+      <circle cx={xStart} cy={boxY + boxH - 5} r={4.5} fill={INDIGO} />
+      <text x={xStart} y={boxY + boxH + 17} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={INDIGO}>
+        régi
+      </text>
+
+      {/* Új tizedesvessző */}
+      <circle cx={xEnd} cy={boxY + boxH - 5} r={4.5} fill={accent} />
+      <text x={xEnd} y={boxY + boxH + 17} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={accent}>
+        új
+      </text>
+
+      {/* Eltolási ív */}
+      <path
+        data-arrow-kind="conversion"
+        d={`M ${xStart} ${boxY - 6} Q ${xMid} ${boxY - 34} ${xEnd} ${boxY - 6}`}
+        fill="none"
+        stroke={accent}
+        strokeWidth={2}
+        markerEnd={`url(#${arrowId})`}
+      />
+
+      <text x={18} y={H - 14} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 6. Különböző mértékegységű mennyiségek összehasonlítása közös egységre hozva (sávdiagram).
+ */
+export function UnitComparisonBarFigure({
+  items = [
+    { original: '1 kg 8 dkg', converted: '1080 g', value: 1080, color: INDIGO, soft: SOFT_INDIGO },
+    { original: '3/2 kg', converted: '1500 g', value: 1500, color: AMBER, soft: SOFT_AMBER },
+    { original: '1800 g', converted: '1800 g', value: 1800, color: EMERALD, soft: SOFT_EMERALD },
+  ],
+  title = 'Összehasonlítás és sorbarendezés közös egységben',
+  footer = 'Közös egységre (itt grammra) váltva egy pillantással látszik a pontos sorrend!',
+  ariaLabel = 'Három különböző mértékegységű mennyiség összehasonlítása közös mértékegységben ábrázolt sávokkal',
+  maxWidth = 500,
+}: {
+  items?: { original: string; converted: string; value: number; color: string; soft: string }[];
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 500;
+  const rowH = 42;
+  const topY = 48;
+  const H = topY + items.length * rowH + 40;
+  const maxVal = Math.max(...items.map((it) => it.value), 1);
+  const barStartX = 136;
+  const barMaxW = 248;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {items.map((it, i) => {
+        const y = topY + i * rowH;
+        const w = Math.max(36, Math.round((it.value / maxVal) * barMaxW));
+        return (
+          <g key={`${it.original}-${i}`}>
+            <text x={barStartX - 12} y={y + 19} textAnchor="end" fontSize={12} fontWeight={700} fill={SLATE}>
+              {it.original}
+            </text>
+            <rect x={barStartX} y={y} width={w} height={28} rx={6} fill={it.soft} stroke={it.color} strokeWidth={1.6} />
+            <text x={barStartX + w + 10} y={y + 19} textAnchor="start" fontSize={12} fontWeight={800} fill={it.color}>
+              = {it.converted}
+            </text>
+          </g>
+        );
+      })}
+
+      <text x={18} y={H - 14} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. „Tedd igazzá az egyenlőséget!” 3 lépéses megoldási séma.
+ */
+export function MissingUnitEquationFigure({
+  equation = '4,2 l − 750 ml = ? dl',
+  step1 = '1. Közös kis egység (ml): 4200 ml − 750 ml',
+  step2 = '2. Számolás egészekkel: 4200 − 750 = 3450 ml',
+  step3 = '3. Visszaváltás dl-be: 3450 ml = 34,5 dl',
+  title = 'Tedd igazzá az egyenlőséget! – biztos 3 lépés',
+  footer = 'Közös, kisebb egységben számolva elkerülöd a tizedesvessző-hibákat!',
+  ariaLabel = 'Háromlépéses megoldási séma hiányzó mérőszámos mértékegység-egyenlőséghez',
+  maxWidth = 500,
+}: {
+  equation?: string;
+  step1?: string;
+  step2?: string;
+  step3?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 500;
+  const H = 236;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <rect x={28} y={38} width={444} height={32} rx={8} fill={SOFT_SLATE} stroke={SLATE} strokeWidth={1.6} />
+      <text x={250} y={59} textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+        {equation}
+      </text>
+
+      <rect x={28} y={82} width={444} height={34} rx={7} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.4} />
+      <text x={44} y={104} fontSize={12} fontWeight={700} fill={INDIGO}>
+        {step1}
+      </text>
+
+      <rect x={28} y={124} width={444} height={34} rx={7} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.4} />
+      <text x={44} y={146} fontSize={12} fontWeight={700} fill={AMBER}>
+        {step2}
+      </text>
+
+      <rect x={28} y={166} width={444} height={34} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.5} />
+      <text x={44} y={188} fontSize={12.5} fontWeight={800} fill={EMERALD}>
+        {step3}
+      </text>
+
+      <text x={18} y={H - 12} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}

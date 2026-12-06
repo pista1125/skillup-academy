@@ -1,12 +1,15 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
+  RightTriangleSpecialFigure,
   TriangleByAnglesFigure,
   TriangleBySidesFigure,
   TriangleCountingFigure,
   TriangleExteriorAngleFigure,
   TriangleInequalityFigure,
+  TriangleIntegerRangeFigure,
   TriangleInteriorSumFigure,
   TriangleQuizDiagramFigure,
+  TriangleSideAngleOrderFigure,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -178,6 +181,12 @@ export const haromszogekTheory: LessonBlock[] = [
     figure: <TriangleCountingFigure variant="two-tier" showRegionNumbers={true} title="Kétszintes háromszög (3 fent + 3 nagy = 6 db)" />,
     caption: 'A vízszintes vonal felett 3 háromszög van (1, 2, és 1+2), és teljes magasságban is 3 háromszög. Az alsó két rész négyszög!',
   },
+  {
+    type: 'tip',
+    title: 'Így ellenőrizd a derékszöget füzetben vagy rajzon!',
+    levels: NEGYEDIK,
+    body: `Ha egy háromszögről el kell döntened, hogy **derékszögű-e**, illeszd a vonalzód derékszögű sarkát (vagy egy füzetlap sarkát) a háromszög sarkaihoz! Ha pontosan ráfekszik mindkét oldalra, akkor derékszögű; ha a háromszög oldala beljebb hajlik, hegyesszög; ha kijjebb nyílik, tompaszög.`,
+  },
 
   // ── 4–5. 6. és 8. osztályos közös (FELSO) szekciók ───────────
   {
@@ -255,7 +264,95 @@ Például ha az egyik hegyesszög $37^\\circ$, akkor a másikat rögtön kivoná
     right: `Vizsgáld meg mindkét esetet: ha $50^\\circ$ az alapszög, a szögek $50^\\circ, 50^\\circ, 80^\\circ$; ha $50^\\circ$ a szárszög, az alapszögek $\\frac{180^\\circ - 50^\\circ}{2} = 65^\\circ$, így a szögek $50^\\circ, 65^\\circ, 65^\\circ$.`,
   },
 
-  // ── 6–7. Csak 8. osztályos (NYOLCADIK) szekciók ──────────────
+  // ── 6. Derékszögű háromszög speciális tulajdonságai (6–8. o.) ──
+  {
+    type: 'section',
+    title: 'Derékszögű háromszög speciális tulajdonságai',
+    levels: FELSO,
+  },
+  {
+    type: 'definition',
+    term: 'Befogók és átfogó',
+    levels: FELSO,
+    body: `A **derékszögű háromszögben** a $90^\\circ$-os szöget közrefogó két oldalt **befogónak**, a derékszöggel szemközti (mindig leghosszabb) oldalt pedig **átfogónak** nevezzük.`,
+  },
+  {
+    type: 'rule',
+    title: 'A derékszögű háromszög legfontosabb szög- és oldalviszonyai',
+    levels: FELSO,
+    body: `- **Hegyesszögek összege:** a derékszögű háromszög két hegyesszöge mindig **pótszögpárt** alkot, vagyis összegük pontosan **$90^\\circ$** ($\\alpha + \\beta = 90^\\circ$).
+- **Derékszögű egyenlő szárú háromszög ($45^\\circ\\text{–}45^\\circ\\text{–}90^\\circ$):** ha egy négyzetet az egyik átlója mentén kettévágunk, két egyforma $45^\\circ\\text{–}45^\\circ\\text{–}90^\\circ$-os háromszöget kapunk. Ebben a két befogó egyenlő hosszú, és a két hegyesszög egyaránt $45^\\circ$.`,
+  },
+  {
+    type: 'rule',
+    title: 'A fél szabályos (30°–60°–90°-os) háromszög szabálya',
+    levels: NYOLCADIK,
+    body: `Ha egy szabályos háromszöget a csúcsából az alapra bocsátott merőlegessel kettévágunk, két egybevágó **$30^\\circ\\text{–}60^\\circ\\text{–}90^\\circ$-os** derékszögű háromszög keletkezik.
+- A háromszög **átfogója** a szabályos háromszög egy oldala ($c$).
+- A **$30^\\circ$-os szöggel szemközti rövidebb befogó** a szabályos háromszög oldalának pontosan a **fele**:
+$$
+a = \\frac{c}{2} \\qquad \\Longleftrightarrow \\qquad c = 2a.
+$$
+Ez a kapcsolat a 8. osztályos felvételi szögszámítási és szakaszszámítási feladataiban kiemelten fontos!`,
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <RightTriangleSpecialFigure />,
+    caption: 'Balra a fél négyzet (45°–45°–90°), jobbra a fél szabályos háromszög (30°–60°–90°), amelyben a 30°-kal szemközti befogó az átfogó fele.',
+  },
+  {
+    type: 'tip',
+    title: 'Hogyan ismered fel a 30°–60°–90°-os háromszöget?',
+    levels: NYOLCADIK,
+    body: `Amint egy derékszögű háromszögben az egyik hegyesszög **$30^\\circ$** vagy **$60^\\circ$** (vagy a szögek aránya $1 : 2 : 3$), azonnal tudd: a legrövidebb oldal ($30^\\circ$-kal szemben) pontosan az átfogó fele! Ha például az átfogó $14\\text{ cm}$, a rövidebb befogó rögtön $7\\text{ cm}$.`,
+  },
+
+  // ── 6b. Szögarányok és egyenletes szögszámítás (6–8. o.) ─────
+  {
+    type: 'section',
+    title: 'Szögarányok és egyenletes szögszámítás háromszögekben',
+    levels: FELSO,
+  },
+  {
+    type: 'rule',
+    title: 'Szögek kiszámítása arányokból és szögkülönbségekből',
+    levels: FELSO,
+    body: `A felvételin gyakran nem adják meg közvetlenül a szögeket, hanem az **arányukat** vagy az egymáshoz való **különbségüket** írják le:
+1. **Arányos szögek ($\\alpha : \\beta : \\gamma = p : q : r$):** jelöld a szögeket $px$, $qx$ és $rx$-szel, majd írd fel a belső szögösszeget:
+   $$
+   (p + q + r)x = 180^\\circ \\quad \\Longrightarrow \\quad x = \\frac{180^\\circ}{p + q + r}.
+   $$
+   Például $2 : 3 : 4$ aránynál $9x = 180^\\circ \\Rightarrow x = 20^\\circ$, tehát a szögek $40^\\circ$, $60^\\circ$ és $80^\\circ$.
+2. **Szögkülönbségek és többszörösök:** jelöld a legkisebb szöget $x$-szel, a többit fejezd ki $x$-szel (pl. $x$, $x + 15^\\circ$, $2x$), és add össze őket $180^\\circ$-ra!
+
+| Gyakori szögarány | $x$ értéke | A három szög | A háromszög fajtája |
+|---|---|---|---|
+| $1 : 1 : 1$ | $60^\\circ$ | $60^\\circ,\\ 60^\\circ,\\ 60^\\circ$ | Szabályos (hegyesszögű) |
+| $1 : 1 : 2$ | $45^\\circ$ | $45^\\circ,\\ 45^\\circ,\\ 90^\\circ$ | Derékszögű egyenlő szárú |
+| $1 : 2 : 3$ | $30^\\circ$ | $30^\\circ,\\ 60^\\circ,\\ 90^\\circ$ | Derékszögű (fél szabályos) |
+| $2 : 3 : 4$ | $20^\\circ$ | $40^\\circ,\\ 60^\\circ,\\ 80^\\circ$ | Általános hegyesszögű |
+| $1 : 2 : 6$ | $20^\\circ$ | $20^\\circ,\\ 40^\\circ,\\ 120^\\circ$ | Általános tompaszögű |`,
+  },
+  {
+    type: 'tip',
+    title: 'Háromszög fajtája egy pillantás alatt a szögarányból',
+    levels: FELSO,
+    body: `Hasonlítsd össze a **legnagyobb arányszámot** a **két kisebb arányszám összegével**!
+- Ha **egyenlő** ($1 + 2 = 3$, vagy $2 + 3 = 5$): a legnagyobb szög pontosan $90^\\circ$, vagyis **derékszögű** a háromszög!
+- Ha **nagyobb** ($1 + 2 < 6$): a legnagyobb szög $> 90^\\circ$, vagyis **tompaszögű**!
+- Ha **kisebb** ($2 + 3 > 4$): minden szög $< 90^\\circ$, vagyis **hegyesszögű**!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Az x egyrész-értéket adja meg végeredményként a kért szög helyett',
+    levels: FELSO,
+    wrong: `„A háromszög szögeinek aránya $2 : 3 : 4$. Mivel $9x = 180^\\circ$, ezért $x = 20^\\circ$, tehát a legkisebb szög $20^\\circ$.”`,
+    why: `Az $x = 20^\\circ$ csak **egyetlen arányegység**! A legkisebb szög nem $1$ egység, hanem $2$ egység ($2x$).`,
+    right: `Mindig szorozz vissza a kért arányszámmal: a legkisebb szög $2 \\cdot 20^\\circ = \\mathbf{40^\\circ}$, a legnagyobb pedig $4 \\cdot 20^\\circ = \\mathbf{80^\\circ}$!`,
+  },
+
+  // ── 7. Külső szögek (8. osztály) ─────────────────────────────
   {
     type: 'section',
     title: 'A háromszög külső szögei és a külsőszög-tétel',
@@ -292,10 +389,52 @@ $$`,
     figure: <TriangleExteriorAngleFigure />,
     caption: 'A B csúcsnál lévő β\' külső szög kiegészíti β-t 180°-ra, ezért pontosan egyenlő α + γ-val.',
   },
+  {
+    type: 'tip',
+    title: 'Külső szögből egy lépéssel tovább!',
+    levels: NYOLCADIK,
+    body: `Összetett szögszámítási ábrákon (ahol több háromszög kapcsolódik egymáshoz) a külsőszög-tétellel sokszor megspórolhatsz egy kivonást: nem kell először kiszámolnod a belső mellékszöget $180^\\circ$-ból, mert a két távoli belső szög összege **azonnal** megadja a külső szöget!`,
+  },
 
+  // ── 8. Oldal–szög összefüggés a háromszögben (8. osztály) ────
   {
     type: 'section',
-    title: 'A háromszög-egyenlőtlenség és az oldalak–szögek viszonya',
+    title: 'Oldal–szög összefüggés a háromszögben',
+    levels: NYOLCADIK,
+  },
+  {
+    type: 'rule',
+    title: 'Nagyobb oldallal szemben nagyobb szög fekszik',
+    levels: NYOLCADIK,
+    body: `Egy háromszög oldalainak hossza és a velük szemközti belső szögek nagysága szigorú összhangban van:
+- **Nagyobb oldallal szemben nagyobb szög** fekszik, és megfordítva: **nagyobb szöggel szemben nagyobb oldal** áll:
+  $$
+  a < b < c \\qquad \\Longleftrightarrow \\qquad \\alpha < \\beta < \\gamma.
+  $$
+- **Egyenlő oldalakkal szemben egyenlő szögek** fekszenek (ez az egyenlő szárú háromszög alapszögeinek egyenlősége).
+- **Azonnali következmények:**
+  - Derékszögű háromszögben a $90^\\circ$-os szög a legnagyobb, ezért mindig az **átfogó a leghosszabb oldal**.
+  - Tompaszögű háromszögben mindig a **tompaszöggel szemközti oldal** a leghosszabb.`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <TriangleSideAngleOrderFigure />,
+    caption: 'A legkisebb szöggel (35°) szemben a legrövidebb oldal (a), a legnagyobb szöggel (80°) szemben a leghosszabb oldal (c) fekszik.',
+  },
+  {
+    type: 'mistake',
+    title: 'Nem a szemközti oldalt párosítja a szöghöz',
+    levels: NYOLCADIK,
+    wrong: `„Az $ABC$ háromszögben az $A$ csúcsnál van a legnagyobb szög, tehát az $AB$ oldal a leghosszabb.”`,
+    why: `Az $AB$ oldal az $A$ csúcs **mellett** fekszik (az egyik szára az $\\alpha$ szögnek), nem pedig vele szemben!`,
+    right: `Az $A$ csúccsal szemközti oldal az a szakasz, amelyik **nem tartalmazza az $A$ betűt**, vagyis a **$BC$ oldal** ($a$).`,
+  },
+
+  // ── 9. Háromszög-egyenlőtlenség egész oldalhosszú feladatokban (8. o.) ──
+  {
+    type: 'section',
+    title: 'Háromszög-egyenlőtlenség egész oldalhosszú feladatokban',
     levels: NYOLCADIK,
   },
   {
@@ -321,10 +460,55 @@ $$
   },
   {
     type: 'rule',
-    title: 'Oldalak és szögek kapcsolata, valamint a 30°–60°–90°-os háromszög',
+    title: 'Egész oldalhosszú háromszögek számlálása és egyenlő szárú csapda',
     levels: NYOLCADIK,
-    body: `- **Nagyobb szöggel szemben nagyobb oldal fekszik** (és fordítva: hosszabb oldallal szemben nagyobb szög áll). Ezért derékszögű vagy tompaszögű háromszögben mindig a $90^\\circ$-os vagy a tompaszöggel szemközti oldal a leghosszabb!
-- **Fél szabályos háromszög ($30^\\circ\\text{–}60^\\circ\\text{–}90^\\circ$):** ha egy szabályos háromszöget a csúcsából az alapra bocsátott merőlegessel kettévágunk, két egyforma $30^\\circ\\text{–}60^\\circ\\text{–}90^\\circ$-os derékszögű háromszöget kapunk. Ebben a **$30^\\circ$-os szöggel szemközti befogó pontosan feleakkora, mint az átfogó** ($a = \\dfrac{c}{2}$)!`,
+    body: `A felvételin gyakori kérdés: *„Két oldal adott ($a$ és $b$), hányféle egész centiméter hosszú lehet a harmadik $c$ oldal?”*
+1. Írd fel a nyílt tartományt: $\\lvert a - b \\rvert < c < a + b$.
+2. A **legkisebb** egész érték: $\\lvert a - b \\rvert + 1$; a **legnagyobb** egész érték: $(a + b) - 1$.
+3. Az egész értékek darabszáma: $\\text{legnagyobb} - \\text{legkisebb} + 1$.
+4. **Egyenlő szárú csapda:** ha egy egyenlő szárú háromszög két oldala például $4\\text{ cm}$ és $9\\text{ cm}$, akkor a harmadik oldal **nem lehet $4\\text{ cm}$**, mert $4 + 4 = 8 < 9$! Csak a $9\\text{ cm}$ jó ($4 + 9 = 13 > 9$).`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <TriangleIntegerRangeFigure />,
+    caption: 'Az a = 6 cm és b = 10 cm oldalak mellett a c oldal nyílt tartománya 4 < c < 16, amelyben 11 egész érték (5-től 15-ig) található.',
+  },
+
+  // ── 9b. Háromszöges feladatok ellenőrzése és tipikus csapdák (6–8. o.) ──
+  {
+    type: 'section',
+    title: 'Háromszöges feladatok ellenőrzése és tipikus csapdák',
+    levels: FELSO,
+  },
+  {
+    type: 'rule',
+    title: 'Három gyors ellenőrzési pont minden háromszöges feladat végén',
+    levels: HATODIK,
+    body: `Mielőtt leírod a végeredményt, ellenőrizd ezt a három dolgot:
+1. **Összeg = $180^\\circ$?** Add össze a három kiszámolt belső szöget — pontosan $180^\\circ$-ot kell kapnod!
+2. **Egyenlő szárú csapda:** ha csak egyetlen hegyesszöget adtak meg, ellenőrizd, hogy **alapszögként** és **szárszögként** is lehet-e megoldás!
+3. **Derékszögű gyorspróba:** a két hegyesszög összege pontosan $90^\\circ$?`,
+  },
+  {
+    type: 'rule',
+    title: 'Öt gyors ellenőrzési pont minden háromszöges feladat végén',
+    levels: NYOLCADIK,
+    body: `Mielőtt leírod a végeredményt, fuss végig ezen az öt ellenőrzésen:
+1. **Belső szögösszeg = $180^\\circ$?** Mindig add vissza a három kiszámolt szöget, hogy biztosan $180^\\circ$-ot adnak-e!
+2. **Egyenlő szárú két eset:** ha egy hegyesszög adott, de nincs megmondva, hogy alapszög vagy szárszög, két megoldás létezik!
+3. **Külső szög nem belső mellékszög:** a külső szög a két *nem mellette lévő* belső szög összege ($\\gamma' = \\alpha + \\beta$), és a három külső szög összege $360^\\circ$.
+4. **Szigorú egyenlőtlenség ($>$):** a két rövidebb oldal összege **szigorúan nagyobb** legyen a leghosszabbnál ($a + b > c$; az egyenlőség nem ad háromszöget!).
+5. **Szemközti oldal párosítás:** az $A$ csúccsal szemközti oldal a $BC$ ($a$), a $B$-vel szemközti az $AC$ ($b$), a $C$-vel szemközti az $AB$ ($c$).`,
+  },
+  {
+    type: 'tip',
+    title: 'Mindig készíts vázlatrajzot jelölésekkel!',
+    levels: FELSO,
+    body: `Ha szöveges háromszög-feladatot kapsz, **rajzolj egy gyors vázlatot**, és jelöld be rajta:
+- az egyenlő oldalakat kis rovátkákkal (így azonnal látod az egyenlő alapszögeket),
+- a derékszöget negyedkörívvel és ponttal,
+- a megadott és keresett szögeket (pl. $\\alpha$, $x$). A jó vázlat a megoldás fele!`,
   },
 
   // ── Összefoglaló kártyák ───────────────────────────────────
@@ -377,6 +561,20 @@ $$
         options: ['$75^\\circ$', '$105^\\circ$', '$117^\\circ$'],
         correct: 1,
         feedback: `A külsőszög-tétel alapján a külső szög egyenlő a két nem mellette fekvő belső szög összegével: $42^\\circ + 63^\\circ = \\mathbf{105^\\circ}$.`,
+      },
+      {
+        question: `Egy derékszögű háromszög egyik hegyesszöge $34^\\circ$. Hány fokos a másik hegyesszöge?`,
+        levels: FELSO,
+        options: ['$46^\\circ$', '$56^\\circ$', '$66^\\circ$'],
+        correct: 1,
+        feedback: `Derékszögű háromszögben a két hegyesszög összege $90^\\circ$, tehát $90^\\circ - 34^\\circ = \\mathbf{56^\\circ}$.`,
+      },
+      {
+        question: `Egy $30^\\circ\\text{–}60^\\circ\\text{–}90^\\circ$-os derékszögű háromszög átfogója $18\\text{ cm}$. Milyen hosszú a $30^\\circ$-os szöggel szemközti befogója?`,
+        levels: NYOLCADIK,
+        options: ['$6\\text{ cm}$', '$9\\text{ cm}$', '$12\\text{ cm}$'],
+        correct: 1,
+        feedback: `A fél szabályos háromszögben a $30^\\circ$-kal szemközti befogó az átfogó fele: $18 : 2 = \\mathbf{9\\text{ cm}}$.`,
       },
       {
         question: `Melyik három oldalhosszból **NEM** alkotható háromszög?`,

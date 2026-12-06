@@ -646,3 +646,246 @@ export function VolumeCapacityBridgeFigure({
     </svg>
   );
 }
+
+/**
+ * 5. Nagy területegységek összehasonlítása (m², ár, hektár, km²) valós viszonyításokkal.
+ */
+export function LandAreaScaleFigure({
+  title = 'Nagy területegységek: m², ár, hektár és km²',
+  footer = 'Minden szomszédos lépés 100-szoros: 1 km² = 100 ha = 10 000 a = 1 000 000 m².',
+  ariaLabel = 'Négy nagy területegység kártyája: 1 km², 1 ha, 1 a és 1 m² közötti 100-as váltószámokkal',
+  maxWidth = 540,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `lasf-a-${uid}`;
+  const W = 540;
+  const H = 228;
+
+  const cards = [
+    { unit: '1 km²', side: '1000 m × 1000 m', ref: 'kis városrész', fill: SOFT_ROSE, stroke: ROSE },
+    { unit: '1 ha', side: '100 m × 100 m', ref: 'kb. 1,5 focipálya', fill: SOFT_AMBER, stroke: AMBER },
+    { unit: '1 a (ár)', side: '10 m × 10 m', ref: 'kisebb kert', fill: SOFT_EMERALD, stroke: EMERALD },
+    { unit: '1 m²', side: '1 m × 1 m', ref: 'asztallap', fill: SOFT_INDIGO, stroke: INDIGO },
+  ];
+
+  const cardW = 108;
+  const cardH = 92;
+  const gap = 20;
+  const totalW = cards.length * cardW + (cards.length - 1) * gap;
+  const startX = (W - totalW) / 2;
+  const cardY = 82;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill={ROSE} />
+        </marker>
+      </defs>
+
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {cards.map((c, i) => {
+        const bx = startX + i * (cardW + gap);
+        const cx = bx + cardW / 2;
+        const nextCx = startX + (i + 1) * (cardW + gap) + cardW / 2;
+        const midX = (cx + nextCx) / 2;
+        return (
+          <g key={c.unit}>
+            <rect x={bx} y={cardY} width={cardW} height={cardH} rx={8} fill={c.fill} stroke={c.stroke} strokeWidth={1.6} />
+            <text x={cx} y={cardY + 26} textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+              {c.unit}
+            </text>
+            <text x={cx} y={cardY + 48} textAnchor="middle" fontSize={10} fontWeight={700} fill={c.stroke}>
+              {c.side}
+            </text>
+            <text x={cx} y={cardY + 72} textAnchor="middle" fontSize={10} fill={MUTED}>
+              {c.ref}
+            </text>
+
+            {i < cards.length - 1 && (
+              <>
+                <path
+                  data-arrow-kind="conversion"
+                  d={`M ${cx + 8} ${cardY - 6} Q ${midX} ${cardY - 34} ${nextCx - 8} ${cardY - 6}`}
+                  fill="none"
+                  stroke={ROSE}
+                  strokeWidth={1.7}
+                  markerEnd={`url(#${arrowId})`}
+                />
+                <text x={midX} y={cardY - 26} textAnchor="middle" fontSize={11} fontWeight={800} fill={ROSE}>
+                  × 100
+                </text>
+              </>
+            )}
+          </g>
+        );
+      })}
+
+      <text x={18} y={H - 14} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 6. Hosszúság (×10), terület (×100) és térfogat (×1000) váltószámainak összehasonlítása.
+ */
+export function DimensionExponentComparisonFigure({
+  title = 'Kitevő-szabály: miért 10, 100 vagy 1000 a váltószám?',
+  footer = 'Ahányadik hatványon áll az egység (1, 2 vagy 3), annyi nulla van a váltószámban!',
+  ariaLabel = 'Hosszúság, terület és térfogat váltószámainak összehasonlítása: 10, 100 és 1000',
+  maxWidth = 520,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `decf-a-${uid}`;
+  const W = 520;
+  const H = 240;
+
+  const rows = [
+    { dim: '1D Hosszúság', from: '1 dm', to: '10 cm', factor: '× 10', note: '1 nulla (10)', color: INDIGO, soft: SOFT_INDIGO },
+    { dim: '2D Terület', from: '1 dm²', to: '100 cm²', factor: '× 100', note: '2 nulla (10 × 10)', color: EMERALD, soft: SOFT_EMERALD },
+    { dim: '3D Térfogat', from: '1 dm³', to: '1000 cm³', factor: '× 1000', note: '3 nulla (10 × 10 × 10)', color: PURPLE, soft: '#ede9fe' },
+  ];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill={ROSE} />
+        </marker>
+      </defs>
+
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {rows.map((r, i) => {
+        const y = 48 + i * 54;
+        return (
+          <g key={r.dim}>
+            <text x={20} y={y + 22} fontSize={12} fontWeight={700} fill={r.color}>
+              {r.dim}
+            </text>
+
+            <rect x={122} y={y} width={68} height={34} rx={7} fill={r.soft} stroke={r.color} strokeWidth={1.5} />
+            <text x={156} y={y + 22} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+              {r.from}
+            </text>
+
+            <line
+              data-arrow-kind="conversion"
+              x1={196}
+              y1={y + 17}
+              x2={260}
+              y2={y + 17}
+              stroke={ROSE}
+              strokeWidth={1.8}
+              markerEnd={`url(#${arrowId})`}
+            />
+            <text x={228} y={y + 10} textAnchor="middle" fontSize={11} fontWeight={800} fill={ROSE}>
+              {r.factor}
+            </text>
+
+            <rect x={268} y={y} width={88} height={34} rx={7} fill={r.soft} stroke={r.color} strokeWidth={1.5} />
+            <text x={312} y={y + 22} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+              {r.to}
+            </text>
+
+            <text x={370} y={y + 21} fontSize={11} fontWeight={600} fill={MUTED}>
+              {r.note}
+            </text>
+          </g>
+        );
+      })}
+
+      <text x={18} y={H - 14} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Térfogat és űrtartalom teljes átváltási térképe (m³–dm³–cm³ és hl–l–dl–ml).
+ */
+export function VolumeCapacityMapFigure({
+  title = 'Térfogat és űrtartalom: a 4 kulcs-egyenlőség',
+  footer = 'Figyelem: 1 dl = 100 cm³ (NEM 1 cm³!), mert 1 liter = 10 dl = 1000 cm³.',
+  ariaLabel = 'Négy kulcsfontosságú térfogat és űrtartalom egyenlőség: m³, hl, dm³, dl és cm³ kapcsolata',
+  maxWidth = 520,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 520;
+  const H = 224;
+
+  const pairs = [
+    { vol: '1 m³', cap: '1000 l = 10 hl', sub: 'nagy tartály', color: INDIGO, soft: SOFT_INDIGO },
+    { vol: '100 dm³', cap: '1 hl = 100 l', sub: 'kerti hordó', color: PURPLE, soft: '#ede9fe' },
+    { vol: '1 dm³', cap: '1 l = 10 dl', sub: 'tejesdoboz', color: EMERALD, soft: SOFT_EMERALD },
+    { vol: '1 cm³', cap: '1 ml', sub: 'kicsi kocka', color: AMBER, soft: SOFT_AMBER },
+  ];
+
+  const colW = 112;
+  const gap = 12;
+  const totalW = pairs.length * colW + (pairs.length - 1) * gap;
+  const startX = (W - totalW) / 2;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={13} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {pairs.map((p, i) => {
+        const bx = startX + i * (colW + gap);
+        const cx = bx + colW / 2;
+        return (
+          <g key={p.vol}>
+            <rect x={bx} y={44} width={colW} height={42} rx={8} fill={p.soft} stroke={p.color} strokeWidth={1.6} />
+            <text x={cx} y={70} textAnchor="middle" fontSize={14} fontWeight={800} fill={p.color}>
+              {p.vol}
+            </text>
+
+            <text x={cx} y={108} textAnchor="middle" fontSize={18} fontWeight={800} fill={SLATE}>
+              =
+            </text>
+
+            <rect x={bx} y={118} width={colW} height={46} rx={8} fill={SOFT_SLATE} stroke={p.color} strokeWidth={1.5} />
+            <text x={cx} y={145} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+              {p.cap}
+            </text>
+
+            <text x={cx} y={182} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+              {p.sub}
+            </text>
+          </g>
+        );
+      })}
+
+      <text x={18} y={H - 14} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}

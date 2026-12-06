@@ -1,15 +1,20 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   CompositeLShapeFigure,
+  CompositeTUShapeFigure,
+  EqualPerimeterRectanglesFigure,
   GridAreaPerimeterFigure,
   PackedRectanglesFigure,
+  ProportionalSidesRectFigure,
   RectangleSquareBasicFigure,
   StaircasePerimeterFigure,
+  TilingAndFencingFigure,
 } from './figures';
 
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
+const HATODIK_NYOLCADIK: ExamType[] = ['6-osztaly', '9-osztaly'];
 
 /**
  * 10.4 Kerület és terület: téglalap, négyzet, összetett alakzatok – KIDOLGOZOTT FELADATOK.
@@ -30,27 +35,27 @@ export const keruletTeruletExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin a **hiányzó oldal kiszámítása területből vagy kerületből**, az **L- és U-alakú összetett síkidomok** területe darabolással vagy kiegészítéssel, illetve a **kert körüli ösvény / képkeret** típusú szöveges feladatok jelennek meg leggyakrabban.`,
+    body: `A 6. osztályos felvételin a **hiányzó vagy arányos oldal kiszámítása** területből és kerületből, az **L-, T- és U-alakú összetett síkidomok** területe darabolással vagy kiegészítéssel, az **egyenlő kerületű téglalapok** összehasonlítása, illetve a **kert körüli ösvény és burkolólapozás** jelenik meg leggyakrabban.`,
     typicalTasks: [
-      'Add meg a téglalap kerületét, ha adott a területe és az egyik oldala!',
-      'Számítsd ki az L-alakú síkidom kerületét és területét (néhány oldal nincs közvetlenül odaírva)!',
-      'Mekkora a kert körüli sétány vagy a képkeret területe?',
+      'Add meg a téglalap kerületét, ha adott a területe és az egyik oldala (vagy az oldalak aránya)!',
+      'Számítsd ki az L-, T- vagy U-alakú síkidom kerületét és területét!',
+      'Mekkora a kert körüli sétány területe, és hány járólap kell a burkolásához?',
     ],
   },
   // ── 8. osztály: fókusz ────────────────────────────────────────────────────
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin a **lépcsős vagy U-bemélyedéses sokszögek** kerülete és területe, a **százalékos vagy arányos oldalváltozás** hatása a területre, valamint az **egybevágó téglalapokból összerakott nagy téglalap/négyzet** típusú feladatok a legfontosabbak.`,
+    body: `A 8. osztályos felvételin a **lépcsős vagy U-bemélyedéses sokszögek** kerülete és területe, az **arányos oldalakból** való visszaszámítás, a **százalékos vagy arányos oldalváltozás** hatása a területre, az **egyenlő kerületű téglalapok legnagyobb területe**, valamint az **egybevágó téglalapokból összerakott nagy téglalap/négyzet** típusú feladatok a legfontosabbak.`,
     typicalTasks: [
-      'Számítsd ki egy többszörösen kivágott vagy lépcsős alakzat kerületét és területét!',
+      'Számítsd ki egy többszörösen kivágott, lépcsős vagy U-alakú alakzat kerületét és területét!',
       'Hány százalékkal változik a téglalap területe, ha az oldalait különböző mértékben módosítjuk?',
       'Egybevágó téglalapokból kirakott nagy négyzet vagy téglalap oldalainak meghatározása!',
     ],
   },
 
   // ══════════════════════════════════════════════════════════
-  // 1. ALAPFELADATOK (difficulty: 1)
+  // 1. ALAPFELADATOK (difficulty: 1) — 4 példa
   // ══════════════════════════════════════════════════════════
   { type: 'section', title: 'Alapfeladatok' },
   {
@@ -93,10 +98,39 @@ b) Hány centiméter az alakzat kerülete?`,
   },
   {
     type: 'example',
+    title: 'Négyzet oldala és területe adott kerületből',
+    difficulty: 1,
+    basedOn: 'A téglalap és a négyzet kerülete és területe',
+    levels: NEGYEDIK,
+    problem: `Egy négyzet alakú díszpárna köré pontosan $36\\text{ cm}$ hosszú szalagot varrunk a szélére.
+a) Hány centiméter hosszú a díszpárna egy oldala?
+b) Hány $1\\text{ cm}$ oldalú kis négyzet férne el a díszpárna egyik oldalán?`,
+    figure: (
+      <RectangleSquareBasicFigure
+        mode="square-only"
+        squareLabel="a = ?"
+        areaLabel="K = 36 cm"
+        title="Négyzet oldala a kerületből"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) A négyzet oldala:** a négyzetnek $4$ egyenlő oldala van, ezért osszuk el a kerületet $4$-gyel:
+$$a = 36 : 4 = \\mathbf{9\\text{ cm}}.$$`,
+      },
+      {
+        text: `**b) Egységnégyzetek száma (terület):** egy $9\\text{ cm} \\times 9\\text{ cm}$-es négyzetben $9$ sorban van egyenként $9$ kis négyzet:
+$$9 \\cdot 9 = \\mathbf{81\\text{ kis négyzet}} \\quad (81\\text{ cm}^2).$$`,
+      },
+    ],
+    answer: `a) Egy oldal **$9\\text{ cm}$**; b) **$81$** kis négyzet fér el rajta.`,
+  },
+  {
+    type: 'example',
     title: 'Hiányzó oldal kiszámítása területből',
     difficulty: 1,
     basedOn: 'A téglalap és a négyzet képletei, hiányzó oldal',
-    levels: HATODIK,
+    levels: HATODIK_NYOLCADIK,
     problem: `Egy téglalap területe $72\\text{ cm}^2$, az egyik oldala pedig $8\\text{ cm}$.
 a) Mekkora a téglalap másik oldala?
 b) Mennyi a téglalap kerülete?`,
@@ -151,7 +185,7 @@ $$K = 2 \\cdot (12 + 8) = 2 \\cdot 20 = \\mathbf{40\\text{ cm}}.$$`,
   },
 
   // ══════════════════════════════════════════════════════════
-  // 2. KÖZEPES FELADATOK (difficulty: 2)
+  // 2. KÖZEPES FELADATOK (difficulty: 2) — 5 példa
   // ══════════════════════════════════════════════════════════
   { type: 'section', title: 'Közepes feladatok' },
   {
@@ -182,7 +216,7 @@ $$10 \\cdot 7 = \\mathbf{70\\text{ négyzet}}.$$`,
     title: 'Összetett L-alakú alakzat kerülete és területe',
     difficulty: 2,
     basedOn: 'Összerakott téglalapok, kivágás és kiegészítés',
-    levels: HATODIK,
+    levels: HATODIK_NYOLCADIK,
     problem: `Az alábbi L alakú sokszög minden szöge derékszög. Adott szakaszai: felül $4\\text{ cm}$, bal oldalon $8\\text{ cm}$, alul $10\\text{ cm}$, jobb oldalon $3\\text{ cm}$.
 Számítsd ki az alakzat kerületét és területét!`,
     figure: (
@@ -214,6 +248,63 @@ $$T = 10 \\cdot 8 - 6 \\cdot 5 = 80 - 30 = \\mathbf{50\\text{ cm}^2}.$$`,
   },
   {
     type: 'example',
+    title: 'Arányos oldalú téglalap területe a kerületből',
+    difficulty: 2,
+    basedOn: 'Fordított feladatok és arányos oldalak',
+    levels: HATODIK_NYOLCADIK,
+    problem: `Egy téglalap hosszabbik oldala pontosan háromszorosa a rövidebbiknek, kerülete pedig $64\\text{ cm}$.
+a) Mekkorák a téglalap oldalai?
+b) Hány négyzetcentiméter a téglalap területe?`,
+    figure: (
+      <ProportionalSidesRectFigure
+        ratio={3}
+        unitLabel="x"
+        title="Arányos oldalú téglalap: a = 3x, b = x, K = 64 cm"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) Oldalak meghatározása:** jelölje $x$ a rövidebbik oldalt, ekkor a hosszabbik oldal $3x$. A kerület:
+$$K = 2 \\cdot (3x + x) = 8x = 64\\text{ cm} \\implies x = 64 : 8 = \\mathbf{8\\text{ cm}}.$$
+A hosszabbik oldal tehát $3 \\cdot 8 = \\mathbf{24\\text{ cm}}$.`,
+      },
+      {
+        text: `**b) Terület:**
+$$T = 24 \\cdot 8 = \\mathbf{192\\text{ cm}^2}.$$
+(Ellenőrzés: $3$ darab $8 \\times 8$-as négyzet, vagyis $3 \\cdot 64 = 192\\text{ cm}^2$.)`,
+      },
+    ],
+    answer: `a) Az oldalak **$24\\text{ cm}$** és **$8\\text{ cm}$**; b) a terület **$192\\text{ cm}^2$**.`,
+  },
+  {
+    type: 'example',
+    title: 'Legnagyobb területű karám adott kerítéshosszból',
+    difficulty: 2,
+    basedOn: 'Egyenlő kerületű téglalapok területe',
+    levels: HATODIK_NYOLCADIK,
+    problem: `Egy gazdának $36\\text{ m}$ kerítésdrótja van, amellyel egy téglalap alakú, egész méter oldalú karámot szeretne körbekeríteni.
+a) Mekkora a **legnagyobb** területű karám, amelyet ebből a drótból keríthet?
+b) Mennyivel nagyobb ez a terület annál a karámnál, amelyiknek egyik oldala $4\\text{ m}$?`,
+    figure: (
+      <EqualPerimeterRectanglesFigure
+        title="Adott kerületnél a négyzet területe a legnagyobb"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) Maximális terület:** a félkerület $a + b = 36 : 2 = 18\\text{ m}$. Adott kerület mellett a **négyzet** adja a legnagyobb területet, vagyis $a = b = 18 : 2 = 9\\text{ m}$:
+$$T_{\\max} = 9 \\cdot 9 = \\mathbf{81\\text{ m}^2}.$$`,
+      },
+      {
+        text: `**b) Összehasonlítás:** ha az egyik oldal $4\\text{ m}$, a másik oldal $18 - 4 = 14\\text{ m}$, így ennek területe:
+$$T_2 = 14 \\cdot 4 = 56\\text{ m}^2.$$
+A különbség: $81 - 56 = \\mathbf{25\\text{ m}^2}$.`,
+      },
+    ],
+    answer: `a) A legnagyobb terület **$81\\text{ m}^2$** ($9\\text{ m} \\times 9\\text{ m}$); b) **$25\\text{ m}^2$-rel** nagyobb.`,
+  },
+  {
+    type: 'example',
     title: 'Százalékos oldalváltozás hatása a téglalap területére',
     difficulty: 2,
     basedOn: 'A kerület és a terület változása az oldalak változásakor',
@@ -235,7 +326,7 @@ $$T' = (1{,}25 \\cdot a) \\cdot (0{,}8 \\cdot b) = (1{,}25 \\cdot 0{,}8) \\cdot 
   },
 
   // ══════════════════════════════════════════════════════════
-  // 3. HALADÓ FELADATOK (difficulty: 3)
+  // 3. HALADÓ FELADATOK (difficulty: 3) — 5 példa
   // ══════════════════════════════════════════════════════════
   { type: 'section', title: 'Haladó feladatok' },
   {
@@ -267,7 +358,7 @@ $$20 : 4 = 5\\text{ cm}.$$`,
     title: 'Kert körüli sétány területe és járólapozása',
     difficulty: 3,
     basedOn: 'Keret, sétány és összeragasztott alakzatok',
-    levels: HATODIK,
+    levels: HATODIK_NYOLCADIK,
     problem: `Egy $8\\text{ m}$ hosszú és $5\\text{ m}$ széles füves téglalap alakú virágágyást körben minden oldalán $1\\text{ m}$ széles járdával veszünk körül.
 a) Hány négyzetméter a járda területe?
 b) Hány darab $50\\text{ cm} \\times 50\\text{ cm}$-es négyzet alakú járólappal lehet kirakni ezt a járdát?`,
@@ -297,6 +388,36 @@ járólap szükséges.`,
       },
     ],
     answer: `a) A járda területe **$30\\text{ m}^2$**; b) **$120$** darab járólap kell hozzá.`,
+  },
+  {
+    type: 'example',
+    title: 'U-alakú udvar kerülete, területe és kerítése kapuval',
+    difficulty: 3,
+    basedOn: 'Hétköznapi alkalmazások, tipikus csapdák és ellenőrzés',
+    levels: HATODIK_NYOLCADIK,
+    problem: `Egy U alakú udvar befoglaló mérete $12\\text{ m} \\times 8\\text{ m}$, a felső oldal közepén pedig egy $6\\text{ m}$ széles és $5\\text{ m}$ mély téglalap alakú beugró öböl található.
+a) Hány négyzetméter az udvar területe?
+b) Hány méter kerítés szükséges az udvar teljes körbekerítéséhez, ha az alsó oldalon egy $3\\text{ m}$ széles kaput hagyunk ki?`,
+    figure: (
+      <CompositeTUShapeFigure
+        mode="u-shape"
+        title="U alakú udvar méretei (12 m × 8 m, 6 m × 5 m beugró)"
+        footer="Figyeld meg a két 5 m-es belső oldalfalat!"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) Terület kiegészítéssel:** a $12\\text{ m} \\times 8\\text{ m}$-es befoglaló téglalapból kivonjuk a $6\\text{ m} \\times 5\\text{ m}$-es öblöt:
+$$T = 12 \\cdot 8 - 6 \\cdot 5 = 96 - 30 = \\mathbf{66\\text{ m}^2}.$$`,
+      },
+      {
+        text: `**b) Kerület és kerítéshossz:** az U-alakzat teljes kerülete a befoglaló téglalap kerülete plusz a két $5\\text{ m}$-es belső fal:
+$$K = 2 \\cdot (12 + 8) + 2 \\cdot 5 = 40 + 10 = 50\\text{ m}.$$
+A $3\\text{ m}$-es kaput levonva a szükséges kerítés hossza:
+$$50 - 3 = \\mathbf{47\\text{ m}}.$$`,
+      },
+    ],
+    answer: `a) Az udvar területe **$66\\text{ m}^2$**; b) **$47\\text{ m}$** kerítés szükséges.`,
   },
   {
     type: 'example',
@@ -331,16 +452,70 @@ $$T_{\\text{nagy}} = 14^2 = \\mathbf{196\\text{ cm}^2}.$$
     ],
     answer: `A nagy négyzet területe **$196\\text{ cm}^2$**.`,
   },
+  {
+    type: 'example',
+    title: 'Szoba burkolása eltérő mértékegységű járólapokkal',
+    difficulty: 3,
+    basedOn: 'Hétköznapi alkalmazások, tipikus csapdák és ellenőrzés',
+    levels: NYOLCADIK,
+    problem: `Egy téglalap alakú előszoba hossza $4\\text{ m}$, szélessége $1{,}5\\text{ m}$. A padlót $50\\text{ cm} \\times 50\\text{ cm}$-es járólapokkal burkolják. Egy dobozban $5$ darab járólap van, és egy doboz ára $4800\\text{ Ft}$.
+a) Hány darab járólap szükséges pontosan?
+b) Hány dobozt kell vásárolni, és mennyibe kerül összesen?`,
+    figure: (
+      <TilingAndFencingFigure
+        title="Előszoba (4 m × 1,5 m) burkolása 50 cm-es lapokkal"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) Átváltás centiméterbe és darabszám:**
+- $4\\text{ m} = 400\\text{ cm}$, erre $400 : 50 = 8$ lap fér el egy sorban.
+- $1{,}5\\text{ m} = 150\\text{ cm}$, erre $150 : 50 = 3$ sor fér el.
+Mivel mindkét méret maradék nélkül osztható $50$-nel, a szükséges járólapok száma:
+$$8 \\cdot 3 = \\mathbf{24\\text{ darab}}.$$`,
+      },
+      {
+        text: `**b) Dobozok száma és költség:** mivel egy dobozban $5$ lap van, $24 : 5 = 4{,}8$ doboz kellene — csak egész dobozt lehet vásárolni, ezért **felfelé kerekítünk**: **$5$ doboz** szükséges ($5 \\cdot 5 = 25$ lap, $1$ lap tartalék marad).
+Összes költség:
+$$5 \\cdot 4800 = \\mathbf{24\\,000\\text{ Ft}}.$$`,
+      },
+    ],
+    answer: `a) **$24$** járólap; b) **$5$ doboz**, összesen **$24\\,000\\text{ Ft}$**.`,
+  },
 
-  // ── Tipikus hibák / Trükkök ───────────────────────────────────────────────
+  // ── Tipikus hibák / Trükkök (4 mistake blokk) ─────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
+    title: 'Összeragasztott négyzetek kerületét egyszerűen összeadja',
+    levels: NEGYEDIK,
+    wrong: `„Egy négyzet kerülete $12\\text{ cm}$, akkor két egymás mellé tett négyzet kerülete $12 + 12 = 24\\text{ cm}$!”`,
+    why: `A két összeérő oldal a közös határra, vagyis a téglalap **belsejébe** kerül, ezért egyik sem számít már bele a külső kerületbe!`,
+    right: `Mindkét négyzetből elvész egy $3\\text{ cm}$-es él, így $24 - 2 \\cdot 3 = \\mathbf{18\\text{ cm}}$ a kerület.`,
+  },
+  {
+    type: 'mistake',
     title: 'Elfelejti mindkét végen hozzáadni a keret vagy ösvény szélességét',
-    levels: HATODIK,
+    levels: HATODIK_NYOLCADIK,
     wrong: `„A $8\\text{ m} \\times 5\\text{ m}$-es ágyás köré $1\\text{ m}$-es ösvényt teszünk, akkor a külső téglalap $9\\text{ m} \\times 6\\text{ m}$-es lesz.”`,
     why: `Az ösvény **balra és jobbra** is, valamint **előre és hátra** is $1\\text{ m}$-rel szélesíti az ágyást, tehát mindkét mérethez $2 \\cdot 1 = 2\\text{ m}$-t kell hozzáadni!`,
     right: `Mindig **kétszer** add hozzá a szegély szélességét: $(a + 2d) \\times (b + 2d) = 10\\text{ m} \\times 7\\text{ m}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Azt hiszi, a kétszeres oldalhossz csak kétszeres területet ad',
+    levels: NYOLCADIK,
+    wrong: `„Ha a négyzet oldalát megduplázzuk, akkor a területe is $2$-szeresére nő.”`,
+    why: `A területben az oldal **önmagával szorzódik** ($a^2$), így mindkét irányban kétszereződik: $(2a) \\cdot (2a) = 4a^2$.`,
+    right: `Mindkét oldal $k$-szorosára növelésekor a kerület $k$-szorosára, a terület mindig **$k^2$-szeresére** változik!`,
+  },
+  {
+    type: 'mistake',
+    title: 'U-bemélyedésnél elfelejti a két befelé forduló falat a kerületből',
+    levels: NYOLCADIK,
+    wrong: `„A téglalap oldalából kivágtunk egy $3\\text{ cm}$ mély U-öblöt, de a lépcső-szabály miatt a kerület nem változott.”`,
+    why: `A lépcső-szabály csak **külső sarokkivágásra** igaz! Az U-öböl alja ugyan pótolja a kivágott felső élt, de a **két merőleges oldalfal** plusz határszakasz.`,
+    right: `U-bemélyedésnél mindig adj hozzá **$2 \\cdot d$**-t a befoglaló téglalap kerületéhez!`,
   },
   {
     type: 'tip',
@@ -350,7 +525,7 @@ $$T_{\\text{nagy}} = 14^2 = \\mathbf{196\\text{ cm}^2}.$$
   },
 
   // ══════════════════════════════════════════════════════════
-  // ÍGY JÖHET A FELVÉTELIN (exam-task)
+  // ÍGY JÖHET A FELVÉTELIN (exam-task — VÁLTOZATLANUL MEGŐRIZVE!)
   // ══════════════════════════════════════════════════════════
   { type: 'section', title: 'Így jöhet a felvételin' },
   {
@@ -475,7 +650,7 @@ $$K_{\\text{új}} = 70 + 2 \\cdot 3 = \\mathbf{76\\text{ cm}}.$$`,
     type: 'link',
     levels: HATODIK,
     target: 'theory',
-    body: `Szeretnéd átismételni a darabolást, a kiegészítést vagy a kerti ösvény szabályát? Kattints vissza a Tananyag fülre!`,
+    body: `Szeretnéd átismételni a darabolást, az arányos oldalakat vagy a kerti ösvény szabályát? Kattints vissza a Tananyag fülre!`,
   },
   {
     type: 'link',

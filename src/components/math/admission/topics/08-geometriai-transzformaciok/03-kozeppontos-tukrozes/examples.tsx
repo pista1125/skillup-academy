@@ -1,11 +1,15 @@
 import type { LessonBlock } from '../../../types';
 import {
+  CentralAngleAlternateFigure,
+  CentralFixLinesFigure,
+  CentralLettersSymmetryFigure,
   CentralQuizGridFigure,
   CentralReflectionPointFigure,
   CentralReflectionTriangleFigure,
   CentralSegmentParallelogramFigure,
   CentralSymmetryShapesFigure,
   ParallelogramSymmetryFigure,
+  TwoPerpendicularAxesFigure,
 } from './figures';
 
 /**
@@ -15,12 +19,13 @@ import {
 export const kozeppontosExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
-    body: `A 8. osztályos központi felvételin a **középpontos tükrözés és középpontos szimmetria** önállóan és más geometriai témákba ágyazva is előkerül: négyzethálós tükörkép-rajzolásnál, szimmetrikus síkidomok (és betűk) válogatásánál, valamint **paralelogrammák**, **rombuszok** és **téglalapok** oldal-, szög- és átlószámításánál.`,
+    body: `A 8. osztályos központi felvételin a **középpontos tükrözés és középpontos szimmetria** önállóan és más geometriai témákba ágyazva is előkerül: négyzethálós tükörkép-rajzolásnál, szimmetrikus síkidomok (és betűk) válogatásánál, váltószöges szögszámításnál, valamint **paralelogrammák**, **rombuszok** és **téglalapok** oldal-, szög- és átlószámításánál.`,
     typicalTasks: [
       'Pont vagy sokszög középpontos tükörképének megkeresése négyzethálón (lépésszámlálással)',
       'Két pontból vagy két szakaszból a tükrözés középpontjának (felezőpont) meghatározása',
-      'Tengelyesen és/vagy középpontosan szimmetrikus alakzatok felismerése és megkülönböztetése',
+      'Tengelyesen és/vagy középpontosan szimmetrikus alakzatok és nagybetűk felismerése, négyes besorolása',
       'Paralelogramma szögeinek, oldalainak és átlóinak kiszámítása a középpontos szimmetria alapján',
+      'Szögszámítás és szakaszszámítás párhuzamos képszakaszok és két merőleges tükörtengely segítségével',
     ],
   },
 
@@ -114,6 +119,96 @@ A középpontos tükrözés távolságtartó, ezért **$P'Q' = PQ$** (és $P'Q' 
     ],
     answer: `Középpontosan szimmetrikus: **(2) rombusz** (átlók metszéspontja), **(4) szabályos hatszög** (főátlók metszéspontja), **(6) kör** (kör középpontja).`,
   },
+  {
+    type: 'example',
+    title: 'A tükrözés középpontjának megkeresése négyzethálón',
+    difficulty: 1,
+    basedOn: 'A középpontos tükrözés fogalma és szerkesztése',
+    problem: `A négyzethálón adott az $A(1; 5)$ pont és középpontos tükörképe, az $A'(9; 1)$ pont (oszlop; sor).
+a) Határozd meg a tükrözés $O$ középpontjának helyét a rácson!
+b) Ugyanerre az $O$ középpontra tükrözve hova kerül a $B(3; 2)$ pont tükörképe, $B'$?`,
+    figure: (
+      <CentralQuizGridFigure
+        cols={10}
+        rows={6}
+        segments={[{ from: [1, 5], to: [9, 1], color: '#64748b', dashed: true, width: 1.5 }]}
+        points={[
+          { pos: [1, 5], label: 'A', color: '#4f46e5', dx: -10, dy: 12 },
+          { pos: [9, 1], label: "A'", color: '#7c3aed', dx: 12, dy: -8 },
+          { pos: [3, 2], label: 'B', color: '#059669', dx: -10, dy: -8 },
+        ]}
+        title="Keresd meg az O középpontot A és A' alapján!"
+        footer="O mindig az AA' szakasz felezőpontja"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) $O$ megkeresése felezéssel:** $A(1; 5)$-ből $A'(9; 1)$-be **$8$ egységet jobbra** ($9 - 1 = 8$) és **$4$ egységet felfelé** ($5 - 1 = 4$) lépünk.
+Ennek pontosan a fele **$4$ jobbra, $2$ fel**:
+$$O = (1 + 4;\\ 5 - 2) = \\mathbf{(5; 3)}$$`,
+      },
+      {
+        text: `**b) $B(3; 2)$ tükrözése $O(5; 3)$-ra:** $B$-ből $O$-ba **$2$ jobbra, $1$ le** vezet.
+$O$-ból még **$2$-t jobbra, $1$-et le** lépve kapjuk $B'$-t:
+$$B' = (5 + 2;\\ 3 + 1) = \\mathbf{(7; 4)}$$`,
+      },
+    ],
+    answer: `a) $O(5; 3)$; b) $B'(7; 4)$.`,
+  },
+  {
+    type: 'example',
+    title: 'Fixpont és fix egyenesek felismerése középpontos tükrözésnél',
+    difficulty: 1,
+    basedOn: 'A középpontos tükrözés tulajdonságai',
+    problem: `Az $O$ pontra vonatkozó középpontos tükrözés során vizsgáljuk meg az alábbi három állítást, és döntsük el róluk, hogy **IGAZ** vagy **HAMIS**!
+a) Ha egy $f$ egyenes átmegy az $O$ ponton, akkor az $f$ egyenes képe önmaga ($f' = f$).
+b) Az $O$ ponton átmenő $f$ egyenesnek minden pontja fixpont.
+c) Ha egy $e$ egyenes nem megy át $O$-n, akkor az $e$ és $e'$ egyeneseknek nincs közös pontjuk.`,
+    figure: (
+      <CentralFixLinesFigure
+        title="Fix egyenes (f) és párhuzamos képegyenes (e')"
+        footer="Döntsd el a három állítás igazságértékét az ábra segítségével!"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) IGAZ:** Az $O$-n átmenő $f$ egyenes minden $Q$ pontjának $O$-ra vett tükörképe is az $f$ egyenesen fekszik (mivel $Q, O, Q'$ egy egyenesen vannak), tehát az egész egyenes önmagára képződik ($f' = f$).`,
+      },
+      {
+        text: `**b) HAMIS:** Csak maga az **$O$ középpont** fixpont! Az $f$ egyenes többi pontja elmozdul az $O$ túloldalára ($Q \\mapsto Q'$, ahol $Q' \\ne Q$).`,
+      },
+      {
+        text: `**c) IGAZ:** Ha $e$ nem megy át $O$-n, akkor $e' \\parallel e$, és $e'$ az $O$ másik oldalán fekszik, tehát két különböző párhuzamos egyenesről van szó — metszéspontjuk (közös pontjuk) nincs.`,
+      },
+    ],
+    answer: `a) IGAZ; b) HAMIS (csak $O$ fixpont); c) IGAZ ($e' \\parallel e$ és nem esnek egybe).`,
+  },
+  {
+    type: 'example',
+    title: 'Nagybetűk és síkidomok négyes szimmetria-besorolása',
+    difficulty: 1,
+    basedOn: 'Középpontos és tengelyes szimmetria összehasonlítása',
+    problem: `Sorold be a következő $6$ alakzatot/nyomtatott nagybetűt a négy szimmetria-kategóriába (*csak tengelyes*, *csak középpontos*, *mindkettő*, *egyik sem*):
+**Z, X, M, P, téglalap, egyenlő szárú háromszög.**`,
+    figure: (
+      <CentralLettersSymmetryFigure
+        title="Emlékeztető a négy szimmetria-kategóriához"
+        footer="Próbáld ki fejben a tükörtengelyt és a 180°-os elforgatást is!"
+      />
+    ),
+    steps: [
+      {
+        text: `**Vizsgáljuk meg sorban mind a hat elemet:**
+- **Z:** $180^\\circ$-kal elforgatva ugyanaz a Z betű, de nincs szimmetriatengelye $\\implies$ **csak középpontos**.
+- **X:** vízszintes és függőleges tükörtengelye is van, és $180^\\circ$-ra önmagába fordul $\\implies$ **mindkettő**.
+- **M:** függőleges tükörtengelye van, de fejjel lefelé W lesz belőle $\\implies$ **csak tengelyes**.
+- **P:** sem tükörtengelye, sem szimmetriaközéppontja nincs $\\implies$ **egyik sem**.
+- **Téglalap:** $2$ szimmetriatengelye és $1$ szimmetriaközéppontja van $\\implies$ **mindkettő**.
+- **Egyenlő szárú háromszög:** $1$ szimmetriatengelye van (ha nem szabályos), de háromszögként nem lehet középpontos $\\implies$ **csak tengelyes**.`,
+      },
+    ],
+    answer: `Csak tengelyes: **M, egyenlő szárú háromszög**; csak középpontos: **Z**; mindkettő: **X, téglalap**; egyik sem: **P**.`,
+  },
 
   // ── Közepes feladatok (difficulty: 2) ──────────────────────
   { type: 'section', title: 'Közepes feladatok' },
@@ -160,7 +255,7 @@ Továbbá bármely szakasz középpontos tükörképe **párhuzamos** az eredeti
     type: 'example',
     title: 'Paralelogramma szögei és átlói a középpontos szimmetriából',
     difficulty: 2,
-    basedOn: 'A paralelogramma tulajdonságai a középpontos szimmetriából',
+    basedOn: 'A paralelogramma tulajdonságai középpontos szimmetriából',
     problem: `Az $ABCD$ paralelogramma két átlójának metszéspontja $O$. Tudjuk, hogy $\\sphericalangle DAB = 64^\\circ$, $AO = 5{,}5\\text{ cm}$ és $BD = 9\\text{ cm}$.
 a) Hány fokos a paralelogramma többi belső szöge ($\\sphericalangle ABC$, $\\sphericalangle BCD$, $\\sphericalangle CDA$)?
 b) Mekkora az $AC$ átló és a $BO$ félátló hossza?`,
@@ -191,6 +286,101 @@ $$\\sphericalangle ABC = \\sphericalangle CDA = 180^\\circ - 64^\\circ = \\mathb
     ],
     answer: `a) $\\sphericalangle BCD = 64^\\circ$, $\\sphericalangle ABC = \\sphericalangle CDA = 116^\\circ$; b) $AC = 11\\text{ cm}$, $BO = 4{,}5\\text{ cm}$.`,
   },
+  {
+    type: 'example',
+    title: 'Párhuzamos egyenesek távolsága és szakasz képe',
+    difficulty: 2,
+    basedOn: 'Szakaszok és egyenesek képe: párhuzamos és egyenlő szakaszok',
+    problem: `Az $e$ egyenesen felvesszük az $AB = 7\\text{ cm}$ hosszú szakaszt. Az $O$ pont az $e$ egyenestől $4{,}2\\text{ cm}$ távolságra van. Tükrözzük az $e$ egyenest és az $AB$ szakaszt az $O$ pontra ($e'$ és $A'B'$)!
+a) Milyen messze van egymástól az $e$ és az $e'$ egyenes?
+b) Mekkora az $ABA'B'$ négyszög területe?`,
+    figure: (
+      <CentralSegmentParallelogramFigure
+        showParallelogramEdges
+        labelAB="7 cm"
+        labelA1B1="7 cm"
+        title="AB szakasz tükrözése O-ra: az ABA′B′ paralelogramma"
+        footer="Az e és e' párhuzamos egyenesek távolsága a paralelogramma magassága!"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) Az $e$ és $e'$ egyenesek távolsága:** Mivel $O$ nincs rajta az $e$ egyenesen, $e' \\parallel e$, és mindkettő $4{,}2\\text{ cm}$-re van $O$-tól a két ellentétes oldalon:
+$$d(e, e') = 2 \\cdot 4{,}2\\text{ cm} = \\mathbf{8{,}4\\text{ cm}}$$`,
+      },
+      {
+        text: `**b) Az $ABA'B'$ paralelogramma területe:** Az $ABA'B'$ négyszög paralelogramma, amelynek $AB = 7\\text{ cm}$ oldalához tartozó magassága pontosan a két párhuzamos oldal ($e$ és $e'$) távolsága, vagyis $m = 8{,}4\\text{ cm}$:
+$$T = AB \\cdot m = 7 \\cdot 8{,}4 = \\mathbf{58{,}8\\text{ cm}^2}$$`,
+      },
+    ],
+    answer: `a) $8{,}4\\text{ cm}$; b) $58{,}8\\text{ cm}^2$.`,
+  },
+  {
+    type: 'example',
+    title: 'Szögszámítás váltószögekkel középpontos tükrözés után',
+    difficulty: 2,
+    basedOn: 'Szögszámítás és szakaszszámítás középpontos tükrözéssel',
+    problem: `Az $AB$ szakaszt tükrözzük a nem rajta lévő $O$ pontra, így kapjuk az $A'B'$ szakaszt. Tudjuk, hogy $\\sphericalangle OAB = 34^\\circ$, $\\sphericalangle OBA = 68^\\circ$ és $AB = 8\\text{ cm}$.
+a) Hány fokos az $\\sphericalangle OA'B'$ és az $\\sphericalangle A'OB'$ szög?
+b) Ha $OA = 5\\text{ cm}$ és $OB = 4\\text{ cm}$, mekkora az $\\triangle OA'B'$ háromszög kerülete?`,
+    figure: (
+      <CentralAngleAlternateFigure
+        angleA="34°"
+        angleA1="?"
+        angleB="68°"
+        angleO="?"
+        labelAB="8 cm"
+        labelA1B1="?"
+        title="Szögszámítás az OAB és OA′B′ háromszögekben"
+        footer="Használd a váltószögeket és a középpontos tükrözés egybevágóságát!"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) Szögek:** Mivel $AB \\parallel A'B'$ és az $AA'$ egyenes metszi őket, az $\\sphericalangle OA'B'$ és az $\\sphericalangle OAB$ **váltószögek** (és a tükrözés szögtartása miatt is egyenlők):
+$$\\sphericalangle OA'B' = \\sphericalangle OAB = \\mathbf{34^\\circ}$$
+Az $\\triangle OAB$ háromszög belső szögeinek összege $180^\\circ$, így:
+$$\\sphericalangle AOB = 180^\\circ - (34^\\circ + 68^\\circ) = 180^\\circ - 102^\\circ = 78^\\circ$$
+Csúcsszögek (és szögtartás) miatt $\\sphericalangle A'OB' = \\sphericalangle AOB = \\mathbf{78^\\circ}$.`,
+      },
+      {
+        text: `**b) Az $\\triangle OA'B'$ kerülete:** A középpontos tükrözés távolságtartó, ezért $OA' = OA = 5\\text{ cm}$, $OB' = OB = 4\\text{ cm}$ és $A'B' = AB = 8\\text{ cm}$:
+$$K = 5 + 4 + 8 = \\mathbf{17\\text{ cm}}$$`,
+      },
+    ],
+    answer: `a) $\\sphericalangle OA'B' = 34^\\circ$, $\\sphericalangle A'OB' = 78^\\circ$; b) $K = 17\\text{ cm}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Két merőleges tengelyre való egymás utáni tükrözés',
+    difficulty: 2,
+    basedOn: 'Középpontos tükrözés mint 180°-os forgatás és két merőleges tengelyes tükrözés',
+    problem: `A koordináta-rendszerben adott a $P(-4; 3)$ pont. Először tükrözzük $P$-t az $y$-tengelyre ($P_1$), majd $P_1$-et az $x$-tengelyre ($P'$).
+a) Add meg a $P_1$ és a $P'$ pont koordinátáit!
+b) Melyik egyetlen transzformáció viszi át közvetlenül $P$-t $P'$-be?
+c) Mekkora a $PP'$ szakasz hossza, ha $OP = 5$ egység?`,
+    figure: (
+      <TwoPerpendicularAxesFigure
+        title="Egymás utáni tükrözés az y- és az x-tengelyre"
+        footer="Az y-tengely és az x-tengely merőleges egymásra, metszéspontjuk az O origó"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) A két tükrözés lépésenként:**
+- Az $y$-tengelyre tükrözve az első koordináta előjele fordul meg: $P(-4; 3) \\mapsto P_1\\mathbf{(4; 3)}$.
+- Az $x$-tengelyre tükrözve a második koordináta előjele fordul meg: $P_1(4; 3) \\mapsto P'\\mathbf{(4; -3)}$.`,
+      },
+      {
+        text: `**b) Egyetlen transzformáció:** Mivel a két tengely merőleges egymásra és az $O(0; 0)$ origóban metszi egymást, a két tengelyes tükrözés együtt pontosan az **$O(0; 0)$ origóra vonatkozó középpontos tükrözés** (vagyis az $O$ körüli $180^\\circ$-os forgatás).`,
+      },
+      {
+        text: `**c) A $PP'$ távolság:** Mivel $O$ a $PP'$ szakasz felezőpontja és $OP = 5$ egység:
+$$PP' = 2 \\cdot OP = 2 \\cdot 5 = \\mathbf{10\\text{ egység}}$$`,
+      },
+    ],
+    answer: `a) $P_1(4; 3)$, $P'(4; -3)$; b) origóra való középpontos tükrözés ($180^\\circ$-os forgatás); c) $PP' = 10$ egység.`,
+  },
 
   // ── Összetettebb feladatok (difficulty: 3) ─────────────────
   { type: 'section', title: 'Összetettebb feladatok' },
@@ -198,7 +388,7 @@ $$\\sphericalangle ABC = \\sphericalangle CDA = 180^\\circ - 64^\\circ = \\mathb
     type: 'example',
     title: 'Szakasz tükrözése középpontra és a keletkező négyszög vizsgálata',
     difficulty: 3,
-    basedOn: 'A középpontos tükrözés tulajdonságai',
+    basedOn: 'Szakaszok és egyenesek képe: párhuzamos és egyenlő szakaszok',
     problem: `Adott egy $AB$ szakasz és egy az egyenesén kívüli $O$ pont. Tükrözzük az $AB$ szakaszt az $O$ pontra, a tükörkép legyen $A'B'$. Tudjuk, hogy $OA = 5\\text{ cm}$, $OB = 5\\text{ cm}$ és $OA \\perp OB$.
 a) Milyen különleges négyszög az $ABA'B'$ négyszög? Indokold középpontos szimmetriával!
 b) Mekkora az $AA'$ és $BB'$ átlók hossza?`,
@@ -217,7 +407,7 @@ b) Mekkora az $AA'$ és $BB'$ átlók hossza?`,
         text: `**a) A négyszög típusa:** Mivel $A'$ az $A$, $B'$ pedig a $B$ középpontos tükörképe az $O$ pontra, az $O$ pont **felezi az $AA'$ és a $BB'$ átlókat**, tehát az $ABA'B'$ négyszög biztosan **paralelogramma** (szimmetriaközéppontja $O$).
 Továbbá $OA = OB = 5\\text{ cm}$ miatt $AA' = 2 \\cdot 5 = 10\\text{ cm}$ és $BB' = 2 \\cdot 5 = 10\\text{ cm}$ — vagyis az átlók **egyenlők**.
 Ráadásul $OA \\perp OB$ miatt az átlók **merőlegesek** is egymásra!
-Egy olyan paralelogramma, amelynek átlói egyenlők és merőlegesek is egymásra, pontosan **négyzet** *(vagy ha csak az átlókból nézzük: mivel $OA = OB$ és $OA \\perp OB$, a négy oldal is egyenlő és a szögek $90^\\circ$-osak)*.`,
+Egy olyan paralelogramma, amelynek átlói egyenlők és merőlegesek is egymásra, pontosan **négyzet**.`,
       },
       {
         text: `**b) Az átlók hossza:**
@@ -230,7 +420,7 @@ $$AA' = 2 \\cdot OA = 10\\text{ cm}, \\qquad BB' = 2 \\cdot OB = 10\\text{ cm}$$
     type: 'example',
     title: 'Paralelogramma hiányzó csúcsának és szögének meghatározása',
     difficulty: 3,
-    basedOn: 'A paralelogramma tulajdonságai a középpontos szimmetriából',
+    basedOn: 'A paralelogramma tulajdonságai középpontos szimmetriából',
     problem: `Egy $ABCD$ paralelogramma két szomszédos csúcsa és az átlók $O$ metszéspontja látható a négyzethálón: $A$ és $B$ adott, valamint $O$. Emellett tudjuk, hogy a paralelogramma két szomszédos belső szöge közül az egyik $36^\\circ$-kal nagyobb a másiknál.
 a) Határozd meg a $C$ és $D$ csúcsok helyét a négyzethálón középpontos tükrözéssel!
 b) Hány fokosak a paralelogramma belső szögei?`,
@@ -286,6 +476,76 @@ A nagyobb szög $72^\\circ + 36^\\circ = 108^\\circ$. A középpontos szimmetria
     ],
     answer: `a) $C$ az $A$, $D$ a $B$ középpontos tükörképe $O$-ra; b) a paralelogramma szögei $72^\\circ, 108^\\circ, 72^\\circ, 108^\\circ$.`,
   },
+  {
+    type: 'example',
+    title: 'Rombusz és téglalap felismerése átlók és szimmetria alapján',
+    difficulty: 3,
+    basedOn: 'Középpontos és tengelyes szimmetria összehasonlítása',
+    problem: `Egy $ABCD$ négyszög középpontosan szimmetrikus az átlói $O$ metszéspontjára, és pontosan $2$ szimmetriatengelye van.
+a) Melyik két négyszögtípus jöhet szóba?
+b) Tudjuk továbbá, hogy az átlói merőlegesek egymásra ($AC \\perp BD$), és $AC = 12\\text{ cm}$, $BD = 16\\text{ cm}$. Mekkora a négyszög oldala és területe?`,
+    figure: (
+      <CentralSymmetryShapesFigure
+        mode="single"
+        shape="rhombus"
+        showDiagonals
+        showRightAngles
+        title="Középpontosan szimmetrikus négyszög 2 tengellyel és merőleges átlókkal"
+        footer="Az O pont felezi mindkét átlót, és derékszögű háromszögekre bontja az alakzatot"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) A két lehetséges négyszög:** A középpontosan szimmetrikus négyszögek pontosan a paralelogrammák. Közülük az általános paralelogrammának $0$, a négyzetnek $4$, míg a **téglalapnak** (nem négyzet) és a **rombusznak** (nem négyzet) pontosan **$2$ szimmetriatengelye** van.`,
+      },
+      {
+        text: `**b) Oldal és terület:** Mivel az átlók merőlegesek egymásra (és nem egyenlők: $12 \\ne 16$), az alakzat **rombusz**.
+A középpontos szimmetria miatt $O$ felezi az átlókat:
+$$AO = 12 : 2 = 6\\text{ cm}, \\qquad BO = 16 : 2 = 8\\text{ cm}$$
+Az $\\triangle AOB$ derékszögű háromszögben Pitagorasz tételével az oldal:
+$$AB = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = \\mathbf{10\\text{ cm}}$$
+A rombusz területe az átlók szorzatának fele:
+$$T = \\frac{AC \\cdot BD}{2} = \\frac{12 \\cdot 16}{2} = \\mathbf{96\\text{ cm}^2}$$`,
+      },
+    ],
+    answer: `a) Téglalap vagy rombusz (nem négyzet); b) rombusz, oldala $10\\text{ cm}$, területe $96\\text{ cm}^2$.`,
+  },
+  {
+    type: 'example',
+    title: 'Két egymás utáni középpontos tükrözés különböző pontokra',
+    difficulty: 3,
+    basedOn: 'Tipikus hibák és gyors ellenőrzési lista középpontos tükrözésnél',
+    problem: `Egy egyenesen sorrendben fekszenek az $A$, $O_1$ és $O_2$ pontok úgy, hogy $AO_1 = 3\\text{ cm}$ és $O_1O_2 = 5\\text{ cm}$. Először tükrözzük az $A$ pontot az $O_1$ pontra ($A'$), majd az $A'$ pontot az $O_2$ pontra ($A''$).
+a) Milyen messze van $A'$ az $O_2$ ponttól?
+b) Mekkora az $AA''$ távolság, és milyen egyetlen transzformációval egyenértékű két egymás utáni középpontos tükrözés ($O_1$-re, majd $O_2$-re)?`,
+    figure: (
+      <CentralReflectionPointFigure
+        variant="distance-quiz"
+        showCompassArc={false}
+        pointLabel="A"
+        centerLabel="O₁"
+        imageLabel="A'"
+        distLeft="3 cm"
+        distRight="3 cm"
+        title="Első lépés: A tükrözése O₁-re (AO₁ = O₁A' = 3 cm)"
+        footer="Készíts számegyeneses vázlatot A, O₁, A', O₂ és A'' sorrendjéről!"
+      />
+    ),
+    steps: [
+      {
+        text: `**a) Helyezzük el a pontokat egy számegyenesen!** Legyen $A = 0$, ekkor $O_1 = 3$ és $O_2 = 3 + 5 = 8$.
+- $A$-t $O_1 = 3$-ra tükrözve $A' = 3 + 3 = \\mathbf{6}$.
+- Így $A'$ és $O_2$ távolsága: $A'O_2 = 8 - 6 = \\mathbf{2\\text{ cm}}$.`,
+      },
+      {
+        text: `**b) Második tükrözés ($A' \\to A''$ az $O_2 = 8$ pontra):**
+Mivel $A' = 6$ pont $2\\text{ cm}$-rel balra van $O_2 = 8$-tól, a tükörképe $2\\text{ cm}$-rel jobbra lesz:
+$$A'' = 8 + 2 = 10 \\implies AA'' = 10 - 0 = \\mathbf{10\\text{ cm}}$$
+Figyeld meg: $AA'' = 10\\text{ cm} = 2 \\cdot O_1O_2$! Két egymás utáni középpontos tükrözés ($O_1$-re, majd $O_2$-re) mindig egy **$2 \\cdot \\overrightarrow{O_1O_2}$ vektorú eltolással** egyenértékű!`,
+      },
+    ],
+    answer: `a) $A'O_2 = 2\\text{ cm}$; b) $AA'' = 10\\text{ cm}$, és a két középpontos tükrözés együtt egy $2 \\cdot O_1O_2 = 10\\text{ cm}$-es eltolás.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
@@ -302,6 +562,20 @@ A nagyobb szög $72^\\circ + 36^\\circ = 108^\\circ$. A középpontos szimmetria
     wrong: `„Az egyenlő szárú trapéz szép szimmetrikus, tehát van középpontos szimmetriája is.”`,
     why: `Az egyenlő szárú trapéznak **tengelyes** szimmetriája van (1 szimmetriatengely), de ha $180^\\circ$-kal elforgatjuk, a két különböző hosszúságú alapja helyet cserél, így nem fedi önmagát.`,
     right: `A trapézok közül kizárólag a **paralelogrammák** (és speciális eseteik: téglalap, rombusz, négyzet) középpontosan szimmetrikusak.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Az általános paralelogrammának tükörtengelyeket tulajdonítanak',
+    wrong: `„A paralelogramma átlói a szimmetriatengelyei is.”`,
+    why: `Ha egy általános paralelogrammát az egyik átlójára tükrözöl, a rövidebb és a hosszabb oldala nem fedi egymást! Az átlók csak a **rombusznál** (és négyzetnél) szimmetriatengelyek.`,
+    right: `Az általános paralelogrammának **$0$ szimmetriatengelye** van, de **$1$ szimmetriaközéppontja** (az átlók metszéspontja).`,
+  },
+  {
+    type: 'mistake',
+    title: 'A fix egyenes pontjainak fixpontként való kezelése',
+    wrong: `„Mivel az $O$-n átmenő egyenes fix egyenes, minden rajta lévő $P$ pontra $P' = P$.”`,
+    why: `Az egyenes egésze marad önmagában, de a rajta lévő pontok $O$ kivételével átkerülnek $O$ túloldalára ($OP = OP'$).`,
+    right: `Középpontos tükrözésnél kizárólag **egyetlen fixpont** létezik: maga az **$O$ középpont**.`,
   },
   {
     type: 'tip',

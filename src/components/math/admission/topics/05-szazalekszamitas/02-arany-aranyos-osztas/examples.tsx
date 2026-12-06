@@ -1,7 +1,9 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
+  GeometricRatioDiagram,
   MixtureBeakerDiagram,
   RatioChainLink,
+  RatioChangeCompare,
   RatioPartsBar,
   RatioSimplifyCard,
 } from './figures';
@@ -24,7 +26,7 @@ export const aranyExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos központi írásbelin az arányok sokszor a többlépéses szöveges feladatokban vagy geometriai példákban bújnak meg: háromtagú arányok ($a : b : c$), törtes és tizedestörtes arányok egészre hozása, két arány **összekapcsolása** közös tag segítségével, illetve téglalap/háromszög méreteinek kiszámítása. Érdemes az **egységrész-módszert** ($1\\text{ rész} = x$) és a tiszta lépésenkénti leírást alkalmazni.`,
+    body: `A 8. osztályos központi írásbelin az arányok sokszor a többlépéses szöveges feladatokban vagy geometriai példákban bújnak meg: háromtagú arányok ($a : b : c$), törtes és tizedestörtes arányok egészre hozása, két arány **összekapcsolása** közös tag segítségével, **arányváltozás** (hozzáadás/átadás), illetve téglalap/háromszög/szakasz méreteinek kiszámítása. Érdemes az **egységrész-módszert** ($1\\text{ rész} = x$) és a tiszta lépésenkénti leírást alkalmazni.`,
     typicalTasks: [
       'Hozd a legegyszerűbb egész számokból álló alakra az 1/2 : 2/3 : 3/4 arányt!',
       'Ha a : b = 2 : 3 és b : c = 4 : 5, mekkora az a, b, c aránya és értéke, ha összegük 105?',
@@ -34,6 +36,33 @@ export const aranyExamples: LessonBlock[] = [
 
   // ── Alapfeladatok ──────────────────────────────────────────
   { type: 'section', title: 'Alapfeladatok' },
+  {
+    type: 'example',
+    title: 'Rész–rész és rész–egész arány osztálylétszámnál',
+    difficulty: 1,
+    levels: HATODIK,
+    basedOn: 'Az arány jelentése, tagjai és a sorrend fontossága',
+    problem: `Egy $6.$ osztályban **$14$ lány** és **$21$ fiú** jár. Írd fel a legegyszerűbb egész számokból álló alakban:
+a) a **fiúk és a lányok** számának arányát,
+b) a **lányok és az összes diák** számának arányát!`,
+    steps: [
+      {
+        text: `**a)** Figyelj a sorrendre! Elöl a **fiúk** állnak ($21$), hátul a **lányok** ($14$). A közös osztójuk a $7$:
+$$
+21 : 14 \\xrightarrow{:7} \\mathbf{3 : 2}
+$$`,
+      },
+      {
+        text: `**b)** Először számoljuk ki az **összes diák** létszámát: $14 + 21 = 35$ fő.
+A lányok és az összes diák aránya ($\\text{LNKO}(14; 35) = 7$):
+$$
+14 : 35 \\xrightarrow{:7} \\mathbf{2 : 5}
+$$
+*(Ellenőrzés: a $3 : 2$ arányból is látszik, hogy a lányok $2$ részt, az összes diák $3 + 2 = 5$ részt alkot. ✓)*`,
+      },
+    ],
+    answer: `a) 3 : 2; b) 2 : 5.`,
+  },
   {
     type: 'example',
     title: 'Arány felírása és egyszerűsítése eltérő mértékegységgel',
@@ -74,7 +103,7 @@ $$`,
     type: 'example',
     title: 'Arányos osztás adott összegből',
     difficulty: 1,
-    basedOn: 'Arányos osztás: az egységrész-módszer',
+    basedOn: 'Arányos osztás: az egységrész-módszer (összeg adott)',
     problem: `Két barát, Bence és Dániel $4 : 5$ arányban oszt el egymás között $7200\\text{ Ft}$-ot. Hány forintot kap Bence, és mennyit Dániel?`,
     steps: [
       {
@@ -145,7 +174,7 @@ $$`,
     type: 'example',
     title: 'Arányos osztás adott különbségből',
     difficulty: 2,
-    basedOn: 'Arányos osztás: az egységrész-módszer',
+    basedOn: 'Arányos osztás, ha a különbség vagy az egyik rész adott',
     problem: `Egy iskolai könyvtárban a regények és a képregények számának aránya $7 : 3$. Ha regényből $120$ darabbal több van, mint képregényből, hány regény és hány képregény van a könyvtárban?`,
     figure: (
       <RatioPartsBar
@@ -181,10 +210,40 @@ $$`,
   },
   {
     type: 'example',
+    title: 'Arányos osztás adott egyik részből: festékkeverés',
+    difficulty: 2,
+    levels: HATODIK,
+    basedOn: 'Arányos osztás, ha a különbség vagy az egyik rész adott',
+    problem: `Egy festő zöld festéket kever úgy, hogy **sárga** és **kék** festéket **$3 : 4$ arányban** önt össze.
+a) Ha **$18\\text{ dl}$ sárga** festéket használ fel, hány dl **kék** festéket kell hozzákevernie?
+b) Hány liter **zöld** festék keletkezik összesen?`,
+    steps: [
+      {
+        text: `**a)** Itt nem az összeg, hanem az **egyik rész** (a sárga festék, vagyis $3\\text{ rész}$) adott:
+$$
+3\\text{ rész} = 18\\text{ dl} \\implies 1\\text{ rész} = 18 : 3 = 6\\text{ dl}.
+$$
+A kék festék $4\\text{ rész}$, tehát:
+$$
+4 \\cdot 6 = \\mathbf{24\\text{ dl}}.
+$$`,
+      },
+      {
+        text: `**b)** Összesen $3 + 4 = 7\\text{ rész}$ zöld festék készül:
+$$
+18 + 24 = 42\\text{ dl} = \\mathbf{4{,}2\\text{ liter}}.
+$$
+*(Ellenőrzés: $7 \\cdot 6 = 42\\text{ dl}$, és $18 : 24 \\xrightarrow{:6} 3 : 4$. ✓)*`,
+      },
+    ],
+    answer: `a) 24 dl kék festék kell; b) összesen 4,2 liter (42 dl) zöld festék keletkezik.`,
+  },
+  {
+    type: 'example',
     title: 'Szörp és víz keverése adott összetevőből',
     difficulty: 2,
     levels: HATODIK,
-    basedOn: 'Keverékek és geometriai arányfeladatok',
+    basedOn: 'Keverékek, receptek és aránypárok ellenőrzése',
     problem: `A málnaszörp flakonján ez áll: *„Keverési arány $1 : 6$”* (vagyis $1$ rész szörphöz $6$ rész vizet öntünk).
 a) Hány liter üdítőital készíthető $0{,}5\\text{ liter}$ szörpből?
 b) Hány dl szörp és hány dl víz kell, ha pontosan $2{,}8\\text{ liter}$ ($28\\text{ dl}$) italt szeretnénk keverni?`,
@@ -262,8 +321,9 @@ $$`,
     title: 'Téglalap oldalai kerületből és arányból',
     difficulty: 2,
     levels: NYOLCADIK,
-    basedOn: 'Keverékek és geometriai arányfeladatok',
+    basedOn: 'Geometriai arányfeladatok',
     problem: `Egy téglalap két szomszédos oldalának aránya $3 : 5$, a téglalap kerülete pedig $64\\text{ cm}$. Mekkora a téglalap területe?`,
+    figure: <GeometricRatioDiagram maxWidth={430} />,
     steps: [
       {
         text: `Először számoljuk ki a **félkerületet**, vagyis a két szomszédos oldal összegét!
@@ -296,7 +356,7 @@ $$`,
     title: 'Kétlépcsős arányváltozás átadással és ajándékkal',
     difficulty: 3,
     levels: HATODIK,
-    basedOn: 'Arányos osztás: az egységrész-módszer',
+    basedOn: 'Arányos osztás, ha a különbség vagy az egyik rész adott',
     problem: `Anna és Bence matricáinak aránya kezdetben $3 : 5$, és Bencének $16$-tal több matricája van, mint Annának.
 a) Hány matricája van egyenként?
 b) Hány matricát adjon át Bence Annának, hogy egyenlő legyen a matricáik száma?
@@ -325,10 +385,84 @@ $$`,
   },
   {
     type: 'example',
+    title: 'Arányváltozás hozzáadással: állandó összetevő módszere',
+    difficulty: 3,
+    levels: NYOLCADIK,
+    basedOn: 'Arányváltozás: hozzáadás, elvétel és átadás',
+    problem: `Egy szakkörön a lányok és a fiúk számának aránya kezdetben **$2 : 3$**. A félév közepén jelentkezik **$6$ új lány** (a fiúk létszáma nem változik), így az új lány : fiú arány **$4 : 3$** lesz.
+a) Hány lány és hány fiú járt eredetileg a szakkörre?
+b) Hány fiúnak kellene még csatlakoznia, hogy a létszámuk újra megegyezzen a lányokéval?`,
+    figure: (
+      <RatioChangeCompare
+        title="Lányok : fiúk = 2 : 3 → +6 lány → 4 : 3"
+        itemALabel="Lányok"
+        itemBLabel="Fiúk"
+        beforeA={2}
+        beforeB={3}
+        afterA={4}
+        afterB={3}
+        changeBadge="+6 lány (= +2 rész) | Fiúk száma változatlan!"
+        constantSide="B"
+        footerNote="2 rész = 6 fő → 1 rész = 3 fő."
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Mivel a **fiúk száma nem változott**, és mindkét arányban **$3$ rész** szerepel a fiúknál ($2 : 3$ és $4 : 3$), az egységrész ugyanakkora maradt!
+A lányok száma $2$ részről $4$ részre nőtt, vagyis $+2$ résszel:
+$$
+2\\text{ rész} = 6\\text{ fő} \\implies 1\\text{ rész} = 3\\text{ fő}.
+$$
+Eredetileg tehát:
+- Lányok: $2 \\cdot 3 = \\mathbf{6\\text{ fő}}$,
+- Fiúk: $3 \\cdot 3 = \\mathbf{9\\text{ fő}}$.`,
+      },
+      {
+        text: `**b)** A $6$ új lány érkezése után $6 + 6 = 12$ lány és $9$ fiú jár a szakkörre.
+Ahhoz, hogy a fiúk száma is $12$ legyen, még $12 - 9 = \\mathbf{3\\text{ fiúnak}}$ kellene csatlakoznia.
+*(Ellenőrzés: $12 : 9 = 4 : 3$, és $+3$ fiú után $12 : 12 = 1 : 1$. ✓)*`,
+      },
+    ],
+    answer: `a) Eredetileg 6 lány és 9 fiú járt a szakkörre; b) még 3 fiúnak kellene csatlakoznia.`,
+  },
+  {
+    type: 'example',
+    title: 'Szakasz osztása adott arányban két lépcsőben',
+    difficulty: 3,
+    levels: NYOLCADIK,
+    basedOn: 'Geometriai arányfeladatok',
+    problem: `Egy **$84\\text{ cm}$** hosszú $AB$ szakaszt a $P$ belső pont $AP : PB = 3 : 4$ arányban oszt két részre. Ezután a $PB$ szakaszt a $Q$ belső pont $PQ : QB = 1 : 3$ arányban osztja. Mekkora az **$AQ$** szakasz hossza?`,
+    steps: [
+      {
+        text: `Először osszuk fel a $84\\text{ cm}$-es $AB$ szakaszt $3 : 4$ arányban ($3 + 4 = 7\\text{ rész}$):
+$$
+1\\text{ rész} = 84 : 7 = 12\\text{ cm}.
+$$
+- $AP = 3 \\cdot 12 = 36\\text{ cm}$,
+- $PB = 4 \\cdot 12 = 48\\text{ cm}$. *(Ellenőrzés: $36 + 48 = 84\\text{ cm}$. ✓)*`,
+      },
+      {
+        text: `Most osszuk fel a $48\\text{ cm}$-es $PB$ szakaszt $1 : 3$ arányban ($1 + 3 = 4\\text{ új rész}$):
+$$
+1\\text{ új rész} = 48 : 4 = 12\\text{ cm}.
+$$
+Így $PQ = 1 \\cdot 12 = 12\\text{ cm}$ és $QB = 3 \\cdot 12 = 36\\text{ cm}$.`,
+      },
+      {
+        text: `Mivel a pontok sorrendje az egyenesen $A - P - Q - B$, az $AQ$ szakasz hossza:
+$$
+AQ = AP + PQ = 36 + 12 = \\mathbf{48\\text{ cm}} \\quad (\\text{vagy } AB - QB = 84 - 36 = 48\\text{ cm}).
+$$`,
+      },
+    ],
+    answer: `Az AQ szakasz hossza 48 cm.`,
+  },
+  {
+    type: 'example',
     title: 'Három összetevős keverék és utólagos hígítás',
     difficulty: 3,
     levels: NYOLCADIK,
-    basedOn: 'Keverékek és geometriai arányfeladatok',
+    basedOn: 'Keverékek, receptek és aránypárok ellenőrzése',
     problem: `Egy limonádéhoz citromlevet, bodzaszörpöt és szénsavas vizet $2 : 3 : 5$ arányban keverünk, összesen $2\\text{ litert}$ ($20\\text{ dl}$).
 a) Hány dl van az egyes összetevőkből?
 b) Hány dl vizet kell még hozzáönteni ehhez a keverékhez, hogy a citromlé és a víz aránya $1 : 3$ legyen?`,
@@ -369,7 +503,7 @@ Mivel már $10\\text{ dl}$ víz van a keverékben, még $12 - 10 = \\mathbf{2\\t
     title: 'Háromszög szögei és adott átlag visszafejtése',
     difficulty: 3,
     levels: NYOLCADIK,
-    basedOn: 'Törtes, tizedestörtes és többtagú arányok',
+    basedOn: 'Geometriai arányfeladatok',
     problem: `a) Egy háromszög belső szögeinek aránya $\\frac{1}{2} : \\frac{1}{3} : \\frac{1}{6}$. Mekkora a háromszög legnagyobb belső szöge?
 b) Három szám aránya $2 : 5 : 8$, és az átlaguk $25$. Mennyi a legnagyobb és a legkisebb szám különbsége?`,
     steps: [
@@ -403,6 +537,13 @@ A legnagyobb és legkisebb szám különbsége $8 - 2 = 6\\text{ rész}$, vagyis
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
+    title: 'Az arány sorrendjét felcseréli vagy a rész–egész arányt összekeveri',
+    wrong: `„Egy dobozban $4$ piros és $6$ kék golyó van, tehát a kék és piros golyók aránya $2 : 3$, a pirosak az összes golyóhoz pedig $2 : 3$.”`,
+    why: `A sorrend mindig kötött: *kék : piros* $= 6 : 4 = 3 : 2$! A *piros : összes* aránynál pedig az összes golyó $4 + 6 = 10$ db.`,
+    right: `Kék : piros $= 6 : 4 = 3 : 2$; piros : összes $= 4 : 10 = 2 : 5$.`,
+  },
+  {
+    type: 'mistake',
     title: 'Különböző mértékegységek közvetlen egyszerűsítése',
     wrong: `„$15\\text{ perc} : 1\\text{ óra} = 15 : 1$.”`,
     why: `A perc és az óra eltérő mértékegység! Nem hagyható el egyszerűen a mértékegység átváltás nélkül.`,
@@ -415,6 +556,14 @@ A legnagyobb és legkisebb szám különbsége $8 - 2 = 6\\text{ rész}$, vagyis
     wrong: `„$\\frac{2}{3} : 4 = 2 : 4 = 1 : 2$.”`,
     why: `Ha a $\\frac{2}{3}$-ot megszorozzuk $3$-mal, hogy eltűnjön a nevező, akkor az egész $4$-et is kötelező megszorozni $3$-mal!`,
     right: `$\\frac{2}{3} : 4 \\xrightarrow{\\cdot 3} 2 : 12 \\xrightarrow{:2} 1 : 6$.`,
+  },
+  {
+    type: 'mistake',
+    levels: NYOLCADIK,
+    title: 'Belső átadásnál megfeledkezik arról, hogy mindkét fél mennyisége változik',
+    wrong: `„Bencének $16$-tal több matricája van, mint Annának, tehát ha $16$ matricát ad át Annának, egyenlő lesz nekik.”`,
+    why: `Ha Bence $16$-ot ad át Annának, Bencének $16$-tal kevesebb, Annának viszont $16$-tal **több** lesz — a különbségük tehát $2 \\cdot 16 = 32$-vel változik meg, így Anna kerül előnybe!`,
+    right: `Belső átadásnál mindig a **különbség felét** ($16 : 2 = 8$ matricát) kell átadni az egyenlőséghez!`,
   },
   {
     type: 'tip',

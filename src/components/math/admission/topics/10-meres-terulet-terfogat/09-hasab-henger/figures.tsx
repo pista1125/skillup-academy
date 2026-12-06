@@ -648,3 +648,314 @@ export function PracticalCylinderTankFigure({
     </svg>
   );
 }
+
+
+/**
+ * 5. Egyenlő szárú háromszög alaplap magasságának kiszámítása Pitagorasz-tétellel.
+ */
+export function IsoscelesPrismPythagorasFigure({
+  aLabel = 'a = 12 cm',
+  halfALabel = 'a/2 = 6 cm',
+  bLabel = 'b = 10 cm',
+  maLabel = 'm(a) = 8 cm',
+  title = 'Egyenlő szárú háromszög alap: magasság Pitagorasz-tétellel',
+  footer = 'A magasság felezi az alapot: m(a)² + (a/2)² = b², innen m(a) = √(10² − 6²) = 8 cm.',
+  ariaLabel = 'Egyenlő szárú háromszög alaplap a felezett alappal és a derékszögű magassággal',
+  maxWidth = 460,
+}: {
+  aLabel?: string;
+  halfALabel?: string;
+  bLabel?: string;
+  maLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 232 + footerExtra;
+
+  const A = { x: 86, y: 172 };
+  const B = { x: 286, y: 172 };
+  const C = { x: 186, y: 58 };
+  const M = { x: 186, y: 172 };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bal fél (sima) + jobb fél (kiemelt derékszögű háromszög) */}
+      <polygon points={`${A.x},${A.y} ${M.x},${M.y} ${C.x},${C.y}`} fill="rgba(79,70,229,0.08)" stroke={INDIGO} strokeWidth={2} strokeLinejoin="round" />
+      <polygon points={`${M.x},${M.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="rgba(5,150,105,0.16)" stroke={EMERALD} strokeWidth={2} strokeLinejoin="round" />
+      <line x1={C.x} y1={C.y} x2={M.x} y2={M.y} stroke={ROSE} strokeWidth={2.2} strokeDasharray="5 3" />
+      <RightAngleMark vx={M.x} vy={M.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={ROSE} />
+
+      <text x={118} y={114} textAnchor="end" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {bLabel}
+      </text>
+      <text x={254} y={114} fontSize={12} fontWeight={700} fill={EMERALD}>
+        {bLabel}
+      </text>
+      <text x={M.x - 8} y={128} textAnchor="end" fontSize={11.5} fontWeight={700} fill={ROSE}>
+        {maLabel}
+      </text>
+      <text x={(M.x + B.x) / 2} y={190} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        {halfALabel}
+      </text>
+      <text x={(A.x + M.x) / 2} y={190} textAnchor="middle" fontSize={11} fill={MUTED}>
+        ({aLabel})
+      </text>
+
+      {/* Jobb oldali képletkártya */}
+      <polygon points="322,68 442,68 442,162 322,162" fill="rgba(79,70,229,0.06)" stroke={INDIGO} strokeWidth={1.3} strokeLinejoin="round" />
+      <text x={382} y={92} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Pitagorasz-tétel
+      </text>
+      <text x={382} y={114} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+        m(a)² = b² − (a/2)²
+      </text>
+      <text x={382} y={136} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        T = a · m(a) / 2
+      </text>
+      <text x={382} y={154} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        V = T · m(hasáb)
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={218 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 6. Felül nyitott henger (1 alapkör + palást) és üreges cső (R külső, r belső sugár).
+ */
+export function OpenCylinderAndPipeFigure({
+  title = 'Felül nyitott henger és kétoldalt nyitott üreges cső',
+  footer = 'Nyitott henger: A = r²π + 2rπm (1 körlap). Csőfal térfogata: V = (R² − r²)π · m.',
+  ariaLabel = 'Felül nyitott henger és üreges cső összehasonlító ábrája',
+  maxWidth = 520,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 520;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 236 + footerExtra;
+
+  // Balra: nyitott tetejű henger
+  const lx = 136;
+  const topY = 64;
+  const botY = 160;
+  const rx = 44;
+  const ry = 13;
+
+  // Jobbra: üreges cső
+  const cx = 374;
+  const rxOut = 48;
+  const ryOut = 15;
+  const rxIn = 26;
+  const ryIn = 8;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Balra: felül nyitott henger */}
+      <path d={`M ${lx - rx} ${topY} L ${lx - rx} ${botY} A ${rx} ${ry} 0 0 0 ${lx + rx} ${botY} L ${lx + rx} ${topY}`} fill="rgba(79,70,229,0.12)" stroke={INDIGO} strokeWidth={2} />
+      <ellipse cx={lx} cy={topY} rx={rx} ry={ry} fill="none" stroke={MUTED} strokeWidth={1.6} strokeDasharray="4 3" />
+      <ellipse cx={lx} cy={botY} rx={rx} ry={ry} fill="rgba(5,150,105,0.22)" stroke={EMERALD} strokeWidth={1.6} />
+      <line x1={lx} y1={botY} x2={lx + rx} y2={botY} stroke={EMERALD} strokeWidth={2} />
+      <line x1={lx} y1={topY} x2={lx} y2={botY} stroke={ROSE} strokeWidth={1.5} strokeDasharray="4 3" />
+      <RightAngleMark vx={lx} vy={botY} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <text x={lx} y={48} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MUTED}>
+        (felül nyitott)
+      </text>
+      <text x={lx} y={190} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        1 alapkör + palást
+      </text>
+      <text x={lx} y={205} textAnchor="middle" fontSize={10.5} fill={SLATE}>
+        A = r²π + 2rπm
+      </text>
+
+      {/* Jobbra: üreges cső */}
+      <path d={`M ${cx - rxOut} ${topY} L ${cx - rxOut} ${botY} A ${rxOut} ${ryOut} 0 0 0 ${cx + rxOut} ${botY} L ${cx + rxOut} ${topY}`} fill="rgba(217,119,6,0.14)" stroke={AMBER} strokeWidth={2} />
+      <ellipse cx={cx} cy={topY} rx={rxOut} ry={ryOut} fill="rgba(217,119,6,0.24)" stroke={AMBER} strokeWidth={2} />
+      <ellipse cx={cx} cy={topY} rx={rxIn} ry={ryIn} fill="#ffffff" stroke={ROSE} strokeWidth={1.8} />
+      <line x1={cx - rxIn} y1={topY} x2={cx - rxIn} y2={botY} stroke={ROSE} strokeWidth={1.3} strokeDasharray="4 3" />
+      <line x1={cx + rxIn} y1={topY} x2={cx + rxIn} y2={botY} stroke={ROSE} strokeWidth={1.3} strokeDasharray="4 3" />
+      <line x1={cx} y1={topY} x2={cx + rxOut} y2={topY} stroke={AMBER} strokeWidth={1.8} />
+      <text x={cx + rxOut + 10} y={topY + 4} fontSize={11} fontWeight={700} fill={AMBER}>
+        R, r
+      </text>
+      <text x={cx} y={190} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={AMBER}>
+        Üreges cső (gyűrű alap)
+      </text>
+      <text x={cx} y={205} textAnchor="middle" fontSize={10.5} fill={SLATE}>
+        V = (R² − r²)π · m
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={224 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 7. Henger méretváltoztatása: m duplázása → 2V, r duplázása → 4V!
+ */
+export function CylinderScalingComparisonFigure({
+  title = 'Méretváltoztatás: m duplázása → 2V, de r duplázása → 4V!',
+  footer = 'Mivel V = r² · π · m, a sugár a négyzeten szerepel: 2-szeres sugár 4-szeres térfogatot ad!',
+  ariaLabel = 'Három henger összehasonlítása: eredeti, kétszeres magasságú és kétszeres sugarú',
+  maxWidth = 540,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 540;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 232 + footerExtra;
+
+  const drawCyl = (
+    cx: number,
+    botY: number,
+    rx: number,
+    ry: number,
+    h: number,
+    fill: string,
+    topFill: string,
+    stroke: string,
+    line1: string,
+    line2: string,
+  ) => {
+    const topY = botY - h;
+    return (
+      <g>
+        <path d={`M ${cx - rx} ${topY} L ${cx - rx} ${botY} A ${rx} ${ry} 0 0 0 ${cx + rx} ${botY} L ${cx + rx} ${topY}`} fill={fill} stroke={stroke} strokeWidth={2} />
+        <ellipse cx={cx} cy={topY} rx={rx} ry={ry} fill={topFill} stroke={stroke} strokeWidth={2} />
+        <text x={cx} y={botY + 22} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+          {line1}
+        </text>
+        <text x={cx} y={botY + 37} textAnchor="middle" fontSize={11} fontWeight={700} fill={stroke}>
+          {line2}
+        </text>
+      </g>
+    );
+  };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {drawCyl(92, 162, 26, 9, 54, 'rgba(79,70,229,0.12)', 'rgba(79,70,229,0.22)', INDIGO, 'Eredeti (r, m)', 'V = r²πm')}
+      {drawCyl(248, 162, 26, 9, 104, 'rgba(5,150,105,0.12)', 'rgba(5,150,105,0.22)', EMERALD, 'Dupla magasság (r, 2m)', '2 · V')}
+      {drawCyl(432, 162, 52, 14, 54, 'rgba(225,29,72,0.12)', 'rgba(225,29,72,0.22)', ROSE, 'Dupla sugár (2r, m)', '4 · V!')}
+
+      <line x1={92} y1={162} x2={118} y2={162} stroke={INDIGO} strokeWidth={1.5} />
+      <line x1={92} y1={108} x2={92} y2={162} stroke={INDIGO} strokeWidth={1.3} strokeDasharray="3 3" />
+      <RightAngleMark vx={92} vy={162} ux={1} uy={0} wx={0} wy={-1} r={8} color={EMERALD} />
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={218 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 8. Téglalap feltekerése kétféle irányban: a szélesebb, alacsonyabb henger térfogata mindig nagyobb!
+ */
+export function RolledRectangleTwoWaysFigure({
+  aLabel = 'a = 20 cm',
+  bLabel = 'b = 12 cm',
+  title = 'Ugyanaz a téglalap kétféleképpen feltekerve (palást = a · b)',
+  footer = 'A hosszabb oldalra tekert (szélesebb, alacsonyabb) henger térfogata mindig nagyobb!',
+  ariaLabel = 'Téglalap kétféle hengerítése: széles-alacsony és keskeny-magas henger összehasonlítása',
+  maxWidth = 540,
+}: {
+  aLabel?: string;
+  bLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 540;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 228 + footerExtra;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* 1. Kiinduló téglalap */}
+      <polygon points="30,78 150,78 150,150 30,150" fill="rgba(79,70,229,0.10)" stroke={INDIGO} strokeWidth={2} strokeLinejoin="round" />
+      <RightAngleMark vx={30} vy={150} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <text x={90} y={118} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        Kartonlap
+      </text>
+      <text x={90} y={168} textAnchor="middle" fontSize={11} fontWeight={700} fill={INDIGO}>
+        {aLabel}
+      </text>
+      <text x={90} y={70} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={ROSE}>
+        {bLabel}
+      </text>
+
+      {/* 2. Széles, alacsony henger (K = a, m = b) */}
+      <path d="M 218 102 L 218 156 A 48 13 0 0 0 314 156 L 314 102" fill="rgba(5,150,105,0.14)" stroke={EMERALD} strokeWidth={2} />
+      <ellipse cx={266} cy={102} rx={48} ry={13} fill="rgba(5,150,105,0.24)" stroke={EMERALD} strokeWidth={2} />
+      <text x={266} y={182} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        K = 20, m = 12
+      </text>
+      <text x={266} y={197} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={SLATE}>
+        Nagyobb térfogat!
+      </text>
+
+      {/* 3. Keskeny, magas henger (K = b, m = a) */}
+      <path d="M 412 66 L 412 158 A 28 9 0 0 0 468 158 L 468 66" fill="rgba(217,119,6,0.14)" stroke={AMBER} strokeWidth={2} />
+      <ellipse cx={440} cy={66} rx={28} ry={9} fill="rgba(217,119,6,0.24)" stroke={AMBER} strokeWidth={2} />
+      <text x={440} y={182} textAnchor="middle" fontSize={11} fontWeight={700} fill={AMBER}>
+        K = 12, m = 20
+      </text>
+      <text x={440} y={197} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        Kisebb térfogat
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={214 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}

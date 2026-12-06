@@ -703,3 +703,381 @@ export function RightTriangleMedianFigure({
     </svg>
   );
 }
+
+/**
+ * 6. A súlypont (S) minden háromszögtípusban (hegyes-, derék- és tompaszögűben is) belül van.
+ */
+export function CentroidAlwaysInsideFigure({
+  title = 'A súlypont (S) minden háromszögben belül található',
+  footer = 'Akár hegyes-, derék- vagy tompaszögű a háromszög, a három súlyvonal mindig belül találkozik.',
+  ariaLabel = 'Hegyesszögű, derékszögű és tompaszögű háromszög három-három súlyvonallal és a belső S súlyponttal',
+  maxWidth = 540,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 540;
+  const H = 224;
+
+  // 1. Hegyesszögű
+  const a1: Pt = { x: 30, y: 162 };
+  const b1: Pt = { x: 160, y: 162 };
+  const c1: Pt = { x: 86, y: 66 };
+  const s1 = centroid(a1, b1, c1);
+  const fa1 = midpoint(b1, c1);
+  const fb1 = midpoint(a1, c1);
+  const fc1 = midpoint(a1, b1);
+
+  // 2. Derékszögű
+  const c2: Pt = { x: 204, y: 162 };
+  const b2: Pt = { x: 334, y: 162 };
+  const a2: Pt = { x: 204, y: 66 };
+  const s2 = centroid(a2, b2, c2);
+  const fa2 = midpoint(b2, c2);
+  const fb2 = midpoint(a2, c2);
+  const fc2 = midpoint(a2, b2);
+
+  // 3. Tompaszögű
+  const a3: Pt = { x: 374, y: 162 };
+  const b3: Pt = { x: 462, y: 162 };
+  const c3: Pt = { x: 516, y: 74 };
+  const s3 = centroid(a3, b3, c3);
+  const fa3 = midpoint(b3, c3);
+  const fb3 = midpoint(a3, c3);
+  const fc3 = midpoint(a3, b3);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <line x1={180} y1={34} x2={180} y2={196} stroke={BORDER} strokeWidth={1} />
+      <line x1={356} y1={34} x2={356} y2={196} stroke={BORDER} strokeWidth={1} />
+
+      {/* 1. Hegyesszögű */}
+      <text x={95} y={46} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        Hegyesszögű
+      </text>
+      <polygon points={`${a1.x},${a1.y} ${b1.x},${b1.y} ${c1.x},${c1.y}`} fill="rgba(79,70,229,0.09)" stroke={INDIGO} strokeWidth={2} />
+      <line x1={a1.x} y1={a1.y} x2={fa1.x} y2={fa1.y} stroke={PURPLE} strokeWidth={1.5} />
+      <line x1={b1.x} y1={b1.y} x2={fb1.x} y2={fb1.y} stroke={PURPLE} strokeWidth={1.5} />
+      <line x1={c1.x} y1={c1.y} x2={fc1.x} y2={fc1.y} stroke={PURPLE} strokeWidth={1.5} />
+      <circle cx={s1.x} cy={s1.y} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={s1.x + 8} y={s1.y - 4} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        S
+      </text>
+      <text x={95} y={184} textAnchor="middle" fontSize={10.5} fill={EMERALD} fontWeight={700}>
+        S belül van
+      </text>
+
+      {/* 2. Derékszögű */}
+      <text x={268} y={46} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        Derékszögű
+      </text>
+      <polygon points={`${a2.x},${a2.y} ${b2.x},${b2.y} ${c2.x},${c2.y}`} fill="rgba(79,70,229,0.09)" stroke={INDIGO} strokeWidth={2} />
+      <RightAngleMark vx={c2.x} vy={c2.y} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+      <line x1={a2.x} y1={a2.y} x2={fa2.x} y2={fa2.y} stroke={PURPLE} strokeWidth={1.5} />
+      <line x1={b2.x} y1={b2.y} x2={fb2.x} y2={fb2.y} stroke={PURPLE} strokeWidth={1.5} />
+      <line x1={c2.x} y1={c2.y} x2={fc2.x} y2={fc2.y} stroke={PURPLE} strokeWidth={1.5} />
+      <circle cx={s2.x} cy={s2.y} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={s2.x + 8} y={s2.y - 4} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        S
+      </text>
+      <text x={268} y={184} textAnchor="middle" fontSize={10.5} fill={EMERALD} fontWeight={700}>
+        S belül van
+      </text>
+
+      {/* 3. Tompaszögű */}
+      <text x={446} y={46} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        Tompaszögű
+      </text>
+      <polygon points={`${a3.x},${a3.y} ${b3.x},${b3.y} ${c3.x},${c3.y}`} fill="rgba(79,70,229,0.09)" stroke={INDIGO} strokeWidth={2} />
+      <line x1={a3.x} y1={a3.y} x2={fa3.x} y2={fa3.y} stroke={PURPLE} strokeWidth={1.5} />
+      <line x1={b3.x} y1={b3.y} x2={fb3.x} y2={fb3.y} stroke={PURPLE} strokeWidth={1.5} />
+      <line x1={c3.x} y1={c3.y} x2={fc3.x} y2={fc3.y} stroke={PURPLE} strokeWidth={1.5} />
+      <circle cx={s3.x} cy={s3.y} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={s3.x - 10} y={s3.y - 5} textAnchor="end" fontSize={11.5} fontWeight={700} fill={ROSE}>
+        S
+      </text>
+      <text x={446} y={184} textAnchor="middle" fontSize={10.5} fill={EMERALD} fontWeight={700}>
+        S belül van
+      </text>
+
+      <text x={18} y={210} fontSize={10.2} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Szögszámítás derékszögű háromszög átfogóhoz tartozó súlyvonalával (két egyenlő szárú háromszög + 2α külső szög).
+ */
+export function RightTriangleMedianAnglesFigure({
+  alphaLabel = 'α',
+  betaLabel = 'β',
+  exteriorLabel = '2α',
+  title = 'Szögek derékszögű háromszög átfogóhoz tartozó súlyvonalánál',
+  footer = 'AFc = FcB = CFc miatt az AFcC és BFcC háromszögek egyenlő szárúak, így ∡CFcB = 2α.',
+  ariaLabel = 'Derékszögű ABC háromszög az átfogóhoz tartozó CFc súlyvonallal és a keletkező egyenlő szárú háromszögek szögeivel',
+  maxWidth = 440,
+}: {
+  alphaLabel?: string;
+  betaLabel?: string;
+  exteriorLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 240;
+  const A: Pt = { x: 66, y: 182 };
+  const B: Pt = { x: 374, y: 182 };
+  const Fc = midpoint(A, B);
+  const r = 154;
+  // Pontos 90° a C csúcsnál a Thalész-körön
+  const C: Pt = { x: Fc.x - r * Math.cos((62 * Math.PI) / 180), y: Fc.y - r * Math.sin((62 * Math.PI) / 180) };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <polygon points={`${A.x},${A.y} ${Fc.x},${Fc.y} ${C.x},${C.y}`} fill="rgba(79,70,229,0.09)" stroke="none" />
+      <polygon points={`${Fc.x},${Fc.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="rgba(5,150,105,0.09)" stroke="none" />
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="none" stroke={INDIGO} strokeWidth={2.2} />
+
+      <RightAngleMark vx={C.x} vy={C.y} ux={A.x - C.x} uy={A.y - C.y} wx={B.x - C.x} wy={B.y - C.y} r={13} color={SLATE} />
+      <line x1={C.x} y1={C.y} x2={Fc.x} y2={Fc.y} stroke={PURPLE} strokeWidth={2.6} />
+
+      <TickMarks a={A} b={Fc} count={1} color={PURPLE} />
+      <TickMarks a={Fc} b={B} count={1} color={PURPLE} />
+      <TickMarks a={C} b={Fc} count={1} color={PURPLE} />
+
+      {/* Alpha szögek */}
+      <AngleArc vx={A.x} vy={A.y} ux={B.x - A.x} uy={B.y - A.y} wx={C.x - A.x} wy={C.y - A.y} r={24} color={INDIGO} fill="rgba(79,70,229,0.16)" />
+      <text x={A.x + 32} y={A.y - 11} fontSize={12} fontWeight={700} fill={INDIGO}>
+        {alphaLabel}
+      </text>
+
+      <AngleArc vx={C.x} vy={C.y} ux={A.x - C.x} uy={A.y - C.y} wx={Fc.x - C.x} wy={Fc.y - C.y} r={26} color={INDIGO} fill="rgba(79,70,229,0.16)" />
+      <text x={C.x - 4} y={C.y + 42} textAnchor="end" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        {alphaLabel}
+      </text>
+
+      {/* Beta szögek */}
+      <AngleArc vx={B.x} vy={B.y} ux={C.x - B.x} uy={C.y - B.y} wx={A.x - B.x} wy={A.y - B.y} r={30} color={EMERALD} fill="rgba(5,150,105,0.16)" />
+      <text x={B.x - 44} y={B.y - 8} textAnchor="end" fontSize={12} fontWeight={700} fill={EMERALD}>
+        {betaLabel}
+      </text>
+
+      {/* 2alpha külső szög Fc-nél */}
+      <AngleArc vx={Fc.x} vy={Fc.y} ux={B.x - Fc.x} uy={B.y - Fc.y} wx={C.x - Fc.x} wy={C.y - Fc.y} r={24} color={ROSE} fill="rgba(225,29,72,0.16)" />
+      <text x={Fc.x + 28} y={Fc.y - 16} fontSize={12} fontWeight={700} fill={ROSE}>
+        {exteriorLabel}
+      </text>
+
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 15} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={INDIGO} />
+      <text x={B.x + 10} y={B.y + 15} fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={INDIGO} />
+      <text x={C.x - 6} y={C.y - 10} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+      <circle cx={Fc.x} cy={Fc.y} r={3.8} fill={PURPLE} />
+      <text x={Fc.x} y={Fc.y + 16} textAnchor="middle" fontSize={12} fontWeight={700} fill={PURPLE}>
+        Fc
+      </text>
+
+      <text x={18} y={224} fontSize={10.2} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. Súlyvonalak egyenlő szárú háromszögben (szimmetriatengely + egyenlő szárakhoz tartozó súlyvonalak egyenlők).
+ */
+export function IsoscelesMediansFigure({
+  title = 'Súlyvonalak egyenlő szárú háromszögben',
+  footer = 'Az alaphoz tartozó CFc súlyvonal merőleges az alapra, a két szárhoz tartozó súlyvonal pedig egyenlő (sa = sb).',
+  ariaLabel = 'Egyenlő szárú ABC háromszög mindhárom súlyvonalával és az S súlyponttal',
+  maxWidth = 430,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 430;
+  const H = 244;
+  const A: Pt = { x: 102, y: 188 };
+  const B: Pt = { x: 328, y: 188 };
+  const C: Pt = { x: 215, y: 48 };
+  const Fa = midpoint(B, C);
+  const Fb = midpoint(A, C);
+  const Fc = midpoint(A, B);
+  const S = centroid(A, B, C);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="rgba(79,70,229,0.08)" stroke={INDIGO} strokeWidth={2.2} />
+
+      {/* Egyenlő szárakhoz tartozó egyenlő súlyvonalak */}
+      <line x1={A.x} y1={A.y} x2={Fa.x} y2={Fa.y} stroke={AMBER} strokeWidth={2.2} />
+      <line x1={B.x} y1={B.y} x2={Fb.x} y2={Fb.y} stroke={AMBER} strokeWidth={2.2} />
+      {/* Alaphoz tartozó súlyvonal = magasság = szögfelező */}
+      <line x1={C.x} y1={C.y} x2={Fc.x} y2={Fc.y} stroke={PURPLE} strokeWidth={2.6} />
+
+      <RightAngleMark vx={Fc.x} vy={Fc.y} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+
+      <TickMarks a={A} b={Fc} count={1} color={EMERALD} />
+      <TickMarks a={Fc} b={B} count={1} color={EMERALD} />
+      <TickMarks a={A} b={Fb} count={2} color={INDIGO} />
+      <TickMarks a={Fb} b={C} count={2} color={INDIGO} />
+      <TickMarks a={B} b={Fa} count={2} color={INDIGO} />
+      <TickMarks a={Fa} b={C} count={2} color={INDIGO} />
+
+      <circle cx={S.x} cy={S.y} r={4.4} fill={ROSE} stroke="#ffffff" strokeWidth={1.1} />
+      <text x={S.x + 10} y={S.y + 4} fontSize={12.5} fontWeight={700} fill={ROSE}>
+        S
+      </text>
+
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 15} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={INDIGO} />
+      <text x={B.x + 10} y={B.y + 15} fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={INDIGO} />
+      <text x={C.x} y={C.y - 9} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+      <circle cx={Fc.x} cy={Fc.y} r={3.6} fill={PURPLE} />
+      <text x={Fc.x} y={Fc.y + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        Fc
+      </text>
+      <circle cx={Fa.x} cy={Fa.y} r={3.4} fill={AMBER} />
+      <text x={Fa.x + 10} y={Fa.y - 3} fontSize={11.5} fontWeight={700} fill={AMBER}>
+        Fa
+      </text>
+      <circle cx={Fb.x} cy={Fb.y} r={3.4} fill={AMBER} />
+      <text x={Fb.x - 10} y={Fb.y - 3} textAnchor="end" fontSize={11.5} fontWeight={700} fill={AMBER}>
+        Fb
+      </text>
+
+      <text x={156} y={146} fontSize={11.5} fontWeight={700} fill={AMBER}>
+        sa = sb
+      </text>
+      <text x={Fc.x - 10} y={96} textAnchor="end" fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        sc = mc
+      </text>
+
+      <text x={18} y={228} fontSize={10.1} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 9. Kerületkülönbség súlyvonallal: K(ACFc) - K(BCFc) = |b - a|.
+ */
+export function MedianPerimeterDiffFigure({
+  sideBLabel = 'b = 11 cm',
+  sideALabel = 'a = 7 cm',
+  medianLabel = 'sc (közös)',
+  title = 'Kerületkülönbség a súlyvonal mentén',
+  footer = 'Mivel AFc = FcB és CFc közös oldal, a két kerület különbsége pontosan |b - a|.',
+  ariaLabel = 'ABC háromszög a CFc súlyvonallal két részháromszögre bontva a kerületkülönbség szemléltetéséhez',
+  maxWidth = 430,
+}: {
+  sideBLabel?: string;
+  sideALabel?: string;
+  medianLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 430;
+  const H = 236;
+  const A: Pt = { x: 64, y: 180 };
+  const B: Pt = { x: 358, y: 180 };
+  const C: Pt = { x: 266, y: 54 };
+  const Fc = midpoint(A, B);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <polygon points={`${A.x},${A.y} ${Fc.x},${Fc.y} ${C.x},${C.y}`} fill="rgba(79,70,229,0.11)" stroke="none" />
+      <polygon points={`${Fc.x},${Fc.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="rgba(5,150,105,0.11)" stroke="none" />
+
+      {/* Oldalak kiemelve */}
+      <line x1={A.x} y1={A.y} x2={C.x} y2={C.y} stroke={INDIGO} strokeWidth={2.7} />
+      <line x1={B.x} y1={B.y} x2={C.x} y2={C.y} stroke={EMERALD} strokeWidth={2.7} />
+      <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke={SLATE} strokeWidth={2.1} />
+
+      {/* Közös súlyvonal */}
+      <line x1={C.x} y1={C.y} x2={Fc.x} y2={Fc.y} stroke={PURPLE} strokeWidth={2.6} strokeDasharray="6 3" />
+
+      <TickMarks a={A} b={Fc} count={1} color={SLATE} />
+      <TickMarks a={Fc} b={B} count={1} color={SLATE} />
+
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 15} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={EMERALD} />
+      <text x={B.x + 10} y={B.y + 15} fontSize={12.5} fontWeight={700} fill={EMERALD}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={SLATE} />
+      <text x={C.x + 6} y={C.y - 9} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        C
+      </text>
+      <circle cx={Fc.x} cy={Fc.y} r={3.8} fill={PURPLE} />
+      <text x={Fc.x} y={Fc.y + 17} textAnchor="middle" fontSize={12} fontWeight={700} fill={PURPLE}>
+        Fc
+      </text>
+
+      <text x={(A.x + C.x) / 2 - 14} y={(A.y + C.y) / 2 - 6} textAnchor="end" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {sideBLabel}
+      </text>
+      <text x={(B.x + C.x) / 2 + 12} y={(B.y + C.y) / 2 - 4} fontSize={12} fontWeight={700} fill={EMERALD}>
+        {sideALabel}
+      </text>
+      <text x={(C.x + Fc.x) / 2 - 8} y={(C.y + Fc.y) / 2 + 10} textAnchor="end" fontSize={11} fontWeight={700} fill={PURPLE}>
+        {medianLabel}
+      </text>
+
+      <text x={18} y={220} fontSize={10.3} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}

@@ -104,6 +104,40 @@ $$`,
   },
   {
     type: 'example',
+    title: 'Derékszögű háromszög hiányzó hegyesszöge',
+    difficulty: 1,
+    basedOn: 'Derékszögű háromszög speciális tulajdonságai',
+    levels: HATODIK,
+    problem: `Az ábrán látható $ABC$ derékszögű háromszög $A$ csúcsánál derékszög van, a $B$ csúcsnál lévő hegyesszög pedig $34^\\circ$.
+a) Hány fokos a $C$ csúcsnál lévő hegyesszög?
+b) Egy másik derékszögű háromszög **egyenlő szárú** is. Hány fokosak a hegyesszögei?`,
+    figure: (
+      <TriangleQuizDiagramFigure
+        kind="right"
+        angles={[undefined, '34°', '?']}
+        showRightAngle={true}
+        title="Derékszögű ABC háromszög 34°-os hegyesszöggel"
+        maxWidth={320}
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Derékszögű háromszögben a két hegyesszög összege mindig $90^\\circ$:
+$$
+\\gamma = 90^\\circ - 34^\\circ = \\mathbf{56^\\circ}.
+$$`,
+      },
+      {
+        text: `**b)** Derékszögű egyenlő szárú háromszögben a két hegyesszög egyenlő, és összegük $90^\\circ$:
+$$
+90^\\circ : 2 = \\mathbf{45^\\circ}.
+$$`,
+      },
+    ],
+    answer: `a) A hiányzó hegyesszög **$56^\\circ$**; b) mindkét hegyesszög **$45^\\circ$**.`,
+  },
+  {
+    type: 'example',
     title: 'Külső szög segítségével történő gyors szögszámítás',
     difficulty: 1,
     basedOn: 'A háromszög külső szögei és a külsőszög-tétel',
@@ -174,6 +208,40 @@ Három kis rész együtt $5$-szöget (vagy homorú alakzatot), mind a négy rés
   },
   {
     type: 'example',
+    title: 'Négy részre osztott háromszög pontos megszámolása',
+    difficulty: 2,
+    basedOn: 'Háromszögek számolása összetett ábrákon',
+    levels: NEGYEDIK,
+    problem: `Egy nagy háromszög felső csúcsából $3$ egyenes szakaszt húztunk az alapjára, így az ábrán $4$ kis rész keletkezett. Összesen **hány háromszög** látható az ábrán?`,
+    figure: (
+      <TriangleCountingFigure
+        variant="fan-4"
+        showRegionNumbers={true}
+        title="Négy kis részre osztott háromszög"
+        maxWidth={330}
+      />
+    ),
+    steps: [
+      {
+        text: `Számoljuk meg szisztematikusan, hány kis részből állnak a háromszögek:
+- **$1$ részesek:** $(1), (2), (3), (4)$ → **$4$ db**.
+- **$2$ részesek:** $(1+2), (2+3), (3+4)$ → **$3$ db**.`,
+      },
+      {
+        text: `- **$3$ részesek:** $(1+2+3), (2+3+4)$ → **$2$ db**.
+- **$4$ részes (a teljes nagy háromszög):** $(1+2+3+4)$ → **$1$ db**.`,
+      },
+      {
+        text: `Adjuk össze a darabszámokat:
+$$
+4 + 3 + 2 + 1 = \\mathbf{10\\text{ háromszög}}.
+$$`,
+      },
+    ],
+    answer: `Összesen **$10$ háromszög** látható az ábrán.`,
+  },
+  {
+    type: 'example',
     title: 'Egyenlő szárú háromszög szögei — vizsgáld mindkét esetet!',
     difficulty: 2,
     basedOn: 'Egyenlő szárú, szabályos és derékszögű háromszögek szögei',
@@ -208,9 +276,38 @@ A másik két szög: **$40^\\circ$ és $100^\\circ$**.`,
   },
   {
     type: 'example',
+    title: 'Szabályos és egyenlő szárú háromszög szögeinek összehasonlítása',
+    difficulty: 2,
+    basedOn: 'Egyenlő szárú, szabályos és derékszögű háromszögek szögei',
+    levels: HATODIK,
+    problem: `Egy egyenlő szárú háromszög alapon fekvő szöge $12^\\circ$-kal nagyobb, mint egy szabályos háromszög egyik belső szöge.
+a) Hány fokos az egyenlő szárú háromszög egy alapszöge?
+b) Hány fokos a szárszöge?
+c) Milyen fajta ez a háromszög a szögei szerint?`,
+    steps: [
+      {
+        text: `**a)** A szabályos háromszög minden belső szöge $60^\\circ$. Az egyenlő szárú háromszög alapszöge ennél $12^\\circ$-kal nagyobb:
+$$
+\\alpha = 60^\\circ + 12^\\circ = \\mathbf{72^\\circ}.
+$$`,
+      },
+      {
+        text: `**b)** Mivel mindkét alapszög $72^\\circ$, a szárszög:
+$$
+\\gamma = 180^\\circ - 2 \\cdot 72^\\circ = 180^\\circ - 144^\\circ = \\mathbf{36^\\circ}.
+$$`,
+      },
+      {
+        text: `**c)** Mindhárom belső szöge ($72^\\circ, 72^\\circ, 36^\\circ$) kisebb $90^\\circ$-nál, ezért a háromszög **hegyesszögű**.`,
+      },
+    ],
+    answer: `a) Alapszöge **$72^\\circ$**; b) szárszöge **$36^\\circ$**; c) **hegyesszögű** háromszög.`,
+  },
+  {
+    type: 'example',
     title: 'Harmadik oldal lehetséges egész hosszúságai',
     difficulty: 2,
-    basedOn: 'A háromszög-egyenlőtlenség és az oldalak–szögek viszonya',
+    basedOn: 'Háromszög-egyenlőtlenség egész oldalhosszú feladatokban',
     levels: NYOLCADIK,
     problem: `Egy háromszög két oldalának hossza $6\\text{ cm}$ és $10\\text{ cm}$.
 a) Legalább hány cm és legfeljebb hány cm lehet a harmadik oldal hossza, ha **egész centiméterben** mérjük?
@@ -233,6 +330,40 @@ Mindkettő lehetséges ($2$-féle).`,
       },
     ],
     answer: `a) Legalább **$5\\text{ cm}$** és legfeljebb **$15\\text{ cm}$**; b) **$2$-féle** egyenlő szárú háromszög lehetséges ($(6,6,10)$ és $(6,10,10)$).`,
+  },
+  {
+    type: 'example',
+    title: 'Háromszög oldalainak sorbarendezése szögek alapján',
+    difficulty: 2,
+    basedOn: 'Oldal–szög összefüggés a háromszögben',
+    levels: NYOLCADIK,
+    problem: `Az $ABC$ háromszögben a $B$ csúcsnál lévő belső szög $54^\\circ$, a $C$ csúcsnál lévő **külső szög** pedig $118^\\circ$.
+a) Számítsd ki a háromszög mindhárom belső szögét!
+b) Állítsd növekvő sorrendbe a háromszög $AB$, $BC$ és $AC$ oldalait a hosszuk alapján!`,
+    steps: [
+      {
+        text: `**a)** A $C$ csúcsnál lévő belső szög a $118^\\circ$-os külső szög mellékszöge:
+$$
+\\gamma = 180^\\circ - 118^\\circ = \\mathbf{62^\\circ}.
+$$
+Az $A$ csúcsnál lévő belső szög:
+$$
+\\alpha = 180^\\circ - (54^\\circ + 62^\\circ) = 180^\\circ - 116^\\circ = \\mathbf{64^\\circ}.
+$$`,
+      },
+      {
+        text: `**b)** Rendezzük növekvő sorrendbe a szögeket:
+$$
+\\beta = 54^\\circ < \\gamma = 62^\\circ < \\alpha = 64^\\circ.
+$$
+Mivel nagyobb szöggel szemben nagyobb oldal fekszik, a szemközti oldalak sorrendje ugyanez:
+- $\\beta$-val ($B$ csúcs) szemben az $AC$ oldal,
+- $\\gamma$-val ($C$ csúcs) szemben az $AB$ oldal,
+- $\\alpha$-val ($A$ csúcs) szemben a $BC$ oldal áll.
+Tehát: **$AC < AB < BC$**.`,
+      },
+    ],
+    answer: `a) $\\alpha = 64^\\circ,\\ \\beta = 54^\\circ,\\ \\gamma = 62^\\circ$; b) **$AC < AB < BC$**.`,
   },
 
   // ── Nehéz feladatok (difficulty: 3) ────────────────────────
@@ -342,9 +473,54 @@ $$
     ],
     answer: `a) Mindhárom belső szög **$60^\\circ$**; b) a szárak **$7\\text{ cm}$** hosszúak.`,
   },
+  {
+    type: 'example',
+    title: 'A 30°–60°–90°-os háromszög és külső szögek összekapcsolása',
+    difficulty: 3,
+    basedOn: 'Derékszögű háromszög speciális tulajdonságai',
+    levels: NYOLCADIK,
+    problem: `Az $ABC$ derékszögű háromszögben $A$-nál derékszög van, a $B$ csúcsnál lévő **külső szög** pedig $150^\\circ$.
+a) Hány fokosak az $ABC$ háromszög hegyesszögei?
+b) Ha a $BC$ átfogó hossza $16\\text{ cm}$, milyen hosszú az $AC$ befogó?`,
+    steps: [
+      {
+        text: `**a)** A $B$ csúcsnál lévő belső szög a $150^\\circ$-os külső szög mellékszöge:
+$$
+\\beta = 180^\\circ - 150^\\circ = \\mathbf{30^\\circ}.
+$$
+Mivel a háromszög derékszögű ($\\alpha = 90^\\circ$), a $C$ csúcsnál lévő hegyesszög:
+$$
+\\gamma = 90^\\circ - 30^\\circ = \\mathbf{60^\\circ}.
+$$`,
+      },
+      {
+        text: `**b)** Az $ABC$ háromszög egy $30^\\circ\\text{–}60^\\circ\\text{–}90^\\circ$-os (fél szabályos) háromszög. Az $AC$ befogó éppen a $B$ csúcsnál lévő **$30^\\circ$-os szöggel szemben** fekszik, ezért pontosan az átfogó fele:
+$$
+AC = \\frac{BC}{2} = \\frac{16\\text{ cm}}{2} = \\mathbf{8\\text{ cm}}.
+$$`,
+      },
+    ],
+    answer: `a) $\\beta = 30^\\circ$ és $\\gamma = 60^\\circ$; b) $AC = \\mathbf{8\\text{ cm}}$.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
+  {
+    type: 'mistake',
+    title: 'Összetett ábrán a négyszögeket is beleszámolja a háromszögek közé',
+    levels: NEGYEDIK,
+    wrong: `„A kétszintes háromszögben alul is van $2$ kis alakzat, azokat is hozzáadom a háromszögekhez!”`,
+    why: `A vízszintes elválasztó vonal alatti kis daraboknak **$4$ oldala** van (alul, felül, balra és jobbra), tehát azok **négyszögek**, nem háromszögek!`,
+    right: `Minden összeillesztett vagy kis darabnál számold meg a keretező egyenes oldalakat: csak az a háromszög, amelynek pontosan **$3$ oldala** van!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Derékszögű háromszögben elfelejti levonni a 90°-os szöget',
+    levels: HATODIK,
+    wrong: `„Egy derékszögű háromszög egyik hegyesszöge $35^\\circ$, akkor a másik $180^\\circ - 35^\\circ = 145^\\circ$.”`,
+    why: `A $180^\\circ$-ban benne van a **$90^\\circ$-os derékszög** is! Ha azt nem vonod le, tompaszöget kapsz — pedig derékszögű háromszögben a másik két szög mindig hegyesszög.`,
+    right: `Derékszögű háromszögben a két hegyesszög összege **$90^\\circ$**, így a másik hegyesszög $90^\\circ - 35^\\circ = \\mathbf{55^\\circ}$.`,
+  },
   {
     type: 'mistake',
     title: 'Összekeveri a külső szöget a külső visszahajló szöggel (8. oszt.)',

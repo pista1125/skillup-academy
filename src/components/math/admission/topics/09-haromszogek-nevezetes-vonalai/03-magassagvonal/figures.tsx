@@ -967,3 +967,391 @@ export function AltitudeInverseSideFigure({
     </svg>
   );
 }
+
+/**
+ * 7. Magasságvonal szerkesztése körzővel és vonalzóval (C-ből körív az AB egyenesre -> P, Q -> R -> CTc).
+ */
+export function AltitudeConstructionFigure({
+  title = 'A magasságvonal szerkesztése körzővel és vonalzóval',
+  footer = '1. Körív C-ből (P, Q)  |  2. Két azonos körív P-ből és Q-ból (R)  |  3. CR metszi AB-t Tc-ben',
+  ariaLabel = 'Magasságvonal körzős szerkesztésének lépései a C csúcsból az AB oldal egyenesére',
+  maxWidth = 450,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 450;
+  const H = 262;
+  const A: Pt = { x: 82, y: 168 };
+  const B: Pt = { x: 372, y: 168 };
+  const C: Pt = { x: 204, y: 58 };
+  const Tc: Pt = { x: 204, y: 168 };
+  // Körív C-ből r1 = 132 sugárral: dx = sqrt(132^2 - 110^2) = sqrt(17424 - 12100) = sqrt(5324) ≈ 72.97
+  const r1 = 132;
+  const dx = Math.sqrt(r1 * r1 - (Tc.y - C.y) * (Tc.y - C.y));
+  const P: Pt = { x: Tc.x - dx, y: Tc.y };
+  const Q: Pt = { x: Tc.x + dx, y: Tc.y };
+  // Két körív P-ből és Q-ból r2 = 88 sugárral -> R lentebb: dy = sqrt(88^2 - dx^2) = sqrt(7744 - 5324) = sqrt(2420) ≈ 49.19
+  const r2 = 88;
+  const dy = Math.sqrt(r2 * r2 - dx * dx);
+  const R: Pt = { x: Tc.x, y: Tc.y + dy };
+
+  // Körív végpontjai C körül (kissé túlnyúlva P-n és Q-n)
+  const a1 = Math.atan2(P.y - C.y, P.x - C.x) + 0.14;
+  const a2 = Math.atan2(Q.y - C.y, Q.x - C.x) - 0.14;
+  const arc1Start: Pt = { x: C.x + r1 * Math.cos(a2), y: C.y + r1 * Math.sin(a2) };
+  const arc1End: Pt = { x: C.x + r1 * Math.cos(a1), y: C.y + r1 * Math.sin(a1) };
+
+  // Kis körívek R körül P-ből és Q-ból
+  const apR = Math.atan2(R.y - P.y, R.x - P.x);
+  const pArc1: Pt = { x: P.x + r2 * Math.cos(apR - 0.25), y: P.y + r2 * Math.sin(apR - 0.25) };
+  const pArc2: Pt = { x: P.x + r2 * Math.cos(apR + 0.22), y: P.y + r2 * Math.sin(apR + 0.22) };
+
+  const aqR = Math.atan2(R.y - Q.y, R.x - Q.x);
+  const qArc1: Pt = { x: Q.x + r2 * Math.cos(aqR - 0.22), y: Q.y + r2 * Math.sin(aqR - 0.22) };
+  const qArc2: Pt = { x: Q.x + r2 * Math.cos(aqR + 0.25), y: Q.y + r2 * Math.sin(aqR + 0.25) };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* AB egyenes */}
+      <line x1={38} y1={A.y} x2={412} y2={B.y} stroke={MUTED} strokeWidth={1.3} strokeDasharray="5 4" />
+
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="rgba(79,70,229,0.08)" stroke={INDIGO} strokeWidth={2.2} />
+
+      {/* 1. körív C-ből */}
+      <path
+        d={`M ${arc1Start.x.toFixed(1)} ${arc1Start.y.toFixed(1)} A ${r1} ${r1} 0 0 1 ${arc1End.x.toFixed(1)} ${arc1End.y.toFixed(1)}`}
+        fill="none"
+        stroke={AMBER}
+        strokeWidth={1.6}
+        strokeDasharray="4 3"
+      />
+      {/* 2. körívek P-ből és Q-ból */}
+      <path
+        d={`M ${pArc1.x.toFixed(1)} ${pArc1.y.toFixed(1)} A ${r2} ${r2} 0 0 1 ${pArc2.x.toFixed(1)} ${pArc2.y.toFixed(1)}`}
+        fill="none"
+        stroke={PURPLE}
+        strokeWidth={1.6}
+        strokeDasharray="4 3"
+      />
+      <path
+        d={`M ${qArc1.x.toFixed(1)} ${qArc1.y.toFixed(1)} A ${r2} ${r2} 0 0 1 ${qArc2.x.toFixed(1)} ${qArc2.y.toFixed(1)}`}
+        fill="none"
+        stroke={PURPLE}
+        strokeWidth={1.6}
+        strokeDasharray="4 3"
+      />
+
+      {/* Szerkesztett magasságvonal */}
+      <line x1={C.x} y1={C.y} x2={R.x} y2={R.y + 8} stroke={ROSE} strokeWidth={1.6} strokeDasharray="4 3" opacity={0.65} />
+      <line x1={C.x} y1={C.y} x2={Tc.x} y2={Tc.y} stroke={ROSE} strokeWidth={2.6} strokeLinecap="round" />
+
+      <RightAngleMark vx={Tc.x} vy={Tc.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+
+      <circle cx={P.x} cy={P.y} r={3.4} fill={AMBER} />
+      <text x={P.x - 4} y={P.y + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={AMBER}>
+        P
+      </text>
+      <circle cx={Q.x} cy={Q.y} r={3.4} fill={AMBER} />
+      <text x={Q.x + 4} y={Q.y + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={AMBER}>
+        Q
+      </text>
+      <circle cx={R.x} cy={R.y} r={3.6} fill={PURPLE} />
+      <text x={R.x + 12} y={R.y + 4} fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        R
+      </text>
+
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 15} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={INDIGO} />
+      <text x={B.x + 10} y={B.y + 15} fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={INDIGO} />
+      <text x={C.x} y={C.y - 10} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+      <circle cx={Tc.x} cy={Tc.y} r={3.6} fill={ROSE} />
+      <text x={Tc.x - 12} y={Tc.y + 16} textAnchor="end" fontSize={12} fontWeight={700} fill={ROSE}>
+        Tc
+      </text>
+      <text x={Tc.x - 10} y={(C.y + Tc.y) / 2 + 4} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        mc
+      </text>
+
+      <text x={18} y={246} fontSize={10.2} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. Magasság és terület fogalmi kapcsolata: párhuzamos sávban közös alap + közös magasság = egyenlő terület.
+ */
+export function AltitudeEqualAreaStripFigure({
+  title = 'Azonos alap és azonos magasság: egyenlő területű háromszögek',
+  footer = 'C1, C2 és C3 az AB-vel párhuzamos e egyenesen van, így mindhárom háromszög magassága ugyanaz (mc).',
+  ariaLabel = 'Három különböző alakú, de közös AB alapú és azonos mc magasságú háromszög két párhuzamos egyenes között',
+  maxWidth = 460,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 236;
+  const topY = 66;
+  const botY = 178;
+  const A: Pt = { x: 112, y: botY };
+  const B: Pt = { x: 264, y: botY };
+  const C1: Pt = { x: 146, y: topY };
+  const C2: Pt = { x: 232, y: topY };
+  const C3: Pt = { x: 356, y: topY };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Párhuzamos egyenesek */}
+      <line x1={32} y1={topY} x2={428} y2={topY} stroke={MUTED} strokeWidth={1.5} strokeDasharray="6 4" />
+      <line x1={32} y1={botY} x2={428} y2={botY} stroke={MUTED} strokeWidth={1.5} strokeDasharray="6 4" />
+      <text x={418} y={topY - 8} textAnchor="end" fontSize={11.5} fontWeight={700} fill={MUTED}>
+        e (e || AB)
+      </text>
+
+      {/* Három háromszög */}
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C1.x},${C1.y}`} fill="rgba(79,70,229,0.11)" stroke={INDIGO} strokeWidth={2} />
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C2.x},${C2.y}`} fill="rgba(5,150,105,0.10)" stroke={EMERALD} strokeWidth={2} />
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C3.x},${C3.y}`} fill="rgba(124,58,237,0.09)" stroke={PURPLE} strokeWidth={2} />
+
+      {/* Közös alap kiemelve */}
+      <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke={SLATE} strokeWidth={3} strokeLinecap="round" />
+
+      {/* Közös magasságjelző */}
+      <line x1={68} y1={topY} x2={68} y2={botY} stroke={ROSE} strokeWidth={2.3} />
+      <RightAngleMark vx={68} vy={botY} ux={1} uy={0} wx={0} wy={-1} r={10} color={ROSE} />
+      <text x={58} y={(topY + botY) / 2 + 4} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        mc
+      </text>
+
+      <circle cx={A.x} cy={A.y} r={3.8} fill={SLATE} />
+      <text x={A.x - 8} y={A.y + 16} textAnchor="end" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.8} fill={SLATE} />
+      <text x={B.x + 8} y={B.y + 16} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+      <text x={(A.x + B.x) / 2} y={botY + 17} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        közös alap (c)
+      </text>
+
+      <circle cx={C1.x} cy={C1.y} r={3.6} fill={INDIGO} />
+      <text x={C1.x} y={C1.y - 9} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        C1
+      </text>
+      <circle cx={C2.x} cy={C2.y} r={3.6} fill={EMERALD} />
+      <text x={C2.x} y={C2.y - 9} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+        C2
+      </text>
+      <circle cx={C3.x} cy={C3.y} r={3.6} fill={PURPLE} />
+      <text x={C3.x} y={C3.y - 9} textAnchor="middle" fontSize={12} fontWeight={700} fill={PURPLE}>
+        C3
+      </text>
+
+      <text x={18} y={220} fontSize={10.3} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 9. Magasságvonal egyenlő szárú háromszögben (szimmetriatengely, alap felezése, csúcsszög felezése).
+ */
+export function IsoscelesAltitudeFigure({
+  baseLabel = 'AB alap',
+  legLabel = 'szár',
+  title = 'Egyenlő szárú háromszög alaphoz tartozó magassága',
+  footer = 'AC = BC esetén a CTc magasság felezi az AB alapot (ATc = TcB) és a C-nél lévő csúcsszöget is.',
+  ariaLabel = 'Egyenlő szárú ABC háromszög a C csúcsból az AB alapra bocsátott magassággal, amely szimmetriatengely',
+  maxWidth = 430,
+}: {
+  baseLabel?: string;
+  legLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 430;
+  const H = 242;
+  const A: Pt = { x: 100, y: 184 };
+  const B: Pt = { x: 330, y: 184 };
+  const C: Pt = { x: 215, y: 50 };
+  const Tc: Pt = { x: 215, y: 184 };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="rgba(79,70,229,0.09)" stroke={INDIGO} strokeWidth={2.3} />
+
+      {/* Magasság = szimmetriatengely */}
+      <line x1={C.x} y1={38} x2={Tc.x} y2={200} stroke={ROSE} strokeWidth={1.3} strokeDasharray="4 4" opacity={0.55} />
+      <line x1={C.x} y1={C.y} x2={Tc.x} y2={Tc.y} stroke={ROSE} strokeWidth={2.6} strokeLinecap="round" />
+
+      <RightAngleMark vx={Tc.x} vy={Tc.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+
+      {/* Egyenlő szárak jelölése */}
+      <line x1={151} y1={113} x2={163} y2={121} stroke={INDIGO} strokeWidth={1.9} />
+      <line x1={279} y1={113} x2={267} y2={121} stroke={INDIGO} strokeWidth={1.9} />
+
+      {/* Egyenlő félalapok jelölése (2-2 vonás) */}
+      <line x1={154} y1={179} x2={154} y2={189} stroke={EMERALD} strokeWidth={1.8} />
+      <line x1={160} y1={179} x2={160} y2={189} stroke={EMERALD} strokeWidth={1.8} />
+      <line x1={270} y1={179} x2={270} y2={189} stroke={EMERALD} strokeWidth={1.8} />
+      <line x1={276} y1={179} x2={276} y2={189} stroke={EMERALD} strokeWidth={1.8} />
+
+      {/* Csúcsszög két egyenlő fele */}
+      <AngleArc vx={C.x} vy={C.y} ux={A.x - C.x} uy={A.y - C.y} wx={Tc.x - C.x} wy={Tc.y - C.y} r={28} color={AMBER} fill="rgba(217,119,6,0.16)" />
+      <AngleArc vx={C.x} vy={C.y} ux={Tc.x - C.x} uy={Tc.y - C.y} wx={B.x - C.x} wy={B.y - C.y} r={28} color={AMBER} fill="rgba(217,119,6,0.16)" />
+
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 15} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={INDIGO} />
+      <text x={B.x + 10} y={B.y + 15} fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={INDIGO} />
+      <text x={C.x + 14} y={C.y + 2} fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+      <circle cx={Tc.x} cy={Tc.y} r={3.6} fill={ROSE} />
+      <text x={Tc.x} y={Tc.y + 17} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+        Tc
+      </text>
+
+      <text x={136} y={108} textAnchor="end" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        {legLabel}
+      </text>
+      <text x={294} y={108} fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        {legLabel}
+      </text>
+      <text x={Tc.x - 10} y={(C.y + Tc.y) / 2 + 12} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        mc
+      </text>
+      <text x={364} y={178} textAnchor="middle" fontSize={11} fontWeight={600} fill={MUTED}>
+        {baseLabel}
+      </text>
+
+      <text x={18} y={226} fontSize={10.2} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 10. Tompaszögű háromszög külső magasságával végzett szögszámítás (mellékszög + külső derékszögű háromszög).
+ */
+export function ObtuseAltitudeAngleFigure({
+  obtuseLabel = '124°',
+  exteriorLabel = '56°',
+  askedLabel = '?',
+  title = 'Szögszámítás tompaszögű háromszög külső magasságával',
+  footer = 'A B-nél lévő belső és külső szög mellékszögek, a BTcC háromszög pedig derékszögű.',
+  ariaLabel = 'Tompaszögű ABC háromszög külső CTc magassággal és a BTcC derékszögű háromszög szögeivel',
+  maxWidth = 440,
+}: {
+  obtuseLabel?: string;
+  exteriorLabel?: string;
+  askedLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 238;
+  const A: Pt = { x: 64, y: 178 };
+  const B: Pt = { x: 224, y: 178 };
+  const C: Pt = { x: 344, y: 64 };
+  const Tc: Pt = { x: C.x, y: B.y };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Meghosszabbított AB */}
+      <line x1={B.x} y1={B.y} x2={388} y2={B.y} stroke={MUTED} strokeWidth={1.7} strokeDasharray="5 4" />
+
+      {/* Külső derékszögű segédháromszög kiemelése */}
+      <polygon points={`${B.x},${B.y} ${Tc.x},${Tc.y} ${C.x},${C.y}`} fill="rgba(5,150,105,0.09)" stroke="none" />
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="rgba(79,70,229,0.10)" stroke={INDIGO} strokeWidth={2.2} />
+
+      <line x1={C.x} y1={C.y} x2={Tc.x} y2={Tc.y} stroke={ROSE} strokeWidth={2.5} strokeLinecap="round" />
+      <RightAngleMark vx={Tc.x} vy={Tc.y} ux={-1} uy={0} wx={0} wy={-1} r={12} color={EMERALD} />
+
+      {/* Tompaszög és mellékszöge */}
+      <AngleArc vx={B.x} vy={B.y} ux={C.x - B.x} uy={C.y - B.y} wx={A.x - B.x} wy={A.y - B.y} r={24} color={INDIGO} fill="rgba(79,70,229,0.16)" />
+      <text x={B.x - 16} y={B.y - 24} textAnchor="end" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {obtuseLabel}
+      </text>
+
+      <AngleArc vx={B.x} vy={B.y} ux={Tc.x - B.x} uy={Tc.y - B.y} wx={C.x - B.x} wy={C.y - B.y} r={26} color={EMERALD} fill="rgba(5,150,105,0.18)" />
+      <text x={B.x + 34} y={B.y - 10} fontSize={12} fontWeight={700} fill={EMERALD}>
+        {exteriorLabel}
+      </text>
+
+      {/* Kérdezett szög C-nél */}
+      <AngleArc vx={C.x} vy={C.y} ux={B.x - C.x} uy={B.y - C.y} wx={Tc.x - C.x} wy={Tc.y - C.y} r={28} color={ROSE} fill="rgba(225,29,72,0.16)" />
+      <text x={C.x - 18} y={C.y + 42} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        {askedLabel}
+      </text>
+
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 15} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={INDIGO} />
+      <text x={B.x} y={B.y + 16} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={INDIGO} />
+      <text x={C.x + 10} y={C.y - 6} fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+      <circle cx={Tc.x} cy={Tc.y} r={3.6} fill={ROSE} />
+      <text x={Tc.x + 6} y={Tc.y + 16} fontSize={12} fontWeight={700} fill={ROSE}>
+        Tc
+      </text>
+
+      <text x={18} y={222} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}

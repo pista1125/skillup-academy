@@ -876,3 +876,194 @@ export function CompassDisplacementFigure({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. Alakzatok és tengelyes szimmetria négyzethálón (6., 8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function GridShapeSymmetryFigure({
+  cols = 6,
+  rows = 5,
+  polygon = [],
+  mirrorPolygon = [],
+  mirrorAxis,
+  points = [],
+  title,
+  footer,
+  ariaLabel = 'Alakzat és szimmetria négyzethálón',
+  maxWidth = 440,
+}: {
+  cols?: number;
+  rows?: number;
+  polygon?: [number, number][];
+  mirrorPolygon?: [number, number][];
+  /** Függőleges ('v') vagy vízszintes ('h') tükörtengely egy rácsvonalon */
+  mirrorAxis?: { orientation: 'v' | 'h'; pos: number; label?: string };
+  points?: { c: number; r: number; label: string; tone?: Tone; isQuestion?: boolean; dx?: number; dy?: number }[];
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const step = Math.min(44, Math.floor(280 / Math.max(cols, rows)));
+  const gridW = cols * step;
+  const gridH = rows * step;
+  const leftBase = 34;
+  const topPad = title ? 32 : 18;
+  const bottomPad = 26 + (footer ? 22 : 0);
+
+  const W = Math.max(
+    leftBase + gridW + 30,
+    title ? Math.ceil(title.length * 6.8 + 32) : 0,
+    footer ? Math.ceil(footer.length * 6.3 + 32) : 0,
+  );
+  const ox = Math.max(leftBase, Math.floor((W - gridW) / 2) + 6);
+  const oy = topPad;
+  const H = oy + gridH + bottomPad;
+
+  const X = (c: number) => ox + c * step;
+  const Y = (r: number) => oy + (rows - r) * step;
+
+  const polyStr = (pts: [number, number][]) => pts.map(([c, r]) => `${X(c)},${Y(r)}`).join(' ');
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      {title && (
+        <text x={W / 2} y={20} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* Rácsvonalak */}
+      {Array.from({ length: cols + 1 }, (_, c) => (
+        <g key={`sc-${c}`}>
+          <line x1={X(c)} y1={oy} x2={X(c)} y2={oy + gridH} stroke={LIGHT_GRID} strokeWidth={1.3} />
+          <text x={X(c)} y={oy + gridH + 16} textAnchor="middle" fontSize={11} fontWeight={700} fill={MUTED}>
+            {c}
+          </text>
+        </g>
+      ))}
+      {Array.from({ length: rows + 1 }, (_, r) => (
+        <g key={`sr-${r}`}>
+          <line x1={ox} y1={Y(r)} x2={ox + gridW} y2={Y(r)} stroke={LIGHT_GRID} strokeWidth={1.3} />
+          <text x={ox - 10} y={Y(r) + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={MUTED}>
+            {r}
+          </text>
+        </g>
+      ))}
+      <rect x={ox} y={oy} width={gridW} height={gridH} fill="none" stroke={GRID} strokeWidth={1.6} />
+
+      {/* Eredeti sokszög */}
+      {polygon.length >= 3 && (
+        <polygon
+          points={polyStr(polygon)}
+          fill={TONE_PALETTE.indigo.fill}
+          fillOpacity={0.55}
+          stroke={INDIGO}
+          strokeWidth={2.2}
+          strokeLinejoin="round"
+        />
+      )}
+
+      {/* Tükörkép sokszög */}
+      {mirrorPolygon.length >= 3 && (
+        <polygon
+          points={polyStr(mirrorPolygon)}
+          fill={TONE_PALETTE.emerald.fill}
+          fillOpacity={0.55}
+          stroke={EMERALD}
+          strokeWidth={2.2}
+          strokeDasharray="5 3"
+          strokeLinejoin="round"
+        />
+      )}
+
+      {/* Tükörtengely */}
+      {mirrorAxis &&
+        (mirrorAxis.orientation === 'v' ? (
+          <g>
+            <line
+              x1={X(mirrorAxis.pos)}
+              y1={oy - 8}
+              x2={X(mirrorAxis.pos)}
+              y2={oy + gridH + 4}
+              stroke={ROSE}
+              strokeWidth={2.4}
+              strokeDasharray="6 4"
+            />
+            {mirrorAxis.label && (
+              <text
+                x={X(mirrorAxis.pos) + 6}
+                y={oy + 12}
+                fontSize={11}
+                fontWeight={800}
+                fill={ROSE}
+                stroke="#ffffff"
+                strokeWidth={3}
+                paintOrder="stroke"
+              >
+                {mirrorAxis.label}
+              </text>
+            )}
+          </g>
+        ) : (
+          <g>
+            <line
+              x1={ox - 6}
+              y1={Y(mirrorAxis.pos)}
+              x2={ox + gridW + 8}
+              y2={Y(mirrorAxis.pos)}
+              stroke={ROSE}
+              strokeWidth={2.4}
+              strokeDasharray="6 4"
+            />
+            {mirrorAxis.label && (
+              <text
+                x={ox + gridW - 4}
+                y={Y(mirrorAxis.pos) - 6}
+                textAnchor="end"
+                fontSize={11}
+                fontWeight={800}
+                fill={ROSE}
+                stroke="#ffffff"
+                strokeWidth={3}
+                paintOrder="stroke"
+              >
+                {mirrorAxis.label}
+              </text>
+            )}
+          </g>
+        ))}
+
+      {/* Kiemelt csúcsok */}
+      {points.map((pt, i) => {
+        const pal = pt.isQuestion ? TONE_PALETTE.amber : TONE_PALETTE[pt.tone ?? 'indigo'];
+        const px = X(pt.c);
+        const py = Y(pt.r);
+        return (
+          <g key={`gp-${i}`}>
+            <circle cx={px} cy={py} r={pt.isQuestion ? 7 : 5} fill={pal.stroke} stroke="#ffffff" strokeWidth={1.6} />
+            <text
+              x={px + (pt.dx ?? 8)}
+              y={py + (pt.dy ?? -8)}
+              fontSize={11.5}
+              fontWeight={800}
+              fill={pal.text}
+              stroke="#ffffff"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
+              {pt.label}
+            </text>
+          </g>
+        );
+      })}
+
+      {footer && (
+        <text x={W / 2} y={H - 8} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}

@@ -2,6 +2,7 @@ import type { ExamType, LessonBlock } from '../../../types';
 import {
   CompositeRectGridFigure,
   EnclosingBoxAreaFigure,
+  GivenAreaSolutionsFigure,
   MissingVertexFigure,
   PolygonGridFigure,
 } from './figures';
@@ -13,21 +14,21 @@ export const alakzatokKoordExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin az alakzatok koordináta-rendszerbeli feladataiban a **téglalap és négyzet hiányzó negyedik csúcsát**, a **vízszintes és függőleges oldalhosszakat**, valamint az egyszerű **tengelypárhuzamos sokszögek (L-alakzatok, derékszögű háromszögek) kerületét és területét** kérdezik.`,
+    body: `A 6. osztályos felvételin az alakzatok koordináta-rendszerbeli feladataiban a **téglalap és négyzet hiányzó negyedik csúcsát**, a **vízszintes és függőleges oldalhosszakat**, valamint az egyszerű **tengelypárhuzamos sokszögek (L-alakzatok, kivágott sarkú téglalapok, derékszögű háromszögek) kerületét és területét** kérdezik.`,
     typicalTasks: [
       'Adott egy téglalap három csúcsa: $A(-2; 1)$, $B(4; 1)$, $C(4; 5)$. Határozd meg a $D$ csúcs koordinátáit, majd számítsd ki a kerületét és a területét!',
-      'Számítsd ki az ábrán látható tengelypárhuzamos L-alakzat területét és kerületét!',
-      'Hány területegység az $A(1; 1)$, $B(7; 1)$, $C(1; 5)$ csúcsú háromszög?',
+      'Számítsd ki az ábrán látható tengelypárhuzamos L- vagy U-alakzat területét és kerületét!',
+      'Hány területegység az $A(1; 1)$, $B(7; 1)$, $C(1; 5)$ csúcsú derékszögű háromszög?',
     ],
   },
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos központi írásbelin az 5. feladat klasszikus elemei közé tartozik a **rácssokszög területének kiszámítása** (befoglaló téglalappal vagy darabolással), a **paralelogramma, rombusz vagy deltoid hiányzó csúcsának meghatározása**, valamint az alakzat **típusának és átlóinak felismerése** a koordinátákból.`,
+    body: `A 8. osztályos központi írásbelin az 5. feladat klasszikus elemei közé tartozik a **rácssokszög területének kiszámítása** (befoglaló téglalappal vagy darabolással), a **ferde négyzet, paralelogramma, rombusz vagy deltoid hiányzó csúcsának meghatározása**, az **átlók metszéspontja**, valamint az **adott területű alakzat több lehetséges csúcsának** megtalálása.`,
     typicalTasks: [
       'Számítsd ki az $A(-3; 1)$, $B(3; -2)$, $C(1; 4)$ csúcsú háromszög területét befoglaló téglalap segítségével!',
-      'Add meg a $D$ pont koordinátáit úgy, hogy az $ABCD$ négyszög paralelogramma (vagy rombusz, deltoid) legyen!',
-      'Egy négyszög csúcsai $A(-2; 1)$, $B(1; -3)$, $C(4; 1)$, $D(1; 5)$. Milyen négyszög ez, és hány területegység a területe?',
+      'Add meg a $D$ pont koordinátáit úgy, hogy az $ABCD$ négyszög paralelogramma, ferde négyzet vagy deltoid legyen!',
+      'Adott az $A(-2; 1)$ és $B(4; 1)$ alap. Keresd meg az $y$-tengelyen az összes olyan $C$ pontot, amelyre $T_{ABC} = 15$!',
     ],
   },
 
@@ -35,9 +36,32 @@ export const alakzatokKoordExamples: LessonBlock[] = [
   { type: 'section', title: 'Alapfeladatok' },
   {
     type: 'example',
+    title: 'Tengelypárhuzamos oldalhosszak és kerület negatív koordinátákkal',
+    difficulty: 1,
+    basedOn: 'Alakzatok ábrázolása és tengelypárhuzamos oldalhosszak a rácson',
+    problem: `Egy téglalap csúcsai $A(-4; -2)$, $B(3; -2)$, $C(3; 2)$ és $D(-4; 2)$.
+a) Számítsd ki az $AB$ és $BC$ oldalak hosszát!
+b) Hány egység a téglalap kerülete?`,
+    steps: [
+      {
+        text: `**a)** Az $A(-4; -2)$ és $B(3; -2)$ pontok $y$-koordinátája azonos ($-2$), tehát $AB$ vízszintes. Hossza a két $x$-koordináta különbsége:
+$$AB = 3 - (-4) = 3 + 4 = 7\\text{ egység}$$`,
+      },
+      {
+        text: `A $B(3; -2)$ és $C(3; 2)$ pontok $x$-koordinátája azonos ($3$), tehát $BC$ függőleges. Hossza a két $y$-koordináta különbsége:
+$$BC = 2 - (-2) = 2 + 2 = 4\\text{ egység}$$`,
+      },
+      {
+        text: `**b)** A téglalap kerülete: $K = 2 \\cdot (7 + 4) = 2 \\cdot 11 = 22\\text{ egység}$.`,
+      },
+    ],
+    answer: `a) $AB = 7\\text{ egység}$, $BC = 4\\text{ egység}$; b) $K = 22\\text{ egység}$.`,
+  },
+  {
+    type: 'example',
     title: 'Téglalap hiányzó csúcsa, kerülete és területe',
     difficulty: 1,
-    basedOn: 'Téglalap és négyzet hiányzó csúcsa',
+    basedOn: 'Téglalap és négyzet hiányzó csúcsa (tengelypárhuzamos eset)',
     problem: `Egy tengelypárhuzamos $ABCD$ téglalap három csúcsa $A(-3; -1)$, $B(3; -1)$ és $C(3; 3)$.
 a) Határozd meg a $D$ csúcs koordinátáit!
 b) Hány egység a téglalap kerülete, és hány területegység a területe?`,
@@ -71,7 +95,7 @@ b) Hány egység a téglalap kerülete, és hány területegység a területe?`,
     type: 'example',
     title: 'Derékszögű háromszög területe tengelypárhuzamos befogókkal',
     difficulty: 1,
-    basedOn: 'Tengelypárhuzamos alakzatok kerülete és területe',
+    basedOn: 'Tengelypárhuzamos téglalap, négyzet és derékszögű háromszög területe',
     levels: HATODIK,
     problem: `Az $ABC$ háromszög csúcsai $A(-1; 1)$, $B(5; 1)$ és $C(-1; 5)$. Hány területegység a háromszög területe?`,
     steps: [
@@ -88,6 +112,7 @@ b) Hány egység a téglalap kerülete, és hány területegység a területe?`,
               { name: 'B', x: 5, y: 1, dx: 6, dy: 14, showCoord: true },
               { name: 'C', x: -1, y: 5, dx: -44, dy: -6, showCoord: true },
             ]}
+            rightAngles={[{ x: -1, y: 1, to1: [5, 1], to2: [-1, 5], size: 15 }]}
             sideLabels={[
               { x: 2, y: 1, dy: 14, text: '6 egység' },
               { x: -1, y: 3, dx: -30, text: '4 egység' },
@@ -109,7 +134,7 @@ b) Hány egység a téglalap kerülete, és hány területegység a területe?`,
     type: 'example',
     title: 'Ferde háromszög területe befoglaló téglalappal',
     difficulty: 1,
-    basedOn: 'Rácssokszög területe befoglaló téglalappal és darabolással',
+    basedOn: 'Általános rács-háromszög területe: a befoglaló téglalap módszere',
     levels: NYOLCADIK,
     problem: `Határozd meg az $A(-2; 0)$, $B(3; 1)$ és $C(0; 4)$ csúcsú háromszög területét a koordináta-rendszerben!`,
     steps: [
@@ -156,7 +181,7 @@ b) Hány egység a téglalap kerülete, és hány területegység a területe?`,
     type: 'example',
     title: 'L-alakzat felbontása és kerületének kiszámítása',
     difficulty: 2,
-    basedOn: 'Tengelypárhuzamos alakzatok kerülete és területe',
+    basedOn: 'Összetett rácssokszögek területe (feldarabolás vs. levágás)',
     levels: HATODIK,
     problem: `Egy sokszög csúcsai sorban: $A(-2; 0)$, $B(4; 0)$, $C(4; 2)$, $D(1; 2)$, $E(1; 5)$, $F(-2; 5)$.
 a) Számítsd ki a sokszög területét két téglalapra bontással!
@@ -202,7 +227,7 @@ b) Hány egység a sokszög kerülete?`,
     type: 'example',
     title: 'Négyzet hiányzó csúcsa és oldalhossz-ellenőrzés',
     difficulty: 2,
-    basedOn: 'Téglalap és négyzet hiányzó csúcsa',
+    basedOn: 'Téglalap és négyzet hiányzó csúcsa (tengelypárhuzamos eset)',
     levels: HATODIK,
     problem: `Az $A(-4; -2)$, $B(1; -2)$ és $C(1; 3)$ pontok egy négyzet három csúcsai.
 a) Add meg a negyedik csúcs ($D$) koordinátáit!
@@ -224,7 +249,7 @@ b) Ellenőrizd az oldalhosszakat, majd számítsd ki a négyzet kerületét és 
     type: 'example',
     title: 'Paralelogramma hiányzó csúcsa és területe',
     difficulty: 2,
-    basedOn: 'Paralelogramma, rombusz és deltoid hiányzó csúcsa',
+    basedOn: 'Ferde oldalú négyzet és paralelogramma hiányzó csúcsa (vektoros / lépcsőzős módszer)',
     levels: NYOLCADIK,
     problem: `Az $ABCD$ paralelogramma három adott csúcsa $A(-2; -1)$, $B(3; -1)$ és $C(5; 3)$.
 a) Határozd meg a $D$ csúcs koordinátáit!
@@ -260,9 +285,49 @@ b) Hány területegység az $ABCD$ paralelogramma területe?`,
   },
   {
     type: 'example',
-    title: 'Ferde négyszög területe darabolással és befoglaló téglalappal',
+    title: 'Ferde oldalú négyzet hiányzó csúcsai lépcsőzéssel',
     difficulty: 2,
-    basedOn: 'Rácssokszög területe befoglaló téglalappal és darabolással',
+    basedOn: 'Ferde oldalú négyzet és paralelogramma hiányzó csúcsa (vektoros / lépcsőzős módszer)',
+    levels: NYOLCADIK,
+    problem: `Az $ABCD$ ferde oldalú négyzet két szomszédos csúcsa $A(1; 0)$ és $B(4; 2)$, a $C$ és $D$ csúcsok pedig az $AB$ szakasz fölött (pozitív $y$-irányban) helyezkednek el.
+a) Add meg a $C$ és $D$ csúcsok koordinátáit!
+b) Hány területegység a négyzet területe?`,
+    steps: [
+      {
+        text: `**a)** Az $A(1; 0) \\to B(4; 2)$ eltolás: $3$ jobbra és $2$ fel, azaz $(+3; +2)$. A felfelé merőleges, ugyanakkora oldal lépéséhez cseréljük fel a számokat és tegyünk mínuszt az első elé: $(-2; +3)$ ($2$ balra, $3$ fel)!`,
+        figure: (
+          <PolygonGridFigure
+            xMin={-2}
+            xMax={5}
+            yMin={-1}
+            yMax={6}
+            points={[
+              { name: 'A', x: 1, y: 0, dx: 6, dy: 14, showCoord: true },
+              { name: 'B', x: 4, y: 2, dx: 6, dy: 10, showCoord: true },
+              { name: 'C', x: 2, y: 5, dx: 6, dy: -6, showCoord: true, isUnknown: true },
+              { name: 'D', x: -1, y: 3, dx: -44, dy: -6, showCoord: true, isUnknown: true },
+            ]}
+            rightAngles={[{ x: 4, y: 2, to1: [1, 0], to2: [2, 5], size: 15 }]}
+            ariaText="Ferde ABCD négyzet C és D csúcsa lépcsőzéssel"
+          />
+        ),
+      },
+      {
+        text: `Lépjünk $(-2; +3)$-at $B$-ből és $A$-ból is:
+- $C(4 - 2;\\ 2 + 3) = C(2; 5)$,
+- $D(1 - 2;\\ 0 + 3) = D(-1; 3)$.`,
+      },
+      {
+        text: `**b)** Befoglaló téglalappal: a $5 \\times 5$-ös négyzet ($T = 25$) sarkaiból négy egybevágó, $3 \\times 2$-es derékszögű háromszöget vágunk le: $T = 25 - 4 \\cdot \\frac{3 \\cdot 2}{2} = 25 - 12 = 13\\text{ területegység}$. *(Pitagorasz-tétellel is: $a^2 = 3^2 + 2^2 = 13$.)*`,
+      },
+    ],
+    answer: `a) $C(2; 5)$ és $D(-1; 3)$; b) $13\\text{ területegység}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Ferde négyszög területe befoglaló téglalappal',
+    difficulty: 2,
+    basedOn: 'Általános rács-háromszög területe: a befoglaló téglalap módszere',
     levels: NYOLCADIK,
     problem: `Egy négyszög csúcsai $P(-1; 0)$, $Q(2; -2)$, $R(4; 2)$ és $S(0; 4)$. Számítsd ki a $PQRS$ négyszög területét!`,
     steps: [
@@ -305,6 +370,34 @@ b) Hány területegység az $ABCD$ paralelogramma területe?`,
     ],
     answer: `$17\\text{ területegység}$.`,
   },
+  {
+    type: 'example',
+    title: 'Átlók metszéspontja (felezőpont) és középpontosan szimmetrikus téglalap',
+    difficulty: 2,
+    basedOn: 'Átlók metszéspontja (felezőpont) és szimmetrikus alakzatok a koordináta-rendszerben',
+    levels: NYOLCADIK,
+    problem: `Egy $ABCD$ téglalap két csúcsa $A(-3; -1)$ és $B(5; -1)$, átlóinak metszéspontja pedig $M(1; 2)$.
+a) Határozd meg a $C$ és $D$ csúcsok koordinátáit!
+b) Ellenőrizd, hogy $M$ valóban felezőpontja-e mindkét átlónak!`,
+    steps: [
+      {
+        text: `**a)** Mivel a téglalap középpontosan szimmetrikus az $M(1; 2)$ pontra, $C$ az $A$ csúcs tükörképe $M$-re (azaz $M$ az $AC$ felezőpontja):
+- $A(-3; -1) \\to M(1; 2)$ eltolás: $(+4; +3)$.
+- Ugyanezt továbblépve $M$-ből: $C(1 + 4;\\ 2 + 3) = C(5; 5)$.`,
+      },
+      {
+        text: `Hasonlóan $D$ a $B(5; -1)$ pont tükörképe $M(1; 2)$-re:
+- $B(5; -1) \\to M(1; 2)$ eltolás: $(-4; +3)$.
+- Továbblépve $M$-ből: $D(1 - 4;\\ 2 + 3) = D(-3; 5)$.`,
+      },
+      {
+        text: `**b) Ellenőrzés felezőpont-képlettel:**
+- $AC$ felezőpontja: $\\left(\\frac{-3 + 5}{2};\\ \\frac{-1 + 5}{2}\\right) = (1; 2) = M$ ✓
+- $BD$ felezőpontja: $\\left(\\frac{5 + (-3)}{2};\\ \\frac{-1 + 5}{2}\\right) = (1; 2) = M$ ✓`,
+      },
+    ],
+    answer: `a) $C(5; 5)$ és $D(-3; 5)$; b) mindkét átló felezőpontja $(1; 2) = M$.`,
+  },
 
   // ── Nehéz feladatok ────────────────────────────────────────
   { type: 'section', title: 'Nehéz feladatok' },
@@ -312,7 +405,7 @@ b) Hány területegység az $ABCD$ paralelogramma területe?`,
     type: 'example',
     title: 'Összetett sokszög területe téglalapok és derékszögű háromszög felbontásával',
     difficulty: 3,
-    basedOn: 'Tengelypárhuzamos alakzatok kerülete és területe',
+    basedOn: 'Összetett rácssokszögek területe (feldarabolás vs. levágás)',
     levels: HATODIK,
     problem: `Egy öt csúcsú alakzat (házikó) csúcsai sorban: $A(0; 0)$, $B(6; 0)$, $C(6; 3)$, $D(3; 5)$, $E(0; 3)$. Hány területegység az alakzat területe?`,
     steps: [
@@ -335,6 +428,7 @@ b) Hány területegység az $ABCD$ paralelogramma területe?`,
               { x1: 0, y1: 3, x2: 6, y2: 3 },
               { x1: 3, y1: 3, x2: 3, y2: 5, color: '#4f46e5' },
             ]}
+            rightAngles={[{ x: 3, y: 3, to1: [6, 3], to2: [3, 5], size: 12 }]}
             sideLabels={[
               { x: 3, y: 1.5, text: '6 · 3 = 18' },
               { x: 3, y: 4, dx: 26, text: 'm = 2' },
@@ -357,9 +451,31 @@ b) Hány területegység az $ABCD$ paralelogramma területe?`,
   },
   {
     type: 'example',
+    title: 'U-alakzat területe levágással és a kerület vizsgálata',
+    difficulty: 3,
+    basedOn: 'Összetett rácssokszögek területe (feldarabolás vs. levágás)',
+    levels: HATODIK,
+    problem: `Egy U-alakú sokszög csúcsai sorban: $A(0; 0)$, $B(6; 0)$, $C(6; 4)$, $D(4; 4)$, $E(4; 2)$, $F(2; 2)$, $G(2; 4)$, $H(0; 4)$.
+a) Számítsd ki a területét a teljes nagy téglalapból való **levágással**!
+b) Mennyivel nagyobb az U-alakzat kerülete, mint a teljes $6 \\times 4$-es téglalap kerülete?`,
+    steps: [
+      {
+        text: `**a)** A teljes nagy téglalap szélessége $6 - 0 = 6$, magassága $4 - 0 = 4$, tehát $T_{\\text{téglalap}} = 6 \\cdot 4 = 24\\text{ területegység}$.`,
+      },
+      {
+        text: `A felső szélén középen hiányzó (kivágott) téglalap szélessége $4 - 2 = 2$, mélysége $4 - 2 = 2$, területe $2 \\cdot 2 = 4\\text{ területegység}$. Így az U-alakzat területe: $T = 24 - 4 = 20\\text{ területegység}$.`,
+      },
+      {
+        text: `**b)** A teljes téglalap kerülete $2 \\cdot (6 + 4) = 20\\text{ egység}$. Az U-alakzat oldalai körbe: $AB = 6$, $BC = 4$, $CD = 2$, $DE = 2$, $EF = 2$, $FG = 2$, $GH = 2$, $HA = 4$. Összesen $K = 24\\text{ egység}$, ami pontosan **$4$ egységgel nagyobb** (a két $2$-es mélységű függőleges belső fal miatt)!`,
+      },
+    ],
+    answer: `a) $20\\text{ területegység}$; b) $4\\text{ egységgel nagyobb}$ ($24$ vs. $20$).`,
+  },
+  {
+    type: 'example',
     title: 'Rombusz és deltoid: hiányzó csúcs, átlók és terület',
     difficulty: 3,
-    basedOn: 'Alakzatok felismerése és tulajdonságai koordinátákból',
+    basedOn: 'Átlók metszéspontja (felezőpont) és szimmetrikus alakzatok a koordináta-rendszerben',
     levels: NYOLCADIK,
     problem: `Adott a koordináta-rendszerben három pont: $A(-1; 2)$, $B(2; -2)$ és $C(5; 2)$.
 a) Add meg a $D$ pont koordinátáit úgy, hogy az $ABCD$ négyszög **rombusz** legyen!
@@ -385,6 +501,7 @@ Ellenőrizzük, valóban rombusz-e: az $AC$ átló az $y = 2$ egyenesen vízszin
               [0, 2],
               [1, 3],
             ]}
+            rightAngles={[{ x: 2, y: 2, to1: [5, 2], to2: [2, 6], size: 13 }]}
             ariaText="ABCD rombusz az A, B, C, D csúcsokkal és átlóival"
           />
         ),
@@ -398,6 +515,46 @@ Ellenőrizzük, valóban rombusz-e: az $AC$ átló az $y = 2$ egyenesen vízszin
     ],
     answer: `a) $D(2; 6)$; b) Nem lehetséges $y = 5$-tel, mert az $AC$ ($y = 2$) szimmetriatengely miatt $D'$ csak $B$ tükörképe, azaz $(2; 6)$ lehet.`,
   },
+  {
+    type: 'example',
+    title: 'Adott területű háromszög hiányzó csúcsa az y-tengelyen (több megoldás!)',
+    difficulty: 3,
+    basedOn: 'Adott területű alakzat hiányzó csúcsának keresése (több megoldás!)',
+    levels: NYOLCADIK,
+    problem: `Az $ABC$ háromszög két csúcsa $A(-2; 1)$ és $B(4; 1)$, a harmadik $C$ csúcs pedig az **$y$-tengelyen** fekszik. Határozd meg az összes olyan $C$ pont koordinátáját, amelyre az $ABC$ háromszög területe pontosan $15\\text{ területegység}$!`,
+    steps: [
+      {
+        text: `Az $A(-2; 1)$ és $B(4; 1)$ pontok az $y = 1$ vízszintes egyenesen fekszenek, így az alap hossza: $a = AB = 4 - (-2) = 6\\text{ egység}$.`,
+        figure: (
+          <GivenAreaSolutionsFigure
+            xMin={-3}
+            xMax={5}
+            yMin={-5}
+            yMax={7}
+            baseA={{ name: 'A', x: -2, y: 1, dx: -44, dy: 14, showCoord: true }}
+            baseB={{ name: 'B', x: 4, y: 1, dx: 6, dy: 14, showCoord: true }}
+            candidateLinesY={[6, -4]}
+            solutions={[
+              { name: 'C₁', x: 0, y: 6, dx: 8, dy: -6, showCoord: true, color: '#7c3aed' },
+              { name: 'C₂', x: 0, y: -4, dx: 8, dy: 14, showCoord: true, color: '#e11d48' },
+            ]}
+            heightLabel={{ x: 0, y1: 1, y2: 6, text: 'm = 5' }}
+            ariaText="Adott területű ABC háromszög két megoldása az y-tengelyen"
+          />
+        ),
+      },
+      {
+        text: `A területképletből számoljuk ki a szükséges magasságot:
+$$T = \\frac{a \\cdot m}{2} \\implies 15 = \\frac{6 \\cdot m}{2} = 3m \\implies m = 5\\text{ egység}$$`,
+      },
+      {
+        text: `A $C$ pont az $y$-tengelyen van ($x = 0$), és az $y = 1$ egyenestől pontosan $5$ egység távolságra kell lennie **felfelé vagy lefelé**:
+- Felfelé: $y = 1 + 5 = 6 \\implies C_1(0; 6)$,
+- Lefelé: $y = 1 - 5 = -4 \\implies C_2(0; -4)$.`,
+      },
+    ],
+    answer: `Két megoldás van: $C_1(0; 6)$ és $C_2(0; -4)$.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
@@ -410,11 +567,27 @@ Ellenőrizzük, valóban rombusz-e: az $AC$ átló az $y = 2$ egyenesen vízszin
   },
   {
     type: 'mistake',
+    title: 'A kivágott sarok miatt csökkenőnek hitt kerület',
+    levels: HATODIK,
+    wrong: `„A $5 \\times 5$-ös négyzet sarkából kivágtunk egy $2 \\times 2$-es kis négyzetet, ezért a kerület csökkent $4$-gyel.”`,
+    why: `A sarok kivágásakor eltűnő két külső ($2$ egységes) szakasz helyett pontosan két ugyanakkora belső szakasz jelenik meg, tehát a kerület **nem csökken**, változatlan marad! (Ha pedig középen vágunk ki U-alakban, a kerület még **nő** is!)`,
+    right: `Kivágott sarkú alakzatnál a terület csökken ($25 - 4 = 21$), de a kerület változatlanul $20$ egység! Mindig haladj körbe a külső határvonalon!`,
+  },
+  {
+    type: 'mistake',
     title: 'A befoglaló téglalapból csak egy vagy két sarokháromszög levonása',
     levels: NYOLCADIK,
     wrong: `„A befoglaló téglalap területe $24$, a háromszög körül két háromszög látszik a sarkokban, így $24 - (6 + 4) = 14$.”`,
     why: `Ha a háromszög egyik csúcsa sem esik a téglalap oldalára vagy sarkába úgy, ahogy gondoltuk, könnyen kihagyunk egy vékony sarokháromszöget vagy tévesen mérjük le a befogókat!`,
     right: `Mindig színezd vagy számozd be **mind a négy sarkot** ($T_1, T_2, T_3 \\dots$), és ellenőrizd a rácsról, hogy az egész téglalap hézagmentesen le van-e fedve a belső sokszöggel és a levont derékszögű háromszögekkel!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Csak az egyik megoldás megadása adott területű feladatnál',
+    levels: NYOLCADIK,
+    wrong: `„Az $AB = 6$ alap az $y = 1$ egyenesen van, a magasság $m = 5$, tehát a $C$ csúcs az $y$-tengelyen csak a $(0; 6)$ pont lehet.”`,
+    why: `Az $y = 1$ egyenestől nemcsak **felfelé**, hanem **lefelé** is lehet $5$ egységre lépni! A felvételin a „határozd meg az összes lehetséges pontot” kérdésnél a második megoldás lehagyása pontvesztéssel jár.`,
+    right: `Mindig nézd meg az alap egyenesének **mindkét oldalát**: $1 + 5 = 6$ és $1 - 5 = -4$, tehát $(0; 6)$ és $(0; -4)$ is jó megoldás!`,
   },
   {
     type: 'tip',
@@ -521,12 +694,12 @@ c) Egy másik feladatban a $P(-1; 2)$, $Q(1; -1)$ és $R(5; 2)$ csúcsokat adott
     type: 'link',
     levels: HATODIK,
     target: 'theory',
-    body: `Ha a tengelypárhuzamos oldalhosszakat, a téglalap/négyzet hiányzó csúcsát vagy az L-alakzatok felbontását át szeretnéd ismételni, lépj vissza a Tananyag fülre!`,
+    body: `Ha a tengelypárhuzamos oldalhosszakat, a téglalap/négyzet hiányzó csúcsát vagy az L- és U-alakzatok felbontását át szeretnéd ismételni, lépj vissza a Tananyag fülre!`,
   },
   {
     type: 'link',
     levels: NYOLCADIK,
     target: 'theory',
-    body: `Ha a befoglaló téglalapos módszert, a paralelogramma/rombusz/deltoid csúcsszabályait vagy az átlós területképletet át szeretnéd nézni, lépj vissza a Tananyag fülre!`,
+    body: `Ha a befoglaló téglalapos módszert, a ferde négyzet lépcsőzését, a felezőpontot vagy az adott területű több megoldásos módszert át szeretnéd nézni, lépj vissza a Tananyag fülre!`,
   },
 ];

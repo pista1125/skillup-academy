@@ -1,8 +1,10 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
+  CommutativeTranslationFigure,
+  FriezePatternFigure,
   GridTranslationFigure,
-  RightTriangleTranslationFigure,
   SuccessiveTranslationFigure,
+  TranslationParallelogramAnglesFigure,
   VectorTranslationFigure,
 } from './figures';
 
@@ -149,6 +151,87 @@ b) Hány fixpontja van ennek az eltolásnak, és mekkora a $BB'$ szakasz hossza?
     ],
     answer: `a) Kerülete **$21\\text{ cm}$**, a szög képe **$62^\\circ$**; b) **$0$ fixpont**, és $BB' = \\mathbf{4\\text{ cm}}$.`,
   },
+  {
+    type: 'example',
+    title: 'Sávdísz ismétlődése eltolással',
+    difficulty: 1,
+    basedOn: 'Sávdíszek és periodikus minták eltolással',
+    levels: HATODIK,
+    problem: `Egy díszítő sávdíszen az alapmotívumot minden lépésben **$4\\text{ cm}$-rel jobbra** toljuk el (a sávdísz periódusa $4\\text{ cm}$).
+a) Hány eltolási lépésre van szükség ahhoz, hogy az $1.$ motívum kezdőpontjától a $7.$ motívum kezdőpontjáig jussunk?
+b) Milyen távolságra van egymástól az $1.$ és a $7.$ motívum kezdőpontja?`,
+    figure: <FriezePatternFigure periodLabel="4 cm" maxWidth={420} />,
+    steps: [
+      {
+        text: `**a)** Az $1.$ motívumtól a $2.$ motívumig $1$ lépés, a $3.$ motívumig $2$ lépés kell — általánosan a $7.$ motívumhoz:
+$$7 - 1 = \\mathbf{6\\text{ eltolási lépés}}.$$`,
+      },
+      {
+        text: `**b)** Minden eltolási lépés $4\\text{ cm}$ jobbra, ezért a teljes távolság:
+$$6 \\cdot 4\\text{ cm} = \\mathbf{24\\text{ cm}}.$$`,
+      },
+    ],
+    answer: `a) **$6$ eltolási lépés**; b) **$24\\text{ cm}$**.`,
+  },
+  {
+    type: 'example',
+    title: 'Eltolás leolvasása két egybevágó sokszögből',
+    difficulty: 1,
+    basedOn: 'Az eltolás leolvasása két alakzatból',
+    levels: NYOLCADIK,
+    problem: `A négyzethálón a kék $ABC$ háromszöget eltoltuk a zöld $A'B'C'$ háromszögbe. Az $A$ csúcs $1$ egységre van a bal széltől és $1$ egységre az alsó széltől, míg az $A'$ csúcs $6$ egységre van a bal széltől és $3$ egységre az alsó széltől.
+a) Olvasd le az eltolás vízszintes és függőleges elmozdulását!
+b) Ha az $ABC$ háromszög körüljárása óramutatóval ellentétes, milyen az $A'B'C'$ háromszög körüljárása?`,
+    figure: (
+      <GridTranslationFigure
+        cols={10}
+        rows={6}
+        origPolygon={{
+          points: [
+            [1, 1],
+            [4, 1],
+            [2, 3],
+          ],
+          tone: 'indigo',
+          vertexLabels: ['A', 'B', 'C'],
+          labelOffsets: [
+            [-10, 14],
+            [10, 14],
+            [0, -10],
+          ],
+        }}
+        imagePolygon={{
+          points: [
+            [6, 3],
+            [9, 3],
+            [7, 5],
+          ],
+          tone: 'emerald',
+          vertexLabels: ["A'", "B'", "C'"],
+          labelOffsets: [
+            [-10, 14],
+            [10, 14],
+            [0, -10],
+          ],
+        }}
+        title="Eltolás leolvasása összetartozó csúcsokból"
+        footer="Hasonlítsd össze az A és A' csúcsok helyzetét a rácsvonalakon!"
+        maxWidth={420}
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Hasonlítsuk össze az összetartozó $A$ és $A'$ csúcsokat:
+- Vízszintesen: $6 - 1 = \\mathbf{5}$ egység **jobbra**.
+- Függőlegesen: $3 - 1 = \\mathbf{2}$ egység **fel**.
+(Ellenőrzés a $B$ és $B'$ csúcson is: $4 + 5 = 9$ és $1 + 2 = 3$, pontosan egyezik!)`,
+      },
+      {
+        text: `**b)** Az eltolás **körüljárástartó** transzformáció, ezért az $A'B'C'$ háromszög körüljárása továbbra is az **óramutató járásával ellentétes** marad.`,
+      },
+    ],
+    answer: `a) **$5$ egység jobbra és $2$ egység fel**; b) **óramutató járásával ellentétes** (változatlan).`,
+  },
 
   // ── 2. Közepes feladatok (difficulty: 2) ──────────────────────────────────
   { type: 'section', title: 'Közepes feladatok' },
@@ -261,6 +344,59 @@ $$K = 2 \\cdot (6 + 4{,}5) = 2 \\cdot 10{,}5 = \\mathbf{21\\text{ cm}}.$$`,
     ],
     answer: `a) Az $ABB'A'$ négyszög **paralelogramma**; b) kerülete **$21\\text{ cm}$**.`,
   },
+  {
+    type: 'example',
+    title: 'Eltolás vagy más mozgatás? Az állás vizsgálata',
+    difficulty: 2,
+    basedOn: 'Mit őriz meg az eltolás?',
+    levels: NEGYEDIK,
+    problem: `Anna rajzolt a füzetébe egy kis zászlót, amelynek a rúdja függőleges, a háromszög alakú lobogója pedig **jobbra** mutat. Ezután három új zászlót rajzolt mellé:
+1. Az első zászló rúdja függőleges, a lobogója **balra** mutat.
+2. A második zászló rúdja függőleges, a lobogója **jobbra** mutat, és pontosan ugyanolyan méretű.
+3. A harmadik zászló rúdja **vízszintes**, a lobogója felfelé mutat.
+Melyik zászló keletkezhetett **eltolással**, és miért nem a másik kettő?`,
+    steps: [
+      {
+        text: `Az eltolás legfontosabb szabálya, hogy az alakzat **mérete, alakja és állása** is változatlan marad (nem fordul el és nem tükröződik):
+- Az **1. zászló** lobogója a másik oldalra (balra) mutat, tehát **megfordult (tükröződött)** — nem eltolás!
+- A **3. zászló** rúdja vízszintes lett, tehát **elfordult** — nem eltolás!`,
+      },
+      {
+        text: `A **2. zászló** pontosan ugyanolyan méretű, és az állása is változatlan (függőleges rúd, jobbra mutató lobogó), így **egyedül a 2. zászló** keletkezhetett eltolással.`,
+      },
+    ],
+    answer: `Csak a **2. zászló** keletkezhetett eltolással (az 1. tükröződött, a 3. elfordult).`,
+  },
+  {
+    type: 'example',
+    title: 'Paralelogramma szögeinek kiszámítása eltolással',
+    difficulty: 2,
+    basedOn: 'Eltolás és szögszámítás: a keletkező paralelogramma',
+    levels: NYOLCADIK,
+    problem: `Az $AB$ szakaszt eltoljuk egy $\\vec{v}$ vektorral az $A'B'$ szakaszba úgy, hogy $\\vec{v}$ nem párhuzamos $AB$-vel, és az $AB$ szakasz a $\\vec{v}$ vektorral **$72^\\circ$-os** szöget zár be ($\\angle BAA' = 72^\\circ$).
+Számítsd ki az $ABB'A'$ négyszög összes többi belső szögét!`,
+    figure: (
+      <TranslationParallelogramAnglesFigure
+        alphaLabel="72°"
+        betaLabel="?"
+        title="Szögszámítás az ABB'A' paralelogrammában"
+        footer="A szemközti szögek egyenlők, a szomszédos szögek összege 180°."
+        maxWidth={420}
+      />
+    ),
+    steps: [
+      {
+        text: `Az eltolás tulajdonságai miatt $AB \\parallel A'B'$ és $AA' \\parallel BB'$, ezért az $ABB'A'$ négyszög **paralelogramma**.`,
+      },
+      {
+        text: `A paralelogrammában a **szemközti szögek egyenlők**, a **szomszédos szögek összege $180^\\circ$**:
+- $\\angle A'B'B = \\angle BAA' = \\mathbf{72^\\circ}$,
+- $\\angle AA'B' = \\angle ABB' = 180^\\circ - 72^\\circ = \\mathbf{108^\\circ}$.
+(Ellenőrzés: $72^\\circ + 108^\\circ + 72^\\circ + 108^\\circ = 360^\\circ$.)`,
+      },
+    ],
+    answer: `$\\angle A'B'B = \\mathbf{72^\\circ}$, és $\\angle AA'B' = \\angle ABB' = \\mathbf{108^\\circ}$.`,
+  },
 
   // ── 3. Haladó feladatok (difficulty: 3) ───────────────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
@@ -339,6 +475,31 @@ $$PP_3 = \\sqrt{7^2 + 5^2} = \\sqrt{49 + 25} = \\sqrt{74}\\text{ cm} \\approx \\
     ],
     answer: `a) A tengelyekre merőlegesen, jobbra mutató **$7\\text{ cm}$ hosszú** eltolással; b) $PP_3 = \\mathbf{\\sqrt{74}\\text{ cm}}$ (kb. $8{,}6\\text{ cm}$).`,
   },
+  {
+    type: 'example',
+    title: 'Zárt eltoláslánc és sorrend felcserélhetősége',
+    difficulty: 3,
+    basedOn: 'Sorrend felcserélhetősége és ellentett eltolás',
+    levels: NYOLCADIK,
+    problem: `Egy $ABC$ háromszöget a négyzethálón három egymás utáni eltolással mozgatunk:
+- Első eltolás ($\\vec{v}_1$): **$4$ egység jobbra, $3$ egység fel**.
+- Második eltolás ($\\vec{v}_2$): **$1$ egység jobbra, $5$ egység le**.
+a) Ha megcseréljük az első két eltolás sorrendjét ($\\vec{v}_2$, majd $\\vec{v}_1$), változik-e a háromszög köztes helye, illetve a két lépés utáni végső helye?
+b) Milyen $\\vec{v}_3$ harmadik eltolással tér vissza a háromszög pontosan az eredeti kiindulási helyére ($\\vec{v}_1 + \\vec{v}_2 + \\vec{v}_3 = \\vec{0}$)?`,
+    figure: <CommutativeTranslationFigure maxWidth={420} />,
+    steps: [
+      {
+        text: `**a)** A köztes hely természetesen más lesz ($B_2 \\ne B_1$), de az eltolások sorrendje **felcserélhető** ($\\vec{v}_1 + \\vec{v}_2 = \\vec{v}_2 + \\vec{v}_1$), ezért a két lépés utáni **végső hely pontosan ugyanaz marad**!`,
+      },
+      {
+        text: `**b)** Először számoljuk ki a $\\vec{v}_1 + \\vec{v}_2$ eredő eltolást komponensenként:
+- Vízszintesen: $4$ jobbra $+\\, 1$ jobbra $= \\mathbf{5\\text{ egység jobbra}}$.
+- Függőlegesen: $3$ fel $+\\, 5$ le $= \\mathbf{2\\text{ egység le}}$.
+Ahhoz, hogy a háromszög visszatérjen az eredeti helyére, az eredő **ellentett vektorával** ($\\vec{v}_3 = -(\\vec{v}_1 + \\vec{v}_2)$) kell eltolni: **$5$ egység balra és $2$ egység fel**!`,
+      },
+    ],
+    answer: `a) A köztes hely változik, a **végső hely nem változik**; b) $\\vec{v}_3$: **$5$ egység balra és $2$ egység fel**.`,
+  },
 
   // ── Tipikus hibák ─────────────────────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
@@ -357,6 +518,22 @@ $$PP_3 = \\sqrt{7^2 + 5^2} = \\sqrt{49 + 25} = \\sqrt{74}\\text{ cm} \\approx \\
     wrong: `„Ha $\\vec{v}$ jobbra-fel mutat, az $A$ pontot eltolom $\\vec{v}$-vel, a $B$ pontot meg csak jobbra.”`,
     why: `Eltoláskor minden egyes ponthoz **ugyanazt a $\\vec{v}$ vektort** mérjük fel (párhuzamos, azonos irányú és azonos hosszúságú)!`,
     right: `Mindig ellenőrizd, hogy $\\overrightarrow{AA'} \\parallel \\overrightarrow{BB'}$ és $AA' = BB'$ teljesül-e!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Sávdísznél a két minta közötti rést veszi periódusnak',
+    levels: HATODIK,
+    wrong: `„A sávdísz két zászlója között $2\\text{ cm}$ üres hely van, tehát a periódusa $2\\text{ cm}$.”`,
+    why: `A periódus mindig egy motívum **azonos pontjait** (pl. bal szélétől a következő bal széléig) köti össze, tehát a motívum saját szélessége is beleszámít!`,
+    right: `Mindig a **motívum szélessége + a köztük lévő rés** adja az eltolás periódusát (pl. $3\\text{ cm} + 2\\text{ cm} = \\mathbf{5\\text{ cm}}$).`,
+  },
+  {
+    type: 'mistake',
+    title: 'Ellentétes irányú eltolások hosszát összeadja',
+    levels: NYOLCADIK,
+    wrong: `„Ha először $6\\text{ cm}$-rel jobbra, majd $2\\text{ cm}$-rel balra tolok el egy alakzatot, az eredő eltolás $6 + 2 = 8\\text{ cm}$.”`,
+    why: `A két eltolás **ellentétes irányú**, így a második eltolás részben visszahozza az alakzatot a kiindulási hely felé!`,
+    right: `Ellentétes irányú eltolások hosszát mindig **kivonjuk** egymásból ($6 - 2 = \\mathbf{4\\text{ cm}}$ jobbra), és az eredő a nagyobb eltolás irányába mutat.`,
   },
   {
     type: 'tip',

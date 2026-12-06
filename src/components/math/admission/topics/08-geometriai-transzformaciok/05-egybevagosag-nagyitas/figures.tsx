@@ -830,3 +830,462 @@ export function SimilarTrianglesQuizFigure({
     </svg>
   );
 }
+
+/**
+ * 6. Háromszögek egybevágóságának 4 alapesete (OOO, OSO, SOS, OOSz – 8. osztály).
+ * Tiszta, nyílmentes geometriai jelölések (egyforma oldalak vonáskával, egyforma szögek ívvel).
+ */
+export function TriangleCongruenceCasesFigure({
+  maxWidth = 460,
+  ariaLabel,
+}: {
+  maxWidth?: number;
+  ariaLabel?: string;
+}) {
+  const W = 460;
+  const H = 260;
+
+  const drawTick = (
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    count: 1 | 2 | 3,
+    color: string,
+  ) => {
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const tx = dx / len;
+    const ty = dy / len;
+    const nx = -ty;
+    const ny = tx;
+    const offsets = count === 1 ? [0] : count === 2 ? [-3, 3] : [-5, 0, 5];
+    return (
+      <g>
+        {offsets.map((off, i) => {
+          const cx = mx + off * tx;
+          const cy = my + off * ty;
+          return (
+            <line
+              key={i}
+              x1={cx - 4.5 * nx}
+              y1={cy - 4.5 * ny}
+              x2={cx + 4.5 * nx}
+              y2={cy + 4.5 * ny}
+              stroke={color}
+              strokeWidth={1.8}
+              strokeLinecap="round"
+            />
+          );
+        })}
+      </g>
+    );
+  };
+
+  const drawAngleArc = (
+    vx: number,
+    vy: number,
+    ax: number,
+    ay: number,
+    bx: number,
+    by: number,
+    r: number,
+    color: string,
+  ) => {
+    const u1x = ax - vx;
+    const u1y = ay - vy;
+    const u2x = bx - vx;
+    const u2y = by - vy;
+    const l1 = Math.hypot(u1x, u1y) || 1;
+    const l2 = Math.hypot(u2x, u2y) || 1;
+    const p1x = vx + (u1x / l1) * r;
+    const p1y = vy + (u1y / l1) * r;
+    const p2x = vx + (u2x / l2) * r;
+    const p2y = vy + (u2y / l2) * r;
+    const cross = (u1x / l1) * (u2y / l2) - (u1y / l1) * (u2x / l2);
+    const sweep = cross >= 0 ? 1 : 0;
+    return (
+      <path
+        d={`M ${p1x.toFixed(1)} ${p1y.toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`}
+        fill="none"
+        stroke={color}
+        strokeWidth={2}
+      />
+    );
+  };
+
+  const panelBg = (x: number, y: number, w: number, h: number) => (
+    <polygon
+      points={`${x},${y} ${x + w},${y} ${x + w},${y + h} ${x},${y + h}`}
+      fill="#f8fafc"
+      stroke={GRID}
+      strokeWidth={1.2}
+    />
+  );
+
+  // Panel 1: OOO (bal felső)
+  const p1A = [28, 102] as const;
+  const p1B = [106, 102] as const;
+  const p1C = [54, 44] as const;
+  const p1A2 = [132, 102] as const;
+  const p1B2 = [210, 102] as const;
+  const p1C2 = [158, 44] as const;
+
+  // Panel 2: OSO (jobb felső)
+  const p2A = [254, 102] as const;
+  const p2B = [332, 102] as const;
+  const p2C = [280, 44] as const;
+  const p2A2 = [358, 102] as const;
+  const p2B2 = [436, 102] as const;
+  const p2C2 = [384, 44] as const;
+
+  // Panel 3: SOS (bal alsó)
+  const p3A = [28, 228] as const;
+  const p3B = [106, 228] as const;
+  const p3C = [56, 172] as const;
+  const p3A2 = [132, 228] as const;
+  const p3B2 = [210, 228] as const;
+  const p3C2 = [160, 172] as const;
+
+  // Panel 4: OOSz (jobb alsó – két oldal és a nagyobbikkal szemközti szög)
+  const p4A = [254, 228] as const;
+  const p4B = [332, 228] as const;
+  const p4C = [272, 170] as const;
+  const p4A2 = [358, 228] as const;
+  const p4B2 = [436, 228] as const;
+  const p4C2 = [376, 170] as const;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      style={{ maxWidth }}
+      role="img"
+      aria-label={ariaLabel ?? 'Háromszögek egybevágóságának négy alapesete: OOO, OSO, SOS és OOSz'}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      {/* 1. OOO */}
+      {panelBg(12, 12, 212, 112)}
+      <text x={118} y={29} fontSize={12} fontWeight={800} fill={PURPLE} textAnchor="middle">
+        1. OOO (három oldal)
+      </text>
+      <polygon points={`${p1A[0]},${p1A[1]} ${p1B[0]},${p1B[1]} ${p1C[0]},${p1C[1]}`} fill="rgba(124, 58, 237, 0.14)" stroke={PURPLE} strokeWidth={2} />
+      <polygon points={`${p1A2[0]},${p1A2[1]} ${p1B2[0]},${p1B2[1]} ${p1C2[0]},${p1C2[1]}`} fill="rgba(5, 150, 105, 0.14)" stroke={EMERALD} strokeWidth={2} />
+      {drawTick(p1A[0], p1A[1], p1B[0], p1B[1], 1, ROSE)}
+      {drawTick(p1A2[0], p1A2[1], p1B2[0], p1B2[1], 1, ROSE)}
+      {drawTick(p1A[0], p1A[1], p1C[0], p1C[1], 2, INDIGO)}
+      {drawTick(p1A2[0], p1A2[1], p1C2[0], p1C2[1], 2, INDIGO)}
+      {drawTick(p1B[0], p1B[1], p1C[0], p1C[1], 3, AMBER)}
+      {drawTick(p1B2[0], p1B2[1], p1C2[0], p1C2[1], 3, AMBER)}
+      <text x={118} y={118} fontSize={10.5} fill={MUTED} textAnchor="middle">
+        Mindhárom megfelelő oldal egyenlő
+      </text>
+
+      {/* 2. OSO */}
+      {panelBg(236, 12, 212, 112)}
+      <text x={342} y={29} fontSize={12} fontWeight={800} fill={INDIGO} textAnchor="middle">
+        2. OSO (két oldal + közbezárt szög)
+      </text>
+      <polygon points={`${p2A[0]},${p2A[1]} ${p2B[0]},${p2B[1]} ${p2C[0]},${p2C[1]}`} fill="rgba(79, 70, 229, 0.14)" stroke={INDIGO} strokeWidth={2} />
+      <polygon points={`${p2A2[0]},${p2A2[1]} ${p2B2[0]},${p2B2[1]} ${p2C2[0]},${p2C2[1]}`} fill="rgba(5, 150, 105, 0.14)" stroke={EMERALD} strokeWidth={2} />
+      {drawTick(p2A[0], p2A[1], p2B[0], p2B[1], 1, ROSE)}
+      {drawTick(p2A2[0], p2A2[1], p2B2[0], p2B2[1], 1, ROSE)}
+      {drawTick(p2A[0], p2A[1], p2C[0], p2C[1], 2, PURPLE)}
+      {drawTick(p2A2[0], p2A2[1], p2C2[0], p2C2[1], 2, PURPLE)}
+      {drawAngleArc(p2A[0], p2A[1], p2B[0], p2B[1], p2C[0], p2C[1], 15, AMBER)}
+      {drawAngleArc(p2A2[0], p2A2[1], p2B2[0], p2B2[1], p2C2[0], p2C2[1], 15, AMBER)}
+      <text x={342} y={118} fontSize={10.5} fill={MUTED} textAnchor="middle">
+        Két oldal és a közbezárt szög egyenlő
+      </text>
+
+      {/* 3. SOS */}
+      {panelBg(12, 136, 212, 112)}
+      <text x={118} y={153} fontSize={12} fontWeight={800} fill={EMERALD} textAnchor="middle">
+        3. SOS (egy oldal + két szög)
+      </text>
+      <polygon points={`${p3A[0]},${p3A[1]} ${p3B[0]},${p3B[1]} ${p3C[0]},${p3C[1]}`} fill="rgba(124, 58, 237, 0.14)" stroke={PURPLE} strokeWidth={2} />
+      <polygon points={`${p3A2[0]},${p3A2[1]} ${p3B2[0]},${p3B2[1]} ${p3C2[0]},${p3C2[1]}`} fill="rgba(5, 150, 105, 0.14)" stroke={EMERALD} strokeWidth={2} />
+      {drawTick(p3A[0], p3A[1], p3B[0], p3B[1], 1, ROSE)}
+      {drawTick(p3A2[0], p3A2[1], p3B2[0], p3B2[1], 1, ROSE)}
+      {drawAngleArc(p3A[0], p3A[1], p3B[0], p3B[1], p3C[0], p3C[1], 14, AMBER)}
+      {drawAngleArc(p3A2[0], p3A2[1], p3B2[0], p3B2[1], p3C2[0], p3C2[1], 14, AMBER)}
+      {drawAngleArc(p3B[0], p3B[1], p3C[0], p3C[1], p3A[0], p3A[1], 14, INDIGO)}
+      {drawAngleArc(p3B2[0], p3B2[1], p3C2[0], p3C2[1], p3A2[0], p3A2[1], 14, INDIGO)}
+      <text x={118} y={244} fontSize={10.5} fill={MUTED} textAnchor="middle">
+        Egy oldal és a rajta fekvő két szög
+      </text>
+
+      {/* 4. OOSz */}
+      {panelBg(236, 136, 212, 112)}
+      <text x={342} y={153} fontSize={12} fontWeight={800} fill={AMBER} textAnchor="middle">
+        4. OOSz (2 oldal + nagyobbikkal szemben)
+      </text>
+      <polygon points={`${p4A[0]},${p4A[1]} ${p4B[0]},${p4B[1]} ${p4C[0]},${p4C[1]}`} fill="rgba(217, 119, 6, 0.14)" stroke={AMBER} strokeWidth={2} />
+      <polygon points={`${p4A2[0]},${p4A2[1]} ${p4B2[0]},${p4B2[1]} ${p4C2[0]},${p4C2[1]}`} fill="rgba(5, 150, 105, 0.14)" stroke={EMERALD} strokeWidth={2} />
+      {drawTick(p4A[0], p4A[1], p4C[0], p4C[1], 1, INDIGO)}
+      {drawTick(p4A2[0], p4A2[1], p4C2[0], p4C2[1], 1, INDIGO)}
+      {drawTick(p4B[0], p4B[1], p4C[0], p4C[1], 2, ROSE)}
+      {drawTick(p4B2[0], p4B2[1], p4C2[0], p4C2[1], 2, ROSE)}
+      {drawAngleArc(p4A[0], p4A[1], p4B[0], p4B[1], p4C[0], p4C[1], 14, ROSE)}
+      {drawAngleArc(p4A2[0], p4A2[1], p4B2[0], p4B2[1], p4C2[0], p4C2[1], 14, ROSE)}
+      <text x={342} y={244} fontSize={10.5} fill={MUTED} textAnchor="middle">
+        A nagyobbik oldallal szemközti szög!
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Szögek változatlansága nagyításkor: 2× nagyításnál a befogók megduplázódnak,
+ * a 90°, 35° és 55° szögek viszont pontosan ugyanazok maradnak.
+ */
+export function AngleInvarianceScalingFigure({
+  labelMode = 'hatodik',
+  maxWidth = 440,
+  ariaLabel,
+}: {
+  labelMode?: 'hatodik' | 'nyolcadik';
+  maxWidth?: number;
+  ariaLabel?: string;
+}) {
+  const W = 440;
+  const H = 215;
+
+  // Kis derékszögű háromszög: A(48, 162), B(136, 162), C(48, 100)
+  // Nagyított (2×): A'(220, 174), B'(396, 174), C'(220, 50)
+  const scaleTag = labelMode === 'nyolcadik' ? 'k = 2' : '2× nagyítás';
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      style={{ maxWidth }}
+      role="img"
+      aria-label={ariaLabel ?? 'Derékszögű háromszög kétszeres nagyítása: az oldalak duplázódnak, a 35°, 55° és 90° szögek változatlanok'}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      {/* Kis háromszög */}
+      <polygon points="48,162 136,162 48,100" fill="rgba(124, 58, 237, 0.14)" stroke={PURPLE} strokeWidth={2.2} />
+      <RightAngleMark vx={48} vy={162} ux={1} uy={0} wx={0} wy={-1} r={11} color={PURPLE} />
+      {/* 35° ív a B(136,162) csúcsnál */}
+      <path d="M 112 162 A 24 24 0 0 1 116.4 148.2" fill="none" stroke={AMBER} strokeWidth={2} />
+      <text x={102} y={156} fontSize={10.5} fontWeight={700} fill={AMBER} textAnchor="end">35°</text>
+      {/* 55° ív a C(48,100) csúcsnál */}
+      <path d="M 48 122 A 22 22 0 0 0 66.0 112.7" fill="none" stroke={ROSE} strokeWidth={2} />
+      <text x={68} y={128} fontSize={10.5} fontWeight={700} fill={ROSE}>55°</text>
+      <text x={32} y={134} fontSize={11.5} fontWeight={700} fill={PURPLE} textAnchor="middle">3 cm</text>
+      <text x={92} y={179} fontSize={11.5} fontWeight={700} fill={PURPLE} textAnchor="middle">4,3 cm</text>
+
+      {/* Középső jelző */}
+      <text x={178} y={114} fontSize={12.5} fontWeight={800} fill={SLATE} textAnchor="middle">
+        {scaleTag}
+      </text>
+      <text x={178} y={130} fontSize={10.5} fill={MUTED} textAnchor="middle">
+        szögek = változatlan
+      </text>
+
+      {/* Nagyított háromszög */}
+      <polygon points="220,174 396,174 220,50" fill="rgba(5, 150, 105, 0.14)" stroke={EMERALD} strokeWidth={2.2} />
+      <RightAngleMark vx={220} vy={174} ux={1} uy={0} wx={0} wy={-1} r={14} color={EMERALD} />
+      {/* 35° ív a B'(396,174) csúcsnál */}
+      <path d="M 362 174 A 34 34 0 0 1 368.2 154.5" fill="none" stroke={AMBER} strokeWidth={2.2} />
+      <text x={352} y={166} fontSize={11.5} fontWeight={800} fill={AMBER} textAnchor="end">35°</text>
+      {/* 55° ív a C'(220,50) csúcsnál */}
+      <path d="M 220 80 A 30 30 0 0 0 244.6 67.3" fill="none" stroke={ROSE} strokeWidth={2.2} />
+      <text x={246} y={90} fontSize={11.5} fontWeight={800} fill={ROSE}>55°</text>
+      <text x={200} y={115} fontSize={12} fontWeight={700} fill={EMERALD} textAnchor="middle">6 cm</text>
+      <text x={308} y={191} fontSize={12} fontWeight={700} fill={EMERALD} textAnchor="middle">8,6 cm</text>
+
+      <text x={W / 2} y={207} fontSize={11} fill={MUTED} textAnchor="middle">
+        Az oldalhosszak 2-szeresükre nőttek, a 35°, 55° és 90° szögek pontosan ugyanazok maradtak
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. Kerület és terület összehasonlítása 2× nagyításnál: 3×2-es téglalap (K=10, T=6)
+ * vs. 6×4-es téglalap (K'=20 = 2·K, T'=24 = 4·T). Kizárólag <polygon> és <line> elemekből!
+ */
+export function PerimeterVsAreaComparisonFigure({
+  maxWidth = 440,
+  ariaLabel,
+}: {
+  maxWidth?: number;
+  ariaLabel?: string;
+}) {
+  const W = 440;
+  const H = 220;
+  const u = 24;
+
+  const renderRectGrid = (
+    ox: number,
+    oy: number,
+    cols: number,
+    rows: number,
+    fill: string,
+    stroke: string,
+  ) => {
+    const w = cols * u;
+    const h = rows * u;
+    const lines = [];
+    for (let c = 1; c < cols; c++) {
+      lines.push(
+        <line
+          key={`v-${c}`}
+          x1={ox + c * u}
+          y1={oy}
+          x2={ox + c * u}
+          y2={oy + h}
+          stroke={stroke}
+          strokeWidth={1}
+          strokeDasharray="3 2"
+        />,
+      );
+    }
+    for (let r = 1; r < rows; r++) {
+      lines.push(
+        <line
+          key={`h-${r}`}
+          x1={ox}
+          y1={oy + r * u}
+          x2={ox + w}
+          y2={oy + r * u}
+          stroke={stroke}
+          strokeWidth={1}
+          strokeDasharray="3 2"
+        />,
+      );
+    }
+    return (
+      <g>
+        <polygon
+          points={`${ox},${oy} ${ox + w},${oy} ${ox + w},${oy + h} ${ox},${oy + h}`}
+          fill={fill}
+          stroke={stroke}
+          strokeWidth={2.3}
+        />
+        {lines}
+        <RightAngleMark vx={ox} vy={oy + h} ux={1} uy={0} wx={0} wy={-1} r={9} color={stroke} />
+      </g>
+    );
+  };
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      style={{ maxWidth }}
+      role="img"
+      aria-label={ariaLabel ?? '3-szor 2-es téglalap és kétszeres nagyítása, 6-szor 4-es téglalap: a kerület 2-szeres, a terület 4-szeres lesz'}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      {/* Eredeti 3×2 */}
+      {renderRectGrid(38, 86, 3, 2, 'rgba(124, 58, 237, 0.16)', PURPLE)}
+      <text x={38 + 1.5 * u} y={76} fontSize={11.5} fontWeight={700} fill={PURPLE} textAnchor="middle">3</text>
+      <text x={28} y={86 + u + 4} fontSize={11.5} fontWeight={700} fill={PURPLE} textAnchor="end">2</text>
+      <text x={38 + 1.5 * u} y={154} fontSize={11.5} fontWeight={800} fill={PURPLE} textAnchor="middle">K = 10</text>
+      <text x={38 + 1.5 * u} y={170} fontSize={11.5} fontWeight={700} fill={SLATE} textAnchor="middle">T = 6 kis négyzet</text>
+
+      {/* Középen szorzó */}
+      <text x={162} y={102} fontSize={12.5} fontWeight={800} fill={INDIGO} textAnchor="middle">2× nagyítás</text>
+      <text x={162} y={118} fontSize={10.5} fill={MUTED} textAnchor="middle">K → 2-szeres</text>
+      <text x={162} y={132} fontSize={10.5} fill={ROSE} fontWeight={700} textAnchor="middle">T → 4-szeres!</text>
+
+      {/* Nagyított 6×4 */}
+      {renderRectGrid(224, 38, 6, 4, 'rgba(5, 150, 105, 0.15)', EMERALD)}
+      <text x={224 + 3 * u} y={28} fontSize={11.5} fontWeight={700} fill={EMERALD} textAnchor="middle">6</text>
+      <text x={214} y={38 + 2 * u + 4} fontSize={11.5} fontWeight={700} fill={EMERALD} textAnchor="end">4</text>
+      <text x={224 + 3 * u} y={154} fontSize={11.5} fontWeight={800} fill={EMERALD} textAnchor="middle">K&apos; = 20 (= 2 · 10)</text>
+      <text x={224 + 3 * u} y={170} fontSize={11.5} fontWeight={700} fill={ROSE} textAnchor="middle">T&apos; = 24 kis négyzet (= 4 · 6)</text>
+
+      <text x={W / 2} y={204} fontSize={11.5} fill={MUTED} textAnchor="middle">
+        A kerület az oldalakkal azonos arányban (2×), a terület viszont négyzetesen (2 · 2 = 4×) nő
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 9. Méretarány ábra (térkép / alaprajz): 1 : 50 000 lépték, ahol 4 cm a térképen
+ * a valóságban 200 000 cm = 2 000 m = 2 km. Nyílmentes szakaszokkal és végpont-vonáskákkal.
+ */
+export function MapScaleFigure({
+  maxWidth = 440,
+  ariaLabel,
+}: {
+  maxWidth?: number;
+  ariaLabel?: string;
+}) {
+  const W = 440;
+  const H = 195;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      style={{ maxWidth }}
+      role="img"
+      aria-label={ariaLabel ?? 'Méretarány 1 : 50 000: 1 cm a térképen 500 m a valóságban, 4 cm pedig 2 km'}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      <text x={W / 2} y={26} fontSize={13} fontWeight={800} fill={SLATE} textAnchor="middle">
+        Méretarány: 1 : 50 000
+      </text>
+
+      {/* Felső sáv: térkép (4 cm) */}
+      <text x={28} y={66} fontSize={11.5} fontWeight={700} fill={PURPLE}>Térképen:</text>
+      <line x1={118} y1={62} x2={318} y2={62} stroke={PURPLE} strokeWidth={3} />
+      {[0, 1, 2, 3, 4].map((i) => {
+        const x = 118 + i * 50;
+        return (
+          <g key={`m-${i}`}>
+            <line x1={x} y1={54} x2={x} y2={70} stroke={PURPLE} strokeWidth={2} />
+            <text x={x} y={84} fontSize={10.5} fontWeight={700} fill={PURPLE} textAnchor="middle">
+              {`${i} cm`}
+            </text>
+          </g>
+        );
+      })}
+      <text x={338} y={66} fontSize={12} fontWeight={800} fill={PURPLE}>4 cm</text>
+
+      {/* Alsó sáv: valóság (2 km) */}
+      <text x={28} y={132} fontSize={11.5} fontWeight={700} fill={EMERALD}>Valóságban:</text>
+      <line x1={118} y1={128} x2={318} y2={128} stroke={EMERALD} strokeWidth={3} />
+      {[
+        { i: 0, lbl: '0 m' },
+        { i: 1, lbl: '500 m' },
+        { i: 2, lbl: '1 km' },
+        { i: 3, lbl: '1,5 km' },
+        { i: 4, lbl: '2 km' },
+      ].map(({ i, lbl }) => {
+        const x = 118 + i * 50;
+        return (
+          <g key={`r-${i}`}>
+            <line x1={x} y1={120} x2={x} y2={136} stroke={EMERALD} strokeWidth={2} />
+            <text x={x} y={151} fontSize={10.5} fontWeight={700} fill={EMERALD} textAnchor="middle">
+              {lbl}
+            </text>
+          </g>
+        );
+      })}
+      <text x={338} y={132} fontSize={12} fontWeight={800} fill={EMERALD}>2 km</text>
+
+      {/* Összekötő szaggatott vonalak */}
+      <line x1={118} y1={88} x2={118} y2={116} stroke={GRID} strokeWidth={1.4} strokeDasharray="3 3" />
+      <line x1={168} y1={88} x2={168} y2={116} stroke={GRID} strokeWidth={1.4} strokeDasharray="3 3" />
+      <line x1={318} y1={88} x2={318} y2={116} stroke={GRID} strokeWidth={1.4} strokeDasharray="3 3" />
+
+      <text x={W / 2} y={180} fontSize={11} fill={MUTED} textAnchor="middle">
+        1 cm a térképen = 50 000 cm = 500 m a valóságban → 4 cm = 2 000 m = 2 km
+      </text>
+    </svg>
+  );
+}

@@ -1323,3 +1323,181 @@ export function QuadAnglePuzzleFigure({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 7. Nevezetes négyszögek átlóinak összehasonlítása (6–8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function QuadDiagonalsCompareFigure({ maxWidth = 540 }: { maxWidth?: number }) {
+  const W = 540;
+  const H = 220;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Négy nevezetes négyszög átlóinak összehasonlítása: paralelogramma, téglalap, rombusz és deltoid"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      <text x={W / 2} y={22} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        Az átlók találkozása a legfontosabb négyszögekben
+      </text>
+
+      {/* 1. Paralelogramma */}
+      <g>
+        <rect x={10} y={34} width={122} height={174} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.2} />
+        <text x={71} y={53} textAnchor="middle" fontSize={11} fontWeight={800} fill={INDIGO}>Paralelogramma</text>
+        <polygon points="26,144 96,144 116,80 46,80" fill="rgba(79,70,229,0.08)" stroke={SLATE} strokeWidth={1.8} />
+        <line x1={26} y1={144} x2={116} y2={80} stroke={INDIGO} strokeWidth={1.9} />
+        <line x1={96} y1={144} x2={46} y2={80} stroke={ROSE} strokeWidth={1.9} />
+        <circle cx={71} cy={112} r={2.8} fill={SLATE} />
+        <text x={71} y={170} textAnchor="middle" fontSize={9.6} fontWeight={700} fill={SLATE}>Felezik egymást</text>
+        <text x={71} y={185} textAnchor="middle" fontSize={9.2} fill={MUTED}>(nem egyenlők,</text>
+        <text x={71} y={198} textAnchor="middle" fontSize={9.2} fill={MUTED}>nem merőlegesek)</text>
+      </g>
+
+      {/* 2. Téglalap */}
+      <g>
+        <rect x={142} y={34} width={122} height={174} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.2} />
+        <text x={203} y={53} textAnchor="middle" fontSize={11} fontWeight={800} fill={PURPLE}>Téglalap</text>
+        <polygon points="158,144 248,144 248,80 158,80" fill="rgba(124,58,237,0.08)" stroke={SLATE} strokeWidth={1.8} />
+        <line x1={158} y1={144} x2={248} y2={80} stroke={PURPLE} strokeWidth={1.9} />
+        <line x1={248} y1={144} x2={158} y2={80} stroke={PURPLE} strokeWidth={1.9} />
+        <circle cx={203} cy={112} r={2.8} fill={SLATE} />
+        <RightAngleMark vx={158} vy={144} ux={1} uy={0} wx={0} wy={-1} r={10} color={MUTED} />
+        <text x={203} y={170} textAnchor="middle" fontSize={9.6} fontWeight={700} fill={PURPLE}>Egyenlő hosszúak</text>
+        <text x={203} y={185} textAnchor="middle" fontSize={9.2} fill={SLATE}>és felezik egymást</text>
+        <text x={203} y={198} textAnchor="middle" fontSize={9.2} fill={MUTED}>(nem merőlegesek)</text>
+      </g>
+
+      {/* 3. Rombusz */}
+      <g>
+        <rect x={274} y={34} width={122} height={174} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.2} />
+        <text x={335} y={53} textAnchor="middle" fontSize={11} fontWeight={800} fill={ROSE}>Rombusz</text>
+        <polygon points="335,70 382,112 335,154 288,112" fill="rgba(225,29,72,0.08)" stroke={SLATE} strokeWidth={1.8} />
+        <line x1={335} y1={70} x2={335} y2={154} stroke={ROSE} strokeWidth={1.9} />
+        <line x1={288} y1={112} x2={382} y2={112} stroke={INDIGO} strokeWidth={1.9} />
+        <RightAngleMark vx={335} vy={112} ux={1} uy={0} wx={0} wy={-1} r={11} color={ROSE} />
+        <text x={335} y={170} textAnchor="middle" fontSize={9.6} fontWeight={700} fill={ROSE}>Merőlegesen</text>
+        <text x={335} y={185} textAnchor="middle" fontSize={9.2} fill={SLATE}>felezik egymást</text>
+        <text x={335} y={198} textAnchor="middle" fontSize={9.2} fill={MUTED}>(nem egyenlők)</text>
+      </g>
+
+      {/* 4. Deltoid */}
+      <g>
+        <rect x={406} y={34} width={124} height={174} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.2} />
+        <text x={468} y={53} textAnchor="middle" fontSize={11} fontWeight={800} fill={EMERALD}>Deltoid</text>
+        <polygon points="468,68 508,100 468,154 428,100" fill="rgba(5,150,105,0.08)" stroke={SLATE} strokeWidth={1.8} />
+        <line x1={468} y1={68} x2={468} y2={154} stroke={EMERALD} strokeWidth={1.9} />
+        <line x1={428} y1={100} x2={508} y2={100} stroke={AMBER} strokeWidth={1.9} />
+        <RightAngleMark vx={468} vy={100} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+        <text x={468} y={170} textAnchor="middle" fontSize={9.6} fontWeight={700} fill={EMERALD}>Merőlegesek,</text>
+        <text x={468} y={185} textAnchor="middle" fontSize={9.2} fill={SLATE}>csak az egyik felezi</text>
+        <text x={468} y={198} textAnchor="middle" fontSize={9.2} fill={MUTED}>a másikat</text>
+      </g>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Húrnégyszög és érintőnégyszög (8. osztály)
+// ─────────────────────────────────────────────────────────────
+
+export function CyclicTangentialQuadFigure({ maxWidth = 500 }: { maxWidth?: number }) {
+  const W = 500;
+  const H = 225;
+
+  // Bal panel: Húrnégyszög (középpont 122, 118, r = 64)
+  const cx1 = 122;
+  const cy1 = 118;
+  const r1 = 64;
+  const pt1 = (deg: number) => {
+    const rad = (deg * Math.PI) / 180;
+    return [cx1 + r1 * Math.cos(rad), cy1 + r1 * Math.sin(rad)] as const;
+  };
+  const [A1x, A1y] = pt1(142);
+  const [B1x, B1y] = pt1(32);
+  const [C1x, C1y] = pt1(-52);
+  const [D1x, D1y] = pt1(-132);
+
+  // Jobb panel: Érintőnégyszög (beírt kör középpont 375, 118, r = 46)
+  // 4 érintőnégyszög-csúcs (körüli négyszög érintve a kört)
+  const cx2 = 375;
+  const cy2 = 118;
+  const r2 = 46;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Húrnégyszög (szemközti szögei összege 180 fok) és érintőnégyszög (szemközti oldalainak összege egyenlő)"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      {/* Bal panel: Húrnégyszög */}
+      <g>
+        <text x={122} y={24} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={INDIGO}>
+          Húrnégyszög (köré írható kör)
+        </text>
+        <circle cx={cx1} cy={cy1} r={r1} fill="none" stroke={INDIGO} strokeWidth={1.6} strokeDasharray="5 3" />
+        <polygon
+          points={`${A1x},${A1y} ${B1x},${B1y} ${C1x},${C1y} ${D1x},${D1y}`}
+          fill="rgba(79,70,229,0.09)"
+          stroke={SLATE}
+          strokeWidth={2.1}
+          strokeLinejoin="round"
+        />
+        {/* α (A) és γ (C) szemközti szögek */}
+        <AngleArc vx={A1x} vy={A1y} ux={B1x - A1x} uy={B1y - A1y} wx={D1x - A1x} wy={D1y - A1y} r={19} color={ROSE} fill="rgba(225,29,72,0.18)" />
+        <text x={A1x + 25} y={A1y - 10} fontSize={12} fontWeight={800} fill={ROSE}>α</text>
+
+        <AngleArc vx={C1x} vy={C1y} ux={D1x - C1x} uy={D1y - C1y} wx={B1x - C1x} wy={B1y - C1y} r={19} color={ROSE} fill="rgba(225,29,72,0.18)" />
+        <text x={C1x - 24} y={C1y + 24} fontSize={12} fontWeight={800} fill={ROSE}>γ</text>
+
+        <text x={A1x - 12} y={A1y + 12} fontSize={11.5} fontWeight={800} fill={SLATE}>A</text>
+        <text x={B1x + 7} y={B1y + 12} fontSize={11.5} fontWeight={800} fill={SLATE}>B</text>
+        <text x={C1x + 6} y={C1y - 6} fontSize={11.5} fontWeight={800} fill={SLATE}>C</text>
+        <text x={D1x - 14} y={D1y - 6} fontSize={11.5} fontWeight={800} fill={SLATE}>D</text>
+
+        <text x={122} y={205} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ROSE}>
+          α + γ = 180°   és   β + δ = 180°
+        </text>
+      </g>
+
+      <line x1={250} y1={20} x2={250} y2={210} stroke={GRID} strokeWidth={1.3} />
+
+      {/* Jobb panel: Érintőnégyszög */}
+      <g>
+        <text x={375} y={24} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={EMERALD}>
+          Érintőnégyszög (beírható kör)
+        </text>
+        <circle cx={cx2} cy={cy2} r={r2} fill="rgba(5,150,105,0.08)" stroke={EMERALD} strokeWidth={1.8} />
+        {/* Trapéz-szerű érintőnégyszög a kör körül: alul y=164, felül y=72, bal és jobb szár érintő */}
+        <polygon
+          points="302,164 448,164 421,72 329,72"
+          fill="none"
+          stroke={SLATE}
+          strokeWidth={2.1}
+          strokeLinejoin="round"
+        />
+        {/* a (alsó) és c (felső) kiemelve */}
+        <line x1={302} y1={164} x2={448} y2={164} stroke={INDIGO} strokeWidth={2.6} />
+        <line x1={329} y1={72} x2={421} y2={72} stroke={INDIGO} strokeWidth={2.6} />
+        {/* b (jobb) és d (bal) kiemelve */}
+        <line x1={448} y1={164} x2={421} y2={72} stroke={EMERALD} strokeWidth={2.6} />
+        <line x1={302} y1={164} x2={329} y2={72} stroke={EMERALD} strokeWidth={2.6} />
+
+        <text x={375} y={179} textAnchor="middle" fontSize={12} fontWeight={800} fill={INDIGO}>a</text>
+        <text x={375} y={64} textAnchor="middle" fontSize={12} fontWeight={800} fill={INDIGO}>c</text>
+        <text x={445} y={118} fontSize={12} fontWeight={800} fill={EMERALD}>b</text>
+        <text x={303} y={118} textAnchor="end" fontSize={12} fontWeight={800} fill={EMERALD}>d</text>
+
+        <text x={375} y={205} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={EMERALD}>
+          a + c = b + d
+        </text>
+      </g>
+    </svg>
+  );
+}

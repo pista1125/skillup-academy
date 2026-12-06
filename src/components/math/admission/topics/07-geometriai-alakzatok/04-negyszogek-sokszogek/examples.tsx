@@ -89,6 +89,29 @@ Marad $5 - 1 - 2 = \\mathbf{2}$ nem szomszédos csúcs, tehát egy csúcsból po
   },
   {
     type: 'example',
+    title: 'Négyzet és téglalap megkülönböztetése állítások alapján',
+    difficulty: 1,
+    basedOn: 'Négyzet, téglalap és derékszögek',
+    levels: NEGYEDIK,
+    problem: `Döntsd el az alábbi három állításról, hogy **igaz** vagy **hamis**!
+a) Minden négyzetnek $4$ derékszöge van.
+b) Minden téglalapnak mind a $4$ oldala egyenlő hosszú.
+c) Minden négyzet egyben téglalap is.`,
+    steps: [
+      {
+        text: `**a) Igaz:** a négyzet mind a négy sarka pontosan derékszög.`,
+      },
+      {
+        text: `**b) Hamis:** a téglalapnak csak a **szemközti** oldalai egyenlő hosszúak (például $3\\text{ cm}$ és $7\\text{ cm}$), nem feltétlenül mind a négy!`,
+      },
+      {
+        text: `**c) Igaz:** a négyzetnek $4$ derékszöge van és szemközti oldalai is egyenlők, tehát teljesíti a téglalap minden feltételét.`,
+      },
+    ],
+    answer: `a) Igaz; b) Hamis; c) Igaz.`,
+  },
+  {
+    type: 'example',
     title: 'Négyszög felismerése a tulajdonságai alapján',
     difficulty: 1,
     basedOn: 'A speciális négyszögek fajtái és tulajdonságai',
@@ -109,9 +132,34 @@ Marad $5 - 1 - 2 = \\mathbf{2}$ nem szomszédos csúcs, tehát egy csúcsból po
   },
   {
     type: 'example',
+    title: 'Négyszögek azonosítása kizárólag az átlóik alapján',
+    difficulty: 1,
+    basedOn: 'Átlók tulajdonságai a nevezetes négyszögekben',
+    levels: HATODIK,
+    problem: `Három különböző négyszögről csak az átlóik tulajdonságait árultuk el:
+a) Átlói **egyenlő hosszúak** és **felezik egymást**, de nem merőlegesek egymásra.
+b) Átlói **merőlegesek egymásra**, de **csak az egyik** felezi a másikat.
+c) Átlói **egyenlő hosszúak**, **merőlegesek** egymásra és **felezik** is egymást.
+
+Nevezd meg mindhárom négyszöget!`,
+    steps: [
+      {
+        text: `**a)** Egyenlő hosszú és egymást felező átlói a **téglalapnak** és a négyzetnek vannak. Mivel nem merőlegesek, ez biztosan **téglalap** (amely nem négyzet).`,
+      },
+      {
+        text: `**b)** Merőleges átlója a deltoidnak, rombusznak és négyzetnek van; ha csak az egyik átló felezi a másikat, akkor ez egy **deltoid**.`,
+      },
+      {
+        text: `**c)** Mindhárom tulajdonság (egyenlők, merőlegesek, felezik egymást) egyszerre csak a **négyzetre** igaz.`,
+      },
+    ],
+    answer: `a) **Téglalap**; b) **deltoid**; c) **négyzet**.`,
+  },
+  {
+    type: 'example',
     title: 'Halmazkapcsolatok a négyszögek családfájában',
     difficulty: 1,
-    basedOn: 'A négyszögek családfája és halmazkapcsolatai',
+    basedOn: 'A négyszögek családfája és „Igaz vagy hamis?” állítások',
     levels: NYOLCADIK,
     problem: `Döntsd el az alábbi három állításról, hogy **igaz** vagy **hamis**!
 a) Minden rombusz egyben deltoid is.
@@ -197,9 +245,32 @@ $$`,
   },
   {
     type: 'example',
+    title: 'Rombusz és paralelogramma szögeinek gyors meghatározása',
+    difficulty: 2,
+    basedOn: 'A négyszög belső szögeinek összege és szögszámítás',
+    levels: HATODIK,
+    problem: `a) Egy rombusz egyik belső szöge $54^\\circ$. Mekkorák a rombusz többi belső szögei?
+b) Ha behúzzuk ennek a rombusznak az $54^\\circ$-os csúcsból induló átlóját, hány fokos szögekre osztja az $54^\\circ$-os szöget?`,
+    steps: [
+      {
+        text: `**a)** A rombusz egyben paralelogramma is, ezért:
+- A szemközti szög szintén **$54^\\circ$**.
+- A két szomszédos szög $180^\\circ - 54^\\circ = \\mathbf{126^\\circ}$.`,
+      },
+      {
+        text: `**b)** A rombusz átlói **felezik** a belső szögeket, ezért az átló az $54^\\circ$-os szöget két egyenlő részre osztja:
+$$
+54^\\circ : 2 = \\mathbf{27^\\circ}.
+$$`,
+      },
+    ],
+    answer: `a) A további szögek **$126^\\circ, 54^\\circ, 126^\\circ$**; b) **$27^\\circ$-os** szögekre osztja.`,
+  },
+  {
+    type: 'example',
     title: 'Szabályos sokszög belső és külső szöge, valamint átlói',
     difficulty: 2,
-    basedOn: 'Konvex sokszögek belső szögei, átlói és szabályos sokszögek',
+    basedOn: 'Szabályos sokszögek, húr- és érintőnégyszögek',
     levels: NYOLCADIK,
     problem: `Az ábrán egy **szabályos nyolcszög** látható egy csúcsánál a belső ($\\alpha$) és a külső ($\\beta$) szögével.
 a) Hány fokos a $\\beta$ külső és az $\\alpha$ belső szög?
@@ -231,6 +302,31 @@ $$`,
       },
     ],
     answer: `a) $\\beta = 45^\\circ$, $\\alpha = 135^\\circ$; b) $20$ átló.`,
+  },
+  {
+    type: 'example',
+    title: 'Húrnégyszög szögei és érintőnégyszög hiányzó oldala',
+    difficulty: 2,
+    basedOn: 'Szabályos sokszögek, húr- és érintőnégyszögek',
+    levels: NYOLCADIK,
+    problem: `a) Egy **húrnégyszög** két szomszédos belső szöge $74^\\circ$ és $112^\\circ$. Hány fokos a másik két szöge?
+b) Egy **érintőnégyszög** három egymást követő oldala $5\\text{ cm}$, $8\\text{ cm}$ és $11\\text{ cm}$ hosszú. Milyen hosszú a negyedik oldala?`,
+    steps: [
+      {
+        text: `**a)** Húrnégyszögben a **szemközti szögek összege $180^\\circ$**:
+- A $74^\\circ$-kal szemközti szög: $180^\\circ - 74^\\circ = \\mathbf{106^\\circ}$.
+- A $112^\\circ$-kal szemközti szög: $180^\\circ - 112^\\circ = \\mathbf{68^\\circ}$.
+*(Ellenőrzés: $74^\\circ + 112^\\circ + 106^\\circ + 68^\\circ = 360^\\circ$. ✓)*`,
+      },
+      {
+        text: `**b)** Érintőnégyszögben a **szemközti oldalak összege egyenlő** ($a + c = b + d$).
+Mivel az $5\\text{ cm}$, $8\\text{ cm}$ és $11\\text{ cm}$ egymást követő oldalak, az $5\\text{ cm}$ és a $11\\text{ cm}$ fekszik egymással szemben, a $8\\text{ cm}$-rel szemben pedig az ismeretlen $d$ oldal:
+$$
+5 + 11 = 8 + d \\implies 16 = 8 + d \\implies d = \\mathbf{8\\text{ cm}}.
+$$`,
+      },
+    ],
+    answer: `a) A másik két szög **$106^\\circ$ és $68^\\circ$**; b) a negyedik oldal **$8\\text{ cm}$**.`,
   },
 
   // ── Nehéz feladatok (difficulty: 3) ─────────────────────────
@@ -316,7 +412,7 @@ $$`,
     type: 'example',
     title: 'Sokszög oldalszámának meghatározása átlók számából',
     difficulty: 3,
-    basedOn: 'Konvex sokszögek belső szögei, átlói és szabályos sokszögek',
+    basedOn: 'Konvex sokszögek belső szögei és átlói',
     levels: NYOLCADIK,
     problem: `Egy konvex sokszögnek összesen **$27$ átlója** van.
 a) Hány oldala van ennek a sokszögnek?
@@ -343,6 +439,33 @@ $$`,
     ],
     answer: `a) $9$ oldala van; b) belső szögeinek összege $1260^\\circ$; c) szabályos esetben egy belső szöge $140^\\circ$.`,
   },
+  {
+    type: 'example',
+    title: 'Négyszöges „Igaz vagy hamis?” állítások ellenpéldával',
+    difficulty: 3,
+    basedOn: 'A négyszögek családfája és „Igaz vagy hamis?” állítások',
+    levels: NYOLCADIK,
+    problem: `Döntsd el az alábbi négy felvételi állításról, hogy **igaz** vagy **hamis**, és a hamisakat cáfold egy konkrét ellenpéldával!
+a) Minden paralelogramma húrnégyszög is.
+b) Minden négyzet egyben érintőnégyszög is.
+c) Ha egy négyszög átlói egyenlő hosszúak, akkor az biztosan téglalap.
+d) Minden rombusz egyben trapéz is.`,
+    steps: [
+      {
+        text: `**a) Hamis:** húrnégyszögben a szemközti szögek összege $180^\\circ$, míg egy ferde paralelogrammában a szemközti szögek egyenlők (pl. $60^\\circ + 60^\\circ = 120^\\circ \\neq 180^\\circ$). Csak a téglalap (és a négyzet) húrnégyszög.`,
+      },
+      {
+        text: `**b) Igaz:** a négyzet minden oldala egyenlő ($a$), így szemközti oldalainak összege is egyenlő ($a + a = a + a$), tehát mindig írható bele kör.`,
+      },
+      {
+        text: `**c) Hamis:** a **húrtrapéz** átlói is egyenlő hosszúak, mégsem téglalap (mert nem derékszögűek a szögei)!`,
+      },
+      {
+        text: `**d) Igaz:** a rombusz szemközti oldalai párhuzamosak, tehát van legalább egy párhuzamos oldalpárja — így teljesíti a trapéz definícióját.`,
+      },
+    ],
+    answer: `a) Hamis; b) Igaz; c) Hamis; d) Igaz.`,
+  },
 
   // ── Tipikus hibák ───────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
@@ -361,6 +484,22 @@ $$`,
     wrong: `„A rombusz átlói mindig egyenlő hosszúak, mert az oldalai is egyenlők.”`,
     why: `Egy elnyújtott („lapos”) rombusznál az egyik átló sokkal hosszabb, mint a másik! Az átlók **egyenlő hosszúsága** a téglalapra (és a húrtrapézra, négyzetre) jellemző, a rombusz átlói **merőlegesen felezik** egymást.`,
     right: `Rombusz: egyenlő oldalak, **merőlegesen felező** átlók. Téglalap: derékszögek, **egyenlő hosszú**, felező átlók.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Trapézban az alapon fekvő szögeket adja össze 180°-ra',
+    levels: HATODIK,
+    wrong: `„Az $ABCD$ trapéz $AB$ alapján fekszik a $70^\\circ$-os szög, ezért a mellette lévő $B$-nél lévő szög $180^\\circ - 70^\\circ = 110^\\circ$.”`,
+    why: `Trapézban a két **párhuzamos oldal** (alapok) közötti, **ugyanazon a száron** fekvő két szög összege $180^\\circ$, nem pedig az egy alapon fekvőké! (Egy húrtrapézban pl. mindkét alsó szög $70^\\circ$!)`,
+    right: `Mindig a **szár** mentén keresd a $180^\\circ$-ra kiegészítő szögpárt: $\\alpha + \\delta = 180^\\circ$ és $\\beta + \\gamma = 180^\\circ$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Az összes átló képletében elfelejt 2-vel osztani',
+    levels: NYOLCADIK,
+    wrong: `„A hatszög $6$ csúcsából egyenként $3$ átló indul, tehát összesen $6 \\cdot 3 = 18$ átlója van.”`,
+    why: `Így minden egyes átlót **kétszer** számoltál meg (egyszer az egyik, egyszer a másik végpontjából kiindulva)!`,
+    right: `Mindig oszd el $2$-vel: $d = \\dfrac{n(n - 3)}{2} = \\dfrac{6 \\cdot 3}{2} = \\mathbf{9}$ átló.`,
   },
   {
     type: 'tip',

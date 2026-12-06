@@ -402,3 +402,374 @@ export function BenchmarkPercentCards({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. Átváltási körkép: százalék ↔ tizedes tört ↔ közönséges tört
+// ─────────────────────────────────────────────────────────────
+
+export function PercentConversionWheel({
+  maxWidth = 460,
+}: {
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrPurple = `pcw-p-${uid}`;
+  const arrEmerald = `pcw-e-${uid}`;
+  const W = 460;
+  const H = 204;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Átváltási sémák százalék, tizedes tört és közönséges tört között"
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={arrPurple} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={PURPLE} />
+        </marker>
+        <marker id={arrEmerald} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={EMERALD} />
+        </marker>
+      </defs>
+
+      <rect x="8" y="8" width="444" height="188" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x="230" y="29" textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        Átváltás oda-vissza: a 100-zal való szorzás és osztás szabálya
+      </text>
+
+      {/* Bal doboz: Százalék */}
+      <rect x="22" y="46" width="128" height="58" rx={10} fill={LILAC} stroke={PURPLE} strokeWidth={1.8} />
+      <text x="86" y="69" textAnchor="middle" fontSize={12.5} fontWeight={800} fill="#4c1d95">
+        Százalék
+      </text>
+      <text x="86" y="89" textAnchor="middle" fontSize={11} fontWeight={700} fill={PURPLE}>
+        25% | 150% | 0,4%
+      </text>
+
+      {/* Középső nyilak */}
+      <line x1="154" y1="64" x2="294" y2="64" stroke={PURPLE} strokeWidth={2.2} markerEnd={`url(#${arrPurple})`} />
+      <rect x="182" y="44" width="84" height="17" rx={5} fill="#ffffff" stroke={PURPLE} strokeWidth={1} />
+      <text x="224" y="56" textAnchor="middle" fontSize={10} fontWeight={800} fill={PURPLE}>
+        : 100 (2 balra)
+      </text>
+
+      <line x1="296" y1="88" x2="156" y2="88" stroke={EMERALD} strokeWidth={2.2} markerEnd={`url(#${arrEmerald})`} />
+      <rect x="180" y="92" width="88" height="17" rx={5} fill="#ffffff" stroke={EMERALD} strokeWidth={1} />
+      <text x="224" y="104" textAnchor="middle" fontSize={10} fontWeight={800} fill={EMERALD}>
+        · 100 (2 jobbra)
+      </text>
+
+      {/* Jobb doboz: Tizedes tört */}
+      <rect x="300" y="46" width="138" height="58" rx={10} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.8} />
+      <text x="369" y="69" textAnchor="middle" fontSize={12.5} fontWeight={800} fill="#065f46">
+        Tizedes tört
+      </text>
+      <text x="369" y="89" textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        0,25 | 1,5 | 0,004
+      </text>
+
+      {/* Alsó kártyasor: 3 speciális példa */}
+      <rect x="22" y="122" width="132" height="60" rx={8} fill="#ffffff" stroke={INDIGO} strokeWidth={1.3} />
+      <text x="88" y="141" textAnchor="middle" fontSize={10} fontWeight={700} fill={MUTED}>
+        Közönséges tört
+      </text>
+      <text x="88" y="159" textAnchor="middle" fontSize={12} fontWeight={800} fill={INDIGO}>
+        3/8 = 0,375
+      </text>
+      <text x="88" y="175" textAnchor="middle" fontSize={11} fontWeight={800} fill={PURPLE}>
+        = 37,5%
+      </text>
+
+      <rect x="164" y="122" width="132" height="60" rx={8} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.3} />
+      <text x="230" y="141" textAnchor="middle" fontSize={10} fontWeight={700} fill="#92400e">
+        100%-nál nagyobb
+      </text>
+      <text x="230" y="159" textAnchor="middle" fontSize={12} fontWeight={800} fill="#78350f">
+        150% = 1,5
+      </text>
+      <text x="230" y="175" textAnchor="middle" fontSize={11} fontWeight={800} fill="#92400e">
+        = 3/2 (másfélszeres)
+      </text>
+
+      <rect x="306" y="122" width="132" height="60" rx={8} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.3} />
+      <text x="372" y="141" textAnchor="middle" fontSize={10} fontWeight={700} fill="#9f1239">
+        1%-nál kisebb
+      </text>
+      <text x="372" y="159" textAnchor="middle" fontSize={12} fontWeight={800} fill={ROSE}>
+        0,4% = 0,004
+      </text>
+      <text x="372" y="175" textAnchor="middle" fontSize={11} fontWeight={800} fill="#9f1239">
+        = 1/250 (vigyázz!)
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. A 3 alaptípus lépésről lépésre (1%-ra következtetés + szorzó)
+// ─────────────────────────────────────────────────────────────
+
+export function PercentStepMethodCard({
+  mode = 'part',
+  maxWidth = 460,
+}: {
+  mode?: 'part' | 'percent' | 'base';
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrPurple = `psm-p-${uid}`;
+  const W = 460;
+  const H = 166;
+
+  const config =
+    mode === 'part'
+      ? {
+          title: '1. alaptípus: Százalékérték (P) — Mennyi 400-nak a 12%-a?',
+          box1Top: '100%',
+          box1Val: '400',
+          op1: ': 100',
+          box2Top: '1%',
+          box2Val: '4',
+          op2: '· 12',
+          box3Top: '12% (P)',
+          box3Val: '48',
+          shortcut: 'Szorzóval egy lépésben: P = 400 · 0,12 = 48',
+          accent: PURPLE,
+          soft: LILAC,
+        }
+      : mode === 'percent'
+        ? {
+            title: '2. alaptípus: Százalékláb (p%) — A 25-ből 10 hány százalék?',
+            box1Top: 'Rész / Egész',
+            box1Val: '10 / 25',
+            op1: 'egyszerűsítés',
+            box2Top: 'Tört / Tizedes',
+            box2Val: '2/5 = 0,4',
+            op2: '· 100%',
+            box3Top: 'Százalékláb',
+            box3Val: '40%',
+            shortcut: 'Bővítéssel is: 10/25 = (10 · 4)/(25 · 4) = 40/100 = 40%',
+            accent: EMERALD,
+            soft: SOFT_EMERALD,
+          }
+        : {
+            title: '3. alaptípus: Százalékalap (A) — Melyik szám 30%-a a 21?',
+            box1Top: '30% (P)',
+            box1Val: '21',
+            op1: ': 30',
+            box2Top: '1%',
+            box2Val: '0,7',
+            op2: '· 100',
+            box3Top: '100% (A)',
+            box3Val: '70',
+            shortcut: 'Osztással egy lépésben: A = 21 : 0,30 = 210 : 3 = 70',
+            accent: INDIGO,
+            soft: SOFT_INDIGO,
+          };
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={config.title}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={arrPurple} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={config.accent} />
+        </marker>
+      </defs>
+
+      <rect x="8" y="8" width="444" height="150" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x="230" y="29" textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+        {config.title}
+      </text>
+
+      {/* 1. doboz */}
+      <rect x="22" y="44" width="112" height="58" rx={9} fill="#ffffff" stroke={config.accent} strokeWidth={1.5} />
+      <text x="78" y="65" textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MUTED}>
+        {config.box1Top}
+      </text>
+      <text x="78" y="87" textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+        {config.box1Val}
+      </text>
+
+      <line x1="138" y1="73" x2="170" y2="73" stroke={config.accent} strokeWidth={2.2} markerEnd={`url(#${arrPurple})`} />
+      <text x="154" y="62" textAnchor="middle" fontSize={9.5} fontWeight={800} fill={config.accent}>
+        {config.op1}
+      </text>
+
+      {/* 2. doboz */}
+      <rect x="174" y="44" width="112" height="58" rx={9} fill="#ffffff" stroke={config.accent} strokeWidth={1.5} />
+      <text x="230" y="65" textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MUTED}>
+        {config.box2Top}
+      </text>
+      <text x="230" y="87" textAnchor="middle" fontSize={14} fontWeight={800} fill={SLATE}>
+        {config.box2Val}
+      </text>
+
+      <line x1="290" y1="73" x2="322" y2="73" stroke={config.accent} strokeWidth={2.2} markerEnd={`url(#${arrPurple})`} />
+      <text x="306" y="62" textAnchor="middle" fontSize={9.5} fontWeight={800} fill={config.accent}>
+        {config.op2}
+      </text>
+
+      {/* 3. doboz */}
+      <rect x="326" y="44" width="112" height="58" rx={9} fill={config.soft} stroke={config.accent} strokeWidth={1.8} />
+      <text x="382" y="65" textAnchor="middle" fontSize={10.5} fontWeight={800} fill={config.accent}>
+        {config.box3Top}
+      </text>
+      <text x="382" y="87" textAnchor="middle" fontSize={15} fontWeight={800} fill={SLATE}>
+        {config.box3Val}
+      </text>
+
+      {/* Alsó gyorsképlet */}
+      <rect x="22" y="114" width="416" height="30" rx={8} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.2} />
+      <text x="230" y="133" textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#92400e">
+        {config.shortcut}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Kiegészítés 100%-ra és több részes szalagmodell
+// ─────────────────────────────────────────────────────────────
+
+export function PercentComplementBar({
+  title = 'Rész–egész kiegészítés 100%-ra (túra 3 napja)',
+  segments = [
+    { label: '1. nap: 25%', pct: 25, fill: LILAC, stroke: PURPLE, text: '#4c1d95' },
+    { label: '2. nap: 40%', pct: 40, fill: SOFT_INDIGO, stroke: INDIGO, text: '#312e81' },
+    { label: 'Maradék: 35% (14 km)', pct: 35, fill: SOFT_EMERALD, stroke: EMERALD, text: '#065f46' },
+  ],
+  footer = '100% − (25% + 40%) = 35%  ⇒  35% = 14 km  ⇒  5% = 2 km  ⇒  100% = 40 km',
+  maxWidth = 460,
+}: {
+  title?: string;
+  segments?: { label: string; pct: number; fill: string; stroke: string; text: string }[];
+  footer?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 148;
+  const barX = 24;
+  const barW = 412;
+  const barY = 50;
+  const barH = 42;
+
+  let curX = barX;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={title}
+      style={{ maxWidth }}
+    >
+      <rect x="8" y="8" width="444" height="132" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x="230" y="29" textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+        {title}
+      </text>
+
+      {segments.map((seg, idx) => {
+        const w = Math.round((seg.pct / 100) * barW);
+        const x = curX;
+        curX += w;
+        const actualW = idx === segments.length - 1 ? barX + barW - x : w;
+        return (
+          <g key={`${seg.label}-${idx}`}>
+            <rect
+              x={x}
+              y={barY}
+              width={actualW}
+              height={barH}
+              fill={seg.fill}
+              stroke={seg.stroke}
+              strokeWidth={1.8}
+            />
+            <text
+              x={x + actualW / 2}
+              y={barY + 25}
+              textAnchor="middle"
+              fontSize={10.5}
+              fontWeight={800}
+              fill={seg.text}
+            >
+              {seg.label}
+            </text>
+          </g>
+        );
+      })}
+
+      <rect x="24" y="102" width="412" height="26" rx={7} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.2} />
+      <text x="230" y="119" textAnchor="middle" fontSize={10.8} fontWeight={800} fill="#92400e">
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Gyors fejszámolási trükk: p% az a-ból = a% a p-ből
+// ─────────────────────────────────────────────────────────────
+
+export function PercentSwapTrickCard({
+  maxWidth = 460,
+}: {
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 164;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Százalék csere-trükk: p százalék az a-ból egyenlő a százalék a p-ből"
+      style={{ maxWidth }}
+    >
+      <rect x="8" y="8" width="444" height="148" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x="230" y="29" textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        A „csere-trükk”: p% az a-ból = a% a p-ből!
+      </text>
+
+      {/* Bal példa */}
+      <rect x="20" y="42" width="194" height="62" rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.5} />
+      <text x="117" y="64" textAnchor="middle" fontSize={12.5} fontWeight={800} fill="#4c1d95">
+        16% az 50-ből = ?
+      </text>
+      <text x="117" y="83" textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Cseréld meg: 50% a 16-ból
+      </text>
+      <text x="117" y="98" textAnchor="middle" fontSize={12} fontWeight={800} fill={PURPLE}>
+        = 16 fele = 8!
+      </text>
+
+      {/* Jobb példa */}
+      <rect x="246" y="42" width="194" height="62" rx={9} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.5} />
+      <text x="343" y="64" textAnchor="middle" fontSize={12.5} fontWeight={800} fill="#065f46">
+        28% a 25-ből = ?
+      </text>
+      <text x="343" y="83" textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Cseréld meg: 25% a 28-ból
+      </text>
+      <text x="343" y="98" textAnchor="middle" fontSize={12} fontWeight={800} fill={EMERALD}>
+        = 28 negyede = 7!
+      </text>
+
+      {/* Egyenlőségjel középen */}
+      <circle cx="230" cy="73" r={12} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.4} />
+      <text x="230" y="77" textAnchor="middle" fontSize={12} fontWeight={800} fill="#92400e">
+        ↔
+      </text>
+
+      {/* Miért igaz? */}
+      <rect x="20" y="114" width="420" height="30" rx={8} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.2} />
+      <text x="230" y="133" textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#312e81">
+        Miért igaz? Mert (p / 100) · a = (p · a) / 100 = (a / 100) · p!
+      </text>
+    </svg>
+  );
+}

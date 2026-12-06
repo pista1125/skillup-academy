@@ -690,3 +690,512 @@ export function OrthogonalViewsFigure({
     </svg>
   );
 }
+
+/**
+ * 5. A kocka 11 testhálójának 4 családja (1-4-1, 2-3-1, 2-2-2, 3-3) + 2 tipikus hibás háló.
+ */
+export function CubeElevenNetsFigure({
+  title = 'A kocka 11 hálójának 4 családja és 2 hibás példa',
+  footer = 'Összesen 11 különböző kockaháló létezik (6 + 3 + 1 + 1). A 2×2-es blokk és az 5 egy sorban sosem ad kockát!',
+  ariaLabel = 'A kocka hálóinak négy típusa és két hibás hatnégyzetes ábra összehasonlítása',
+  maxWidth = 540,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 540;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 266 + footerExtra;
+  const s = 15;
+
+  const drawMiniNet = (
+    ox: number,
+    oy: number,
+    coords: [number, number][],
+    fill: string,
+    stroke: string,
+    label: string,
+    sub: string,
+  ) => (
+    <g>
+      {coords.map(([c, r], idx) => {
+        const x = ox + c * s;
+        const y = oy + r * s;
+        return (
+          <polygon
+            key={idx}
+            points={`${x},${y} ${x + s},${y} ${x + s},${y + s} ${x},${y + s}`}
+            fill={fill}
+            stroke={stroke}
+            strokeWidth={1.3}
+            strokeLinejoin="round"
+          />
+        );
+      })}
+      <text x={ox + 32} y={oy + 64} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={SLATE}>
+        {label}
+      </text>
+      <text x={ox + 32} y={oy + 78} textAnchor="middle" fontSize={9.5} fill={stroke}>
+        {sub}
+      </text>
+    </g>
+  );
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Felső sor: 4 érvényes család */}
+      {drawMiniNet(
+        34,
+        46,
+        [
+          [1, 0],
+          [0, 1],
+          [1, 1],
+          [2, 1],
+          [3, 1],
+          [1, 2],
+        ],
+        'rgba(5,150,105,0.16)',
+        EMERALD,
+        '1-4-1 típus',
+        '6 db háló',
+      )}
+      {drawMiniNet(
+        162,
+        46,
+        [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [2, 1],
+          [3, 1],
+          [2, 2],
+        ],
+        'rgba(79,70,229,0.14)',
+        INDIGO,
+        '2-3-1 típus',
+        '3 db háló',
+      )}
+      {drawMiniNet(
+        294,
+        46,
+        [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [2, 1],
+          [2, 2],
+          [3, 2],
+        ],
+        'rgba(124,58,237,0.15)',
+        PURPLE,
+        '2-2-2 lépcső',
+        '1 db háló',
+      )}
+      {drawMiniNet(
+        420,
+        46,
+        [
+          [0, 0],
+          [1, 0],
+          [2, 0],
+          [2, 1],
+          [3, 1],
+          [4, 1],
+        ],
+        'rgba(217,119,6,0.16)',
+        AMBER,
+        '3-3 típus',
+        '1 db háló',
+      )}
+
+      {/* Elválasztó vonal */}
+      <line x1={22} y1={138} x2={W - 22} y2={138} stroke={BORDER} strokeWidth={1.2} strokeDasharray="4 3" />
+
+      {/* Alsó sor: 2 hibás ábra */}
+      {drawMiniNet(
+        96,
+        154,
+        [
+          [0, 0],
+          [1, 0],
+          [0, 1],
+          [1, 1],
+          [2, 1],
+          [3, 1],
+        ],
+        'rgba(225,29,72,0.15)',
+        ROSE,
+        'Hibás: 2×2-es tömb',
+        'Lapok fedik egymást',
+      )}
+      {drawMiniNet(
+        326,
+        154,
+        [
+          [0, 1],
+          [1, 1],
+          [2, 1],
+          [3, 1],
+          [4, 1],
+          [2, 0],
+        ],
+        'rgba(225,29,72,0.15)',
+        ROSE,
+        'Hibás: 5 egy sorban',
+        'Az 5. lap ráhajlik az 1.-re',
+      )}
+
+      <RightAngleMark vx={34} vy={46 + s} ux={1} uy={0} wx={0} wy={1} r={8} color={EMERALD} />
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={252 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 6. Szabályos dobókocka kiterített hálója és 3D-s nézete (szemközti lapok összege 7).
+ */
+export function DiceOppositeFacesFigure({
+  title = 'Szabályos dobókocka: a szemközti lapok összege mindig 7',
+  footer = '1 + 6 = 7 (kék) · 2 + 5 = 7 (zöld) · 3 + 4 = 7 (narancs). A 3D kockán egyszerre legfeljebb 3 lap látszik.',
+  ariaLabel = 'Szabályos dobókocka kiterített hálója és háromdimenziós ábrája a szemközti lapok összegével',
+  maxWidth = 500,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 500;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 228 + footerExtra;
+
+  const s = 34;
+  const ox = 44;
+  const oy = 54;
+  const netCells: { col: number; row: number; num: string; fill: string; stroke: string }[] = [
+    { col: 1, row: 0, num: '2', fill: 'rgba(5,150,105,0.16)', stroke: EMERALD },
+    { col: 0, row: 1, num: '3', fill: 'rgba(217,119,6,0.16)', stroke: AMBER },
+    { col: 1, row: 1, num: '1', fill: 'rgba(79,70,229,0.15)', stroke: INDIGO },
+    { col: 2, row: 1, num: '4', fill: 'rgba(217,119,6,0.16)', stroke: AMBER },
+    { col: 3, row: 1, num: '6', fill: 'rgba(79,70,229,0.15)', stroke: INDIGO },
+    { col: 1, row: 2, num: '5', fill: 'rgba(5,150,105,0.16)', stroke: EMERALD },
+  ];
+
+  // Jobb oldali 3D dobókocka
+  const cx = 344;
+  const cy = 114;
+  const r = 42;
+  const dx = r * 0.866;
+  const dy = r * 0.5;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Balra: kiterített dobókocka-háló */}
+      {netCells.map((c, idx) => {
+        const x = ox + c.col * s;
+        const y = oy + c.row * s;
+        return (
+          <g key={idx}>
+            <polygon
+              points={`${x},${y} ${x + s},${y} ${x + s},${y + s} ${x},${y + s}`}
+              fill={c.fill}
+              stroke={c.stroke}
+              strokeWidth={1.8}
+              strokeLinejoin="round"
+            />
+            <text x={x + s / 2} y={y + s / 2 + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={c.stroke}>
+              {c.num}
+            </text>
+          </g>
+        );
+      })}
+      <RightAngleMark vx={ox} vy={oy + s} ux={1} uy={0} wx={0} wy={1} r={9} color={EMERALD} />
+      <text x={ox + 2 * s} y={oy + 3 * s + 18} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Kiterített dobókocka
+      </text>
+
+      {/* Jobbra: 3D dobókocka (felül 1, balra 2, jobbra 3) */}
+      <polygon
+        points={`${cx},${cy - r} ${cx + dx},${cy - dy} ${cx},${cy} ${cx - dx},${cy - dy}`}
+        fill="rgba(79,70,229,0.16)"
+        stroke={INDIGO}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+      <polygon
+        points={`${cx - dx},${cy - dy} ${cx},${cy} ${cx},${cy + r} ${cx - dx},${cy + dy}`}
+        fill="rgba(5,150,105,0.16)"
+        stroke={EMERALD}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+      <polygon
+        points={`${cx},${cy} ${cx + dx},${cy - dy} ${cx + dx},${cy + dy} ${cx},${cy + r}`}
+        fill="rgba(217,119,6,0.16)"
+        stroke={AMBER}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+      <text x={cx} y={cy - dy + 5} textAnchor="middle" fontSize={15} fontWeight={700} fill={INDIGO}>
+        1
+      </text>
+      <text x={cx - dx / 2} y={cy + dy / 2 + 5} textAnchor="middle" fontSize={15} fontWeight={700} fill={EMERALD}>
+        2
+      </text>
+      <text x={cx + dx / 2} y={cy + dy / 2 + 5} textAnchor="middle" fontSize={15} fontWeight={700} fill={AMBER}>
+        3
+      </text>
+      <text x={cx + dx + 14} y={cy - 18} fontSize={10.5} fontWeight={700} fill={INDIGO}>
+        Alul: 6
+      </text>
+      <text x={cx + dx + 14} y={cy + 2} fontSize={10.5} fontWeight={700} fill={EMERALD}>
+        Hátul-jobbra: 5
+      </text>
+      <text x={cx + dx + 14} y={cy + 22} fontSize={10.5} fontWeight={700} fill={AMBER}>
+        Hátul-balra: 4
+      </text>
+      <text x={cx} y={cy + r + 18} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        3 látható lap (alul/hátul a párjuk)
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={214 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 7. Magasságtérkép (felülnézetbe írt oszlopmagasságok) és a hozzá tartozó elöl-/oldalnézeti maximumok.
+ */
+export function HeightMapViewsFigure({
+  grid = [
+    [3, 1, 2],
+    [2, 2, 0],
+  ],
+  title = 'Magasságtérkép: az alaprajzból azonnal leolvasható minden nézet',
+  footer = 'Oszloponként a legnagyobb szám adja az elölnézetet (3, 2, 2), soronként a legnagyobb az oldalnézetet (3, 2).',
+  ariaLabel = 'Magasságtérkép táblázat a sor- és oszlopmaximumokkal',
+  maxWidth = 480,
+}: {
+  grid?: number[][];
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 480;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 216 + footerExtra;
+
+  const rows = grid.length;
+  const cols = Math.max(1, ...grid.map((r) => r.length));
+  const s = 38;
+  const ox = 86;
+  const oy = 64;
+
+  const colMax = Array.from({ length: cols }, (_, c) => Math.max(...grid.map((r) => r[c] ?? 0)));
+  const rowMax = grid.map((r) => Math.max(...r));
+  const total = grid.flat().reduce((a, b) => a + b, 0);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <text x={ox + (cols * s) / 2} y={50} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        Felülnézet (magasságok)
+      </text>
+
+      {grid.map((rowArr, r) =>
+        rowArr.map((val, c) => {
+          const x = ox + c * s;
+          const y = oy + r * s;
+          return (
+            <g key={`hm-${r}-${c}`}>
+              <polygon
+                points={`${x},${y} ${x + s},${y} ${x + s},${y + s} ${x},${y + s}`}
+                fill={val > 0 ? 'rgba(5,150,105,0.15)' : 'rgba(148,163,184,0.10)'}
+                stroke={val > 0 ? EMERALD : MUTED}
+                strokeWidth={1.6}
+                strokeLinejoin="round"
+              />
+              <text x={x + s / 2} y={y + s / 2 + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={val > 0 ? SLATE : MUTED}>
+                {val}
+              </text>
+            </g>
+          );
+        }),
+      )}
+      <RightAngleMark vx={ox} vy={oy + rows * s} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+
+      {/* Elölnézet oszlopmaximumok alul */}
+      <text x={ox - 10} y={oy + rows * s + 24} textAnchor="end" fontSize={10.5} fontWeight={700} fill={INDIGO}>
+        Elölnézet:
+      </text>
+      {colMax.map((m, c) => (
+        <text key={`cm-${c}`} x={ox + c * s + s / 2} y={oy + rows * s + 24} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+          {m}
+        </text>
+      ))}
+
+      {/* Oldalnézet sormaximumok jobbra */}
+      <text x={ox + cols * s + 22} y={50} fontSize={11} fontWeight={700} fill={PURPLE}>
+        Oldalnézet (sormax.)
+      </text>
+      {rowMax.map((m, r) => (
+        <text key={`rm-${r}`} x={ox + cols * s + 26} y={oy + r * s + s / 2 + 5} fontSize={12.5} fontWeight={700} fill={PURPLE}>
+          max = {m}
+        </text>
+      ))}
+
+      {/* Összes kocka doboz jobbra */}
+      <polygon
+        points={`342,74 458,74 458,136 342,136`}
+        fill="rgba(79,70,229,0.08)"
+        stroke={INDIGO}
+        strokeWidth={1.4}
+        strokeLinejoin="round"
+      />
+      <text x={400} y={98} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Összes kiskocka
+      </text>
+      <text x={400} y={122} textAnchor="middle" fontSize={16} fontWeight={700} fill={INDIGO}>
+        {total} db
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={202 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 8. Befestedt n × n × n-es nagy kocka kiskockáinak felosztása (3, 2, 1 és 0 festett lap).
+ */
+export function PaintedCubeBreakdownFigure({
+  title = 'Befestett n × n × n-es kocka 4 típusú kiskockája (n = 3 példán)',
+  footer = '3 lap (sarok): 8 · 2 lap (élközép): 12(n−2) · 1 lap (lapközép): 6(n−2)² · 0 lap (belső): (n−2)³.',
+  ariaLabel = 'Befestett nagy kocka sarok-, élközép-, lapközép- és belső kiskockáinak színkódolt ábrája',
+  maxWidth = 520,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 520;
+  const footerLines = wrapFooterLines(footer, W);
+  const footerExtra = Math.max(0, footerLines.length - 1) * 14;
+  const H = 236 + footerExtra;
+
+  // Balra: 3x3-as elülső lap színkódolva (sarok=rose, élközép=amber, lapközép=emerald)
+  const s = 34;
+  const ox = 42;
+  const oy = 62;
+  const colorOf = (r: number, c: number) => {
+    const isCorner = (r === 0 || r === 2) && (c === 0 || c === 2);
+    const isCenter = r === 1 && c === 1;
+    if (isCorner) return { fill: 'rgba(225,29,72,0.22)', stroke: ROSE, txt: '3' };
+    if (isCenter) return { fill: 'rgba(5,150,105,0.20)', stroke: EMERALD, txt: '1' };
+    return { fill: 'rgba(217,119,6,0.20)', stroke: AMBER, txt: '2' };
+  };
+
+  const cards: { y: number; color: string; bg: string; heading: string; formula: string }[] = [
+    { y: 56, color: ROSE, bg: 'rgba(225,29,72,0.10)', heading: '3 festett lap (sarokkockák)', formula: 'mindig 8 db' },
+    { y: 92, color: AMBER, bg: 'rgba(217,119,6,0.10)', heading: '2 festett lap (élek közepe)', formula: '12 · (n − 2) db' },
+    { y: 128, color: EMERALD, bg: 'rgba(5,150,105,0.10)', heading: '1 festett lap (lapok közepe)', formula: '6 · (n − 2)² db' },
+    { y: 164, color: SLATE, bg: 'rgba(100,116,139,0.10)', heading: '0 festett lap (belső mag)', formula: '(n − 2)³ db' },
+  ];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={title.length * 7.2 > W - 36 ? 11.0 : 12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <text x={ox + 1.5 * s} y={50} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Egy külső lap (3 × 3)
+      </text>
+      {[0, 1, 2].map((r) =>
+        [0, 1, 2].map((c) => {
+          const x = ox + c * s;
+          const y = oy + r * s;
+          const sty = colorOf(r, c);
+          return (
+            <g key={`pc-${r}-${c}`}>
+              <polygon
+                points={`${x},${y} ${x + s},${y} ${x + s},${y + s} ${x},${y + s}`}
+                fill={sty.fill}
+                stroke={sty.stroke}
+                strokeWidth={1.7}
+                strokeLinejoin="round"
+              />
+              <text x={x + s / 2} y={y + s / 2 + 5} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={sty.stroke}>
+                {sty.txt}
+              </text>
+            </g>
+          );
+        }),
+      )}
+      <RightAngleMark vx={ox} vy={oy + 3 * s} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <text x={ox + 1.5 * s} y={oy + 3 * s + 18} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        A belső rétegben (0) nincs festék
+      </text>
+
+      {/* Jobbra: 4 összefoglaló kártya */}
+      {cards.map((card, i) => (
+        <g key={i}>
+          <polygon
+            points={`182,${card.y} 498,${card.y} 498,${card.y + 28} 182,${card.y + 28}`}
+            fill={card.bg}
+            stroke={card.color}
+            strokeWidth={1.4}
+            strokeLinejoin="round"
+          />
+          <text x={194} y={card.y + 18} fontSize={11.5} fontWeight={700} fill={card.color}>
+            {card.heading}
+          </text>
+          <text x={486} y={card.y + 18} textAnchor="end" fontSize={11.5} fontWeight={700} fill={SLATE}>
+            {card.formula}
+          </text>
+        </g>
+      ))}
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={222 + i * 14} fontSize={10.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}

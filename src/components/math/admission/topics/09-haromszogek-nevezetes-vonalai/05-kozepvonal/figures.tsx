@@ -768,3 +768,477 @@ export function MidsegmentContrastAndProofFigure({
     </svg>
   );
 }
+
+/**
+ * 5. A középvonal-tétel megfordítása: Fb az AC felezőpontja, az e ∥ AB egyenes metszi BC-t Fa-ban → Fa felezi BC-t!
+ */
+export function MidsegmentConverseFigure({
+  baseLabel = 'AB = c',
+  midLabel = 'FbFa = c/2',
+  sideRightLabel,
+  title = 'A középvonal-tétel megfordítása',
+  footer = 'Ha Fb felezi AC-t és e ∥ AB, akkor e pontosan a BC felezőpontjában (Fa) metsz!',
+  ariaLabel = 'ABC háromszögben az AC felezőpontján át AB-vel párhuzamos egyenes felezi a BC oldalt',
+  maxWidth = 440,
+}: {
+  baseLabel?: string;
+  midLabel?: string;
+  sideRightLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 250;
+  const A = { x: 64, y: 196 };
+  const B = { x: 376, y: 196 };
+  const C = { x: 244, y: 54 };
+  const Fb = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 }; // (154, 125)
+  const Fa = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 }; // (310, 125)
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+      <text x={W - 18} y={24} textAnchor="end" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        e ∥ AB
+      </text>
+
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.08)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+
+      {/* Az Fb ponton át húzott párhuzamos e egyenes (nyílmentes) */}
+      <line x1={62} y1={Fb.y} x2={384} y2={Fa.y} stroke={EMERALD} strokeWidth={1.7} strokeDasharray="6 4" />
+      <line x1={Fb.x} y1={Fb.y} x2={Fa.x} y2={Fa.y} stroke={ROSE} strokeWidth={2.8} strokeLinecap="round" />
+      <text x={388} y={Fa.y + 4} fontSize={12} fontWeight={700} fill={EMERALD}>
+        e
+      </text>
+
+      {/* Adott felezés az AC-n (1 vonás) és következmény felezés a BC-n (2 vonás) */}
+      <TickMarks x1={A.x} y1={A.y} x2={Fb.x} y2={Fb.y} count={1} color={INDIGO} />
+      <TickMarks x1={Fb.x} y1={Fb.y} x2={C.x} y2={C.y} count={1} color={INDIGO} />
+      <TickMarks x1={B.x} y1={B.y} x2={Fa.x} y2={Fa.y} count={2} color={EMERALD} />
+      <TickMarks x1={Fa.x} y1={Fa.y} x2={C.x} y2={C.y} count={2} color={EMERALD} />
+
+      <text x={(Fb.x + Fa.x) / 2} y={Fb.y - 9} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+        {midLabel}
+      </text>
+      <text x={(A.x + B.x) / 2} y={A.y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {baseLabel}
+      </text>
+      {sideRightLabel && (
+        <text x={Fa.x + 28} y={(C.y + Fa.y) / 2} fontSize={11.5} fontWeight={700} fill={EMERALD}>
+          {sideRightLabel}
+        </text>
+      )}
+
+      {/* Csúcsok és metszéspontok */}
+      <circle cx={A.x} cy={A.y} r={3.8} fill={INDIGO} />
+      <text x={A.x - 12} y={A.y + 12} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.8} fill={INDIGO} />
+      <text x={B.x + 8} y={B.y + 12} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={INDIGO} />
+      <text x={C.x} y={C.y - 10} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        C
+      </text>
+
+      <circle cx={Fb.x} cy={Fb.y} r={4.2} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+      <text x={Fb.x - 10} y={Fb.y - 8} textAnchor="end" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        Fb (adott)
+      </text>
+
+      <circle cx={Fa.x} cy={Fa.y} r={4.4} fill={EMERALD} stroke="#ffffff" strokeWidth={1} />
+      <text x={Fa.x + 10} y={Fa.y - 8} fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        Fa (felező!)
+      </text>
+
+      <text x={18} y={H - 11} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 6. A trapéz középvonala: k = (a + c)/2 és k ∥ a ∥ c (általános vagy derékszögű trapéz).
+ */
+export function TrapezoidMidsegmentFigure({
+  mode = 'general',
+  topLabel = 'c',
+  bottomLabel = 'a',
+  midLabel = 'k = (a + c)/2',
+  showDiagonal = false,
+  title = 'A trapéz középvonala (k ∥ a ∥ c)',
+  footer = 'E az AD, F a BC szár felezőpontja; EF hossza a két alap számtani közepe.',
+  ariaLabel = 'ABCD trapéz a két szár felezőpontját összekötő EF középvonallal',
+  maxWidth = 440,
+}: {
+  mode?: 'general' | 'right';
+  topLabel?: string;
+  bottomLabel?: string;
+  midLabel?: string;
+  showDiagonal?: boolean;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 248;
+  const A = mode === 'right' ? { x: 96, y: 192 } : { x: 66, y: 192 };
+  const B = { x: 374, y: 192 };
+  const D = mode === 'right' ? { x: 96, y: 66 } : { x: 132, y: 66 };
+  const C = { x: 304, y: 66 };
+
+  const E = { x: (A.x + D.x) / 2, y: (A.y + D.y) / 2 };
+  const F = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+  const M = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 }; // AC átló felezőpontja
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`}
+        fill="rgba(79, 70, 229, 0.08)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+
+      {mode === 'right' && (
+        <>
+          <RightAngleMark vx={A.x} vy={A.y} ux={1} uy={0} wx={0} wy={-1} r={13} color={SLATE} />
+          <RightAngleMark vx={D.x} vy={D.y} ux={1} uy={0} wx={0} wy={1} r={13} color={SLATE} />
+          <RightAngleMark vx={E.x} vy={E.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+        </>
+      )}
+
+      {/* Opcionális AC átló (bizonyításhoz: k = c/2 + a/2) */}
+      {showDiagonal && (
+        <>
+          <line x1={A.x} y1={A.y} x2={C.x} y2={C.y} stroke={PURPLE} strokeWidth={1.8} strokeDasharray="5 3" />
+          <circle cx={M.x} cy={M.y} r={3.6} fill={PURPLE} />
+          <text x={(E.x + M.x) / 2} y={E.y - 8} textAnchor="middle" fontSize={11} fontWeight={700} fill={PURPLE}>
+            c/2
+          </text>
+          <text x={(M.x + F.x) / 2} y={F.y - 8} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+            a/2
+          </text>
+        </>
+      )}
+
+      {/* Középvonal */}
+      <line x1={E.x} y1={E.y} x2={F.x} y2={F.y} stroke={ROSE} strokeWidth={2.8} strokeLinecap="round" />
+
+      {/* Felezési jelölések a szárakon */}
+      <TickMarks x1={A.x} y1={A.y} x2={E.x} y2={E.y} count={1} color={INDIGO} />
+      <TickMarks x1={E.x} y1={E.y} x2={D.x} y2={D.y} count={1} color={INDIGO} />
+      <TickMarks x1={B.x} y1={B.y} x2={F.x} y2={F.y} count={2} color={EMERALD} />
+      <TickMarks x1={F.x} y1={F.y} x2={C.x} y2={C.y} count={2} color={EMERALD} />
+
+      {/* Feliratok */}
+      <text x={(D.x + C.x) / 2} y={D.y - 9} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {topLabel}
+      </text>
+      <text x={(A.x + B.x) / 2} y={A.y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {bottomLabel}
+      </text>
+      {!showDiagonal && (
+        <text x={(E.x + F.x) / 2} y={E.y - 8} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+          {midLabel}
+        </text>
+      )}
+
+      {/* Csúcsok és felezők */}
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x - 12} y={A.y + 12} fontSize={12} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={INDIGO} />
+      <text x={B.x + 8} y={B.y + 12} fontSize={12} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.6} fill={INDIGO} />
+      <text x={C.x + 8} y={C.y - 4} fontSize={12} fontWeight={700} fill={SLATE}>
+        C
+      </text>
+      <circle cx={D.x} cy={D.y} r={3.6} fill={INDIGO} />
+      <text x={D.x - 12} y={D.y - 4} fontSize={12} fontWeight={700} fill={SLATE}>
+        D
+      </text>
+
+      <circle cx={E.x} cy={E.y} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={E.x - 12} y={E.y + 4} textAnchor="end" fontSize={11.5} fontWeight={700} fill={ROSE}>
+        E
+      </text>
+      <circle cx={F.x} cy={F.y} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={F.x + 12} y={F.y + 4} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        F
+      </text>
+
+      <text x={18} y={H - 11} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Varignon-tétel szemléletesen: tetszőleges ABCD négyszög oldalfelező pontjai (E, F, G, H) paralelogrammát alkotnak!
+ */
+export function VarignonParallelogramFigure({
+  diagACLabel = 'e = AC',
+  diagBDLabel = 'f = BD',
+  showDiagonals = true,
+  title = 'Varignon-tétel: oldalfelező pontok paralelogrammája',
+  footer = 'EF ∥ AC ∥ HG (hosszuk e/2), FG ∥ BD ∥ EH (hosszuk f/2) → EFGH paralelogramma!',
+  ariaLabel = 'Tetszőleges ABCD négyszög oldalfelező pontjait összekötő EFGH paralelogramma',
+  maxWidth = 440,
+}: {
+  diagACLabel?: string;
+  diagBDLabel?: string;
+  showDiagonals?: boolean;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 260;
+  const A = { x: 74, y: 192 };
+  const B = { x: 348, y: 204 };
+  const C = { x: 378, y: 74 };
+  const D = { x: 132, y: 54 };
+
+  const E = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }; // AB felező
+  const F = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 }; // BC felező
+  const G = { x: (C.x + D.x) / 2, y: (C.y + D.y) / 2 }; // CD felező
+  const Hpt = { x: (D.x + A.x) / 2, y: (D.y + A.y) / 2 }; // DA felező
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Külső ABCD négyszög */}
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`}
+        fill="rgba(79, 70, 229, 0.05)"
+        stroke={INDIGO}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+
+      {/* Átlók (AC és BD) */}
+      {showDiagonals && (
+        <>
+          <line x1={A.x} y1={A.y} x2={C.x} y2={C.y} stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 4" />
+          <line x1={B.x} y1={B.y} x2={D.x} y2={D.y} stroke={PURPLE} strokeWidth={1.6} strokeDasharray="5 4" />
+          <text x={324} y={96} fontSize={11} fontWeight={700} fill={AMBER}>
+            {diagACLabel}
+          </text>
+          <text x={162} y={84} fontSize={11} fontWeight={700} fill={PURPLE}>
+            {diagBDLabel}
+          </text>
+        </>
+      )}
+
+      {/* Belső EFGH paralelogramma */}
+      <polygon
+        points={`${E.x},${E.y} ${F.x},${F.y} ${G.x},${G.y} ${Hpt.x},${Hpt.y}`}
+        fill="rgba(5, 150, 105, 0.14)"
+        stroke={EMERALD}
+        strokeWidth={2.5}
+        strokeLinejoin="round"
+      />
+
+      {/* Csúcsok */}
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x - 12} y={A.y + 12} fontSize={12} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={INDIGO} />
+      <text x={B.x + 8} y={B.y + 12} fontSize={12} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.6} fill={INDIGO} />
+      <text x={C.x + 8} y={C.y - 2} fontSize={12} fontWeight={700} fill={SLATE}>
+        C
+      </text>
+      <circle cx={D.x} cy={D.y} r={3.6} fill={INDIGO} />
+      <text x={D.x - 12} y={D.y - 2} fontSize={12} fontWeight={700} fill={SLATE}>
+        D
+      </text>
+
+      {/* Oldalfelezők */}
+      <circle cx={E.x} cy={E.y} r={4} fill={EMERALD} stroke="#ffffff" strokeWidth={1} />
+      <text x={E.x} y={E.y + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        E
+      </text>
+      <circle cx={F.x} cy={F.y} r={4} fill={EMERALD} stroke="#ffffff" strokeWidth={1} />
+      <text x={F.x + 12} y={F.y + 4} fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        F
+      </text>
+      <circle cx={G.x} cy={G.y} r={4} fill={EMERALD} stroke="#ffffff" strokeWidth={1} />
+      <text x={G.x} y={G.y - 9} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        G
+      </text>
+      <circle cx={Hpt.x} cy={Hpt.y} r={4} fill={EMERALD} stroke="#ffffff" strokeWidth={1} />
+      <text x={Hpt.x - 12} y={Hpt.y + 4} textAnchor="end" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        H
+      </text>
+
+      <text x={18} y={H - 11} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. Középvonal + magasságvonal és súlyvonal: a középvonal felezi a magasságot (merőlegesen) és a súlyvonalat is!
+ */
+export function MidsegmentWithAltitudeAndMedianFigure({
+  showAltitude = true,
+  showMedian = true,
+  altLabel = 'mc',
+  medianLabel = 'sc',
+  title = 'A középvonal felezi a magasságot és a súlyvonalat is',
+  footer = 'CP = PT = mc/2 (merőlegesen!) és CQ = QFc = sc/2.',
+  ariaLabel = 'ABC háromszög középvonala felezi az mc magasságvonalat és az sc súlyvonalat is',
+  maxWidth = 440,
+}: {
+  showAltitude?: boolean;
+  showMedian?: boolean;
+  altLabel?: string;
+  medianLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 254;
+  const A = { x: 64, y: 198 };
+  const B = { x: 376, y: 198 };
+  const C = { x: 274, y: 54 };
+
+  const Fb = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 }; // (169, 126)
+  const Fa = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 }; // (325, 126)
+  const T = { x: C.x, y: A.y }; // (274, 198)
+  const P = { x: C.x, y: Fb.y }; // (274, 126) — magasság és középvonal metszéspontja
+  const Fc = { x: (A.x + B.x) / 2, y: A.y }; // (220, 198)
+  const Q = { x: (C.x + Fc.x) / 2, y: (C.y + Fc.y) / 2 }; // (247, 126) — súlyvonal és középvonal metszéspontja
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.08)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+
+      {/* Magasságvonal mc */}
+      {showAltitude && (
+        <>
+          <line x1={C.x} y1={C.y} x2={T.x} y2={T.y} stroke={PURPLE} strokeWidth={2.1} strokeDasharray="5 3" />
+          <RightAngleMark vx={T.x} vy={T.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={PURPLE} />
+          <RightAngleMark vx={P.x} vy={P.y} ux={1} uy={0} wx={0} wy={-1} r={10} color={PURPLE} />
+          <circle cx={T.x} cy={T.y} r={3.5} fill={PURPLE} />
+          <text x={T.x} y={T.y + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={PURPLE}>
+            T
+          </text>
+          <text x={T.x + 12} y={(P.y + T.y) / 2 + 4} fontSize={11.5} fontWeight={700} fill={PURPLE}>
+            {altLabel}
+          </text>
+        </>
+      )}
+
+      {/* Súlyvonal sc */}
+      {showMedian && (
+        <>
+          <line x1={C.x} y1={C.y} x2={Fc.x} y2={Fc.y} stroke={EMERALD} strokeWidth={2.1} />
+          <circle cx={Fc.x} cy={Fc.y} r={3.5} fill={EMERALD} />
+          <text x={Fc.x} y={Fc.y + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+            Fc
+          </text>
+          <text x={(Q.x + Fc.x) / 2 - 14} y={(Q.y + Fc.y) / 2 + 4} textAnchor="end" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+            {medianLabel}
+          </text>
+        </>
+      )}
+
+      {/* Középvonal FaFb */}
+      <line x1={Fb.x} y1={Fb.y} x2={Fa.x} y2={Fa.y} stroke={ROSE} strokeWidth={2.8} strokeLinecap="round" />
+
+      {showAltitude && (
+        <>
+          <circle cx={P.x} cy={P.y} r={3.8} fill={PURPLE} stroke="#ffffff" strokeWidth={1} />
+          <text x={P.x + 10} y={P.y - 6} fontSize={11} fontWeight={700} fill={PURPLE}>
+            P
+          </text>
+        </>
+      )}
+      {showMedian && (
+        <>
+          <circle cx={Q.x} cy={Q.y} r={3.8} fill={EMERALD} stroke="#ffffff" strokeWidth={1} />
+          <text x={Q.x - 10} y={Q.y - 6} textAnchor="end" fontSize={11} fontWeight={700} fill={EMERALD}>
+            Q
+          </text>
+        </>
+      )}
+
+      {/* Csúcsok és felezőpontok */}
+      <circle cx={A.x} cy={A.y} r={3.8} fill={INDIGO} />
+      <text x={A.x - 12} y={A.y + 12} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.8} fill={INDIGO} />
+      <text x={B.x + 8} y={B.y + 12} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={INDIGO} />
+      <text x={C.x} y={C.y - 10} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        C
+      </text>
+
+      <circle cx={Fb.x} cy={Fb.y} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={Fb.x - 10} y={Fb.y - 4} textAnchor="end" fontSize={11.5} fontWeight={700} fill={ROSE}>
+        Fb
+      </text>
+      <circle cx={Fa.x} cy={Fa.y} r={4} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={Fa.x + 10} y={Fa.y - 4} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        Fa
+      </text>
+
+      <text x={18} y={H - 11} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}

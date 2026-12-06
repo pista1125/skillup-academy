@@ -1442,3 +1442,440 @@ export function CentralQuizGridFigure({
     </svg>
   );
 }
+
+// ───────────────────────────────────────────────────────────────────────────
+// 7. CentralFixLinesFigure – Fixpont (O), fix egyenesek (O-n átmenők) és párhuzamos kép (e ∥ e')
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface CentralFixLinesFigureProps {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function CentralFixLinesFigure({
+  title,
+  footer,
+  ariaLabel = 'Fix egyenesek és nem O-n átmenő egyenes középpontos tükörképe',
+  maxWidth = 480,
+}: CentralFixLinesFigureProps) {
+  const W = 480;
+  const H = title || footer ? 268 : 236;
+  const ox = 240;
+  const oy = title ? 132 : 118;
+
+  // Vízszintes párhuzamos egyenespár e (fent) és e' (lent), O-tól d = 54 távolságra
+  const d = 54;
+  const ey = oy - d;
+  const e1y = oy + d;
+
+  // O-n átmenő ferde fix egyenes f: meredeksége -0.45
+  const fx1 = ox - 165;
+  const fy1 = oy + 62;
+  const fx2 = ox + 165;
+  const fy2 = oy - 62;
+
+  // Két pont az f egyenesen, amelyek helyet cserélnek
+  const Q = { x: ox - 105, y: oy + 39.5 };
+  const Q1 = { x: ox + 105, y: oy - 39.5 };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      {title && (
+        <text x={W / 2} y={24} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* O-n átmenő fix egyenes f */}
+      <line x1={fx1} y1={fy1} x2={fx2} y2={fy2} stroke={EMERALD} strokeWidth={2.2} />
+      <text x={fx2 + 12} y={fy2 + 4} fontSize="13" fontWeight="bold" fill={EMERALD}>f = f&apos;</text>
+
+      {/* e és e' párhuzamos egyenesek */}
+      <line x1={58} y1={ey} x2={422} y2={ey} stroke={INDIGO} strokeWidth={2.4} />
+      <text x={432} y={ey + 4} fontSize="13.5" fontWeight="bold" fill={INDIGO}>e</text>
+
+      <line x1={58} y1={e1y} x2={422} y2={e1y} stroke={PURPLE} strokeWidth={2.4} />
+      <text x={432} y={e1y + 4} fontSize="13.5" fontWeight="bold" fill={PURPLE}>e&apos;</text>
+
+      {/* Merőleges távolság O-tól e-hez és e'-höz */}
+      <line x1={ox} y1={ey} x2={ox} y2={e1y} stroke={MUTED} strokeWidth={1.5} strokeDasharray="5 4" />
+      <RightAngleMark vx={ox} vy={ey} ux={1} uy={0} wx={0} wy={1} r={12} color={INDIGO} />
+      <RightAngleMark vx={ox} vy={e1y} ux={1} uy={0} wx={0} wy={-1} r={12} color={PURPLE} />
+      <EqualTick x1={ox} y1={ey} x2={ox} y2={oy} count={1} color={INDIGO} />
+      <EqualTick x1={ox} y1={oy} x2={ox} y2={e1y} count={1} color={PURPLE} />
+
+      <text x={ox - 16} y={(ey + oy) / 2 + 4} fontSize="12" fontWeight="bold" textAnchor="middle" fill={INDIGO}>d</text>
+      <text x={ox - 16} y={(oy + e1y) / 2 + 4} fontSize="12" fontWeight="bold" textAnchor="middle" fill={PURPLE}>d</text>
+
+      {/* Pontok Q és Q' az f fix egyenesen */}
+      <circle cx={Q.x} cy={Q.y} r={4} fill={EMERALD} />
+      <text x={Q.x - 4} y={Q.y + 17} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={EMERALD}>Q</text>
+      <circle cx={Q1.x} cy={Q1.y} r={4} fill={EMERALD} />
+      <text x={Q1.x + 6} y={Q1.y - 10} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={EMERALD}>Q&apos;</text>
+
+      {/* O középpont */}
+      <circle cx={ox} cy={oy} r={4.8} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+      <text x={ox + 15} y={oy + 15} fontSize="14" fontWeight="bold" textAnchor="middle" fill={ROSE}>O</text>
+
+      {footer && (
+        <text x={W / 2} y={H - 12} fontSize="11.5" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 8. CentralAngleAlternateFigure – Váltószögek és egybevágó háromszögek középpontos tükrözésnél
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface CentralAngleAlternateFigureProps {
+  angleA?: string;
+  angleA1?: string;
+  angleB?: string;
+  angleO?: string;
+  labelAB?: string;
+  labelA1B1?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function CentralAngleAlternateFigure({
+  angleA = 'α',
+  angleA1 = 'α',
+  angleB,
+  angleO,
+  labelAB = 'a',
+  labelA1B1 = 'a',
+  title,
+  footer,
+  ariaLabel = 'Szögszámítás és váltószögek középpontos tükrözéssel',
+  maxWidth = 480,
+}: CentralAngleAlternateFigureProps) {
+  const W = 480;
+  const H = title || footer ? 268 : 236;
+  const ox = 240;
+  const oy = title ? 132 : 118;
+
+  // OAB és OA'B' egybevágó háromszögek
+  const A = { x: ox - 135, y: oy - 56 };
+  const B = { x: ox + 35, y: oy - 56 };
+  const A1 = { x: 2 * ox - A.x, y: 2 * oy - A.y };
+  const B1 = { x: 2 * ox - B.x, y: 2 * oy - B.y };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      {title && (
+        <text x={W / 2} y={24} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* OAB és OA'B' háromszögek */}
+      <polygon points={`${ox},${oy} ${A.x},${A.y} ${B.x},${B.y}`} fill={FILL_SOFT_INDIGO} stroke="none" />
+      <polygon points={`${ox},${oy} ${A1.x},${A1.y} ${B1.x},${B1.y}`} fill={FILL_SOFT_PURPLE} stroke="none" />
+
+      {/* Párhuzamos AB és A'B' szakaszok */}
+      <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke={INDIGO} strokeWidth={2.8} strokeLinecap="round" />
+      <line x1={A1.x} y1={A1.y} x2={B1.x} y2={B1.y} stroke={PURPLE} strokeWidth={2.8} strokeLinecap="round" />
+
+      {/* Átmetsző egyenesek AA' és BB' */}
+      <line x1={A.x} y1={A.y} x2={A1.x} y2={A1.y} stroke={SLATE} strokeWidth={1.8} />
+      <line x1={B.x} y1={B.y} x2={B1.x} y2={B1.y} stroke={SLATE} strokeWidth={1.8} />
+
+      {/* Egyenlőségi rovátkák */}
+      <EqualTick x1={A.x} y1={A.y} x2={ox} y2={oy} count={1} color={SLATE} />
+      <EqualTick x1={ox} y1={oy} x2={A1.x} y2={A1.y} count={1} color={SLATE} />
+      <EqualTick x1={B.x} y1={B.y} x2={ox} y2={oy} count={2} color={EMERALD} />
+      <EqualTick x1={ox} y1={oy} x2={B1.x} y2={B1.y} count={2} color={EMERALD} />
+
+      {/* Váltószögek A-nál és A'-nél */}
+      {angleA && (
+        <AngleArc
+          vx={A.x}
+          vy={A.y}
+          ux={B.x - A.x}
+          uy={B.y - A.y}
+          wx={ox - A.x}
+          wy={oy - A.y}
+          r={28}
+          labelR={45}
+          color={ROSE}
+          label={angleA}
+          fill={FILL_SOFT_ROSE}
+        />
+      )}
+      {angleA1 && (
+        <AngleArc
+          vx={A1.x}
+          vy={A1.y}
+          ux={B1.x - A1.x}
+          uy={B1.y - A1.y}
+          wx={ox - A1.x}
+          wy={oy - A1.y}
+          r={28}
+          labelR={45}
+          color={ROSE}
+          label={angleA1}
+          fill={FILL_SOFT_ROSE}
+        />
+      )}
+      {angleB && (
+        <AngleArc
+          vx={B.x}
+          vy={B.y}
+          ux={A.x - B.x}
+          uy={A.y - B.y}
+          wx={ox - B.x}
+          wy={oy - B.y}
+          r={22}
+          labelR={38}
+          doubleArc
+          color={AMBER}
+          label={angleB}
+        />
+      )}
+      {angleO && (
+        <AngleArc
+          vx={ox}
+          vy={oy}
+          ux={A.x - ox}
+          uy={A.y - oy}
+          wx={B.x - ox}
+          wy={B.y - oy}
+          r={22}
+          labelR={36}
+          color={EMERALD}
+          label={angleO}
+        />
+      )}
+
+      {/* Szakaszfeliratok */}
+      {labelAB && (
+        <text x={(A.x + B.x) / 2} y={A.y - 10} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={INDIGO}>
+          {labelAB}
+        </text>
+      )}
+      {labelA1B1 && (
+        <text x={(A1.x + B1.x) / 2} y={A1.y + 18} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={PURPLE}>
+          {labelA1B1}
+        </text>
+      )}
+
+      {/* Pontok */}
+      <circle cx={A.x} cy={A.y} r={4} fill={INDIGO} />
+      <circle cx={B.x} cy={B.y} r={4} fill={INDIGO} />
+      <circle cx={A1.x} cy={A1.y} r={4} fill={PURPLE} />
+      <circle cx={B1.x} cy={B1.y} r={4} fill={PURPLE} />
+      <circle cx={ox} cy={oy} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+
+      <text x={A.x - 13} y={A.y - 6} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={INDIGO}>A</text>
+      <text x={B.x + 13} y={B.y - 6} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={INDIGO}>B</text>
+      <text x={A1.x + 14} y={A1.y + 14} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={PURPLE}>A&apos;</text>
+      <text x={B1.x - 14} y={B1.y + 14} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={PURPLE}>B&apos;</text>
+      <text x={ox + 16} y={oy + 4} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={ROSE}>O</text>
+
+      {footer && (
+        <text x={W / 2} y={H - 12} fontSize="11.5" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 9. TwoPerpendicularAxesFigure – Két merőleges tengelyre való tükrözés = középpontos tükrözés O-ra
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface TwoPerpendicularAxesFigureProps {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function TwoPerpendicularAxesFigure({
+  title,
+  footer,
+  ariaLabel = 'Két merőleges tengelyre való egymás utáni tükrözés egyenlő a metszéspontra való középpontos tükrözéssel',
+  maxWidth = 480,
+}: TwoPerpendicularAxesFigureProps) {
+  const uid = useId().replace(/:/g, '');
+  const rotId = `perp-rot-${uid}`;
+  const W = 480;
+  const H = title || footer ? 276 : 244;
+  const ox = 240;
+  const oy = title ? 138 : 122;
+
+  const P = { x: ox - 110, y: oy - 56 };
+  const P1 = { x: ox + 110, y: oy - 56 }; // t1 függőleges tengelyre tükrözve
+  const P2 = { x: ox + 110, y: oy + 56 }; // t2 vízszintes tengelyre tükrözve (= középpontos tükörkép O-ra!)
+
+  const r = Math.hypot(P.x - ox, P.y - oy);
+  const rotR = r * 0.56;
+  const sx = ox + rotR * ((P.x - ox) / r);
+  const sy = oy + rotR * ((P.y - oy) / r);
+  const ex = ox + rotR * ((P2.x - ox) / r);
+  const ey = oy + rotR * ((P2.y - oy) / r);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <defs>
+        <marker id={rotId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 2 L 9 5 L 1 8 z" fill={EMERALD} />
+        </marker>
+      </defs>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      {title && (
+        <text x={W / 2} y={24} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* t1 (függőleges) és t2 (vízszintes) merőleges tükörtengelyek */}
+      <line x1={ox} y1={title ? 42 : 24} x2={ox} y2={H - (footer ? 32 : 18)} stroke={AMBER} strokeWidth={2} strokeDasharray="6 4" data-mirror-axis="true" />
+      <line x1={62} y1={oy} x2={418} y2={oy} stroke={AMBER} strokeWidth={2} strokeDasharray="6 4" data-mirror-axis="true" />
+      <text x={ox + 12} y={title ? 54 : 36} fontSize="13" fontWeight="bold" fill={AMBER}>t₁</text>
+      <text x={426} y={oy + 4} fontSize="13" fontWeight="bold" fill={AMBER}>t₂</text>
+
+      {/* Derékszög a két tengely metszéspontjánál (O) */}
+      <RightAngleMark vx={ox} vy={oy} ux={1} uy={0} wx={0} wy={-1} r={14} color={AMBER} />
+
+      {/* 1. tükrözés P -> P1 (t1-re) */}
+      <line x1={P.x} y1={P.y} x2={P1.x} y2={P1.y} stroke={INDIGO} strokeWidth={1.6} strokeDasharray="4 3" />
+      <RightAngleMark vx={ox} vy={P.y} ux={-1} uy={0} wx={0} wy={1} r={10} color={INDIGO} />
+      <EqualTick x1={P.x} y1={P.y} x2={ox} y2={P.y} count={1} color={INDIGO} />
+      <EqualTick x1={ox} y1={P.y} x2={P1.x} y2={P1.y} count={1} color={INDIGO} />
+
+      {/* 2. tükrözés P1 -> P' (t2-re) */}
+      <line x1={P1.x} y1={P1.y} x2={P2.x} y2={P2.y} stroke={PURPLE} strokeWidth={1.6} strokeDasharray="4 3" />
+      <RightAngleMark vx={P1.x} vy={oy} ux={-1} uy={0} wx={0} wy={-1} r={10} color={PURPLE} />
+      <EqualTick x1={P1.x} y1={P1.y} x2={P1.x} y2={oy} count={2} color={PURPLE} />
+      <EqualTick x1={P1.x} y1={oy} x2={P2.x} y2={P2.y} count={2} color={PURPLE} />
+
+      {/* Közvetlen P - O - P' összekötés */}
+      <line x1={P.x} y1={P.y} x2={P2.x} y2={P2.y} stroke={EMERALD} strokeWidth={2.2} />
+
+      {/* 180°-os forgatási ív P-ből P'-be O körül */}
+      <path
+        d={`M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${rotR.toFixed(2)} ${rotR.toFixed(2)} 0 0 0 ${ex.toFixed(2)} ${ey.toFixed(2)}`}
+        fill="none"
+        stroke={EMERALD}
+        strokeWidth={1.8}
+        strokeDasharray="4 3"
+        markerEnd={`url(#${rotId})`}
+        data-arrow-kind="rotation"
+      />
+      <text x={ox - rotR - 14} y={oy + 24} fontSize="12" fontWeight="bold" textAnchor="middle" fill={EMERALD}>180°</text>
+
+      {/* Pontok */}
+      <circle cx={P.x} cy={P.y} r={4.5} fill={INDIGO} />
+      <circle cx={P1.x} cy={P1.y} r={4.5} fill={MUTED} />
+      <circle cx={P2.x} cy={P2.y} r={4.5} fill={PURPLE} />
+      <circle cx={ox} cy={oy} r={4.8} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+
+      <text x={P.x - 13} y={P.y - 8} fontSize="14" fontWeight="bold" textAnchor="middle" fill={INDIGO}>P</text>
+      <text x={P1.x + 14} y={P1.y - 8} fontSize="14" fontWeight="bold" textAnchor="middle" fill={MUTED}>P₁</text>
+      <text x={P2.x + 14} y={P2.y + 15} fontSize="14" fontWeight="bold" textAnchor="middle" fill={PURPLE}>P&apos;</text>
+      <text x={ox - 14} y={oy + 16} fontSize="14" fontWeight="bold" textAnchor="middle" fill={ROSE}>O</text>
+
+      {footer && (
+        <text x={W / 2} y={H - 12} fontSize="11.5" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 10. CentralLettersSymmetryFigure – Négyes szimmetria-osztályozás nagybetűkkel (N, H, A, F)
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface CentralLettersSymmetryFigureProps {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function CentralLettersSymmetryFigure({
+  title,
+  footer,
+  ariaLabel = 'Nagybetűk szimmetria-osztályozása: csak középpontos, mindkettő, csak tengelyes, egyik sem',
+  maxWidth = 480,
+}: CentralLettersSymmetryFigureProps) {
+  const W = 480;
+  const H = title || footer ? 248 : 216;
+  const cy = title ? 108 : 92;
+  const items = [
+    { cx: 66, letter: 'N', central: true, axial: false, color: PURPLE },
+    { cx: 182, letter: 'H', central: true, axial: true, color: EMERALD },
+    { cx: 298, letter: 'A', central: false, axial: true, color: INDIGO },
+    { cx: 414, letter: 'F', central: false, axial: false, color: SLATE },
+  ];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      {title && (
+        <text x={W / 2} y={24} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {items.map((it) => (
+        <g key={it.letter}>
+          {/* Segéd tengelyek, ha tengelyesen szimmetrikus */}
+          {it.letter === 'H' && (
+            <>
+              <line x1={it.cx} y1={cy - 40} x2={it.cx} y2={cy + 36} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" data-mirror-axis="true" />
+              <line x1={it.cx - 34} y1={cy - 2} x2={it.cx + 34} y2={cy - 2} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" data-mirror-axis="true" />
+            </>
+          )}
+          {it.letter === 'A' && (
+            <line x1={it.cx} y1={cy - 40} x2={it.cx} y2={cy + 36} stroke={AMBER} strokeWidth={1.5} strokeDasharray="4 3" data-mirror-axis="true" />
+          )}
+
+          {/* Nagybetű */}
+          <text
+            x={it.cx}
+            y={cy + 20}
+            fontSize="60"
+            fontWeight="bold"
+            textAnchor="middle"
+            fill={it.color}
+            fontFamily="sans-serif"
+          >
+            {it.letter}
+          </text>
+
+          {/* Szimmetriaközéppont pontja */}
+          {it.central && <circle cx={it.cx} cy={cy - 2} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />}
+
+          {/* Címkék */}
+          <text x={it.cx} y={cy + 54} fontSize="10.5" fontWeight="bold" textAnchor="middle" fill={it.central ? EMERALD : ROSE}>
+            Középpontos: {it.central ? '✓' : '✗'}
+          </text>
+          <text x={it.cx} y={cy + 70} fontSize="10.5" fontWeight="bold" textAnchor="middle" fill={it.axial ? EMERALD : ROSE}>
+            Tengelyes: {it.axial ? '✓' : '✗'}
+          </text>
+        </g>
+      ))}
+
+      {footer && (
+        <text x={W / 2} y={H - 12} fontSize="11.5" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}

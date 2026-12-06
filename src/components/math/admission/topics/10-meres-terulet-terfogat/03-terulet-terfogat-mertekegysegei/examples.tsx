@@ -1,7 +1,10 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   AreaVolumeLadderFigure,
+  DimensionExponentComparisonFigure,
+  LandAreaScaleFigure,
   VolumeCapacityBridgeFigure,
+  VolumeCapacityMapFigure,
   VolumeThousandCubeFigure,
 } from './figures';
 
@@ -39,7 +42,7 @@ export const teruletTerfogatMertekExamples: LessonBlock[] = [
     type: 'example',
     title: 'Alapvető terület- és térfogat-átváltások',
     difficulty: 1,
-    basedOn: 'A terület mértékegységei és a 100-as váltószám',
+    basedOn: 'Miért 100-as a terület váltószáma?',
     levels: HATODIK,
     problem: `Pótold a hiányzó mérőszámokat!
 a) $6\\text{ dm}^2 = \\square\\text{ cm}^2$
@@ -68,14 +71,38 @@ c) $4\\text{ dm}^3 = \\square\\text{ cm}^3$`,
   },
   {
     type: 'example',
-    title: 'Átváltás ár, hektár, m² és dm³ között',
+    title: 'Kétlépcsős terület-átváltások (m² és cm² között)',
     difficulty: 1,
-    basedOn: 'Terület-mértékegységek az ártól a négyzetkilométerig',
+    basedOn: 'A terület mértékegységeinek létrája',
+    levels: HATODIK,
+    problem: `Váltsd át a következő területeket!
+a) $3\\text{ m}^2 = \\square\\text{ cm}^2$
+b) $80\\,000\\text{ cm}^2 = \\square\\text{ m}^2$
+c) $12\\text{ cm}^2 = \\square\\text{ mm}^2$`,
+    steps: [
+      {
+        text: `**a)** $\\text{m}^2 \\to \\text{dm}^2 \\to \\text{cm}^2$ két lépés ($100 \\cdot 100 = 10\\,000$): $3 \\cdot 10\\,000 = \\mathbf{30\\,000\\text{ cm}^2}$.`,
+      },
+      {
+        text: `**b)** Visszafelé osztunk $10\\,000$-rel: $80\\,000 : 10\\,000 = \\mathbf{8\\text{ m}^2}$.`,
+      },
+      {
+        text: `**c)** Egy lépés jobbra ($\\times 100$): $12 \\cdot 100 = \\mathbf{1200\\text{ mm}^2}$.`,
+      },
+    ],
+    answer: `a) $30\\,000\\text{ cm}^2$; b) $8\\text{ m}^2$; c) $1200\\text{ mm}^2$.`,
+  },
+  {
+    type: 'example',
+    title: 'Átváltás ár, hektár és négyzetkilométer között',
+    difficulty: 1,
+    basedOn: 'Nagy területegységek: ár, hektár és négyzetkilométer',
     levels: NYOLCADIK,
     problem: `Váltsd át a következő mennyiségeket!
 a) $3{,}5\\text{ ha} = \\square\\text{ m}^2$
 b) $420\\text{ m}^2 = \\square\\text{ a}$
 c) $0{,}06\\text{ km}^2 = \\square\\text{ ha}$`,
+    figure: <LandAreaScaleFigure maxWidth={480} />,
     steps: [
       {
         text: `**a)** $1\\text{ ha} = 10\\,000\\text{ m}^2$, tehát $3{,}5 \\cdot 10\\,000 = \\mathbf{35\\,000\\text{ m}^2}$.`,
@@ -89,6 +116,30 @@ c) $0{,}06\\text{ km}^2 = \\square\\text{ ha}$`,
     ],
     answer: `a) $35\\,000\\text{ m}^2$; b) $4{,}2\\text{ a}$; c) $6\\text{ ha}$.`,
   },
+  {
+    type: 'example',
+    title: 'Alapvető térfogat–űrtartalom átváltások tizedes törtekkel',
+    difficulty: 1,
+    basedOn: 'A nagy híd: térfogat és űrtartalom kapcsolata',
+    levels: NYOLCADIK,
+    problem: `Pótold a hiányzó számokat!
+a) $0{,}75\\text{ dm}^3 = \\square\\text{ ml}$
+b) $2{,}4\\text{ m}^3 = \\square\\text{ hl}$
+c) $650\\text{ cm}^3 = \\square\\text{ dl}$`,
+    figure: <VolumeCapacityMapFigure maxWidth={470} />,
+    steps: [
+      {
+        text: `**a)** $0{,}75\\text{ dm}^3 = 0{,}75\\text{ l} = 0{,}75 \\cdot 1000\\text{ ml} = \\mathbf{750\\text{ ml}}$.`,
+      },
+      {
+        text: `**b)** $1\\text{ m}^3 = 10\\text{ hl}$, tehát $2{,}4\\text{ m}^3 = 2{,}4 \\cdot 10 = \\mathbf{24\\text{ hl}}$.`,
+      },
+      {
+        text: `**c)** $1\\text{ dl} = 100\\text{ cm}^3$, így $650 : 100 = \\mathbf{6{,}5\\text{ dl}}$.`,
+      },
+    ],
+    answer: `a) $750\\text{ ml}$; b) $24\\text{ hl}$; c) $6{,}5\\text{ dl}$.`,
+  },
 
   // ── 2. Közepes feladatok (difficulty: 2) ──────────────────────────────────
   { type: 'section', title: 'Közepes feladatok' },
@@ -96,7 +147,7 @@ c) $0{,}06\\text{ km}^2 = \\square\\text{ ha}$`,
     type: 'example',
     title: 'Vegyes terület- és térfogat-alakok, valamint literes palackozás',
     difficulty: 2,
-    basedOn: 'A híd: térfogat és űrtartalom kapcsolata',
+    basedOn: 'A nagy híd: térfogat és űrtartalom kapcsolata',
     levels: HATODIK,
     problem: `a) Írd fel $\\text{cm}^2$-ben: $3\\text{ dm}^2\\; 7\\text{ cm}^2$!
 b) Egy akvárium térfogata $48\\text{ dm}^3$. Hány darab $2\\text{ literes}$ vizespalackkal tölthetjük fel színültig?
@@ -126,9 +177,55 @@ $2\\text{ literes}$ palackok száma: $48 : 2 = \\mathbf{24\\text{ palack}}$.`,
   },
   {
     type: 'example',
+    title: 'Vegyes térfogat-alakok bontása és összehasonlítása',
+    difficulty: 2,
+    basedOn: 'Tizedes törtek és vegyes alakok terület- és térfogat-átváltásban',
+    levels: HATODIK,
+    problem: `a) Írd fel $\\text{dm}^3$-ben: $4\\text{ m}^3\\; 35\\text{ dm}^3$!
+b) Tedd ki a megfelelő jelet ($<, =, >$):
+- $5\\text{ dm}^2\\; 8\\text{ cm}^2 \\;\\square\\; 580\\text{ cm}^2$
+- $2\\text{ dm}^3\\; 50\\text{ cm}^3 \\;\\square\\; 2050\\text{ ml}$`,
+    steps: [
+      {
+        text: `**a)** $1\\text{ m}^3 = 1000\\text{ dm}^3$, így $4\\text{ m}^3 = 4000\\text{ dm}^3$.
+Összesen: $4000 + 35 = \\mathbf{4035\\text{ dm}^3}$.`,
+      },
+      {
+        text: `**b)** Váltsunk közös egységre:
+- $5\\text{ dm}^2\\; 8\\text{ cm}^2 = 508\\text{ cm}^2 < 580\\text{ cm}^2$, tehát $\\mathbf{<}$.
+- $2\\text{ dm}^3\\; 50\\text{ cm}^3 = 2050\\text{ cm}^3 = 2050\\text{ ml}$, tehát $\\mathbf{=}$.`,
+      },
+    ],
+    answer: `a) $4035\\text{ dm}^3$; b) $<$; $=$.`,
+  },
+  {
+    type: 'example',
+    title: 'Hiányzó mérőszámok terület- és űrtartalom-egyenlőségekben',
+    difficulty: 2,
+    basedOn: 'Összehasonlítás és hiányzó mérőszámos egyenlőségek',
+    levels: HATODIK,
+    problem: `Pótold a hiányzó számokat!
+a) $4\\text{ m}^2 - 125\\text{ dm}^2 = \\square\\text{ dm}^2$
+b) $3\\text{ dm}^3 + \\square\\text{ cm}^3 = 5\\text{ liter}$
+c) $6\\text{ hl} = \\square\\text{ dm}^3$`,
+    steps: [
+      {
+        text: `**a)** $4\\text{ m}^2 = 400\\text{ dm}^2$, így $400 - 125 = \\mathbf{275\\text{ dm}^2}$.`,
+      },
+      {
+        text: `**b)** $5\\text{ liter} = 5\\text{ dm}^3$, tehát még $5 - 3 = 2\\text{ dm}^3 = \\mathbf{2000\\text{ cm}^3}$ hiányzik.`,
+      },
+      {
+        text: `**c)** $6\\text{ hl} = 600\\text{ liter} = \\mathbf{600\\text{ dm}^3}$.`,
+      },
+    ],
+    answer: `a) $275$; b) $2000$; c) $600$.`,
+  },
+  {
+    type: 'example',
     title: 'Tizedes törtes átváltás két lépésen keresztül',
     difficulty: 2,
-    basedOn: 'Tizedes törtes átváltás területnél és térfogatnál',
+    basedOn: 'Tizedes törtek és vegyes alakok terület- és térfogat-átváltásban',
     levels: NYOLCADIK,
     problem: `Pótold a hiányzó számokat!
 a) $0{,}45\\text{ m}^2 = \\square\\text{ cm}^2$
@@ -150,6 +247,32 @@ A különbség: $1800 - 450 = \\mathbf{1350\\text{ dm}^3}$.`,
     ],
     answer: `a) $4500\\text{ cm}^2$; b) $24\\text{ cm}^3$; c) $1350\\text{ dm}^3$.`,
   },
+  {
+    type: 'example',
+    title: 'Terület- és térfogatmennyiségek sorbarendezése',
+    difficulty: 2,
+    basedOn: 'Összehasonlítás és hiányzó mérőszámos egyenlőségek',
+    levels: NYOLCADIK,
+    problem: `a) Állítsd növekvő sorrendbe: $A = 0{,}08\\text{ ha}$, $B = 750\\text{ m}^2$, $C = 9{,}2\\text{ a}$!
+b) Állítsd csökkenő sorrendbe: $X = 1{,}4\\text{ dm}^3$, $Y = 15\\text{ dl}$, $Z = 1350\\text{ cm}^3$!`,
+    steps: [
+      {
+        text: `**a)** Váltsunk mindent $\\text{m}^2$-re:
+- $A = 0{,}08\\text{ ha} = 0{,}08 \\cdot 10\\,000 = 800\\text{ m}^2$
+- $B = 750\\text{ m}^2$
+- $C = 9{,}2\\text{ a} = 920\\text{ m}^2$
+Növekvő sorrend: $\\mathbf{B < A < C}$.`,
+      },
+      {
+        text: `**b)** Váltsunk mindent $\\text{cm}^3$-re ($= \\text{ml}$):
+- $X = 1{,}4\\text{ dm}^3 = 1400\\text{ cm}^3$
+- $Y = 15\\text{ dl} = 1500\\text{ ml} = 1500\\text{ cm}^3$
+- $Z = 1350\\text{ cm}^3$
+Csökkenő sorrend: $\\mathbf{Y > X > Z}$.`,
+      },
+    ],
+    answer: `a) $B < A < C$; b) $Y > X > Z$.`,
+  },
 
   // ── 3. Haladó feladatok (difficulty: 3) ───────────────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
@@ -157,7 +280,7 @@ A különbség: $1800 - 450 = \\mathbf{1350\\text{ dm}^3}$.`,
     type: 'example',
     title: 'Kockákból rakott test térfogata és űrtartalma',
     difficulty: 3,
-    basedOn: 'A térfogat mértékegységei és az 1000-es váltószám',
+    basedOn: 'Miért 1000-es a térfogat váltószáma?',
     levels: HATODIK,
     problem: `Egy üres $2\\text{ m}^3$-es esővízgyűjtő tartályba már beleöntöttünk $250\\text{ dm}^3$ vizet. A fennmaradó részt egy $10\\text{ literes}$ vödörrel szeretnénk feltölteni színültig.
 a) Hány liter víz fér összesen a $2\\text{ m}^3$-es tartályba?
@@ -190,9 +313,29 @@ A $10\\text{ literes}$ vödörrel szükséges öntések száma: $1750 : 10 = \\m
   },
   {
     type: 'example',
+    title: 'Járólapozás és akváriumtöltés átváltással',
+    difficulty: 3,
+    basedOn: 'A térfogat mértékegységeinek létrája',
+    levels: HATODIK,
+    problem: `a) Egy $12\\text{ m}^2$-es előszoba padlóját $4\\text{ dm}^2$ területű négyzet alakú járólapokkal burkolják. Hány darab járólapra van szükség (veszteség nélkül)?
+b) Egy $60\\text{ literes}$ akváriumból kimernek $15\\,000\\text{ cm}^3$ vizet. Hány $\\text{dm}^3$ víz marad benne?`,
+    steps: [
+      {
+        text: `**a)** Váltsuk át a padló területét $\\text{dm}^2$-be: $12\\text{ m}^2 = 1200\\text{ dm}^2$.
+A szükséges járólapok száma: $1200 : 4 = \\mathbf{300\\text{ darab}}$.`,
+      },
+      {
+        text: `**b)** $60\\text{ liter} = 60\\text{ dm}^3$, és $15\\,000\\text{ cm}^3 = 15\\,000 : 1000 = 15\\text{ dm}^3$.
+A megmaradó víz térfogata: $60 - 15 = \\mathbf{45\\text{ dm}^3}$.`,
+      },
+    ],
+    answer: `a) $300$ darab; b) $45\\text{ dm}^3$.`,
+  },
+  {
+    type: 'example',
     title: 'Gazdaság területe hektárban és locsolóvíz hektoliterben',
     difficulty: 3,
-    basedOn: 'Térfogat és űrtartalom vegyes feladatai',
+    basedOn: 'Nagy területegységek: ár, hektár és négyzetkilométer',
     levels: NYOLCADIK,
     problem: `Egy $2{,}4\\text{ ha}$-os gyümölcsöst három egyforma nagyságú parcellára osztanak, és mindegyik parcellából kihagynak egy $200\\text{ m}^2$-es utat.
 a) Hány ár a művelhető terület egy-egy parcellán?
@@ -213,8 +356,55 @@ Maradék: $180 - 45 - 35 = \\mathbf{100\\text{ hl}}$.`,
     ],
     answer: `a) $78\\text{ a}$; b) $100\\text{ hl}$.`,
   },
+  {
+    type: 'example',
+    title: 'Hosszúság, terület és térfogat váltószámai egy feladatsorban',
+    difficulty: 3,
+    basedOn: 'Tipikus csapdák: 10, 100 és 1000 keverése és ellenőrzés',
+    levels: NYOLCADIK,
+    problem: `Tedd igazzá a következő vegyes egyenlőségeket!
+a) $0{,}012\\text{ km}^2 - 45\\text{ a} = \\square\\text{ m}^2$
+b) $0{,}25\\text{ m}^3 + 75\\text{ dl} = \\square\\text{ dm}^3$
+c) $4500\\text{ mm}^2 + \\square\\text{ cm}^2 = 1{,}2\\text{ dm}^2$`,
+    figure: <DimensionExponentComparisonFigure maxWidth={470} />,
+    steps: [
+      {
+        text: `**a)** $1\\text{ km}^2 = 1\\,000\\,000\\text{ m}^2$, így $0{,}012\\text{ km}^2 = 12\\,000\\text{ m}^2$.
+$45\\text{ a} = 4500\\text{ m}^2$. Különbség: $12\\,000 - 4500 = \\mathbf{7500\\text{ m}^2}$.`,
+      },
+      {
+        text: `**b)** $0{,}25\\text{ m}^3 = 250\\text{ dm}^3$, és $75\\text{ dl} = 7{,}5\\text{ l} = 7{,}5\\text{ dm}^3$.
+Összesen: $250 + 7{,}5 = \\mathbf{257{,}5\\text{ dm}^3}$.`,
+      },
+      {
+        text: `**c)** Váltsunk $\\text{cm}^2$-re: $4500\\text{ mm}^2 = 45\\text{ cm}^2$, és $1{,}2\\text{ dm}^2 = 120\\text{ cm}^2$.
+A hiányzó terület: $120 - 45 = \\mathbf{75\\text{ cm}^2}$.`,
+      },
+    ],
+    answer: `a) $7500$; b) $257{,}5$; c) $75$.`,
+  },
+  {
+    type: 'example',
+    title: 'Folyadék adagolása köbcentiméterben és milliliterben',
+    difficulty: 3,
+    basedOn: 'A nagy híd: térfogat és űrtartalom kapcsolata',
+    levels: NYOLCADIK,
+    problem: `Egy laboratóriumban egy $0{,}015\\text{ m}^3$-es tartályból $250\\text{ cm}^3$-es lombikokba töltenek oldatot. Miután $48$ lombikot színültig megtöltöttek, hány liter oldat maradt a tartályban?`,
+    steps: [
+      {
+        text: `Váltsuk át a tartály térfogatát literbe ($= \\text{dm}^3$):
+$$0{,}015\\text{ m}^3 = 0{,}015 \\cdot 1000 = 15\\text{ dm}^3 = 15\\text{ liter}.$$`,
+      },
+      {
+        text: `Egy lombik térfogata $250\\text{ cm}^3 = 0{,}25\\text{ dm}^3 = 0{,}25\\text{ liter}$.
+A $48$ lombikba töltött mennyiség: $48 \\cdot 0{,}25 = 12\\text{ liter}$.
+A tartályban maradt: $15 - 12 = \\mathbf{3\\text{ liter}}$.`,
+      },
+    ],
+    answer: `$3\\text{ liter}$ oldat maradt a tartályban.`,
+  },
 
-  // ── Tipikus hibák ──────────────────────────────────────────────────────────
+  // ── Tipikus hibák (4 db) ──────────────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
@@ -223,6 +413,30 @@ Maradék: $180 - 45 - 35 = \\mathbf{100\\text{ hl}}$.`,
     wrong: `„$2\\text{ dm}^2\\; 5\\text{ cm}^2 = 25\\text{ cm}^2$, és $1\\text{ m}^3 = 100\\text{ dm}^3$.”`,
     why: `Területnél minden szomszédos lépés **két** helyiérték ($100$), térfogatnál pedig **három** helyiérték ($1000$)! Ha az $5\\text{ cm}^2$ egyjegyű, egy $0$-t kell írni elé a $\\text{dm}^2$ mögé.`,
     right: `$2\\text{ dm}^2\\; 5\\text{ cm}^2 = \\mathbf{205\\text{ cm}^2}$, és $1\\text{ m}^3 = \\mathbf{1000\\text{ dm}^3}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'A 1 m³-t 100 liternek gondolja',
+    levels: HATODIK,
+    wrong: `„$1\\text{ m}^3 = 100\\text{ liter}$.”`,
+    why: `Mivel $1\\text{ m} = 10\\text{ dm}$, ezért $1\\text{ m}^3 = 10 \\cdot 10 \\cdot 10 = 1000\\text{ dm}^3$. És mivel $1\\text{ dm}^3 = 1\\text{ liter}$, $1\\text{ m}^3$ pontosan **$1000\\text{ liter}$**!`,
+    right: `$1\\text{ m}^3 = 1000\\text{ dm}^3 = \\mathbf{1000\\text{ liter}}$ (ami $10\\text{ hl}$).`,
+  },
+  {
+    type: 'mistake',
+    title: 'A 1 ha-t 1000 m²-nek írja 10 000 m² helyett',
+    levels: NYOLCADIK,
+    wrong: `„$1\\text{ ha} = 1000\\text{ m}^2$, mert a hektár nagy egység.”`,
+    why: `A hektár egy $100\\text{ m} \\times 100\\text{ m}$-es négyzet területe, és $100 \\cdot 100 = 10\\,000$! A létrán is két $100$-as lépés van a $\\text{ha}$ és az $\\text{m}^2$ között ($\\text{ha} \\to \\text{a} \\to \\text{m}^2$).`,
+    right: `$1\\text{ ha} = 100\\text{ a} = \\mathbf{10\\,000\\text{ m}^2}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Összekeveri az 1 dl-t és az 1 cm³-t',
+    levels: NYOLCADIK,
+    wrong: `„$5\\text{ dl} = 5\\text{ cm}^3$.”`,
+    why: `$1\\text{ cm}^3$ az $1\\text{ milliliter}$ ($\\text{ml}$), nem $1\\text{ deciliter}$! Egy deciliterben $100\\text{ ml}$ van, tehát $100\\text{ cm}^3$.`,
+    right: `$5\\text{ dl} = 500\\text{ ml} = \\mathbf{500\\text{ cm}^3}$.`,
   },
   {
     type: 'tip',
@@ -235,7 +449,7 @@ Maradék: $180 - 45 - 35 = \\mathbf{100\\text{ hl}}$.`,
 *(Kivéve, amikor egy lépésben $1000$ a hosszúság-váltószám, mint $\\text{km} \\to \\text{m}$, ott a területnél $1000^2 = 1\\,000\\,000$, azaz $6$ helyiérték van!)*`,
   },
 
-  // ── Így jöhet a felvételin ────────────────────────────────────────────────
+  // ── Így jöhet a felvételin (MEGLÉVŐK VÁLTOZATLANUL) ───────────────────────
   { type: 'section', title: 'Így jöhet a felvételin' },
   {
     type: 'exam-task',

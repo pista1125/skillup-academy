@@ -3,6 +3,7 @@ import {
   ChessGridFigure,
   CompassDisplacementFigure,
   GridPathFigure,
+  GridShapeSymmetryFigure,
   ShortestPathsGridFigure,
 } from './figures';
 
@@ -16,27 +17,27 @@ export const negyzetaloExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NEGYEDIK,
-    body: `A 4. osztályos felvételin a négyzethálós feladatok **helymeghatározást** (sakktábla-jelöléssel, pl. $B3$), **útvonalak követését** és **irányváltásokat** kérnek. A biztos megoldáshoz mindig figyelj két dologra: először az **oszlopot**, aztán a **sort** olvasd le, és lépésszámláláskor a kiinduló mező még $0$ lépés!`,
+    body: `A 4. osztályos felvételin a négyzethálós feladatok **helymeghatározást** (sakktábla-jelöléssel, pl. $B3$), **útvonalak követését**, **visszafejtést** és **irányváltásokat** kérnek. A biztos megoldáshoz mindig figyelj két dologra: először az **oszlopot**, aztán a **sort** olvasd le, és lépésszámláláskor a kiinduló mező még $0$ lépés!`,
     typicalTasks: [
       'A B2 mezőről indulva lépj 3-at jobbra és 2-t fel. Melyik mezőre érkezel?',
-      'Adj meg olyan lépéssorozatot, amely kikerüli a beszínezett akadályokat, és visszatér a startra!',
+      'A D4 mezőre érkeztél 2 jobbra és 1 fel lépéssel. Honnan indultál?',
       'Dél felé nézel, majd balra fordulsz. Melyik égtáj felé haladsz tovább?',
     ],
   },
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin a sakktáblás és számozott négyzethálós helymeghatározás mellett megjelenik a **legrövidebb út** meghatározása és az **útvonalak hosszának összehasonlítása** akadályok mellett. Fontos, hogy lásd: két pont között több különböző út is lehet ugyanannyira rövid, ha közben nem lépsz vissza!`,
+    body: `A 6. osztályos felvételin a sakktáblás és számozott első síknegyedbeli helymeghatározás mellett megjelenik a **legrövidebb út** meghatározása, az **akadályok kikerülése**, valamint **alakzatok hiányzó csúcsának és tengelyes tükörképének** megkeresése a rácson.`,
     typicalTasks: [
-      'Hány lépés a legrövidebb út a (1; 2) mezőről a (6; 5) mezőre csak vízszintes és függőleges lépésekkel?',
-      'Két tanuló két különböző útvonalon halad az iskolától a könyvtárig. Melyik út rövidebb és hány lépéssel?',
+      'Hány lépés a legrövidebb út az (1; 2) mezőről a (6; 5) mezőre csak vízszintes és függőleges lépésekkel?',
       'Kerüld ki a lezárt mezőket úgy, hogy a lehető legkevesebbet lépj!',
+      'Tükrözd a téglalap csúcsait a 4-es függőleges rácsvonalra!',
     ],
   },
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin a négyzethálós feladatok gyakran a **kombinatorikus összeszámoláshoz** vagy az **elmozdulások összevonásához** kapcsolódnak: meg kell különböztetned az összes megtett lépést az eredő elmozdulástól, és Pascal-összeadással kell kiszámolnod a **legrövidebb utak számát** egy akadályokkal nehezített rácson.`,
+    body: `A 8. osztályos felvételin a négyzethálós feladatok gyakran a **kombinatorikus összeszámoláshoz** vagy az **elmozdulások összevonásához** kapcsolódnak: meg kell különböztetned az összes megtett lépést az eredő elmozdulástól, Pascal-összeadással kell kiszámolnod a **legrövidebb utak számát** akadályok mellett, és sakkfigurák lépésszabályait is alkalmaznod kell.`,
     typicalTasks: [
       'Egy robot 6-ot lép jobbra, 4-et fel, 2-t balra, majd 7-et le. Hány lépésre van a kezdőponttól?',
       'Hány különböző legrövidebb útvonal vezet S-ből C-be egy 4×3-as rácson egy lezárt csomópont kikerülésével?',
@@ -85,9 +86,45 @@ b) Hány lépést tett meg összesen?`,
   },
   {
     type: 'example',
+    title: 'Oszlop és sor felcserélése: B4 vagy D2?',
+    difficulty: 1,
+    basedOn: 'Oszlop és sor: a sorrend csapdája (B3 ≠ C2)',
+    levels: NEGYEDIK,
+    problem: `Egy $5 \\times 5$-ös játéktáblán ($A$–$E$ oszlop, $1$–$5$ sor) Lili a **$B4$** mezőre tette a piros korongját, Tomi pedig véletlenül felcserélte az oszlopot és a sort, és a **$D2$** mezőre tette a kék korongját.
+a) Melyik oszlopban és melyik sorban áll Lili korongja, és hol áll Tomié?
+b) Hány lépéssel (jobbra/balra és fel/le) juthat át Tomi korongja Liliéhez?`,
+    figure: (
+      <ChessGridFigure
+        colLabels={['A', 'B', 'C', 'D', 'E']}
+        rowLabels={['1', '2', '3', '4', '5']}
+        cells={[
+          { col: 1, row: 3, label: 'B4', tone: 'rose' },
+          { col: 3, row: 1, label: 'D2', tone: 'indigo' },
+        ]}
+        title="Lili (B4) és Tomi (D2) korongja a táblán"
+        maxWidth={380}
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Olvassuk le mindkettőt a *„először oszlop, utána sor”* szabály szerint:
+- **Lili ($B4$):** a **$B$ (2.) oszlopban** és a **$4$. sorban** áll.
+- **Tomi ($D2$):** a **$D$ (4.) oszlopban** és a **$2$. sorban** áll.`,
+      },
+      {
+        text: `**b)** $D2$-ből $B4$-be:
+- Vízszintesen: a $D$ oszlopból a $B$ oszlopba **$2$ lépés balra** ($D \\to C \\to B$).
+- Függőlegesen: a $2$. sorból a $4$. sorba **$2$ lépés fel** ($4 - 2 = 2$).
+Összesen $2 + 2 = \\mathbf{4\\text{ lépés}}$.`,
+      },
+    ],
+    answer: `a) Lili: B oszlop, 4. sor; Tomi: D oszlop, 2. sor; b) 2 lépés balra és 2 lépés fel (összesen 4 lépés).`,
+  },
+  {
+    type: 'example',
     title: 'Két útvonal hosszának összehasonlítása négyzethálón',
     difficulty: 1,
-    basedOn: 'A legrövidebb út és akadályok kikerülése',
+    basedOn: 'Rácstávolság (Manhattan-távolság) és legrövidebb utak',
     levels: FELSO,
     problem: `Peti és Anna az **$S$** pontból indulnak a **$C$** pontba a négyzetháló rácsvonalain.
 - **Peti útvonala:** $3$ jobbra, $2$ fel, $2$ jobbra, $1$ fel.
@@ -143,6 +180,43 @@ Mindketten pontosan $5$-tel jobbra és $3$-mal feljebb vannak az $S$-nél, tehá
     ],
     answer: `a) Igen, mindketten a $C$ pontba érkeztek; b) Peti útja **$2$ lépéssel rövidebb** ($8$ lépés a $10$ lépéssel szemben).`,
   },
+  {
+    type: 'example',
+    title: 'Rácspontok leolvasása és távolsága az első síknegyedben',
+    difficulty: 1,
+    basedOn: 'Rácspontok az első síknegyedben',
+    levels: HATODIK,
+    problem: `Egy számozott $6 \\times 5$-ös négyzethálón (oszlopok $1$-től $6$-ig, sorok $1$-től $5$-ig) megjelöltük az iskola $I(2; 1)$ és a könyvtár $K(6; 4)$ mezőjét.
+a) Melyik oszlopban és sorban található a két épület?
+b) Hány lépés a legrövidebb út az iskolából a könyvtárba, ha csak a rácsvonalak irányában (oldalszomszédos mezőkön) haladhatunk?`,
+    figure: (
+      <ChessGridFigure
+        colLabels={['1', '2', '3', '4', '5', '6']}
+        rowLabels={['1', '2', '3', '4', '5']}
+        checkerboard={false}
+        cells={[
+          { col: 1, row: 0, label: 'I', tone: 'indigo' },
+          { col: 5, row: 3, label: 'K', tone: 'emerald' },
+        ]}
+        title="Iskola I(2; 1) és könyvtár K(6; 4) számozott rácson"
+        maxWidth={400}
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Az első szám az oszlop, a második a sor:
+- **Iskola $I(2; 1)$:** $2$. oszlop, $1$. sor.
+- **Könyvtár $K(6; 4)$:** $6$. oszlop, $4$. sor.`,
+      },
+      {
+        text: `**b)** Számoljuk ki külön a vízszintes és függőleges különbséget:
+- Vízszintesen: $6 - 2 = 4$ lépés jobbra.
+- Függőlegesen: $4 - 1 = 3$ lépés fel.
+A legrövidebb rácstávolság: $4 + 3 = \\mathbf{7\\text{ lépés}}$.`,
+      },
+    ],
+    answer: `a) I: 2. oszlop, 1. sor; K: 6. oszlop, 4. sor; b) 7 lépés.`,
+  },
 
   // ── Közepes feladatok (difficulty: 2) ──────────────────────
   { type: 'section', title: 'Közepes feladatok' },
@@ -150,7 +224,7 @@ Mindketten pontosan $5$-tel jobbra és $3$-mal feljebb vannak az $S$-nél, tehá
     type: 'example',
     title: 'Irányváltásos séta és a visszaút megtervezése',
     difficulty: 2,
-    basedOn: 'Irányváltások, fordulások és visszafelé vezető út',
+    basedOn: 'Visszafejtés: honnan indultunk? (ellentétes lépések)',
     levels: NEGYEDIK,
     problem: `Egy kiskutya a kertben az **Észak (fel)** irányba nézve indul el a kaputól:
 1. Tesz **$3$ lépést előre** (Észak felé).
@@ -191,9 +265,50 @@ A fel és a le ellentétesek: $3 - 1 = 2$ lépés **fel (É)** maradt, emellett 
   },
   {
     type: 'example',
+    title: 'Honnan indult a kisvonat? (Visszafejtés célmezőből)',
+    difficulty: 2,
+    basedOn: 'Visszafejtés: honnan indultunk? (ellentétes lépések)',
+    levels: NEGYEDIK,
+    problem: `Egy játék kisvonat a $6 \\times 5$-ös négyzethálón ($A$–$F$ oszlop, $1$–$5$ sor) megtette a következő utat:
+**$2$ jobbra, $3$ fel, $1$ jobbra, $1$ le**, és így az **$E4$** állomásra érkezett meg.
+Melyik mezőről indult el a kisvonat?`,
+    figure: (
+      <GridPathFigure
+        cols={5}
+        rows={4}
+        colLabels={['A', 'B', 'C', 'D', 'E', 'F']}
+        rowLabels={['1', '2', '3', '4', '5']}
+        end={{ c: 4, r: 3, label: 'E4' }}
+        start={{ c: 1, r: 1, label: '?' }}
+        title="Visszafejtés az E4 célállomásból"
+        footer="Cseréld minden lépést ellentétesre, fordított sorrendben!"
+        maxWidth={410}
+      />
+    ),
+    steps: [
+      {
+        text: `Fordítsuk meg a lépések sorrendjét, és cseréljük minden irányt az **ellentétesére**:
+- *$1$ le* helyett **$1$ fel**
+- *$1$ jobbra* helyett **$1$ balra**
+- *$3$ fel* helyett **$3$ le**
+- *$2$ jobbra* helyett **$2$ balra**`,
+      },
+      {
+        text: `Induljunk az **$E4$** mezőről a visszafelé lépésekkel:
+- **Oszlop:** $E$-ből $1$ balra ($D$), majd $2$ balra $\\implies$ **$B$ oszlop**.
+- **Sor:** $4$-ből $1$ fel ($5$), majd $3$ le ($5 - 3 = 2$) $\\implies$ **$2$. sor**.`,
+      },
+      {
+        text: `**Ellenőrzés előrefelé $B2$-ből:** $2$ jobbra ($D2$), $3$ fel ($D5$), $1$ jobbra ($E5$), $1$ le ($E4$) ✓. Pontosan stimmel!`,
+      },
+    ],
+    answer: `A kisvonat a **$B2$** mezőről indult.`,
+  },
+  {
+    type: 'example',
     title: 'Akadályok kikerülése a lehető legrövidebb úton',
     difficulty: 2,
-    basedOn: 'A legrövidebb út és akadályok kikerülése',
+    basedOn: 'Rácstávolság (Manhattan-távolság) és legrövidebb utak',
     levels: HATODIK,
     problem: `Egy $5 \\times 4$-es négyzethálón az $A1$ mezőből kell eljutnunk az $E4$ mezőre (csak vízszintesen és függőlegesen léphetünk szomszédos mezőre). A **$B1$**, a **$C2$** és a **$D3$** mezők le vannak zárva (piros $\\times$-szel jelölve).
 a) Hány lépés lenne a legrövidebb út akadályok **nélkül**?
@@ -233,9 +348,56 @@ Akadályok nélkül a legrövidebb út: $4 + 3 = \\mathbf{7\\text{ lépés}}$.`,
   },
   {
     type: 'example',
+    title: 'Hiányzó téglalapcsúcs és tengelyes tükörkép a négyzethálón',
+    difficulty: 2,
+    basedOn: 'Alakzatok és szimmetria négyzethálón',
+    levels: FELSO,
+    problem: `Az első síknegyed négyzethálóján egy tengelypárhuzamos oldalú téglalap három csúcsa: $A(1; 1)$, $B(3; 1)$ és $D(1; 4)$.
+a) Add meg a hiányzó $C$ csúcs helyét!
+b) Tükrözzük a $C$ csúcsot a $4$-es függőleges rácsvonalra! Mi lesz a $C'$ tükörkép helye?`,
+    figure: (
+      <GridShapeSymmetryFigure
+        cols={7}
+        rows={5}
+        polygon={[
+          [1, 1],
+          [3, 1],
+          [3, 4],
+          [1, 4],
+        ]}
+        mirrorAxis={{ orientation: 'v', pos: 4, label: 'tükörtengely (4)' }}
+        points={[
+          { c: 1, r: 1, label: 'A(1; 1)', tone: 'indigo', dx: -4, dy: 16 },
+          { c: 3, r: 1, label: 'B(3; 1)', tone: 'indigo', dx: 6, dy: 15 },
+          { c: 1, r: 4, label: 'D(1; 4)', tone: 'indigo', dx: -4, dy: -8 },
+          { c: 3, r: 4, label: 'C?', isQuestion: true, dx: -16, dy: -9 },
+          { c: 5, r: 4, label: "C'?", isQuestion: true, dx: 6, dy: -9 },
+        ]}
+        title="Téglalap negyedik csúcsa és tükörképe"
+        maxWidth={420}
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** A téglalap oldalai párhuzamosak a rácsvonalakkal:
+- $C$ pontosan $B(3; 1)$ fölött áll, tehát az oszlopa **$3$**.
+- $C$ pontosan $D(1; 4)$ mellett áll ugyanabban a sorban, tehát a sora **$4$**.
+Így $\\mathbf{C(3; 4)}$.`,
+      },
+      {
+        text: `**b)** A tükörtengely a $4$-es függőleges rácsvonal:
+- $C(3; 4)$ pontosan $4 - 3 = 1$ egységre van **balra** a tükörtengelytől.
+- Ezért $C'$ pontosan $1$ egységre lesz **jobbra** tőle: $4 + 1 = 5$. oszlop, a sor változatlanul $4$.
+Tehát $\\mathbf{C'(5; 4)}$.`,
+      },
+    ],
+    answer: `a) C(3; 4); b) C'(5; 4).`,
+  },
+  {
+    type: 'example',
     title: 'Robot mozgása: megtett út kontra eredő elmozdulás',
     difficulty: 2,
-    basedOn: 'Elmozdulások összevonása és legrövidebb utak számlálása',
+    basedOn: 'Összetett iránykódok, elmozdulás és felvételi rácspályák',
     levels: NYOLCADIK,
     problem: `Egy programozott robot a négyzethálón az alábbi parancssort hajtja végre:
 1. $5$ jobbra, $2$ fel,
@@ -298,7 +460,7 @@ Induljunk az $F6$ mezőből:
     type: 'example',
     title: 'Kötelező visszalépést okozó útakadály',
     difficulty: 3,
-    basedOn: 'A legrövidebb út és akadályok kikerülése',
+    basedOn: 'Rácstávolság (Manhattan-távolság) és legrövidebb utak',
     levels: HATODIK,
     problem: `Egy $4 \\times 3$-as rácson (csomópontok $0$-tól $4$-ig vízszintesen és $0$-tól $3$-ig függőlegesen) az $S(1; 1)$ pontból a $C(4; 2)$ pontba szeretnénk eljutni. Sajnos a **$(2; 1)$** és az **$(1; 2)$** csomópontok is le vannak zárva!
 a) Hány lépés lenne a legrövidebb út akadályok **nélkül**?
@@ -340,9 +502,58 @@ $$`,
   },
   {
     type: 'example',
+    title: 'Tengelyesen szimmetrikus alakzat kiegészítése rácspontokkal',
+    difficulty: 3,
+    basedOn: 'Alakzatok és szimmetria négyzethálón',
+    levels: HATODIK,
+    problem: `Egy $6 \\times 6$-os négyzethálón a $P(1; 1)$, $Q(4; 1)$ és $R(2; 2)$ csúcsok egy háromszöget alkotnak. Tükrözzük ezt a háromszöget a **$3$-as vízszintes rácsvonalra**!
+a) Add meg a $P'$, $Q'$ és $R'$ tükörképek helyét!
+b) Hány rácsegység a $P$ és $P'$ pontok közötti függőleges távolság?`,
+    figure: (
+      <GridShapeSymmetryFigure
+        cols={6}
+        rows={6}
+        polygon={[
+          [1, 1],
+          [4, 1],
+          [2, 2],
+        ]}
+        mirrorPolygon={[
+          [1, 5],
+          [4, 5],
+          [2, 4],
+        ]}
+        mirrorAxis={{ orientation: 'h', pos: 3, label: 'tükörtengely (3)' }}
+        points={[
+          { c: 1, r: 1, label: 'P(1; 1)', tone: 'indigo', dx: -6, dy: 15 },
+          { c: 4, r: 1, label: 'Q(4; 1)', tone: 'indigo', dx: 6, dy: 15 },
+          { c: 2, r: 2, label: 'R(2; 2)', tone: 'indigo', dx: 7, dy: -5 },
+          { c: 1, r: 5, label: "P'", tone: 'emerald', dx: -16, dy: -6 },
+          { c: 4, r: 5, label: "Q'", tone: 'emerald', dx: 7, dy: -6 },
+          { c: 2, r: 4, label: "R'", tone: 'emerald', dx: 7, dy: 13 },
+        ]}
+        title="Háromszög tükrözése a 3-as vízszintes rácsvonalra"
+        maxWidth={410}
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Vízszintes tükörtengelynél minden pont **oszlopa változatlan marad**, csak a sor távolságát mérjük át a $3$-as vonal túloldalára:
+- $P(1; 1)$: $3 - 1 = 2$ egységre van alatta $\\implies 3 + 2 = 5$, tehát $\\mathbf{P'(1; 5)}$.
+- $Q(4; 1)$: $3 - 1 = 2$ egységre alatta $\\implies 3 + 2 = 5$, tehát $\\mathbf{Q'(4; 5)}$.
+- $R(2; 2)$: $3 - 2 = 1$ egységre alatta $\\implies 3 + 1 = 4$, tehát $\\mathbf{R'(2; 4)}$.`,
+      },
+      {
+        text: `**b)** $P(1; 1)$ és $P'(1; 5)$ azonos oszlopban állnak, távolságuk $5 - 1 = \\mathbf{4\\text{ rácsegység}}$ (ez pontosan kétszerese a tengelytől mért $2$ egységnek!).`,
+      },
+    ],
+    answer: `a) P'(1; 5), Q'(4; 5), R'(2; 4); b) 4 rácsegység.`,
+  },
+  {
+    type: 'example',
     title: 'Legrövidebb utak száma akadályokkal a 4×3-as rácson',
     difficulty: 3,
-    basedOn: 'Elmozdulások összevonása és legrövidebb utak számlálása',
+    basedOn: 'Összetett iránykódok, elmozdulás és felvételi rácspályák',
     levels: NYOLCADIK,
     problem: `Az ábrán látható $4 \\times 3$-as rácson az $S(0; 0)$ pontból a $C(4; 3)$ pontba szeretnénk eljutni úgy, hogy **mindig csak jobbra vagy felfelé** lépünk. Két csomópont — a $(1; 1)$ és a $(3; 2)$ — **építkezés miatt le van zárva** (tilos rálépni). Hány különböző **legrövidebb útvonal** vezet $S$-ből $C$-be?`,
     figure: (
@@ -379,6 +590,48 @@ $$`,
     ],
     answer: `Összesen **$7$ különböző** legrövidebb útvonal vezet $S$-ből $C$-be.`,
   },
+  {
+    type: 'example',
+    title: 'Huszárlépések és paritás-ellenőrzés sakktáblán',
+    difficulty: 3,
+    basedOn: 'Tipikus négyzethálós csapdák és ellenőrzés',
+    levels: NYOLCADIK,
+    problem: `Egy $5 \\times 5$-ös sakktáblán ($A$–$E$ oszlop, $1$–$5$ sor) egy huszár az **$A1$** (sötét) mezőről indul.
+a) Eljuthat-e a huszár pontosan **$2$ lépésben** a **$D4$** mezőre?
+b) Eljuthat-e a huszár pontosan **$3$ lépésben** az **$E5$** mezőre? Indokold a sakktábla színei alapján!`,
+    figure: (
+      <ChessGridFigure
+        colLabels={['A', 'B', 'C', 'D', 'E']}
+        rowLabels={['1', '2', '3', '4', '5']}
+        cells={[
+          { col: 0, row: 0, label: 'H', tone: 'indigo' },
+          { col: 3, row: 3, label: 'D4', tone: 'emerald' },
+          { col: 4, row: 4, label: 'E5', tone: 'rose' },
+        ]}
+        title="Huszár az A1 mezőről: D4 (2 lépés?) és E5 (3 lépés?)"
+        maxWidth={380}
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Keressünk $2$ huszárlépést ($2$ egyik irányba, $1$ merőlegesen) $A1$-ből $D4$-be:
+- 1. lépés: $A1 \\to B3$ ($+1$ oszlop, $+2$ sor).
+- 2. lépés: $B3 \\to D4$ ($+2$ oszlop, $+1$ sor).
+Tehát **igen**, $A1 \\to B3 \\to D4$ pontosan $2$ huszárlépés! *(Másik jó út: $A1 \\to C2 \\to D4$.)*`,
+      },
+      {
+        text: `**b)** Vizsgáljuk a mezők **színét**! Minden huszárlépés $(2; 1)$ elmozdulást jelent, így a koordináták összege páratlan számmal ($3$-mal vagy $1$-gyel) változik — vagyis **minden huszárlépés színt vált**:
+- $0$. lépés ($A1$): sötét mező ($1 + 1 = 2$, páros).
+- $1$. lépés után: világos.
+- $2$. lépés után: sötét.
+- $3$. lépés után: **világos** mezőn kell állnia!`,
+      },
+      {
+        text: `Viszont az **$E5$** mező ($5 + 5 = 10$, páros) ugyanolyan színű (**sötét**), mint az $A1$! Ezért páratlan számú ($3$) huszárlépéssel **lehetetlen** eljutni $A1$-ből $E5$-re.`,
+      },
+    ],
+    answer: `a) Igen (pl. A1 → B3 → D4); b) Nem, mert 3 huszárlépéssel csak az A1-gyel ellentétes színű mezőre lehet jutni, E5 viszont azonos színű.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
@@ -392,11 +645,27 @@ $$`,
   },
   {
     type: 'mistake',
+    title: 'Visszafejtésnél nem fordítja meg az irányokat',
+    levels: NEGYEDIK,
+    wrong: `„A $D4$ mezőre $2$ jobbra lépéssel érkeztem, tehát a $D4$-ből $2$-t jobbra lépve kapom a startot ($F4$).”`,
+    why: `Ha a célból keresed a kiindulópontot, az út **visszafelé** vezet: amit odaúton jobbra léptél, azt visszafelé **balra** kell megtenned!`,
+    right: `$D4$-ből **$2$-t balra** lépve kapjuk a kiinduló **$B4$** mezőt (ellenőrzés: $B4 + 2\\text{ jobbra} = D4$ ✓).`,
+  },
+  {
+    type: 'mistake',
     title: 'Átlós lépést is megengedettnek vesz a rácsvonalas feladatban',
     levels: FELSO,
     wrong: `„A $(0; 0)$-ból $(3; 3)$-ba átlósan csak $3$ lépés az út!”`,
     why: `Négyzethálón, ha a feladat rácsvonalon vagy oldaléllel szomszédos mezőkön való haladást ír elő, **nem szabad átlósan lépni**!`,
     right: `Csak jobbra/balra és fel/le lépve a legrövidebb út $3 + 3 = \\mathbf{6}$ lépés.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Összekeveri az összes megtett utat az eredő elmozdulással',
+    levels: NYOLCADIK,
+    wrong: `„A robot $5$-öt ment jobbra, majd $5$-öt balra, tehát $0$ lépést tett meg összesen.”`,
+    why: `A robot valóban visszajutott a startpontra (**eredő elmozdulás $= 0$**), de közben $5 + 5 = 10$ lépést **megtett**!`,
+    right: `Mindig figyeld a kérdést: az **összes megtett út** $5 + 5 = 10$ lépés, míg a **starttól mért távolság** $0$ lépés.`,
   },
   {
     type: 'tip',

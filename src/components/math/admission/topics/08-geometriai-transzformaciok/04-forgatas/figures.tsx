@@ -1838,3 +1838,414 @@ export function SuccessiveRotationFigure({
     </svg>
   );
 }
+
+// ───────────────────────────────────────────────────────────────────────────
+// 7. RotationDirectionCompareFigure – Pozitív (+90°) és negatív (−90°) irány összevetése
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface RotationDirectionCompareFigureProps {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function RotationDirectionCompareFigure({
+  title,
+  footer,
+  ariaLabel = 'Pozitív (+90°) és negatív (−90°) forgatási irány összehasonlítása',
+  maxWidth = 480,
+}: RotationDirectionCompareFigureProps) {
+  const uid = useId().replace(/:/g, '');
+  const posArrId = `dir-pos-${uid}`;
+  const negArrId = `dir-neg-${uid}`;
+
+  const W = 480;
+  const H = title || footer ? 256 : 226;
+  const cy = title ? 136 : 122;
+  const R = 74;
+
+  // Bal oldali ábra: +90° (CCW)
+  const ox1 = 115;
+  const p1x = ox1 + R;
+  const p1y = cy;
+  const pp1x = ox1;
+  const pp1y = cy - R;
+  const arc1 = buildRotationArcPath(ox1, cy, 1, 0, 40, 90);
+
+  // Jobb oldali ábra: -90° (CW)
+  const ox2 = 345;
+  const p2x = ox2 + R;
+  const p2y = cy;
+  const pp2x = ox2;
+  const pp2y = cy + R;
+  const arc2 = buildRotationArcPath(ox2, cy, 1, 0, 40, -90);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <defs>
+        <marker id={posArrId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill={EMERALD} />
+        </marker>
+        <marker id={negArrId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill={ROSE} />
+        </marker>
+      </defs>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      {title && (
+        <text x={W / 2} y={23} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* Elválasztó vonal */}
+      <line x1={W / 2} y1={title ? 40 : 20} x2={W / 2} y2={H - (footer ? 30 : 16)} stroke={GRID} strokeWidth={1.4} strokeDasharray="4 4" />
+
+      {/* BAL: Pozitív (+90°) */}
+      <line x1={ox1} y1={cy} x2={p1x} y2={p1y} stroke={INDIGO} strokeWidth={2.3} />
+      <line x1={ox1} y1={cy} x2={pp1x} y2={pp1y} stroke={EMERALD} strokeWidth={2.3} />
+      <EqualTick x1={ox1} y1={cy} x2={p1x} y2={p1y} count={1} color={INDIGO} />
+      <EqualTick x1={ox1} y1={cy} x2={pp1x} y2={pp1y} count={1} color={EMERALD} />
+      <RightAngleMark vx={ox1} vy={cy} ux={1} uy={0} wx={0} wy={-1} r={14} color={SLATE} />
+      <path d={arc1.d} fill="none" stroke={EMERALD} strokeWidth={2.1} markerEnd={`url(#${posArrId})`} data-arrow-kind="rotation" />
+      <text x={Number(arc1.midX.toFixed(1))} y={Number((arc1.midY + 3).toFixed(1))} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={EMERALD}>+90°</text>
+
+      <circle cx={ox1} cy={cy} r={4.2} fill={ROSE} />
+      <circle cx={p1x} cy={p1y} r={4} fill={INDIGO} />
+      <circle cx={pp1x} cy={pp1y} r={4} fill={EMERALD} />
+      <text x={ox1 - 12} y={cy + 14} fontSize="13" fontWeight="bold" textAnchor="middle" fill={ROSE}>O</text>
+      <text x={p1x + 12} y={p1y + 4} fontSize="13" fontWeight="bold" textAnchor="middle" fill={INDIGO}>P</text>
+      <text x={pp1x} y={pp1y - 10} fontSize="13" fontWeight="bold" textAnchor="middle" fill={EMERALD}>P&apos;</text>
+      <text x={ox1 + 14} y={cy + 46} fontSize="11.5" fontWeight="bold" textAnchor="middle" fill={EMERALD}>Pozitív (óra elleni)</text>
+
+      {/* JOBB: Negatív (−90°) */}
+      <line x1={ox2} y1={cy} x2={p2x} y2={p2y} stroke={INDIGO} strokeWidth={2.3} />
+      <line x1={ox2} y1={cy} x2={pp2x} y2={pp2y} stroke={ROSE} strokeWidth={2.3} />
+      <EqualTick x1={ox2} y1={cy} x2={p2x} y2={p2y} count={1} color={INDIGO} />
+      <EqualTick x1={ox2} y1={cy} x2={pp2x} y2={pp2y} count={1} color={ROSE} />
+      <RightAngleMark vx={ox2} vy={cy} ux={1} uy={0} wx={0} wy={1} r={14} color={SLATE} />
+      <path d={arc2.d} fill="none" stroke={ROSE} strokeWidth={2.1} markerEnd={`url(#${negArrId})`} data-arrow-kind="rotation" />
+      <text x={Number(arc2.midX.toFixed(1))} y={Number((arc2.midY + 4).toFixed(1))} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={ROSE}>−90°</text>
+
+      <circle cx={ox2} cy={cy} r={4.2} fill={ROSE} />
+      <circle cx={p2x} cy={p2y} r={4} fill={INDIGO} />
+      <circle cx={pp2x} cy={pp2y} r={4} fill={ROSE} />
+      <text x={ox2 - 12} y={cy - 10} fontSize="13" fontWeight="bold" textAnchor="middle" fill={ROSE}>O</text>
+      <text x={p2x + 12} y={p2y + 4} fontSize="13" fontWeight="bold" textAnchor="middle" fill={INDIGO}>P</text>
+      <text x={pp2x} y={pp2y + 16} fontSize="13" fontWeight="bold" textAnchor="middle" fill={ROSE}>P&apos;</text>
+      <text x={ox2 + 14} y={cy - 44} fontSize="11.5" fontWeight="bold" textAnchor="middle" fill={ROSE}>Negatív (óra szerinti)</text>
+
+      {footer && (
+        <text x={W / 2} y={H - 10} fontSize="11.5" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 8. Rotation270EquivFigure – +270° = −90° és 180° = középpontos tükrözés
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface Rotation270EquivFigureProps {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function Rotation270EquivFigure({
+  title,
+  footer,
+  ariaLabel = 'A +270°-os és a −90°-os forgatás ugyanarra a pontra viszi P-t, a 180°-os pedig középpontos tükrözés',
+  maxWidth = 460,
+}: Rotation270EquivFigureProps) {
+  const uid = useId().replace(/:/g, '');
+  const arr270Id = `rot270-${uid}`;
+  const arr90Id = `rotm90-${uid}`;
+
+  const W = 460;
+  const H = title || footer ? 276 : 246;
+  const ox = 230;
+  const oy = title ? 142 : 128;
+  const R = 88;
+
+  const px = ox + R;
+  const py = oy;
+  const p180x = ox - R;
+  const p180y = oy;
+  const p270x = ox;
+  const p270y = oy + R;
+
+  const arc270 = buildRotationArcPath(ox, oy, 1, 0, 52, 270);
+  const arcM90 = buildRotationArcPath(ox, oy, 1, 0, 32, -90);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <defs>
+        <marker id={arr270Id} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill={PURPLE} />
+        </marker>
+        <marker id={arr90Id} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill={AMBER} />
+        </marker>
+      </defs>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      {title && (
+        <text x={W / 2} y={23} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      <circle cx={ox} cy={oy} r={R} fill="none" stroke={GRID} strokeWidth={1.5} strokeDasharray="5 4" />
+
+      {/* OP, OP180, OP270 sugarak */}
+      <line x1={p180x} y1={p180y} x2={px} y2={py} stroke={INDIGO} strokeWidth={2.2} />
+      <line x1={ox} y1={oy} x2={p270x} y2={p270y} stroke={EMERALD} strokeWidth={2.4} />
+
+      <RightAngleMark vx={ox} vy={oy} ux={1} uy={0} wx={0} wy={1} r={14} color={SLATE} />
+
+      {/* +270° hosszú ív */}
+      <path d={arc270.d} fill="none" stroke={PURPLE} strokeWidth={2} markerEnd={`url(#${arr270Id})`} data-arrow-kind="rotation" />
+      <text x={ox - 54} y={oy - 44} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={PURPLE}>+270°</text>
+
+      {/* -90° rövid ív */}
+      <path d={arcM90.d} fill="none" stroke={AMBER} strokeWidth={2} markerEnd={`url(#${arr90Id})`} data-arrow-kind="rotation" />
+      <text x={ox + 44} y={oy + 38} fontSize="12" fontWeight="bold" textAnchor="middle" fill={AMBER}>−90°</text>
+
+      {/* Pontok */}
+      <circle cx={ox} cy={oy} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+      <text x={ox - 12} y={oy - 10} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={ROSE}>O</text>
+
+      <circle cx={px} cy={py} r={4.5} fill={INDIGO} />
+      <text x={px + 14} y={py + 4} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={INDIGO}>P</text>
+
+      <circle cx={p180x} cy={p180y} r={4.2} fill={SLATE} />
+      <text x={p180x - 22} y={p180y + 4} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>P₁₈₀</text>
+
+      <circle cx={p270x} cy={p270y} r={4.8} fill={EMERALD} />
+      <text x={p270x + 22} y={p270y + 14} fontSize="13" fontWeight="bold" textAnchor="middle" fill={EMERALD}>P&apos;</text>
+
+      {footer && (
+        <text x={W / 2} y={H - 10} fontSize="11.5" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 9. EquilateralRotation60Figure – 60°-os forgatás → szabályos OPP' háromszög!
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface EquilateralRotation60FigureProps {
+  sideLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function EquilateralRotation60Figure({
+  sideLabel = 'r',
+  title,
+  footer,
+  ariaLabel = '60°-os elforgatásnál az OPP\' háromszög szabályos háromszög',
+  maxWidth = 460,
+}: EquilateralRotation60FigureProps) {
+  const uid = useId().replace(/:/g, '');
+  const arrId = `eq60-${uid}`;
+
+  const W = 460;
+  const H = title || footer ? 268 : 238;
+  const ox = 175;
+  const oy = title ? 200 : 186;
+  const R = 136;
+
+  const [ux, uy] = rotateSvgVec(1, 0, 8);
+  const [wx, wy] = rotateSvgVec(ux, uy, 60);
+  const Px = ox + R * ux;
+  const Py = oy + R * uy;
+  const Ppx = ox + R * wx;
+  const Ppy = oy + R * wy;
+
+  const arc = buildRotationArcPath(ox, oy, ux, uy, 44, 60);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <defs>
+        <marker id={arrId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill={PURPLE} />
+        </marker>
+      </defs>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      {title && (
+        <text x={W / 2} y={23} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      <polygon points={`${ox},${oy} ${Px},${Py} ${Ppx},${Ppy}`} fill={FILL_SOFT_EMERALD} stroke="none" />
+      <line x1={ox} y1={oy} x2={Px} y2={Py} stroke={INDIGO} strokeWidth={2.4} />
+      <line x1={ox} y1={oy} x2={Ppx} y2={Ppy} stroke={EMERALD} strokeWidth={2.4} />
+      <line x1={Px} y1={Py} x2={Ppx} y2={Ppy} stroke={PURPLE} strokeWidth={2.4} />
+
+      <EqualTick x1={ox} y1={oy} x2={Px} y2={Py} count={1} color={INDIGO} />
+      <EqualTick x1={ox} y1={oy} x2={Ppx} y2={Ppy} count={1} color={EMERALD} />
+      <EqualTick x1={Px} y1={Py} x2={Ppx} y2={Ppy} count={1} color={PURPLE} />
+
+      {/* 60°-os forgatási ív */}
+      <path d={arc.d} fill="none" stroke={PURPLE} strokeWidth={2} markerEnd={`url(#${arrId})`} data-arrow-kind="rotation" />
+      <text x={Number(arc.midX.toFixed(1))} y={Number((arc.midY + 4).toFixed(1))} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={PURPLE}>
+        +60°
+      </text>
+
+      {/* Alapszögek 60° */}
+      <AngleArc vx={Px} vy={Py} ux={ox - Px} uy={oy - Py} wx={Ppx - Px} wy={Ppy - Py} r={22} labelR={38} color={ROSE} label="60°" />
+      <AngleArc vx={Ppx} vy={Ppy} ux={ox - Ppx} uy={oy - Ppy} wx={Px - Ppx} wy={Py - Ppy} r={22} labelR={38} color={ROSE} label="60°" />
+
+      {/* Oldalfeliratok */}
+      {sideLabel && (
+        <>
+          <text x={(ox + Px) / 2 + 4} y={(oy + Py) / 2 + 19} fontSize="12" fontWeight="bold" textAnchor="middle" fill={INDIGO}>{sideLabel}</text>
+          <text x={(ox + Ppx) / 2 - 16} y={(oy + Ppy) / 2 - 2} fontSize="12" fontWeight="bold" textAnchor="middle" fill={EMERALD}>{sideLabel}</text>
+          <text x={(Px + Ppx) / 2 + 18} y={(Py + Ppy) / 2 - 4} fontSize="12" fontWeight="bold" textAnchor="middle" fill={PURPLE}>{sideLabel}</text>
+        </>
+      )}
+
+      <circle cx={ox} cy={oy} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+      <text x={ox - 12} y={oy + 14} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={ROSE}>O</text>
+
+      <circle cx={Px} cy={Py} r={4.2} fill={INDIGO} />
+      <text x={Px + 14} y={Py + 4} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={INDIGO}>P</text>
+
+      <circle cx={Ppx} cy={Ppy} r={4.2} fill={EMERALD} />
+      <text x={Ppx} y={Ppy - 11} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={EMERALD}>P&apos;</text>
+
+      {footer && (
+        <text x={W / 2} y={H - 10} fontSize="11.5" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 10. TwoIntersectingAxesRotationFigure – Két metsző tengelyre tükrözés = 2α forgatás O körül
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface TwoIntersectingAxesRotationFigureProps {
+  axisAngleDeg?: number;
+  axisAngleLabel?: string;
+  rotAngleLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function TwoIntersectingAxesRotationFigure({
+  axisAngleDeg = 40,
+  axisAngleLabel = '40°',
+  rotAngleLabel = '+80°',
+  title,
+  footer,
+  ariaLabel = 'Két metsző tengelyre való egymás utáni tükrözés a metszéspont körüli kétszeres szögű forgatás',
+  maxWidth = 460,
+}: TwoIntersectingAxesRotationFigureProps) {
+  const uid = useId().replace(/:/g, '');
+  const arrId = `axes-rot-${uid}`;
+
+  const W = 460;
+  const H = title || footer ? 276 : 246;
+  const ox = 165;
+  const oy = title ? 196 : 182;
+  const axisLen = 175;
+  const R = 122;
+
+  // t1 tengely 15°-on, t2 tengely (15 + axisAngleDeg)°-on
+  const t1Deg = 15;
+  const t2Deg = t1Deg + axisAngleDeg;
+  const [t1x, t1y] = rotateSvgVec(1, 0, t1Deg);
+  const [t2x, t2y] = rotateSvgVec(1, 0, t2Deg);
+
+  // P pont 0°-on -> t1-re tükrözve 30°-on (P1) -> t2-re tükrözve (2*t2Deg - 30) = 2*axisAngleDeg = 80°-on (P')
+  const pDeg = 0;
+  const p1Deg = 2 * t1Deg - pDeg;
+  const p2Deg = 2 * t2Deg - p1Deg;
+
+  const [pxu, pyu] = rotateSvgVec(1, 0, pDeg);
+  const [p1xu, p1yu] = rotateSvgVec(1, 0, p1Deg);
+  const [p2xu, p2yu] = rotateSvgVec(1, 0, p2Deg);
+
+  const P = { x: ox + R * pxu, y: oy + R * pyu };
+  const P1 = { x: ox + R * p1xu, y: oy + R * p1yu };
+  const P2 = { x: ox + R * p2xu, y: oy + R * p2yu };
+
+  const rotArc = buildRotationArcPath(ox, oy, pxu, pyu, 62, p2Deg - pDeg);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <defs>
+        <marker id={arrId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill={PURPLE} />
+        </marker>
+      </defs>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+      {title && (
+        <text x={W / 2} y={23} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* Segédkör */}
+      <circle cx={ox} cy={oy} r={R} fill="none" stroke={GRID} strokeWidth={1.3} strokeDasharray="5 4" />
+
+      {/* t1 és t2 tengelyek (nyíl nélkül) */}
+      <line x1={ox - 34 * t1x} y1={oy - 34 * t1y} x2={ox + axisLen * t1x} y2={oy + axisLen * t1y} stroke={AMBER} strokeWidth={2} strokeDasharray="6 4" data-mirror-axis="true" />
+      <line x1={ox - 34 * t2x} y1={oy - 34 * t2y} x2={ox + axisLen * t2x} y2={oy + axisLen * t2y} stroke={AMBER} strokeWidth={2} strokeDasharray="6 4" data-mirror-axis="true" />
+      <text x={ox + (axisLen + 12) * t1x} y={oy + (axisLen + 12) * t1y + 4} fontSize="12.5" fontWeight="bold" fill={AMBER}>t₁</text>
+      <text x={ox + (axisLen + 12) * t2x} y={oy + (axisLen + 12) * t2y + 4} fontSize="12.5" fontWeight="bold" fill={AMBER}>t₂</text>
+
+      {/* Tengelyek közti α szög */}
+      <AngleArc vx={ox} vy={oy} ux={t1x} uy={t1y} wx={t2x} wy={t2y} r={34} labelR={48} color={AMBER} label={axisAngleLabel} />
+
+      {/* OP, OP1, OP' sugarak */}
+      <line x1={ox} y1={oy} x2={P.x} y2={P.y} stroke={INDIGO} strokeWidth={2.2} />
+      <line x1={ox} y1={oy} x2={P1.x} y2={P1.y} stroke={MUTED} strokeWidth={1.6} strokeDasharray="4 3" />
+      <line x1={ox} y1={oy} x2={P2.x} y2={P2.y} stroke={EMERALD} strokeWidth={2.2} />
+
+      {/* Tükrözési összekötők */}
+      <line x1={P.x} y1={P.y} x2={P1.x} y2={P1.y} stroke={MUTED} strokeWidth={1.2} strokeDasharray="3 3" />
+      <line x1={P1.x} y1={P1.y} x2={P2.x} y2={P2.y} stroke={MUTED} strokeWidth={1.2} strokeDasharray="3 3" />
+
+      {/* 2α forgatási irányív */}
+      <path d={rotArc.d} fill="none" stroke={PURPLE} strokeWidth={2} markerEnd={`url(#${arrId})`} data-arrow-kind="rotation" />
+      <text x={Number((rotArc.midX + 10).toFixed(1))} y={Number((rotArc.midY + 2).toFixed(1))} fontSize="12.5" fontWeight="bold" textAnchor="middle" fill={PURPLE}>
+        {rotAngleLabel}
+      </text>
+
+      {/* Pontok */}
+      <circle cx={ox} cy={oy} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+      <text x={ox - 12} y={oy + 15} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={ROSE}>O</text>
+
+      <circle cx={P.x} cy={P.y} r={4.2} fill={INDIGO} />
+      <text x={P.x + 14} y={P.y + 4} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={INDIGO}>P</text>
+
+      <circle cx={P1.x} cy={P1.y} r={3.8} fill={MUTED} />
+      <text x={P1.x + 14} y={P1.y - 4} fontSize="13" fontWeight="bold" textAnchor="middle" fill={MUTED}>P₁</text>
+
+      <circle cx={P2.x} cy={P2.y} r={4.2} fill={EMERALD} />
+      <text x={P2.x + 2} y={P2.y - 12} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={EMERALD}>P&apos;</text>
+
+      {footer && (
+        <text x={W / 2} y={H - 10} fontSize="11.5" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}

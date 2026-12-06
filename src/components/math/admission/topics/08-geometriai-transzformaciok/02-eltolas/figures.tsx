@@ -1251,3 +1251,469 @@ export function CandidateTranslationsFigure({
     </svg>
   );
 }
+
+/**
+ * 6. Négyszög (trapéz) eltolása: párhuzamos és egyenlő oldalú képek, párhuzamos eltolási nyilak.
+ */
+export function PolygonTranslationConstructionFigure({
+  title = 'Négyszög eltolása: minden megfelelő oldal párhuzamos és egyenlő',
+  footer = "AB || A'B', BC || B'C', CD || C'D', DA || D'A', és az elmozdulások egyenlő hosszúak és párhuzamosak.",
+  ariaLabel = 'Négyszög eltolása párhuzamos eltolási nyilakkal',
+  maxWidth = 460,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const markerPrefix = `ptc-${uid}`;
+
+  const W = 450;
+  const titleLines = title ? wrapSvgText(title, 56) : [];
+  const footerLines = footer ? wrapSvgText(footer, 68) : [];
+  const padT = titleLines.length > 0 ? 18 + titleLines.length * 16 : 16;
+  const padB = footerLines.length > 0 ? 16 + footerLines.length * 15 : 16;
+  const oy = padT;
+  const H = padT + 184 + padB;
+
+  const dx = 165;
+  const dy = -28;
+
+  const A: [number, number] = [56, oy + 148];
+  const B: [number, number] = [174, oy + 148];
+  const C: [number, number] = [148, oy + 76];
+  const D: [number, number] = [84, oy + 76];
+
+  const Ap: [number, number] = [A[0] + dx, A[1] + dy];
+  const Bp: [number, number] = [B[0] + dx, B[1] + dy];
+  const Cp: [number, number] = [C[0] + dx, C[1] + dy];
+  const Dp: [number, number] = [D[0] + dx, D[1] + dy];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <VectorMarkerDefs prefix={markerPrefix} tones={['rose']} />
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {titleLines.map((line, i) => (
+        <text key={`t-${i}`} x={18} y={20 + i * 16} fontSize={12.5} fontWeight={700} fill={SLATE}>
+          {line}
+        </text>
+      ))}
+
+      {/* Összekötő párhuzamos eltolási nyilak */}
+      {[
+        [A, Ap],
+        [B, Bp],
+        [C, Cp],
+        [D, Dp],
+      ].map(([p1, p2], idx) => (
+        <line
+          key={`arr-${idx}`}
+          x1={p1[0]}
+          y1={p1[1]}
+          x2={p2[0]}
+          y2={p2[1]}
+          stroke={ROSE}
+          strokeWidth={1.8}
+          strokeDasharray="5 3"
+          data-arrow-kind="vector"
+          markerEnd={`url(#${markerPrefix}-rose)`}
+        />
+      ))}
+
+      {/* Eredeti négyszög */}
+      <polygon
+        points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]} ${D[0]},${D[1]}`}
+        fill={TONE_FILL.indigo}
+        stroke={INDIGO}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+
+      {/* Kép négyszög */}
+      <polygon
+        points={`${Ap[0]},${Ap[1]} ${Bp[0]},${Bp[1]} ${Cp[0]},${Cp[1]} ${Dp[0]},${Dp[1]}`}
+        fill={TONE_FILL.emerald}
+        stroke={EMERALD}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+
+      {/* Csúcsok */}
+      {[
+        { pt: A, label: 'A', ox: -12, oy: 12, color: INDIGO },
+        { pt: B, label: 'B', ox: 12, oy: 14, color: INDIGO },
+        { pt: C, label: 'C', ox: 10, oy: -8, color: INDIGO },
+        { pt: D, label: 'D', ox: -12, oy: -8, color: INDIGO },
+        { pt: Ap, label: "A'", ox: -10, oy: 15, color: EMERALD },
+        { pt: Bp, label: "B'", ox: 12, oy: 14, color: EMERALD },
+        { pt: Cp, label: "C'", ox: 12, oy: -8, color: EMERALD },
+        { pt: Dp, label: "D'", ox: -10, oy: -8, color: EMERALD },
+      ].map((v, idx) => (
+        <g key={`vtx-${idx}`}>
+          <circle cx={v.pt[0]} cy={v.pt[1]} r={3.6} fill={v.color} stroke="#ffffff" strokeWidth={1} />
+          <text x={v.pt[0] + v.ox} y={v.pt[1] + v.oy} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+            {v.label}
+          </text>
+        </g>
+      ))}
+
+      {footerLines.map((line, i) => (
+        <text key={`f-${i}`} x={18} y={H - 8 - (footerLines.length - 1 - i) * 15} fontSize={11.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 7. Az eltolások sorrendjének felcserélhetősége (v1 + v2 = v2 + v1 paralelogramma-szabály).
+ */
+export function CommutativeTranslationFigure({
+  v1Label = 'v1',
+  v2Label = 'v2',
+  sumLabel = 'v1 + v2 = v2 + v1',
+  title = 'Az eltolások sorrendje felcserélhető',
+  footer = "Mindegy, hogy előbb v1-gyel majd v2-vel, vagy előbb v2-vel majd v1-gyel tolunk: ugyanabba az A'' pontba jutunk.",
+  ariaLabel = 'Eltolások sorrendjének felcserélhetősége paralelogrammával',
+  maxWidth = 450,
+}: {
+  v1Label?: string;
+  v2Label?: string;
+  sumLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const markerPrefix = `ctf2-${uid}`;
+
+  const W = 450;
+  const titleLines = title ? wrapSvgText(title, 56) : [];
+  const footerLines = footer ? wrapSvgText(footer, 68) : [];
+  const padT = titleLines.length > 0 ? 18 + titleLines.length * 16 : 16;
+  const padB = footerLines.length > 0 ? 16 + footerLines.length * 15 : 16;
+  const oy = padT;
+  const H = padT + 178 + padB;
+
+  const A: [number, number] = [68, oy + 140];
+  const B1: [number, number] = [232, oy + 140]; // +v1
+  const B2: [number, number] = [148, oy + 46]; // +v2
+  const App: [number, number] = [312, oy + 46]; // +v1+v2
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <VectorMarkerDefs prefix={markerPrefix} tones={['indigo', 'purple', 'emerald']} />
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {titleLines.map((line, i) => (
+        <text key={`t-${i}`} x={18} y={20 + i * 16} fontSize={12.5} fontWeight={700} fill={SLATE}>
+          {line}
+        </text>
+      ))}
+
+      {/* Halvány paralelogramma kitöltés */}
+      <polygon
+        points={`${A[0]},${A[1]} ${B1[0]},${B1[1]} ${App[0]},${App[1]} ${B2[0]},${B2[1]}`}
+        fill="rgba(79, 70, 229, 0.05)"
+        stroke="none"
+      />
+
+      {/* Alsó út: v1 majd v2 */}
+      <line x1={A[0]} y1={A[1]} x2={B1[0]} y2={B1[1]} stroke={INDIGO} strokeWidth={2.5} data-arrow-kind="vector" markerEnd={`url(#${markerPrefix}-indigo)`} />
+      <text x={(A[0] + B1[0]) / 2} y={A[1] + 18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        {v1Label}
+      </text>
+      <line x1={B1[0]} y1={B1[1]} x2={App[0]} y2={App[1]} stroke={PURPLE} strokeWidth={2.5} data-arrow-kind="vector" markerEnd={`url(#${markerPrefix}-purple)`} />
+      <text x={(B1[0] + App[0]) / 2 + 16} y={(B1[1] + App[1]) / 2 + 6} fontSize={12.5} fontWeight={700} fill={PURPLE}>
+        {v2Label}
+      </text>
+
+      {/* Felső út: v2 majd v1 (szaggatott) */}
+      <line x1={A[0]} y1={A[1]} x2={B2[0]} y2={B2[1]} stroke={PURPLE} strokeWidth={2.1} strokeDasharray="5 3" data-arrow-kind="vector" markerEnd={`url(#${markerPrefix}-purple)`} />
+      <text x={(A[0] + B2[0]) / 2 - 18} y={(A[1] + B2[1]) / 2} fontSize={12.5} fontWeight={700} fill={PURPLE}>
+        {v2Label}
+      </text>
+      <line x1={B2[0]} y1={B2[1]} x2={App[0]} y2={App[1]} stroke={INDIGO} strokeWidth={2.1} strokeDasharray="5 3" data-arrow-kind="vector" markerEnd={`url(#${markerPrefix}-indigo)`} />
+      <text x={(B2[0] + App[0]) / 2} y={B2[1] - 10} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        {v1Label}
+      </text>
+
+      {/* Eredő átló */}
+      <line x1={A[0]} y1={A[1]} x2={App[0]} y2={App[1]} stroke={EMERALD} strokeWidth={2.8} data-arrow-kind="vector" markerEnd={`url(#${markerPrefix}-emerald)`} />
+      <text x={(A[0] + App[0]) / 2 + 6} y={(A[1] + App[1]) / 2 + 16} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+        {sumLabel}
+      </text>
+
+      {/* Pontok */}
+      {[
+        { pt: A, label: 'A', ox: -14, oy: 6 },
+        { pt: B1, label: 'B1', ox: 14, oy: 12 },
+        { pt: B2, label: 'B2', ox: -14, oy: -6 },
+        { pt: App, label: "A''", ox: 16, oy: 4 },
+      ].map((v, idx) => (
+        <g key={`pt-${idx}`}>
+          <circle cx={v.pt[0]} cy={v.pt[1]} r={4} fill={SLATE} stroke="#ffffff" strokeWidth={1.1} />
+          <text x={v.pt[0] + v.ox} y={v.pt[1] + v.oy} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+            {v.label}
+          </text>
+        </g>
+      ))}
+
+      {footerLines.map((line, i) => (
+        <text key={`f-${i}`} x={18} y={H - 8 - (footerLines.length - 1 - i) * 15} fontSize={11.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 8. Eltolás és szögszámítás: az ABB'A' paralelogramma szögei (szemközti szögek egyenlők, szomszédosak összege 180°).
+ */
+export function TranslationParallelogramAnglesFigure({
+  alphaLabel = '65°',
+  betaLabel = '115°',
+  sideLabel = 'AB',
+  vectorLabel = 'v',
+  title = "Szögszámítás eltolással: az ABB'A' paralelogramma",
+  footer = "A párhuzamos oldalak miatt a szemközti szögek egyenlők (65°), a szomszédosak összege 180° (65° + 115° = 180°).",
+  ariaLabel = 'Szakasz eltolásával keletkező paralelogramma szögei',
+  maxWidth = 450,
+}: {
+  alphaLabel?: string;
+  betaLabel?: string;
+  sideLabel?: string;
+  vectorLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const markerPrefix = `tpa-${uid}`;
+
+  const W = 450;
+  const titleLines = title ? wrapSvgText(title, 56) : [];
+  const footerLines = footer ? wrapSvgText(footer, 68) : [];
+  const padT = titleLines.length > 0 ? 18 + titleLines.length * 16 : 16;
+  const padB = footerLines.length > 0 ? 16 + footerLines.length * 15 : 16;
+  const oy = padT;
+  const H = padT + 186 + padB;
+
+  const A: [number, number] = [76, oy + 146];
+  const B: [number, number] = [132, oy + 52];
+  const Ap: [number, number] = [278, oy + 146];
+  const Bp: [number, number] = [334, oy + 52];
+
+  const arcPath = (vx: number, vy: number, ux: number, uy: number, wx: number, wy: number, r: number) => {
+    const lu = Math.hypot(ux, uy) || 1;
+    const lw = Math.hypot(wx, wy) || 1;
+    const nux = ux / lu;
+    const nuy = uy / lu;
+    const nwx = wx / lw;
+    const nwy = wy / lw;
+    const p1x = vx + r * nux;
+    const p1y = vy + r * nuy;
+    const p2x = vx + r * nwx;
+    const p2y = vy + r * nwy;
+    const sweep = nux * nwy - nuy * nwx >= 0 ? 1 : 0;
+    return {
+      sector: `M ${vx} ${vy} L ${p1x.toFixed(1)} ${p1y.toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${p2x.toFixed(1)} ${p2y.toFixed(1)} Z`,
+      arc: `M ${p1x.toFixed(1)} ${p1y.toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`,
+    };
+  };
+
+  const arcA = arcPath(A[0], A[1], B[0] - A[0], B[1] - A[1], Ap[0] - A[0], Ap[1] - A[1], 28);
+  const arcAp = arcPath(Ap[0], Ap[1], A[0] - Ap[0], A[1] - Ap[1], Bp[0] - Ap[0], Bp[1] - Ap[1], 24);
+  const arcBp = arcPath(Bp[0], Bp[1], B[0] - Bp[0], B[1] - Bp[1], Ap[0] - Bp[0], Ap[1] - Bp[1], 28);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <VectorMarkerDefs prefix={markerPrefix} tones={['rose']} />
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {titleLines.map((line, i) => (
+        <text key={`t-${i}`} x={18} y={20 + i * 16} fontSize={12.5} fontWeight={700} fill={SLATE}>
+          {line}
+        </text>
+      ))}
+
+      <polygon
+        points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${Bp[0]},${Bp[1]} ${Ap[0]},${Ap[1]}`}
+        fill="rgba(79, 70, 229, 0.06)"
+        stroke="none"
+      />
+
+      {/* Szögívek */}
+      <path d={arcA.sector} fill="rgba(217, 119, 6, 0.16)" />
+      <path d={arcA.arc} fill="none" stroke={AMBER} strokeWidth={1.8} />
+      <text x={A[0] + 34} y={A[1] - 12} fontSize={12} fontWeight={700} fill={AMBER}>
+        {alphaLabel}
+      </text>
+
+      <path d={arcAp.sector} fill="rgba(124, 58, 237, 0.15)" />
+      <path d={arcAp.arc} fill="none" stroke={PURPLE} strokeWidth={1.8} />
+      <text x={Ap[0] - 42} y={Ap[1] - 12} fontSize={12} fontWeight={700} fill={PURPLE}>
+        {betaLabel}
+      </text>
+
+      <path d={arcBp.sector} fill="rgba(217, 119, 6, 0.16)" />
+      <path d={arcBp.arc} fill="none" stroke={AMBER} strokeWidth={1.8} />
+      <text x={Bp[0] - 54} y={Bp[1] + 24} fontSize={12} fontWeight={700} fill={AMBER}>
+        {alphaLabel}
+      </text>
+
+      {/* Oldalak */}
+      <line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={INDIGO} strokeWidth={3} strokeLinecap="round" />
+      <text x={(A[0] + B[0]) / 2 - 18} y={(A[1] + B[1]) / 2} fontSize={12} fontWeight={700} fill={INDIGO}>
+        {sideLabel}
+      </text>
+
+      <line x1={Ap[0]} y1={Ap[1]} x2={Bp[0]} y2={Bp[1]} stroke={EMERALD} strokeWidth={3} strokeLinecap="round" />
+
+      {/* Eltolásvektorok */}
+      <line x1={A[0]} y1={A[1]} x2={Ap[0]} y2={Ap[1]} stroke={ROSE} strokeWidth={2.3} data-arrow-kind="vector" markerEnd={`url(#${markerPrefix}-rose)`} />
+      <text x={(A[0] + Ap[0]) / 2} y={A[1] + 18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        {vectorLabel}
+      </text>
+
+      <line x1={B[0]} y1={B[1]} x2={Bp[0]} y2={Bp[1]} stroke={ROSE} strokeWidth={2.3} strokeDasharray="5 3" data-arrow-kind="vector" markerEnd={`url(#${markerPrefix}-rose)`} />
+      <text x={(B[0] + Bp[0]) / 2} y={B[1] - 10} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        {vectorLabel}
+      </text>
+
+      {/* Csúcsok */}
+      {[
+        { pt: A, label: 'A', ox: -14, oy: 12, color: INDIGO },
+        { pt: B, label: 'B', ox: -12, oy: -8, color: INDIGO },
+        { pt: Ap, label: "A'", ox: 12, oy: 12, color: EMERALD },
+        { pt: Bp, label: "B'", ox: 14, oy: -8, color: EMERALD },
+      ].map((v, idx) => (
+        <g key={`vtx-${idx}`}>
+          <circle cx={v.pt[0]} cy={v.pt[1]} r={4} fill={v.color} stroke="#ffffff" strokeWidth={1.1} />
+          <text x={v.pt[0] + v.ox} y={v.pt[1] + v.oy} textAnchor="middle" fontSize={13} fontWeight={700} fill={SLATE}>
+            {v.label}
+          </text>
+        </g>
+      ))}
+
+      {footerLines.map((line, i) => (
+        <text key={`f-${i}`} x={18} y={H - 8 - (footerLines.length - 1 - i) * 15} fontSize={11.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 9. Sávdísz (periodikus minta) eltolással: az alapmotívum ismétlése azonos lépésközzel.
+ */
+export function FriezePatternFigure({
+  periodLabel = '4 egység',
+  title = 'Sávdísz készítése ismételt eltolással',
+  footer = 'Az alapmotívumot minden lépésben ugyanakkora vízszintes eltolással (periódussal) ismételjük meg.',
+  ariaLabel = 'Periodikus sávdísz minta ismétlődő eltolással',
+  maxWidth = 460,
+}: {
+  periodLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const markerPrefix = `frz-${uid}`;
+
+  const W = 460;
+  const titleLines = title ? wrapSvgText(title, 58) : [];
+  const footerLines = footer ? wrapSvgText(footer, 70) : [];
+  const padT = titleLines.length > 0 ? 18 + titleLines.length * 16 : 16;
+  const padB = footerLines.length > 0 ? 16 + footerLines.length * 15 : 16;
+  const oy = padT;
+  const H = padT + 132 + padB;
+
+  const stripTop = oy + 40;
+  const stripBot = oy + 106;
+  const step = 96;
+  const x0 = 38;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <VectorMarkerDefs prefix={markerPrefix} tones={['rose']} />
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {titleLines.map((line, i) => (
+        <text key={`t-${i}`} x={18} y={20 + i * 16} fontSize={12.5} fontWeight={700} fill={SLATE}>
+          {line}
+        </text>
+      ))}
+
+      {/* Sáv határoló vonalai */}
+      <line x1={22} y1={stripTop} x2={W - 22} y2={stripTop} stroke={MUTED} strokeWidth={1.4} />
+      <line x1={22} y1={stripBot} x2={W - 22} y2={stripBot} stroke={MUTED} strokeWidth={1.4} />
+
+      {/* 4 ismétlődő motívum (aszimmetrikus zászló/nyílhegy, hogy az eltolás iránya egyértelmű legyen) */}
+      {[0, 1, 2, 3].map((k) => {
+        const bx = x0 + k * step;
+        const tone = k === 0 ? INDIGO : EMERALD;
+        const fill = k === 0 ? TONE_FILL.indigo : TONE_FILL.emerald;
+        const pts = [
+          [bx, stripBot - 8],
+          [bx, stripTop + 10],
+          [bx + 46, stripTop + 26],
+          [bx + 18, stripTop + 40],
+          [bx + 54, stripBot - 8],
+        ]
+          .map(([px, py]) => `${px},${py}`)
+          .join(' ');
+        return (
+          <g key={`m-${k}`}>
+            <polygon points={pts} fill={fill} stroke={tone} strokeWidth={2.2} strokeLinejoin="round" />
+            <circle cx={bx} cy={stripTop + 10} r={3.2} fill={tone} />
+          </g>
+        );
+      })}
+
+      {/* Periodikus eltolási nyilak felül */}
+      {[0, 1, 2].map((k) => {
+        const x1 = x0 + k * step;
+        const x2 = x0 + (k + 1) * step;
+        return (
+          <g key={`pa-${k}`}>
+            <line
+              x1={x1}
+              y1={stripTop - 14}
+              x2={x2 - 2}
+              y2={stripTop - 14}
+              stroke={ROSE}
+              strokeWidth={2}
+              data-arrow-kind="vector"
+              markerEnd={`url(#${markerPrefix}-rose)`}
+            />
+            {k === 0 && (
+              <text x={(x1 + x2) / 2} y={stripTop - 21} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={ROSE}>
+                {periodLabel}
+              </text>
+            )}
+          </g>
+        );
+      })}
+
+      <text x={x0 + 26} y={stripBot + 16} textAnchor="middle" fontSize={11} fontWeight={700} fill={INDIGO}>
+        Alapmotívum
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={`f-${i}`} x={18} y={H - 8 - (footerLines.length - 1 - i) * 15} fontSize={11.5} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}

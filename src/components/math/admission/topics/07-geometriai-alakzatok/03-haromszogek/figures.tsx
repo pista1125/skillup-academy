@@ -1053,3 +1053,232 @@ export function TriangleQuizDiagramFigure({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 8. Különleges derékszögű háromszögek (45°-45°-90° és 30°-60°-90°)
+// ─────────────────────────────────────────────────────────────
+
+export function RightTriangleSpecialFigure({ maxWidth = 520 }: { maxWidth?: number }) {
+  const W = 520;
+  const H = 205;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Két nevezetes derékszögű háromszög: a 45-45-90 fokos egyenlő szárú és a 30-60-90 fokos fél szabályos háromszög"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      {/* Bal panel: 45°-45°-90° */}
+      <g>
+        <text x={128} y={24} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={INDIGO}>
+          45°–45°–90°-os (fél négyzet)
+        </text>
+        {/* Szaggatott másik fél */}
+        <polygon
+          points="194,46 194,154 86,46"
+          fill="none"
+          stroke={BORDER}
+          strokeWidth={1.6}
+          strokeDasharray="5 4"
+        />
+        {/* Fő derékszögű egyenlő szárú háromszög */}
+        <polygon
+          points="86,154 194,154 86,46"
+          fill="rgba(79,70,229,0.10)"
+          stroke={INDIGO}
+          strokeWidth={2.3}
+          strokeLinejoin="round"
+        />
+        <RightAngleMark vx={86} vy={154} ux={1} uy={0} wx={0} wy={-1} r={16} color={INDIGO} />
+        <TickMarks x1={86} y1={154} x2={194} y2={154} count={1} color={INDIGO} />
+        <TickMarks x1={86} y1={154} x2={86} y2={46} count={1} color={INDIGO} />
+
+        <AngleArc vx={194} vy={154} ux={-108} uy={-108} wx={-108} wy={0} r={22} color={ROSE} fill="rgba(225,29,72,0.14)" />
+        <text x={160} y={145} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ROSE}>45°</text>
+
+        <AngleArc vx={86} vy={46} ux={0} uy={108} wx={108} wy={108} r={22} color={ROSE} fill="rgba(225,29,72,0.14)" />
+        <text x={102} y={84} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ROSE}>45°</text>
+
+        <text x={140} y={172} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>befogó (a)</text>
+        <text x={74} y={102} textAnchor="end" fontSize={11} fontWeight={700} fill={SLATE}>befogó (a)</text>
+        <text x={128} y={191} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+          Két egyenlő befogó, két 45°-os hegyesszög
+        </text>
+      </g>
+
+      <line x1={260} y1={20} x2={260} y2={190} stroke={BORDER} strokeWidth={1.2} />
+
+      {/* Jobb panel: 30°-60°-90° */}
+      <g>
+        <text x={390} y={24} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={EMERALD}>
+          30°–60°–90°-os (fél szabályos)
+        </text>
+        {/* Szaggatott tükörfél */}
+        <polygon
+          points="324,154 390,42 390,154"
+          fill="none"
+          stroke={BORDER}
+          strokeWidth={1.6}
+          strokeDasharray="5 4"
+        />
+        {/* Fő 30-60-90 háromszög: A(390,154), B(456,154), C(390,42) */}
+        <polygon
+          points="390,154 456,154 390,42"
+          fill="rgba(5,150,105,0.10)"
+          stroke={EMERALD}
+          strokeWidth={2.3}
+          strokeLinejoin="round"
+        />
+        <RightAngleMark vx={390} vy={154} ux={1} uy={0} wx={0} wy={-1} r={15} color={EMERALD} />
+
+        <AngleArc vx={456} vy={154} ux={-66} uy={-112} wx={-66} wy={0} r={22} color={PURPLE} fill="rgba(124,58,237,0.14)" />
+        <text x={428} y={145} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={PURPLE}>60°</text>
+
+        <AngleArc vx={390} vy={42} ux={0} uy={112} wx={66} wy={112} r={24} color={ROSE} fill="rgba(225,29,72,0.14)" />
+        <text x={404} y={82} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ROSE}>30°</text>
+
+        <text x={423} y={171} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ROSE}>a = c / 2</text>
+        <text x={436} y={96} textAnchor="start" fontSize={11.5} fontWeight={800} fill={EMERALD}>átfogó (c)</text>
+        <text x={390} y={191} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+          A 30°-kal szemközti befogó az átfogó fele!
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 9. Oldal–szög nagyságrendi összefüggés (8. osztály)
+// ─────────────────────────────────────────────────────────────
+
+export function TriangleSideAngleOrderFigure({ maxWidth = 440 }: { maxWidth?: number }) {
+  const W = 440;
+  const H = 210;
+  // A(64, 158) -> 35°, B(368, 158) -> 65°, C(278, 46) -> 80°
+  const Ax = 64;
+  const Ay = 158;
+  const Bx = 368;
+  const By = 158;
+  const Cx = 278;
+  const Cy = 46;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Oldal-szög összefüggés: nagyobb szöggel szemben nagyobb oldal fekszik"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      <polygon
+        points={`${Ax},${Ay} ${Bx},${By} ${Cx},${Cy}`}
+        fill="rgba(79,70,229,0.07)"
+        stroke={SLATE}
+        strokeWidth={2.3}
+        strokeLinejoin="round"
+      />
+
+      {/* A (35°) -> szemközti oldal a (BC) legrövidebb */}
+      <AngleArc vx={Ax} vy={Ay} ux={Bx - Ax} uy={By - Ay} wx={Cx - Ax} wy={Cy - Ay} r={28} color={EMERALD} fill="rgba(5,150,105,0.16)" />
+      <text x={115} y={149} fontSize={12} fontWeight={800} fill={EMERALD}>35°</text>
+      <line x1={Bx} y1={By} x2={Cx} y2={Cy} stroke={EMERALD} strokeWidth={3} />
+      <text x={338} y={98} fontSize={12} fontWeight={800} fill={EMERALD}>a (legrövidebb)</text>
+
+      {/* B (65°) -> szemközti oldal b (AC) középső */}
+      <AngleArc vx={Bx} vy={By} ux={Cx - Bx} uy={Cy - By} wx={Ax - Bx} wy={Ay - By} r={25} color={INDIGO} fill="rgba(79,70,229,0.16)" />
+      <text x={324} y={146} fontSize={12} fontWeight={800} fill={INDIGO}>65°</text>
+      <line x1={Ax} y1={Ay} x2={Cx} y2={Cy} stroke={INDIGO} strokeWidth={3} />
+      <text x={156} y={92} textAnchor="end" fontSize={12} fontWeight={800} fill={INDIGO}>b (középső)</text>
+
+      {/* C (80°) -> szemközti oldal c (AB) leghosszabb */}
+      <AngleArc vx={Cx} vy={Cy} ux={Bx - Cx} uy={By - Cy} wx={Ax - Cx} wy={Ay - Cy} r={24} color={ROSE} fill="rgba(225,29,72,0.16)" />
+      <text x={270} y={84} textAnchor="middle" fontSize={12} fontWeight={800} fill={ROSE}>80°</text>
+      <line x1={Ax} y1={Ay} x2={Bx} y2={By} stroke={ROSE} strokeWidth={3.2} />
+      <text x={216} y={176} textAnchor="middle" fontSize={12} fontWeight={800} fill={ROSE}>c (leghosszabb)</text>
+
+      {/* Csúcsok */}
+      <text x={50} y={164} fontSize={13} fontWeight={800} fill={SLATE}>A</text>
+      <text x={375} y={164} fontSize={13} fontWeight={800} fill={SLATE}>B</text>
+      <text x={278} y={35} textAnchor="middle" fontSize={13} fontWeight={800} fill={SLATE}>C</text>
+
+      <text x={W / 2} y={198} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={SLATE}>
+        35° &lt; 65° &lt; 80°   ⇔   a &lt; b &lt; c
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 10. Egész oldalhosszú háromszögek tartománya számegyenesen (8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function TriangleIntegerRangeFigure({ maxWidth = 460 }: { maxWidth?: number }) {
+  const W = 460;
+  const H = 135;
+  // Tartomány: 3..17 -> 14 osztásköz, x = 34 + (v - 3) * 28
+  const xOf = (v: number) => 34 + (v - 3) * 28;
+  const yLine = 68;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="A harmadik oldal lehetséges egész értékei a 6 cm és 10 cm oldalak mellett: 5-től 15-ig"
+      style={{ maxWidth }}
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" />
+
+      <text x={W / 2} y={24} textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+        Ha a = 6 cm és b = 10 cm, akkor 10 − 6 &lt; c &lt; 10 + 6, azaz 4 &lt; c &lt; 16
+      </text>
+
+      {/* Alapvonal (nyíl nélkül!) */}
+      <line x1={22} y1={yLine} x2={438} y2={yLine} stroke={MUTED} strokeWidth={1.8} />
+
+      {/* Megengedett nyílt intervallum kiemelése */}
+      <line x1={xOf(4)} y1={yLine} x2={xOf(16)} y2={yLine} stroke={EMERALD} strokeWidth={4} />
+
+      {/* Osztásjelek és számok */}
+      {Array.from({ length: 15 }, (_, i) => i + 3).map((v) => {
+        const x = xOf(v);
+        const isBoundary = v === 4 || v === 16;
+        const isValidInt = v >= 5 && v <= 15;
+        return (
+          <g key={v}>
+            <line x1={x} y1={yLine - 6} x2={x} y2={yLine + 6} stroke={MUTED} strokeWidth={1.2} />
+            {isBoundary && (
+              <circle cx={x} cy={yLine} r={5.2} fill="#ffffff" stroke={ROSE} strokeWidth={2.2} />
+            )}
+            {isValidInt && (
+              <circle cx={x} cy={yLine} r={4.2} fill={EMERALD} />
+            )}
+            <text
+              x={x}
+              y={yLine + 23}
+              textAnchor="middle"
+              fontSize={10.5}
+              fontWeight={isBoundary || isValidInt ? 800 : 500}
+              fill={isBoundary ? ROSE : isValidInt ? EMERALD : MUTED}
+            >
+              {v}
+            </text>
+          </g>
+        );
+      })}
+
+      <text x={xOf(4)} y={48} textAnchor="middle" fontSize={10} fontWeight={700} fill={ROSE}>
+        |a−b| = 4 (nem jó)
+      </text>
+      <text x={xOf(16)} y={48} textAnchor="middle" fontSize={10} fontWeight={700} fill={ROSE}>
+        a+b = 16 (nem jó)
+      </text>
+      <text x={W / 2} y={116} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        11 lehetséges egész érték: 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 cm
+      </text>
+    </svg>
+  );
+}

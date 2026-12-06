@@ -1507,3 +1507,463 @@ export function AxisAngleCalculationFigure({
     </svg>
   );
 }
+
+/**
+ * 7. Körüljárási irány megfordulása tengelyes tükrözéskor (8. osztály).
+ * Nyílhegyek nélkül, számozott csúcssorrenddel (1 -> 2 -> 3) és belső körívvel mutatja a körüljárást.
+ */
+export function OrientationReversalFigure({
+  title = 'A tengelyes tükrözés megfordítja a körüljárási irányt',
+  footer = "Az ABC csúcsok sorrendje óramutatóval ellentétes, az A'B'C' tükörképen pedig óramutatóval megegyező.",
+  ariaLabel = 'Háromszög körüljárási irányának megfordulása tengelyes tükrözéskor',
+  maxWidth = 450,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 450;
+  const H = 248;
+  const axisX = 225;
+
+  const A = { x: 76, y: 174 };
+  const B = { x: 174, y: 174 };
+  const C = { x: 112, y: 74 };
+  const Ap = { x: 2 * axisX - A.x, y: A.y };
+  const Bp = { x: 2 * axisX - B.x, y: B.y };
+  const Cp = { x: 2 * axisX - C.x, y: C.y };
+
+  const c1x = (A.x + B.x + C.x) / 3;
+  const c1y = (A.y + B.y + C.y) / 3 + 6;
+  const c2x = (Ap.x + Bp.x + Cp.x) / 3;
+  const c2y = (Ap.y + Bp.y + Cp.y) / 3 + 6;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Tükörtengely */}
+      <line
+        data-mirror-axis="true"
+        x1={axisX}
+        y1={38}
+        x2={axisX}
+        y2={208}
+        stroke={ROSE}
+        strokeWidth={2.4}
+        strokeDasharray="7 4"
+      />
+      <text x={axisX + 10} y={50} fontSize={13.5} fontWeight={700} fontStyle="italic" fill={ROSE}>
+        t
+      </text>
+
+      {/* Összekötő merőleges segédszakasz */}
+      <line x1={C.x} y1={C.y} x2={Cp.x} y2={Cp.y} stroke={MUTED} strokeWidth={1.4} strokeDasharray="4 4" />
+      <RightAngleMark vx={axisX} vy={C.y} ux={-1} uy={0} wx={0} wy={1} r={11} color={EMERALD} />
+
+      {/* Eredeti háromszög */}
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.13)"
+        stroke={INDIGO}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+      {/* Tükörkép háromszög */}
+      <polygon
+        points={`${Ap.x},${Ap.y} ${Bp.x},${Bp.y} ${Cp.x},${Cp.y}`}
+        fill="rgba(124, 58, 237, 0.13)"
+        stroke={PURPLE}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+
+      {/* Belső körüljárási körívek (nyílhegy nélkül, kezdő- és végpont jelöléssel) */}
+      <circle cx={c1x} cy={c1y} r={17} fill="none" stroke={INDIGO} strokeWidth={1.6} strokeDasharray="4 3" />
+      <text x={c1x} y={c1y + 4} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={INDIGO}>
+        CCW
+      </text>
+      <text x={c1x} y={204} textAnchor="middle" fontSize={11} fontWeight={700} fill={INDIGO}>
+        A → B → C (ellentétes)
+      </text>
+
+      <circle cx={c2x} cy={c2y} r={17} fill="none" stroke={PURPLE} strokeWidth={1.6} strokeDasharray="4 3" />
+      <text x={c2x} y={c2y + 4} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={PURPLE}>
+        CW
+      </text>
+      <text x={c2x} y={204} textAnchor="middle" fontSize={11} fontWeight={700} fill={PURPLE}>
+        A&apos; → B&apos; → C&apos; (megegyező)
+      </text>
+
+      {/* Csúcsok */}
+      {[
+        { pt: A, label: 'A (1)', dx: -16, dy: 14, color: INDIGO },
+        { pt: B, label: 'B (2)', dx: 12, dy: 14, color: INDIGO },
+        { pt: C, label: 'C (3)', dx: -12, dy: -10, color: INDIGO },
+        { pt: Ap, label: "A' (1)", dx: 16, dy: 14, color: PURPLE },
+        { pt: Bp, label: "B' (2)", dx: -12, dy: 14, color: PURPLE },
+        { pt: Cp, label: "C' (3)", dx: 14, dy: -10, color: PURPLE },
+      ].map((v, idx) => (
+        <g key={`ov-${idx}`}>
+          <circle cx={v.pt.x} cy={v.pt.y} r={4} fill={v.color} stroke="#ffffff" strokeWidth={1} />
+          <text x={v.pt.x + v.dx} y={v.pt.y + v.dy} textAnchor="middle" fontSize={12} fontWeight={700} fill={v.color}>
+            {v.label}
+          </text>
+        </g>
+      ))}
+
+      <text x={18} y={234} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. A tükörtengely megtalálása két tükörképpontból: a PP' szakasz felezőmerőlegesének szerkesztése.
+ */
+export function AxisFinderPerpBisectorFigure({
+  title = "Tükörtengely szerkesztése: a PP' szakasz felezőmerőlegese",
+  footer = "A P és P' pontból azonos körzőnyílással húzott ívek M1 és M2 metszéspontja kijelöli a t tengelyt.",
+  ariaLabel = 'Tükörtengely megtalálása szakaszfelező merőleges szerkesztésével',
+  maxWidth = 440,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 236;
+  const cx = 220;
+  const cy = 122;
+  const px = 124;
+  const ppx = 316;
+  const r = 114;
+  // M1, M2 metszéspontok y-koordinátái: sqrt(114^2 - 96^2) = sqrt(12996 - 9216) = sqrt(3780) ≈ 61.5
+  const dy = Math.sqrt(r * r - (cx - px) * (cx - px));
+  const m1y = cy - dy;
+  const m2y = cy + dy;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Körzőívek P-ből és P'-ből */}
+      <path
+        d={`M ${(cx - 18).toFixed(1)} ${(m1y - 12).toFixed(1)} A ${r} ${r} 0 0 1 ${(cx - 18).toFixed(1)} ${(m2y + 12).toFixed(1)}`}
+        fill="none"
+        stroke={AMBER}
+        strokeWidth={1.6}
+        strokeDasharray="4 3"
+      />
+      <path
+        d={`M ${(cx + 18).toFixed(1)} ${(m1y - 12).toFixed(1)} A ${r} ${r} 0 0 0 ${(cx + 18).toFixed(1)} ${(m2y + 12).toFixed(1)}`}
+        fill="none"
+        stroke={AMBER}
+        strokeWidth={1.6}
+        strokeDasharray="4 3"
+      />
+
+      {/* PP' szakasz */}
+      <line x1={px} y1={cy} x2={ppx} y2={cy} stroke={INDIGO} strokeWidth={2.2} />
+
+      {/* Egyenlő távolság jelölése (felező rovátkák) */}
+      <line x1={(px + cx) / 2} y1={cy - 6} x2={(px + cx) / 2} y2={cy + 6} stroke={EMERALD} strokeWidth={2} />
+      <line x1={(cx + ppx) / 2} y1={cy - 6} x2={(cx + ppx) / 2} y2={cy + 6} stroke={EMERALD} strokeWidth={2} />
+
+      {/* t tükörtengely (felezőmerőleges) */}
+      <line data-mirror-axis="true" x1={cx} y1={38} x2={cx} y2={204} stroke={ROSE} strokeWidth={2.4} strokeDasharray="7 4" />
+      <text x={cx + 10} y={48} fontSize={13.5} fontWeight={700} fontStyle="italic" fill={ROSE}>
+        t
+      </text>
+
+      <RightAngleMark vx={cx} vy={cy} ux={1} uy={0} wx={0} wy={-1} r={13} color={EMERALD} />
+
+      {/* Pontok */}
+      <circle cx={px} cy={cy} r={4.5} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+      <text x={px - 14} y={cy + 5} textAnchor="end" fontSize={13.5} fontWeight={700} fill={INDIGO}>
+        P
+      </text>
+
+      <circle cx={ppx} cy={cy} r={4.5} fill={PURPLE} stroke="#ffffff" strokeWidth={1} />
+      <text x={ppx + 14} y={cy + 5} fontSize={13.5} fontWeight={700} fill={PURPLE}>
+        P&apos;
+      </text>
+
+      <circle cx={cx} cy={cy} r={3.6} fill={EMERALD} />
+      <text x={cx + 12} y={cy + 16} fontSize={12} fontWeight={700} fill={EMERALD}>
+        T
+      </text>
+
+      <circle cx={cx} cy={m1y} r={3.6} fill={AMBER} />
+      <text x={cx + 12} y={m1y + 4} fontSize={12} fontWeight={700} fill={AMBER}>
+        M1
+      </text>
+
+      <circle cx={cx} cy={m2y} r={3.6} fill={AMBER} />
+      <text x={cx + 12} y={m2y + 4} fontSize={12} fontWeight={700} fill={AMBER}>
+        M2
+      </text>
+
+      <text x={18} y={224} fontSize={11} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 9. Két egymás utáni tengelyes tükrözés (párhuzamos tengelyek -> eltolás 2d; metsző tengelyek -> forgatás 2φ).
+ */
+export function DoubleReflectionFigure({
+  mode = 'parallel',
+  title,
+  footer,
+  ariaLabel = 'Két egymás utáni tengelyes tükrözés eredménye',
+  maxWidth = 450,
+}: {
+  mode?: 'parallel' | 'intersecting';
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 450;
+  const H = 240;
+
+  if (mode === 'intersecting') {
+    const ox = 215;
+    const oy = 188;
+    // t1 vízszintes balra-jobbra, t2 35°-kal felfelé
+    const phi = (35 * Math.PI) / 180;
+    const L = 165;
+    const t2x = ox + L * Math.cos(-phi);
+    const t2y = oy + L * Math.sin(-phi);
+
+    // P pont 15°-kal t1 alatt
+    const rP = 115;
+    const angP = (15 * Math.PI) / 180;
+    const P = { x: ox + rP * Math.cos(angP), y: oy + rP * Math.sin(angP) };
+    // P1: t1-re tükrözve -> -15°
+    const angP1 = -angP;
+    const P1 = { x: ox + rP * Math.cos(angP1), y: oy + rP * Math.sin(angP1) };
+    // P2: t2-re tükrözve (-35° tengelyre) -> -2*35° - (-15°) = -55°
+    const angP2 = -2 * phi - angP1;
+    const P2 = { x: ox + rP * Math.cos(angP2), y: oy + rP * Math.sin(angP2) };
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+        <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+          {title ?? 'Két metsző tengelyre tükrözés = forgatás 2φ szöggel'}
+        </text>
+
+        {/* t1 tengely */}
+        <line data-mirror-axis="true" x1={ox - 50} y1={oy} x2={ox + L} y2={oy} stroke={ROSE} strokeWidth={2.2} strokeDasharray="7 4" />
+        <text x={ox + L + 8} y={oy + 4} fontSize={13} fontWeight={700} fontStyle="italic" fill={ROSE}>
+          t1
+        </text>
+
+        {/* t2 tengely */}
+        <line data-mirror-axis="true" x1={ox - 30 * Math.cos(phi)} y1={oy + 30 * Math.sin(phi)} x2={t2x} y2={t2y} stroke={PURPLE} strokeWidth={2.2} strokeDasharray="7 4" />
+        <text x={t2x + 8} y={t2y + 2} fontSize={13} fontWeight={700} fontStyle="italic" fill={PURPLE}>
+          t2
+        </text>
+
+        {/* Sugarak O-ból */}
+        <line x1={ox} y1={oy} x2={P.x} y2={P.y} stroke={INDIGO} strokeWidth={1.6} strokeDasharray="4 3" />
+        <line x1={ox} y1={oy} x2={P1.x} y2={P1.y} stroke={AMBER} strokeWidth={1.4} strokeDasharray="4 3" />
+        <line x1={ox} y1={oy} x2={P2.x} y2={P2.y} stroke={EMERALD} strokeWidth={1.8} strokeDasharray="4 3" />
+
+        {/* Szögívek */}
+        <AngleArc vx={ox} vy={oy} ux={1} uy={0} wx={Math.cos(-phi)} wy={Math.sin(-phi)} r={48} color={ROSE} fill="rgba(225, 29, 72, 0.10)" />
+        <text x={ox + 56} y={oy - 12} fontSize={12} fontWeight={700} fill={ROSE}>
+          φ
+        </text>
+
+        <AngleArc vx={ox} vy={oy} ux={Math.cos(angP)} uy={Math.sin(angP)} wx={Math.cos(angP2)} wy={Math.sin(angP2)} r={74} color={EMERALD} fill="rgba(5, 150, 105, 0.08)" />
+        <text x={ox + 82} y={oy - 32} fontSize={12} fontWeight={700} fill={EMERALD}>
+          2φ
+        </text>
+
+        {/* Pontok */}
+        <circle cx={ox} cy={oy} r={4} fill={SLATE} />
+        <text x={ox - 12} y={oy + 16} fontSize={12.5} fontWeight={700} fill={SLATE}>
+          O
+        </text>
+
+        <circle cx={P.x} cy={P.y} r={4.5} fill={INDIGO} stroke="#ffffff" strokeWidth={1} />
+        <text x={P.x + 10} y={P.y + 6} fontSize={12.5} fontWeight={700} fill={INDIGO}>
+          P
+        </text>
+
+        <circle cx={P1.x} cy={P1.y} r={4.2} fill={AMBER} stroke="#ffffff" strokeWidth={1} />
+        <text x={P1.x + 10} y={P1.y - 4} fontSize={12.5} fontWeight={700} fill={AMBER}>
+          P1
+        </text>
+
+        <circle cx={P2.x} cy={P2.y} r={4.5} fill={EMERALD} stroke="#ffffff" strokeWidth={1} />
+        <text x={P2.x + 10} y={P2.y - 6} fontSize={12.5} fontWeight={700} fill={EMERALD}>
+          P2
+        </text>
+
+        <text x={18} y={228} fontSize={11} fill={MUTED}>
+          {footer ?? 'A t1 és t2 tengelyek φ szöget zárnak be; P → P1 → P2 összesen 2φ szögű elforgatás O körül.'}
+        </text>
+      </svg>
+    );
+  }
+
+  // 'parallel' mode
+  const t1x = 165;
+  const t2x = 275; // d = 110
+  const F = [
+    { x: 64, y: 158 },
+    { x: 118, y: 158 },
+    { x: 84, y: 82 },
+  ];
+  const F1 = F.map((p) => ({ x: 2 * t1x - p.x, y: p.y }));
+  const F2 = F1.map((p) => ({ x: 2 * t2x - p.x, y: p.y }));
+  const poly = (pts: { x: number; y: number }[]) => pts.map((p) => `${p.x},${p.y}`).join(' ');
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title ?? 'Két párhuzamos tengelyre tükrözés = eltolás 2d távolsággal'}
+      </text>
+
+      {/* t1 és t2 párhuzamos tengelyek */}
+      <line data-mirror-axis="true" x1={t1x} y1={42} x2={t1x} y2={194} stroke={ROSE} strokeWidth={2.2} strokeDasharray="7 4" />
+      <text x={t1x + 8} y={54} fontSize={13} fontWeight={700} fontStyle="italic" fill={ROSE}>
+        t1
+      </text>
+
+      <line data-mirror-axis="true" x1={t2x} y1={42} x2={t2x} y2={194} stroke={PURPLE} strokeWidth={2.2} strokeDasharray="7 4" />
+      <text x={t2x + 8} y={54} fontSize={13} fontWeight={700} fontStyle="italic" fill={PURPLE}>
+        t2
+      </text>
+
+      {/* d távolság jelölése */}
+      <line x1={t1x} y1={182} x2={t2x} y2={182} stroke={SLATE} strokeWidth={1.6} />
+      <RightAngleMark vx={t1x} vy={182} ux={1} uy={0} wx={0} wy={-1} r={10} color={SLATE} />
+      <text x={(t1x + t2x) / 2} y={176} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        d
+      </text>
+
+      {/* 2d teljes elmozdulás jelölése */}
+      <line x1={F[2].x} y1={66} x2={F2[2].x} y2={66} stroke={EMERALD} strokeWidth={2} strokeDasharray="5 3" />
+      <line x1={F[2].x} y1={60} x2={F[2].x} y2={72} stroke={EMERALD} strokeWidth={2} />
+      <line x1={F2[2].x} y1={60} x2={F2[2].x} y2={72} stroke={EMERALD} strokeWidth={2} />
+      <text x={(F[2].x + F2[2].x) / 2} y={59} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+        eltolás: 2d
+      </text>
+
+      {/* Háromszögek */}
+      <polygon points={poly(F)} fill="rgba(79, 70, 229, 0.14)" stroke={INDIGO} strokeWidth={2.2} strokeLinejoin="round" />
+      <text x={88} y={144} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        F
+      </text>
+
+      <polygon points={poly(F1)} fill="rgba(217, 119, 6, 0.12)" stroke={AMBER} strokeWidth={2} strokeDasharray="5 3" strokeLinejoin="round" />
+      <text x={242} y={144} textAnchor="middle" fontSize={12} fontWeight={700} fill={AMBER}>
+        F1
+      </text>
+
+      <polygon points={poly(F2)} fill="rgba(5, 150, 105, 0.14)" stroke={EMERALD} strokeWidth={2.2} strokeLinejoin="round" />
+      <text x={308} y={144} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+        F2
+      </text>
+
+      <text x={18} y={224} fontSize={11} fill={MUTED}>
+        {footer ?? 'F → F1 (t1-re) → F2 (t2-re): az F2 alakzat az F eltoltja 2d távolsággal, azonos körüljárással.'}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 10. Számjegyek és mindennapi szimbólumok tengelyes szimmetriája (0, 3, 8, nyíl/pajzs).
+ */
+export function EverydaySymmetryFigure({
+  title = 'Számjegyek és mindennapi formák szimmetriatengelyei',
+  ariaLabel = 'Számjegyek és mindennapi formák szimmetriatengelyeinek ábrája',
+  maxWidth = 440,
+}: {
+  title?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 176;
+  const cy = 90;
+  const slots = [65, 165, 265, 365];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* 0: 2 tengely */}
+      <g>
+        <ellipse cx={slots[0]} cy={cy} rx={18} ry={28} fill="none" stroke={INDIGO} strokeWidth={3.2} />
+        <line data-mirror-axis="true" x1={slots[0]} y1={cy - 38} x2={slots[0]} y2={cy + 38} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+        <line data-mirror-axis="true" x1={slots[0] - 28} y1={cy} x2={slots[0] + 28} y2={cy} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+        <text x={slots[0]} y={154} textAnchor="middle" fontSize={11} fontWeight={600} fill={EMERALD}>
+          0 (2 tengely)
+        </text>
+      </g>
+
+      {/* 3: 1 vízszintes tengely */}
+      <g>
+        <path
+          d={`M ${slots[1] - 14} ${cy - 24} A 16 12 0 1 1 ${slots[1] - 4} ${cy} A 16 12 0 1 1 ${slots[1] - 14} ${cy + 24}`}
+          fill="none"
+          stroke={INDIGO}
+          strokeWidth={3.2}
+          strokeLinecap="round"
+        />
+        <line data-mirror-axis="true" x1={slots[1] - 28} y1={cy} x2={slots[1] + 28} y2={cy} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+        <text x={slots[1]} y={154} textAnchor="middle" fontSize={11} fontWeight={600} fill={EMERALD}>
+          3 (1 tengely)
+        </text>
+      </g>
+
+      {/* 8: 2 tengely */}
+      <g>
+        <circle cx={slots[2]} cy={cy - 14} r={14} fill="none" stroke={INDIGO} strokeWidth={3.2} />
+        <circle cx={slots[2]} cy={cy + 14} r={14} fill="none" stroke={INDIGO} strokeWidth={3.2} />
+        <line data-mirror-axis="true" x1={slots[2]} y1={cy - 38} x2={slots[2]} y2={cy + 38} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+        <line data-mirror-axis="true" x1={slots[2] - 28} y1={cy} x2={slots[2] + 28} y2={cy} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+        <text x={slots[2]} y={154} textAnchor="middle" fontSize={11} fontWeight={600} fill={EMERALD}>
+          8 (2 tengely)
+        </text>
+      </g>
+
+      {/* Közlekedési tábla (háromszög/pajzs) - 1 függőleges tengely */}
+      <g>
+        <polygon
+          points={`${slots[3] - 24},${cy - 24} ${slots[3] + 24},${cy - 24} ${slots[3] + 24},${cy + 4} ${slots[3]},${cy + 28} ${slots[3] - 24},${cy + 4}`}
+          fill="rgba(79, 70, 229, 0.12)"
+          stroke={INDIGO}
+          strokeWidth={2.6}
+          strokeLinejoin="round"
+        />
+        <line data-mirror-axis="true" x1={slots[3]} y1={cy - 38} x2={slots[3]} y2={cy + 38} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+        <text x={slots[3]} y={154} textAnchor="middle" fontSize={11} fontWeight={600} fill={EMERALD}>
+          Pajzs (1 tengely)
+        </text>
+      </g>
+    </svg>
+  );
+}

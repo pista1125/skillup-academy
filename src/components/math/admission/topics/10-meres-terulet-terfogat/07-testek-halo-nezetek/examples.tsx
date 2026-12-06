@@ -1,7 +1,11 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   CubeAndCuboidNetFigure,
+  CubeElevenNetsFigure,
+  DiceOppositeFacesFigure,
+  HeightMapViewsFigure,
   OrthogonalViewsFigure,
+  PaintedCubeBreakdownFigure,
   SolidsGalleryFigure,
   UnitCubeStackFigure,
 } from './figures';
@@ -9,6 +13,7 @@ import {
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
+const HAT_NYOLC: ExamType[] = ['6-osztaly', '9-osztaly'];
 
 /**
  * 10.7 Testek: felismerés, háló, nézetek, kiskocka-építmények – KIDOLGOZOTT FELADATOK.
@@ -27,7 +32,7 @@ export const testekExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin kiemelt szerepet kapnak a **hasábok és gúlák** adatai (lapok, élek, csúcsok száma), a hibás **kocka- és téglatesthálók** kiszűrése, illetve a **három nézet** (elölnézet, oldalnézet, felülnézet) alapján felépíthető kiskocka-tornyok.`,
+    body: `A 6. osztályos felvételin kiemelt szerepet kapnak a **hasábok és gúlák** adatai (lapok, élek, csúcsok száma), a hibás **kocka- és téglatesthálók** kiszűrése, a **dobókocka** szemközti lapjai és billentése, illetve a **három nézet** (elölnézet, oldalnézet, felülnézet) alapján felépíthető kiskocka-tornyok.`,
     typicalTasks: [
       'Hány lapja, éle és csúcsa van egy háromszög alapú hasábnak vagy négyoldalú gúlának?',
       'Melyik 6 négyzetből vagy téglalapból álló háló hajtható össze zárt testté?',
@@ -37,7 +42,7 @@ export const testekExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin gyakoriak az **$n$-oldalú hasábokra és gúlákra** vonatkozó összefüggések, a **betűkkel/jelekkel ellátott hálók** éleinek és csúcsainak találkozása, valamint a **három nézetből történő min/max kockaszámítás** és a **kívülről befestett nagy kocka** feldarabolása.`,
+    body: `A 8. osztályos felvételin gyakoriak az **$n$-oldalú hasábokra és gúlákra** vonatkozó összefüggések és az **Euler-összefüggés** ($Cs + L - \\text{É} = 2$), a **betűkkel/jelekkel ellátott hálók** éleinek és csúcsainak találkozása, a **dobókocka-forgatás**, valamint a **három nézetből történő min/max kockaszámítás** és a **kívülről befestett nagy kocka** feldarabolása.`,
     typicalTasks: [
       'Melyik alapú hasábnak vagy gúlának van pontosan adott számú éle vagy csúcsa?',
       'Melyik élhez illeszkedik a megjelölt él a háló összehajtásakor?',
@@ -45,7 +50,7 @@ export const testekExamples: LessonBlock[] = [
     ],
   },
 
-  // ── 1. Alapfeladatok (difficulty: 1) ──────────────────────────────────────
+  // ── 1. Alapfeladatok (difficulty: 1) — 5 példa ───────────────────────────
   { type: 'section', title: 'Alapfeladatok' },
   {
     type: 'example',
@@ -82,6 +87,26 @@ export const testekExamples: LessonBlock[] = [
   },
   {
     type: 'example',
+    title: 'Mértani testek szétválogatása (gurul-e, hány lapja van?)',
+    difficulty: 1,
+    basedOn: 'Mértani testek felismerése',
+    levels: NEGYEDIK,
+    problem: `Az asztalon hat tárgy áll: egy dobókocka, egy cipősdoboz, egy gúla alakú papírsúly, egy üdítősdoboz, egy tölcsér és egy teniszlabda.
+a) Mely tárgyakat határolják **csak sík lapok**?
+b) Mely tárgyaknak van **pontosan $2$ kör alakú** lapja?`,
+    figure: <SolidsGalleryFigure variant="basic" title="Melyik testnek van csak sík lapja, és melyik gurul?" />,
+    steps: [
+      {
+        text: `**a)** A **dobókocka** (kocka), a **cipősdoboz** (téglatest) és a **papírsúly** (gúla) csak sík lapokkal határolt testek.`,
+      },
+      {
+        text: `**b)** A görbült felületű testek közül a **hengernek** (üdítősdoboz) van alul és felül pontosan $2$ kör alakú lapja (a kúpnak csak $1$ köre van, a gömbnek egy sem).`,
+      },
+    ],
+    answer: `a) **Kocka, téglatest, gúla**; b) **henger** (üdítősdoboz).`,
+  },
+  {
+    type: 'example',
     title: 'Hasáb és gúla adatainak összehasonlítása',
     difficulty: 1,
     basedOn: 'Testek tulajdonságai: lapok, élek, csúcsok',
@@ -109,6 +134,29 @@ c) Melyik testnek van több **csúcsa**?`,
   },
   {
     type: 'example',
+    title: 'Szabályos dobókocka pöttyösszege az asztalon',
+    difficulty: 1,
+    basedOn: 'Dobókocka és forgatott, kiterített kockák',
+    levels: HAT_NYOLC,
+    problem: `Három szabályos dobókockát egymásra teszünk egy $3$ kocka magas toronyba az asztalon. A legfelső kocka tetején a **$4$-es** pötty látható.
+Mennyi a torony **összes látható** (azaz oldalról és felülről látszó, nem takart és nem az asztalra fekvő) lapján lévő pöttyök **összege**?`,
+    figure: <DiceOppositeFacesFigure title="Szabályos dobókocka: minden szemközti pár összege 7" />,
+    steps: [
+      {
+        text: `Egy dobókocka mind a $6$ lapján lévő pöttyök összege: $1 + 2 + 3 + 4 + 5 + 6 = 21$. Három dobókockán összesen $3 \\cdot 21 = 63$ pötty van.
+Bármely kockán a $4$ **oldalsó** lap két szemközti párt alkot, ezért a $4$ oldalsó lap összege minden kockán pontosan $7 + 7 = \\mathbf{14}$!`,
+      },
+      {
+        text: `A torony látható lapjai:
+- A $3$ kocka $4$-$4$ oldalsó lapja: $3 \\cdot 14 = 42$.
+- A legfelső kocka teteje: $+4$.
+Összesen: $42 + 4 = \\mathbf{46}$. (Ugyanezt kapjuk, ha a $63$-ból kivonjuk a $2$ takart párt és az alsó lapot, de az oldallapos módszerhez nem is kell tudni a belső érintkező számokat!)`,
+      },
+    ],
+    answer: `Az összes látható lapon lévő pöttyök összege **$46$**.`,
+  },
+  {
+    type: 'example',
     title: 'Az alaplap oldalszámának meghatározása az élek számából',
     difficulty: 1,
     basedOn: 'Általános hasábok és gúlák (lapok, élek, csúcsok)',
@@ -130,7 +178,7 @@ Tehát nyolcoldalú gúláról van szó. Csúcsai száma $Cs = n + 1 = \\mathbf{
     answer: `a) **Nyolcszög** alapú hasáb, **$10$** lapja van; b) **$9$** csúcsa és **$9$** lapja van.`,
   },
 
-  // ── 2. Közepes feladatok (difficulty: 2) ──────────────────────────────────
+  // ── 2. Közepes feladatok (difficulty: 2) — 5 példa ───────────────────────
   { type: 'section', title: 'Közepes feladatok' },
   {
     type: 'example',
@@ -163,6 +211,29 @@ b) Hány négyzetből áll az építmény **elölnézete**?`,
       },
     ],
     answer: `a) **$8$ kiskockából** áll; b) az elölnézet **$6$ négyzetből** áll.`,
+  },
+  {
+    type: 'example',
+    title: 'Érvényes és hibás kockahálók felismerése',
+    difficulty: 2,
+    basedOn: 'A kocka 11 testhálója és a szemközti lapok',
+    levels: HAT_NYOLC,
+    problem: `Az alábbi ábrán látható $6$ hatnégyzetes síkidom közül:
+a) Miért **nem** hajtható össze kockává a $2 \\times 2$-es tömböt tartalmazó ábra?
+b) A $3$-$3$ típusú hálón (felső sorban $3$, alatta eggyel jobbra tolva $3$ négyzet) hogyan találjuk meg a szemközti lapokat?`,
+    figure: <CubeElevenNetsFigure title="A kocka 4 hálócsaládja és 2 hibás példa" />,
+    steps: [
+      {
+        text: `**a)** Egy kockán egyetlen csúcsnál mindig pontosan **$3$ négyzet** találkozik ($3 \\cdot 90^\\circ = 270^\\circ$). A $2 \\times 2$-es tömbben viszont **négy** négyzet találkozik egyetlen belső csúcsnál ($360^\\circ$), így azt a négyzetet nem lehet térszögbe felhajtani — ha mégis hajtjuk, lapok fedik át egymást.`,
+      },
+      {
+        text: `**b)** A $3$-$3$ hálóban mindkét $3$-as sorban használhatjuk az **„1-et átugrunk”** szabályt:
+- A felső $3$-as sor bal és jobb szélső négyzete egymással szemben áll.
+- Az alsó $3$-as sor bal és jobb szélső négyzete egymással szemben áll.
+- A megmaradó két középső négyzet (amelyek Z-alakban állnak egymáshoz képest) alkotja a harmadik szemközti párt!`,
+      },
+    ],
+    answer: `a) A belső csúcsnál $4$ négyzet találkozik ($360^\\circ$), ezért nem hajtható fel kockává; b) a két $3$-as sor szélső lapjai páronként szemköztiek, a két középső pedig a harmadik pár.`,
   },
   {
     type: 'example',
@@ -224,7 +295,7 @@ Töltsünk fel minden mezőt a megengedett legmagasabbra:
     difficulty: 2,
     basedOn: 'Összetett hálók: élek és csúcsok illeszkedése',
     levels: NYOLCADIK,
-    problem: `Nézd meg a Tananyag fülön látható lépcsős/jelölt kockahálót ($A, B, C, D, E, F$ lapokkal: $A$ és $B$ az $1.$ sorban, $C, D, E$ a $2.$ sorban $B$ alatt jobbra, $F$ pedig $E$ alatt).
+    problem: `Nézd meg az alábbi jelölt kockahálót ($A, B, C, D, E, F$ lapokkal: $A$ és $B$ az $1.$ sorban, $C, D, E$ a $2.$ sorban $B$ alatt jobbra, $F$ pedig $E$ alatt).
 a) Melyik lap kerül az **$F$** lappal szembe?
 b) Összehajtás után az **$A$** lap **felső** éle melyik lap **felső** vagy **oldalsó** éléhez fog illeszkedni?`,
     figure: (
@@ -254,8 +325,32 @@ b) Összehajtás után az **$A$** lap **felső** éle melyik lap **felső** vagy
     ],
     answer: `a) Az $F$ lappal a **$B$** lap kerül szembe; b) az $A$ lap felső éle az **$E$** lap jobb oldali éléhez illeszkedik.`,
   },
+  {
+    type: 'example',
+    title: 'Konvex soklap vizsgálata az Euler-összefüggéssel',
+    difficulty: 2,
+    basedOn: 'Általános hasábok és gúlák (lapok, élek, csúcsok)',
+    levels: NYOLCADIK,
+    problem: `Egy tömör fakockának az egyik sarkát egy síkmetszéssel levágjuk úgy, hogy a levágott sarok helyén egy kis **háromszög** lap keletkezik (és a többi csúcs sértetlen marad).
+Hány **lapja**, **csúcsa** és **éle** lesz az új, csonkolt testnek? Ellenőrizd az Euler-összefüggéssel!`,
+    steps: [
+      {
+        text: `Az eredeti kockának $L = 6$ lapja, $Cs = 8$ csúcsa és $\\text{É} = 12$ éle van.
+A sarok levágásakor:
+- **Lapok:** a $6$ eredeti lap megmarad (háromnak lecsippentődik a sarka), és keletkezik **$+1$ új háromszöglap** $\\implies L' = 6 + 1 = \\mathbf{7}$.
+- **Csúcsok:** eltűnik $1$ sarokcsúcs, de a $3$ ott találkozó élen megjelenik **$3$ új csúcs** $\\implies Cs' = 8 - 1 + 3 = \\mathbf{10}$.
+- **Élek:** mind a $12$ eredeti él rövidülve megmarad, és az új háromszög **$+3$ új élt** hoz létre $\\implies \\text{É}' = 12 + 3 = \\mathbf{15}$.`,
+      },
+      {
+        text: `Ellenőrzés az **Euler-összefüggéssel**:
+$$Cs' + L' - \\text{É}' = 10 + 7 - 15 = \\mathbf{2}.$$
+Az egyenlőség pontosan teljesül!`,
+      },
+    ],
+    answer: `Az új testnek **$7$ lapja**, **$10$ csúcsa** és **$15$ éle** van ($10 + 7 - 15 = 2$).`,
+  },
 
-  // ── 3. Haladó feladatok (difficulty: 3) ───────────────────────────────────
+  // ── 3. Haladó feladatok (difficulty: 3) — 4 példa ────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
   {
     type: 'example',
@@ -329,6 +424,42 @@ Helyes-e ez a téglatestháló? Ha az egyik alaplap téves méretű vagy rossz h
   },
   {
     type: 'example',
+    title: 'Magasságtérképből minimum és maximum kiskockaszám',
+    difficulty: 3,
+    basedOn: 'Kiskocka-építmények, nézetek és festett kockák',
+    levels: NYOLCADIK,
+    problem: `Egy $2 \\times 3$-as alapú kiskocka-építmény felülnézetén a jobb-első mező üres ($0$), a másik $5$ mező foglalt. Az elölnézeti oszlopmaximumok balról jobbra: **$3, 2, 2$**; az oldalnézeti sormaximumok hátulról előre: **$3, 2$**.
+Mennyi lehet az építményben lévő kiskockák **legnagyobb** és **legkisebb** száma?`,
+    figure: (
+      <HeightMapViewsFigure
+        grid={[
+          [3, 1, 2],
+          [2, 2, 0],
+        ]}
+        title="Egy lehetséges 2 × 3-as építmény magasságtérképe (10 kocka)"
+        footer="Az elölnézet (3, 2, 2) és az oldalnézet (3, 2) többféle kockaszámmal is megvalósítható!"
+      />
+    ),
+    steps: [
+      {
+        text: `**Maximum:** minden foglalt mezőbe az adott sor és oszlop maximumának kisebbikét ($\\min$) írjuk:
+- Hátsó sor (sormax $= 3$): $\\min(3,3)=3$, $\\min(3,2)=2$, $\\min(3,2)=2 \\implies 3 + 2 + 2 = 7$.
+- Első sor (sormax $= 2$, jobb sarok üres): $\\min(2,3)=2$, $\\min(2,2)=2$, $0 \\implies 2 + 2 + 0 = 4$.
+Összesen legfeljebb: $7 + 4 = \\mathbf{11}$ kiskocka.`,
+      },
+      {
+        text: `**Minimum:** induljunk $1$-esekkel az $5$ foglalt mezőn!
+- A $3$-as oszlop és a $3$-as sor metszéspontjába (bal-hátsó) teszünk **$3$**-at (mindkét $3$-as teljesül!).
+- A jobb-hátsó mezőben kötelező **$2$**-nek állnia, mert a jobb oszlopban más foglalt mező nincs!
+- A középső oszlop $2$-esét és az első sor $2$-esét egyetlen közös **$2$**-essel (középső-első mező) egyszerre teljesítjük!
+- A maradék $2$ foglalt mezőn (középső-hátsó és bal-első) elég $1$-$1$ kocka.
+Összesen legalább: $3 + 1 + 2 + 1 + 2 + 0 = \\mathbf{9}$ kiskocka.`,
+      },
+    ],
+    answer: `Legfeljebb **$11$**, legalább **$9$ kiskockából** állhat az építmény.`,
+  },
+  {
+    type: 'example',
     title: 'Befestett 5 × 5 × 4-es téglatest kiskockái',
     difficulty: 3,
     basedOn: 'Kiskocka-építmények, nézetek és festett kockák',
@@ -337,6 +468,7 @@ Helyes-e ez a téglatestháló? Ha az egyik alaplap téves méretű vagy rossz h
 a) Hány kiskockának lesz pontosan **$3$** piros lapja?
 b) Hány kiskockának lesz pontosan **$2$** piros lapja?
 c) Hány kiskockának lesz **$0$** piros lapja (egyik lapja sem festett)?`,
+    figure: <PaintedCubeBreakdownFigure title="Sarok (3), élközép (2), lapközép (1) és belső mag (0) típusok" />,
     steps: [
       {
         text: `**a)** Pontosan $3$ festett lapja csak a téglatest **sarkainál** lévő kiskockáknak van. Mivel a téglatestnek $8$ csúcsa van, összesen **$8$** ilyen kiskocka van.`,
@@ -355,7 +487,7 @@ $$(5 - 2) \\cdot (5 - 2) \\cdot (4 - 2) = 3 \\cdot 3 \\cdot 2 = \\mathbf{18\\tex
     answer: `a) **$8$** db; b) **$32$** db; c) **$18$** db.`,
   },
 
-  // ── Tipikus hibák ─────────────────────────────────────────────────────────
+  // ── Tipikus hibák (4 mistake blokk) ───────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
@@ -366,13 +498,37 @@ $$(5 - 2) \\cdot (5 - 2) \\cdot (4 - 2) = 3 \\cdot 3 \\cdot 2 = \\mathbf{18\\tex
     right: `Mindig **oszloponként** írd fel a magasságot a négyzetrácsra (pl. 3, 2, 1), és a rács számait add össze!`,
   },
   {
-    type: 'tip',
-    title: 'Hogyan ellenőrizzük az L + Cs - É = 2 szabállyal a számolásunkat?',
+    type: 'mistake',
+    title: 'Elfogadja a 2 × 2-es négyzetet tartalmazó 6 négyzetest kockahálónak',
+    levels: HAT_NYOLC,
+    wrong: `„Van benne $6$ négyzet összekötve, tehát összehajtható kockává.”`,
+    why: `Bármely $2 \\times 2$-es négyzetblokk közepén $4$ négyzet találkozik egy csúcsban, de a kocka egy csúcsában csak $3$ négyzet lehet — ezért két lap egymásra csúszik!`,
+    right: `Mindig ellenőrizd: nincs-e benne $2 \\times 2$-es blokk, $5$ négyzet egy sorban, vagy két azonos oldalra eső fedőlap!`,
+  },
+  {
+    type: 'mistake',
+    title: 'A dobókocka szomszédos lapjaira 7-et adó számokat tesz',
+    levels: HAT_NYOLC,
+    wrong: `„A kiterített dobókockán a $2$-es mellé írtam az $5$-öst.”`,
+    why: `A szabályos dobókockán a $7$-et adó párok ($1$-$6$, $2$-$5$, $3$-$4$) mindig **szemben** állnak, tehát a hálón soha nem érintkezhetnek közös éllel!`,
+    right: `Először keresd meg a $3$ szemközti párt az „1-et átugrunk” vagy Z-szabállyal, és minden párba $7$-et adó számokat írj!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Befestett kockánál elfelejti kivonni a 2 sarokkockát az élekből',
     levels: NYOLCADIK,
-    body: `Ha egy hasáb vagy gúla lapjainak, éleinek és csúcsainak számát összeszámolod, azonnal ellenőrizheted az Euler-összefüggéssel: $L + Cs - \\text{É}$ mindig pontosan **$2$**! Ha nem $2$-t kapsz, valamelyik adatot elszámoltad.`,
+    wrong: `„Egy $4 \\times 4 \\times 4$-es kockának $12$ éle van, mindegyiken $4$ kocka, tehát $12 \\cdot 4 = 48$ kétoldalasan festett kocka van.”`,
+    why: `Minden él két végén **sarokkockák** állnak, amelyeknek **$3$** (nem $2$) lapjuk festett — ráadásul azokat $3$-szor is megszámolnád!`,
+    right: `Egy élen mindig csak $(n - 2)$ darab $2$-lapos kiskocka van: $12 \\cdot (4 - 2) = \\mathbf{24}$ db!`,
+  },
+  {
+    type: 'tip',
+    title: 'Hogyan ellenőrizzük az Cs + L - É = 2 szabállyal a számolásunkat?',
+    levels: NYOLCADIK,
+    body: `Ha egy hasáb vagy gúla lapjainak, éleinek és csúcsainak számát összeszámolod, azonnal ellenőrizheted az Euler-összefüggéssel: $Cs + L - \\text{É}$ mindig pontosan **$2$**! Ha nem $2$-t kapsz, valamelyik adatot elszámoltad.`,
   },
 
-  // ── Így jöhet a felvételin ────────────────────────────────────────────────
+  // ── Így jöhet a felvételin (érintetlenül megőrzött exam-task blokkok) ─────
   { type: 'section', title: 'Így jöhet a felvételin' },
   {
     type: 'exam-task',
@@ -460,12 +616,12 @@ b) Egy $4 \\times 4 \\times 4$-es tömör nagy kockát kívülről kékre festü
     type: 'link',
     levels: HATODIK,
     target: 'theory',
-    body: `Szeretnéd átismételni a hasábok és gúlák adatait, a téglatesthálók feltételeit vagy a három nézetet? Kattints vissza a Tananyag fülre!`,
+    body: `Szeretnéd átismételni a hasábok és gúlák adatait, a dobókocka szabályát, a téglatesthálók feltételeit vagy a három nézetet? Kattints vissza a Tananyag fülre!`,
   },
   {
     type: 'link',
     levels: NYOLCADIK,
     target: 'theory',
-    body: `Szeretnéd átismételni az $n$-oldalú hasábok és gúlák képleteit, a hálóillesztést vagy a festett kockák szabályait? Kattints vissza a Tananyag fülre!`,
+    body: `Szeretnéd átismételni az $n$-oldalú hasábok és gúlák képleteit, az Euler-összefüggést, a hálóillesztést vagy a festett kockák szabályait? Kattints vissza a Tananyag fülre!`,
   },
 ];

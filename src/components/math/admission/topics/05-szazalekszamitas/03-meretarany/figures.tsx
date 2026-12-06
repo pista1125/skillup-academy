@@ -1,4 +1,4 @@
-import { useId } from 'react';
+﻿import { useId } from 'react';
 
 /** 5.3 Méretarány, térkép – altéma-specifikus egyedi SVG-ábrák. */
 
@@ -860,6 +860,489 @@ export function ZoomScaleCard({
       <text x="344" y="173" textAnchor="middle" fontSize={10.5} fontWeight={700} fill={SLATE}>
         Az 1 áll hátul → rajz nagyobb
       </text>
+
+      {captionLines.map((line, li) => (
+        <text
+          key={`cap-${li}`}
+          x={width / 2}
+          y={baseH + 10 + li * 16}
+          textAnchor="middle"
+          fontSize={12}
+          fontWeight={700}
+          fill={INDIGO}
+        >
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5. Kétirányú térképszámítás és méretarány-meghatározás folyamatábra
+// ─────────────────────────────────────────────────────────────
+
+export function ScaleDirectionFlow({
+  mode = 'map-to-real',
+  caption,
+  maxWidth = 460,
+}: {
+  mode?: 'map-to-real' | 'real-to-map-and-find';
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrPurple = `sdf-p-${uid}`;
+  const arrEmerald = `sdf-e-${uid}`;
+  const captionLines = wrapSvgCaption(caption, 56);
+  const width = 460;
+  const baseH = mode === 'map-to-real' ? 168 : 210;
+  const height = baseH + (captionLines.length > 0 ? 12 + captionLines.length * 16 : 0);
+
+  if (mode === 'map-to-real') {
+    return (
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label="Térképről a valóságra számítás lépései: szorzás M-mel és átváltás"
+        style={{ maxWidth }}
+      >
+        <defs>
+          <marker id={arrPurple} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={PURPLE} />
+          </marker>
+          <marker id={arrEmerald} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={EMERALD} />
+          </marker>
+        </defs>
+
+        <rect x="8" y="8" width="444" height="152" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+        <text x="230" y="29" textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+          Térképről a valóságra (kicsiből a nagyba → szorzás!)
+        </text>
+
+        {/* 1. lépés */}
+        <rect x="20" y="44" width="114" height="58" rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.6} />
+        <text x="77" y="67" textAnchor="middle" fontSize={11} fontWeight={800} fill="#4c1d95">
+          Térképen mért
+        </text>
+        <text x="77" y="86" textAnchor="middle" fontSize={13} fontWeight={800} fill={PURPLE}>
+          6 cm
+        </text>
+
+        <line x1="138" y1="73" x2="170" y2="73" stroke={PURPLE} strokeWidth={2.2} markerEnd={`url(#${arrPurple})`} />
+        <text x="154" y="63" textAnchor="middle" fontSize={10.5} fontWeight={800} fill={PURPLE}>
+          · 25 000
+        </text>
+
+        {/* 2. lépés */}
+        <rect x="174" y="44" width="114" height="58" rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.6} />
+        <text x="231" y="67" textAnchor="middle" fontSize={11} fontWeight={800} fill="#312e81">
+          Valóság cm-ben
+        </text>
+        <text x="231" y="86" textAnchor="middle" fontSize={12.5} fontWeight={800} fill={INDIGO}>
+          150 000 cm
+        </text>
+
+        <line x1="292" y1="73" x2="324" y2="73" stroke={EMERALD} strokeWidth={2.2} markerEnd={`url(#${arrEmerald})`} />
+        <text x="308" y="63" textAnchor="middle" fontSize={10} fontWeight={800} fill={EMERALD}>
+          : 100 000
+        </text>
+
+        {/* 3. lépés */}
+        <rect x="328" y="44" width="112" height="58" rx={9} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.6} />
+        <text x="384" y="67" textAnchor="middle" fontSize={11} fontWeight={800} fill="#065f46">
+          Valóság km-ben
+        </text>
+        <text x="384" y="86" textAnchor="middle" fontSize={13.5} fontWeight={800} fill={EMERALD}>
+          1,5 km
+        </text>
+
+        {/* Gyors út alul */}
+        <rect x="20" y="116" width="420" height="32" rx={8} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.3} />
+        <text x="230" y="136" textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#92400e">
+          Gyors út: 1 cm → 250 m = 0,25 km, ezért 6 cm → 6 · 0,25 = 1,5 km!
+        </text>
+
+        {captionLines.map((line, li) => (
+          <text
+            key={`cap-${li}`}
+            x={width / 2}
+            y={baseH + 10 + li * 16}
+            textAnchor="middle"
+            fontSize={12}
+            fontWeight={700}
+            fill={INDIGO}
+          >
+            {line}
+          </text>
+        ))}
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label="Valóságból térképre számítás és a méretarány meghatározása"
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={arrPurple} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={PURPLE} />
+        </marker>
+        <marker id={arrEmerald} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={EMERALD} />
+        </marker>
+      </defs>
+
+      <rect x="8" y="8" width="444" height="194" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+
+      {/* Felső sáv: Valóság → Térkép */}
+      <text x="230" y="28" textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+        1. Valóságból térképre (1 : 200 000, táv = 15 km)
+      </text>
+      <rect x="20" y="38" width="108" height="44" rx={8} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.5} />
+      <text x="74" y="64" textAnchor="middle" fontSize={12.5} fontWeight={800} fill="#065f46">
+        15 km
+      </text>
+      <line x1="132" y1="60" x2="168" y2="60" stroke={EMERALD} strokeWidth={2} markerEnd={`url(#${arrEmerald})`} />
+      <text x="150" y="51" textAnchor="middle" fontSize={9.5} fontWeight={800} fill={EMERALD}>
+        · 100 000
+      </text>
+
+      <rect x="172" y="38" width="118" height="44" rx={8} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.5} />
+      <text x="231" y="64" textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#312e81">
+        1 500 000 cm
+      </text>
+      <line x1="294" y1="60" x2="332" y2="60" stroke={PURPLE} strokeWidth={2} markerEnd={`url(#${arrPurple})`} />
+      <text x="313" y="51" textAnchor="middle" fontSize={9.5} fontWeight={800} fill={PURPLE}>
+        : 200 000
+      </text>
+
+      <rect x="336" y="38" width="104" height="44" rx={8} fill={LILAC} stroke={PURPLE} strokeWidth={1.5} />
+      <text x="388" y="64" textAnchor="middle" fontSize={13} fontWeight={800} fill="#4c1d95">
+        7,5 cm
+      </text>
+
+      {/* Elválasztó vonal */}
+      <line x1="24" y1="98" x2="436" y2="98" stroke="#e2e8f0" strokeWidth={1.3} strokeDasharray="4 3" />
+
+      {/* Alsó sáv: Méretarány keresése */}
+      <text x="230" y="118" textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+        2. Méretarány kiszámítása (rajz: 4 cm, valóság: 10 km)
+      </text>
+      <rect x="20" y="128" width="144" height="58" rx={8} fill="#ffffff" stroke={INDIGO} strokeWidth={1.4} />
+      <text x="92" y="147" textAnchor="middle" fontSize={10} fontWeight={700} fill={MUTED}>
+        Azonos egység (cm)
+      </text>
+      <text x="92" y="169" textAnchor="middle" fontSize={11.5} fontWeight={800} fill={INDIGO}>
+        4 cm : 1 000 000 cm
+      </text>
+
+      <line x1="168" y1="157" x2="204" y2="157" stroke={PURPLE} strokeWidth={2} markerEnd={`url(#${arrPurple})`} />
+      <text x="186" y="148" textAnchor="middle" fontSize={10} fontWeight={800} fill={PURPLE}>
+        : 4
+      </text>
+
+      <rect x="208" y="128" width="232" height="58" rx={8} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.6} />
+      <text x="324" y="148" textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#92400e">
+        Egyszerűsített méretarány
+      </text>
+      <text x="324" y="172" textAnchor="middle" fontSize={16} fontWeight={800} fill="#78350f">
+        1 : 250 000
+      </text>
+
+      {captionLines.map((line, li) => (
+        <text
+          key={`cap-${li}`}
+          x={width / 2}
+          y={baseH + 10 + li * 16}
+          textAnchor="middle"
+          fontSize={12}
+          fontWeight={700}
+          fill={INDIGO}
+        >
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Grafikus léptékvonal részletes leolvasása
+// ─────────────────────────────────────────────────────────────
+
+export function GraphicScaleBarDiagram({
+  caption,
+  maxWidth = 460,
+}: {
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const captionLines = wrapSvgCaption(caption, 56);
+  const width = 460;
+  const baseH = 166;
+  const height = baseH + (captionLines.length > 0 ? 12 + captionLines.length * 16 : 0);
+
+  const barX = 56;
+  const segW = 86;
+  const barY = 58;
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label="Grafikus léptékvonal leolvasása: 2 cm felel meg 1 km-nek, azaz 1 : 50 000"
+      style={{ maxWidth }}
+    >
+      <rect x="8" y="8" width="444" height="150" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x="230" y="29" textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        Grafikus léptékvonal leolvasása (térkép alján)
+      </text>
+
+      {/* Felső valós távolság feliratok */}
+      {['0 km', '1 km', '2 km', '3 km', '4 km'].map((lbl, idx) => (
+        <text
+          key={`km-${idx}`}
+          x={barX + idx * segW}
+          y={barY - 8}
+          textAnchor="middle"
+          fontSize={11.5}
+          fontWeight={800}
+          fill={EMERALD}
+        >
+          {lbl}
+        </text>
+      ))}
+
+      {/* Fekete-fehér léptékszakaszok */}
+      {[0, 1, 2, 3].map((idx) => (
+        <rect
+          key={`seg-${idx}`}
+          x={barX + idx * segW}
+          y={barY}
+          width={segW}
+          height={16}
+          fill={idx % 2 === 0 ? SLATE : '#ffffff'}
+          stroke={SLATE}
+          strokeWidth={1.6}
+        />
+      ))}
+
+      {/* Alsó centiméter beosztás */}
+      {['0 cm', '2 cm', '4 cm', '6 cm', '8 cm'].map((lbl, idx) => (
+        <g key={`cm-${idx}`}>
+          <line
+            x1={barX + idx * segW}
+            y1={barY + 16}
+            x2={barX + idx * segW}
+            y2={barY + 24}
+            stroke={PURPLE}
+            strokeWidth={1.5}
+          />
+          <text
+            x={barX + idx * segW}
+            y={barY + 37}
+            textAnchor="middle"
+            fontSize={11}
+            fontWeight={800}
+            fill={PURPLE}
+          >
+            {lbl}
+          </text>
+        </g>
+      ))}
+
+      {/* Összefoglaló átváltási sáv */}
+      <rect x="24" y="112" width="412" height="32" rx={8} fill={LILAC} stroke={PURPLE} strokeWidth={1.3} />
+      <text x="230" y="132" textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#4c1d95">
+        2 cm ↔ 1 km = 100 000 cm  ⇒  1 cm ↔ 50 000 cm  ⇒  1 : 50 000
+      </text>
+
+      {captionLines.map((line, li) => (
+        <text
+          key={`cap-${li}`}
+          x={width / 2}
+          y={baseH + 10 + li * 16}
+          textAnchor="middle"
+          fontSize={12}
+          fontWeight={700}
+          fill={INDIGO}
+        >
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Két különböző méretarányú térkép összehasonlítása
+// ─────────────────────────────────────────────────────────────
+
+export function TwoMapsCompare({
+  realDistance = '6 km',
+  scale1 = '1 : 50 000',
+  length1 = '12 cm',
+  scale2 = '1 : 150 000',
+  length2 = '4 cm',
+  caption,
+  maxWidth = 460,
+}: {
+  realDistance?: string;
+  scale1?: string;
+  length1?: string;
+  scale2?: string;
+  length2?: string;
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const captionLines = wrapSvgCaption(caption, 56);
+  const width = 460;
+  const baseH = 192;
+  const height = baseH + (captionLines.length > 0 ? 12 + captionLines.length * 16 : 0);
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label={`Ugyanaz a ${realDistance} valós út két térképen: ${scale1} esetén ${length1}, ${scale2} esetén ${length2}`}
+      style={{ maxWidth }}
+    >
+      <rect x="8" y="8" width="444" height="176" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x="230" y="29" textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        Ugyanaz a {realDistance} valós út két különböző térképen
+      </text>
+
+      {/* 1. térkép */}
+      <rect x="22" y="42" width="416" height="44" rx={8} fill="#ffffff" stroke={PURPLE} strokeWidth={1.4} />
+      <text x="34" y="61" fontSize={11} fontWeight={800} fill={PURPLE}>
+        1. térkép ({scale1})
+      </text>
+      <text x="34" y="77" fontSize={10} fontWeight={700} fill={MUTED}>
+        kisebb M → részletesebb rajz
+      </text>
+      <line x1="196" y1="64" x2="364" y2="64" stroke={PURPLE} strokeWidth={5} strokeLinecap="round" />
+      <circle cx="196" cy="64" r={4.5} fill={PURPLE} />
+      <circle cx="364" cy="64" r={4.5} fill={PURPLE} />
+      <text x="402" y="68" textAnchor="middle" fontSize={13} fontWeight={800} fill={PURPLE}>
+        {length1}
+      </text>
+
+      {/* 2. térkép */}
+      <rect x="22" y="96" width="416" height="44" rx={8} fill="#ffffff" stroke={INDIGO} strokeWidth={1.4} />
+      <text x="34" y="115" fontSize={11} fontWeight={800} fill={INDIGO}>
+        2. térkép ({scale2})
+      </text>
+      <text x="34" y="131" fontSize={10} fontWeight={700} fill={MUTED}>
+        3-szor nagyobb M → 3-szor rövidebb!
+      </text>
+      <line x1="196" y1="118" x2="252" y2="118" stroke={INDIGO} strokeWidth={5} strokeLinecap="round" />
+      <circle cx="196" cy="118" r={4.5} fill={INDIGO} />
+      <circle cx="252" cy="118" r={4.5} fill={INDIGO} />
+      <text x="402" y="122" textAnchor="middle" fontSize={13} fontWeight={800} fill={INDIGO}>
+        {length2}
+      </text>
+
+      {/* Fordított arányosság sáv */}
+      <rect x="22" y="148" width="416" height="26" rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.2} />
+      <text x="230" y="165" textAnchor="middle" fontSize={11} fontWeight={800} fill="#065f46">
+        Fordított arányosság: d₁ · M₁ = d₂ · M₂  (12 · 50 000 = 4 · 150 000 = 600 000 cm)
+      </text>
+
+      {captionLines.map((line, li) => (
+        <text
+          key={`cap-${li}`}
+          x={width / 2}
+          y={baseH + 10 + li * 16}
+          textAnchor="middle"
+          fontSize={12}
+          fontWeight={700}
+          fill={INDIGO}
+        >
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Nagyságrendi ellenőrzés és felvételi buktató-pajzs
+// ─────────────────────────────────────────────────────────────
+
+export function ScaleSanityCheckCard({
+  caption,
+  maxWidth = 460,
+}: {
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const captionLines = wrapSvgCaption(caption, 56);
+  const width = 460;
+  const baseH = 152;
+  const height = baseH + (captionLines.length > 0 ? 12 + captionLines.length * 16 : 0);
+
+  const cards = [
+    {
+      title: '1. Iránypróba',
+      line1: '1 : M → Rajz < Való',
+      line2: 'M : 1 → Rajz > Való',
+      bg: LILAC,
+      stroke: PURPLE,
+      fg: '#4c1d95',
+    },
+    {
+      title: '2. Nullaszámlálás',
+      line1: '1 m = 100 cm (2 nulla)',
+      line2: '1 km = 100 000 cm (5!)',
+      bg: SOFT_AMBER,
+      stroke: AMBER,
+      fg: '#92400e',
+    },
+    {
+      title: '3. Terület-csapda',
+      line1: 'Hossz: 1 : M',
+      line2: 'Terület: 1 : M²',
+      bg: SOFT_ROSE,
+      stroke: ROSE,
+      fg: '#9f1239',
+    },
+  ];
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label="Három nagyságrendi ellenőrző szabály méretarányos felvételi feladatokhoz"
+      style={{ maxWidth }}
+    >
+      <rect x="8" y="8" width="444" height="136" rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x="230" y="29" textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        3 másodperces nagyságrendi ellenőrzés beadás előtt
+      </text>
+
+      {cards.map((c, idx) => {
+        const x = 18 + idx * 144;
+        return (
+          <g key={c.title}>
+            <rect x={x} y="42" width="136" height="88" rx={9} fill={c.bg} stroke={c.stroke} strokeWidth={1.5} />
+            <text x={x + 68} y="62" textAnchor="middle" fontSize={11.5} fontWeight={800} fill={c.fg}>
+              {c.title}
+            </text>
+            <line x1={x + 12} y1="71" x2={x + 124} y2="71" stroke={c.stroke} strokeOpacity={0.35} strokeWidth={1.2} />
+            <text x={x + 68} y="92" textAnchor="middle" fontSize={10.5} fontWeight={700} fill={SLATE}>
+              {c.line1}
+            </text>
+            <text x={x + 68} y="112" textAnchor="middle" fontSize={10.5} fontWeight={800} fill={c.fg}>
+              {c.line2}
+            </text>
+          </g>
+        );
+      })}
 
       {captionLines.map((line, li) => (
         <text

@@ -3,6 +3,8 @@ import {
   InterceptTriangleFigure,
   LinearGraphFigure,
   PointOnLineFigure,
+  TariffComparisonFigure,
+  TwoPointFormulaFigure,
 } from './figures';
 
 /**
@@ -12,11 +14,12 @@ import {
 export const linearisExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
-    body: `A 8. osztályos központi felvételin az **5. feladat** kedvelt típusa a **lineáris függvény** ($f(x) = ax + b$). Egyetlen megadott egyenlethez általában **4–5 részkérdés** kapcsolódik (összesen $5$–$6$ pontért): függvényérték kiszámítása, a két tengelymetszet és a zérushely meghatározása, annak eldöntése, hogy egy pont rajta van-e a grafikonon, a tengelyekkel közrezárt háromszög területe, valamint egy másik egyenessel alkotott metszéspont vagy párhuzamos egyenes felírása.`,
+    body: `A 8. osztályos központi felvételin az **5. feladat** kedvelt típusa a **lineáris függvény** ($f(x) = ax + b$). Egyetlen megadott egyenlethez általában **4–5 részkérdés** kapcsolódik (összesen $5$–$6$ pontért): függvényérték kiszámítása, a két tengelymetszet és a zérushely meghatározása, annak eldöntése, hogy egy pont rajta van-e a grafikonon, a tengelyekkel közrezárt háromszög területe, valamint egy másik egyenessel alkotott metszéspont vagy párhuzamos egyenes felírása. Gyakoriak továbbá a hétköznapi díjcsomagos és kiürülő tartályos lineáris modellek is.`,
     typicalTasks: [
       'Add meg az f(x) = ax + b függvény x- és y-tengelymetszetét, majd számítsd ki a tengelyekkel bezárt háromszög területét!',
       'Döntsd el számolással, hogy a P(x₀; y₀) pont rajta van-e az egyenesen, és írj fel egy vele párhuzamos egyenest!',
-      'Számítsd ki két lineáris függvény metszéspontját, és olvasd le a képletet a grafikonról!',
+      'Számítsd ki két lineáris függvény metszéspontját, és olvasd le a képletet grafikonról vagy két adott pontból!',
+      'Hasonlíts össze két díjcsomagot (alapdíj + egységár) lineáris függvényekkel!',
     ],
   },
 
@@ -24,9 +27,37 @@ export const linearisExamples: LessonBlock[] = [
   { type: 'section', title: 'Alapfeladatok' },
   {
     type: 'example',
+    title: 'Speciális lineáris függvények: egyenes arányosság és állandó függvény',
+    difficulty: 1,
+    basedOn: 'A lineáris függvény képlete: f(x) = ax + b és speciális esetei',
+    problem: `Adott három lineáris függvény: $f(x) = -4x$, $g(x) = 5$ és $h(x) = 2x - 3$.
+a) Melyik grafikonja megy át az origón (egyenes arányosság)?
+b) Melyik grafikonja vízszintes egyenes, és van-e ennek zérushelye?
+c) Számítsd ki az $f(-2) + g(100) + h(3)$ kifejezés értékét!`,
+    steps: [
+      {
+        text: `**a)** Az $f(x) = ax + b$ egyenes pontosan akkor megy át a $(0; 0)$ origón, ha **$b = 0$**.
+Ez az **$f(x) = -4x$** függvénynél teljesül (itt $a = -4$, $b = 0$).`,
+      },
+      {
+        text: `**b)** A grafikon pontosan akkor vízszintes, ha a meredeksége **$a = 0$** (állandó / konstans függvény).
+Ez a **$g(x) = 5$** függvény, amely minden $x$-hez $5$-öt rendel. Mivel $g(x) = 5 \\neq 0$, a grafikon párhuzamos az $x$-tengellyel és soha nem metszi azt — tehát **nincs zérushelye**.`,
+      },
+      {
+        text: `**c)** Számoljuk ki külön-külön a három függvényértéket:
+- $f(-2) = -4 \\cdot (-2) = 8$
+- $g(100) = 5$ *(minden $x$-re $5$!)*
+- $h(3) = 2 \\cdot 3 - 3 = 3$
+Összegezve: $8 + 5 + 3 = \\mathbf{16}$.`,
+      },
+    ],
+    answer: `a) $f(x) = -4x$; b) $g(x) = 5$, nincs zérushelye; c) $16$.`,
+  },
+  {
+    type: 'example',
     title: 'Meredekség, y-tengelymetszet és függvényérték számítása',
     difficulty: 1,
-    basedOn: 'A meredekség (a) és az y-tengelymetszet (b) jelentése',
+    basedOn: 'A meredekség (a) jelentése és a lépcső-módszer (Δy / Δx)',
     problem: `Adott az $f(x) = -2x + 7$ lineáris függvény.
 a) Mennyi az egyenes meredeksége és hol metszi az $y$-tengelyt?
 b) Mennyi $f(-3)$ és $f(5)$ értéke?
@@ -52,7 +83,7 @@ $$-2x + 7 = 15 \\implies -2x = 8 \\implies x = \\mathbf{-4}$$`,
     type: 'example',
     title: 'Zérushely meghatározása és grafikon rajzolása',
     difficulty: 1,
-    basedOn: 'Zérushely és a grafikon ábrázolása',
+    basedOn: 'Zérushely (f(x) = 0) és a grafikon gyors ábrázolása két ponttal',
     problem: `Adott az $f(x) = \\frac{1}{2}x - 2$ lineáris függvény.
 a) Határozd meg a függvény zérushelyét és az $x$-tengellyel alkotott metszéspontját!
 b) Rajzold fel a függvény grafikonját a $(0; b)$ pontból induló lépcsőzéssel!`,
@@ -88,7 +119,7 @@ A zérushely tehát $x = 4$, az $x$-tengellyel alkotott metszéspont pedig a **$
     type: 'example',
     title: 'Rajta van-e a pont az egyenesen?',
     difficulty: 1,
-    basedOn: 'Pont illeszkedése az egyenesre és párhuzamos egyenesek',
+    basedOn: 'Pont illeszkedése az egyenesre és hiányzó koordináta keresése',
     problem: `Az alábbi pontok közül melyik fekszik rajta az $f(x) = 3x - 5$ egyenesen: $A(4; 7)$, $B(-2; -1)$, $C(0; -5)$?`,
     steps: [
       {
@@ -107,9 +138,34 @@ A zérushely tehát $x = 4$, az $x$-tengellyel alkotott metszéspont pedig a **$
   { type: 'section', title: 'Közepes feladatok' },
   {
     type: 'example',
+    title: 'Függőleges eltolás és a zérushely változása',
+    difficulty: 2,
+    basedOn: 'Az y-tengelymetszet (b) és a függőleges eltolás',
+    problem: `Az $f(x) = \\frac{1}{2}x - 1$ lineáris függvény grafikonját $4$ egységgel **felfelé** toljuk, így megkapjuk a $g$ függvény grafikonját.
+a) Írd fel a $g(x)$ hozzárendelési szabályt!
+b) Hol metszi a $g$ egyenes az $y$-tengelyt?
+c) Határozd meg mindkét függvény zérushelyét!`,
+    steps: [
+      {
+        text: `**a)** Függőleges eltoláskor a meredekség ($a = \\frac{1}{2}$) változatlan marad, csak a $b$ konstans tag nő $4$-gyel:
+$$g(x) = \\frac{1}{2}x - 1 + 4 = \\mathbf{\\frac{1}{2}x + 3}$$`,
+      },
+      {
+        text: `**b)** A $g$ szabályában $b = 3$, tehát az $y$-tengelymetszet a **$(0; 3)$** pont.`,
+      },
+      {
+        text: `**c)** A két zérushely az $f(x) = 0$ és a $g(x) = 0$ egyenletből:
+- $f$: $\\frac{1}{2}x - 1 = 0 \\implies \\frac{1}{2}x = 1 \\implies x = \\mathbf{2}$
+- $g$: $\\frac{1}{2}x + 3 = 0 \\implies \\frac{1}{2}x = -3 \\implies x = \\mathbf{-6}$`,
+      },
+    ],
+    answer: `a) $g(x) = \\frac{1}{2}x + 3$; b) $(0; 3)$; c) $f$ zérushelye $x = 2$, $g$ zérushelye $x = -6$.`,
+  },
+  {
+    type: 'example',
     title: 'Lineáris függvény szabályának leolvasása két pontból',
     difficulty: 2,
-    basedOn: 'A meredekség (a) és az y-tengelymetszet (b) jelentése',
+    basedOn: 'A képlet leolvasása grafikonról és két megadott pontból',
     problem: `Egy $f$ lineáris függvény grafikonja áthalad az $A(0; -1)$ és a $B(3; 5)$ pontokon. Írd fel az $f(x) = ax + b$ hozzárendelési szabályt!`,
     figure: (
       <LinearGraphFigure
@@ -146,7 +202,7 @@ $$f(x) = 2x - 1$$
     type: 'example',
     title: 'Párhuzamos egyenes felírása adott ponton át',
     difficulty: 2,
-    basedOn: 'Pont illeszkedése az egyenesre és párhuzamos egyenesek',
+    basedOn: 'Párhuzamos egyenesek és azonos tengelymetszetű egyenesek',
     problem: `Írd fel annak a $g$ lineáris függvénynek a szabályát, amelynek grafikonja **párhuzamos** az $f(x) = -\\frac{1}{2}x + 4$ egyenessel, és áthalad a $P(6; -1)$ ponton!`,
     steps: [
       {
@@ -200,6 +256,44 @@ Tehát a két egyenes metszéspontja az **$M(3; 3)$** pont.`,
       },
     ],
     answer: `A metszéspont koordinátái: $(3; 3)$.`,
+  },
+  {
+    type: 'example',
+    title: 'Hétköznapi modell: két mobil-díjcsomag összehasonlítása',
+    difficulty: 2,
+    basedOn: 'Hétköznapi lineáris modellek és ellenőrzés',
+    problem: `Két mobilnet-díjcsomag közül választhatunk:
+- **A csomag:** $3000\\text{ Ft}$ havi alapdíj + $500\\text{ Ft/GB}$ adatdíj;
+- **B csomag:** nincs alapdíj, de minden GB adat $1000\\text{ Ft}$-ba kerül.
+a) Írd fel a két havi költségfüggvényt (ezer Ft-ban, $x$ a felhasznált GB-ok száma)!
+b) Hány GB adatforgalomnál kerül pontosan ugyanannyiba a két csomag?
+c) Melyik csomag olcsóbb $10\\text{ GB}$ esetén, és mennyivel?`,
+    figure: (
+      <TariffComparisonFigure
+        title="A csomag (0,5x + 3) és B csomag (1x) havi költsége"
+        xAxisLabel="Adatforgalom (GB)"
+        yAxisLabel="Költség (ezer Ft)"
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Ezer Ft-ban számolva az alapdíjak $b_A = 3$ és $b_B = 0$, az egységárak pedig $a_A = 0{,}5$ és $a_B = 1$:
+- $A(x) = 0{,}5x + 3$
+- $B(x) = x$`,
+      },
+      {
+        text: `**b)** Akkor kerülnek ugyanannyiba, amikor $A(x) = B(x)$:
+$$0{,}5x + 3 = x \\implies 3 = 0{,}5x \\implies x = \\mathbf{6\\text{ GB}}$$
+*Ellenőrzés:* $A(6) = 0{,}5 \\cdot 6 + 3 = 6\\text{ ezer Ft} = 6000\\text{ Ft}$, és $B(6) = 6000\\text{ Ft}$. ✓`,
+      },
+      {
+        text: `**c)** Helyettesítsük be $x = 10$-et mindkét képletbe:
+- $A(10) = 0{,}5 \\cdot 10 + 3 = 8\\text{ ezer Ft} = 8000\\text{ Ft}$
+- $B(10) = 10\\text{ ezer Ft} = 10\\,000\\text{ Ft}$
+Tehát $10\\text{ GB}$ esetén az **A csomag** olcsóbb, mégpedig **$2000\\text{ Ft}$-tal**.`,
+      },
+    ],
+    answer: `a) $A(x) = 0{,}5x + 3$, $B(x) = x$ (ezer Ft); b) $6\\text{ GB}$-nál ($6000\\text{ Ft}$); c) az A csomag $2000\\text{ Ft}$-tal olcsóbb.`,
   },
 
   // ── Nehéz feladatok (difficulty: 3) ────────────────────────
@@ -266,10 +360,19 @@ $$\\frac{b^2}{4} = 16 \\implies b^2 = 64$$`,
     type: 'example',
     title: 'Ismeretlen koordináta és egyenlet felírása két általános pontból',
     difficulty: 3,
-    basedOn: 'A lineáris függvény képlete: f(x) = ax + b',
+    basedOn: 'A képlet leolvasása grafikonról és két megadott pontból',
     problem: `Egy $f(x) = ax + b$ lineáris függvény grafikonja áthalad az $A(-2; -1)$ és a $B(4; 11)$ pontokon.
 a) Határozd meg $a$ és $b$ értékét!
 b) Mekkora legyen $k$, hogy a $C(k; 17)$ pont is rajta legyen az egyenesen?`,
+    figure: (
+      <TwoPointFormulaFigure
+        title="Két általános pontból egyenes: A(−2; −1) és B(4; 11)"
+        p1={{ x: -2, y: -1, label: 'A(−2; −1)' }}
+        p2={{ x: 4, y: 11, label: 'B(4; 11)' }}
+        bounds={{ xMin: -3, xMax: 6, yMin: -2, yMax: 12 }}
+        footer="a = (11 − (−1)) / (4 − (−2)) = 12 / 6 = 2   →   b = 11 − 2·4 = 3   →   f(x) = 2x + 3"
+      />
+    ),
     steps: [
       {
         text: `**a) Meredekség kiszámítása a két pontból:**
@@ -288,6 +391,79 @@ $$2k + 3 = 17 \\implies 2k = 14 \\implies k = \\mathbf{7}$$`,
     ],
     answer: `a) $a = 2$, $b = 3$, tehát $f(x) = 2x + 3$; b) $k = 7$.`,
   },
+  {
+    type: 'example',
+    title: 'Azonos y-tengelymetszetű egyenesek és az x-tengellyel bezárt háromszög',
+    difficulty: 3,
+    basedOn: 'Párhuzamos egyenesek és azonos tengelymetszetű egyenesek',
+    problem: `Adott az $f(x) = 2x + 4$ és a $g(x) = -x + 4$ lineáris függvény.
+a) Hol metszi egymást a két egyenes?
+b) Határozd meg mindkét egyenes $x$-tengellyel alkotott metszéspontját ($A$ és $B$)!
+c) Számítsd ki a két egyenes és az $x$-tengely által közrezárt $ABM$ háromszög területét!`,
+    figure: (
+      <LinearGraphFigure
+        title="Az f(x) = 2x + 4 és g(x) = −x + 4 egyenesek háromszöge"
+        lines={[
+          { a: 2, b: 4, label: 'f', color: '#4f46e5', labelX: -1.5, labelDy: -12 },
+          { a: -1, b: 4, label: 'g', color: '#e11d48', labelX: 2.5, labelDy: -12 },
+        ]}
+        points={[
+          { x: 0, y: 4, label: 'M(0; 4)', color: '#059669', dx: 8, dy: -6 },
+          { x: -2, y: 0, label: 'A(−2; 0)', color: '#4f46e5', dx: -46, dy: 14 },
+          { x: 4, y: 0, label: 'B(4; 0)', color: '#e11d48', dx: 6, dy: 14 },
+        ]}
+        bounds={{ xMin: -3, xMax: 5, yMin: -1, yMax: 5 }}
+        footer="Alap AB = 4 − (−2) = 6, magasság m = 4  →  T = (6 · 4) / 2 = 12 területegység"
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Mindkét egyenesben $b = 4$, a meredekségeik viszont különbözőek ($2 \\neq -1$), tehát **számolás nélkül** is látszik, hogy a közös pontjuk az $y$-tengelymetszet: **$M(0; 4)$**.`,
+      },
+      {
+        text: `**b)** Számoljuk ki a két zérushelyet:
+- $f(x) = 0 \\implies 2x + 4 = 0 \\implies x = -2$, tehát **$A(-2; 0)$**.
+- $g(x) = 0 \\implies -x + 4 = 0 \\implies x = 4$, tehát **$B(4; 0)$**.`,
+      },
+      {
+        text: `**c)** Az $ABM$ háromszög $AB$ alapja az $x$-tengelyen fekszik, hossza $4 - (-2) = 6\\text{ egység}$.
+Az $M(0; 4)$ csúcs távolsága az $x$-tengelytől (a háromszög magassága) $m = 4\\text{ egység}$.
+$$T = \\frac{6 \\cdot 4}{2} = \\mathbf{12\\text{ területegység}}$$`,
+      },
+    ],
+    answer: `a) $M(0; 4)$; b) $A(-2; 0)$ és $B(4; 0)$; c) $12$ területegység.`,
+  },
+  {
+    type: 'example',
+    title: 'Kiürülő víztartály: lineáris modell negatív meredekséggel',
+    difficulty: 3,
+    basedOn: 'Hétköznapi lineáris modellek és ellenőrzés',
+    problem: `Egy $240$ literes víztartályból megnyitott csapon át egyenletesen, percenként $15$ liter víz folyik ki.
+a) Írd fel a $t$ perc elteltével a tartályban maradó vízmennyiséget megadó $V(t)$ lineáris függvényt!
+b) Hány liter víz van még a tartályban $6$ perc elteltével?
+c) Hány perc múlva lesz a tartályban pontosan $60$ liter víz?
+d) Mennyi idő alatt ürül ki teljesen a tartály (mi a függvény zérushelye)?`,
+    steps: [
+      {
+        text: `**a)** A kezdőérték $b = 240$ (liter), a változás üteme pedig **negatív**, mert a víz fogy: $a = -15$ (liter/perc).
+$$V(t) = -15t + 240 \\quad (0 \\le t \\le 16)$$`,
+      },
+      {
+        text: `**b)** Helyettesítsük be $t = 6$-ot:
+$$V(6) = -15 \\cdot 6 + 240 = -90 + 240 = \\mathbf{150\\text{ liter}}$$`,
+      },
+      {
+        text: `**c)** Keressük azt a $t$ időpontot, amikor $V(t) = 60$:
+$$-15t + 240 = 60 \\implies 15t = 180 \\implies t = \\mathbf{12\\text{ perc}}$$`,
+      },
+      {
+        text: `**d)** Teljes kiürüléskor $V(t) = 0$:
+$$-15t + 240 = 0 \\implies 15t = 240 \\implies t = \\mathbf{16\\text{ perc}}$$
+*Ellenőrzés:* $16 \\cdot 15 = 240$ liter folyik ki. ✓`,
+      },
+    ],
+    answer: `a) $V(t) = -15t + 240$; b) $150\\text{ liter}$; c) $12\\text{ perc}$; d) $16\\text{ perc}$.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
@@ -304,6 +480,20 @@ $$2k + 3 = 17 \\implies 2k = 14 \\implies k = \\mathbf{7}$$`,
     wrong: `„A $2x + 1 = -x + 7$ egyenletből $x = 2$, tehát a metszéspont $2$.”`,
     why: `A két egyenes metszéspontja egy **pont a síkban**, ezért **mindkét koordinátájára** $(x; y)$ szükség van!`,
     right: `Miután megkaptad $x = 2$-t, helyettesítsd vissza valamelyik képletbe ($y = 2 \\cdot 2 + 1 = 5$), és írd le rendezett párként: **$(2; 5)$**!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Fordított hányados vagy felcserélt sorrend a meredekség képletében',
+    wrong: `„Az $A(1; 3)$ és $B(5; 5)$ pontokon átmenő egyenes meredeksége $a = \\frac{5 - 1}{5 - 3} = 2$.”`,
+    why: `A meredekség **nem** $\\frac{\\Delta x}{\\Delta y}$, hanem **$\\frac{\\Delta y}{\\Delta x}$** — mindig az $y$-ok különbsége kerül a számlálóba, és az $x$-ek különbsége a nevezőbe, **azonos pontsorrendben**!`,
+    right: `Helyesen: $a = \\frac{y_B - y_A}{x_B - x_A} = \\frac{5 - 3}{5 - 1} = \\frac{2}{4} = \\mathbf{\\frac{1}{2}}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Párhuzamos egyenesnél a tengelymetszetet másolják a meredekség helyett',
+    wrong: `„Az $y = 3x - 2$ egyenessel párhuzamos és a $(0; 5)$ ponton átmenő egyenes: $y = 5x - 2$.”`,
+    why: `Párhuzamosságnál a **meredekség ($a$) egyezik meg**, nem a $b$! A $(0; 5)$ pont pedig az új $y$-tengelymetszetet ($b = 5$) adja meg.`,
+    right: `A meredekség marad $a = 3$, az új tengelymetszet $b = 5$, tehát a helyes egyenlet: **$y = 3x + 5$**.`,
   },
   {
     type: 'tip',
@@ -408,6 +598,6 @@ $$T = \\frac{\\frac{4}{3} \\cdot 4}{2} = \\frac{8}{3} = \\mathbf{2\\frac{2}{3}\\
   {
     type: 'link',
     target: 'theory',
-    body: 'Ha szeretnéd átismételni a meredekség, a zérushely, a párhuzamosság vagy a területszámítás szabályait, térj vissza a Tananyag fülre.',
+    body: 'Ha szeretnéd átismételni a meredekség, a függőleges eltolás, a zérushely, a párhuzamosság, a területszámítás vagy a hétköznapi modellek szabályait, térj vissza a Tananyag fülre.',
   },
 ];

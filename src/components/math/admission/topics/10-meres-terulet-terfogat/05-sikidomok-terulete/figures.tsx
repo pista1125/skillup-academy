@@ -948,3 +948,485 @@ export function CompositePolygonAreaFigure({
     </svg>
   );
 }
+
+/**
+ * 6. Paralelogramma kétféle magassága: T = a · ma = b · mb.
+ */
+export function ParallelogramTwoHeightsFigure({
+  title,
+  footer,
+  ariaLabel = 'Paralelogramma mindkét oldalához tartozó magasságának szemléltetése',
+  maxWidth = 460,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const baseH = 236;
+  const A: Pt = { x: 96, y: 174 };
+  const B: Pt = { x: 296, y: 174 };
+  const D: Pt = { x: 156, y: 62 };
+  const C: Pt = { x: 356, y: 62 };
+  const Ta: Pt = { x: D.x, y: A.y };
+  // Vetület D-ből BC-re: BC irányvektor = (60, -112), egységvektor ~ (0.472, -0.881)
+  // D - B = (-140, -112); (D-B)·u = -140*0.472 + 112*0.881 = -66.08 + 98.67 = 32.59
+  const ux = 60 / Math.hypot(60, -112);
+  const uy = -112 / Math.hypot(60, -112);
+  const proj = (D.x - B.x) * ux + (D.y - B.y) * uy;
+  const Tb: Pt = { x: B.x + proj * ux, y: B.y + proj * uy };
+  const titleText = title ?? 'Paralelogramma kétféle magassága: T = a · ma = b · mb';
+  const footerLines = wrapFooterLines(
+    footer ?? 'Ugyanazt a területet megkapod az a oldallal és ma-val, illetve a b oldallal és mb-vel is.',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`}
+        fill="rgba(79, 70, 229, 0.1)"
+        stroke={INDIGO}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+
+      {/* ma magasság */}
+      <line x1={D.x} y1={D.y} x2={Ta.x} y2={Ta.y} stroke={ROSE} strokeWidth={2.4} />
+      <RightAngleMark vx={Ta.x} vy={Ta.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+
+      {/* mb magasság (D-ből BC-re) */}
+      <line x1={D.x} y1={D.y} x2={Tb.x} y2={Tb.y} stroke={AMBER} strokeWidth={2.4} />
+      <RightAngleMark
+        vx={Tb.x}
+        vy={Tb.y}
+        ux={D.x - Tb.x}
+        uy={D.y - Tb.y}
+        wx={C.x - Tb.x}
+        wy={C.y - Tb.y}
+        r={11}
+        color={EMERALD}
+      />
+
+      <text x={(A.x + B.x) / 2 + 12} y={A.y + 19} textAnchor="middle" fontSize={13} fontWeight={700} fill={INDIGO}>
+        a
+      </text>
+      <text x={(B.x + C.x) / 2 + 16} y={(B.y + C.y) / 2 + 14} fontSize={13} fontWeight={700} fill={PURPLE}>
+        b
+      </text>
+      <text x={Ta.x - 10} y={(D.y + Ta.y) / 2 + 10} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        m<tspan dy={3} fontSize={9.5}>a</tspan>
+      </text>
+      <text x={(D.x + Tb.x) / 2 + 8} y={(D.y + Tb.y) / 2 - 8} fontSize={12.5} fontWeight={700} fill={AMBER}>
+        m<tspan dy={3} fontSize={9.5}>b</tspan>
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={216 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 7. Derékszögű trapéz: az egyik szár maga a magasság, a másik oldalon derékszögű háromszög keletkezik.
+ */
+export function RightTrapezoidFigure({
+  aLabel = 'a = 14 cm',
+  cLabel = 'c = 8 cm',
+  mLabel = 'm = 8 cm',
+  legLabel = '10 cm',
+  title,
+  footer,
+  ariaLabel = 'Derékszögű trapéz alapjai, magassága és levágott derékszögű háromszöge',
+  maxWidth = 460,
+}: {
+  aLabel?: string;
+  cLabel?: string;
+  mLabel?: string;
+  legLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const baseH = 236;
+  const A: Pt = { x: 112, y: 174 };
+  const B: Pt = { x: 344, y: 174 };
+  const C: Pt = { x: 256, y: 62 };
+  const D: Pt = { x: 112, y: 62 };
+  const T: Pt = { x: C.x, y: A.y };
+  const titleText = title ?? 'Derékszögű trapéz: a merőleges szár maga a magasság';
+  const footerLines = wrapFooterLines(
+    footer ?? 'A jobb oldali magasságvonal egy téglalapra és egy (a − c) befogójú derékszögű háromszögre bontja.',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`}
+        fill="rgba(79, 70, 229, 0.12)"
+        stroke={INDIGO}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+      <line x1={C.x} y1={C.y} x2={T.x} y2={T.y} stroke={ROSE} strokeWidth={2.2} strokeDasharray="5 3" />
+      <RightAngleMark vx={A.x} vy={A.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+      <RightAngleMark vx={D.x} vy={D.y} ux={1} uy={0} wx={0} wy={1} r={11} color={EMERALD} />
+      <RightAngleMark vx={T.x} vy={T.y} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+
+      <text x={(A.x + B.x) / 2} y={A.y + 19} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        {aLabel}
+      </text>
+      <text x={(C.x + D.x) / 2} y={D.y - 8} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        {cLabel}
+      </text>
+      <text x={A.x - 10} y={(A.y + D.y) / 2 + 4} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        {mLabel}
+      </text>
+      <text x={(B.x + C.x) / 2 + 12} y={(B.y + C.y) / 2 - 2} fontSize={12.5} fontWeight={700} fill={PURPLE}>
+        {legLabel}
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={216 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 8. Négyzetrácson lévő ferde háromszög területe befoglaló téglalapból való kivonással.
+ */
+export function GridPolygonBoundingBoxFigure({
+  title,
+  footer,
+  ariaLabel = 'Négyzetrácson lévő ferde háromszög területe a befoglaló téglalapból három derékszögű háromszög levonásával',
+  maxWidth = 460,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const baseH = 244;
+  const cell = 28;
+  const cols = 5;
+  const rows = 4;
+  const ox = 64;
+  const oy = 52;
+
+  // Háromszög csúcsai rács-koordinátákban: A=(0,4), B=(5,3), C=(2,0)
+  const A: Pt = { x: ox + 0 * cell, y: oy + 4 * cell };
+  const B: Pt = { x: ox + 5 * cell, y: oy + 3 * cell };
+  const C: Pt = { x: ox + 2 * cell, y: oy + 0 * cell };
+  const TL: Pt = { x: ox, y: oy };
+  const TR: Pt = { x: ox + 5 * cell, y: oy };
+  const BR: Pt = { x: ox + 5 * cell, y: oy + 4 * cell };
+
+  const titleText = title ?? 'Ferde sokszög a rácson: befoglaló téglalap − sarokháromszögek';
+  const footerLines = wrapFooterLines(
+    footer ?? 'T = 5·4 − (2·4/2 + 3·3/2 + 5·1/2) = 20 − (4 + 4,5 + 2,5) = 9 egységnégyzet.',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      {/* Négyzetrács */}
+      {Array.from({ length: cols + 1 }).map((_, c) => (
+        <line key={`v-${c}`} x1={ox + c * cell} y1={oy} x2={ox + c * cell} y2={oy + rows * cell} stroke="#e2e8f0" strokeWidth={1} />
+      ))}
+      {Array.from({ length: rows + 1 }).map((_, r) => (
+        <line key={`h-${r}`} x1={ox} y1={oy + r * cell} x2={ox + cols * cell} y2={oy + r * cell} stroke="#e2e8f0" strokeWidth={1} />
+      ))}
+
+      {/* Három levonandó sarokháromszög */}
+      <polygon points={`${TL.x},${TL.y} ${C.x},${C.y} ${A.x},${A.y}`} fill="rgba(225, 29, 72, 0.12)" stroke="none" />
+      <polygon points={`${C.x},${C.y} ${TR.x},${TR.y} ${B.x},${B.y}`} fill="rgba(225, 29, 72, 0.12)" stroke="none" />
+      <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${BR.x},${BR.y}`} fill="rgba(225, 29, 72, 0.12)" stroke="none" />
+
+      {/* Befoglaló téglalap szaggatottal */}
+      <rect
+        x={ox}
+        y={oy}
+        width={cols * cell}
+        height={rows * cell}
+        fill="none"
+        stroke={MUTED}
+        strokeWidth={1.8}
+        strokeDasharray="5 3"
+      />
+      <RightAngleMark vx={TL.x} vy={TL.y} ux={1} uy={0} wx={0} wy={1} r={9} color={EMERALD} />
+      <RightAngleMark vx={TR.x} vy={TR.y} ux={-1} uy={0} wx={0} wy={1} r={9} color={EMERALD} />
+
+      {/* Keresett háromszög */}
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.2)"
+        stroke={INDIGO}
+        strokeWidth={2.5}
+        strokeLinejoin="round"
+      />
+
+      <text x={ox + 20} y={oy + 38} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+        T<tspan dy={3} fontSize={8.5}>1</tspan>
+      </text>
+      <text x={ox + 114} y={oy + 32} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+        T<tspan dy={3} fontSize={8.5}>2</tspan>
+      </text>
+      <text x={ox + 118} y={oy + 106} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+        T<tspan dy={3} fontSize={8.5}>3</tspan>
+      </text>
+
+      {/* Jobb oldali összegzés */}
+      <text x={232} y={76} fontSize={12} fontWeight={700} fill={SLATE}>
+        Befoglaló téglalap: 5 × 4 = 20
+      </text>
+      <text x={232} y={102} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        T<tspan dy={3} fontSize={8.5}>1</tspan><tspan dy={-3}> = (2 · 4) / 2 = 4</tspan>
+      </text>
+      <text x={232} y={124} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        T<tspan dy={3} fontSize={8.5}>2</tspan><tspan dy={-3}> = (3 · 3) / 2 = 4,5</tspan>
+      </text>
+      <text x={232} y={146} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        T<tspan dy={3} fontSize={8.5}>3</tspan><tspan dy={-3}> = (5 · 1) / 2 = 2,5</tspan>
+      </text>
+      <text x={232} y={172} fontSize={12} fontWeight={700} fill={INDIGO}>
+        T = 20 − 11 = 9
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={224 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 9. Terület és Pitagorasz-tétel együtt: egyenlő szárú háromszög, húrtrapéz, rombusz.
+ */
+export function PythagorasAreaFigure({
+  mode = 'isosceles-triangle',
+  title,
+  footer,
+  ariaLabel = 'Hiányzó magasság vagy átló kiszámítása Pitagorasz-tétellel a területhez',
+  maxWidth = 460,
+}: {
+  mode?: 'isosceles-triangle' | 'isosceles-trapezoid' | 'rhombus-half';
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const baseH = 236;
+
+  if (mode === 'isosceles-trapezoid') {
+    const A: Pt = { x: 86, y: 172 };
+    const B: Pt = { x: 374, y: 172 };
+    const C: Pt = { x: 314, y: 66 };
+    const D: Pt = { x: 146, y: 66 };
+    const T1: Pt = { x: D.x, y: A.y };
+    const T2: Pt = { x: C.x, y: A.y };
+    const titleText = title ?? 'Húrtrapéz magassága Pitagorasz-tétellel';
+    const footerLines = wrapFooterLines(
+      footer ?? 'A két levágott szakasz egyenlő: (16 − 10) / 2 = 3 cm. Így m² + 3² = 5² → m = 4 cm.',
+      W,
+    );
+    const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+        <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+          {titleText}
+        </text>
+
+        <polygon
+          points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`}
+          fill="rgba(79, 70, 229, 0.1)"
+          stroke={INDIGO}
+          strokeWidth={2.4}
+          strokeLinejoin="round"
+        />
+        {/* Kiemelt bal oldali derékszögű háromszög */}
+        <polygon
+          points={`${A.x},${A.y} ${T1.x},${T1.y} ${D.x},${D.y}`}
+          fill="rgba(225, 29, 72, 0.14)"
+          stroke={ROSE}
+          strokeWidth={1.8}
+        />
+        <line x1={D.x} y1={D.y} x2={T1.x} y2={T1.y} stroke={ROSE} strokeWidth={2.4} />
+        <line x1={C.x} y1={C.y} x2={T2.x} y2={T2.y} stroke={MUTED} strokeWidth={1.8} strokeDasharray="5 3" />
+        <RightAngleMark vx={T1.x} vy={T1.y} ux={-1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+
+        <text x={(D.x + C.x) / 2} y={D.y - 8} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+          c = 10 cm
+        </text>
+        <text x={(A.x + T1.x) / 2} y={A.y + 18} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={ROSE}>
+          3 cm
+        </text>
+        <text x={(T1.x + T2.x) / 2} y={A.y + 18} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+          10 cm
+        </text>
+        <text x={(T2.x + B.x) / 2} y={A.y + 18} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={MUTED}>
+          3 cm
+        </text>
+        <text x={(A.x + D.x) / 2 - 10} y={(A.y + D.y) / 2} textAnchor="end" fontSize={12.5} fontWeight={700} fill={PURPLE}>
+          5 cm
+        </text>
+        <text x={T1.x + 8} y={(D.y + T1.y) / 2 + 4} fontSize={12.5} fontWeight={700} fill={ROSE}>
+          m = ?
+        </text>
+
+        {footerLines.map((line, i) => (
+          <text key={i} x={18} y={216 + i * 14} fontSize={10.8} fill={MUTED}>
+            {line}
+          </text>
+        ))}
+      </svg>
+    );
+  }
+
+  if (mode === 'rhombus-half') {
+    const cx = 230;
+    const cy = 114;
+    const rx = 106;
+    const ry = 70;
+    const titleText = title ?? 'Rombusz négy egybevágó derékszögű háromszögre bomlik';
+    const footerLines = wrapFooterLines(
+      footer ?? 'A félátlók (e/2 és f/2) befogók, a rombusz a oldala pedig az átfogó: (e/2)² + (f/2)² = a².',
+      W,
+    );
+    const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+        <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+          {titleText}
+        </text>
+
+        <polygon
+          points={`${cx},${cy - ry} ${cx + rx},${cy} ${cx},${cy + ry} ${cx - rx},${cy}`}
+          fill="rgba(79, 70, 229, 0.08)"
+          stroke={INDIGO}
+          strokeWidth={2.4}
+          strokeLinejoin="round"
+        />
+        {/* Jobb felső derékszögű háromszög kiemelve */}
+        <polygon
+          points={`${cx},${cy} ${cx + rx},${cy} ${cx},${cy - ry}`}
+          fill="rgba(225, 29, 72, 0.15)"
+          stroke={ROSE}
+          strokeWidth={2}
+        />
+        <line x1={cx - rx} y1={cy} x2={cx + rx} y2={cy} stroke={MUTED} strokeWidth={1.6} strokeDasharray="5 3" />
+        <line x1={cx} y1={cy - ry} x2={cx} y2={cy + ry} stroke={MUTED} strokeWidth={1.6} strokeDasharray="5 3" />
+        <RightAngleMark vx={cx} vy={cy} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+
+        <text x={cx + rx / 2} y={cy + 16} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+          e / 2 = 8 cm
+        </text>
+        <text x={cx - 10} y={cy - ry / 2 + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={AMBER}>
+          f / 2 = ?
+        </text>
+        <text x={cx + rx / 2 + 18} y={cy - ry / 2 - 4} fontSize={12.5} fontWeight={700} fill={INDIGO}>
+          a = 10 cm
+        </text>
+
+        {footerLines.map((line, i) => (
+          <text key={i} x={18} y={216 + i * 14} fontSize={10.8} fill={MUTED}>
+            {line}
+          </text>
+        ))}
+      </svg>
+    );
+  }
+
+  // mode === 'isosceles-triangle'
+  const A: Pt = { x: 124, y: 174 };
+  const B: Pt = { x: 336, y: 174 };
+  const C: Pt = { x: 230, y: 56 };
+  const M: Pt = { x: 230, y: 174 };
+  const titleText = title ?? 'Egyenlő szárú háromszög magassága Pitagorasz-tétellel';
+  const footerLines = wrapFooterLines(
+    footer ?? 'A magasság felezi az alapot (10 / 2 = 5 cm), így m² + 5² = 13² → m = 12 cm, T = 60 cm².',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.1)"
+        stroke={INDIGO}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+      <polygon
+        points={`${M.x},${M.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(225, 29, 72, 0.13)"
+        stroke="none"
+      />
+      <line x1={C.x} y1={C.y} x2={M.x} y2={M.y} stroke={ROSE} strokeWidth={2.4} />
+      <RightAngleMark vx={M.x} vy={M.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+
+      <text x={(A.x + M.x) / 2} y={A.y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        5 cm
+      </text>
+      <text x={(M.x + B.x) / 2} y={A.y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+        5 cm
+      </text>
+      <text x={(B.x + C.x) / 2 + 12} y={(B.y + C.y) / 2} fontSize={12.5} fontWeight={700} fill={PURPLE}>
+        13 cm
+      </text>
+      <text x={(A.x + C.x) / 2 - 12} y={(A.y + C.y) / 2} textAnchor="end" fontSize={12.5} fontWeight={700} fill={PURPLE}>
+        13 cm
+      </text>
+      <text x={M.x - 10} y={(C.y + M.y) / 2 + 8} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        m = ?
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={216 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}

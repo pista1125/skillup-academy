@@ -1,8 +1,11 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   BalanceScaleMassFigure,
+  DecimalShiftPlaceValueFigure,
+  MissingUnitEquationFigure,
   MixedUnitSplitFigure,
   RulerAndMeasuringCupFigure,
+  UnitComparisonBarFigure,
   UnitLadderFigure,
 } from './figures';
 
@@ -27,10 +30,10 @@ export const mertekegysegekExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételi egyik klasszikus első vagy harmadik feladata a **mértékegység-átváltás** és a **hiányzó mérőszámok pótlása**. Itt már szerepel a tonna ($\\text{t}$), a hektoliter ($\\text{hl}$), a vegyes alakok ($4\\text{ m } 7\\text{ cm}$), a mértékegységek törtrészei ($\\frac{3}{4}\\text{ m}$), valamint az összehasonlító ($<, =, >$) feladatok.`,
+    body: `A 6. osztályos felvételi egyik klasszikus első vagy harmadik feladata a **mértékegység-átváltás** és a **hiányzó mérőszámok pótlása**. Itt már szerepel a mázsa ($\\text{q}$), a tonna ($\\text{t}$), a hektoliter ($\\text{hl}$), a vegyes alakok ($4\\text{ m } 7\\text{ cm}$), a mértékegységek törtrészei ($\\frac{3}{4}\\text{ m}$), valamint az összehasonlító ($<, =, >$) feladatok.`,
     typicalTasks: [
       '„Pótold a hiányzó mérőszámokat!” táblázatos és egyenlőséges feladatok.',
-      'Összehasonlítás (<, =, >) különböző mértékegységek között.',
+      'Összehasonlítás (<, =, >) és sorbarendezés különböző mértékegységek között.',
       'Törtrészek átszámítása (3/4 m, 2/5 kg, 1/2 hl) és többlépéses szöveges feladatok.',
     ],
   },
@@ -80,9 +83,32 @@ Mivel $1\\text{ cm} = 10\\text{ mm}$, ezért $8\\text{ cm} = 8 \\cdot 10 = \\mat
   },
   {
     type: 'example',
-    title: 'Tonna, hektoliter és vegyes alakok átváltása',
+    title: 'Tömegátváltás a kg–dkg–g létrán',
     difficulty: 1,
-    basedOn: 'Teljes mértékegység-létrák (t és hl is)',
+    basedOn: 'A tömeg mértékegységei és a dkg–kg csapda',
+    levels: NEGYEDIK,
+    problem: `Pótold a hiányzó számokat!
+a) $5\\text{ kg} = \\square\\text{ dkg}$
+b) $45\\text{ dkg} = \\square\\text{ g}$
+c) $2\\text{ kg } 8\\text{ dkg} = \\square\\text{ dkg}$`,
+    steps: [
+      {
+        text: `**a)** Mivel $1\\text{ kg} = 100\\text{ dkg}$, ezért $5\\text{ kg} = 5 \\cdot 100 = \\mathbf{500\\text{ dkg}}$.`,
+      },
+      {
+        text: `**b)** Mivel $1\\text{ dkg} = 10\\text{ g}$, ezért $45\\text{ dkg} = 45 \\cdot 10 = \\mathbf{450\\text{ g}}$.`,
+      },
+      {
+        text: `**c)** $2\\text{ kg} = 200\\text{ dkg}$, ehhez adjuk a $8\\text{ dkg}$-ot: $200 + 8 = \\mathbf{208\\text{ dkg}}$.`,
+      },
+    ],
+    answer: `a) $500\\text{ dkg}$; b) $450\\text{ g}$; c) $208\\text{ dkg}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Tonna, mázsa, hektoliter és vegyes alakok átváltása',
+    difficulty: 1,
+    basedOn: 'Vegyes alakok, bontás és mértékegység-becslés',
     levels: HATODIK,
     problem: `Pótold a hiányzó mérőszámokat!
 a) $3\\text{ t } 40\\text{ kg} = \\square\\text{ kg}$
@@ -114,15 +140,51 @@ c) $720\\text{ dkg} = \\square\\text{ kg } \\square\\text{ dkg}$`,
   },
   {
     type: 'example',
+    title: 'Mázsa, tonna és centiliter átváltása',
+    difficulty: 1,
+    basedOn: 'A tömeg mértékegységei és a dkg–kg csapda',
+    levels: HATODIK,
+    problem: `Váltsd át a következő mennyiségeket!
+a) $4\\text{ q } 35\\text{ kg} = \\square\\text{ kg}$
+b) $60\\text{ q} = \\square\\text{ t}$
+c) $8\\text{ dl} = \\square\\text{ cl} = \\square\\text{ ml}$`,
+    steps: [
+      {
+        text: `**a)** $1\\text{ q} = 100\\text{ kg}$, ezért $4\\text{ q} = 400\\text{ kg}$. Összesen: $400 + 35 = \\mathbf{435\\text{ kg}}$.`,
+      },
+      {
+        text: `**b)** $1\\text{ t} = 10\\text{ q}$, így $60 : 10 = \\mathbf{6\\text{ t}}$.`,
+      },
+      {
+        text: `**c)** $1\\text{ dl} = 10\\text{ cl} = 100\\text{ ml}$, tehát $8\\text{ dl} = \\mathbf{80\\text{ cl}} = \\mathbf{800\\text{ ml}}$.`,
+      },
+    ],
+    answer: `a) $435\\text{ kg}$; b) $6\\text{ t}$; c) $80\\text{ cl} = 800\\text{ ml}$.`,
+  },
+  {
+    type: 'example',
     title: 'Tizedes törtes átváltások mindhárom mennyiségfajtánál',
     difficulty: 1,
-    basedOn: 'Átváltás tizedes törtekkel és helyiérték-tolással',
+    basedOn: 'Tizedes törtek átváltása és tizedesvessző-eltolás',
     levels: NYOLCADIK,
     problem: `Váltsd át a következő mennyiségeket!
 a) $3{,}45\\text{ km} = \\square\\text{ m}$
 b) $0{,}07\\text{ kg} = \\square\\text{ g}$
 c) $480\\text{ ml} = \\square\\text{ dl}$
 d) $65\\text{ kg} = \\square\\text{ t}$`,
+    figure: (
+      <DecimalShiftPlaceValueFigure
+        direction="right"
+        sourceLabel="3,45 km"
+        factorLabel="× 1000 (3 helyiérték jobbra)"
+        resultLabel="?"
+        digits={['3', '4', '5', '0']}
+        fromCommaAfter={0}
+        toCommaAfter={3}
+        title="Tizedesvessző eltolása km → m váltáskor"
+        maxWidth={460}
+      />
+    ),
     steps: [
       {
         text: `**a)** $1\\text{ km} = 1000\\text{ m}$ ($3$ helyiérték jobbra): $3{,}45 \\cdot 1000 = \\mathbf{3450\\text{ m}}$.`,
@@ -146,7 +208,7 @@ d) $65\\text{ kg} = \\square\\text{ t}$`,
     type: 'example',
     title: 'Műveletek vegyes tömeg- és űrtartalom-egységekkel',
     difficulty: 2,
-    basedOn: 'A tömeg és az űrtartalom mértékegységei',
+    basedOn: 'Az űrtartalom mértékegységei',
     levels: NEGYEDIK,
     problem: `Bence két kancsóban limonádét készített. Az egyik kancsóban $1\\text{ l } 4\\text{ dl}$ limonádé van, a másikban $800\\text{ ml}$.
 a) Hány deciliter limonádé van a két kancsóban összesen?
@@ -179,7 +241,7 @@ $$22 : 2 = \\mathbf{11\\text{ pohár}}.$$`,
     type: 'example',
     title: 'Összehasonlítás és törtrészek a mérlegen',
     difficulty: 2,
-    basedOn: 'Mértékegységek törtrészei és összehasonlítás',
+    basedOn: 'Mértékegységek törtrészei, összehasonlítás és sorbarendezés',
     levels: HATODIK,
     problem: `Tedd ki a megfelelő jelet ($<$, $=$, $>$) a következő párok közé, és indokold a választ!
 a) $\\frac{3}{4}\\text{ kg} \\;\\square\\; 75\\text{ dkg}$
@@ -210,9 +272,48 @@ c) $\\frac{2}{5}\\text{ l} \\;\\square\\; 350\\text{ ml}$`,
   },
   {
     type: 'example',
+    title: 'Különböző hosszúságok sorbarendezése',
+    difficulty: 2,
+    basedOn: 'Mértékegységek törtrészei, összehasonlítás és sorbarendezés',
+    levels: HATODIK,
+    problem: `Négy ugróeredményt különböző egységekben jegyeztek fel:
+- Anna: $2\\text{ m } 15\\text{ cm}$
+- Béla: $22\\text{ dm}$
+- Csaba: $2080\\text{ mm}$
+- Dóra: $2\\text{ m } 5\\text{ cm}$
+Állítsd a négy tanulót **növekvő** sorrendbe az ugrásuk hossza alapján!`,
+    figure: (
+      <UnitComparisonBarFigure
+        items={[
+          { original: '2080 mm', converted: '208 cm', value: 208, color: '#059669', soft: '#d1fae5' },
+          { original: '2 m 5 cm', converted: '205 cm', value: 205, color: '#e11d48', soft: '#ffe4e6' },
+          { original: '2 m 15 cm', converted: '215 cm', value: 215, color: '#4f46e5', soft: '#e0e7ff' },
+          { original: '22 dm', converted: '220 cm', value: 220, color: '#d97706', soft: '#fef3c7' },
+        ]}
+        title="Ugróeredmények közös egységben (cm)"
+        footer="Mindent centiméterre váltva egyértelműen látszik a pontos sorrend!"
+        maxWidth={460}
+      />
+    ),
+    steps: [
+      {
+        text: `Váltsuk át mind a négy hosszúságot **centiméterre**:
+- Anna: $2\\text{ m } 15\\text{ cm} = 215\\text{ cm}$
+- Béla: $22\\text{ dm} = 220\\text{ cm}$
+- Csaba: $2080\\text{ mm} = 208\\text{ cm}$
+- Dóra: $2\\text{ m } 5\\text{ cm} = 205\\text{ cm}$`,
+      },
+      {
+        text: `Növekvő sorrendben: $205\\text{ cm} < 208\\text{ cm} < 215\\text{ cm} < 220\\text{ cm}$, vagyis **Dóra < Csaba < Anna < Béla**.`,
+      },
+    ],
+    answer: `Dóra ($205\\text{ cm}$) < Csaba ($208\\text{ cm}$) < Anna ($215\\text{ cm}$) < Béla ($220\\text{ cm}$).`,
+  },
+  {
+    type: 'example',
     title: 'Nullás csapda vegyes és tizedes mértékegységeknél',
     difficulty: 2,
-    basedOn: 'Vegyes mértékegységek és a nullás csapda',
+    basedOn: 'Vegyes alakok, bontás és mértékegység-becslés',
     levels: NYOLCADIK,
     problem: `Írd fel a következő mennyiségeket a zárójelben megadott mértékegységben!
 a) $4\\text{ m } 6\\text{ cm} = \\square\\text{ m}$
@@ -231,6 +332,42 @@ c) $1{,}05\\text{ hl} = \\square\\text{ dl}$`,
     ],
     answer: `a) $4{,}06\\text{ m}$; b) $5{,}03\\text{ kg}$; c) $1050\\text{ dl}$.`,
   },
+  {
+    type: 'example',
+    title: 'Hiányzó tag pótlása tizedes és vegyes űrtartalom-egyenlőségben',
+    difficulty: 2,
+    basedOn: 'Tedd igazzá az egyenlőséget és hiányzó mérőszámok',
+    levels: NYOLCADIK,
+    problem: `Tedd igazzá az alábbi egyenlőségeket!
+a) $1{,}8\\text{ m} + \\square\\text{ cm} = 2{,}35\\text{ m}$
+b) $3{,}4\\text{ l} - 850\\text{ ml} = \\square\\text{ dl}$
+c) $0{,}25\\text{ t} + \\square\\text{ q} = 650\\text{ kg}$`,
+    figure: (
+      <MissingUnitEquationFigure
+        equation="3,4 l − 850 ml = ? dl"
+        step1="1. Közös kis egység (ml): 3400 ml − 850 ml"
+        step2="2. Kivonás egészekkel: 3400 − 850 = 2550 ml"
+        step3="3. Átváltás dl-be (: 100): 2550 ml = 25,5 dl"
+        title="Tedd igazzá az egyenlőséget! – 3,4 l − 850 ml"
+        maxWidth={460}
+      />
+    ),
+    steps: [
+      {
+        text: `**a)** Váltsunk centiméterre: $1{,}8\\text{ m} = 180\\text{ cm}$, $2{,}35\\text{ m} = 235\\text{ cm}$.
+A hiányzó rész: $235 - 180 = \\mathbf{55\\text{ cm}}$.`,
+      },
+      {
+        text: `**b)** Váltsunk milliliterre: $3{,}4\\text{ l} = 3400\\text{ ml}$.
+$3400 - 850 = 2550\\text{ ml}$. Mivel $1\\text{ dl} = 100\\text{ ml}$, ez $2550 : 100 = \\mathbf{25{,}5\\text{ dl}}$.`,
+      },
+      {
+        text: `**c)** Váltsunk kilogrammra: $0{,}25\\text{ t} = 250\\text{ kg}$.
+Hiányzó tömeg: $650 - 250 = 400\\text{ kg}$. Mivel $1\\text{ q} = 100\\text{ kg}$, ez $\\mathbf{4\\text{ q}}$.`,
+      },
+    ],
+    answer: `a) $55$; b) $25{,}5$; c) $4$.`,
+  },
 
   // ── 3. Haladó feladatok (difficulty: 3) ───────────────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
@@ -238,7 +375,7 @@ c) $1{,}05\\text{ hl} = \\square\\text{ dl}$`,
     type: 'example',
     title: 'Szöveges feladat közös egységre hozással és maradékkal',
     difficulty: 3,
-    basedOn: 'Mértékegység-becslés és vegyes alakok',
+    basedOn: 'Vegyes alakok, bontás és mértékegység-becslés',
     levels: NEGYEDIK,
     problem: `Egy $3\\text{ m } 20\\text{ cm}$ hosszú színes szalagból le szeretnénk vágni minél több egyforma, $45\\text{ cm}$-es darabot ajándékcsomagoláshoz.
 a) Hány darab $45\\text{ cm}$-es szalagot tudunk levágni?
@@ -261,7 +398,7 @@ $$5\\text{ cm} = 5 \\cdot 10 = \\mathbf{50\\text{ mm}}.$$`,
     type: 'example',
     title: 'Hiányzó tagok pótlása kétféle mértékegységgel',
     difficulty: 3,
-    basedOn: 'Vegyes mértékegységek és hiányzó mérőszámok',
+    basedOn: 'Tedd igazzá az egyenlőséget és hiányzó mérőszámok',
     levels: HATODIK,
     problem: `Pótold a hiányzó számokat!
 a) $2\\text{ km} - 650\\text{ m} = \\square\\text{ dm}$
@@ -278,7 +415,7 @@ $\\frac{3}{4}\\text{ kg} = 750\\text{ g}$, a jobb oldal pedig $1\\text{ kg } 20\
 A hiányzó rész: $1200 - 750 = \\mathbf{450\\text{ g}}$.`,
       },
       {
-        text: `**c)** $4\\text{ hl} = 400\\text{ l}$. Ennek az nyolcada: $400 : 8 = 50\\text{ l}$.
+        text: `**c)** $4\\text{ hl} = 400\\text{ l}$. Ennek a nyolcada: $400 : 8 = 50\\text{ l}$.
 Váltsuk deciliterbe ($1\\text{ l} = 10\\text{ dl}$): $50 \\cdot 10 = \\mathbf{500\\text{ dl}}$.`,
       },
     ],
@@ -286,9 +423,9 @@ Váltsuk deciliterbe ($1\\text{ l} = 10\\text{ dl}$): $50 \\cdot 10 = \\mathbf{5
   },
   {
     type: 'example',
-    title: 'Többlépcsős átváltásos műveletek és összehasonlítás',
+    title: 'Többlépcsős átváltásos műveletek a pékségben',
     difficulty: 3,
-    basedOn: 'Tedd igazzá az egyenlőségeket és többlépcsős feladatok',
+    basedOn: 'Szöveges mértékegységes műveletek',
     levels: NYOLCADIK,
     problem: `Egy pékségben reggel $0{,}12\\text{ t}$ liszt volt raktáron. Délelőtt felhasználtak $48\\text{ kg } 50\\text{ dkg}$-ot, majd szállítottak még $35\\,500\\text{ g}$-ot.
 a) Hány kilogramm liszt maradt délutánra?
@@ -309,8 +446,32 @@ $$53{,}5 \\cdot 4 = \\mathbf{214\\text{ csomag}}.$$`,
     ],
     answer: `a) $107\\text{ kg}$; b) $214$ csomag.`,
   },
+  {
+    type: 'example',
+    title: 'Palackozás és maradék többféle űrtartalom-egységgel',
+    difficulty: 3,
+    basedOn: 'Tipikus felvételi csapdák és ellenőrzés',
+    levels: NYOLCADIK,
+    problem: `Egy hordóban $0{,}45\\text{ hl}$ almalé van. Először megtöltenek $36$ darab $7{,}5\\text{ dl}$-es üveget, a maradékot pedig $250\\text{ ml}$-es kis dobozokba öntik.
+a) Hány liter almalé maradt a $36$ üveg megtöltése után?
+b) Hány darab $250\\text{ ml}$-es doboz tölthető meg teljesen a maradékból?`,
+    steps: [
+      {
+        text: `**a)** Váltsunk mindent literre!
+- A hordó tartalma: $0{,}45\\text{ hl} = 0{,}45 \\cdot 100 = 45\\text{ l}$.
+- Egy üveg: $7{,}5\\text{ dl} = 0{,}75\\text{ l}$.
+- A $36$ üvegbe töltött mennyiség: $36 \\cdot 0{,}75 = 27\\text{ l}$.
+Maradék: $45 - 27 = \\mathbf{18\\text{ l}}$.`,
+      },
+      {
+        text: `**b)** Mivel $250\\text{ ml} = 0{,}25\\text{ l} = \\frac{1}{4}\\text{ l}$, $1$ literből $4$ doboz telik meg.
+Így $18\\text{ literből}$: $18 \\cdot 4 = \\mathbf{72\\text{ doboz}}$ tölthető meg.`,
+      },
+    ],
+    answer: `a) $18\\text{ l}$; b) $72$ doboz.`,
+  },
 
-  // ── Tipikus hiba ──────────────────────────────────────────────────────────
+  // ── Tipikus hibák (4 db) ──────────────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
@@ -321,10 +482,12 @@ $$53{,}5 \\cdot 4 = \\mathbf{214\\text{ csomag}}.$$`,
     right: `$300\\text{ cm} = 300 : 100 = \\mathbf{3\\text{ m}}$. Mindig kérdezd meg: „a cél-egység nagyobb vagy kisebb?”`,
   },
   {
-    type: 'tip',
-    title: 'Ellenőrző kérdés minden átváltás után (6. és 8. osztály)',
+    type: 'mistake',
+    title: 'Elfelejtett belső nulla vegyes tömegnél',
     levels: HATODIK,
-    body: `Miután átváltottál egy mennyiséget, tedd fel magadnak ezt az egy kérdést: **„Nagyobb vagy kisebb lett a mérőszám, mint ami józan ésszel várható?”** Például egy focipálya hossza $100\\text{ m}$ — kilométerben ennek egy **$1$-nél kisebb** számnak ($0{,}1\\text{ km}$) kell lennie, nem pedig $100\\,000\\text{ km}$-nek!`,
+    wrong: `„$2\\text{ t } 5\\text{ kg} = 205\\text{ kg}$.”`,
+    why: `Mivel $1\\text{ t} = 1000\\text{ kg}$ (három nulla!), a $2\\text{ t}$ pontosan $2000\\text{ kg}$-ot ér. Az $5\\text{ kg}$ az egyesek helyére kerül, tehát **két** nulla áll középen!`,
+    right: `$2\\text{ t } 5\\text{ kg} = 2000 + 5 = \\mathbf{2005\\text{ kg}}$.`,
   },
   {
     type: 'mistake',
@@ -334,8 +497,22 @@ $$53{,}5 \\cdot 4 = \\mathbf{214\\text{ csomag}}.$$`,
     why: `Csak a **liter** és a **milliliter** között $1000$ a váltószám! A **deciliter** ($\\text{dl}$) és a **milliliter** ($\\text{ml}$) között csak $100$ a váltószám ($1\\text{ dl} = 10\\text{ cl} = 100\\text{ ml}$).`,
     right: `$0{,}4\\text{ dl} = 0{,}4 \\cdot 100 = \\mathbf{40\\text{ ml}}$.`,
   },
+  {
+    type: 'mistake',
+    title: 'Különböző egységű számokat közvetlenül összead',
+    levels: NYOLCADIK,
+    wrong: `„$1{,}5\\text{ kg} + 40\\text{ dkg} = 41{,}5\\text{ dkg}$.”`,
+    why: `Különböző mértékegységű számokat tilos összeadni közös egységre hozás nélkül! Az $1{,}5\\text{ kg}$ nem $1{,}5\\text{ dkg}$, hanem $150\\text{ dkg}$.`,
+    right: `$1{,}5\\text{ kg} + 40\\text{ dkg} = 150\\text{ dkg} + 40\\text{ dkg} = \\mathbf{190\\text{ dkg}} = \\mathbf{1{,}9\\text{ kg}}$.`,
+  },
+  {
+    type: 'tip',
+    title: 'Ellenőrző kérdés minden átváltás után (6. és 8. osztály)',
+    levels: HATODIK,
+    body: `Miután átváltottál egy mennyiséget, tedd fel magadnak ezt az egy kérdést: **„Nagyobb vagy kisebb lett a mérőszám, mint ami józan ésszel várható?”** Például egy focipálya hossza $100\\text{ m}$ — kilométerben ennek egy **$1$-nél kisebb** számnak ($0{,}1\\text{ km}$) kell lennie, nem pedig $100\\,000\\text{ km}$-nek!`,
+  },
 
-  // ── Így jöhet a felvételin ────────────────────────────────────────────────
+  // ── Így jöhet a felvételin (MEGLÉVŐK VÁLTOZATLANUL) ───────────────────────
   { type: 'section', title: 'Így jöhet a felvételin' },
   {
     type: 'exam-task',

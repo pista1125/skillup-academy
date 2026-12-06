@@ -1555,3 +1555,582 @@ export function ComplexAngleQuizFigure({
     </svg>
   );
 }
+
+// ───────────────────────────────────────────────────────────────────────────
+// 7. ParallelAnglesZFUFigure – Z-alak, F-alak, U-alak párhuzamos egyeneseknél
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface ParallelAnglesZFUFigureProps {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function ParallelAnglesZFUFigure({
+  title = 'Párhuzamos egyenesek és szelő: Z-alak, F-alak és U-alak',
+  footer = 'Z-alak (váltószög): α = β  |  F-alak (egyállású): α = β  |  U-alak (társszög): α + β = 180°',
+  ariaLabel = 'Párhuzamos egyenesek és szelő szögpárjai: Z-alak, F-alak és U-alak',
+  maxWidth = 540,
+}: ParallelAnglesZFUFigureProps) {
+  const W = 540;
+  const H = 228;
+  const panels = [
+    { key: 'z', cx: 92, label: 'Z-alak (váltó)', formula: 'α = β', color: PURPLE },
+    { key: 'f', cx: 270, label: 'F-alak (egyállású)', formula: 'α = β', color: INDIGO },
+    { key: 'u', cx: 448, label: 'U-alak (társszög)', formula: 'α + β = 180°', color: EMERALD },
+  ] as const;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1} />
+      {title && (
+        <text x={W / 2} y={22} fontSize="13" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {panels.map((p) => {
+        const xLeft = p.cx - 72;
+        const xRight = p.cx + 72;
+        const yTop = 76;
+        const yBot = 150;
+        // Szelő: felülről jobbra lefelé balra (M1 felül, M2 alul)
+        const m1x = p.cx + 18;
+        const m1y = yTop;
+        const m2x = p.cx - 18;
+        const m2y = yBot;
+        const dx = m2x - m1x;
+        const dy = m2y - m1y;
+        const s1x = m1x - 0.32 * dx;
+        const s1y = m1y - 0.32 * dy;
+        const s2x = m2x + 0.32 * dx;
+        const s2y = m2y + 0.32 * dy;
+
+        return (
+          <g key={p.key}>
+            <rect x={p.cx - 78} y={36} width={156} height={158} rx={8} fill="#f8fafc" stroke="#e2e8f0" strokeWidth={1} />
+            <text x={p.cx} y={53} fontSize="11.5" fontWeight="bold" textAnchor="middle" fill={p.color}>
+              {p.label}
+            </text>
+
+            {/* Párhuzamosok */}
+            <line x1={xLeft} y1={yTop} x2={xRight} y2={yTop} stroke={SLATE} strokeWidth={1.8} />
+            <line x1={xLeft} y1={yBot} x2={xRight} y2={yBot} stroke={SLATE} strokeWidth={1.8} />
+            <ParallelChevron x={xRight - 14} y={yTop} color={SLATE} count={1} />
+            <ParallelChevron x={xRight - 14} y={yBot} color={SLATE} count={1} />
+
+            {/* Szelő */}
+            <line x1={s1x} y1={s1y} x2={s2x} y2={s2y} stroke={SLATE} strokeWidth={1.8} />
+
+            {/* Kiemelt Z / F / U szárak és szögek */}
+            {p.key === 'z' && (
+              <>
+                <polyline
+                  points={`${xLeft + 10},${yTop} ${m1x},${m1y} ${m2x},${m2y} ${xRight - 10},${yBot}`}
+                  fill="none"
+                  stroke={PURPLE}
+                  strokeWidth={2.8}
+                  strokeLinejoin="round"
+                />
+                <AngleArc vx={m1x} vy={m1y} ux={-1} uy={0} wx={m2x - m1x} wy={m2y - m1y} r={20} labelR={31} color={PURPLE} label="α" />
+                <AngleArc vx={m2x} vy={m2y} ux={m1x - m2x} uy={m1y - m2y} wx={1} wy={0} r={20} labelR={31} color={PURPLE} label="β" />
+              </>
+            )}
+
+            {p.key === 'f' && (
+              <>
+                <line x1={s1x} y1={s1y} x2={m2x} y2={m2y} stroke={INDIGO} strokeWidth={2.6} />
+                <line x1={m1x} y1={m1y} x2={xRight - 8} y2={yTop} stroke={INDIGO} strokeWidth={2.6} />
+                <line x1={m2x} y1={m2y} x2={xRight - 8} y2={yBot} stroke={INDIGO} strokeWidth={2.6} />
+                <AngleArc vx={m1x} vy={m1y} ux={s1x - m1x} uy={s1y - m1y} wx={1} wy={0} r={19} labelR={30} color={INDIGO} label="α" />
+                <AngleArc vx={m2x} vy={m2y} ux={m1x - m2x} uy={m1y - m2y} wx={1} wy={0} r={19} labelR={30} color={INDIGO} label="β" />
+              </>
+            )}
+
+            {p.key === 'u' && (
+              <>
+                <polyline
+                  points={`${xRight - 10},${yTop} ${m1x},${m1y} ${m2x},${m2y} ${xRight - 10},${yBot}`}
+                  fill="none"
+                  stroke={EMERALD}
+                  strokeWidth={2.8}
+                  strokeLinejoin="round"
+                />
+                <AngleArc vx={m1x} vy={m1y} ux={m2x - m1x} uy={m2y - m1y} wx={1} wy={0} r={18} labelR={29} color={ROSE} label="α" />
+                <AngleArc vx={m2x} vy={m2y} ux={1} uy={0} wx={m1x - m2x} wy={m1y - m2y} r={20} labelR={31} color={EMERALD} label="β" />
+              </>
+            )}
+
+            <text x={p.cx} y={183} fontSize="11.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+              {p.formula}
+            </text>
+          </g>
+        );
+      })}
+
+      {footer && (
+        <text x={W / 2} y={H - 10} fontSize="10.8" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 8. CircleThalesAngleFigure – Szögszámítás körben és Thalész-körben
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface CircleThalesAngleFigureProps {
+  variant?: 'thales' | 'radii-isosceles';
+  labelA?: string;
+  labelB?: string;
+  labelC?: string;
+  labelO?: string;
+  labelOBC?: string;
+  showRadiusOC?: boolean;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function CircleThalesAngleFigure({
+  variant = 'thales',
+  labelA,
+  labelB,
+  labelC,
+  labelO,
+  labelOBC,
+  showRadiusOC = true,
+  title,
+  footer,
+  ariaLabel = 'Szögszámítás körben a sugarak egyenlőségével',
+  maxWidth = 440,
+}: CircleThalesAngleFigureProps) {
+  const W = 440;
+  const H = title || footer ? 275 : 248;
+  const Ox = 220;
+  const Oy = variant === 'thales' ? 168 : 142;
+  const R = variant === 'thales' ? 105 : 88;
+
+  if (variant === 'thales') {
+    const Ax = Ox - R;
+    const Ay = Oy;
+    const Bx = Ox + R;
+    const By = Oy;
+    // C pont a köríven kb. 122°-nál (felfelé-balra)
+    const cRad = (-124 * Math.PI) / 180;
+    const Cx = Ox + R * Math.cos(cRad);
+    const Cy = Oy + R * Math.sin(cRad);
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1} />
+        {title && (
+          <text x={W / 2} y={22} fontSize="13" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+            {title}
+          </text>
+        )}
+
+        {/* Félkör + átmérő */}
+        <path
+          d={`M ${Ax} ${Ay} A ${R} ${R} 0 0 1 ${Bx} ${By}`}
+          fill="none"
+          stroke={SLATE}
+          strokeWidth={1.8}
+          strokeDasharray="5 4"
+        />
+        <polygon points={`${Ax},${Ay} ${Bx},${By} ${Cx},${Cy}`} fill={FILL_SOFT_PURPLE} stroke={SLATE} strokeWidth={2} />
+
+        {/* OC sugár */}
+        {showRadiusOC && (
+          <>
+            <line x1={Ox} y1={Oy} x2={Cx} y2={Cy} stroke={PURPLE} strokeWidth={2} strokeDasharray="6 4" />
+            <EqualTick x1={Ox} y1={Oy} x2={Ax} y2={Ay} count={1} color={PURPLE} />
+            <EqualTick x1={Ox} y1={Oy} x2={Bx} y2={By} count={1} color={PURPLE} />
+            <EqualTick x1={Ox} y1={Oy} x2={Cx} y2={Cy} count={1} color={PURPLE} />
+          </>
+        )}
+
+        {/* Thalész-féle derékszög C-nél */}
+        <RightAngleMark vx={Cx} vy={Cy} ux={Ax - Cx} uy={Ay - Cy} wx={Bx - Cx} wy={By - Cy} r={15} color={INDIGO} />
+
+        {labelA && (
+          <AngleArc vx={Ax} vy={Ay} ux={Bx - Ax} uy={0} wx={Cx - Ax} wy={Cy - Ay} r={28} labelR={43} color={EMERALD} label={labelA} />
+        )}
+        {labelB && (
+          <AngleArc vx={Bx} vy={By} ux={Cx - Bx} uy={Cy - By} wx={Ax - Bx} wy={0} r={32} labelR={48} color={ROSE} label={labelB} />
+        )}
+        {labelO && showRadiusOC && (
+          <AngleArc vx={Ox} vy={Oy} ux={Cx - Ox} uy={Cy - Oy} wx={Bx - Ox} wy={0} r={24} labelR={38} color={PURPLE} label={labelO} />
+        )}
+
+        {[
+          { x: Ax, y: Ay, l: 'A', dx: -13, dy: 14 },
+          { x: Bx, y: By, l: 'B', dx: 13, dy: 14 },
+          { x: Cx, y: Cy, l: 'C', dx: -4, dy: -11 },
+          { x: Ox, y: Oy, l: 'O', dx: 0, dy: 17 },
+        ].map((pt) => (
+          <g key={pt.l}>
+            <circle cx={pt.x} cy={pt.y} r={3.2} fill={SLATE} />
+            <text x={pt.x + pt.dx} y={pt.y + pt.dy} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+              {pt.l}
+            </text>
+          </g>
+        ))}
+
+        {footer && (
+          <text x={W / 2} y={H - 10} fontSize="11.2" textAnchor="middle" fill={MUTED}>
+            {footer}
+          </text>
+        )}
+      </svg>
+    );
+  }
+
+  // 'radii-isosceles': teljes kör O középponttal, OA = OB = OC sugarakkal
+  const aAng = (155 * Math.PI) / 180;
+  const bAng = (-75 * Math.PI) / 180;
+  const cAng = (15 * Math.PI) / 180;
+  const Ax = Ox + R * Math.cos(aAng);
+  const Ay = Oy + R * Math.sin(aAng);
+  const Bx = Ox + R * Math.cos(bAng);
+  const By = Oy + R * Math.sin(bAng);
+  const Cx = Ox + R * Math.cos(cAng);
+  const Cy = Oy + R * Math.sin(cAng);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1} />
+      {title && (
+        <text x={W / 2} y={22} fontSize="13" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      <circle cx={Ox} cy={Oy} r={R} fill="none" stroke={SLATE} strokeWidth={1.8} />
+      <polygon points={`${Ox},${Oy} ${Ax},${Ay} ${Bx},${By}`} fill={FILL_SOFT_PURPLE} stroke="none" />
+      <polygon points={`${Ox},${Oy} ${Bx},${By} ${Cx},${Cy}`} fill={FILL_SOFT_EMERALD} stroke="none" />
+
+      {/* Sugarak és húrok */}
+      <line x1={Ox} y1={Oy} x2={Ax} y2={Ay} stroke={PURPLE} strokeWidth={2} />
+      <line x1={Ox} y1={Oy} x2={Bx} y2={By} stroke={PURPLE} strokeWidth={2} />
+      <line x1={Ox} y1={Oy} x2={Cx} y2={Cy} stroke={PURPLE} strokeWidth={2} />
+      <line x1={Ax} y1={Ay} x2={Bx} y2={By} stroke={SLATE} strokeWidth={2} />
+      <line x1={Bx} y1={By} x2={Cx} y2={Cy} stroke={SLATE} strokeWidth={2} />
+
+      <EqualTick x1={Ox} y1={Oy} x2={Ax} y2={Ay} count={1} color={PURPLE} />
+      <EqualTick x1={Ox} y1={Oy} x2={Bx} y2={By} count={1} color={PURPLE} />
+      <EqualTick x1={Ox} y1={Oy} x2={Cx} y2={Cy} count={1} color={PURPLE} />
+
+      {labelA && (
+        <AngleArc vx={Ax} vy={Ay} ux={Ox - Ax} uy={Oy - Ay} wx={Bx - Ax} wy={By - Ay} r={24} labelR={39} color={INDIGO} label={labelA} />
+      )}
+      {labelO && (
+        <AngleArc vx={Ox} vy={Oy} ux={Bx - Ox} uy={By - Oy} wx={Cx - Ox} wy={Cy - Oy} r={22} labelR={36} color={EMERALD} label={labelO} />
+      )}
+      {labelOBC && (
+        <AngleArc vx={Bx} vy={By} ux={Ox - Bx} uy={Oy - By} wx={Cx - Bx} wy={Cy - By} r={24} labelR={39} color={ROSE} label={labelOBC} />
+      )}
+      {labelC && (
+        <AngleArc vx={Cx} vy={Cy} ux={Bx - Cx} uy={By - Cy} wx={Ox - Cx} wy={Oy - Cy} r={24} labelR={39} color={AMBER} label={labelC} />
+      )}
+
+      {[
+        { x: Ox, y: Oy, l: 'O', dx: -2, dy: 18 },
+        { x: Ax, y: Ay, l: 'A', dx: -14, dy: 8 },
+        { x: Bx, y: By, l: 'B', dx: 6, dy: -11 },
+        { x: Cx, y: Cy, l: 'C', dx: 14, dy: 6 },
+      ].map((pt) => (
+        <g key={pt.l}>
+          <circle cx={pt.x} cy={pt.y} r={3.2} fill={SLATE} />
+          <text x={pt.x + pt.dx} y={pt.y + pt.dy} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+            {pt.l}
+          </text>
+        </g>
+      ))}
+
+      {footer && (
+        <text x={W / 2} y={H - 10} fontSize="11.2" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 9. SquareEquilateralAngleFigure – Négyzetbe rajzolt szabályos háromszög / szabályos ötszög
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface SquareEquilateralAngleFigureProps {
+  variant?: 'square-inside' | 'regular-pentagon';
+  label1?: string;
+  label2?: string;
+  labelTarget?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function SquareEquilateralAngleFigure({
+  variant = 'square-inside',
+  label1,
+  label2,
+  labelTarget,
+  title,
+  footer,
+  ariaLabel = 'Sokszögbe rajzolt háromszög szögszámítása',
+  maxWidth = 420,
+}: SquareEquilateralAngleFigureProps) {
+  const W = 420;
+  const H = title || footer ? 286 : 258;
+
+  if (variant === 'regular-pentagon') {
+    const cx = 210;
+    const cy = 148;
+    const R = 92;
+    // 5 csúcs: felül A (-90°), óramutatóval B, C, D, E
+    const pts = Array.from({ length: 5 }, (_, i) => {
+      const a = ((-90 + i * 72) * Math.PI) / 180;
+      return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };
+    });
+    const [A, B, C, D, E] = pts;
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1} />
+        {title && (
+          <text x={W / 2} y={22} fontSize="13" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+            {title}
+          </text>
+        )}
+
+        <polygon points={pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')} fill="#f8fafc" stroke={SLATE} strokeWidth={2} />
+        <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} fill={FILL_SOFT_PURPLE} stroke="none" />
+        <line x1={A.x} y1={A.y} x2={C.x} y2={C.y} stroke={PURPLE} strokeWidth={2.2} />
+        <line x1={A.x} y1={A.y} x2={D.x} y2={D.y} stroke={INDIGO} strokeWidth={1.8} strokeDasharray="5 4" />
+
+        <EqualTick x1={A.x} y1={A.y} x2={B.x} y2={B.y} count={1} color={SLATE} />
+        <EqualTick x1={B.x} y1={B.y} x2={C.x} y2={C.y} count={1} color={SLATE} />
+        <EqualTick x1={A.x} y1={A.y} x2={E.x} y2={E.y} count={1} color={SLATE} />
+        <EqualTick x1={E.x} y1={E.y} x2={D.x} y2={D.y} count={1} color={SLATE} />
+
+        {label1 && (
+          <AngleArc vx={B.x} vy={B.y} ux={A.x - B.x} uy={A.y - B.y} wx={C.x - B.x} wy={C.y - B.y} r={22} labelR={36} color={INDIGO} label={label1} />
+        )}
+        {label2 && (
+          <AngleArc vx={C.x} vy={C.y} ux={A.x - C.x} uy={A.y - C.y} wx={B.x - C.x} wy={B.y - C.y} r={28} labelR={43} color={EMERALD} label={label2} />
+        )}
+        {labelTarget && (
+          <AngleArc vx={A.x} vy={A.y} ux={C.x - A.x} uy={C.y - A.y} wx={D.x - A.x} wy={D.y - A.y} r={34} labelR={50} color={ROSE} label={labelTarget} />
+        )}
+
+        {[
+          { p: A, l: 'A', dx: 0, dy: -10 },
+          { p: B, l: 'B', dx: 14, dy: 4 },
+          { p: C, l: 'C', dx: 12, dy: 14 },
+          { p: D, l: 'D', dx: -12, dy: 14 },
+          { p: E, l: 'E', dx: -14, dy: 4 },
+        ].map((v) => (
+          <text key={v.l} x={v.p.x + v.dx} y={v.p.y + v.dy} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+            {v.l}
+          </text>
+        ))}
+
+        {footer && (
+          <text x={W / 2} y={H - 10} fontSize="11.2" textAnchor="middle" fill={MUTED}>
+            {footer}
+          </text>
+        )}
+      </svg>
+    );
+  }
+
+  // 'square-inside': ABCD négyzet, belül ABE szabályos háromszög, DE és CE összekötve
+  const s = 180;
+  const Ax = 120;
+  const Ay = 232;
+  const Bx = Ax + s;
+  const By = Ay;
+  const Cx = Bx;
+  const Cy = Ay - s;
+  const Dx = Ax;
+  const Dy = Cy;
+  const Ex = Ax + s / 2;
+  const Ey = Ay - (s * Math.sqrt(3)) / 2;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1} />
+      {title && (
+        <text x={W / 2} y={22} fontSize="13" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* Négyzet és belső háromszögek */}
+      <polygon points={`${Ax},${Ay} ${Bx},${By} ${Cx},${Cy} ${Dx},${Dy}`} fill="#f8fafc" stroke={SLATE} strokeWidth={2} />
+      <polygon points={`${Ax},${Ay} ${Bx},${By} ${Ex},${Ey}`} fill={FILL_SOFT_PURPLE} stroke={PURPLE} strokeWidth={2} />
+      <polygon points={`${Ax},${Ay} ${Dx},${Dy} ${Ex},${Ey}`} fill={FILL_SOFT_EMERALD} stroke="none" />
+      <line x1={Dx} y1={Dy} x2={Ex} y2={Ey} stroke={INDIGO} strokeWidth={2} />
+      <line x1={Cx} y1={Cy} x2={Ex} y2={Ey} stroke={INDIGO} strokeWidth={2} />
+
+      {/* Egyenlő oldalak jelölése */}
+      <EqualTick x1={Ax} y1={Ay} x2={Bx} y2={By} count={1} color={SLATE} />
+      <EqualTick x1={Ax} y1={Ay} x2={Dx} y2={Dy} count={1} color={SLATE} />
+      <EqualTick x1={Bx} y1={By} x2={Cx} y2={Cy} count={1} color={SLATE} />
+      <EqualTick x1={Ax} y1={Ay} x2={Ex} y2={Ey} count={1} color={PURPLE} />
+      <EqualTick x1={Bx} y1={By} x2={Ex} y2={Ey} count={1} color={PURPLE} />
+
+      {/* Derékszög jelölése D és C csúcsnál */}
+      <RightAngleMark vx={Dx} vy={Dy} ux={1} uy={0} wx={0} wy={1} r={13} color={MUTED} />
+      <RightAngleMark vx={Cx} vy={Cy} ux={-1} uy={0} wx={0} wy={1} r={13} color={MUTED} />
+
+      {label1 && (
+        <AngleArc vx={Ax} vy={Ay} ux={Ex - Ax} uy={Ey - Ay} wx={Dx - Ax} wy={Dy - Ay} r={34} labelR={50} color={EMERALD} label={label1} />
+      )}
+      {label2 && (
+        <AngleArc vx={Ax} vy={Ay} ux={Bx - Ax} uy={0} wx={Ex - Ax} wy={Ey - Ay} r={28} labelR={44} color={PURPLE} label={label2} />
+      )}
+      {labelTarget && (
+        <AngleArc vx={Ex} vy={Ey} ux={Dx - Ex} uy={Dy - Ey} wx={Cx - Ex} wy={Cy - Ey} r={22} labelR={34} color={ROSE} label={labelTarget} />
+      )}
+
+      {[
+        { x: Ax, y: Ay, l: 'A', dx: -13, dy: 13 },
+        { x: Bx, y: By, l: 'B', dx: 13, dy: 13 },
+        { x: Cx, y: Cy, l: 'C', dx: 13, dy: -6 },
+        { x: Dx, y: Dy, l: 'D', dx: -13, dy: -6 },
+        { x: Ex, y: Ey, l: 'E', dx: 0, dy: 18 },
+      ].map((v) => (
+        <g key={v.l}>
+          <circle cx={v.x} cy={v.y} r={3} fill={SLATE} />
+          <text x={v.x + v.dx} y={v.y + v.dy} fontSize="13.5" fontWeight="bold" textAnchor="middle" fill={v.l === 'E' ? PURPLE : SLATE}>
+            {v.l}
+          </text>
+        </g>
+      ))}
+
+      {footer && (
+        <text x={W / 2} y={H - 10} fontSize="11.2" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// 10. DoubleZigzagMFigure – Kettős töréspontú „M-alakú” törtvonal párhuzamosok között
+// ───────────────────────────────────────────────────────────────────────────
+
+export interface DoubleZigzagMFigureProps {
+  showAuxiliary?: boolean;
+  topAngle?: string;
+  midAngle1?: string;
+  midAngle2?: string;
+  bottomAngle?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}
+
+export function DoubleZigzagMFigure({
+  showAuxiliary = true,
+  topAngle,
+  midAngle1,
+  midAngle2,
+  bottomAngle,
+  title = 'Kettős töréspontú törtvonal két segédpárhuzamossal',
+  footer,
+  ariaLabel = 'Párhuzamos egyenesek között kétszer megtört törtvonal',
+  maxWidth = 480,
+}: DoubleZigzagMFigureProps) {
+  const W = 480;
+  const H = title || footer ? 276 : 248;
+  const yTop = 54;
+  const y1 = 114;
+  const y2 = 172;
+  const yBot = 224;
+
+  const Ax = 132;
+  const Bx = 286;
+  const Cx = 166;
+  const Dx = 312;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1} />
+      {title && (
+        <text x={W / 2} y={24} fontSize="13" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+          {title}
+        </text>
+      )}
+
+      {/* Párhuzamos alapegyenesek */}
+      <line x1={48} y1={yTop} x2={432} y2={yTop} stroke={SLATE} strokeWidth={2} />
+      <line x1={48} y1={yBot} x2={432} y2={yBot} stroke={SLATE} strokeWidth={2} />
+      <ParallelChevron x={404} y={yTop} color={SLATE} count={1} />
+      <ParallelChevron x={404} y={yBot} color={SLATE} count={1} />
+      <text x={56} y={yTop - 7} fontSize="13" fontWeight="bold" fill={SLATE}>e</text>
+      <text x={56} y={yBot + 17} fontSize="13" fontWeight="bold" fill={SLATE}>f</text>
+
+      {/* Segédpárhuzamosok B-n és C-n át */}
+      {showAuxiliary && (
+        <g>
+          <line x1={68} y1={y1} x2={412} y2={y1} stroke={EMERALD} strokeWidth={1.6} strokeDasharray="6 4" />
+          <line x1={68} y1={y2} x2={412} y2={y2} stroke={EMERALD} strokeWidth={1.6} strokeDasharray="6 4" />
+          <text x={74} y={y1 - 6} fontSize="11.5" fontWeight="bold" fill={EMERALD}>g₁</text>
+          <text x={74} y={y2 - 6} fontSize="11.5" fontWeight="bold" fill={EMERALD}>g₂</text>
+        </g>
+      )}
+
+      {/* A-B-C-D törtvonal */}
+      <polyline
+        points={`${Ax},${yTop} ${Bx},${y1} ${Cx},${y2} ${Dx},${yBot}`}
+        fill="none"
+        stroke={PURPLE}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+
+      {topAngle && (
+        <AngleArc vx={Ax} vy={yTop} ux={1} uy={0} wx={Bx - Ax} wy={y1 - yTop} r={26} labelR={44} color={INDIGO} label={topAngle} />
+      )}
+      {midAngle1 && (
+        <AngleArc vx={Bx} vy={y1} ux={Ax - Bx} uy={yTop - y1} wx={Cx - Bx} wy={y2 - y1} r={26} labelR={43} color={ROSE} label={midAngle1} />
+      )}
+      {midAngle2 && (
+        <AngleArc vx={Cx} vy={y2} ux={Bx - Cx} uy={y1 - y2} wx={Dx - Cx} wy={yBot - y2} r={26} labelR={43} color={AMBER} label={midAngle2} />
+      )}
+      {bottomAngle && (
+        <AngleArc vx={Dx} vy={yBot} ux={Cx - Dx} uy={y2 - yBot} wx={-1} wy={0} r={26} labelR={44} color={EMERALD} label={bottomAngle} />
+      )}
+
+      {[
+        { x: Ax, y: yTop, l: 'A', dx: -6, dy: -9 },
+        { x: Bx, y: y1, l: 'B', dx: 14, dy: 4 },
+        { x: Cx, y: y2, l: 'C', dx: -14, dy: 4 },
+        { x: Dx, y: yBot, l: 'D', dx: 6, dy: 17 },
+      ].map((v) => (
+        <g key={v.l}>
+          <circle cx={v.x} cy={v.y} r={3.3} fill={SLATE} />
+          <text x={v.x + v.dx} y={v.y + v.dy} fontSize="13" fontWeight="bold" textAnchor="middle" fill={SLATE}>
+            {v.l}
+          </text>
+        </g>
+      ))}
+
+      {footer && (
+        <text x={W / 2} y={H - 10} fontSize="11.2" textAnchor="middle" fill={MUTED}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}

@@ -13,13 +13,13 @@ describe('felvételi altéma-index', () => {
     expect(subtopicLabel('a-num-kerekites')).toBe('3.2 Kerekítés és becslés');
     expect(subtopicLabel('a-num-tobbszoros')).toBe('Többszörös (régi tananyag)');
   });
-  it('a Hamarosan altéma nem érhető el, a kiosztás jelzi', () => {
+  it('minden altéma elérhető (nincs Hamarosan), az ismeretlen/régi id-t a kiosztás jelzi', () => {
     expect(subtopicAvailable('a-frac-ertelmezes')).toBe(true);
     expect(subtopicAvailable('a-num-tortek')).toBe(true);
-    const soonId = allSubtopicInfos().find((i) => i.sub.comingSoon)?.sub.id;
-    expect(soonId).toBeDefined();
-    expect(subtopicAvailable(soonId!)).toBe(false);
-    const item = { kind: 'admission-quiz', examType: '9-osztaly', subtopicId: soonId!, level: 2, title: 'x' } as const;
+    expect(subtopicAvailable('a-stat-valoszinuseg')).toBe(true);
+    expect(allSubtopicInfos().filter((i) => i.sub.comingSoon)).toHaveLength(0);
+    expect(subtopicAvailable('a-num-tobbszoros')).toBe(false);
+    const item = { kind: 'admission-quiz', examType: '9-osztaly', subtopicId: 'a-num-tobbszoros', level: 2, title: 'x' } as const;
     expect(itemUnavailable(item)).toBe(true);
     expect(itemUnavailable({ ...item, subtopicId: 'a-frac-ertelmezes' })).toBe(false);
   });

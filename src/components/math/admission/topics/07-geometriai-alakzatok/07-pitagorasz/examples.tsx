@@ -1,10 +1,15 @@
 import type { LessonBlock } from '../../../types';
 import {
+  BrokenTreeFigure,
+  CircleChordTangentFigure,
+  DoubleRightTriangleFigure,
+  GridSegmentPythagorasFigure,
   IsoscelesHeightFigure,
   LadderWallFigure,
   PythagorasBasicFigure,
   RectangleDiagonalFigure,
   RhombusDiagonalsFigure,
+  RightTrapezoidFigure,
 } from './figures';
 
 /**
@@ -14,11 +19,11 @@ import {
 export const pitagoraszExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
-    body: `A 8. osztályos központi felvételin a **Pitagorasz-tétel** nemcsak egyszerű derékszögű háromszögben bukkan fel, hanem elrejtve **téglalapban, négyzetben, rombuszban, egyenlő szárú háromszögben és egyenlő szárú trapézban**, vagy egy szöveges távolságfeladatban (például falnak támasztott létra, légvonalbeli távolság). A biztos pontszerzés kulcsa, hogy felismered a derékszögű háromszöget, pontosan megkülönbözteted a befogókat az átfogótól, és két egymásra épülő lépésben is megbízhatóan számolsz.`,
+    body: `A 8. osztályos központi felvételin a **Pitagorasz-tétel** nemcsak egyszerű derékszögű háromszögben bukkan fel, hanem elrejtve **téglalapban, négyzetben, rombuszban, egyenlő szárú háromszögben, derékszögű vagy egyenlő szárú trapézban, körben (húr, érintő), négyzethálón**, illetve szöveges távolságfeladatban (falnak támasztott létra, szélben eltört fa). A biztos pontszerzés kulcsa, hogy felismered a derékszögű háromszöget, pontosan megkülönbözteted a befogókat az átfogótól, és két egymásra épülő lépésben is megbízhatóan számolsz.`,
     typicalTasks: [
-      'Számítsd ki a derékszögű háromszög hiányzó átfogóját vagy befogóját!',
-      'Döntsd el az adott oldalhosszak alapján, hogy a háromszög derékszögű-e!',
-      'Határozd meg téglalap vagy négyzet átlóját, rombusz oldalát vagy átlóját, illetve egyenlő szárú háromszög vagy trapéz magasságszakaszát!',
+      'Számítsd ki a derékszögű háromszög hiányzó átfogóját vagy befogóját, illetve ismerd fel a pitagoraszi számhármasokat!',
+      'Döntsd el az adott oldalhosszak alapján, hogy a háromszög hegyes-, derék- vagy tompaszögű-e!',
+      'Határozd meg téglalap/négyzet átlóját, rombusz oldalát, trapéz vagy háromszög magasságszakaszát, kör húrját vagy négyzethálós szakasz hosszát!',
     ],
   },
 
@@ -28,7 +33,7 @@ export const pitagoraszExamples: LessonBlock[] = [
     type: 'example',
     title: 'Átfogó kiszámítása adott befogókból',
     difficulty: 1,
-    basedOn: 'A Pitagorasz-tétel és a derékszögű háromszög oldalai',
+    basedOn: 'Átfogó és befogó kiszámítása — összeadás vagy kivonás?',
     problem: `Egy derékszögű háromszög két befogója $9\\text{ cm}$ és $12\\text{ cm}$. Mekkora az átfogója?`,
     figure: (
       <PythagorasBasicFigure
@@ -60,7 +65,7 @@ $$c = \\sqrt{225} = \\mathbf{15\\text{ cm}}$$`,
     type: 'example',
     title: 'Hiányzó befogó kiszámítása az átfogóból',
     difficulty: 1,
-    basedOn: 'A Pitagorasz-tétel és a derékszögű háromszög oldalai',
+    basedOn: 'Átfogó és befogó kiszámítása — összeadás vagy kivonás?',
     problem: `Egy derékszögű háromszög leghosszabb oldala $17\\text{ cm}$, az egyik rövidebb oldala $8\\text{ cm}$. Hány centiméter a harmadik oldal?`,
     steps: [
       {
@@ -78,25 +83,82 @@ $$b = \\sqrt{225} = \\mathbf{15\\text{ cm}}$$`,
   },
   {
     type: 'example',
-    title: 'Derékszögű-e a háromszög? (A tétel megfordítása)',
+    title: 'Pitagoraszi számhármas felismerése nagy számoknál',
     difficulty: 1,
-    basedOn: 'A Pitagorasz-tétel megfordítása',
-    problem: `Döntsd el az alábbi oldalhármasokról, hogy derékszögű háromszöget alkotnak-e!
-a) $10\\text{ cm},\\ 6\\text{ cm},\\ 8\\text{ cm}$
-b) $5\\text{ cm},\\ 7\\text{ cm},\\ 9\\text{ cm}$`,
+    basedOn: 'Pitagoraszi számhármasok és többszöröseik',
+    problem: `Számítsd ki fejben (egyszerűsítéssel!) a derékszögű háromszög hiányzó oldalát:
+a) A két befogó $21\\text{ cm}$ és $28\\text{ cm}$. Mennyi az átfogó?
+b) Az átfogó $39\\text{ cm}$, az egyik befogó $15\\text{ cm}$. Mennyi a másik befogó?`,
     steps: [
       {
-        text: `**a)** Rendezzük növekvő sorrendbe az oldalakat: $6\\text{ cm},\\ 8\\text{ cm},\\ 10\\text{ cm}$. A leghosszabb oldal a $10\\text{ cm}$.
+        text: `**a)** Mindkét befogó osztható $7$-tel:
+$$21 = 7 \\cdot 3 \\qquad \\text{és} \\qquad 28 = 7 \\cdot 4$$
+A **$3; 4; 5$** pitagoraszi számhármasból az átfogó: $c = 7 \\cdot 5 = \\mathbf{35\\text{ cm}}$.`,
+      },
+      {
+        text: `**b)** Mindkét adott oldal osztható $3$-mal:
+$$15 = 3 \\cdot 5 \\qquad \\text{és} \\qquad 39 = 3 \\cdot 13$$
+Az **$5; 12; 13$** pitagoraszi számhármasból a másik befogó: $b = 3 \\cdot 12 = \\mathbf{36\\text{ cm}}$.`,
+      },
+    ],
+    answer: `a) $35\\text{ cm}$; b) $36\\text{ cm}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Derékszögű, hegyesszögű vagy tompaszögű a háromszög?',
+    difficulty: 1,
+    basedOn: 'A Pitagorasz-tétel megfordítása (derékszögű, hegyesszögű vagy tompaszögű?)',
+    problem: `Döntsd el az alábbi oldalhármasokról, hogy milyen típusú háromszöget (derékszögű, hegyesszögű vagy tompaszögű) alkotnak!
+a) $10\\text{ cm},\\ 6\\text{ cm},\\ 8\\text{ cm}$
+b) $5\\text{ cm},\\ 7\\text{ cm},\\ 9\\text{ cm}$
+c) $6\\text{ cm},\\ 7\\text{ cm},\\ 8\\text{ cm}$`,
+    steps: [
+      {
+        text: `**a)** Rendezzük növekvő sorrendbe az oldalakat: $6\\text{ cm},\\ 8\\text{ cm},\\ 10\\text{ cm}$. A leghosszabb oldal $c = 10\\text{ cm}$:
 $$6^2 + 8^2 = 36 + 64 = 100 \\qquad \\text{és} \\qquad 10^2 = 100$$
 Mivel $6^2 + 8^2 = 10^2$, a háromszög **derékszögű** (a derékszög a $10\\text{ cm}$-es oldallal szemben van).`,
       },
       {
-        text: `**b)** A leghosszabb oldal $9\\text{ cm}$, a két rövidebb $5\\text{ cm}$ és $7\\text{ cm}$:
-$$5^2 + 7^2 = 25 + 49 = 74 \\qquad \\text{és} \\qquad 9^2 = 81$$
-Mivel $74 \\neq 81$, ez a háromszög **nem derékszögű**.`,
+        text: `**b)** A leghosszabb oldal $c = 9\\text{ cm}$, a két rövidebb $5\\text{ cm}$ és $7\\text{ cm}$:
+$$5^2 + 7^2 = 25 + 49 = 74 \\qquad < \\qquad 9^2 = 81$$
+Mivel $a^2 + b^2 < c^2$, a háromszög **tompaszögű**.`,
+      },
+      {
+        text: `**c)** A leghosszabb oldal $c = 8\\text{ cm}$, a két rövidebb $6\\text{ cm}$ és $7\\text{ cm}$:
+$$6^2 + 7^2 = 36 + 49 = 85 \\qquad > \\qquad 8^2 = 64$$
+Mivel $a^2 + b^2 > c^2$, a háromszög **hegyesszögű**.`,
       },
     ],
-    answer: `a) Igen, derékszögű; b) Nem, nem derékszögű.`,
+    answer: `a) Derékszögű; b) Tompaszögű; c) Hegyesszögű.`,
+  },
+  {
+    type: 'example',
+    title: 'Ferde szakasz hossza négyzethálón',
+    difficulty: 1,
+    basedOn: 'Alkalmazás körben (húr hossza, érintőszakasz) és négyzethálón',
+    problem: `Egy $1\\text{ cm}$-es oldalú négyzetekből álló négyzethálón az $A$ rácspontból $5$ egységet jobbra és $2$ egységet felfelé lépve jutunk el a $B$ rácspontba. Mekkora az $AB$ szakasz pontos hossza?`,
+    figure: (
+      <GridSegmentPythagorasFigure
+        title="Rácspontok közötti ferde szakasz (Δx = 5, Δy = 2)"
+        dx={5}
+        dy={2}
+        segLabel="AB = ?"
+        footer="Az AB szakasz a két rácslépés alkotta derékszögű háromszög átfogója"
+        maxWidth={390}
+      />
+    ),
+    steps: [
+      {
+        text: `**1. A derékszögű háromszög befogói:**
+A vízszintes elmozdulás $\\Delta x = 5\\text{ cm}$, a függőleges elmozdulás $\\Delta y = 2\\text{ cm}$. A két irány merőleges egymásra.`,
+      },
+      {
+        text: `**2. Az $AB$ átfogó kiszámítása:**
+$$AB = \\sqrt{5^2 + 2^2} = \\sqrt{25 + 4} = \\mathbf{\\sqrt{29}\\text{ cm}}$$
+*(Közelítő értéke: $\\sqrt{29} \\approx 5{,}39\\text{ cm}$.)*`,
+      },
+    ],
+    answer: `Az $AB$ szakasz pontos hossza $\\sqrt{29}\\text{ cm}$.`,
   },
 
   // ── Közepes feladatok (difficulty: 2) ──────────────────────
@@ -105,7 +167,7 @@ Mivel $74 \\neq 81$, ez a háromszög **nem derékszögű**.`,
     type: 'example',
     title: 'Téglalap hiányzó oldalának kiszámítása az átlóból',
     difficulty: 2,
-    basedOn: 'Alkalmazás téglalapban és rombuszban',
+    basedOn: 'Alkalmazás négyzetben, téglalapban és rombuszban',
     problem: `Egy téglalap átlója $26\\text{ cm}$, egyik oldala $10\\text{ cm}$. Hány centiméter a téglalap másik oldala?`,
     figure: (
       <RectangleDiagonalFigure
@@ -135,7 +197,7 @@ $$b = \\sqrt{576} = \\mathbf{24\\text{ cm}}$$
     type: 'example',
     title: 'Rombusz második átlójának meghatározása',
     difficulty: 2,
-    basedOn: 'Alkalmazás téglalapban és rombuszban',
+    basedOn: 'Alkalmazás négyzetben, téglalapban és rombuszban',
     problem: `Egy rombusz oldala $13\\text{ cm}$, egyik átlója $10\\text{ cm}$. Mekkora a rombusz másik átlója?`,
     figure: (
       <RhombusDiagonalsFigure
@@ -169,9 +231,73 @@ $$f = 2 \\cdot 12 = \\mathbf{24\\text{ cm}}$$`,
   },
   {
     type: 'example',
+    title: 'Derékszögű trapéz ferde szárának kiszámítása',
+    difficulty: 2,
+    basedOn: 'Alkalmazás derékszögű és egyenlő szárú trapézban',
+    problem: `Egy $ABCD$ derékszögű trapéz két párhuzamos alapja $AB = 17\\text{ cm}$ és $CD = 9\\text{ cm}$, a merőleges szár hossza $AD = 15\\text{ cm}$. Mekkora a trapéz ferde ($BC$) szára?`,
+    figure: (
+      <RightTrapezoidFigure
+        title="Derékszögű trapéz: a = 17 cm, c = 9 cm, m = 15 cm"
+        baseLabel="17 cm"
+        topBaseLabel="9 cm"
+        heightLabel="15 cm"
+        diffLabel="17 − 9 = 8 cm"
+        legLabel="BC = ?"
+        maxWidth={390}
+      />
+    ),
+    steps: [
+      {
+        text: `**1. A trapéz bontása a $C$-ből bocsátott merőlegessel ($CT \\perp AB$):**
+Mivel a trapéz derékszögű ($AD \\perp AB$), a bal oldalon egy $9\\text{ cm} \\times 15\\text{ cm}$-es téglalap keletkezik, így $CT = 15\\text{ cm}$ és $AT = 9\\text{ cm}$.
+A jobb oldali derékszögű háromszög alsó befogója (NEM felezzük!):
+$$TB = AB - CD = 17 - 9 = 8\\text{ cm}$$`,
+      },
+      {
+        text: `**2. A ferde $BC$ szár kiszámítása:**
+A $\\triangle CTB$ derékszögű háromszög befogói $15\\text{ cm}$ és $8\\text{ cm}$:
+$$BC = \\sqrt{15^2 + 8^2} = \\sqrt{225 + 64} = \\sqrt{289} = \\mathbf{17\\text{ cm}}$$`,
+      },
+    ],
+    answer: `A derékszögű trapéz ferde szára $17\\text{ cm}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Kör húrjának hossza és érintőszakasz',
+    difficulty: 2,
+    basedOn: 'Alkalmazás körben (húr hossza, érintőszakasz) és négyzethálón',
+    problem: `a) Egy $10\\text{ cm}$ sugarú körben az $AB$ húr $6\\text{ cm}$ távolságra van a kör $O$ középpontjától. Hány centiméter a teljes $AB$ húr?
+b) Egy $9\\text{ cm}$ sugarú kör $O$ középpontjától $15\\text{ cm}$-re lévő $P$ külső pontból érintőt húzunk a körhöz. Mekkora a $PT$ érintőszakasz hossza?`,
+    figure: (
+      <CircleChordTangentFigure
+        variant="chord"
+        title="Az a) feladathoz: r = 10 cm, d = 6 cm"
+        radiusLabel="10 cm"
+        distLabel="6 cm"
+        halfChordLabel="AB/2 = ?"
+        maxWidth={380}
+      />
+    ),
+    steps: [
+      {
+        text: `**a) A húr fele és teljes hossza:**
+Az $O$-ból bocsátott $OT = 6\\text{ cm}$-es merőleges felezi az $AB$ húrt. Az $\\triangle OTB$ derékszögű háromszögben $OB = 10\\text{ cm}$ az átfogó:
+$$TB = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8\\text{ cm}$$
+A teljes húr ennek kétszerese: $AB = 2 \\cdot 8 = \\mathbf{16\\text{ cm}}$.`,
+      },
+      {
+        text: `**b) A $PT$ érintőszakasz:**
+Mivel $OT \\perp PT$, az $\\triangle OTP$ derékszögű háromszögben $OP = 15\\text{ cm}$ az átfogó és $OT = 9\\text{ cm}$ az egyik befogó:
+$$PT = \\sqrt{15^2 - 9^2} = \\sqrt{225 - 81} = \\sqrt{144} = \\mathbf{12\\text{ cm}}$$`,
+      },
+    ],
+    answer: `a) $AB = 16\\text{ cm}$; b) $PT = 12\\text{ cm}$.`,
+  },
+  {
+    type: 'example',
     title: 'Falnak támasztott létra elcsúszása',
     difficulty: 2,
-    basedOn: 'A Pitagorasz-tétel és a derékszögű háromszög oldalai',
+    basedOn: 'Szöveges, hétköznapi Pitagorasz-feladatok és ellenőrzés',
     problem: `Egy $5\\text{ m}$ hosszú létrát a függőleges falnak támasztunk úgy, hogy a létra alja $3\\text{ m}$-re van a faltól.
 a) Milyen magasra ér fel a létra teteje a falon?
 b) Ha a létra teteje $1\\text{ m}$-rel lejjebb csúszik a falon, hány méterre kerül a létra alja a faltól?`,
@@ -204,7 +330,7 @@ $$d = \\sqrt{5^2 - 3^2} = \\sqrt{25 - 9} = \\mathbf{4\\text{ m}}$$`,
     type: 'example',
     title: 'Egyenlő szárú és szabályos háromszög magasságszakasza',
     difficulty: 3,
-    basedOn: 'Alkalmazás egyenlő szárú háromszögben és egyenlő szárú trapézban',
+    basedOn: 'Alkalmazás egyenlő szárú és szabályos háromszögben',
     problem: `a) Egy egyenlő szárú háromszög alapja $16\\text{ cm}$, a szárak közötti csúcsból az alapra húzott merőleges magasságszakasza $15\\text{ cm}$. Mekkora a háromszög szára?
 b) Mennyi egy $8\\text{ cm}$ oldalú szabályos háromszög magasságszakaszának hossza? (Add meg pontos gyökös alakban!)`,
     figure: (
@@ -235,7 +361,7 @@ $$m = \\sqrt{8^2 - 4^2} = \\sqrt{64 - 16} = \\sqrt{48} = \\sqrt{16 \\cdot 3} = \
     type: 'example',
     title: 'Egyenlő szárú trapéz szárhossza',
     difficulty: 3,
-    basedOn: 'Alkalmazás egyenlő szárú háromszögben és egyenlő szárú trapézban',
+    basedOn: 'Alkalmazás derékszögű és egyenlő szárú trapézban',
     problem: `Egy egyenlő szárú trapéz két párhuzamos alapja $22\\text{ cm}$ és $10\\text{ cm}$, az alapok közötti merőleges magasságszakasz hossza $8\\text{ cm}$. Mekkora a trapéz szára?`,
     figure: (
       <IsoscelesHeightFigure
@@ -267,8 +393,18 @@ $$b = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = \\mathbf{10\\text{ cm}
     type: 'example',
     title: 'Láncolt derékszögű háromszögek (közös oldal)',
     difficulty: 3,
-    basedOn: 'A Pitagorasz-tétel és a derékszögű háromszög oldalai',
+    basedOn: 'Szöveges, hétköznapi Pitagorasz-feladatok és ellenőrzés',
     problem: `Az $ABC$ derékszögű háromszögben a $B$ csúcsnál van derékszög, $AB = 6\\text{ cm}$ és $BC = 8\\text{ cm}$. Az $AC$ oldalra kívülről ráillesztjük az $ACD$ derékszögű háromszöget úgy, hogy a derékszög a $C$ csúcsnál van, és $CD = 24\\text{ cm}$. Hány centiméter az $AD$ szakasz?`,
+    figure: (
+      <DoubleRightTriangleFigure
+        title="Két közös oldalú derékszögű háromszög"
+        abLabel="6 cm"
+        bcLabel="8 cm"
+        cdLabel="24 cm"
+        adLabel="AD = ?"
+        maxWidth={390}
+      />
+    ),
     steps: [
       {
         text: `**1. Az első derékszögű háromszög ($ABC$) átfogója:**
@@ -282,6 +418,39 @@ $$AD = \\sqrt{AC^2 + CD^2} = \\sqrt{10^2 + 24^2} = \\sqrt{100 + 576} = \\sqrt{67
       },
     ],
     answer: `Az $AD$ szakasz hossza $26\\text{ cm}$.`,
+  },
+  {
+    type: 'example',
+    title: 'A szélben eltört fa (egyenletes Pitagorasz-feladat)',
+    difficulty: 3,
+    basedOn: 'Szöveges, hétköznapi Pitagorasz-feladatok és ellenőrzés',
+    problem: `Egy $16\\text{ m}$ magas, függőlegesen álló fát kettétört a vihar. A fa csúcsa a törzs tövétől $8\\text{ m}$ távolságra ért földet (a letört rész nem szakadt el a törzstől). Milyen magasan tört el a fa?`,
+    figure: (
+      <BrokenTreeFigure
+        title="16 m magas fa eltörik, csúcsa 8 m-re ér földet"
+        standingLabel="x = ?"
+        fallenLabel="16 − x"
+        groundLabel="8 m"
+        maxWidth={390}
+      />
+    ),
+    steps: [
+      {
+        text: `**1. Ismeretlen bevezetése:**
+Legyen a törzs állva maradt része $x$ méter! Mivel a fa eredeti magassága $16\\text{ m}$, a letört felső rész hossza $(16 - x)$ méter. Ez alkotja a derékszögű háromszög **átfogóját**!`,
+      },
+      {
+        text: `**2. A Pitagorasz-tétel felírása és megoldása:**
+$$x^2 + 8^2 = (16 - x)^2$$
+$$x^2 + 64 = 256 - 32x + x^2$$
+Vonjuk ki mindkét oldalból $x^2$-et:
+$$64 = 256 - 32x \\implies 32x = 192 \\implies x = \\mathbf{6\\text{ m}}$$`,
+      },
+      {
+        text: `*(Ellenőrzés: az álló rész $6\\text{ m}$, a letört rész $16 - 6 = 10\\text{ m}$, és $6^2 + 8^2 = 36 + 64 = 100 = 10^2$. ✓)*`,
+      },
+    ],
+    answer: `A fa $6\\text{ m}$ magasan tört el.`,
   },
 
   // ── Tipikus hibák és tippek ────────────────────────────────
@@ -299,6 +468,20 @@ $$AD = \\sqrt{AC^2 + CD^2} = \\sqrt{10^2 + 24^2} = \\sqrt{100 + 576} = \\sqrt{67
     wrong: `„Ha egy négyzet átlója $10\\text{ cm}$, akkor az oldala $10\\sqrt{2}\\text{ cm}$.”`,
     why: `Az átló mindig **hosszabb** az oldalnál ($d = a\\sqrt{2}$), tehát ha az átlóból keressük az oldalt, **osztani** kell $\\sqrt{2}$-vel, nem szorozni!`,
     right: `$a^2 + a^2 = 10^2 \\implies 2a^2 = 100 \\implies a^2 = 50 \\implies a = \\sqrt{50} = \\mathbf{5\\sqrt{2}\\text{ cm}}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Derékszögű trapéznál is elfelezik az alapok különbségét',
+    wrong: `„Egy derékszögű trapéz alapjai $17\\text{ cm}$ és $9\\text{ cm}$, ezért a levágott derékszögű háromszög alsó befogója $\\frac{17 - 9}{2} = 4\\text{ cm}$.”`,
+    why: `Csak az **egyenlő szárú trapéznál** vágunk le két egyforma háromszöget a két oldalon! A **derékszögű trapéz** egyik szára függőleges, így a teljes $(a - c)$ különbség egyetlen oldalra kerül.`,
+    right: `Derékszögű trapéznál az alsó befogó $a - c = 17 - 9 = \\mathbf{8\\text{ cm}}$ (osztás nélkül!).`,
+  },
+  {
+    type: 'mistake',
+    title: 'Kör húrjánál vagy rombusznál elfelejtik a kétszerezést a végén',
+    wrong: `„A $10\\text{ cm}$ sugarú körben a húr $6\\text{ cm}$-re van a középponttól, tehát $\\sqrt{10^2 - 6^2} = 8\\text{ cm}$, így a húr $8\\text{ cm}$ hosszú.”`,
+    why: `A derékszögű háromszög befogója csak a **félhúr** ($\\frac{h}{2}$), nem a teljes húr! Ugyanez a csapda fordul elő rombusz átlójánál és egyenlő szárú háromszög alapjánál is.`,
+    right: `Ha a félhúr $8\\text{ cm}$, a teljes húr $h = 2 \\cdot 8 = \\mathbf{16\\text{ cm}}$.`,
   },
   {
     type: 'tip',
@@ -385,6 +568,6 @@ $$AC = \\sqrt{14^2 + 8^2} = \\sqrt{196 + 64} = \\sqrt{260} = \\sqrt{4 \\cdot 65}
   {
     type: 'link',
     target: 'theory',
-    body: `Ha át szeretnéd ismételni a Pitagorasz-tétel képleteit, a gyakori számhármasokat vagy a négyszögekre vonatkozó összefüggéseket, térj vissza a Tananyag fülre.`,
+    body: `Ha át szeretnéd ismételni a Pitagorasz-tétel képleteit, a gyakori számhármasokat, a négyszögek, körök vagy négyzethálós szakaszok összefüggéseit, térj vissza a Tananyag fülre.`,
   },
 ];

@@ -1,4 +1,4 @@
-/** 10.4 Kerület és terület: téglalap, négyzet, összetett alakzatok – egyedi SVG-ábrák (szigorúan nyílmentes). */
+﻿/** 10.4 Kerület és terület: téglalap, négyzet, összetett alakzatok – egyedi SVG-ábrák (szigorúan nyílmentes). */
 
 const SLATE = '#334155';
 const MUTED = '#64748b';
@@ -1018,6 +1018,386 @@ export function PackedRectanglesFigure({
 
       {footerLines.map((line, i) => (
         <text key={i} x={18} y={224 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 6. Egyenlő kerületű téglalapok összehasonlítása (K = 24 cm): a négyzet adja a legnagyobb területet.
+ */
+export function EqualPerimeterRectanglesFigure({
+  title,
+  footer,
+  ariaLabel = 'Három egyenlő kerületű téglalap területének összehasonlítása',
+  maxWidth = 480,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 480;
+  const baseH = 228;
+  const titleText = title ?? 'Azonos kerület (K = 24 cm) — a négyzet területe a legnagyobb!';
+  const footerLines = wrapFooterLines(
+    footer ?? 'Minél közelebb vannak egymáshoz a téglalap oldalai, annál nagyobb a területe.',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      {/* 1. 10 × 2 téglalap */}
+      <rect x={24} y={114} width={120} height={26} fill="rgba(100,116,139,0.14)" stroke={MUTED} strokeWidth={2.1} />
+      <RightAngleMark vx={24} vy={140} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <text x={84} y={131} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        T = 20 cm²
+      </text>
+      <text x={84} y={156} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={MUTED}>
+        10 cm × 2 cm
+      </text>
+      <text x={84} y={174} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        K = 24 cm
+      </text>
+
+      {/* 2. 8 × 4 téglalap */}
+      <rect x={176} y={88} width={104} height={52} fill="rgba(79,70,229,0.14)" stroke={INDIGO} strokeWidth={2.2} />
+      <RightAngleMark vx={176} vy={140} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+      <text x={228} y={118} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        T = 32 cm²
+      </text>
+      <text x={228} y={156} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        8 cm × 4 cm
+      </text>
+      <text x={228} y={174} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        K = 24 cm
+      </text>
+
+      {/* 3. 6 × 6 négyzet (maximum) */}
+      <rect x={324} y={62} width={78} height={78} fill="rgba(5,150,105,0.18)" stroke={EMERALD} strokeWidth={2.5} />
+      <RightAngleMark vx={324} vy={140} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+      <text x={363} y={105} textAnchor="middle" fontSize={12} fontWeight={700} fill={EMERALD}>
+        T = 36 cm²
+      </text>
+      <text x={363} y={54} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        Legnagyobb!
+      </text>
+      <text x={363} y={156} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        6 cm × 6 cm
+      </text>
+      <text x={363} y={174} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        K = 24 cm
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={208 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 7. Arányos oldalú téglalap (pl. a = 3b): 3 egybevágó négyzetre bontva.
+ */
+export function ProportionalSidesRectFigure({
+  ratio = 3,
+  unitLabel = 'x',
+  title,
+  footer,
+  ariaLabel = 'Arányos oldalú téglalap felbontása egybevágó négyzetekre',
+  maxWidth = 460,
+}: {
+  ratio?: 2 | 3;
+  unitLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const baseH = 224;
+  const s = 84;
+  const totalW = ratio * s;
+  const ox = (W - totalW) / 2;
+  const oy = 62;
+  const titleText =
+    title ?? (ratio === 3 ? 'Arányos oldalak (a = 3b): 3 egyforma négyzet egymás mellett' : 'Arányos oldalak (a = 2b): 2 egyforma négyzet');
+  const footerLines = wrapFooterLines(
+    footer ??
+      (ratio === 3
+        ? 'A kerület 8 egység (K = 8x), a terület pedig 3 egybevágó négyzet területe (T = 3x²).'
+        : 'A kerület 6 egység (K = 6x), a terület pedig 2 egybevágó négyzet területe (T = 2x²).'),
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      <rect x={ox} y={oy} width={totalW} height={s} fill="rgba(79,70,229,0.1)" stroke={INDIGO} strokeWidth={2.4} />
+      {Array.from({ length: ratio - 1 }).map((_, idx) => (
+        <line
+          key={idx}
+          x1={ox + (idx + 1) * s}
+          y1={oy}
+          x2={ox + (idx + 1) * s}
+          y2={oy + s}
+          stroke={PURPLE}
+          strokeWidth={1.9}
+          strokeDasharray="5 3"
+        />
+      ))}
+      <RightAngleMark vx={ox} vy={oy + s} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+
+      {Array.from({ length: ratio }).map((_, idx) => (
+        <g key={`lbl-${idx}`}>
+          <text x={ox + idx * s + s / 2} y={oy + s / 2 + 5} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={PURPLE}>
+            {unitLabel}²
+          </text>
+          <text x={ox + idx * s + s / 2} y={oy - 8} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+            {unitLabel}
+          </text>
+        </g>
+      ))}
+      <text x={ox - 12} y={oy + s / 2 + 4} textAnchor="end" fontSize={12.5} fontWeight={700} fill={ROSE}>
+        {unitLabel}
+      </text>
+      <text x={ox + totalW / 2} y={oy + s + 19} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        {ratio}{unitLabel}
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={206 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 8. Összetett T- és U-alakzat darabolása vagy kiegészítése.
+ */
+export function CompositeTUShapeFigure({
+  mode = 't-shape',
+  title,
+  footer,
+  ariaLabel = 'T vagy U alakú összetett derékszögű sokszög felbontása',
+  maxWidth = 460,
+}: {
+  mode?: 't-shape' | 'u-shape';
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const baseH = 236;
+
+  if (mode === 'u-shape') {
+    const titleText = title ?? 'U alakú síkidom területe kiegészítéssel (nagy téglalap − belső öböl)';
+    const footerLines = wrapFooterLines(
+      footer ?? 'A 12 × 8-as befoglaló téglalapból kivonjuk a középső 6 × 5-ös kivágást: T = 96 − 30 = 66 cm².',
+      W,
+    );
+    const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+        <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+          {titleText}
+        </text>
+
+        {/* Kivágott belső öböl */}
+        <rect
+          x={182}
+          y={54}
+          width={96}
+          height={74}
+          fill="rgba(225,29,72,0.08)"
+          stroke={ROSE}
+          strokeWidth={1.8}
+          strokeDasharray="5 3"
+        />
+        {/* U-alak */}
+        <polygon
+          points="126,54 182,54 182,128 278,128 278,54 334,54 334,174 126,174"
+          fill="rgba(79,70,229,0.13)"
+          stroke={INDIGO}
+          strokeWidth={2.4}
+          strokeLinejoin="round"
+        />
+        <RightAngleMark vx={126} vy={174} ux={1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+
+        <text x={230} y={194} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+          12 cm
+        </text>
+        <text x={116} y={118} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+          8 cm
+        </text>
+        <text x={230} y={96} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={ROSE}>
+          6 cm × 5 cm
+        </text>
+
+        {footerLines.map((line, i) => (
+          <text key={i} x={18} y={218 + i * 14} fontSize={10.8} fill={MUTED}>
+            {line}
+          </text>
+        ))}
+      </svg>
+    );
+  }
+
+  // mode === 't-shape'
+  const titleText = title ?? 'T alakú sokszög darabolása két téglalapra (T = T₁ + T₂)';
+  const footerLines = wrapFooterLines(
+    footer ?? 'Vízszintes vágással két téglalapra osztjuk: T₁ = 12 · 3 = 36 cm², T₂ = 4 · 6 = 24 cm² → T = 60 cm².',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      <polygon
+        points="116,56 344,56 344,98 264,98 264,176 196,176 196,98 116,98"
+        fill="rgba(79,70,229,0.12)"
+        stroke={INDIGO}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+      <line x1={196} y1={98} x2={264} y2={98} stroke={ROSE} strokeWidth={2.2} strokeDasharray="5 3" />
+      <RightAngleMark vx={116} vy={98} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+      <RightAngleMark vx={196} vy={176} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+
+      <text x={230} y={48} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        12 cm
+      </text>
+      <text x={354} y={81} fontSize={12} fontWeight={700} fill={INDIGO}>
+        3 cm
+      </text>
+      <text x={230} y={82} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        T<tspan dy={3} fontSize={9.5}>1</tspan>
+      </text>
+      <text x={230} y={142} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+        T<tspan dy={3} fontSize={9.5}>2</tspan>
+      </text>
+      <text x={274} y={142} fontSize={12} fontWeight={700} fill={ROSE}>
+        6 cm
+      </text>
+      <text x={230} y={194} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+        4 cm
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={218 + i * 14} fontSize={10.8} fill={MUTED}>
+          {line}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/**
+ * 9. Burkolólapozás szemléltetése: mértékegység-egyeztetés és darabszám soronként.
+ */
+export function TilingAndFencingFigure({
+  title,
+  footer,
+  ariaLabel = 'Padló burkolása négyzet alakú járólapokkal',
+  maxWidth = 460,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const baseH = 236;
+  const ox = 86;
+  const oy = 56;
+  const cell = 34;
+  const cols = 8; // 400 cm / 50 cm = 8 lap
+  const rows = 3; // 150 cm / 50 cm = 3 lap
+  const titleText = title ?? 'Burkolás: válts azonos egységbe, majd oszd el az oldalakat!';
+  const footerLines = wrapFooterLines(
+    footer ?? '4 m × 1,5 m = 400 cm × 150 cm. 50 cm-es lapokból 8 × 3 = 24 darab fér el maradék nélkül.',
+    W,
+  );
+  const H = baseH + Math.max(0, footerLines.length - 1) * 14;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={getTitleFontSize(titleText, W)} fontWeight={700} fill={SLATE}>
+        {titleText}
+      </text>
+
+      {/* Rácsozott padló */}
+      <rect x={ox} y={oy} width={cols * cell} height={rows * cell} fill="rgba(79,70,229,0.08)" stroke={INDIGO} strokeWidth={2.3} />
+      {Array.from({ length: cols - 1 }).map((_, c) => (
+        <line
+          key={`vc-${c}`}
+          x1={ox + (c + 1) * cell}
+          y1={oy}
+          x2={ox + (c + 1) * cell}
+          y2={oy + rows * cell}
+          stroke="#cbd5e1"
+          strokeWidth={1.2}
+        />
+      ))}
+      {Array.from({ length: rows - 1 }).map((_, r) => (
+        <line
+          key={`hr-${r}`}
+          x1={ox}
+          y1={oy + (r + 1) * cell}
+          x2={ox + cols * cell}
+          y2={oy + (r + 1) * cell}
+          stroke="#cbd5e1"
+          strokeWidth={1.2}
+        />
+      ))}
+
+      {/* Egy kiemelt 50 × 50 cm-es járólap */}
+      <polygon
+        points={`${ox},${oy} ${ox + cell},${oy} ${ox + cell},${oy + cell} ${ox},${oy + cell}`}
+        fill="rgba(217,119,6,0.28)"
+        stroke={AMBER}
+        strokeWidth={2.1}
+      />
+      <RightAngleMark vx={ox} vy={oy + rows * cell} ux={1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+
+      <text x={ox + (cols * cell) / 2} y={oy - 10} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        4 m = 400 cm (8 lap)
+      </text>
+      <text x={ox - 10} y={oy + (rows * cell) / 2 + 4} textAnchor="end" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        150 cm
+      </text>
+      <text x={ox + (cols * cell) / 2} y={oy + rows * cell + 20} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={AMBER}>
+        1 lap = 50 cm × 50 cm (összesen 8 · 3 = 24 lap)
+      </text>
+
+      {footerLines.map((line, i) => (
+        <text key={i} x={18} y={218 + i * 14} fontSize={10.8} fill={MUTED}>
           {line}
         </text>
       ))}

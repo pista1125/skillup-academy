@@ -914,3 +914,255 @@ export function ShapeAnglesFigure({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 9. A szög részei: csúcs, szárak, nyílás / jelölés (4–8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function AnglePartsFigure({
+  showNotation = true,
+  ariaText = 'A szög részei: csúcs, két szár és a bezárt szög',
+  maxWidth = 380,
+}: {
+  showNotation?: boolean;
+  ariaText?: string;
+  maxWidth?: number;
+}) {
+  const W = 380;
+  const H = 190;
+  const cx = 86;
+  const cy = 142;
+  const L = 190;
+  const deg2 = 42;
+  const [ax, ay] = degPt(cx, cy, L, 0);
+  const [bx, by] = degPt(cx, cy, L, deg2);
+  const [paX, paY] = degPt(cx, cy, 132, 0);
+  const [pbX, pbY] = degPt(cx, cy, 132, deg2);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaText} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      <AngleSector
+        cx={cx}
+        cy={cy}
+        r={46}
+        startDeg={0}
+        endDeg={deg2}
+        color={PURPLE}
+        label={showNotation ? 'α' : ''}
+        labelR={64}
+      />
+
+      {/* Szárak */}
+      <line x1={cx} y1={cy} x2={ax} y2={ay} stroke={SLATE} strokeWidth={2.5} />
+      <line x1={cx} y1={cy} x2={bx} y2={by} stroke={SLATE} strokeWidth={2.5} />
+
+      {/* Pontok: O, A, B */}
+      <circle cx={cx} cy={cy} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+      <circle cx={paX} cy={paY} r={3.6} fill={INDIGO} />
+      <circle cx={pbX} cy={pbY} r={3.6} fill={INDIGO} />
+
+      <text x={cx - 12} y={cy + 18} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={ROSE}>
+        O
+      </text>
+      <text x={cx - 12} y={cy + 33} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+        (csúcs)
+      </text>
+
+      <text x={paX} y={paY + 18} textAnchor="middle" fontSize={13} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <text x={pbX - 8} y={pbY - 10} textAnchor="middle" fontSize={13} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+
+      <text x={252} y={132} fontSize={11.5} fontWeight={700} fill={SLATE}>
+        szár (OA félegyenes)
+      </text>
+      <text x={238} y={34} fontSize={11.5} fontWeight={700} fill={SLATE}>
+        szár (OB félegyenes)
+      </text>
+      <text x={182} y={96} fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        nyílás (szög)
+      </text>
+
+      {showNotation && (
+        <text x={20} y={24} fontSize={12} fontWeight={700} fill={MUTED}>
+          Jelölés: ∡AOB (a csúcs betűje középen!)
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 10. Fok és szögperc: 1° = 60' és kölcsönvétel (6–8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function DegreeMinuteScaleFigure({
+  ariaText = 'Egy fok hatvan szögpercre osztva, és kölcsönvétel kivonáshoz',
+  maxWidth = 460,
+}: {
+  ariaText?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 196;
+  const x0 = 42;
+  const x1 = 418;
+  const yBar = 72;
+  const span = x1 - x0;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaText} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={20} y={25} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Hatvanas váltószám: 1° = 60′ (szögperc)
+      </text>
+
+      {/* Nagyított 1 fokos skála */}
+      <line x1={x0} y1={yBar} x2={x1} y2={yBar} stroke={INDIGO} strokeWidth={3} />
+      {[0, 15, 30, 45, 60].map((m) => {
+        const px = x0 + (m / 60) * span;
+        return (
+          <g key={m}>
+            <line x1={px} y1={yBar - 11} x2={px} y2={yBar + 11} stroke={INDIGO} strokeWidth={2} />
+            <text x={px} y={yBar + 26} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+              {m}′
+            </text>
+          </g>
+        );
+      })}
+      {Array.from({ length: 13 }, (_, i) => {
+        const m = i * 5;
+        if (m % 15 === 0) return null;
+        const px = x0 + (m / 60) * span;
+        return <line key={m} x1={px} y1={yBar - 5} x2={px} y2={yBar + 5} stroke={MUTED} strokeWidth={1.2} />;
+      })}
+      <text x={x0} y={yBar - 17} textAnchor="middle" fontSize={12} fontWeight={800} fill={PURPLE}>
+        0°
+      </text>
+      <text x={x1} y={yBar - 17} textAnchor="middle" fontSize={12} fontWeight={800} fill={PURPLE}>
+        1° = 60′
+      </text>
+
+      {/* Kölcsönvételi dobozok (széles kártyák, >24px) */}
+      <rect x={24} y={118} width={196} height={60} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.2} />
+      <text x={122} y={141} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={EMERALD}>
+        90° = 89° 60′
+      </text>
+      <text x={122} y={162} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        Pótszögnél 1°-ot 60′-re váltunk
+      </text>
+
+      <rect x={240} y={118} width={196} height={60} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.2} />
+      <text x={338} y={141} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={ROSE}>
+        180° = 179° 60′
+      </text>
+      <text x={338} y={162} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        Mellékszögnél 1°-ot 60′-re váltunk
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 11. Párhuzamos és merőleges szárú szögek (8. o.)
+// ─────────────────────────────────────────────────────────────
+
+export function ParallelPerpArmsAnglesFigure({
+  ariaText = 'Párhuzamos szárú és merőleges szárú szögek összehasonlítása',
+  maxWidth = 500,
+}: {
+  ariaText?: string;
+  maxWidth?: number;
+}) {
+  const W = 500;
+  const H = 224;
+
+  // Bal panel: párhuzamos szárú szögek (50°-os)
+  const deg = 50;
+  const a1x = 42;
+  const a1y = 166;
+  const [a1e1x, a1e1y] = degPt(a1x, a1y, 108, 0);
+  const [a1e2x, a1e2y] = degPt(a1x, a1y, 104, deg);
+
+  const a2x = 112;
+  const a2y = 132;
+  const [a2e1x, a2e1y] = degPt(a2x, a2y, 102, 0);
+  const [a2e2x, a2e2y] = degPt(a2x, a2y, 92, deg);
+
+  // Jobb panel: merőleges szárú szögek (α = 40°, egyik szár 0°, másik 40°; másik szög szárai 90° és 130°)
+  const b1x = 294;
+  const b1y = 170;
+  const pDeg = 40;
+  const [b1e1x, b1e1y] = degPt(b1x, b1y, 152, 0);
+  const [b1e2x, b1e2y] = degPt(b1x, b1y, 152, pDeg);
+
+  // Második csúcs feljebb: b2 = (352, 62)
+  // Szár 1 függőlegesen lefelé (270°): metszi a vízszintes b1 szárat (352, 170)-nél -> derékszög!
+  const b2x = 352;
+  const b2y = 62;
+  // Szár 2: merőleges a 40°-os szárra (irány 310°), talppont f a 40°-os száron:
+  const rad = (pDeg * Math.PI) / 180;
+  const dirX = Math.cos(rad);
+  const dirY = -Math.sin(rad);
+  const proj = (b2x - b1x) * dirX + (b2y - b1y) * dirY;
+  const fx = b1x + proj * dirX;
+  const fy = b1y + proj * dirY;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaText} style={{ maxWidth }}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+
+      {/* Bal panel: Párhuzamos szárú szögek */}
+      <rect x={14} y={14} width={228} height={196} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={128} y={34} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Párhuzamos szárú szögek
+      </text>
+
+      <AngleSector cx={a1x} cy={a1y} r={28} startDeg={0} endDeg={deg} color={INDIGO} label="α" labelR={42} />
+      <AngleSector cx={a2x} cy={a2y} r={26} startDeg={0} endDeg={deg} color={EMERALD} label="β" labelR={40} />
+
+      <line x1={a1x} y1={a1y} x2={a1e1x} y2={a1e1y} stroke={INDIGO} strokeWidth={2.2} />
+      <line x1={a1x} y1={a1y} x2={a1e2x} y2={a1e2y} stroke={INDIGO} strokeWidth={2.2} />
+      <circle cx={a1x} cy={a1y} r={3.5} fill={INDIGO} />
+
+      <line x1={a2x} y1={a2y} x2={a2e1x} y2={a2e1y} stroke={EMERALD} strokeWidth={2.2} />
+      <line x1={a2x} y1={a2y} x2={a2e2x} y2={a2e2y} stroke={EMERALD} strokeWidth={2.2} />
+      <circle cx={a2x} cy={a2y} r={3.5} fill={EMERALD} />
+
+      <text x={128} y={196} textAnchor="middle" fontSize={11} fontWeight={700} fill={MUTED}>
+        α = β (vagy α + β = 180°)
+      </text>
+
+      {/* Jobb panel: Merőleges szárú szögek */}
+      <rect x={258} y={14} width={228} height={196} rx={8} fill="#f8fafc" stroke={GRID} strokeWidth={1.1} />
+      <text x={372} y={34} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Merőleges szárú szögek
+      </text>
+
+      <AngleSector cx={b1x} cy={b1y} r={30} startDeg={0} endDeg={pDeg} color={INDIGO} label="α" labelR={45} />
+      <AngleSector cx={b2x} cy={b2y} r={24} startDeg={270} endDeg={310} color={ROSE} label="β" labelR={39} />
+
+      {/* Első szög szárai */}
+      <line x1={b1x} y1={b1y} x2={b1e1x} y2={b1e1y} stroke={INDIGO} strokeWidth={2.2} />
+      <line x1={b1x} y1={b1y} x2={b1e2x} y2={b1e2y} stroke={INDIGO} strokeWidth={2.2} />
+      <circle cx={b1x} cy={b1y} r={3.5} fill={INDIGO} />
+
+      {/* Második szög szárai (merőlegesek az elsőre) */}
+      <line x1={b2x} y1={b2y} x2={b2x} y2={b1y} stroke={ROSE} strokeWidth={2.2} />
+      <line x1={b2x} y1={b2y} x2={fx} y2={fy} stroke={ROSE} strokeWidth={2.2} />
+      <circle cx={b2x} cy={b2y} r={3.5} fill={ROSE} />
+
+      {/* Magyar derékszög-jelölések a két talppontnál */}
+      <RightAngleMark vx={b2x} vy={b1y} ux={-1} uy={0} wx={0} wy={-1} r={12} color={SLATE} />
+      <RightAngleMark vx={fx} vy={fy} ux={dirX} uy={dirY} wx={b2x - fx} wy={b2y - fy} r={12} color={SLATE} />
+
+      <text x={372} y={196} textAnchor="middle" fontSize={11} fontWeight={700} fill={MUTED}>
+        α = β (mindkettő hegyes)
+      </text>
+    </svg>
+  );
+}

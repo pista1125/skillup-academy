@@ -2,9 +2,14 @@ import type { ExamType, LessonBlock } from '../../../types';
 import {
   CollinearPointsFigure,
   DistancePointLineFigure,
+  GridSlopeParallelPerpFigure,
   LineRaySegmentFigure,
   LocusBandsFigure,
+  MaxIntersectionsFigure,
   ParallelPerpendicularGridFigure,
+  RulerConstructionFigure,
+  SegmentMidpointFigure,
+  TransitivityLinesFigure,
 } from './figures';
 
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
@@ -16,7 +21,7 @@ export const alapfogalmakExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NEGYEDIK,
-    body: `A 4. osztályos felvételin az alapfogalmaknál a legfontosabb a **biztos felismerés**: el kell tudnod dönteni egy rajzról, hogy az pont, egyenes, félegyenes vagy szakasz, illetve négyzethálón fel kell ismerned a **párhuzamos** és **merőleges** vonalakat.`,
+    body: `A 4. osztályos felvételin az alapfogalmaknál a legfontosabb a **biztos felismerés**: el kell tudnod dönteni egy rajzról, hogy az pont, egyenes, félegyenes vagy szakasz, meg kell tudnod mérni egy szakasz hosszát és felezőpontját, illetve négyzethálón fel kell ismerned a **párhuzamos** és **merőleges** vonalakat.`,
     typicalTasks: [
       'Nevezd meg az ábrán látható alakzatot (egyenes, félegyenes vagy szakasz)!',
       'Keresd meg a négyzethálón az e egyenessel párhuzamos és a rá merőleges szakaszokat!',
@@ -26,20 +31,20 @@ export const alapfogalmakExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin elvárás a **helyes geometriai jelölés** ($AB$, $OP$ félegyenes, $e \\parallel f$, $g \\perp h$, $P \\in e$), valamint a **pont és egyenes távolságának** biztos használata: mindig a merőleges szakasz hossza adja a távolságot, sosem egy ferde szakasz.`,
+    body: `A 6. osztályos felvételin elvárás a **helyes geometriai jelölés** ($AB$, $OP$ félegyenes, $e \\parallel f$, $g \\perp h$, $P \\in e$), a **szakaszfelezőpont** kiszámítása, a **pont és egyenes távolságának** biztos használata (mindig a merőleges szakasz!), valamint a párhuzamossági–merőlegességi láncszabályok és szerkesztési lépések ismerete.`,
     typicalTasks: [
       'Írd fel a megfelelő jellel (∥ vagy ⊥), milyen viszonyban vannak a négyzethálón látható egyenesek!',
       'Egy pontból több szakaszt húztak egy egyeneshez: melyik adja meg a pont és az egyenes távolságát?',
-      'Hány különböző szakasz és félegyenes határozható meg az ábra pontjaival?',
+      'Számítsd ki az egy egyenesen fekvő szakaszok hosszát és felezőpontjaik távolságát!',
     ],
   },
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin az alapfogalmak gyakran kombinatorikus vagy szerkesztési-logikai feladatként jelennek meg: **egy egyenes pontjai által meghatározott szakaszok/félegyenesek számlálása**, **párhuzamos egyenesek távolságának** vizsgálata, illetve **egyszerű ponthalmazok** (kör és párhuzamos egyenespár) metszéspontjainak leszámolása.`,
+    body: `A 8. osztályos felvételin az alapfogalmak gyakran kombinatorikus vagy szerkesztési-logikai feladatként jelennek meg: **egy egyenes pontjai által meghatározott szakaszok/félegyenesek számlálása**, **$n$ egyenes maximális metszéspont-száma**, **párhuzamos egyenesek távolságának** vizsgálata, illetve **egyszerű ponthalmazok** (kör és párhuzamos egyenespár) metszéspontjainak leszámolása.`,
     typicalTasks: [
       'Egy egyenesen adott 6 pont hány különböző szakaszt és hány félegyenest határoz meg?',
-      'Két párhuzamos egyenes távolsága 4 cm, egy pont az egyik egyenestől 1,5 cm-re van — milyen messze lehet a másik egyenestől?',
+      'Legfeljebb hány metszéspontja lehet 5 különböző egyenesnek a síkon?',
       'Hány pont van egyszerre 3 cm-re egy adott e egyenestől és 5 cm-re az e-re illeszkedő O ponttól?',
     ],
   },
@@ -71,6 +76,27 @@ b) Hogyan lehet még elnevezni az ábra betűivel, és megmérhető-e a hossza v
   },
   {
     type: 'example',
+    title: 'Szakasz hosszának leolvasása és felezőpontja',
+    difficulty: 1,
+    basedOn: 'Szakaszok hossza, felezőpontja és összemérése',
+    levels: NEGYEDIK,
+    problem: `Péter egy letört végű vonalzóval mérte meg az $AB$ szakaszt: az $A$ végpontot a $3\\text{ cm}$-es jelhez tette, a $B$ végpont pedig a $11\\text{ cm}$-es jelhez esett.
+a) Hány centiméter hosszú az $AB$ szakasz?
+b) A vonalzó melyik osztásánál található az $AB$ szakasz $F$ felezőpontja?`,
+    figure: <SegmentMidpointFigure mode="midpoint" maxWidth={400} />,
+    steps: [
+      {
+        text: `**a)** Mivel az $A$ pont nem a $0$-ánál, hanem a $3\\text{ cm}$-nél van, a két szám különbségét vesszük:
+$$AB = 11 - 3 = \\mathbf{8\\text{ cm}}.$$`,
+      },
+      {
+        text: `**b)** A felezőpont pontosan a szakasz felénél van, tehát az $A$ ponttól $8 : 2 = 4\\text{ cm}$-re. Mivel $A$ a $3\\text{ cm}$-es osztásnál van, a felezőpont a $3 + 4 = \\mathbf{7\\text{ cm}}$-es jelhez esik.`,
+      },
+    ],
+    answer: `a) **$8\\text{ cm}$**; b) a **$7\\text{ cm}$-es** beosztásnál.`,
+  },
+  {
+    type: 'example',
     title: 'Illeszkedés és jelölések leolvasása',
     difficulty: 1,
     basedOn: 'Pont, egyenes, félegyenes és szakasz',
@@ -91,6 +117,49 @@ $$AC = AB + BC = 3{,}5 + 4{,}5 = \\mathbf{8\\text{ cm}}.$$`,
     ],
     answer: `a) $B \\in e$ és $D \\notin e$; b) $AC = \\mathbf{8\\text{ cm}}$.`,
   },
+  {
+    type: 'example',
+    title: 'Szakaszok felezőpontjainak távolsága egy egyenesen',
+    difficulty: 1,
+    basedOn: 'Szakaszok hossza, felezőpontja és összemérése',
+    levels: HATODIK,
+    problem: `Az $e$ egyenesen ebben a sorrendben fekszenek az $A, B, C$ pontok úgy, hogy $AB = 5{,}4\\text{ cm}$ és $BC = 3{,}8\\text{ cm}$. Jelölje $F_1$ az $AB$ szakasz, $F_2$ pedig a $BC$ szakasz felezőpontját!
+a) Számítsd ki az $F_1B$ és a $BF_2$ szakaszok hosszát!
+b) Mekkora az $F_1F_2$ szakasz hossza, és mi a kapcsolata a teljes $AC$ szakasszal?`,
+    figure: <SegmentMidpointFigure mode="addition" maxWidth={400} />,
+    steps: [
+      {
+        text: `**a)** A felezőpontok mindkét szakaszt pontosan megfelezik:
+$$F_1B = \\frac{AB}{2} = \\frac{5{,}4}{2} = 2{,}7\\text{ cm}, \\qquad BF_2 = \\frac{BC}{2} = \\frac{3{,}8}{2} = 1{,}9\\text{ cm}.$$`,
+      },
+      {
+        text: `**b)** Mivel $F_1$, $B$ és $F_2$ ebben a sorrendben vannak az $e$ egyenesen:
+$$F_1F_2 = F_1B + BF_2 = 2{,}7 + 1{,}9 = \\mathbf{4{,}6\\text{ cm}}.$$
+A teljes $AC$ szakasz $5{,}4 + 3{,}8 = 9{,}2\\text{ cm}$, amelynek pontosan a fele $9{,}2 : 2 = 4{,}6\\text{ cm}$.`,
+      },
+    ],
+    answer: `a) $F_1B = 2{,}7\\text{ cm}$, $BF_2 = 1{,}9\\text{ cm}$; b) $F_1F_2 = \\mathbf{4{,}6\\text{ cm}}$ (az $AC$ szakasz fele).`,
+  },
+  {
+    type: 'example',
+    title: 'Egyenesek kölcsönös helyzete: jelölések és láncszabály',
+    difficulty: 1,
+    basedOn: 'Párhuzamos egyenesek távolsága és a tranzitivitás',
+    levels: NYOLCADIK,
+    problem: `Egy síkon adott négy egyenes: $a, b, c, d$. Tudjuk, hogy $a \\perp b$, $c \\perp b$ és $d \\parallel a$.
+a) Milyen viszonyban van egymással az $a$ és a $c$ egyenes?
+b) Milyen viszonyban van egymással a $d$ és a $b$ egyenes?`,
+    figure: <TransitivityLinesFigure maxWidth={430} />,
+    steps: [
+      {
+        text: `**a)** Mind az $a$, mind a $c$ egyenes merőleges ugyanarra a $b$ egyenesre ($a \\perp b$ és $c \\perp b$). A síkon az ugyanarra az egyenesre merőleges egyenesek **párhuzamosak**, tehát **$a \\parallel c$**.`,
+      },
+      {
+        text: `**b)** Tudjuk, hogy $d \\parallel a$ és $a \\perp b$. Ami párhuzamos egy adott egyenessel, az ugyanarra a merőlegesre szintén **merőleges**, tehát **$d \\perp b$**.`,
+      },
+    ],
+    answer: `a) **$a \\parallel c$** (párhuzamosak); b) **$d \\perp b$** (merőlegesek).`,
+  },
 
   // ── Közepes feladatok (difficulty: 2) ─────────────────────────────────────
   { type: 'section', title: 'Közepes feladatok' },
@@ -98,7 +167,7 @@ $$AC = AB + BC = 3{,}5 + 4{,}5 = \\mathbf{8\\text{ cm}}.$$`,
     type: 'example',
     title: 'Párhuzamos és merőleges szakaszok keresése négyzethálón',
     difficulty: 2,
-    basedOn: 'Párhuzamos és merőleges a négyzethálón és a mindennapokban',
+    basedOn: 'Párhuzamosok és merőlegesek felismerése négyzethálón',
     levels: NEGYEDIK,
     problem: `A négyzethálón berajzoltuk az $e$, $f$, $g$ és $h$ egyeneseket.
 a) Melyik két egyenes **párhuzamos** egymással?
@@ -132,7 +201,7 @@ b) Melyik egyenes **merőleges** a $h$ egyenesre?`,
     type: 'example',
     title: 'Pont és egyenes távolságának kiválasztása',
     difficulty: 2,
-    basedOn: 'Pontok és egyenesek távolsága, szerkesztési elvek',
+    basedOn: 'Pont és egyenes távolsága: a merőleges talppont',
     levels: HATODIK,
     problem: `Az ábrán a $P$ pontból az $e$ egyenes három pontjába húztunk egy-egy szakaszt: $PA = 5{,}4\\text{ cm}$, $PT = 3{,}6\\text{ cm}$ és $PB = 6{,}0\\text{ cm}$. A $T$ pontban derékszöget jelöltünk.
 a) Mekkora a $P$ pont és az $e$ egyenes távolsága?
@@ -153,9 +222,29 @@ b) Miért nem lehet $PA$ a távolság?`,
   },
   {
     type: 'example',
+    title: 'Átlós párhuzamosok és merőlegesek felismerése lépcsőszabállyal',
+    difficulty: 2,
+    basedOn: 'Párhuzamosok és merőlegesek felismerése négyzethálón',
+    levels: FELSO,
+    problem: `Egy négyzethálón az $e$ egyenes az $A(1; 1)$ és $B(5; 3)$ rácspontokon halad át.
+a) Milyen lépcsőlépéssel jutunk el egyik rácspontról a következőre az $e$ egyenes mentén?
+b) Ha egy $q$ egyenes a $(8; 3)$ rácspontból indulva **$1$-et balra és $2$-t felfelé** lépve halad, akkor párhuzamos vagy merőleges az $e$ egyenesre?`,
+    figure: <GridSlopeParallelPerpFigure maxWidth={420} />,
+    steps: [
+      {
+        text: `**a)** Az $A(1; 1)$-ből a $B(5; 3)$-ba összesen $5 - 1 = 4$-et lépünk jobbra és $3 - 1 = 2$-t felfelé. Ezt leegyszerűsítve (felezve) minden rácspont között **$2$-t jobbra és $1$-et felfelé** lépünk.`,
+      },
+      {
+        text: `**b)** A $q$ egyenes lépése **$1$ balra, $2$ fel** — vagyis a két szám ($2$ és $1$) felcserélődött, és a vízszintes irány megfordult! A lépcsőszabály szerint az ilyen két egyenes pontosan derékszögben metszi egymást, tehát **$q \\perp e$**.`,
+      },
+    ],
+    answer: `a) **$2$-t jobbra, $1$-et felfelé**; b) **$q \\perp e$** (merőlegesek).`,
+  },
+  {
+    type: 'example',
     title: 'Szakaszok és félegyenesek számlálása egy egyenesen',
     difficulty: 2,
-    basedOn: 'Pont, egyenes, félegyenes és szakasz',
+    basedOn: 'Egyenesen fekvő pontok és metszéspontok száma',
     levels: NYOLCADIK,
     problem: `Az $e$ egyenesen kijelöltünk **$5$ különböző pontot**: $A, B, C, D, E$ sorrendben.
 a) Hány különböző **szakasz** határozható meg e pontok segítségével?
@@ -177,6 +266,26 @@ $$2 \\cdot 5 = \\mathbf{10\\text{ félegyenes}}.$$`,
     ],
     answer: `a) **$10$ különböző szakasz**; b) **$10$ különböző félegyenes**.`,
   },
+  {
+    type: 'example',
+    title: 'Szerkesztési sorrend: merőleges és párhuzamos vonalzóval',
+    difficulty: 2,
+    basedOn: 'Síkbeli szerkesztési alapok vonalzóval és derékszögű vonalzóval',
+    levels: HATODIK,
+    problem: `Adott a lapon egy $e$ egyenes és rajta kívül egy $P$ pont. Dóra először szerkesztett egy $m$ egyenest úgy, hogy $P \\in m$ és $m \\perp e$, majd a $P$ ponton át egy $f$ egyenest úgy, hogy $f \\perp m$.
+a) Milyen eszközzel tudta megrajzolni Dóra az $m$ egyenest?
+b) Milyen viszonyban van a végén kapott $f$ egyenes az eredeti $e$ egyenessel?`,
+    figure: <RulerConstructionFigure maxWidth={430} />,
+    steps: [
+      {
+        text: `**a)** Egy **derékszögű vonalzóval**: egyik derékszögű szárát az $e$ egyenesre illesztette, és addig csúsztatta, amíg a másik szár átment a $P$ ponton, majd meghúzta az $m$ egyenest.`,
+      },
+      {
+        text: `**b)** Mivel $e \\perp m$ és $f \\perp m$, mind az $e$, mind az $f$ egyenes merőleges ugyanarra az $m$ egyenesre. Ezért **$f \\parallel e$** — Dóra tehát két egymást követő merőlegessel párhuzamost szerkesztett!`,
+      },
+    ],
+    answer: `a) Derékszögű vonalzóval; b) **$f \\parallel e$** (párhuzamosak).`,
+  },
 
   // ── Haladó feladatok (difficulty: 3) ──────────────────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
@@ -184,7 +293,7 @@ $$2 \\cdot 5 = \\mathbf{10\\text{ félegyenes}}.$$`,
     type: 'example',
     title: 'Szakaszok számolása és merőlegesek keresése rácson',
     difficulty: 3,
-    basedOn: 'Párhuzamos és merőleges a négyzethálón és a mindennapokban',
+    basedOn: 'Párhuzamosok és merőlegesek felismerése négyzethálón',
     levels: NEGYEDIK,
     problem: `Egy egyenes vonalon négy megálló van egymás után: $A, B, C, D$.
 a) Hány különböző **szakaszt** tudsz leolvasni a négy pont között? Sorold fel mindet!
@@ -208,7 +317,7 @@ b) Ha egy új, egyenes utat húzunk úgy, hogy merőleges legyen az $AD$ vonalra
     type: 'example',
     title: 'Egyenesek kölcsönös helyzete egy összetett ábrán',
     difficulty: 3,
-    basedOn: 'Párhuzamos és merőleges egyenesek',
+    basedOn: 'Párhuzamos egyenesek távolsága és a tranzitivitás',
     levels: HATODIK,
     problem: `Egy síkon adott négy egyenes: $e, f, g, h$. Tudjuk, hogy $e \\parallel f$, továbbá $g \\perp e$, és a $h$ egyenes metszi az $e$ egyenest, de **nem** merőleges rá.
 a) Milyen viszonyban van a $g$ és az $f$ egyenes?
@@ -225,9 +334,31 @@ b) Milyen viszonyban van a $h$ és az $f$ egyenes?`,
   },
   {
     type: 'example',
+    title: 'Egyenesek metszéspontjainak maximális száma',
+    difficulty: 3,
+    basedOn: 'Egyenesen fekvő pontok és metszéspontok száma',
+    levels: NYOLCADIK,
+    problem: `a) Legfeljebb hány különböző metszéspontja lehet **$5$ különböző egyenesnek** a síkon?
+b) Mi történik a maximális metszéspont-számmal, ha az $5$ egyenes közül pontosan **kettő párhuzamos** egymással (és a többi között nincs több párhuzamosság vagy hármas metszés)?`,
+    figure: <MaxIntersectionsFigure maxWidth={430} />,
+    steps: [
+      {
+        text: `**a)** Általános helyzetben minden egyenespár $1$ metszéspontot ad, így $n = 5$ egyenesnél legfeljebb:
+$$\\frac{5 \\cdot 4}{2} = \\mathbf{10}$$
+különböző metszéspont keletkezhet.`,
+      },
+      {
+        text: `**b)** Ha az $5$ egyenes közül pontosan egy pár ($2$ egyenes) párhuzamos, akkor az a két egyenes **nem metszi egymást**, tehát pontosan $1$ metszésponttal kevesebb jön létre:
+$$10 - 1 = \\mathbf{9\\text{ metszéspont}}.$$`,
+      },
+    ],
+    answer: `a) Legfeljebb **$10$ metszéspont**; b) pontosan **$9$ metszéspont**.`,
+  },
+  {
+    type: 'example',
     title: 'Két ponthalmaz metszéspontjainak száma',
     difficulty: 3,
-    basedOn: 'Párhuzamos egyenesek távolsága és egyszerű ponthalmazok',
+    basedOn: 'Párhuzamos egyenesek távolsága és a tranzitivitás',
     levels: NYOLCADIK,
     problem: `Adott egy $e$ egyenes és egy $O$ pont úgy, hogy az $O$ pont távolsága az $e$ egyenestől **$1\\text{ cm}$**.
 Hány olyan $P$ pont van a síkon, amely egyszerre teljesíti mindkét feltételt:
@@ -261,11 +392,27 @@ Hány olyan $P$ pont van a síkon, amely egyszerre teljesíti mindkét feltétel
   },
   {
     type: 'mistake',
+    title: 'Nem a nullától méri a szakaszt a vonalzón',
+    levels: NEGYEDIK,
+    wrong: `„A szakasz egyik vége a $2\\text{ cm}$-nél, a másik a $9\\text{ cm}$-nél áll, tehát a szakasz $9\\text{ cm}$ hosszú.”`,
+    why: `A $9\\text{ cm}$-es jel csak akkor mutatja közvetlenül a hosszt, ha a másik végpont a **$0$-nál** áll!`,
+    right: `Ha nem $0$-tól mérsz, mindig vond ki a kezdőszámot a végső számból: $9 - 2 = \\mathbf{7\\text{ cm}}$!`,
+  },
+  {
+    type: 'mistake',
     title: 'Elfelejti a párhuzamos ponthalmaz másik oldalát',
     levels: FELSO,
     wrong: `„Az $e$ egyenestől $2\\text{ cm}$ távolságra lévő pontok egyetlen $e$-vel párhuzamos egyenest alkotnak.”`,
     why: `Egy síkbeli egyenesnek **két oldala** van (például alatta és felette is mérhetünk $2\\text{ cm}$-t).`,
     right: `Az $e$ egyenestől $2\\text{ cm}$ távolságra lévő pontok **két** párhuzamos egyenest alkotnak, az $e$ mindkét oldalán egyet-egyet.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Három egy egyenesen fekvő pontot három egyenesnek számol',
+    levels: NYOLCADIK,
+    wrong: `„A síkon felvett $4$ pont közül $3$ egy egyenesen van, a $4.$ nincs rajta — tehát $\\frac{4 \\cdot 3}{2} = 6$ egyenest határoznak meg.”`,
+    why: `A $\\frac{n(n-1)}{2}$ képlet csak akkor érvényes, ha **semelyik három pont nincs egy egyenesen**! A $3$ kollineáris pont csak **egyetlen** közös egyenest ad (nem $3$-at).`,
+    right: `Az $1$ közös egyenesen kívül a külső pontot a $3$ másik ponttal összekötve $3$ új egyenest kapunk, tehát összesen $1 + 3 = \\mathbf{4}$ különböző egyenes keletkezik!`,
   },
   {
     type: 'tip',
@@ -380,6 +527,6 @@ b) Két párhuzamos egyenes ($e \\parallel f$) távolsága **$5\\text{ cm}$**. H
   {
     type: 'link',
     target: 'theory',
-    body: `Szeretnéd átismételni a jelöléseket, a derékszög-jelölést vagy a ponthalmazok szabályait? Kattints vissza a Tananyag fülre!`,
+    body: `Szeretnéd átismételni a jelöléseket, a felezőpontot, a derékszög-jelölést vagy a ponthalmazok szabályait? Kattints vissza a Tananyag fülre!`,
   },
 ];

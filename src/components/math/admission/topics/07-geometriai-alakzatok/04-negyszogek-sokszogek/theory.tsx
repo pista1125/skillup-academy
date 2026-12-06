@@ -1,8 +1,10 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   BasicShapesGridFigure,
+  CyclicTangentialQuadFigure,
   PolygonDiagonalsFigure,
   QuadAnglePuzzleFigure,
+  QuadDiagonalsCompareFigure,
   QuadFamilyTreeFigure,
   QuadrilateralGalleryFigure,
   RegularPolygonAnglesFigure,
@@ -118,6 +120,46 @@ Ha van legalább egy $180^\\circ$-nál nagyobb (homorú) belső szöge, akkor a 
 | Átlók | $2$ egyenlő hosszú átló, felezik egymást | $2$ egyenlő hosszú átló, **merőlegesen** felezik egymást |`,
   },
   {
+    type: 'figure',
+    levels: NEGYEDIK,
+    figure: (
+      <BasicShapesGridFigure
+        cols={11}
+        rows={5}
+        title="Négyzet (3×3) és téglalap (4×2) összehasonlítása"
+        shapes={[
+          {
+            vertices: [
+              [1, 1],
+              [4, 1],
+              [4, 4],
+              [1, 4],
+            ],
+            label: 'Négyzet (4 egyenlő oldal)',
+            labelPos: [2.5, 4.7],
+            fill: 'rgba(79, 70, 229, 0.14)',
+            stroke: '#4f46e5',
+            rightAngles: [0, 1, 2, 3],
+          },
+          {
+            vertices: [
+              [6, 1.5],
+              [10, 1.5],
+              [10, 3.5],
+              [6, 3.5],
+            ],
+            label: 'Téglalap (szemköztiek egyenlők)',
+            labelPos: [8, 4.7],
+            fill: 'rgba(124, 58, 237, 0.14)',
+            stroke: '#7c3aed',
+            rightAngles: [0, 1, 2, 3],
+          },
+        ]}
+      />
+    ),
+    caption: 'Mind a négyzetnek, mind a téglalapnak 4 derékszöge van, de a négyzetnek mind a 4 oldala egyenlő hosszú.',
+  },
+  {
     type: 'mistake',
     title: 'Összetéveszti az átlót az oldallal vagy azt hiszi, a négyzet nem téglalap',
     levels: NEGYEDIK,
@@ -221,6 +263,45 @@ Ha van legalább egy $180^\\circ$-nál nagyobb (homorú) belső szöge, akkor a 
 - **Húrtrapéz (egyenlő szárú trapéz):** két szára egyenlő hosszú, az egy alapon fekvő szögei egyenlők, és a két átlója is egyenlő hosszú.`,
   },
 
+  // ── 5 (6–8. o.). Átlók tulajdonságai a nevezetes négyszögekben ──
+  {
+    type: 'section',
+    title: 'Átlók tulajdonságai a nevezetes négyszögekben',
+    levels: FELSO,
+  },
+  {
+    type: 'text',
+    levels: FELSO,
+    body: `A felvételi egyik leggyakoribb felismerési feladata, hogy **csak az átlók tulajdonságaiból** kell kitalálnod, melyik négyszögről van szó! Az alábbi ábra és összehasonlító táblázat egy helyen mutatja a legfontosabb különbségeket.`,
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <QuadDiagonalsCompareFigure />,
+    caption: 'A paralelogrammában felezik egymást az átlók; a téglalapban ráadásul egyenlők is; a rombuszban merőlegesen felezik egymást; a deltoidban merőlegesek, de csak az egyik felezi a másikat.',
+  },
+  {
+    type: 'rule',
+    title: 'Átlók összehasonlító táblázata (igen / nem)',
+    levels: FELSO,
+    body: `| Négyszög | Egyenlő hosszúak? | Felezik egymást? | Merőlegesek? | Felezik a belső szögeket? |
+|---|---|---|---|---|
+| **Húrtrapéz** | **Igen** | Nem (általában) | Nem (általában) | Nem |
+| **Paralelogramma** | Nem (általában) | **Igen** | Nem (általában) | Nem |
+| **Téglalap** | **Igen** | **Igen** | Nem (általában) | Nem |
+| **Rombusz** | Nem (általában) | **Igen** | **Igen** | **Igen** (mindkettő) |
+| **Deltoid** | Nem (általában) | Csak az egyik a másikat | **Igen** | Csak az egyik átló |
+| **Négyzet** | **Igen** | **Igen** | **Igen** | **Igen** (mindkettő) |`,
+  },
+  {
+    type: 'tip',
+    title: 'Három gyors azonosító szabály az átlók alapján',
+    levels: FELSO,
+    body: `- Ha az átlók **felezik egymást**, a négyszög biztosan **paralelogramma** (vagy annak speciális esete).
+- Ha az átlók **egyenlők és felezik egymást**, akkor **téglalap** (vagy négyzet).
+- Ha az átlók **merőlegesen felezik egymást**, akkor **rombusz** (vagy négyzet).`,
+  },
+
   // ── 3 (6–8. o.). A négyszög belső szögeinek összege és szögszámítás ──
   {
     type: 'section',
@@ -262,10 +343,50 @@ $$`,
 - **Deltoidban:** a két „oldalsó” szög (a különböző szomszédos oldalak találkozásánál) mindig egyenlő, így a négy szög összege $\\alpha + \\gamma + 2\\beta = 360^\\circ$.`,
   },
 
-  // ── 4 (8. o.). A négyszögek családfája és halmazkapcsolatai ────
+  // ── 6b (6–8. o.). Négyszögek szögarányai és felismerése ──────
   {
     type: 'section',
-    title: 'A négyszögek családfája és halmazkapcsolatai',
+    title: 'Négyszögek szögarányai és felismerése tulajdonságok alapján',
+    levels: FELSO,
+  },
+  {
+    type: 'rule',
+    title: 'Szögarányok és „Melyik négyszög vagyok?” azonosítás',
+    levels: FELSO,
+    body: `1. **Szögarányok általános négyszögben:** ha a négy belső szög aránya $p : q : r : s$, akkor:
+   $$
+   (p + q + r + s)x = 360^\\circ \\quad \\Longrightarrow \\quad x = \\frac{360^\\circ}{p + q + r + s}.
+   $$
+   Például $2 : 3 : 4 : 3$ aránynál $12x = 360^\\circ \\Rightarrow x = 30^\\circ$, tehát a szögek $60^\\circ, 90^\\circ, 120^\\circ, 90^\\circ$.
+2. **Szomszédos szögek aránya paralelogrammában és rombuszban:** mivel két szomszédos szög összege $180^\\circ$, például $2 : 7$ arány esetén elég felírni: $2x + 7x = 180^\\circ \\Rightarrow x = 20^\\circ$, így a szögek $40^\\circ$ és $140^\\circ$.
+
+| Felvételi nyomravezető leírás | A keresett négyszög |
+|---|---|
+| Minden oldala egyenlő, de nincs derékszöge | **Rombusz** (nem négyzet) |
+| Átlói egyenlők és felezik egymást, de nem merőlegesek | **Téglalap** (nem négyzet) |
+| Átlói merőlegesek, de csak az egyik felezi a másikat | **Deltoid** (nem rombusz) |
+| Pontosan egy pár párhuzamos oldala van, és átlói egyenlők | **Húrtrapéz** |
+| Mindkét szemközti oldalpárja párhuzamos, szomszédos szögei $70^\\circ$ és $110^\\circ$ | **Paralelogramma** (vagy rombusz) |`,
+  },
+  {
+    type: 'mistake',
+    title: 'Összekeveri a trapéz egy száron fekvő szögeit a szemközti szögekkel',
+    levels: FELSO,
+    wrong: `„Egy trapéz egyik szöge $65^\\circ$, tehát a vele szemközti szöge $180^\\circ - 65^\\circ = 115^\\circ$.”`,
+    why: `Általános trapézban nem a szemközti, hanem az **egy száron fekvő** (a két párhuzamos alap között elhelyezkedő) két szög összege $180^\\circ$! (A szemközti szögek összege csak a húrtrapézban $180^\\circ$.)`,
+    right: `Mindig nézd meg, melyik két oldal a **párhuzamos alap** ($a \\parallel c$): az őket összekötő **egy-egy szár** két végén lévő szög összege $180^\\circ$!`,
+  },
+  {
+    type: 'tip',
+    title: 'Paralelogrammában felezd meg a számolást!',
+    levels: FELSO,
+    body: `Paralelogramma vagy rombusz szögarányos feladatánál nem kell mind a négy szöget összeadni $360^\\circ$-ra! Elég a **két különböző szomszédos szöget** összeadni $180^\\circ$-ra — kisebb számokkal számolsz, így kevesebb a számolási hiba.`,
+  },
+
+  // ── 7 (8. o.). A négyszögek családfája és „Igaz vagy hamis?” állítások ──
+  {
+    type: 'section',
+    title: 'A négyszögek családfája és „Igaz vagy hamis?” állítások',
     levels: NYOLCADIK,
   },
   {
@@ -281,12 +402,19 @@ $$`,
   },
   {
     type: 'rule',
-    title: 'A legfontosabb „minden … egyben …” igazságok',
+    title: 'A legfontosabb „minden … egyben …” igazságok és tipikus csapdák',
     levels: NYOLCADIK,
     body: `- **Minden paralelogramma trapéz is** (mert ha két pár oldala párhuzamos, akkor legalább egy pár is biztosan párhuzamos). *Fordítva nem igaz!*
 - **Minden téglalap és minden rombusz paralelogramma is** (ezért egyben trapéz is).
 - **Minden rombusz deltoid is** (mert ha mind a $4$ oldala egyenlő, akkor $2$-$2$ szomszédos oldala is egyenlő).
-- **A négyzet egyszerre téglalap és rombusz** (a „családfa” legbelső, legszigorúbb tagja: minden speciális négyszög tulajdonságát örökli!).`,
+- **A négyzet egyszerre téglalap és rombusz** (a „családfa” legbelső, legszigorúbb tagja: minden speciális négyszög tulajdonságát örökli!).
+
+| Gyakori felvételi állítás | Igaz / Hamis | Indoklás vagy ellenpélda |
+|---|---|---|
+| „Minden téglalap húrtrapéz is.” | **Igaz** | Van párhuzamos oldalpárja, és a szárai egyenlő hosszúak. |
+| „Minden deltoidnak van párhuzamos oldalpárja.” | **Hamis** | Ellenpélda: egy általános, hegyes csúcsú deltoid. |
+| „Van olyan rombusz, amelynek az átlói egyenlők.” | **Igaz** | A **négyzet** olyan rombusz, amelynek az átlói is egyenlők. |
+| „Ha egy négyszög átlói merőlegesek, akkor rombusz.” | **Hamis** | A deltoid (vagy bármely merőleges átlójú általános négyszög) átlói is merőlegesek! |`,
   },
   {
     type: 'mistake',
@@ -297,10 +425,10 @@ $$`,
     right: `Mindig a **szűkebb (speciálisabb)** alakzat tartalmazza a **bővebb** tulajdonságait: minden téglalap paralelogramma, de nem minden paralelogramma téglalap.`,
   },
 
-  // ── 5 (8. o.). Konvex sokszögek belső szögei, átlói és szabályos sokszögek ──
+  // ── 8 (8. o.). Konvex sokszögek belső szögei és átlói ──────────
   {
     type: 'section',
-    title: 'Konvex sokszögek belső szögei, átlói és szabályos sokszögek',
+    title: 'Konvex sokszögek belső szögei és átlói',
     levels: NYOLCADIK,
   },
   {
@@ -327,16 +455,36 @@ $$`,
 5. **Külső szögek összege:** minden konvex sokszögben (oldalszámtól függetlenül!) mindig **$360^\\circ$**.`,
   },
   {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <PolygonDiagonalsFigure n={5} mode="all" />,
+    caption: 'Az ötszög az egyetlen sokszög, amelynek pontosan annyi átlója van, ahány oldala: d = 5 · (5 − 3) / 2 = 5.',
+  },
+
+  // ── 9 (8. o.). Szabályos sokszögek, húr- és érintőnégyszögek ───
+  {
+    type: 'section',
+    title: 'Szabályos sokszögek, húr- és érintőnégyszögek',
+    levels: NYOLCADIK,
+  },
+  {
     type: 'definition',
     term: 'Szabályos sokszög',
     levels: NYOLCADIK,
     body: `A **szabályos sokszög** olyan konvex sokszög, amelynek **minden oldala egyenlő hosszúságú** és **minden belső szöge egyenlő**.
-- Szabályos háromszög ($n = 3$): belső szög $60^\\circ$, külső szög $120^\\circ$.
-- Szabályos négyszög ($n = 4$, négyzet): belső szög $90^\\circ$, külső szög $90^\\circ$.
-- Általánosan, egy szabályos $n$-szögben:
-  $$
-  \\text{egy külső szög} = \\frac{360^\\circ}{n}, \\qquad \\text{egy belső szög} = 180^\\circ - \\frac{360^\\circ}{n} = \\frac{(n - 2) \\cdot 180^\\circ}{n}.
-  $$`,
+Általánosan, egy szabályos $n$-szögben:
+$$
+\\text{egy külső szög} = \\frac{360^\\circ}{n}, \\qquad \\text{egy belső szög} = 180^\\circ - \\frac{360^\\circ}{n} = \\frac{(n - 2) \\cdot 180^\\circ}{n}.
+$$
+
+| Oldalszám ($n$) | Neve | Egy külső szög | Egy belső szög | Összes átló ($d$) |
+|---|---|---|---|---|
+| $3$ | Szabályos háromszög | $120^\\circ$ | $60^\\circ$ | $0$ |
+| $4$ | Négyzet | $90^\\circ$ | $90^\\circ$ | $2$ |
+| $5$ | Szabályos ötszög | $72^\\circ$ | $108^\\circ$ | $5$ |
+| $6$ | Szabályos hatszög | $60^\\circ$ | $120^\\circ$ | $9$ |
+| $8$ | Szabályos nyolcszög | $45^\\circ$ | $135^\\circ$ | $20$ |
+| $10$ | Szabályos tízszög | $36^\\circ$ | $144^\\circ$ | $35$ |`,
   },
   {
     type: 'figure',
@@ -351,6 +499,56 @@ $$`,
     body: `Ha a kérdés: *„Hány oldalú az a szabályos sokszög, amelynek egy belső szöge $144^\\circ$?”*, ne bonyolult egyenletet írj fel a belső szögre!
 1. Számold ki a **külső szöget**: $180^\\circ - 144^\\circ = 36^\\circ$.
 2. Oszd el a $360^\\circ$-ot a külső szöggel: $n = \\dfrac{360^\\circ}{36^\\circ} = \\mathbf{10}$ (tízszög).`,
+  },
+  {
+    type: 'rule',
+    title: 'Húrnégyszögek és érintőnégyszögek alaptulajdonságai',
+    levels: NYOLCADIK,
+    body: `Két különleges négyszögcsoport a körhöz kapcsolódik:
+- **Húrnégyszög** (minden csúcsa egy közös körön fekszik): pontosan akkor létezik köré írható kör, ha **szemközti szögeinek összege $180^\\circ$** ($\\alpha + \\gamma = \\beta + \\delta = 180^\\circ$). Mindig húrnégyszög a **négyzet**, a **téglalap** és a **húrtrapéz**.
+- **Érintőnégyszög** (mind a négy oldala érint egy belső kört): pontosan akkor létezik beleírható kör, ha **szemközti oldalainak összege egyenlő** ($a + c = b + d$). Mindig érintőnégyszög a **négyzet**, a **rombusz** és a **deltoid**.`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <CyclicTangentialQuadFigure />,
+    caption: 'Húrnégyszögben a szemközti szögek összege 180°, érintőnégyszögben a szemközti oldalak összege egyenlő.',
+  },
+
+  // ── 9b (6–8. o.). Sokszöges felvételi feladatok ellenőrzése és csapdák ──
+  {
+    type: 'section',
+    title: 'Sokszöges felvételi feladatok ellenőrzése és csapdák',
+    levels: FELSO,
+  },
+  {
+    type: 'rule',
+    title: 'Három gyors ellenőrzési pont minden négyszöges feladat végén',
+    levels: HATODIK,
+    body: `Mielőtt leírod a választ, ellenőrizd ezt a három pontot:
+1. **Szögösszeg = $360^\\circ$?** Add össze a négyszög mind a négy belső szögét — pontosan $360^\\circ$-nak kell kijönnie!
+2. **Trapéz kontra paralelogramma:** trapéznál csak az *egy száron* fekvő szögek összege $180^\\circ$; paralelogrammánál a szemközti szögek egyenlők, a szomszédosak összege $180^\\circ$.
+3. **Átlók ellenőrzése:** a téglalap átlói egyenlők, a rombusz átlói merőlegesek — és csak a négyzetnél teljesül mindkettő egyszerre!`,
+  },
+  {
+    type: 'rule',
+    title: 'Öt gyors ellenőrzési pont minden sokszöges feladat végén',
+    levels: NYOLCADIK,
+    body: `Mielőtt leírod a végeredményt, fuss végig ezen az öt ponton:
+1. **Ne keverd az $(n - 2)$-t és az $(n - 3)$-at!** Egy csúcsból $n - 3$ **átló** indul, és ezek $n - 2$ **háromszögre** bontják a sokszöget (ezért a belső szögösszeg $(n - 2) \\cdot 180^\\circ$).
+2. **Osztottál $2$-vel az összes átlónál?** A képlet $d = \\dfrac{n(n - 3)}{2}$ — a $2$-vel való osztás nélkül minden átlót kétszer számolsz!
+3. **Belső vagy külső szöget kérdeztek?** Szabályos $n$-szögnél a külső szög $\\dfrac{360^\\circ}{n}$, a belső szög $180^\\circ - \\dfrac{360^\\circ}{n}$ (nagyobb $n$-nél a belső szög nő, a külső csökken).
+4. **Családfa iránya:** a szűkebb (speciálisabb) alakzat mindig eleme a tágabbnak (pl. minden négyzet rombusz és téglalap, de fordítva hamis).
+5. **Húr- kontra érintőnégyszög:** húrnégyszög = szemközti *szögek* összege $180^\\circ$; érintőnégyszög = szemközti *oldalak* összege egyenlő.`,
+  },
+  {
+    type: 'tip',
+    title: 'Képlet-ellenőrző próba kis oldalszámmal (n = 3 és n = 4)',
+    levels: FELSO,
+    body: `Ha a vizsgán bizonytalan vagy egy sokszögképletben, **helyettesítsd be az $n = 3$ (háromszög) és az $n = 4$ (négyszög) értékeket**!
+- Háromszögnél ($n = 3$) a belső szögösszeg $180^\\circ$, az átlók száma $0$.
+- Négyszögnél ($n = 4$) a belső szögösszeg $360^\\circ$, az átlók száma $2$.
+Ha a képleted mindkét esetre a helyes számot adja, akkor biztosan jól emlékeztél rá!`,
   },
 
   // ── Összefoglaló kártyák ────────────────────────────────────

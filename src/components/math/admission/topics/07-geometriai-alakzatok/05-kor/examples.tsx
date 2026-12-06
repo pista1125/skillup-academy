@@ -81,6 +81,60 @@ b) Mely pontok tartoznak a körlaphoz?`,
   },
   {
     type: 'example',
+    title: 'Körcikk, körszelet és a középponti szög részei',
+    difficulty: 1,
+    levels: HATODIK,
+    basedOn: 'Körcikk és körszelet, középponti szög',
+    problem: `Egy $O$ középpontú, $r = 6\\text{ cm}$ sugarú körlapból kivágunk egy $90^\\circ$-os középponti szögű **körcikket**, majd egy másik helyen egy $AB$ húrral levágunk egy **körszeletet**.
+a) A teljes körlap hanyadrésze a $90^\\circ$-os körcikk?
+b) Mi határolja a körcikket, és mi határolja a körszeletet?
+c) Milyen hosszú az a húr, amelynek középponti szöge $60^\\circ$?`,
+    steps: [
+      {
+        text: `**a)** A teljes kör középponti szöge $360^\\circ$, ezért a $90^\\circ$-os körcikk a körlap
+$$
+\\frac{90^\\circ}{360^\\circ} = \\mathbf{\\frac{1}{4}} \\text{ része (negyedkör).}
+$$`,
+      },
+      {
+        text: `**b)** A **körcikket** két sugár és a köztük lévő körív határolja; a **körszeletet** egy húr és a hozzátartozó körív.`,
+      },
+      {
+        text: `**c)** Ha a középponti szög $60^\\circ$, akkor az $OA = OB = 6\\text{ cm}$ szárú egyenlő szárú háromszög alapszögei is $\\frac{180^\\circ - 60^\\circ}{2} = 60^\\circ$-osak, vagyis az $OAB$ háromszög **szabályos**. Így a húr hossza pontosan egyenlő a sugárral: **$6\\text{ cm}$**.`,
+      },
+    ],
+    answer: `a) Negyedrésze (1/4); b) körcikk: 2 sugár + ív, körszelet: 1 húr + ív; c) 6 cm.`,
+  },
+  {
+    type: 'example',
+    title: 'Egyenes és kör kölcsönös helyzete a távolság alapján',
+    difficulty: 1,
+    levels: NYOLCADIK,
+    basedOn: 'Egyenes és kör kölcsönös helyzete: külső, érintő, szelő',
+    problem: `Egy $O$ középpontú kör átmérője $d_{\\text{kör}} = 14\\text{ cm}$. Három egyenesnek az $O$ középponttól mért távolsága:
+- $e$ egyenes: $6\\text{ cm}$
+- $f$ egyenes: $7\\text{ cm}$
+- $g$ egyenes: $8{,}5\\text{ cm}$
+
+Állapítsd meg mindhárom egyenesről, hogy külső egyenes, érintő vagy szelő-e, és hány közös pontja van a körrel!`,
+    steps: [
+      {
+        text: `Először számítsuk ki a kör **sugarát** az átmérőből:
+$$
+r = \\frac{14\\text{ cm}}{2} = \\mathbf{7\\text{ cm}}.
+$$`,
+      },
+      {
+        text: `Hasonlítsuk össze az egyes távolságokat $r = 7\\text{ cm}$-rel:
+- **$e$ egyenes ($6\\text{ cm} < 7\\text{ cm}$):** $d < r$, tehát **szelő** ($2$ közös pont).
+- **$f$ egyenes ($7\\text{ cm} = 7\\text{ cm}$):** $d = r$, tehát **érintő** ($1$ közös pont).
+- **$g$ egyenes ($8{,}5\\text{ cm} > 7\\text{ cm}$):** $d > r$, tehát **külső egyenes** ($0$ közös pont).`,
+      },
+    ],
+    answer: `e: szelő (2 pont), f: érintő (1 pont), g: külső egyenes (0 pont).`,
+  },
+  {
+    type: 'example',
     title: 'Szögszámítás Thalész-tétellel – az alaphelyzet',
     difficulty: 1,
     levels: NYOLCADIK,
@@ -120,7 +174,7 @@ $$`,
     title: 'Közös középpontú körök közötti távolság',
     difficulty: 2,
     levels: HATODIK,
-    basedOn: 'Körök egymáshoz viszonyított helyzete és összehasonlítása',
+    basedOn: 'Két kör kölcsönös helyzete',
     problem: `Két közös középpontú (koncentrikus) kör közül a kisebbik sugara $r_1 = 5\\text{ cm}$, a nagyobbiké $r_2 = 9\\text{ cm}$.
 a) Hány centiméter a két körvonal közötti távolság?
 b) Mennyi a nagyobbik kör átmérőjének és a kisebbik kör átmérőjének különbsége?`,
@@ -152,7 +206,7 @@ Különbségük: $18 - 10 = \\mathbf{8\\text{ cm}}$ (vagyis pontosan kétszerese
     title: 'Egyenes mentén elhelyezett körök középpontjainak távolsága',
     difficulty: 2,
     levels: HATODIK,
-    basedOn: 'Körök egymáshoz viszonyított helyzete és összehasonlítása',
+    basedOn: 'Két kör kölcsönös helyzete',
     problem: `Egy egyenes mentén két kört rajzolunk szorosan egymás mellé úgy, hogy pontosan egy pontban találkoznak kívülről (nem fedik át egymást). Az első kör sugara $r_1 = 6\\text{ cm}$, a másodiké $r_2 = 4\\text{ cm}$.
 a) Hány centiméterre van egymástól a két kör középpontja ($O_1$ és $O_2$)?
 b) Mekkora a két körvonal legtávolabbi két pontjának távolsága?`,
@@ -181,10 +235,61 @@ $$`,
   },
   {
     type: 'example',
+    title: 'Három egymás mellé helyezett kör teljes szélessége',
+    difficulty: 2,
+    levels: HATODIK,
+    basedOn: 'Két kör kölcsönös helyzete',
+    problem: `Egy téglalap alakú dobozba pontosan belefér három egyforma, egymással szorosan érintkező, egy sorba rendezett korong (körlap). Ha a doboz hossza $36\\text{ cm}$, mekkora egy-egy korong **átmérője** és **sugara**?`,
+    steps: [
+      {
+        text: `A három egyforma korong egymás mellett pontosan $3$ **átmérő** hosszúságú helyet foglal el:
+$$
+3 \\cdot d = 36\\text{ cm} \\implies d = 36 : 3 = \\mathbf{12\\text{ cm}}.
+$$`,
+      },
+      {
+        text: `A korong sugara az átmérő fele:
+$$
+r = \\frac{12\\text{ cm}}{2} = \\mathbf{6\\text{ cm}}.
+$$`,
+      },
+    ],
+    answer: `Egy korong átmérője 12 cm, sugara 6 cm.`,
+  },
+  {
+    type: 'example',
+    title: 'Két kör kölcsönös helyzete a centrális és a sugarak alapján',
+    difficulty: 2,
+    levels: NYOLCADIK,
+    basedOn: 'Két kör kölcsönös helyzete',
+    problem: `Két kör sugara $r_1 = 9\\text{ cm}$ és $r_2 = 4\\text{ cm}$. Állapítsd meg a két kör kölcsönös helyzetét és közös pontjainak számát, ha a középpontjaik távolsága:
+a) $d = 13\\text{ cm}$,
+b) $d = 5\\text{ cm}$,
+c) $d = 10\\text{ cm}$,
+d) $d = 3\\text{ cm}$!`,
+    steps: [
+      {
+        text: `Számítsuk ki a két sugár összegét és különbségét:
+$$
+r_1 + r_2 = 9 + 4 = 13\\text{ cm}, \\qquad \\lvert r_1 - r_2 \\rvert = 9 - 4 = 5\\text{ cm}.
+$$`,
+      },
+      {
+        text: `Vessük össze a megadott $d$ távolságokat $5$-tel és $13$-mal:
+- **a) $d = 13 = r_1 + r_2$:** kívülről érintkeznek (**$1$ közös pont**).
+- **b) $d = 5 = \\lvert r_1 - r_2 \\rvert$:** belülről érintkeznek (**$1$ közös pont**).
+- **c) $5 < 10 < 13$:** metszik egymást (**$2$ közös pont**).
+- **d) $d = 3 < 5$:** a kisebbik kör teljes egészében a nagyobbikon belül van (**$0$ közös pont**).`,
+      },
+    ],
+    answer: `a) kívülről érintkező (1 pont); b) belülről érintkező (1 pont); c) metsző (2 pont); d) egymáson belül különálló (0 pont).`,
+  },
+  {
+    type: 'example',
     title: 'Szögszámítás külső pontból húzott két érintőnél',
     difficulty: 2,
     levels: NYOLCADIK,
-    basedOn: 'Körcikk, körszelet, szelő és az érintő merőlegessége',
+    basedOn: 'Az érintő merőlegessége a sugárra és az érintőszakaszok egyenlősége',
     problem: `Az $O$ középpontú körhöz a külső $P$ pontból két érintőt húzunk, az érintési pontok $A$ és $B$. Tudjuk, hogy $AOB\\sphericalangle = 116^\\circ$. Hány fokos a két érintő által bezárt $APB\\sphericalangle$ szög?`,
     figure: (
       <CircleAngleQuizFigure
@@ -216,7 +321,7 @@ $$`,
     title: 'Egyenlő szárú háromszög a körben a húr segítségével',
     difficulty: 2,
     levels: NYOLCADIK,
-    basedOn: 'Körcikk, körszelet, szelő és az érintő merőlegessége',
+    basedOn: 'Húrok és egyenlő szárú sugár-háromszögek',
     problem: `Egy $O$ középpontú körben az $AB$ húrhoz tartozó két sugár $104^\\circ$-os szöget zár be egymással ($AOB\\sphericalangle = 104^\\circ$). Hány fokos az $OAB\\sphericalangle$ szög?`,
     figure: (
       <CircleTangentFigure
@@ -308,6 +413,43 @@ $$
     ],
     answer: `a) OCA∠ = 29°, OCB∠ = 61°; b) AOC∠ = 122°, BOC∠ = 58°.`,
   },
+  {
+    type: 'example',
+    title: 'Külső pontból húzott érintőszakaszok és a húrral bezárt szög',
+    difficulty: 3,
+    levels: NYOLCADIK,
+    basedOn: 'Az érintő merőlegessége a sugárra és az érintőszakaszok egyenlősége',
+    problem: `Az $O$ középpontú körhöz a külső $P$ pontból két érintőt húzunk ($A$ és $B$ érintési pontokkal). A két érintő egymással $52^\\circ$-os szöget zár be ($APB\\sphericalangle = 52^\\circ$), és az egyik érintőszakasz hossza $PA = 11\\text{ cm}$.
+a) Milyen hosszú a $PB$ érintőszakasz?
+b) Hány fokos az $AOB\\sphericalangle$ középponti szög?
+c) Húzzuk be az $AB$ húrt! Hány fokos a $PAB\\sphericalangle$ és az $OAB\\sphericalangle$ szög?`,
+    steps: [
+      {
+        text: `**a)** Külső pontból egy körhöz húzott két érintőszakasz mindig egyenlő hosszú:
+$$
+PB = PA = \\mathbf{11\\text{ cm}}.
+$$`,
+      },
+      {
+        text: `**b)** Az $OAPB$ deltoidban $OAP\\sphericalangle = OBP\\sphericalangle = 90^\\circ$, ezért $AOB\\sphericalangle$ és $APB\\sphericalangle$ összege $180^\\circ$:
+$$
+AOB\\sphericalangle = 180^\\circ - 52^\\circ = \\mathbf{128^\\circ}.
+$$`,
+      },
+      {
+        text: `**c)** Mivel $PA = PB$, a $PAB$ háromszög egyenlő szárú, szárszöge $52^\\circ$:
+$$
+PAB\\sphericalangle = \\frac{180^\\circ - 52^\\circ}{2} = \\frac{128^\\circ}{2} = \\mathbf{64^\\circ}.
+$$
+Az $OAP\\sphericalangle = 90^\\circ$ miatt az $OAB\\sphericalangle$ szög:
+$$
+OAB\\sphericalangle = 90^\\circ - 64^\\circ = \\mathbf{26^\\circ}.
+$$
+*(Ellenőrzés az $OAB$ egyenlő szárú háromszögben: $\\frac{180^\\circ - 128^\\circ}{2} = 26^\\circ$. ✓)*`,
+      },
+    ],
+    answer: `a) PB = 11 cm; b) AOB∠ = 128°; c) PAB∠ = 64°, OAB∠ = 26°.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
@@ -321,11 +463,27 @@ $$
   },
   {
     type: 'mistake',
+    levels: HATODIK,
+    title: 'A kör belsejében lévő pontot is a körvonalhoz sorolja',
+    wrong: `„A $P$ pont $3\\text{ cm}$-re van az $O$ középponttól az $r = 5\\text{ cm}$ sugarú körben, tehát rajta van a körvonalon.”`,
+    why: `A **körvonal** csak azokat a pontokat tartalmazza, amelyek **pontosan** $r = 5\\text{ cm}$-re vannak $O$-tól ($OP = r$). A $3\\text{ cm} < 5\\text{ cm}$ távolságú pont a kör **belsejében** van!`,
+    right: `A $P$ pont a **körlaphoz** hozzátartozik ($OP \\le r$), de a **körvonalhoz nem** ($OP \\neq r$).`,
+  },
+  {
+    type: 'mistake',
     levels: NYOLCADIK,
     title: 'Akkor is Thalész-tételt alkalmaz, amikor a háromszög oldala nem átmérő',
     wrong: `„Az $A, B, C$ pontok a körvonalon vannak, ezért a $C$ csúcsnál biztosan $90^\\circ$ van.”`,
     why: `A Thalész-tétel **csak akkor** garantál $90^\\circ$-os szöget a $C$ csúcsnál, ha a szemközti $AB$ oldal a kör **átmérője** (vagyis áthalad az $O$ középponton)! Egy tetszőleges $AB$ húr fölötti szög lehet hegyes- vagy tompaszög is.`,
     right: `Mindig ellenőrizd a szövegben vagy a rajzon, hogy az $AB$ szakasz átmegy-e az $O$ **középponton** (átmérő-e)!`,
+  },
+  {
+    type: 'mistake',
+    levels: NYOLCADIK,
+    title: 'Elfelejti, hogy a középpontból húzott két sugár egyenlő szárú háromszöget ad',
+    wrong: `„Az $OAB$ háromszögben csak az $AOB\\sphericalangle = 100^\\circ$ ismert, tehát nem lehet kiszámítani az $OAB\\sphericalangle$ szöget.”`,
+    why: `Ha $A$ és $B$ a körvonalon vannak, akkor $OA$ és $OB$ egyaránt a kör **sugara** ($OA = OB = r$), még akkor is, ha a feladat szövege nem írja le külön, hogy egyenlők!`,
+    right: `Mindig használd ki, hogy $OAB$ **egyenlő szárú**, ezért $OAB\\sphericalangle = OBA\\sphericalangle = \\dfrac{180^\\circ - 100^\\circ}{2} = \\mathbf{40^\\circ}$.`,
   },
   {
     type: 'tip',

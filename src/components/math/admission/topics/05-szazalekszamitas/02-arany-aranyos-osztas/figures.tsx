@@ -744,3 +744,202 @@ export function RatioSimplifyCard({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. Arányváltozás összehasonlítása (előtte → változás → utána)
+// ─────────────────────────────────────────────────────────────
+
+export function RatioChangeCompare({
+  title,
+  itemALabel,
+  itemBLabel,
+  beforeA,
+  beforeB,
+  afterA,
+  afterB,
+  changeBadge,
+  constantSide = 'B',
+  footerNote,
+  maxWidth = 450,
+}: {
+  title: string;
+  itemALabel: string;
+  itemBLabel: string;
+  beforeA: number;
+  beforeB: number;
+  afterA: number;
+  afterB: number;
+  changeBadge: string;
+  constantSide?: 'A' | 'B';
+  footerNote?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrowId = `rcc-arr-${uid}`;
+  const W = 450;
+  const H = footerNote ? 210 : 188;
+  const maxUnits = Math.max(beforeA + beforeB, afterA + afterB, 1);
+  const barX = 92;
+  const maxBarW = 330;
+  const unitW = maxBarW / maxUnits;
+
+  const drawRow = (y: number, rowTitle: string, a: number, b: number) => {
+    const wA = a * unitW;
+    const wB = b * unitW;
+    const aConst = constantSide === 'A';
+    const bConst = constantSide === 'B';
+    return (
+      <g>
+        <text x={18} y={y + 23} fontSize={12} fontWeight={800} fill={SLATE}>
+          {rowTitle}
+        </text>
+        <rect
+          x={barX}
+          y={y}
+          width={Math.max(24, wA - 2)}
+          height={36}
+          rx={7}
+          fill={aConst ? SOFT_EMERALD : LILAC}
+          stroke={aConst ? EMERALD : PURPLE}
+          strokeWidth={aConst ? 2 : 1.6}
+        />
+        <text
+          x={barX + wA / 2}
+          y={y + 22.5}
+          textAnchor="middle"
+          fontSize={12}
+          fontWeight={800}
+          fill={aConst ? '#065f46' : '#4c1d95'}
+        >
+          {itemALabel}: {a} rész
+        </text>
+
+        <rect
+          x={barX + wA + 2}
+          y={y}
+          width={Math.max(24, wB - 2)}
+          height={36}
+          rx={7}
+          fill={bConst ? SOFT_EMERALD : SOFT_INDIGO}
+          stroke={bConst ? EMERALD : INDIGO}
+          strokeWidth={bConst ? 2 : 1.6}
+        />
+        <text
+          x={barX + wA + 2 + wB / 2}
+          y={y + 22.5}
+          textAnchor="middle"
+          fontSize={12}
+          fontWeight={800}
+          fill={bConst ? '#065f46' : '#312e81'}
+        >
+          {itemBLabel}: {b} rész
+        </text>
+      </g>
+    );
+  };
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={title}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={arrowId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 8 5 L 0 9 z" fill={AMBER} />
+        </marker>
+      </defs>
+
+      <rect x={8} y={6} width={W - 16} height={H - 12} rx={12} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x={W / 2} y={26} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+        {title}
+      </text>
+
+      {drawRow(42, 'Előtte:', beforeA, beforeB)}
+
+      {/* Középső nyíl + változás jelvény */}
+      <line x1={barX + 36} y1={82} x2={barX + 36} y2={114} stroke={AMBER} strokeWidth={2.2} markerEnd={`url(#${arrowId})`} />
+      <rect x={barX + 54} y={86} width={264} height={24} rx={8} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.3} />
+      <text x={barX + 186} y={102} textAnchor="middle" fontSize={11} fontWeight={800} fill="#92400e">
+        {changeBadge}
+      </text>
+
+      {drawRow(122, 'Utána:', afterA, afterB)}
+
+      {footerNote && (
+        <text x={W / 2} y={H - 14} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+          {footerNote}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Geometriai arányfeladatok (háromszög 180° és téglalap K/2)
+// ─────────────────────────────────────────────────────────────
+
+export function GeometricRatioDiagram({
+  maxWidth = 460,
+}: {
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 192;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Geometriai arányfeladatok: háromszög szögei és téglalap félkerülete"
+      style={{ maxWidth }}
+    >
+      {/* Bal kártya: Háromszög szögei */}
+      <rect x={10} y={8} width={214} height={176} rx={12} fill="#faf5ff" stroke={PURPLE} strokeWidth={1.5} />
+      <text x={117} y={27} textAnchor="middle" fontSize={12} fontWeight={800} fill="#4c1d95">
+        Háromszög szögei (2 : 3 : 4)
+      </text>
+
+      <polygon points="48,128 186,128 134,46" fill={LILAC} stroke={PURPLE} strokeWidth={2} />
+      <text x={66} y={122} fontSize={11.5} fontWeight={800} fill="#4c1d95">
+        2x
+      </text>
+      <text x={156} y={122} fontSize={11.5} fontWeight={800} fill="#4c1d95">
+        3x
+      </text>
+      <text x={127} y={68} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#4c1d95">
+        4x
+      </text>
+
+      <rect x={24} y={142} width={186} height={30} rx={8} fill="#ffffff" stroke={PURPLE} strokeWidth={1.2} />
+      <text x={117} y={161} textAnchor="middle" fontSize={11} fontWeight={800} fill={SLATE}>
+        2x + 3x + 4x = 180° (9 rész)
+      </text>
+
+      {/* Jobb kártya: Téglalap oldalai */}
+      <rect x={236} y={8} width={214} height={176} rx={12} fill="#f0fdf4" stroke={EMERALD} strokeWidth={1.5} />
+      <text x={343} y={27} textAnchor="middle" fontSize={12} fontWeight={800} fill="#065f46">
+        Téglalap oldalai (2 : 3)
+      </text>
+
+      <rect x={274} y={52} width={136} height={74} rx={4} fill={SOFT_EMERALD} stroke="#94a3b8" strokeWidth={1.6} />
+      {/* Kiemelt félkerület (alsó + jobb oldal) */}
+      <polyline points="274,126 410,126 410,52" fill="none" stroke={EMERALD} strokeWidth={3.2} />
+      <text x={342} y={118} textAnchor="middle" fontSize={12} fontWeight={800} fill="#065f46">
+        b = 3x
+      </text>
+      <text x={428} y={93} textAnchor="middle" fontSize={12} fontWeight={800} fill="#065f46">
+        a = 2x
+      </text>
+      <text x={342} y={76} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MUTED}>
+        a + b = K : 2
+      </text>
+
+      <rect x={250} y={142} width={186} height={30} rx={8} fill="#ffffff" stroke={EMERALD} strokeWidth={1.2} />
+      <text x={343} y={161} textAnchor="middle" fontSize={11} fontWeight={800} fill={SLATE}>
+        2x + 3x = K : 2 (félkerület!)
+      </text>
+    </svg>
+  );
+}

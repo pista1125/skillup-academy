@@ -1,14 +1,19 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
+  CornerCutoutSurfaceFigure,
   CuboidDimensionsFigure,
+  CuboidEdgeSumFigure,
   CuboidLayerCubesFigure,
   CuboidSurfacePairsFigure,
   GluedCubeCompositeFigure,
+  ScalingCubeComparisonFigure,
+  WaterTankLevelFigure,
 } from './figures';
 
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
+const HAT_NYOLC: ExamType[] = ['6-osztaly', '9-osztaly'];
 
 /**
  * 10.8 Téglatest és kocka felszíne és térfogata – KIDOLGOZOTT FELADATOK.
@@ -27,7 +32,7 @@ export const teglatestExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin már pontosan kell alkalmazni a **kocka és a téglatest felszín- és térfogatképletét**, felismerni a **fedél nélküli doboz** ($5$ lap) esetét, kiszámolni a **hiányzó élet** adott térfogatból vagy élösszegből, valamint kiszámolni egyszerű **összerakott téglatestek** adatait.`,
+    body: `A 6. osztályos felvételin már pontosan kell alkalmazni a **kocka és a téglatest élösszeg-, felszín- és térfogatképletét**, felismerni a **fedél nélküli doboz** ($5$ lap) esetét, kiszámolni a **hiányzó élet** vagy a **vízszintet** adott térfogatból, valamint kiszámolni egyszerű **összerakott téglatestek** adatait.`,
     typicalTasks: [
       'Számítsd ki a zárt vagy felül nyitott téglatest felszínét ($\\text{cm}^2$-ben) és térfogatát ($\\text{cm}^3$-ben)!',
       'Mennyi a hiányzó él hossza, ha adott a térfogat és két él (vagy a $4(a+b+c)$ élösszeg)?',
@@ -37,15 +42,15 @@ export const teglatestExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos központi felvételi egyik legfontosabb számolási feladata (#9) az **egybevágó kockákból vagy hasábokból ragasztott testek** térfogatának és felszínének meghatározása! Használd biztosan a **6 irányú nézetet**, a **ragasztott lapok kivonását**, a **sarokkocka kivételének** szabályát és a **folyadékszint-számítást**.`,
+    body: `A 8. osztályos központi felvételi egyik legfontosabb számolási feladata (#9) az **egybevágó kockákból vagy hasábokból ragasztott és kivágott testek** térfogatának és felszínének meghatározása! Használd biztosan a **6 irányú nézetet**, a **ragasztott lapok kivonását**, a **sarokkocka- és alagútkivágás** szabályát, a **$k$-szoros nagyítást** és a **folyadékszint-számítást**.`,
     typicalTasks: [
       'Határozd meg az egybevágó kiskockákból ragasztott test térfogatát és felszínét!',
-      'Hogyan változik a felszín, ha egy nagy kocka sarkából, éléről vagy lapközepéről veszünk ki $1$ kiskockát?',
+      'Hogyan változik a felszín, ha egy nagy kocka sarkából, éléről, lapközepéről vagy átmenő lyukkal veszünk ki kiskockákat?',
       'Meddig ér a víz a téglatest alakú tartályban átöntés vagy elfordítás után?',
     ],
   },
 
-  // ── 1. Alapfeladatok (difficulty: 1) ──────────────────────────────────────
+  // ── 1. Alapfeladatok (difficulty: 1) — 5 példa ───────────────────────────
   { type: 'section', title: 'Alapfeladatok' },
   {
     type: 'example',
@@ -83,6 +88,29 @@ $$15 \\cdot 2 = \\mathbf{30\\text{ kiskocka}}.$$`,
   },
   {
     type: 'example',
+    title: 'Drótváz készítése kockához és téglatesthez (élösszeg)',
+    difficulty: 1,
+    basedOn: 'A téglatest és a kocka élei és élösszege',
+    levels: HAT_NYOLC,
+    problem: `Drótból készítünk testvázakat:
+a) Hány centiméter drót szükséges egy $a = 8\\text{ cm}$, $b = 5\\text{ cm}$, $c = 4\\text{ cm}$ élű téglatest vázához?
+b) Egy kocka drótvázához pontosan $84\\text{ cm}$ drótot használtunk fel. Mekkora ennek a kockának az éle és a térfogata?`,
+    figure: <CuboidEdgeSumFigure title="Drótváz: 4(a + b + c) a téglatesthez és 12a a kockához" />,
+    steps: [
+      {
+        text: `**a)** A téglatest minden éléből $4$ darab van:
+$$K_{\\text{él}} = 4 \\cdot (8 + 5 + 4) = 4 \\cdot 17 = \\mathbf{68\\text{ cm}}.$$`,
+      },
+      {
+        text: `**b)** A kockának $12$ egyenlő hosszú éle van:
+$$12 \\cdot a = 84 \\implies a = 84 : 12 = \\mathbf{7\\text{ cm}}.$$
+A kocka térfogata: $V = 7^3 = 7 \\cdot 7 \\cdot 7 = \\mathbf{343\\text{ cm}^3}$.`,
+      },
+    ],
+    answer: `a) **$68\\text{ cm}$** drót; b) a kocka éle **$7\\text{ cm}$**, térfogata **$343\\text{ cm}^3$**.`,
+  },
+  {
+    type: 'example',
     title: 'Téglatest felszíne és térfogata',
     difficulty: 1,
     basedOn: 'A téglatest és a kocka felszíne',
@@ -117,6 +145,29 @@ $$V = 6 \\cdot 4 \\cdot 3 = \\mathbf{72\\text{ cm}^3}.$$`,
   },
   {
     type: 'example',
+    title: 'Kocka éle a felszínéből és térfogata',
+    difficulty: 1,
+    basedOn: 'A téglatest és a kocka felszíne',
+    levels: HAT_NYOLC,
+    problem: `Egy kocka teljes felszíne $A = 150\\text{ cm}^2$.
+a) Mekkora a kocka egy lapjának területe, és milyen hosszú az éle ($a$)?
+b) Mekkora ennek a kockának a **térfogata** ($V$)?`,
+    figure: <CuboidDimensionsFigure mode="cube" cubeEdgeLabel="a = ?" title="A = 6·a² = 150 cm² — mennyi az a él?" />,
+    steps: [
+      {
+        text: `**a)** A kockának $6$ egybevágó négyzetlapja van, ezért egy lap területe:
+$$a^2 = \\frac{150}{6} = 25\\text{ cm}^2.$$
+Melyik pozitív szám négyzete $25$? Mivel $5 \\cdot 5 = 25$, az él hossza $a = \\mathbf{5\\text{ cm}}$.`,
+      },
+      {
+        text: `**b)** A térfogat:
+$$V = a^3 = 5 \\cdot 5 \\cdot 5 = \\mathbf{125\\text{ cm}^3}.$$`,
+      },
+    ],
+    answer: `a) Egy lap **$25\\text{ cm}^2$**, az él **$5\\text{ cm}$**; b) $V = \\mathbf{125\\text{ cm}^3}$.`,
+  },
+  {
+    type: 'example',
     title: 'Öt egybevágó kockából ragasztott test felszíne',
     difficulty: 1,
     basedOn: 'Ragasztott kockákból és hasábokból álló testek térfogata és felszíne',
@@ -146,7 +197,7 @@ $$V = 5 \\cdot 8 = \\mathbf{40\\text{ cm}^3}.$$`,
 - Elölről: $3$ négyzet, hátulról: $3$ négyzet.
 - Balról: $3$ négyzet, jobbról: $3$ négyzet.
 Összesen: $4 + 4 + 3 + 3 + 3 + 3 = 20$ darab $2 \\times 2\\text{ cm}$-es négyzetlap.
-(Ellenőrzés ragasztással: $5$ kockának $5 \\cdot 6 = 30$ lapja lenne; az alapon $4$ érintkezés van és a toronynál $1$ függőleges érintkezés, az összesen $5$ ragasztás, ami $2 \\cdot 5 = 10$ lapot tüntet el: $30 - 10 = 20$!)
+(Ellenőrzés ragasztással: $5$ kockának $5 \\cdot 6 = 30$ lapja lenne; $5$ ragasztás $2 \\cdot 5 = 10$ lapot tüntet el: $30 - 10 = 20$!)
 Egy kis négyzet területe $2^2 = 4\\text{ cm}^2$, így a felszín:
 $$A = 20 \\cdot 4 = \\mathbf{80\\text{ cm}^2}.$$`,
       },
@@ -154,7 +205,7 @@ $$A = 20 \\cdot 4 = \\mathbf{80\\text{ cm}^2}.$$`,
     answer: `a) $V = \\mathbf{40\\text{ cm}^3}$; b) $A = \\mathbf{80\\text{ cm}^2}$.`,
   },
 
-  // ── 2. Közepes feladatok (difficulty: 2) ──────────────────────────────────
+  // ── 2. Közepes feladatok (difficulty: 2) — 5 példa ───────────────────────
   { type: 'section', title: 'Közepes feladatok' },
   {
     type: 'example',
@@ -223,12 +274,39 @@ $$A_{\\text{nyitott}} = a \\cdot b + 2 \\cdot a \\cdot c + 2 \\cdot b \\cdot c =
   },
   {
     type: 'example',
+    title: 'Úszómedence kicsempézése és feltöltése (5 lap + liter)',
+    difficulty: 2,
+    basedOn: 'Nyitott tetejű doboz, akvárium és medence felszíne',
+    levels: HAT_NYOLC,
+    problem: `Egy téglatest alakú kerti medence belső méretei: $8\\text{ m}$ hosszú, $4\\text{ m}$ széles és $1{,}5\\text{ m}$ mély.
+a) Hány $\\text{m}^2$ csempe szükséges a medence aljának és négy oldalfalának burkolásához?
+b) Hány liter víz fér bele, ha a pereme alatt $30\\text{ cm}$-rel áll meg a vízszint?`,
+    steps: [
+      {
+        text: `**a)** A medence teteje nyitott, ezért **$5$ lap** területét adjuk össze:
+- Aljzat: $8 \\cdot 4 = 32\\text{ m}^2$.
+- Két hosszabb oldalfal: $2 \\cdot (8 \\cdot 1{,}5) = 2 \\cdot 12 = 24\\text{ m}^2$.
+- Két rövidebb oldalfal: $2 \\cdot (4 \\cdot 1{,}5) = 2 \\cdot 6 = 12\\text{ m}^2$.
+Összesen: $32 + 24 + 12 = \\mathbf{68\\text{ m}^2}$ csempe.`,
+      },
+      {
+        text: `**b)** A víz mélysége $30\\text{ cm} = 0{,}3\\text{ m}$-rel kevesebb a teljes mélységnél: $h = 1{,}5 - 0{,}3 = 1{,}2\\text{ m}$.
+A víz térfogata:
+$$V_{\\text{víz}} = 8 \\cdot 4 \\cdot 1{,}2 = 32 \\cdot 1{,}2 = 38{,}4\\text{ m}^3.$$
+Mivel $1\\text{ m}^3 = 1000\\text{ liter}$, ez $38{,}4 \\cdot 1000 = \\mathbf{38\\,400\\text{ liter}}$ víz!`,
+      },
+    ],
+    answer: `a) **$68\\text{ m}^2$** csempe; b) **$38\\,400\\text{ liter}$** víz.`,
+  },
+  {
+    type: 'example',
     title: 'Vízszint-számítás akvárium átöntésekor',
     difficulty: 2,
     basedOn: 'Folyadékszint téglatest alakú tartályokban',
     levels: NYOLCADIK,
     problem: `Egy $40\\text{ cm}$ hosszú, $25\\text{ cm}$ széles és $30\\text{ cm}$ magas téglatest alakú akváriumban $18\\text{ cm}$ magasan áll a víz. Az összes vizet átöntjük egy másik, $30\\text{ cm} \\times 20\\text{ cm}$ alapú (és $35\\text{ cm}$ magas) üres akváriumba.
 Milyen magasra emelkedik a víz az új akváriumban?`,
+    figure: <WaterTankLevelFigure aLabel="a = 40 cm" bLabel="b = 25 cm" cLabel="c = 30 cm" hLabel="h = 18 cm" title="Átöntéskor a víz térfogata (18 000 cm³) változatlan marad" />,
     steps: [
       {
         text: `Számoljuk ki a víz térfogatát az első akváriumban:
@@ -242,8 +320,32 @@ $$h' = \\frac{V_{\\text{víz}}}{T_{\\text{alap}}} = \\frac{18\\,000}{600} = \\ma
     ],
     answer: `Az új akváriumban **$30\\text{ cm}$** magasan áll majd a víz.`,
   },
+  {
+    type: 'example',
+    title: 'Élhossz háromszorozása: hány százalékkal nő a felszín és a térfogat?',
+    difficulty: 2,
+    basedOn: 'Kockák elvétele és az élek nagyítása',
+    levels: NYOLCADIK,
+    problem: `Egy kocka alakú ajándékdoboz minden élét a **$3$-szorosára** növeljük ($k = 3$).
+a) Hányszorosára nő a doboz **felszíne** és **térfogata**?
+b) Ha az eredeti kis doboz felszíne $24\\text{ cm}^2$ és térfogata $8\\text{ cm}^3$, mekkora lesz a nagy doboz felszíne és térfogata?`,
+    figure: <ScalingCubeComparisonFigure title="k-szoros élnövelés: A → k²·A, V → k³·V" />,
+    steps: [
+      {
+        text: `**a)** Mivel $k = 3$:
+- A felszín **$k^2 = 3^2 = 9$-szeresére** nő.
+- A térfogat **$k^3 = 3^3 = 27$-szeresére** nő.`,
+      },
+      {
+        text: `**b)** Számoljuk ki az új értékeket:
+$$A_{\\text{nagy}} = 9 \\cdot 24 = \\mathbf{216\\text{ cm}^2}, \\qquad V_{\\text{nagy}} = 27 \\cdot 8 = \\mathbf{216\\text{ cm}^3}.$$
+(Ellenőrzés: a kis kocka éle $2\\text{ cm}$, a nagyé $6\\text{ cm}$; $6 \\cdot 6^2 = 216\\text{ cm}^2$, $6^3 = 216\\text{ cm}^3$!)`,
+      },
+    ],
+    answer: `a) A felszín **$9$-szeresére**, a térfogat **$27$-szeresére** nő; b) $A = \\mathbf{216\\text{ cm}^2}$, $V = \\mathbf{216\\text{ cm}^3}$.`,
+  },
 
-  // ── 3. Haladó feladatok (difficulty: 3) ───────────────────────────────────
+  // ── 3. Haladó feladatok (difficulty: 3) — 4 példa ────────────────────────
   { type: 'section', title: 'Haladó feladatok' },
   {
     type: 'example',
@@ -301,6 +403,7 @@ $$A = 2 \\cdot (6 \\cdot 4 + 6 \\cdot 4 + 4 \\cdot 4) = 2 \\cdot (24 + 24 + 16) 
     problem: `Egy $3 \\times 3 \\times 3$-as nagy kocka, amely $3\\text{ cm}$ élű kiskockákból áll (tehát a nagy kocka éle $9\\text{ cm}$), teljes felszínét kiszámoljuk, majd **kiveszünk** belőle **egy** sarokkockát ÉS **egy** (nem a kivett sarok melletti) lapközép-kiskockát.
 a) Mekkora volt az eredeti nagy kocka térfogata és felszíne?
 b) Mennyi lesz a megmaradt test **térfogata** és **felszíne**?`,
+    figure: <CornerCutoutSurfaceFigure title="Sarokkocka kivágása: −3 + 3 = 0 · Lapközép kivágása: −1 + 5 = +4 lap" />,
     steps: [
       {
         text: `**a)** Egy $3\\text{ cm}$ élű kiskocka térfogata $V_1 = 3^3 = 27\\text{ cm}^3$, egy lapjának területe $T_1 = 3^2 = 9\\text{ cm}^2$.
@@ -319,8 +422,32 @@ $$A_{\\text{új}} = 486 + 36 = \\mathbf{522\\text{ cm}^2}.$$`,
     ],
     answer: `a) $V = \\mathbf{729\\text{ cm}^3}$, $A = \\mathbf{486\\text{ cm}^2}$; b) $V_{\\text{új}} = \\mathbf{675\\text{ cm}^3}$, $A_{\\text{új}} = \\mathbf{522\\text{ cm}^2}$.`,
   },
+  {
+    type: 'example',
+    title: 'Átmenő alagút fúrása egy 3 × 3 × 3-as nagy kockába',
+    difficulty: 3,
+    basedOn: 'Kivágott és összetett testek haladó feladatai',
+    levels: NYOLCADIK,
+    problem: `Egy $2\\text{ cm}$ élű kiskockákból összeragasztott $3 \\times 3 \\times 3$-as nagy kockán (éle $6\\text{ cm}$) a szemközti lapok közepén át egy $1 \\times 1 \\times 3$ kiskockás **átmenő alagutat** vágunk ki (tehát $3$ kiskockát távolítunk el egy egyenes vonalban).
+Számítsd ki a lyukas test **térfogatát** és **felszínét**!`,
+    steps: [
+      {
+        text: `Egy kiskocka térfogata $2^3 = 8\\text{ cm}^3$, egy lapjának területe $2^2 = 4\\text{ cm}^2$.
+- **Térfogat:** a $27$ kiskockából $3$-at vettünk ki, maradt $24$ kiskocka:
+$$V = 24 \\cdot 8 = \\mathbf{192\\text{ cm}^3}.$$`,
+      },
+      {
+        text: `**Felszín:** az eredeti nagy kocka felszíne $6 \\cdot 9 = 54$ kis négyzetlap ($54 \\cdot 4 = 216\\text{ cm}^2$).
+- Az alagút két végén eltűnik **$2$** külső négyzetlap ($-2$).
+- Az alagút belsejében $4$ fal keletkezik, mindegyik $3$ kiskocka hosszú, azaz $4 \\cdot 3 = \\mathbf{12}$ új belső négyzetlap ($+12$).
+Összesen $54 - 2 + 12 = 64$ négyzetlap, így:
+$$A = 64 \\cdot 4 = \\mathbf{256\\text{ cm}^2}.$$`,
+      },
+    ],
+    answer: `A lyukas test térfogata **$192\\text{ cm}^3$**, felszíne **$256\\text{ cm}^2$**.`,
+  },
 
-  // ── Tipikus hibák ─────────────────────────────────────────────────────────
+  // ── Tipikus hibák (4 mistake blokk) ───────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
@@ -331,13 +458,37 @@ $$A_{\\text{új}} = 486 + 36 = \\mathbf{522\\text{ cm}^2}.$$`,
     right: `Mindig váltsd át az összes élt **azonos** mértékegységre ($2\\text{ dm} = 20\\text{ cm}$), és csak utána számolj: $20 \\cdot 5 \\cdot 4 = \\mathbf{400\\text{ cm}^3}$!`,
   },
   {
+    type: 'mistake',
+    title: 'A 2-es szorzót elfelejti a téglatest felszínénél',
+    levels: HAT_NYOLC,
+    wrong: `„A $6 \\times 4 \\times 3\\text{ cm}$-es téglatest felszíne $6\\cdot 4 + 6\\cdot 3 + 4\\cdot 3 = 54\\text{ cm}^2$.”`,
+    why: `Ez csak $3$ különböző lap összege (alul, elöl, oldalt) — a velük szemben lévő $3$ párjuk lemaradt!`,
+    right: `Zárt téglatestnél mindig szorozd meg $2$-vel: $A = 2 \\cdot 54 = \\mathbf{108\\text{ cm}^2}$!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Azt hiszi, sarokkocka kivágásakor csökken a felszín',
+    levels: NYOLCADIK,
+    wrong: `„Kivettünk egy sarokkockát, ezért a test kisebb lett, így a felszíne is csökkent $3$ négyzetlappal.”`,
+    why: `A térfogat valóban csökken $1$ kiskockányival, de a sarok helyén nyíló **három új belső lap** pontosan pótolja az eltűnt $3$ külső lapot!`,
+    right: `Sarokkocka elvételekor a felszín **változatlan** ($-3 + 3 = 0$); élközépnél $+2$, lapközépnél $+4$ négyzetlappal **nő**!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Élduplázáskor a térfogatot is csak duplázza',
+    levels: NYOLCADIK,
+    wrong: `„Ha a kocka éle kétszer akkora, akkor kétszer annyi víz fér bele.”`,
+    why: `Mind a **három** irányban (hossz, szélesség, magasság) megkétszereződik az él, így a térfogat $2 \\cdot 2 \\cdot 2 = 2^3 = \\mathbf{8}$-szorosára nő!`,
+    right: `$k$-szoros élhossz esetén: élösszeg $\\times k$, felszín $\\times k^2$, térfogat $\\times k^3$!`,
+  },
+  {
     type: 'tip',
     title: 'Hogyan ellenőrizzük a 6 irányú nézetet ragasztott testnél?',
     levels: NYOLCADIK,
     body: `Ha egy ragasztott kockaépítményben nincs híd vagy alagút (azaz minden nézetben egy összefüggő vetületet látsz), akkor **mindig igaz**, hogy az elölnézet = hátulnézet, a balnézet = jobbnézet, és a felülnézet = alulnézet! Így elég csak $3$ irányt (elöl, oldal, felül) megszámolni, és a kapott négyzetek számát **megduplázni**! (Ha van átlátásos lyuk vagy U-alakú öböl, akkor a belső rejtett oldalfalakat is add hozzá!)`,
   },
 
-  // ── Így jöhet a felvételin ────────────────────────────────────────────────
+  // ── Így jöhet a felvételin (érintetlenül megőrzött exam-task blokkok) ─────
   { type: 'section', title: 'Így jöhet a felvételin' },
   {
     type: 'exam-task',
@@ -455,12 +606,12 @@ Tehát a felső sor $2$ kockájának és az első sor $2$ kockájának is pontos
     type: 'link',
     levels: HATODIK,
     target: 'theory',
-    body: `Szeretnéd átismételni a felszín- és térfogatképleteket, a nyitott dobozt vagy a hiányzó él számítását? Kattints vissza a Tananyag fülre!`,
+    body: `Szeretnéd átismételni az élösszeget, a felszín- és térfogatképleteket, a nyitott dobozt vagy a vízszint számítását? Kattints vissza a Tananyag fülre!`,
   },
   {
     type: 'link',
     levels: NYOLCADIK,
     target: 'theory',
-    body: `Szeretnéd átismételni a ragasztott kockák szabályait, a sarokkocka kivételét vagy a vizes tartályos feladatokat? Kattints vissza a Tananyag fülre!`,
+    body: `Szeretnéd átismételni a ragasztott kockák szabályait, a sarok- és alagút-kivágást, a nagyítást vagy a vizes tartályos feladatokat? Kattints vissza a Tananyag fülre!`,
   },
 ];

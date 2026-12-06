@@ -954,3 +954,552 @@ export function BisectorAngleCalcFigure({
     </svg>
   );
 }
+
+/**
+ * 6. Két egymást metsző egyenes (e és g) két egymásra merőleges szögfelezője (f₁ ⊥ f₂).
+ */
+export function IntersectingLinesBisectorsFigure({
+  title = 'Két metsző egyenestől egyenlő távol lévő pontok: f₁ ⊥ f₂',
+  footer = 'Két metsző egyenes (e, g) szögfelezői két egymásra merőleges egyenest alkotnak.',
+  ariaLabel = 'Két metsző egyenes e és g, két egymásra merőleges szögfelezővel f1 és f2, valamint P ponttal',
+  maxWidth = 440,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 250;
+  const O = { x: 220, y: 132 };
+
+  // e: vízszintes (0°), g: 56°-os egyenes
+  const angG = (56 * Math.PI) / 180;
+  const gLen = 104;
+  const g1 = { x: O.x - gLen * Math.cos(angG), y: O.y + gLen * Math.sin(angG) };
+  const g2 = { x: O.x + gLen * Math.cos(angG), y: O.y - gLen * Math.sin(angG) };
+
+  // f1: 28° (hegyesszög felezője), f2: 118° (tompaszög felezője, merőleges f1-re)
+  const angF1 = (28 * Math.PI) / 180;
+  const angF2 = (118 * Math.PI) / 180;
+  const f1Len = 136;
+  const f2Len = 96;
+  const f1a = { x: O.x - f1Len * Math.cos(angF1), y: O.y + f1Len * Math.sin(angF1) };
+  const f1b = { x: O.x + f1Len * Math.cos(angF1), y: O.y - f1Len * Math.sin(angF1) };
+  const f2a = { x: O.x - f2Len * Math.cos(angF2), y: O.y + f2Len * Math.sin(angF2) };
+  const f2b = { x: O.x + f2Len * Math.cos(angF2), y: O.y - f2Len * Math.sin(angF2) };
+
+  // P pont az f1-en, merőleges talppontjai T1 (e-n) és T2 (g-n)
+  const distOP = 104;
+  const P = { x: O.x + distOP * Math.cos(angF1), y: O.y - distOP * Math.sin(angF1) };
+  const proj = distOP * Math.cos(angF1);
+  const T1 = { x: O.x + proj, y: O.y };
+  const T2 = { x: O.x + proj * Math.cos(angG), y: O.y - proj * Math.sin(angG) };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* e és g egyenesek */}
+      <line x1={52} y1={O.y} x2={388} y2={O.y} stroke={INDIGO} strokeWidth={2.3} strokeLinecap="round" />
+      <text x={384} y={O.y + 16} textAnchor="end" fontSize={12.5} fontWeight={700} fontStyle="italic" fill={INDIGO}>
+        e
+      </text>
+      <line x1={g1.x} y1={g1.y} x2={g2.x} y2={g2.y} stroke={INDIGO} strokeWidth={2.3} strokeLinecap="round" />
+      <text x={g2.x + 8} y={g2.y + 6} fontSize={12.5} fontWeight={700} fontStyle="italic" fill={INDIGO}>
+        g
+      </text>
+
+      {/* f1 és f2 szögfelező egyenesek */}
+      <line x1={f1a.x} y1={f1a.y} x2={f1b.x} y2={f1b.y} stroke={ROSE} strokeWidth={2} strokeDasharray="6 3" />
+      <text x={f1b.x + 8} y={f1b.y + 4} fontSize={12.5} fontWeight={700} fontStyle="italic" fill={ROSE}>
+        f₁
+      </text>
+      <line x1={f2a.x} y1={f2a.y} x2={f2b.x} y2={f2b.y} stroke={PURPLE} strokeWidth={2} strokeDasharray="6 3" />
+      <text x={f2b.x - 10} y={f2b.y + 4} textAnchor="end" fontSize={12.5} fontWeight={700} fontStyle="italic" fill={PURPLE}>
+        f₂
+      </text>
+
+      {/* Merőlegesség jelölése O-nál (f1 ⊥ f2) */}
+      <RightAngleMark
+        vx={O.x}
+        vy={O.y}
+        ux={f1b.x - O.x}
+        uy={f1b.y - O.y}
+        wx={f2b.x - O.x}
+        wy={f2b.y - O.y}
+        r={14}
+        color={SLATE}
+      />
+
+      {/* P merőleges távolságai */}
+      <line x1={P.x} y1={P.y} x2={T1.x} y2={T1.y} stroke={EMERALD} strokeWidth={1.9} />
+      <line x1={P.x} y1={P.y} x2={T2.x} y2={T2.y} stroke={EMERALD} strokeWidth={1.9} />
+      <TickMarks x1={P.x} y1={P.y} x2={T1.x} y2={T1.y} count={1} color={EMERALD} />
+      <TickMarks x1={P.x} y1={P.y} x2={T2.x} y2={T2.y} count={1} color={EMERALD} />
+      <RightAngleMark vx={T1.x} vy={T1.y} ux={-1} uy={0} wx={0} wy={-1} r={10} color={EMERALD} />
+      <RightAngleMark
+        vx={T2.x}
+        vy={T2.y}
+        ux={O.x - T2.x}
+        uy={O.y - T2.y}
+        wx={P.x - T2.x}
+        wy={P.y - T2.y}
+        r={10}
+        color={EMERALD}
+      />
+
+      <circle cx={O.x} cy={O.y} r={4} fill={INDIGO} />
+      <text x={O.x - 10} y={O.y + 18} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        O
+      </text>
+      <circle cx={P.x} cy={P.y} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={P.x + 8} y={P.y - 6} fontSize={12.5} fontWeight={700} fill={ROSE}>
+        P
+      </text>
+      <circle cx={T1.x} cy={T1.y} r={3.2} fill={EMERALD} />
+      <text x={T1.x} y={T1.y + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        T₁
+      </text>
+      <circle cx={T2.x} cy={T2.y} r={3.2} fill={EMERALD} />
+      <text x={T2.x - 10} y={T2.y - 4} textAnchor="end" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        T₂
+      </text>
+
+      <text x={18} y={236} fontSize={10.8} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Párhuzamos egyenes és szögfelező: váltószögek miatt egyenlő szárú háromszög (EA = ED) keletkezik!
+ */
+export function ParallelAndBisectorIsoscelesFigure({
+  halfAngleLabel = 'α/2',
+  eaLabel = 'EA',
+  edLabel = 'ED',
+  title = 'Párhuzamos egyenes + szögfelező → egyenlő szárú háromszög',
+  footer = 'DE ∥ AB miatt váltószögek: ∠EDA = ∠DAB = α/2, így EA = ED (AED egyenlő szárú).',
+  ariaLabel = 'ABC háromszög AD szögfelezővel és DE párhuzamossal, amely egyenlő szárú AED háromszöget ad',
+  maxWidth = 440,
+}: {
+  halfAngleLabel?: string;
+  eaLabel?: string;
+  edLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 254;
+  const A = { x: 74, y: 198 };
+  const B = { x: 362, y: 198 };
+  const C = { x: 204, y: 54 };
+
+  const bLen = Math.hypot(C.x - A.x, C.y - A.y);
+  const cLen = Math.hypot(B.x - A.x, B.y - A.y);
+  const t = cLen / (bLen + cLen);
+  const D = { x: B.x + t * (C.x - B.x), y: B.y + t * (C.y - B.y) };
+
+  // DE || AB (vízszintes) metszi AC-t E-ben
+  const tE = (D.y - A.y) / (C.y - A.y);
+  const E = { x: A.x + tE * (C.x - A.x), y: D.y };
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* ABC háromszög */}
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.06)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+
+      {/* Kiemelt AED egyenlő szárú háromszög */}
+      <polygon
+        points={`${A.x},${A.y} ${E.x.toFixed(1)},${E.y.toFixed(1)} ${D.x.toFixed(1)},${D.y.toFixed(1)}`}
+        fill="rgba(5, 150, 105, 0.11)"
+        stroke="none"
+      />
+
+      {/* DE || AB szakasz */}
+      <line x1={E.x} y1={E.y} x2={D.x} y2={D.y} stroke={EMERALD} strokeWidth={2.4} />
+      {/* EA szakasz kiemelése */}
+      <line x1={A.x} y1={A.y} x2={E.x} y2={E.y} stroke={EMERALD} strokeWidth={2.4} />
+
+      {/* AD szögfelező */}
+      <line x1={A.x} y1={A.y} x2={D.x} y2={D.y} stroke={ROSE} strokeWidth={2.2} strokeDasharray="6 3" />
+
+      {/* Egyenlő oldalak jelölése (EA = ED) */}
+      <TickMarks x1={A.x} y1={A.y} x2={E.x} y2={E.y} count={2} color={EMERALD} />
+      <TickMarks x1={E.x} y1={E.y} x2={D.x} y2={D.y} count={2} color={EMERALD} />
+
+      {/* Egyenlő szögek: ∠DAB, ∠EAD és a váltószög ∠EDA */}
+      <AngleArc vx={A.x} vy={A.y} ux={B.x - A.x} uy={B.y - A.y} wx={D.x - A.x} wy={D.y - A.y} r={30} color={PURPLE} />
+      <AngleArc vx={A.x} vy={A.y} ux={D.x - A.x} uy={D.y - A.y} wx={E.x - A.x} wy={E.y - A.y} r={30} color={PURPLE} />
+      <AngleArc vx={D.x} vy={D.y} ux={E.x - D.x} uy={E.y - D.y} wx={A.x - D.x} wy={A.y - D.y} r={28} color={PURPLE} />
+
+      <text x={A.x + 42} y={A.y - 6} fontSize={11} fontWeight={700} fill={PURPLE}>
+        {halfAngleLabel}
+      </text>
+      <text x={A.x + 26} y={A.y - 34} fontSize={11} fontWeight={700} fill={PURPLE}>
+        {halfAngleLabel}
+      </text>
+      <text x={D.x - 42} y={D.y + 18} textAnchor="end" fontSize={11} fontWeight={700} fill={PURPLE}>
+        {halfAngleLabel}
+      </text>
+
+      <text x={(A.x + E.x) / 2 - 14} y={(A.y + E.y) / 2 - 2} textAnchor="end" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        {eaLabel}
+      </text>
+      <text x={(E.x + D.x) / 2} y={E.y - 9} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        {edLabel} (DE ∥ AB)
+      </text>
+
+      <circle cx={A.x} cy={A.y} r={4} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 15} textAnchor="end" fontSize={13} fontWeight={700} fill={INDIGO}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={4} fill={INDIGO} />
+      <text x={B.x + 10} y={B.y + 15} fontSize={13} fontWeight={700} fill={INDIGO}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={4} fill={INDIGO} />
+      <text x={C.x} y={C.y - 10} textAnchor="middle" fontSize={13} fontWeight={700} fill={INDIGO}>
+        C
+      </text>
+      <circle cx={E.x} cy={E.y} r={4} fill={EMERALD} />
+      <text x={E.x - 10} y={E.y - 6} textAnchor="end" fontSize={12.5} fontWeight={700} fill={EMERALD}>
+        E
+      </text>
+      <circle cx={D.x} cy={D.y} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={D.x + 10} y={D.y - 4} fontSize={12.5} fontWeight={700} fill={ROSE}>
+        D
+      </text>
+
+      <text x={18} y={240} fontSize={10.8} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. A beírt kör érintési pontjai és az érintőszakaszok egyenlősége (ATb = ATc = x, BTa = BTc = y, CTa = CTb = z).
+ */
+export function IncircleTangentSegmentsFigure({
+  xLabel = 'x',
+  yLabel = 'y',
+  zLabel = 'z',
+  title = 'A beírt kör érintési pontjai és az érintőszakaszok egyenlősége',
+  footer = 'Egy csúcsból a beírt körhöz húzott két érintőszakasz egyenlő: x, y, z páronként azonosak.',
+  ariaLabel = 'ABC háromszög beírt körrel, Ta, Tb, Tc érintési pontokkal és x, y, z érintőszakaszokkal',
+  maxWidth = 440,
+}: {
+  xLabel?: string;
+  yLabel?: string;
+  zLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 264;
+  const A = { x: 82, y: 206 };
+  const B = { x: 358, y: 206 };
+  const C = { x: 230, y: 54 };
+
+  const a = Math.hypot(B.x - C.x, B.y - C.y);
+  const b = Math.hypot(A.x - C.x, A.y - C.y);
+  const c = Math.hypot(A.x - B.x, A.y - B.y);
+  const s = (a + b + c) / 2;
+  const O = {
+    x: (a * A.x + b * B.x + c * C.x) / (a + b + c),
+    y: (a * A.y + b * B.y + c * C.y) / (a + b + c),
+  };
+  const r = Math.sqrt(s * (s - a) * (s - b) * (s - c)) / s;
+
+  const footOn = (P1: { x: number; y: number }, P2: { x: number; y: number }) => {
+    const dx = P2.x - P1.x;
+    const dy = P2.y - P1.y;
+    const t = ((O.x - P1.x) * dx + (O.y - P1.y) * dy) / (dx * dx + dy * dy);
+    return { x: P1.x + t * dx, y: P1.y + t * dy };
+  };
+
+  const Tc = footOn(A, B);
+  const Ta = footOn(B, C);
+  const Tb = footOn(C, A);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Beírt kör */}
+      <circle cx={O.x} cy={O.y} r={r} fill="rgba(5, 150, 105, 0.07)" stroke={EMERALD} strokeWidth={1.9} />
+
+      {/* Merőleges sugarak */}
+      <line x1={O.x} y1={O.y} x2={Tc.x} y2={Tc.y} stroke={EMERALD} strokeWidth={1.4} strokeDasharray="4 3" />
+      <line x1={O.x} y1={O.y} x2={Ta.x} y2={Ta.y} stroke={EMERALD} strokeWidth={1.4} strokeDasharray="4 3" />
+      <line x1={O.x} y1={O.y} x2={Tb.x} y2={Tb.y} stroke={EMERALD} strokeWidth={1.4} strokeDasharray="4 3" />
+
+      <RightAngleMark vx={Tc.x} vy={Tc.y} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <RightAngleMark vx={Ta.x} vy={Ta.y} ux={B.x - Ta.x} uy={B.y - Ta.y} wx={O.x - Ta.x} wy={O.y - Ta.y} r={9} color={EMERALD} />
+      <RightAngleMark vx={Tb.x} vy={Tb.y} ux={A.x - Tb.x} uy={A.y - Tb.y} wx={O.x - Tb.x} wy={O.y - Tb.y} r={9} color={EMERALD} />
+
+      {/* Színkódolt érintőszakasz-párok */}
+      {/* x-pár: A-ból (INDIGO) */}
+      <line x1={A.x} y1={A.y} x2={Tc.x} y2={Tc.y} stroke={INDIGO} strokeWidth={3} strokeLinecap="round" />
+      <line x1={A.x} y1={A.y} x2={Tb.x} y2={Tb.y} stroke={INDIGO} strokeWidth={3} strokeLinecap="round" />
+      <TickMarks x1={A.x} y1={A.y} x2={Tc.x} y2={Tc.y} count={1} color={INDIGO} />
+      <TickMarks x1={A.x} y1={A.y} x2={Tb.x} y2={Tb.y} count={1} color={INDIGO} />
+
+      {/* y-pár: B-ből (PURPLE) */}
+      <line x1={B.x} y1={B.y} x2={Tc.x} y2={Tc.y} stroke={PURPLE} strokeWidth={3} strokeLinecap="round" />
+      <line x1={B.x} y1={B.y} x2={Ta.x} y2={Ta.y} stroke={PURPLE} strokeWidth={3} strokeLinecap="round" />
+      <TickMarks x1={B.x} y1={B.y} x2={Tc.x} y2={Tc.y} count={2} color={PURPLE} />
+      <TickMarks x1={B.x} y1={B.y} x2={Ta.x} y2={Ta.y} count={2} color={PURPLE} />
+
+      {/* z-pár: C-ből (AMBER) */}
+      <line x1={C.x} y1={C.y} x2={Ta.x} y2={Ta.y} stroke={AMBER} strokeWidth={3} strokeLinecap="round" />
+      <line x1={C.x} y1={C.y} x2={Tb.x} y2={Tb.y} stroke={AMBER} strokeWidth={3} strokeLinecap="round" />
+
+      {/* Feliratok x, y, z */}
+      <text x={(A.x + Tc.x) / 2} y={A.y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {xLabel}
+      </text>
+      <text x={(A.x + Tb.x) / 2 - 14} y={(A.y + Tb.y) / 2} textAnchor="end" fontSize={12} fontWeight={700} fill={INDIGO}>
+        {xLabel}
+      </text>
+      <text x={(B.x + Tc.x) / 2} y={B.y + 18} textAnchor="middle" fontSize={12} fontWeight={700} fill={PURPLE}>
+        {yLabel}
+      </text>
+      <text x={(B.x + Ta.x) / 2 + 14} y={(B.y + Ta.y) / 2} fontSize={12} fontWeight={700} fill={PURPLE}>
+        {yLabel}
+      </text>
+      <text x={(C.x + Tb.x) / 2 - 12} y={(C.y + Tb.y) / 2 - 2} textAnchor="end" fontSize={12} fontWeight={700} fill={AMBER}>
+        {zLabel}
+      </text>
+      <text x={(C.x + Ta.x) / 2 + 12} y={(C.y + Ta.y) / 2 - 2} fontSize={12} fontWeight={700} fill={AMBER}>
+        {zLabel}
+      </text>
+
+      {/* Csúcsok és érintési pontok */}
+      <circle cx={A.x} cy={A.y} r={4} fill={SLATE} />
+      <text x={A.x - 10} y={A.y + 16} textAnchor="end" fontSize={13} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={4} fill={SLATE} />
+      <text x={B.x + 10} y={B.y + 16} fontSize={13} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={4} fill={SLATE} />
+      <text x={C.x} y={C.y - 10} textAnchor="middle" fontSize={13} fontWeight={700} fill={SLATE}>
+        C
+      </text>
+
+      <circle cx={Tc.x} cy={Tc.y} r={3.6} fill={EMERALD} />
+      <text x={Tc.x} y={Tc.y + 28} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        T<tspan dy={3} fontSize={8.5}>c</tspan>
+      </text>
+      <circle cx={Ta.x} cy={Ta.y} r={3.6} fill={EMERALD} />
+      <text x={Ta.x + 14} y={Ta.y - 4} fontSize={11} fontWeight={700} fill={EMERALD}>
+        T<tspan dy={3} fontSize={8.5}>a</tspan>
+      </text>
+      <circle cx={Tb.x} cy={Tb.y} r={3.6} fill={EMERALD} />
+      <text x={Tb.x - 14} y={Tb.y - 4} textAnchor="end" fontSize={11} fontWeight={700} fill={EMERALD}>
+        T<tspan dy={3} fontSize={8.5}>b</tspan>
+      </text>
+
+      <circle cx={O.x} cy={O.y} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={O.x + 10} y={O.y - 4} fontSize={12.5} fontWeight={800} fill={ROSE}>
+        O
+      </text>
+
+      <text x={18} y={252} fontSize={10.8} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 9. Egyenlő távolság két vagy három egyenestől (utak / szöveges szerkesztési feladat).
+ *    - mode="two-roads" (6. o., beírt kör nélkül!): két út találkozása + keresztező ösvény.
+ *    - mode="three-roads" (8. o.): három egyenes út által határolt háromszög belsejében az O pont.
+ */
+export function RoadEquidistantLocusFigure({
+  mode = 'two-roads',
+  title,
+  footer,
+  ariaLabel = 'Egyenlő távolságra lévő pont keresése két vagy három egyenes úttól szögfelezővel',
+  maxWidth = 440,
+}: {
+  mode?: 'two-roads' | 'three-roads';
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 256;
+
+  if (mode === 'two-roads') {
+    const O = { x: 76, y: 196 };
+    const ang = (46 * Math.PI) / 180;
+    const bisAng = ang / 2;
+    const u1End = { x: 380, y: O.y };
+    const u2End = { x: O.x + 216 * Math.cos(ang), y: O.y - 216 * Math.sin(ang) };
+
+    // Keresztező ösvény: x = 264
+    const pathX = 264;
+    const P = { x: pathX, y: O.y - (pathX - O.x) * Math.tan(bisAng) };
+    const bisEnd = { x: O.x + 276 * Math.cos(bisAng), y: O.y - 276 * Math.sin(bisAng) };
+    const distOP = Math.hypot(P.x - O.x, P.y - O.y);
+    const proj = distOP * Math.cos(bisAng);
+    const T1 = { x: O.x + proj, y: O.y };
+    const T2 = { x: O.x + proj * Math.cos(ang), y: O.y - proj * Math.sin(ang) };
+
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+        <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+        <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+          {title ?? 'Egyenlő távolság két úttól egy adott ösvényen'}
+        </text>
+
+        {/* Két út (u1, u2) */}
+        <line x1={O.x} y1={O.y} x2={u1End.x} y2={u1End.y} stroke={INDIGO} strokeWidth={2.5} strokeLinecap="round" />
+        <text x={u1End.x - 4} y={u1End.y + 16} textAnchor="end" fontSize={12} fontWeight={700} fill={INDIGO}>
+          u₁ út
+        </text>
+        <line x1={O.x} y1={O.y} x2={u2End.x} y2={u2End.y} stroke={INDIGO} strokeWidth={2.5} strokeLinecap="round" />
+        <text x={u2End.x - 8} y={u2End.y - 6} textAnchor="end" fontSize={12} fontWeight={700} fill={INDIGO}>
+          u₂ út
+        </text>
+
+        {/* Adott ösvény (e) */}
+        <line x1={pathX} y1={46} x2={pathX} y2={216} stroke={AMBER} strokeWidth={2.2} />
+        <text x={pathX + 8} y={58} fontSize={12} fontWeight={700} fill={AMBER}>
+          e ösvény
+        </text>
+
+        {/* Szögfelező */}
+        <line x1={O.x} y1={O.y} x2={bisEnd.x} y2={bisEnd.y} stroke={ROSE} strokeWidth={2.1} strokeDasharray="6 3" />
+        <text x={bisEnd.x + 8} y={bisEnd.y + 4} fontSize={12.5} fontWeight={700} fontStyle="italic" fill={ROSE}>
+          f
+        </text>
+
+        {/* Merőleges távolságok */}
+        <line x1={P.x} y1={P.y} x2={T1.x} y2={T1.y} stroke={EMERALD} strokeWidth={2} />
+        <line x1={P.x} y1={P.y} x2={T2.x} y2={T2.y} stroke={EMERALD} strokeWidth={2} />
+        <TickMarks x1={P.x} y1={P.y} x2={T1.x} y2={T1.y} count={1} color={EMERALD} />
+        <TickMarks x1={P.x} y1={P.y} x2={T2.x} y2={T2.y} count={1} color={EMERALD} />
+        <RightAngleMark vx={T1.x} vy={T1.y} ux={-1} uy={0} wx={0} wy={-1} r={11} color={EMERALD} />
+        <RightAngleMark vx={T2.x} vy={T2.y} ux={O.x - T2.x} uy={O.y - T2.y} wx={P.x - T2.x} wy={P.y - T2.y} r={11} color={EMERALD} />
+
+        <circle cx={O.x} cy={O.y} r={4} fill={INDIGO} />
+        <text x={O.x - 10} y={O.y + 14} textAnchor="end" fontSize={13} fontWeight={700} fill={INDIGO}>
+          O
+        </text>
+        <circle cx={P.x} cy={P.y} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+        <text x={P.x + 10} y={P.y - 6} fontSize={13} fontWeight={800} fill={ROSE}>
+          P
+        </text>
+
+        <text x={18} y={242} fontSize={10.8} fill={MUTED}>
+          {footer ?? 'Az u₁ és u₂ szögfelezője a P pontban metszi az e ösvényt: innen a két út egyenlő messze van.'}
+        </text>
+      </svg>
+    );
+  }
+
+  // three-roads mode (8. o.)
+  const A = { x: 100, y: 196 };
+  const B = { x: 340, y: 196 };
+  const C = { x: 228, y: 66 };
+  const a = Math.hypot(B.x - C.x, B.y - C.y);
+  const b = Math.hypot(A.x - C.x, A.y - C.y);
+  const c = Math.hypot(A.x - B.x, A.y - B.y);
+  const s = (a + b + c) / 2;
+  const O = {
+    x: (a * A.x + b * B.x + c * C.x) / (a + b + c),
+    y: (a * A.y + b * B.y + c * C.y) / (a + b + c),
+  };
+  const r = Math.sqrt(s * (s - a) * (s - b) * (s - c)) / s;
+
+  const footOn = (P1: { x: number; y: number }, P2: { x: number; y: number }) => {
+    const dx = P2.x - P1.x;
+    const dy = P2.y - P1.y;
+    const t = ((O.x - P1.x) * dx + (O.y - P1.y) * dy) / (dx * dx + dy * dy);
+    return { x: P1.x + t * dx, y: P1.y + t * dy };
+  };
+  const Tc = footOn(A, B);
+  const Ta = footOn(B, C);
+  const Tb = footOn(C, A);
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke="#e2e8f0" strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title ?? 'Három egyenes úttól egyenlő távolságra: a beírt kör O középpontja'}
+      </text>
+
+      <circle cx={O.x} cy={O.y} r={r} fill="rgba(5, 150, 105, 0.08)" stroke={EMERALD} strokeWidth={1.8} />
+
+      {/* Három út (enyhén túlnyúlva, de biztosan a viewBox-on belül) */}
+      <line x1={52} y1={A.y} x2={388} y2={B.y} stroke={INDIGO} strokeWidth={2.3} strokeLinecap="round" />
+      <line x1={A.x - 16} y1={A.y + 16} x2={C.x + 16} y2={C.y - 16} stroke={INDIGO} strokeWidth={2.3} strokeLinecap="round" />
+      <line x1={B.x + 14} y1={B.y + 16} x2={C.x - 14} y2={C.y - 16} stroke={INDIGO} strokeWidth={2.3} strokeLinecap="round" />
+
+      {/* Belső szögfelezők O-ig */}
+      <line x1={A.x} y1={A.y} x2={O.x} y2={O.y} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+      <line x1={B.x} y1={B.y} x2={O.x} y2={O.y} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+      <line x1={C.x} y1={C.y} x2={O.x} y2={O.y} stroke={ROSE} strokeWidth={1.8} strokeDasharray="5 3" />
+
+      {/* Merőleges távolságok r */}
+      <line x1={O.x} y1={O.y} x2={Tc.x} y2={Tc.y} stroke={EMERALD} strokeWidth={1.7} />
+      <line x1={O.x} y1={O.y} x2={Ta.x} y2={Ta.y} stroke={EMERALD} strokeWidth={1.7} />
+      <line x1={O.x} y1={O.y} x2={Tb.x} y2={Tb.y} stroke={EMERALD} strokeWidth={1.7} />
+      <RightAngleMark vx={Tc.x} vy={Tc.y} ux={1} uy={0} wx={0} wy={-1} r={9} color={EMERALD} />
+      <RightAngleMark vx={Ta.x} vy={Ta.y} ux={B.x - Ta.x} uy={B.y - Ta.y} wx={O.x - Ta.x} wy={O.y - Ta.y} r={9} color={EMERALD} />
+      <RightAngleMark vx={Tb.x} vy={Tb.y} ux={A.x - Tb.x} uy={A.y - Tb.y} wx={O.x - Tb.x} wy={O.y - Tb.y} r={9} color={EMERALD} />
+
+      <circle cx={O.x} cy={O.y} r={4.5} fill={ROSE} stroke="#ffffff" strokeWidth={1} />
+      <text x={O.x + 10} y={O.y - 5} fontSize={13} fontWeight={800} fill={ROSE}>
+        O
+      </text>
+      <text x={Tc.x + 8} y={(O.y + Tc.y) / 2 + 4} fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        r
+      </text>
+
+      <text x={66} y={A.y - 8} fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        u₁
+      </text>
+      <text x={368} y={B.y - 8} fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        u₂
+      </text>
+      <text x={C.x + 28} y={C.y + 4} fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        u₃
+      </text>
+
+      <text x={18} y={242} fontSize={10.8} fill={MUTED}>
+        {footer ?? 'Két belső szögfelező metszéspontja (O) mindhárom úttól azonos r távolságra van.'}
+      </text>
+    </svg>
+  );
+}

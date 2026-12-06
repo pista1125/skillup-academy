@@ -793,3 +793,450 @@ export function SpecialTrianglesOverviewFigure({
     </svg>
   );
 }
+
+/**
+ * 5. Csapda-ábra: Egyenlő szárú háromszögben a szárakhoz tartozó nevezetes vonalak (A-ból) NEM esnek egybe!
+ */
+export function IsoscelesNonCoincidentLegsFigure({
+  title = 'Csak az alaphoz tartozó vonalak esnek egybe!',
+  footer = 'Az A csúcsból induló ma magasság, fα szögfelező és sa súlyvonal három különböző szakasz.',
+  ariaLabel = 'Egyenlő szárú ABC háromszögben az A alapcsúcsból induló magasság, szögfelező és súlyvonal nem esik egybe',
+  maxWidth = 440,
+}: {
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 260;
+  // Karcsú egyenlő szárú háromszög (AC = BC), hogy A-ból jól elkülönüljön ma, fα, sa
+  const A = { x: 112, y: 212 };
+  const B = { x: 328, y: 212 };
+  const C = { x: 220, y: 46 };
+
+  // sa súlyvonal talppontja: Fa = BC felezőpontja = (274, 129)
+  const Fa = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+
+  // ma magasság talppontja Ta a BC egyenesen:
+  // BC vektor = (108, 166), hossza^2 = 11664 + 27556 = 39220
+  // CA -> A-C = (-108, 166); vetület BC-re: t = ((A-C)·(B-C)) / |B-C|^2 = (-11664 + 27556)/39220 = 15892/39220 = 0.405201
+  const tAlt = 15892 / 39220;
+  const Ta = { x: C.x + tAlt * (B.x - C.x), y: C.y + tAlt * (B.y - C.y) }; // (263.76, 113.26)
+
+  // fα szögfelező metszéspontja Da a BC oldalon:
+  // AB = 216, AC = sqrt(108^2 + 166^2) = 198.04
+  // CDa / DaB = AC / AB = 198.04 / 216 -> tBis = 198.04 / (198.04 + 216) = 0.47831
+  const tBis = 198.04 / (198.04 + 216);
+  const Da = { x: C.x + tBis * (B.x - C.x), y: C.y + tBis * (B.y - C.y) }; // (271.66, 125.4)
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Háromszög */}
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.07)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+      <TickMarks x1={A.x} y1={A.y} x2={C.x} y2={C.y} count={1} color={INDIGO} />
+
+      {/* Halvány szimmetriatengely */}
+      <line x1={C.x} y1={C.y} x2={C.x} y2={A.y} stroke={BORDER} strokeWidth={1.5} strokeDasharray="4 3" />
+
+      {/* A-ból induló 3 különböző nevezetes vonal a BC szárra */}
+      <line x1={A.x} y1={A.y} x2={Ta.x} y2={Ta.y} stroke={ROSE} strokeWidth={2.3} />
+      <line x1={A.x} y1={A.y} x2={Da.x} y2={Da.y} stroke={AMBER} strokeWidth={2} strokeDasharray="5 3" />
+      <line x1={A.x} y1={A.y} x2={Fa.x} y2={Fa.y} stroke={EMERALD} strokeWidth={2.2} />
+
+      {/* Derékszög jelölés Ta-nál (ma ⊥ BC) */}
+      <RightAngleMark
+        vx={Ta.x}
+        vy={Ta.y}
+        ux={A.x - Ta.x}
+        uy={A.y - Ta.y}
+        wx={B.x - Ta.x}
+        wy={B.y - Ta.y}
+        r={10}
+        color={ROSE}
+      />
+
+      {/* Talppontok és jelmagyarázat */}
+      <circle cx={Ta.x} cy={Ta.y} r={3.4} fill={ROSE} />
+      <text x={Ta.x + 12} y={Ta.y - 4} fontSize={11} fontWeight={700} fill={ROSE}>
+        Ta (ma)
+      </text>
+
+      <circle cx={Da.x} cy={Da.y} r={3.4} fill={AMBER} />
+      <text x={Da.x + 14} y={Da.y + 4} fontSize={11} fontWeight={700} fill={AMBER}>
+        Da (fα)
+      </text>
+
+      <circle cx={Fa.x} cy={Fa.y} r={3.4} fill={EMERALD} />
+      <text x={Fa.x + 14} y={Fa.y + 18} fontSize={11} fontWeight={700} fill={EMERALD}>
+        Fa (sa)
+      </text>
+
+      {/* Csúcsok */}
+      <circle cx={A.x} cy={A.y} r={3.8} fill={INDIGO} />
+      <text x={A.x - 12} y={A.y + 12} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.8} fill={INDIGO} />
+      <text x={B.x + 8} y={B.y + 12} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.8} fill={INDIGO} />
+      <text x={C.x} y={C.y - 8} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        C
+      </text>
+
+      <text x={18} y={H - 11} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 6. Szabályos háromszög 2 : 1 : 3 arány-sáv és 30°-60°-90° fél-háromszög bontás.
+ */
+export function EquilateralRatioScaleFigure({
+  mValue = 'm = 3 egység',
+  RValue = 'R = 2 egység',
+  rValue = 'r = 1 egység',
+  title = 'Szabályos háromszög: R : r : m = 2 : 1 : 3 és fél-háromszög',
+  footer = 'A magasság két 30°-60°-90°-os derékszögű háromszögre bont, a középpont 2 : 1 arányban oszt.',
+  ariaLabel = 'Szabályos háromszög magasságának 2:1 arányú felosztása R és r szakaszokra',
+  maxWidth = 450,
+}: {
+  mValue?: string;
+  RValue?: string;
+  rValue?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 450;
+  const H = 250;
+  const A = { x: 56, y: 196 };
+  const B = { x: 224, y: 196 };
+  const C = { x: 140, y: 50.5 };
+  const T = { x: 140, y: 196 };
+  const O = { x: 140, y: 147.5 }; // 1/3 T-től, 2/3 C-től
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bal panel: szabályos háromszög 30-60-90 kiemeléssel */}
+      <polygon
+        points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`}
+        fill="rgba(79, 70, 229, 0.06)"
+        stroke={INDIGO}
+        strokeWidth={2.1}
+        strokeLinejoin="round"
+      />
+      <polygon points={`${T.x},${T.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="rgba(5, 150, 105, 0.1)" />
+
+      {/* Magasság R és r színezéssel */}
+      <line x1={C.x} y1={C.y} x2={O.x} y2={O.y} stroke={ROSE} strokeWidth={2.8} />
+      <line x1={O.x} y1={O.y} x2={T.x} y2={T.y} stroke={EMERALD} strokeWidth={2.8} />
+      <RightAngleMark vx={T.x} vy={T.y} ux={1} uy={0} wx={0} wy={-1} r={11} color={SLATE} />
+
+      {/* 30° és 60° jelölések */}
+      <AngleArc vx={B.x} vy={B.y} ux={C.x - B.x} uy={C.y - B.y} wx={T.x - B.x} wy={T.y - B.y} r={20} color={PURPLE} fill="rgba(124, 58, 237, 0.14)" />
+      <text x={B.x - 28} y={B.y - 8} textAnchor="end" fontSize={10.5} fontWeight={700} fill={PURPLE}>
+        60°
+      </text>
+      <AngleArc vx={C.x} vy={C.y} ux={T.x - C.x} uy={T.y - C.y} wx={B.x - C.x} wy={B.y - C.y} r={22} color={AMBER} />
+      <text x={C.x + 14} y={C.y + 34} fontSize={10.5} fontWeight={700} fill={AMBER}>
+        30°
+      </text>
+
+      <circle cx={O.x} cy={O.y} r={4.2} fill={ROSE} stroke="#ffffff" strokeWidth={1.1} />
+      <text x={O.x - 10} y={O.y + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={ROSE}>
+        K=O=M=S
+      </text>
+
+      <circle cx={A.x} cy={A.y} r={3.5} fill={INDIGO} />
+      <text x={A.x - 10} y={A.y + 12} fontSize={12} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.5} fill={INDIGO} />
+      <text x={B.x + 8} y={B.y + 12} fontSize={12} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+      <circle cx={C.x} cy={C.y} r={3.5} fill={INDIGO} />
+      <text x={C.x} y={C.y - 8} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        C
+      </text>
+      <text x={(T.x + B.x) / 2} y={T.y + 16} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        a/2
+      </text>
+
+      {/* Jobb panel: 2 : 1 : 3 arányos szakaszmodell */}
+      <rect x={254} y={50} width={178} height={154} rx={8} fill="#f8fafc" stroke={BORDER} strokeWidth={1.1} />
+      <text x={343} y={70} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        A magasság 3 egyenlő része
+      </text>
+
+      {/* 3 egyenlő téglalap-sáv (szélesség > 24, hogy biztosan arány-sáv legyen) */}
+      <rect x={274} y={84} width={92} height={26} rx={4} fill="rgba(225, 29, 72, 0.16)" stroke={ROSE} strokeWidth={1.6} />
+      <text x={320} y={101} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+        R (2 rész)
+      </text>
+      <rect x={366} y={84} width={46} height={26} rx={4} fill="rgba(5, 150, 105, 0.18)" stroke={EMERALD} strokeWidth={1.6} />
+      <text x={389} y={101} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        r (1)
+      </text>
+
+      <text x={270} y={134} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        {RValue}
+      </text>
+      <text x={270} y={156} fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        {rValue}
+      </text>
+      <text x={270} y={178} fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        {mValue}
+      </text>
+      <text x={270} y={196} fontSize={10.5} fontWeight={600} fill={MUTED}>
+        R = 2r  •  m = R + r = 3r
+      </text>
+
+      <text x={18} y={H - 11} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 7. Derékszögű háromszög nevezetes pontjai egy ábrán: M = C, K = Fc, sc = c/2, és S a CK szakaszon (CS = c/3, SK = c/6).
+ */
+export function RightTriangleCentroidAndCircumcenterFigure({
+  hypLabel = 'c',
+  title = 'Derékszögű háromszög: M = C, S súlypont és K = Fc egy szakaszon',
+  footer = 'CK = sc = c/2; az S súlypont 2 : 1 arányban osztja CK-t, így CS = c/3 és SK = c/6!',
+  ariaLabel = 'Derékszögű ABC háromszög a C=M csúccsal, a K=Fc átfogófelezővel és a CK súlyvonalon lévő S súlyponttal',
+  maxWidth = 450,
+}: {
+  hypLabel?: string;
+  title?: string;
+  footer?: string;
+  ariaLabel?: string;
+  maxWidth?: number;
+}) {
+  const W = 450;
+  const H = 258;
+  const C = { x: 84, y: 196 };
+  const A = { x: 354, y: 196 };
+  const B = { x: 84, y: 58 };
+  const K = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }; // (219, 127)
+  const S = { x: C.x + (2 / 3) * (K.x - C.x), y: C.y + (2 / 3) * (K.y - C.y) }; // (174, 150)
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth }} role="img" aria-label={ariaLabel}>
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <polygon
+        points={`${C.x},${C.y} ${A.x},${A.y} ${B.x},${B.y}`}
+        fill="rgba(79, 70, 229, 0.08)"
+        stroke={INDIGO}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+      <RightAngleMark vx={C.x} vy={C.y} ux={1} uy={0} wx={0} wy={-1} r={14} color={SLATE} />
+
+      {/* CK súlyvonal két részre színezve: CS (2/3) és SK (1/3) */}
+      <line x1={C.x} y1={C.y} x2={S.x} y2={S.y} stroke={EMERALD} strokeWidth={2.8} />
+      <line x1={S.x} y1={S.y} x2={K.x} y2={K.y} stroke={ROSE} strokeWidth={2.8} />
+
+      {/* Feliratok a szakaszon */}
+      <text x={(C.x + S.x) / 2 + 8} y={(C.y + S.y) / 2 + 16} fontSize={11} fontWeight={700} fill={EMERALD}>
+        CS = c/3
+      </text>
+      <text x={(S.x + K.x) / 2 + 10} y={(S.y + K.y) / 2 + 16} fontSize={11} fontWeight={700} fill={ROSE}>
+        SK = c/6
+      </text>
+      <text x={(B.x + K.x) / 2 + 12} y={(B.y + K.y) / 2 - 12} fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        {hypLabel}
+      </text>
+
+      {/* Nevezetes pontok */}
+      <circle cx={C.x} cy={C.y} r={4.6} fill={PURPLE} stroke="#ffffff" strokeWidth={1.2} />
+      <text x={C.x - 10} y={C.y + 18} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        C = M
+      </text>
+
+      <circle cx={S.x} cy={S.y} r={4.5} fill={EMERALD} stroke="#ffffff" strokeWidth={1.2} />
+      <text x={S.x - 10} y={S.y - 10} textAnchor="end" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        S (súlypont)
+      </text>
+
+      <circle cx={K.x} cy={K.y} r={4.6} fill={ROSE} stroke="#ffffff" strokeWidth={1.2} />
+      <text x={K.x + 10} y={K.y - 10} fontSize={11.5} fontWeight={700} fill={ROSE}>
+        K = Fc
+      </text>
+
+      {/* A és B csúcsok */}
+      <circle cx={A.x} cy={A.y} r={3.6} fill={INDIGO} />
+      <text x={A.x + 8} y={A.y + 12} fontSize={12} fontWeight={700} fill={SLATE}>
+        A
+      </text>
+      <circle cx={B.x} cy={B.y} r={3.6} fill={INDIGO} />
+      <text x={B.x - 12} y={B.y - 4} fontSize={12} fontWeight={700} fill={SLATE}>
+        B
+      </text>
+
+      {/* Összefoglaló doboz */}
+      <rect x={280} y={46} width={152} height={74} rx={8} fill="#f8fafc" stroke={BORDER} strokeWidth={1.1} />
+      <text x={290} y={66} fontSize={11} fontWeight={700} fill={SLATE}>
+        CK = R = c/2
+      </text>
+      <text x={290} y={86} fontSize={11} fontWeight={700} fill={EMERALD}>
+        CS = (2/3)·(c/2) = c/3
+      </text>
+      <text x={290} y={106} fontSize={11} fontWeight={700} fill={ROSE}>
+        SK = (1/3)·(c/2) = c/6
+      </text>
+
+      <text x={18} y={H - 11} fontSize={10.5} fill={MUTED}>
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * 8. Hegyesszögű, derékszögű és tompaszögű háromszög összehasonlítása: hol van K, O, M, S (belül / határon / kívül).
+ */
+export function TriangleTypesCentersComparisonFigure({
+  title = 'Hol vannak a nevezetes pontok (K, O, M, S) szögtípus szerint?',
+  maxWidth = 540,
+}: {
+  title?: string;
+  maxWidth?: number;
+}) {
+  const W = 540;
+  const H = 236;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      style={{ maxWidth }}
+      role="img"
+      aria-label="Hegyesszögű, derékszögű és tompaszögű háromszög nevezetes pontjainak elhelyezkedése"
+    >
+      <rect x={0} y={0} width={W} height={H} rx={10} fill="#ffffff" stroke={BORDER} strokeWidth={1.2} />
+      <text x={18} y={24} fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      <line x1={182} y1={38} x2={182} y2={218} stroke={BORDER} strokeWidth={1.2} />
+      <line x1={360} y1={38} x2={360} y2={218} stroke={BORDER} strokeWidth={1.2} />
+
+      {/* 1. Hegyesszögű: mind a 4 pont BELÜL */}
+      <text x={92} y={48} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        Hegyesszögű
+      </text>
+      <polygon points="36,166 148,166 104,70" fill="rgba(5, 150, 105, 0.08)" stroke={EMERALD} strokeWidth={2} />
+      <circle cx={96} cy={134} r={3.2} fill={EMERALD} />
+      <text x={85} y={132} textAnchor="end" fontSize={10} fontWeight={700} fill={EMERALD}>
+        S
+      </text>
+      <circle cx={94} cy={146} r={3.2} fill={AMBER} />
+      <text x={84} y={152} textAnchor="end" fontSize={10} fontWeight={700} fill={AMBER}>
+        O
+      </text>
+      <circle cx={92} cy={122} r={3.2} fill={INDIGO} />
+      <text x={102} y={120} fontSize={10} fontWeight={700} fill={INDIGO}>
+        K
+      </text>
+      <circle cx={104} cy={138} r={3.2} fill={PURPLE} />
+      <text x={112} y={142} fontSize={10} fontWeight={700} fill={PURPLE}>
+        M
+      </text>
+      <text x={92} y={190} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={SLATE}>
+        Mind a 4 pont BELÜL
+      </text>
+      <text x={92} y={206} textAnchor="middle" fontSize={10} fill={MUTED}>
+        K, O, M, S mind belső pont
+      </text>
+
+      {/* 2. Derékszögű: O, S belül; K átfogón, M csúcsban */}
+      <text x={271} y={48} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        Derékszögű
+      </text>
+      <polygon points="212,166 326,166 212,80" fill="rgba(79, 70, 229, 0.08)" stroke={INDIGO} strokeWidth={2} />
+      <RightAngleMark vx={212} vy={166} ux={1} uy={0} wx={0} wy={-1} r={10} color={SLATE} />
+      <circle cx={212} cy={166} r={3.8} fill={PURPLE} />
+      <text x={200} y={176} textAnchor="end" fontSize={10} fontWeight={700} fill={PURPLE}>
+        M
+      </text>
+      <circle cx={269} cy={123} r={3.8} fill={ROSE} />
+      <text x={278} y={118} fontSize={10} fontWeight={700} fill={ROSE}>
+        K
+      </text>
+      <circle cx={250} cy={137} r={3.2} fill={EMERALD} />
+      <text x={242} y={133} textAnchor="end" fontSize={10} fontWeight={700} fill={EMERALD}>
+        S
+      </text>
+      <circle cx={240} cy={148} r={3.2} fill={AMBER} />
+      <text x={232} y={154} textAnchor="end" fontSize={10} fontWeight={700} fill={AMBER}>
+        O
+      </text>
+      <text x={271} y={190} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={SLATE}>
+        O, S belül; K, M határon
+      </text>
+      <text x={271} y={206} textAnchor="middle" fontSize={10} fill={MUTED}>
+        K = Fc, M = derékszögű csúcs
+      </text>
+
+      {/* 3. Tompaszögű: O, S belül; K és M KÍVÜL! */}
+      <text x={450} y={48} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={ROSE}>
+        Tompaszögű
+      </text>
+      <polygon points="384,132 512,132 426,92" fill="rgba(225, 29, 72, 0.08)" stroke={ROSE} strokeWidth={2} />
+      {/* Belső O és S */}
+      <circle cx={440} cy={118} r={3.1} fill={EMERALD} />
+      <text x={448} y={120} fontSize={10} fontWeight={700} fill={EMERALD}>
+        S
+      </text>
+      <circle cx={426} cy={121} r={3.1} fill={AMBER} />
+      <text x={416} y={124} textAnchor="end" fontSize={10} fontWeight={700} fill={AMBER}>
+        O
+      </text>
+      {/* Külső M (fent, tompaszögű csúcs mögött) és K (lent, leghosszabb oldal túloldalán) */}
+      <line x1={426} y1={92} x2={426} y2={68} stroke={PURPLE} strokeWidth={1.3} strokeDasharray="3 3" />
+      <circle cx={426} cy={68} r={3.6} fill={PURPLE} />
+      <text x={436} y={71} fontSize={10} fontWeight={700} fill={PURPLE}>
+        M (kívül)
+      </text>
+      <circle cx={448} cy={166} r={3.6} fill={INDIGO} />
+      <text x={458} y={169} fontSize={10} fontWeight={700} fill={INDIGO}>
+        K (kívül)
+      </text>
+      <text x={450} y={190} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={SLATE}>
+        O, S belül; K, M KÍVÜL
+      </text>
+      <text x={450} y={206} textAnchor="middle" fontSize={10} fill={MUTED}>
+        O és S mindig belül van!
+      </text>
+    </svg>
+  );
+}

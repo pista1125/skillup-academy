@@ -438,3 +438,387 @@ export function DiscountTagCard({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. ChangeRateFormulaVisual: Hány százalékkal változott az ár?
+// ─────────────────────────────────────────────────────────────
+
+export function ChangeRateFormulaVisual({
+  originalLabel = '12 000 Ft',
+  newLabel = '15 000 Ft',
+  diffLabel = '3 000 Ft',
+  fractionLabel = '3 000 / 12 000 = 1/4',
+  resultLabel = '+25%',
+  title = 'Százalékos változás = különbség / EREDETI ár',
+  maxWidth = 460,
+}: {
+  originalLabel?: string;
+  newLabel?: string;
+  diffLabel?: string;
+  fractionLabel?: string;
+  resultLabel?: string;
+  title?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arrId = `crf-arr-${uid}`;
+  const W = 460;
+  const H = 186;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`Százalékos változás képlete: ${diffLabel} osztva ${originalLabel} egyenlő ${resultLabel}`}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={arrId} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={INDIGO} />
+        </marker>
+      </defs>
+
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* 1. lépés: Régi és Új ár */}
+      <rect x={16} y={32} width={118} height={60} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} />
+      <text x={75} y={50} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#4c1d95">
+        Eredeti ár (100%)
+      </text>
+      <text x={75} y={76} textAnchor="middle" fontSize={15} fontWeight={800} fill="#4c1d95">
+        {originalLabel}
+      </text>
+
+      <rect x={16} y={104} width={118} height={60} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={75} y={122} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#312e81">
+        Új ár
+      </text>
+      <text x={75} y={148} textAnchor="middle" fontSize={15} fontWeight={800} fill="#312e81">
+        {newLabel}
+      </text>
+
+      {/* Nyíl a különbséghez */}
+      <line x1={138} y1={98} x2={168} y2={98} stroke={INDIGO} strokeWidth={2.2} markerEnd={`url(#${arrId})`} />
+
+      {/* 2. lépés: Tört felírása */}
+      <rect x={174} y={36} width={166} height={124} rx={10} fill="#f8fafc" stroke={SLATE} strokeWidth={1.5} />
+      <text x={257} y={55} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MUTED}>
+        Különbség / Eredeti
+      </text>
+      {/* Számláló */}
+      <rect x={196} y={62} width={122} height={28} rx={6} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.4} />
+      <text x={257} y={81} textAnchor="middle" fontSize={13} fontWeight={800} fill="#065f46">
+        {diffLabel}
+      </text>
+      {/* Törtvonal */}
+      <line x1={190} y1={98} x2={324} y2={98} stroke={SLATE} strokeWidth={2.2} />
+      {/* Nevező */}
+      <rect x={196} y={105} width={122} height={28} rx={6} fill={LILAC} stroke={PURPLE} strokeWidth={1.4} />
+      <text x={257} y={124} textAnchor="middle" fontSize={13} fontWeight={800} fill="#4c1d95">
+        {originalLabel}
+      </text>
+      <text x={257} y={151} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={SLATE}>
+        {fractionLabel}
+      </text>
+
+      {/* Nyíl az eredményhez */}
+      <line x1={344} y1={98} x2={366} y2={98} stroke={INDIGO} strokeWidth={2.2} markerEnd={`url(#${arrId})`} />
+
+      {/* 3. lépés: Százalék eredmény */}
+      <rect x={372} y={56} width={74} height={84} rx={11} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.8} />
+      <text x={409} y={80} textAnchor="middle" fontSize={10} fontWeight={700} fill="#92400e">
+        Változás
+      </text>
+      <text x={409} y={110} textAnchor="middle" fontSize={18} fontWeight={800} fill="#92400e">
+        {resultLabel}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. ReverseInferenceBar: Következtetési létra (új % → 1% / 10% → 100%)
+// ─────────────────────────────────────────────────────────────
+
+export function ReverseInferenceBar({
+  title = 'Visszaszámolás következtetéssel: 80% → 10% → 100%',
+  startPercent = '80%',
+  startValue = '8 000 Ft',
+  midPercent = '10%',
+  midValue = '1 000 Ft',
+  step1Op = ': 8',
+  step2Op = '· 10',
+  endValue = '10 000 Ft',
+  footer = 'A 8 000 Ft az eredeti ár 80%-a → innen jutunk vissza a 100%-ra!',
+  maxWidth = 460,
+}: {
+  title?: string;
+  startPercent?: string;
+  startValue?: string;
+  midPercent?: string;
+  midValue?: string;
+  step1Op?: string;
+  step2Op?: string;
+  endValue?: string;
+  footer?: string;
+  maxWidth?: number;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const arr1Id = `ri-arr1-${uid}`;
+  const arr2Id = `ri-arr2-${uid}`;
+  const W = 460;
+  const H = 178;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`Következtetés: ${startPercent} = ${startValue}, ${midPercent} = ${midValue}, 100% = ${endValue}`}
+      style={{ maxWidth }}
+    >
+      <defs>
+        <marker id={arr1Id} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={INDIGO} />
+        </marker>
+        <marker id={arr2Id} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={5.5} markerHeight={5.5} orient="auto">
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={EMERALD} />
+        </marker>
+      </defs>
+
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* 1. doboz: Adott (új) százalék */}
+      <rect x={16} y={48} width={114} height={68} rx={10} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={73} y={68} textAnchor="middle" fontSize={12} fontWeight={800} fill="#312e81">
+        {startPercent}
+      </text>
+      <line x1={32} y1={76} x2={114} y2={76} stroke={INDIGO} strokeWidth={1} opacity={0.4} />
+      <text x={73} y={99} textAnchor="middle" fontSize={14.5} fontWeight={800} fill={SLATE}>
+        {startValue}
+      </text>
+
+      {/* 1. művelet nyíl */}
+      <rect x={135} y={40} width={38} height={22} rx={6} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.2} />
+      <text x={154} y={55} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#312e81">
+        {step1Op}
+      </text>
+      <line x1={132} y1={82} x2={172} y2={82} stroke={INDIGO} strokeWidth={2.3} markerEnd={`url(#${arr1Id})`} />
+
+      {/* 2. doboz: Köztes lépés (10% vagy 1%) */}
+      <rect x={178} y={48} width={104} height={68} rx={10} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.7} />
+      <text x={230} y={68} textAnchor="middle" fontSize={12} fontWeight={800} fill="#92400e">
+        {midPercent}
+      </text>
+      <line x1={194} y1={76} x2={266} y2={76} stroke={AMBER} strokeWidth={1} opacity={0.4} />
+      <text x={230} y={99} textAnchor="middle" fontSize={14.5} fontWeight={800} fill={SLATE}>
+        {midValue}
+      </text>
+
+      {/* 2. művelet nyíl */}
+      <rect x={287} y={40} width={38} height={22} rx={6} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.2} />
+      <text x={306} y={55} textAnchor="middle" fontSize={11.5} fontWeight={800} fill="#065f46">
+        {step2Op}
+      </text>
+      <line x1={284} y1={82} x2={324} y2={82} stroke={EMERALD} strokeWidth={2.3} markerEnd={`url(#${arr2Id})`} />
+
+      {/* 3. doboz: Eredeti 100% */}
+      <rect x={330} y={48} width={114} height={68} rx={10} fill={LILAC} stroke={PURPLE} strokeWidth={1.8} />
+      <text x={387} y={68} textAnchor="middle" fontSize={12} fontWeight={800} fill="#4c1d95">
+        100% (eredeti)
+      </text>
+      <line x1={346} y1={76} x2={428} y2={76} stroke={PURPLE} strokeWidth={1} opacity={0.4} />
+      <text x={387} y={99} textAnchor="middle" fontSize={14.5} fontWeight={800} fill="#4c1d95">
+        {endValue}
+      </text>
+
+      {/* Alsó magyarázó sáv */}
+      <rect x={16} y={132} width={428} height={30} rx={7} fill="#f8fafc" stroke={PURPLE} strokeWidth={1.2} />
+      <text x={W / 2} y={151} textAnchor="middle" fontSize={11} fontWeight={700} fill="#4c1d95">
+        {footer}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. VatBreakdownDiagram: Nettó (100%) + 27% ÁFA = Bruttó (127%)
+// ─────────────────────────────────────────────────────────────
+
+export function VatBreakdownDiagram({
+  netLabel = '10 000 Ft',
+  vatLabel = '2 700 Ft',
+  grossLabel = '12 700 Ft',
+  vatRate = 27,
+  title = 'Nettó ár + 27% ÁFA = Bruttó ár (127%)',
+  maxWidth = 460,
+}: {
+  netLabel?: string;
+  vatLabel?: string;
+  grossLabel?: string;
+  vatRate?: number;
+  title?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 192;
+  const x0 = 20;
+  const netW = 290;
+  const vatW = 126;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`ÁFA felbontás: nettó ${netLabel} (100%) plusz ${vatRate}% ÁFA (${vatLabel}) egyenlő bruttó ${grossLabel} (${100 + vatRate}%)`}
+      style={{ maxWidth }}
+    >
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Bruttó összegző kapocs felül */}
+      <text x={x0 + (netW + vatW) / 2} y={40} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={INDIGO}>
+        Bruttó ár = {100 + vatRate}% ({grossLabel})
+      </text>
+      <path d={`M ${x0} 50 L ${x0} 45 L ${x0 + netW + vatW} 45 L ${x0 + netW + vatW} 50`} fill="none" stroke={INDIGO} strokeWidth={1.6} />
+
+      {/* Nettó sáv (100%) */}
+      <rect x={x0} y={54} width={netW} height={42} rx={7} fill={LILAC} stroke={PURPLE} strokeWidth={1.8} />
+      <text x={x0 + netW / 2} y={72} textAnchor="middle" fontSize={11} fontWeight={700} fill="#4c1d95">
+        Nettó ár (100%)
+      </text>
+      <text x={x0 + netW / 2} y={89} textAnchor="middle" fontSize={13.5} fontWeight={800} fill="#4c1d95">
+        {netLabel}
+      </text>
+
+      {/* ÁFA sáv (+27%) */}
+      <rect x={x0 + netW + 4} y={54} width={vatW - 4} height={42} rx={7} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.8} />
+      <text x={x0 + netW + 2 + vatW / 2} y={72} textAnchor="middle" fontSize={11} fontWeight={700} fill="#92400e">
+        +{vatRate}% ÁFA
+      </text>
+      <text x={x0 + netW + 2 + vatW / 2} y={89} textAnchor="middle" fontSize={13} fontWeight={800} fill="#92400e">
+        {vatLabel}
+      </text>
+
+      {/* Alsó összehasonlító két kártya: Helyes vs. Hibás */}
+      <rect x={x0} y={110} width={204} height={66} rx={9} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.5} />
+      <text x={x0 + 102} y={129} textAnchor="middle" fontSize={11} fontWeight={800} fill="#065f46">
+        HELYES visszaszámolás
+      </text>
+      <text x={x0 + 102} y={148} textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+        Nettó = Bruttó : 1,{vatRate}
+      </text>
+      <text x={x0 + 102} y={165} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#065f46">
+        (az ÁFA a bruttó ≈ 21,26%-a)
+      </text>
+
+      <rect x={x0 + 216} y={110} width={204} height={66} rx={9} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.5} />
+      <text x={x0 + 318} y={129} textAnchor="middle" fontSize={11} fontWeight={800} fill="#9f1239">
+        HIBÁS csapda!
+      </text>
+      <text x={x0 + 318} y={148} textAnchor="middle" fontSize={12} fontWeight={800} fill="#9f1239">
+        Bruttó · 0,73 ≠ Nettó
+      </text>
+      <text x={x0 + 318} y={165} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#9f1239">
+        12 700 · 0,73 = 9 271 Ft (rossz!)
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. PercentVsPercentagePointChart: Százalék vs. százalékpont
+// ─────────────────────────────────────────────────────────────
+
+export function PercentVsPercentagePointChart({
+  oldPct = 10,
+  newPct = 12,
+  labelOld = 'Régi kamat',
+  labelNew = 'Új kamat',
+  title = 'Kamatemelés: 10%-ról 12%-ra — százalékpont vs. százalék',
+  maxWidth = 460,
+}: {
+  oldPct?: number;
+  newPct?: number;
+  labelOld?: string;
+  labelNew?: string;
+  title?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 186;
+  const maxVal = Math.max(oldPct, newPct, 1);
+  const barMaxH = 92;
+  const baseY = 142;
+  const oldH = Math.round((oldPct / maxVal) * barMaxH);
+  const newH = Math.round((newPct / maxVal) * barMaxH);
+  const diffPp = Math.round((newPct - oldPct) * 100) / 100;
+  const relPct = Math.round(((newPct - oldPct) / oldPct) * 1000) / 10;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`Százalék vs. százalékpont: ${oldPct}%-ról ${newPct}%-ra = +${diffPp} százalékpont, relatíve +${relPct}%`}
+      style={{ maxWidth }}
+    >
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Alapvonal */}
+      <line x1={26} y1={baseY} x2={220} y2={baseY} stroke={SLATE} strokeWidth={1.5} />
+
+      {/* Régi oszlop */}
+      <rect x={48} y={baseY - oldH} width={54} height={oldH} rx={6} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} />
+      <text x={75} y={baseY - oldH - 7} textAnchor="middle" fontSize={13} fontWeight={800} fill="#4c1d95">
+        {oldPct}%
+      </text>
+      <text x={75} y={baseY + 17} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MUTED}>
+        {labelOld}
+      </text>
+
+      {/* Új oszlop (alsó rész = régi, felső rész = különbség) */}
+      <rect x={136} y={baseY - oldH} width={54} height={oldH} rx={4} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.5} />
+      {newH > oldH && (
+        <rect x={136} y={baseY - newH} width={54} height={newH - oldH} rx={4} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.7} />
+      )}
+      <text x={163} y={baseY - newH - 7} textAnchor="middle" fontSize={13} fontWeight={800} fill="#065f46">
+        {newPct}%
+      </text>
+      <text x={163} y={baseY + 17} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={MUTED}>
+        {labelNew}
+      </text>
+
+      {/* Vízszintes szaggatott vonal a régi szintről */}
+      <line x1={102} y1={baseY - oldH} x2={136} y2={baseY - oldH} stroke={PURPLE} strokeWidth={1.3} strokeDasharray="3 2" />
+
+      {/* Jobb oldali magyarázó dobozok */}
+      <rect x={236} y={36} width={208} height={60} rx={9} fill={SOFT_AMBER} stroke={AMBER} strokeWidth={1.5} />
+      <text x={340} y={54} textAnchor="middle" fontSize={11} fontWeight={800} fill="#92400e">
+        1. Abszolút különbség (százalékpont)
+      </text>
+      <text x={340} y={73} textAnchor="middle" fontSize={13} fontWeight={800} fill={SLATE}>
+        {newPct} − {oldPct} = +{diffPp} százalékpont
+      </text>
+      <text x={340} y={89} textAnchor="middle" fontSize={10} fontWeight={600} fill="#92400e">
+        közvetlen kivonás a két %-ból
+      </text>
+
+      <rect x={236} y={108} width={208} height={62} rx={9} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.5} />
+      <text x={340} y={126} textAnchor="middle" fontSize={11} fontWeight={800} fill="#065f46">
+        2. Relatív változás (százalék)
+      </text>
+      <text x={340} y={145} textAnchor="middle" fontSize={13} fontWeight={800} fill={SLATE}>
+        {diffPp} / {oldPct} · 100% = +{relPct}%
+      </text>
+      <text x={340} y={161} textAnchor="middle" fontSize={10} fontWeight={600} fill="#065f46">
+        az eredeti {oldPct}%-hoz viszonyítva!
+      </text>
+    </svg>
+  );
+}
