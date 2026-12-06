@@ -1,9 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
+import { TapeDiagram, TrialTable } from '../../01-gondolkodasi-modszerek/06-szoveges-strategiak/figures';
 import {
   AgeTimelineShift,
   CoinExchangeDiagram,
   ShoppingBudgetBar,
   ShoppingComparisonCard,
+  TransferBars,
+  UnitRateFlow,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -11,6 +14,7 @@ const NEGYEDIK: ExamType[] = ['8-osztaly'];
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
 const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
+const ALSO: ExamType[] = ['8-osztaly', '6-osztaly'];
 
 export const kovetkeztetesExamples: LessonBlock[] = [
   {
@@ -112,6 +116,20 @@ $$
 1820 - 1600 = 220\\text{ Ft}.
 $$
 *(Ellenőrzés: $680 + 5 \\cdot 320 + 220 = 680 + 1600 + 220 = 2500\\text{ Ft}$, és $220 < 320$. ✓)*`,
+        figure: (
+          <ShoppingBudgetBar
+            totalBudgetLabel="Tolltartó után maradt: 1820 Ft | 1 csoki: 320 Ft"
+            segments={[
+              { label: '320', accent: 'emerald' },
+              { label: '320', accent: 'emerald' },
+              { label: '320', accent: 'emerald' },
+              { label: '320', accent: 'emerald' },
+              { label: '320', accent: 'emerald' },
+            ]}
+            remainderLabel="220 Ft"
+            footer="5 csoki: 1600 Ft; a maradék 220 Ft kevesebb egy csoki áránál"
+          />
+        ),
       },
     ],
     answer: `Legfeljebb $5$ csokiszeletet tud venni, és $220\\text{ Ft}$-ja marad.`,
@@ -146,6 +164,84 @@ Az ásványvíz $120\\text{ Ft}$-tal drágább, vagyis $260 + 120 = \\mathbf{380
       },
     ],
     answer: `a) $945\\text{ Ft}$; b) egy csomag ropi $260\\text{ Ft}$, az ásványvíz $380\\text{ Ft}$.`,
+  },
+  {
+    type: 'example',
+    title: 'Következtetés egy zsemlére',
+    difficulty: 1,
+    basedOn: 'Egységnyi mennyiségre következtetés',
+    levels: NEGYEDIK,
+    problem: `A pékségben **$5$ zsemle** ára **$225\\text{ Ft}$**. Minden zsemle ugyanannyiba kerül.
+a) Mennyibe kerül **$1$ zsemle**?
+b) Mennyibe kerül **$8$ zsemle**?
+c) Hány zsemlét kapsz **$405\\text{ Ft}$-ért**?`,
+    steps: [
+      {
+        text: `**a)** Az $5$ zsemle árát osszuk el $5$-tel:
+$$
+225 : 5 = 45\\text{ Ft}.
+$$`,
+      },
+      {
+        text: `**b)** Az egy zsemle árából $8$ zsemle ára:
+$$
+8 \\cdot 45 = 360\\text{ Ft}.
+$$
+*(Gyors ellenőrzés: $8$ zsemle több, mint $5$, ezért többe is kerül: $360 > 225$. ✓)*`,
+        figure: (
+          <UnitRateFlow
+            known={{ top: '5 zsemle', bottom: '225 Ft' }}
+            unit={{ top: '1 zsemle', bottom: '45 Ft' }}
+            target={{ top: '8 zsemle', bottom: '? Ft' }}
+            divLabel=": 5"
+            mulLabel="· 8"
+          />
+        ),
+      },
+      {
+        text: `**c)** Most a pénzt ismerjük, és a darabszámot keressük. Hányszor van meg a $45$ a $405$-ben?
+$$
+405 : 45 = 9.
+$$
+*(Ellenőrzés: $9 \\cdot 45 = 405$. ✓)*`,
+      },
+    ],
+    answer: `a) $45\\text{ Ft}$; b) $360\\text{ Ft}$; c) $9$ zsemlét.`,
+  },
+  {
+    type: 'example',
+    title: 'A visszajáróból egy darab ára',
+    difficulty: 1,
+    basedOn: 'Vásárlás, visszajáró és több tétel ára',
+    levels: ALSO,
+    problem: `Gergő **$3$ egyforma** kártyacsomagot vett. Egy **$5000\\text{ Ft}$-ossal** fizetett, és **$1730\\text{ Ft}$** visszajárót kapott. Mennyibe került **egy** kártyacsomag?`,
+    steps: [
+      {
+        text: `A fizetett pénz két részből áll: a csomagok árából és a visszajáróból. Rajzoljuk le!`,
+        figure: (
+          <ShoppingBudgetBar
+            totalBudgetLabel="Fizetett: 5000 Ft"
+            segments={[{ label: '? Ft' }, { label: '? Ft' }, { label: '? Ft' }]}
+            remainderLabel="1730 Ft"
+            footer="3 csomag + visszajáró = 5000 Ft"
+          />
+        ),
+      },
+      {
+        text: `A $3$ csomag együtt annyi, amennyi a visszajáró levonása után marad:
+$$
+5000 - 1730 = 3270\\text{ Ft}.
+$$`,
+      },
+      {
+        text: `A $3$ csomag egyforma, tehát egy csomag ára:
+$$
+3270 : 3 = 1090\\text{ Ft}.
+$$
+**Ellenőrzés:** $3 \\cdot 1090 + 1730 = 3270 + 1730 = 5000\\text{ Ft}$. ✓`,
+      },
+    ],
+    answer: `Egy kártyacsomag $1090\\text{ Ft}$-ba került.`,
   },
 
   // ── Közepes feladatok (difficulty: 2) ──────────────────────
@@ -301,6 +397,105 @@ $$
     ],
     answer: `Egy szendvics $600\\text{ Ft}$, egy tea $330\\text{ Ft}$.`,
   },
+  {
+    type: 'example',
+    title: 'Kiegyenlítés átadással',
+    difficulty: 2,
+    basedOn: 'Átadás, kiegyenlítés és átlag',
+    problem: `Lilla **$34$**, Kende **$18$** gesztenyét gyűjtött.
+a) Hány gesztenyét adjon Lilla Kendének, hogy **ugyanannyi** legyen nekik?
+b) Ha ehelyett **Kende** ad Lillának $3$ gesztenyét, mennyivel lesz több gesztenyéje Lillának, mint Kendének?`,
+    figure: <TransferBars names={['Lilla', 'Kende']} values={[34, 18]} moved={8} unitLabel="db" hideAfter />,
+    steps: [
+      {
+        text: `**a)** A különbség most:
+$$
+34 - 18 = 16.
+$$
+Minden átadott gesztenye Lillától elvesz egyet **és** Kendéhez hozzáad egyet, ezért a különbség **felét** kell átadni: $16 : 2 = 8$ gesztenyét.`,
+      },
+      {
+        text: `**Ellenőrzés:** Lilla: $34 - 8 = 26$, Kende: $18 + 8 = 26$. ✓ Az összeg előtte is, utána is $52$.`,
+      },
+      {
+        text: `**b)** Kende ad $3$-at Lillának: Lillának $34 + 3 = 37$, Kendének $18 - 3 = 15$ gesztenyéje lesz. A különbség:
+$$
+37 - 15 = 22.
+$$
+*Másképp:* a $16$-os különbség $2 \\cdot 3 = 6$-tal nőtt: $16 + 6 = 22$. ✓`,
+      },
+    ],
+    answer: `a) $8$ gesztenyét; b) Lillának $22$-vel több gesztenyéje lesz.`,
+  },
+  {
+    type: 'example',
+    title: 'Kétféle jármű: próbálgatás táblázattal',
+    difficulty: 2,
+    basedOn: 'Kétféle dolog együtt: próbálgatás táblázattal',
+    levels: NEGYEDIK,
+    problem: `A kerékpárkölcsönzőben kétkerekű és háromkerekű biciklik vannak, összesen **$12$ jármű**. A járműveknek együtt **$29$ kerekük** van. Hány háromkerekű bicikli van a kölcsönzőben?`,
+    steps: [
+      {
+        text: `Két feltétel van: **$12$ jármű** és **$29$ kerék**. A járművek számát minden sorban megtartjuk, és egyesével cseréljük a kétkerekűt háromkerekűre:`,
+        figure: (
+          <TrialTable
+            headers={['kétkerekű', 'háromkerekű', 'jármű', 'kerék']}
+            rows={[
+              ['12', '0', '12', '24'],
+              ['11', '1', '12', '25'],
+              ['10', '2', '12', '26'],
+              ['…', '…', '12', '…'],
+              ['?', '?', '12', '29'],
+            ]}
+            highlightRow={4}
+          />
+        ),
+      },
+      {
+        text: `Észrevesszük: minden csere után **$1$-gyel több** a kerék, mert a háromkerekűnek $1$-gyel több kereke van. Ha mind kétkerekű, $24$ kerék van; $29$ kell, tehát $29 - 24 = 5$ cserét kell végezni.`,
+      },
+      {
+        text: `Tehát $5$ háromkerekű és $12 - 5 = 7$ kétkerekű bicikli van.
+**Ellenőrzés:** $7 + 5 = 12$ jármű ✓, $7 \\cdot 2 + 5 \\cdot 3 = 14 + 15 = 29$ kerék ✓.`,
+      },
+    ],
+    answer: `$5$ háromkerekű bicikli van (és $7$ kétkerekű).`,
+  },
+  {
+    type: 'example',
+    title: 'Tyúkok és nyulak csere-módszerrel',
+    difficulty: 2,
+    basedOn: 'Pénzváltás és csere (tallér–peták)',
+    levels: FELSO,
+    problem: `Nagymama udvarán tyúkok és nyulak vannak. Összesen **$35$ fejet** és **$94$ lábat** számoltunk meg. Hány nyúl és hány tyúk van az udvaron?`,
+    steps: [
+      {
+        text: `**Tételezzük fel**, hogy mind a $35$ állat tyúk. Ekkor $35 \\cdot 2 = 70$ láb lenne. Ez $94 - 70 = 24$ lábbal kevesebb a valódinál.`,
+        figure: (
+          <CoinExchangeDiagram
+            rateLabel="tyúk: 2 láb | nyúl: 4 láb | 35 fej = 94 láb"
+            leftTitle="Ha mind a 35 tyúk"
+            leftValue="35 · 2 = 70 láb"
+            rightTitle="Valóban"
+            rightValue="94 láb (+24)"
+            stepNote="1 csere (tyúk → nyúl): +2 láb | Hány csere kell?"
+          />
+        ),
+      },
+      {
+        text: `Ha egy tyúkot nyúlra cserélünk, a fejek száma marad $35$, a lábak száma $4 - 2 = 2$-vel nő. A hiányzó $24$ lábhoz
+$$
+24 : 2 = 12
+$$
+cserére van szükség: tehát $12$ nyúl van.`,
+      },
+      {
+        text: `A tyúkok száma: $35 - 12 = 23$.
+**Ellenőrzés:** $12 + 23 = 35$ fej ✓, $12 \\cdot 4 + 23 \\cdot 2 = 48 + 46 = 94$ láb ✓.`,
+      },
+    ],
+    answer: `$12$ nyúl és $23$ tyúk van az udvaron.`,
+  },
 
   // ── Nehéz / felvételi szintű feladatok (difficulty: 3) ─────
   { type: 'section', title: 'Nehéz feladatok' },
@@ -384,6 +579,117 @@ Ekkor ezüstpetákból $18 - 10 = \\mathbf{8\\text{ darab}}$ van.
   },
   {
     type: 'example',
+    title: 'Mikor lesz háromszor annyi idős?',
+    difficulty: 3,
+    basedOn: 'Életkoros feladatok és az állandó korkülönbség',
+    levels: FELSO,
+    problem: `Nagyapa most **$66$**, az unokája, Zente **$14$ éves**.
+a) **Hány év múlva** lesz nagyapa pontosan **háromszor** annyi idős, mint Zente?
+b) **Hány évvel ezelőtt** volt nagyapa **ötször** annyi idős, mint Zente?`,
+    steps: [
+      {
+        text: `A korkülönbség most is, később is, korábban is ugyanannyi:
+$$
+66 - 14 = 52\\text{ év}.
+$$`,
+      },
+      {
+        text: `**a)** Amikor nagyapa háromszor annyi idős, Zente $1$ rész, nagyapa $3$ rész. A különbség $3 - 1 = 2$ rész, és ez $52$ év:
+$$
+1\\text{ rész} = 52 : 2 = 26\\text{ év}.
+$$
+Zente akkor $26$ éves lesz, ez $26 - 14 = 12$ év múlva következik be. (Nagyapa akkor $78$ éves: $78 = 3 \\cdot 26$. ✓)`,
+        figure: (
+          <TapeDiagram
+            unit={70}
+            rows={[
+              { label: 'Zente', segs: [{ w: 1, text: '?' }] },
+              { label: 'nagyapa', segs: [{ w: 1, text: '?' }, { w: 1, tone: 'extra' }, { w: 1, tone: 'extra' }] },
+            ]}
+            labelWidth={72}
+            braces={[{ row: 1, from: 1, to: 3, text: '52 év', side: 'bottom' }]}
+          />
+        ),
+      },
+      {
+        text: `**b)** Ötszörösnél a különbség $5 - 1 = 4$ rész $= 52$ év, így $1$ rész $= 52 : 4 = 13$ év. Zente akkor $13$ éves volt, ez $14 - 13 = 1$ évvel ezelőtt volt. (Nagyapa akkor $65$ éves: $65 = 5 \\cdot 13$. ✓)`,
+      },
+    ],
+    answer: `a) $12$ év múlva; b) $1$ évvel ezelőtt.`,
+  },
+  {
+    type: 'example',
+    title: 'Átlag és kiegyenlítés',
+    difficulty: 3,
+    basedOn: 'Átadás, kiegyenlítés és átlag',
+    levels: HATODIK,
+    problem: `Négy barát matricát gyűjt. Dórának $12$, Emesének $18$, Ferinek $9$ matricája van, Gábor matricáinak számát nem tudjuk. A négy gyerek matricáinak **átlaga $15$**.
+a) Hány matricája van Gábornak?
+b) Gábor ad Ferinek néhány matricát, és ezután kettőjüknek ugyanannyi lesz. Hányat adott?`,
+    steps: [
+      {
+        text: `**a)** Az átlagból visszaszámoljuk az összeget:
+$$
+\\text{összeg} = \\text{átlag} \\cdot \\text{darabszám} = 15 \\cdot 4 = 60.
+$$
+A három ismert gyereknek együtt $12 + 18 + 9 = 39$ matricája van, tehát Gábornak $60 - 39 = 21$.`,
+      },
+      {
+        text: `**b)** Gábor és Feri különbsége $21 - 9 = 12$. Kiegyenlítéshez a különbség **felét** kell átadni: $12 : 2 = 6$ matricát.`,
+        figure: (
+          <TransferBars
+            names={['Gábor', 'Feri']}
+            values={[21, 9]}
+            moved={6}
+            unitLabel="db"
+            footer="A különbség 12 volt: a fele, 6 matrica megy át, mindkettőjüknek 15 lesz."
+          />
+        ),
+      },
+      {
+        text: `**Ellenőrzés:** Gábor $21 - 6 = 15$, Feri $9 + 6 = 15$. ✓ A négy gyerek összege nem változott ($60$), ezért az átlag is $15$ maradt.`,
+      },
+    ],
+    answer: `a) Gábornak $21$ matricája van; b) $6$ matricát adott.`,
+  },
+  {
+    type: 'example',
+    title: 'Két átadás egy feladatban',
+    difficulty: 3,
+    basedOn: 'Átadás, kiegyenlítés és átlag',
+    levels: NYOLCADIK,
+    problem: `Ha Ádám ad Bálintnak $8$ bélyeget, akkor ugyanannyi bélyegük lesz. Ha viszont Bálint ad Ádámnak $8$ bélyeget, akkor Ádámnak **háromszor annyi** bélyege lesz, mint Bálintnak. Hány bélyege van most a két fiúnak?`,
+    steps: [
+      {
+        text: `**Első mondat:** $8$ bélyeg átadása kiegyenlíti a különbséget, tehát a különbség a duplája: Ádámnak $2 \\cdot 8 = 16$-tal több bélyege van.`,
+      },
+      {
+        text: `**Második mondat:** ha Bálint ad $8$-at, a különbség $2 \\cdot 8 = 16$-tal **nő**: $16 + 16 = 32$. Ekkor Ádám $3$ rész, Bálint $1$ rész, a különbség $2$ rész:
+$$
+2\\text{ rész} = 32 \\implies 1\\text{ rész} = 16.
+$$
+Az átadás **után** Bálintnak $16$, Ádámnak $48$ bélyege van.`,
+        figure: (
+          <TapeDiagram
+            unit={60}
+            labelWidth={70}
+            rows={[
+              { label: 'Bálint', segs: [{ w: 1, text: '?' }] },
+              { label: 'Ádám', segs: [{ w: 1, text: '?' }, { w: 1, tone: 'extra' }, { w: 1, tone: 'extra' }] },
+            ]}
+            braces={[{ row: 1, from: 1, to: 3, text: '32', side: 'bottom' }]}
+          />
+        ),
+      },
+      {
+        text: `Lépjünk vissza az átadás **előtti** állapotra: Bálint $16 + 8 = 24$, Ádám $48 - 8 = 40$ bélyeggel rendelkezett.
+**Ellenőrzés:** ha Ádám ad $8$-at: $32$ és $32$ ✓; ha Bálint ad $8$-at: $48$ és $16$, és $48 = 3 \\cdot 16$ ✓.`,
+      },
+    ],
+    answer: `Ádámnak $40$, Bálintnak $24$ bélyege van.`,
+  },
+  {
+    type: 'example',
     title: 'Felszorzásos kiküszöbölés és háromszereplős életkor',
     difficulty: 3,
     basedOn: 'Összehasonlító táblázat és egyik ismeretlen kiejtése',
@@ -393,8 +699,19 @@ b) Egy $4$ fős családban az életkorok összege $3$ évvel ezelőtt **$92$ év
     steps: [
       {
         text: `**a)** Írjuk egymás alá a két vásárlást, és **duplázzuk meg** a második csoportot, hogy a felnőttjegyek száma mindkét sorban $4$ legyen:
-- 1. csoport: $4$ felnőtt $+ 6$ diák $= 13\\,400\\text{ Ft}$
-- 2. csoport duplája: $4$ felnőtt $+ 10$ diák $= 17\\,800\\text{ Ft}$`,
+- első csoport: $4$ felnőtt $+ 6$ diák $= 13\\,400\\text{ Ft}$
+- a második csoport duplája: $4$ felnőtt $+ 10$ diák $= 17\\,800\\text{ Ft}$`,
+        figure: (
+          <ShoppingComparisonCard
+            row1Label="1. csoport:"
+            row1Items={[{ label: '4 felnőtt' }, { label: '6 diák' }]}
+            row1Total="13 400 Ft"
+            row2Label="2. duplán:"
+            row2Items={[{ label: '4 felnőtt' }, { label: '10 diák', highlight: true }]}
+            row2Total="17 800 Ft"
+            diffSummary="Különbség: 4 diákjegy = 17 800 − 13 400 = 4400 Ft"
+          />
+        ),
       },
       {
         text: `A különbség pontosan $10 - 6 = \\mathbf{4}$ diákjegy ára:
@@ -468,6 +785,22 @@ $$
     wrong: `„Három barát életkorának összege most $36$ év. $5$ év múlva $36 + 5 = 41$ év lesz.”`,
     why: `Mind a **három** barát öregszik $5$ évet!`,
     right: `Három főnél az összeg $3 \\cdot 5 = 15$ évvel nő: $36 + 15 = \\mathbf{51}$ év lesz.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Gyűjtögetésnél lefelé kerekít',
+    levels: NEGYEDIK,
+    wrong: `„Flórának még $2850$ Ft kell, hetente $450$ Ft-ot tesz félre. $2850 : 450 = 6$, maradék $150$, tehát $6$ hét múlva megveheti a játékot.”`,
+    why: `$6$ hét alatt csak $6 \\cdot 450 = 2700$ Ft gyűlik össze, ami még $150$ Ft-tal kevesebb a szükségesnél. A maradék itt azt jelenti, hogy **még hiányzik** pénz.`,
+    right: `Kell még egy hét: $7$ hét alatt $7 \\cdot 450 = 3150$ Ft gyűlik össze, ez már elég.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Nem arra válaszol, amit kérdeznek',
+    levels: FELSO,
+    wrong: `„Hány év múlva lesz nagyapa háromszor annyi idős, mint Zente? $1$ rész $= 26$, tehát a válasz: $26$ év múlva.”`,
+    why: `A $26$ Zente **életkora** abban az időpontban, nem az eltelt idő. A kérdés azt kérdezi, **mennyi idő telik el** addig.`,
+    right: `Zente most $14$ éves, tehát $26 - 14 = 12$ év múlva. Mindig olvasd vissza a kérdést, mielőtt leírod a választ!`,
   },
   {
     type: 'tip',

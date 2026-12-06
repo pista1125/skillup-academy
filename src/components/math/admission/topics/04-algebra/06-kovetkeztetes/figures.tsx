@@ -438,3 +438,277 @@ export function ShoppingBudgetBar({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. Időtartam „kerek órára ugrással” (számegyenes ívekkel)
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Időugrás-ábra: a kezdő időponttól ívekkel ugrunk a következő időpontokra.
+ * Az ívek felett az ugrás hossza, a végén az összesített időtartam.
+ */
+export function TimeJumpLine({
+  points,
+  hops,
+  total,
+  maxWidth = 460,
+}: {
+  /** Időpontok sorban, pl. ['8:40', '9:00', '11:00', '11:15']. */
+  points: string[];
+  /** Az ugrások feliratai (points.length − 1 darab), pl. ['20 perc', '2 óra', '15 perc']. */
+  hops: string[];
+  /** Összesítő felirat alul. */
+  total?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const pad = 40;
+  const lineY = 92;
+  const H = total ? 150 : 124;
+  const step = (W - pad * 2) / Math.max(1, points.length - 1);
+  const xs = points.map((_, i) => pad + i * step);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Időtartam számolása ugrásokkal" style={{ maxWidth }}>
+      <line x1={pad - 22} y1={lineY} x2={W - pad + 22} y2={lineY} stroke={SLATE} strokeWidth={2} />
+      <path d={`M ${W - pad + 22} ${lineY} l -8 -5 l 0 10 z`} fill={SLATE} />
+      {hops.map((h, i) => {
+        const x1 = xs[i];
+        const x2 = xs[i + 1];
+        const m = (x1 + x2) / 2;
+        return (
+          <g key={`h${i}`}>
+            <path d={`M ${x1} ${lineY - 6} Q ${m} ${lineY - 62} ${x2 - 4} ${lineY - 8}`} fill="none" stroke={PURPLE} strokeWidth={2} />
+            <path d={`M ${x2 - 2} ${lineY - 6} l -9 -3 l 4 -7 z`} fill={PURPLE} />
+            <rect x={m - 34} y={lineY - 58} width={68} height={20} rx={6} fill={LILAC} />
+            <text x={m} y={lineY - 44} textAnchor="middle" fontSize={12} fontWeight={800} fill="#4c1d95">
+              {h}
+            </text>
+          </g>
+        );
+      })}
+      {points.map((p, i) => (
+        <g key={`p${i}`}>
+          <circle cx={xs[i]} cy={lineY} r={4.5} fill={i === 0 || i === points.length - 1 ? ROSE : INDIGO} />
+          <text x={xs[i]} y={lineY + 22} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+            {p}
+          </text>
+        </g>
+      ))}
+      {total && (
+        <text x={W / 2} y={H - 12} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={ROSE}>
+          {total}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Következtetés egységre: sok → 1 → sok
+// ─────────────────────────────────────────────────────────────
+
+/** Három doboz nyilakkal: ismert mennyiség → 1 egység → keresett mennyiség. */
+export function UnitRateFlow({
+  known,
+  unit,
+  target,
+  divLabel,
+  mulLabel,
+  maxWidth = 460,
+}: {
+  known: { top: string; bottom: string };
+  unit: { top: string; bottom: string };
+  target: { top: string; bottom: string };
+  divLabel: string;
+  mulLabel: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = 118;
+  const bw = 112;
+  const bh = 62;
+  const y = 40;
+  const xs = [14, (W - bw) / 2, W - 14 - bw];
+  const boxes = [
+    { ...known, fill: SOFT_INDIGO, stroke: INDIGO, text: '#312e81' },
+    { ...unit, fill: SOFT_AMBER, stroke: AMBER, text: '#92400e' },
+    { ...target, fill: SOFT_EMERALD, stroke: EMERALD, text: '#065f46' },
+  ];
+  const arrows = [divLabel, mulLabel];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Következtetés egy egységre" style={{ maxWidth }}>
+      {boxes.map((b, i) => (
+        <g key={i}>
+          <rect x={xs[i]} y={y} width={bw} height={bh} rx={9} fill={b.fill} stroke={b.stroke} strokeWidth={1.8} />
+          <text x={xs[i] + bw / 2} y={y + 25} textAnchor="middle" fontSize={13} fontWeight={800} fill={b.text}>
+            {b.top}
+          </text>
+          <text x={xs[i] + bw / 2} y={y + 46} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+            {b.bottom}
+          </text>
+        </g>
+      ))}
+      {arrows.map((a, i) => {
+        const x1 = xs[i] + bw + 4;
+        const x2 = xs[i + 1] - 6;
+        const m = (x1 + x2) / 2;
+        return (
+          <g key={`a${i}`}>
+            <line x1={x1} y1={y + bh / 2} x2={x2} y2={y + bh / 2} stroke={PURPLE} strokeWidth={2} />
+            <path d={`M ${x2 + 4} ${y + bh / 2} l -9 -5 l 0 10 z`} fill={PURPLE} />
+            <text x={m} y={y + bh / 2 - 9} textAnchor="middle" fontSize={13} fontWeight={800} fill={PURPLE}>
+              {a}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Pénzváltási létra (nagyobb címlet → kisebb címlet)
+// ─────────────────────────────────────────────────────────────
+
+/** Címletek egymás után; a nyíl felett, hány darab kisebbet ér 1 nagyobb. */
+export function CurrencyLadder({
+  coins,
+  rates,
+  note,
+  maxWidth = 460,
+}: {
+  coins: string[];
+  /** rates[i]: 1 coins[i] = rates[i] coins[i+1]. */
+  rates: number[];
+  note?: string;
+  maxWidth?: number;
+}) {
+  const W = 460;
+  const H = note ? 132 : 104;
+  const n = coins.length;
+  const r = 30;
+  const cy = 58;
+  const step = (W - 2 * (r + 24)) / Math.max(1, n - 1);
+  const xs = coins.map((_, i) => r + 24 + i * step);
+  const fills = [SOFT_AMBER, '#f1f5f9', '#ffedd5'];
+  const strokes = [AMBER, '#64748b', '#c2410c'];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Pénzváltási arányok" style={{ maxWidth }}>
+      {rates.map((rt, i) => {
+        const x1 = xs[i] + r + 6;
+        const x2 = xs[i + 1] - r - 8;
+        return (
+          <g key={`r${i}`}>
+            <line x1={x1} y1={cy} x2={x2} y2={cy} stroke={PURPLE} strokeWidth={2} />
+            <path d={`M ${x2 + 5} ${cy} l -9 -5 l 0 10 z`} fill={PURPLE} />
+            <text x={(x1 + x2) / 2} y={cy - 12} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={PURPLE}>
+              {`1 = ${rt}`}
+            </text>
+            <text x={(x1 + x2) / 2} y={cy + 20} textAnchor="middle" fontSize={11} fontWeight={700} fill={MUTED}>
+              {`· ${rt}`}
+            </text>
+          </g>
+        );
+      })}
+      {coins.map((c, i) => (
+        <g key={c}>
+          <circle cx={xs[i]} cy={cy} r={r} fill={fills[i % 3]} stroke={strokes[i % 3]} strokeWidth={2} />
+          <circle cx={xs[i]} cy={cy} r={r - 6} fill="none" stroke={strokes[i % 3]} strokeWidth={1} strokeDasharray="3 3" />
+          <text x={xs[i]} y={cy + 4.5} textAnchor="middle" fontSize={12} fontWeight={800} fill={SLATE}>
+            {c}
+          </text>
+        </g>
+      ))}
+      {note && (
+        <text x={W / 2} y={H - 14} textAnchor="middle" fontSize={12} fontWeight={700} fill={ROSE}>
+          {note}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Átadás: előtte–utána oszlopok
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Két szereplő mennyisége átadás előtt és után, oszlopokkal.
+ * `values`: [A előtte, B előtte]; `moved`: A → B átadott mennyiség (negatív: B → A).
+ * Ha `hideAfter`, az utána-oszlopokon „?” áll.
+ */
+export function TransferBars({
+  names,
+  values,
+  moved,
+  unitLabel = '',
+  hideAfter = false,
+  footer,
+  maxWidth = 440,
+}: {
+  names: [string, string];
+  values: [number, number];
+  moved: number;
+  unitLabel?: string;
+  hideAfter?: boolean;
+  footer?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = footer ? 220 : 196;
+  const base = 160;
+  const after: [number, number] = [values[0] - moved, values[1] + moved];
+  const maxV = Math.max(...values, ...after, 1);
+  const sc = 110 / maxV;
+  const bw = 46;
+  const groups = [
+    { title: 'Előtte', vals: values, x0: 40 },
+    { title: 'Utána', vals: after, x0: 250 },
+  ];
+  const colors = [
+    { fill: LILAC, stroke: PURPLE, text: '#4c1d95' },
+    { fill: SOFT_INDIGO, stroke: INDIGO, text: '#312e81' },
+  ];
+  const u = unitLabel ? ` ${unitLabel}` : '';
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Átadás előtte és utána" style={{ maxWidth }}>
+      {groups.map((g, gi) => (
+        <g key={g.title}>
+          <text x={g.x0 + bw + 6} y={16} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={SLATE}>
+            {g.title}
+          </text>
+          {g.vals.map((v, i) => {
+            const h = Math.max(6, v * sc);
+            const x = g.x0 + i * (bw + 12);
+            const label = gi === 1 && hideAfter ? '?' : `${v}${u}`;
+            return (
+              <g key={i}>
+                <rect x={x} y={base - h} width={bw} height={h} rx={5} fill={colors[i].fill} stroke={colors[i].stroke} strokeWidth={1.8} />
+                <text x={x + bw / 2} y={base - h - 6} textAnchor="middle" fontSize={12} fontWeight={800} fill={colors[i].text}>
+                  {label}
+                </text>
+                <text x={x + bw / 2} y={base + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+                  {names[i]}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      <line x1={152} y1={92} x2={232} y2={92} stroke={ROSE} strokeWidth={2} />
+      <path d="M 238 92 l -9 -5 l 0 10 z" fill={ROSE} />
+      <text x={192} y={84} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ROSE}>
+        {moved >= 0 ? `${names[0]} → ${names[1]}` : `${names[1]} → ${names[0]}`}
+      </text>
+      <text x={192} y={110} textAnchor="middle" fontSize={12} fontWeight={800} fill={ROSE}>
+        {hideAfter ? '?' : `${Math.abs(moved)}${u}`}
+      </text>
+      <line x1={20} y1={base} x2={W - 20} y2={base} stroke={MUTED} strokeWidth={1.4} />
+      {footer && (
+        <text x={W / 2} y={H - 12} textAnchor="middle" fontSize={12} fontWeight={700} fill={PURPLE}>
+          {footer}
+        </text>
+      )}
+    </svg>
+  );
+}
