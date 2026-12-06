@@ -1,10 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
+  CommonRemainderDiagram,
   DivisionWithRemainderBar,
   DivisorPairsArc,
   MultipleJumpLine,
   RectangleFactorModels,
   RemainderCycleWheel,
+  SquareDivisorTable,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -23,9 +25,10 @@ const SUMMARY_NEGYEDIK = [
 
 const SUMMARY_FELSO = [
   `**Osztó és többszörös:** $a$ osztója $b$-nek ($a \\mid b$), ha $b = k \\cdot a$ valamilyen $k$ egész számmal; ekkor $b$ többszöröse $a$-nak. A **0** minden nemnulla számnak többszöröse, de **0-val nem osztunk** (a 0 nem osztója semminek).`,
-  `**Osztópárok és négyzetszámok:** minden osztó párba állítható ($d$ párja $n : d$). Ezért az osztók száma csak akkor **páratlan**, ha $n$ **négyzetszám** ($k \\cdot k$).`,
+  `**Osztópárok és négyzetszámok:** minden osztó párba állítható ($d$ párja $n : d$). Ezért az osztók száma csak akkor **páratlan**, ha $n$ **négyzetszám** ($k \\cdot k$). Pontosan 3 osztója csak a prímszámok négyzeteinek van.`,
   `**Közös osztók és közös többszörösök:** írd fel mindkét szám osztóit (vagy első többszöröseit), és keresd meg a közös elemeket.`,
   `**Maradékos osztás:** $a = q \\cdot b + r$, ahol $0 \\le r < b$. Ha visszafelé keresed az osztandót, mindig ellenőrizd, hogy $r < b$ teljesül-e!`,
+  `**Közös maradék vs. közös hiány:** azonos maradéknál $N = k \\cdot L + r$ (hozzáadjuk a maradékot a közös többszöröshöz), azonos hiánynál $N = k \\cdot L - h$ (kivonjuk a hiányt).`,
 ];
 
 /**
@@ -129,18 +132,61 @@ A **6** önmagával áll párban, ezért csak **egyszer** írjuk le a felsorolá
     caption: 'A 36 négyzetszám ($6 \\cdot 6$), ezért a középső 6-osnak nincs külön párja — az osztók száma páratlan (9 db).',
   },
   {
-    type: 'rule',
-    title: 'Osztók száma és paritása (aranyigazság a felvételire)',
-    levels: NYOLCADIK,
-    body: `Mivel a pozitív osztók a $d \\leftrightarrow \\frac{n}{d}$ párokba rendezhetők, egy pár két tagja csak akkor egyenlő, ha $d = \\frac{n}{d}$, vagyis $n = d^2$. Ebből azonnal következik:
-- Egy pozitív egész számnak **pontosan akkor páratlan** számú pozitív osztója van, ha a szám **négyzetszám**!
-- Speciális kis esetszámok:
-  - **1 osztója** csak az **1**-nek van.
-  - **2 osztója** pontosan a **prímszámoknak** van ($1$ és önmaga).
-  - **3 osztója** pontosan a **prímszámok négyzeteinek** van (pl. $4 = 2^2 \\to 1, 2, 4$; $9 = 3^2 \\to 1, 3, 9$; $25 = 5^2 \\to 1, 5, 25$).`,
+    type: 'tip',
+    title: 'Meddig kell keresni az osztópárokat?',
+    body: `Ha egymás után próbálod az 1, 2, 3, … számokat, mindig **ott állj meg**, ahol a két szám találkozik vagy átlépik egymást (a négyzetszám gyökénél, $\\sqrt{n}$-nél). Például a **48** esetén elég **6-ig** próbálkozni ($6 \\cdot 8 = 48$), mert a $7$ nem osztja, a $8$ pedig már szerepelt!`,
   },
 
-  // ── 3. Többszörösök és megszámlálás adott tartományban ───
+  // ── 3. Páratlan számú osztó = négyzetszám (és osztók száma kis számoknál) ──
+  {
+    type: 'section',
+    title: 'Páratlan számú osztó = négyzetszám (és osztók száma kis számoknál)',
+    levels: FELSO,
+  },
+  {
+    type: 'text',
+    levels: FELSO,
+    body: `Minden pozitív osztót párba tudunk állítani a társa mellett: ha $d$ osztja $n$-et, akkor $n : d$ is osztja $n$-et. Például a 12 osztópárjai: $(1; 12)$, $(2; 6)$, $(3; 4)$ — minden pár **2 különböző** számot ad, ezért az osztók száma **páros**.
+
+Mikor lesz mégis **páratlan** az osztók száma? Csak akkor, ha a középső pár két tagja **egyenlő**: $d = n : d$, vagyis $n = d \\cdot d = d^2$ — tehát $n$ **négyzetszám**!`,
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <SquareDivisorTable />,
+    caption: 'Csak a négyzetszámoknak (1, 4, 9, 16, 25, …) van páratlan darabszámú pozitív osztójuk.',
+  },
+  {
+    type: 'rule',
+    title: 'Hány osztója lehet egy kis számnak? (1, 2, 3 vagy 4 osztó)',
+    levels: FELSO,
+    body: `A felvételin gyakran kérdezik, mely számoknak van pontosan 1, 2, 3 vagy 4 osztójuk:
+
+| Osztók száma | Milyen számok ezek? | Példák |
+| --- | --- | --- |
+| **1 osztó** | Csak az **1** | 1 |
+| **2 osztó** | **Prímszámok** ($1$ és önmaga) | 2, 3, 5, 7, 11, 13, 17, 19 |
+| **3 osztó** | **Prímszámok négyzetei** ($p^2$: $1, p, p^2$) | $4 = 2^2$, $9 = 3^2$, $25 = 5^2$, $49 = 7^2$ |
+| **4 osztó** | Két különböző prím szorzata ($p \\cdot q$) vagy prím köbe ($p^3$) | $6 = 2\\cdot 3$, $10 = 2\\cdot 5$, $8 = 2^3$, $27 = 3^3$ |
+
+*Figyelem:* a **4** többszörösei közül az összetett alapú négyzetszámoknak már több osztójuk van: $16 = 4^2$-nek **5** osztója van ($1, 2, 4, 8, 16$), $36 = 6^2$-nak **9** osztója van!`,
+  },
+  {
+    type: 'mistake',
+    title: 'Összetett szám négyzetének is 3 osztót tulajdonít',
+    levels: FELSO,
+    wrong: `„A $16 = 4^2$ négyzetszám, tehát pontosan 3 osztója van: 1, 4 és 16.”`,
+    why: `A 4 maga is osztható 2-vel, így a 2 és a 8 is osztója a 16-nak! Pontosan **3** osztója csak akkor van a négyzetszámnak, ha az alapja **prímszám** ($p^2$).`,
+    right: `A **16** osztói: **1, 2, 4, 8, 16** (**5** db — páratlan, de nem 3!). Pontosan 3 osztója csak $4, 9, 25, 49, 121, \\dots$-nak van.`,
+  },
+  {
+    type: 'tip',
+    title: 'Négyzetszámok és 3 osztós számok gyors megszámolása egy határig',
+    levels: FELSO,
+    body: `Ha azt kérdezik, hány **páratlan osztójú** szám van $1$-től $100$-ig, ne keresd meg mind a 100 szám osztóit! Egyszerűen sorold fel a négyzetszámokat $100$-ig: $1^2, 2^2, 3^2, \\dots, 10^2$ — vagyis pontosan **10 darab** van. Ha **pontosan 3 osztójú** számokat kérdeznek $100$-ig, csak a prímszámok négyzeteit nézd: $2^2 = 4$, $3^2 = 9$, $5^2 = 25$, $7^2 = 49$ (**4 darab**; a $11^2 = 121$ már túl nagy).`,
+  },
+
+  // ── 4. Többszörösök és megszámlálás adott tartományban ───
   { type: 'section', title: 'Többszörösök és megszámlálás adott tartományban' },
   {
     type: 'text',
@@ -168,7 +214,7 @@ Ha azt kérdezik, melyek a 7-nek a **20 és 50 közé** eső többszörösei, ak
     right: `Mindig add hozzá az 1-et, ha mindkét végpont benne van: $83 - 17 + 1 = 67$ darab.`,
   },
 
-  // ── 4. Közös osztók és közös többszörösök ────────────────
+  // ── 5. Közös osztók és közös többszörösök ────────────────
   { type: 'section', title: 'Közös osztók és közös többszörösök', levels: FELSO },
   {
     type: 'definition',
@@ -194,7 +240,7 @@ Ha azt kérdezik, melyek a 7-nek a **20 és 50 közé** eső többszörösei, ak
 - Ha az egyetlen közös pozitív osztó az **1** (például 8 és 9, vagy bármely két szomszédos egész szám), akkor a két szám **relatív prím**, és a legkisebb közös többszörösük egyszerűen a szorzatuk ($8 \\cdot 9 = 72$).`,
   },
 
-  // ── 5. Maradékos osztás és ellenőrzése ─────────────────────
+  // ── 6. Maradékos osztás és ellenőrzése ─────────────────────
   { type: 'section', title: 'Maradékos osztás és ellenőrzése' },
   {
     type: 'definition',
@@ -229,18 +275,24 @@ Vagyis a **maradék mindig nemnegatív, és szigorúan kisebb az osztónál**! H
     type: 'mistake',
     title: 'Az osztónál nagyobb vagy egyenlő maradék',
     wrong: `„$29 : 4 = 6$, maradék 5, mert $6 \\cdot 4 + 5 = 29$.”`,
-    why: `Bár a szorzás + összeadás igaz, a 5-ös maradék még tartalmaz egy egész 4-est! A maradék soha nem lehet akkora vagy nagyobb, mint az osztó.`,
+    why: `Bár a szorzás + összeadás igaz, az 5-ös maradék még tartalmaz egy egész 4-est! A maradék soha nem lehet akkora vagy nagyobb, mint az osztó.`,
     right: `$29 : 4 = 7$, maradék **1** ($7 \\cdot 4 + 1 = 29$, és $1 < 4$).`,
   },
+  {
+    type: 'tip',
+    title: 'Figyelj a kérdésre szöveges maradékos feladatnál!',
+    body: `Ha $38$ gyereket $6$-osával ültetünk kocsikba ($38 : 6 = 6$, mar. $2$):
+- ha a kérdés az, **hány teljes kocsi telik meg**, a válasz a hányados (**6**);
+- ha a kérdés az, **legalább hány kocsi kell**, hogy mindenki beférjen, a maradék $2$ gyereknek is kell még egy kocsi (**7**);
+- ha azt kérdezik, **hányan ülnek az utolsó kocsiban**, a válasz a maradék (**2**).`,
+  },
 
-  // ── 6. Periodikus ismétlődés és közös maradékos feltételek ──
+  // ── 7. Periodikus ismétlődés és közös maradékos feltételek ──
   { type: 'section', title: 'Periodikus ismétlődés és közös maradékos feltételek', levels: NYOLCADIK },
   {
     type: 'text',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin két klasszikus feladattípus is a maradékokon múlik:
-1. **Periodikus (ciklikus) ismétlődés:** hét napjai (7-es ciklus), óra (12-es vagy 24-es ciklus), gyöngysor vagy ismétlődő számsorozat $n$-edik eleme ($k$-as ciklus). A trükk: oszd el a lépések számát (vagy a sorszámot) a ciklus hosszával, és csak a **maradékot** lépd tovább!
-2. **Közös maradékos feltételek:** keressük azt a számot, amely adott két (vagy három) osztóval osztva adott maradékokat ad.`,
+    body: `A **periodikus (ciklikus) ismétlődés** feladatai — a hét napjai ($7$-es ciklus), az óra ($12$-es vagy $24$-es ciklus), az ismétlődő gyöngysorok, betű- vagy számsorozatok $n$-edik eleme ($k$-as ciklus) — mind a maradékos osztáson alapulnak. A trükk: oszd el a lépések számát (vagy a sorszámot) a ciklus hosszával, és csak a **maradékot** lépd tovább!`,
   },
   {
     type: 'figure',
@@ -258,13 +310,59 @@ Vagyis a **maradék mindig nemnegatív, és szigorúan kisebb az osztónál**! H
   },
   {
     type: 'rule',
-    title: 'Két gyors módszer közös maradékos feladatokra',
+    title: 'Sorszám keresése ismétlődő mintában',
     levels: NYOLCADIK,
-    body: `1. **Ha ugyanaz a maradék (vagy ugyanannyi hiányzik):**
-   - *Példa:* „4-gyel és 6-tal osztva is **3** a maradék.” Ekkor $n - 3$ osztható $4$-gyel és $6$-tal is, tehát a $12$ többszöröse: $n = 12k + 3$ (15, 27, 39, …).
-   - *Példa:* „4-gyel osztva 3, 5-tel osztva 4 a maradék.” Mindkettőből **1 hiányzik** a következő többszöröshöz! Tehát $n + 1$ osztható $4$-gyel és $5$-tel is ($20$ többszöröse): $n = 20k - 1$ (19, 39, 59, …).
-2. **Ha különbözőek a maradékok:**
-   - *Példa:* „4-gyel osztva **1**, 5-tel osztva **2** a maradék.” Írd fel a **nagyobb osztó** ($5$) szerinti jelölteket növekvő sorrendben ($5k + 2$: 2, 7, 12, 17, 22, …), és nézd meg az elsőt, amelyik 4-gyel osztva 1-et ad: a **17**! A többi megoldást a két osztó közös többszörösével ($20$) toljuk el: $17, 37, 57, \\dots$`,
+    body: `- **Eltolásos feladat (pl. ma kedd van, mi lesz $N$ nap múlva?):** $N$-et elosztjuk $7$-tel. Ha a maradék $0$, ugyanaz a nap lesz; ha $r$, akkor $r$ napot lépünk előre.
+- **Sorszámos sorozat (pl. A, B, C, D, A, B, C, D, …):** osszuk el a keresett sorszámot a ciklus hosszával ($k = 4$):
+  - maradék $1 \\to$ az 1. elem (A),
+  - maradék $2 \\to$ a 2. elem (B),
+  - maradék $3 \\to$ a 3. elem (C),
+  - **maradék $0 \\to$ a ciklus utolsó ($k$-adik) eleme (D)**!`,
+  },
+
+  // ── 8. Közös maradékos felvételi feladatok lépésről lépésre ─
+  { type: 'section', title: 'Közös maradékos felvételi feladatok lépésről lépésre', levels: FELSO },
+  {
+    type: 'text',
+    levels: FELSO,
+    body: `A felvételi egyik legkedveltebb típusa, amikor egy olyan $N$ számot kell megkeresni, amely több osztóval osztva is adott maradékot ad (gyakran csomagolásos, dobozolásos szöveges feladat formájában). Három jellegzetes esetet érdemes elkülöníteni:`,
+  },
+  {
+    type: 'rule',
+    title: 'Három biztos recept közös maradékos feladatokra',
+    levels: FELSO,
+    body: `1. **Azonos maradék ($r$):** ha $d_1$-gyel és $d_2$-vel osztva is $r$ a maradék, akkor $N - r$ osztható mindkettővel, vagyis **közös többszörösük** ($L$ többszöröse):
+   $$
+   N = k \\cdot L + r
+   $$
+   *Példa:* 6-tal és 8-cal osztva is **3** a maradék ($L = 24$) $\\implies N \\in \\{27, 51, 75, \\dots\\}$ (ha $N > 3$, és a legkisebb pozitív megoldás kell, akkor a $k=0$ melletti $N = 3$ is megfelelhet, ha a feladat nem tiltja!).
+2. **Azonos „hiány” ($h$):** ha minden osztónál ugyanannyi **hiányzik** a következő többszöröshöz ($d_1 - r_1 = d_2 - r_2 = h$), akkor $N + h$ osztható mindkettővel:
+   $$
+   N = k \\cdot L - h
+   $$
+   *Példa:* 6-tal osztva 4, 8-cal osztva 6 a maradék. Mindkettőből **$h = 2$ hiányzik**! Tehát $N + 2$ a $24$ többszöröse $\\implies N \\in \\{22, 46, 70, \\dots\\}$.
+3. **Különböző maradékok és különböző hiányok:** írd fel a **nagyobb osztó** szerinti jelölteket ($d_{\\max} \\cdot m + r_{\\max}$), és keresd meg az elsőt, amelyik a kisebb osztóval is jó maradékot ad!
+   *Példa:* 4-gyel osztva **1**, 5-tel osztva **2** a maradék. Az 5-ös jelöltek: $2, 7, 12, \\mathbf{17}, 22, \\dots$ — ezek közül a **17** ad 4-gyel osztva 1-et! A többi megoldás $17 + k \\cdot 20$ (vagyis $17, 37, 57, \\dots$).`,
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <CommonRemainderDiagram lcm={24} sameRemainder={3} sameDeficit={2} />,
+    caption: 'Azonos maradéknál a közös többszörös fölé lépünk ($+3$), azonos hiánynál a közös többszörös alá ($-2$).',
+  },
+  {
+    type: 'mistake',
+    title: 'Azonos hiánynál hozzáadja a hiányt az LKKT-hoz kivonás helyett',
+    levels: FELSO,
+    wrong: `„Ha 6-tal osztva 4, 8-cal osztva 6 a maradék, akkor 2 hiányzik, tehát a szám $24 + 2 = 26$.”`,
+    why: `A $26$ osztva $6$-tal $2$-t ad maradékul (nem $4$-et!), $8$-cal osztva pedig szintén $2$-t. Ha $2$ **hiányzik** ahhoz, hogy meglegyen a $24$, akkor a keresett szám **kisebb** $24$-nél!`,
+    right: `Azonos hiánynál **kivonjuk** a hiányt a közös többszörösből: $24 - 2 = \\mathbf{22}$ ($22 : 6 = 3$ mar. $4$, $22 : 8 = 2$ mar. $6$ ✓).`,
+  },
+  {
+    type: 'tip',
+    title: 'Mindig írj gyors próbát a szöveges maradékos feladat végén!',
+    levels: FELSO,
+    body: `Miután megkaptad a jelölt számot, végezd el vele fejben az összes osztást, és ellenőrizd a szöveg összes feltételét is (pl. „10-nél több”, „kétjegyű”, „legfeljebb 100”, „maradék nélkül osztható még 7-tel”). Egy 5 másodperces próba kiszűri az előjel- és határhibákat!`,
   },
 
   // ── Összefoglaló kártyák ────────────────────────────────────
@@ -275,9 +373,8 @@ Vagyis a **maradék mindig nemnegatív, és szigorúan kisebb az osztónál**! H
     levels: NYOLCADIK,
     items: [
       ...SUMMARY_FELSO,
-      `**Osztók paritása:** egy pozitív egész számnak akkor és csak akkor páratlan sok osztója van, ha **négyzetszám** ($k^2$).`,
       `**Intervallum megszámolása:** $A$-tól $B$-ig a többszörösök száma a $B$-ig lévők és az $(A-1)$-ig lévők különbsége (vagy $\\text{utolsó sorszám} - \\text{első sorszám} + 1$).`,
-      `**Ciklikus maradékok:** $k$ hosszú ciklusnál a maradék dönt ($17 = 2 \\cdot 7 + 3 \\implies$ +3 lépés).`,
+      `**Ciklikus maradékok:** $k$ hosszú ciklusnál a maradék dönt ($17 = 2 \\cdot 7 + 3 \\implies$ $+3$ lépés; $0$ maradék $\\to$ a ciklus utolsó eleme).`,
     ],
   },
 
@@ -319,11 +416,25 @@ Vagyis a **maradék mindig nemnegatív, és szigorúan kisebb az osztónál**! H
         feedback: `Csak a négyzetszámoknak van páratlan sok osztójuk! A $25 = 5^2$ osztói: 1, 5, 25 (3 darab).`,
       },
       {
+        question: `Melyik számnak van **pontosan 3** pozitív osztója?`,
+        levels: FELSO,
+        options: ['16', '49', '12'],
+        correct: 1,
+        feedback: `Pontosan 3 osztója csak a prímszámok négyzeteinek van: $49 = 7^2$ osztói **1, 7, 49** (3 db). A 16-nak 5, a 12-nek 6 osztója van.`,
+      },
+      {
         question: `Melyik a **16** és a **24** **legnagyobb közös osztója**?`,
         levels: FELSO,
         options: ['4', '8', '48'],
         correct: 1,
         feedback: `A 16 osztói: 1, 2, 4, 8, 16; a 24 osztói: 1, 2, 3, 4, 6, 8, 12, 24. A közös osztók: 1, 2, 4, 8, a legnagyobb a **8**.`,
+      },
+      {
+        question: `Melyik a **legkisebb pozitív** szám, amelyet **4-gyel** osztva **3**, **5-tel** osztva **4** a maradék?`,
+        levels: FELSO,
+        options: ['19', '21', '23'],
+        correct: 0,
+        feedback: `Mindkét osztónál **1 hiányzik** a következő többszöröshöz ($4 - 3 = 1$, $5 - 4 = 1$). A 4 és 5 legkisebb közös többszöröse $20$, ezért $20 - 1 = \\mathbf{19}$.`,
       },
       {
         question: `Hány darab **5-tel osztható** pozitív egész szám van **100-tól 200-ig** (mindkettőt beleértve)?`,

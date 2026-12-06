@@ -1,11 +1,22 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { DecimalShift, DigitCards, DigitSlots, DigitValueBreakdown, NeighborLine, PlaceValueTable } from './figures';
+import {
+  DecimalShift,
+  DigitCards,
+  DigitSlots,
+  DigitValueBreakdown,
+  NeighborLine,
+  NumberLinePlot,
+  PlaceValueGrouping,
+  PlaceValueTable,
+  RomanNumeralsChart,
+} from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
 const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
+const ALSO_KOZEP: ExamType[] = ['8-osztaly', '6-osztaly'];
 
 export const helyiertekExamples: LessonBlock[] = [
   {
@@ -21,7 +32,7 @@ export const helyiertekExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályosok felvételijén a **számjegyes feltételek** a legtipikusabb feladattípusok közé tartoznak: számképzés kártyákból (0-val, páros/páratlan kikötéssel), nagy számok helyiértéke és felbontása, számszomszédok, valamint a **tizedes törtek helyi értékei** és összehasonlítása.`,
+    body: `A 6. osztályosok felvételijén a **számjegyes feltételek** a legtipikusabb feladattípusok közé tartoznak: számképzés kártyákból (0-val, páros/páratlan kikötéssel), nagy számok helyiértéke és hármas tagolása, **római számok és számegyenes**, számszomszédok, valamint a **tizedes törtek helyi értékei** és összehasonlítása.`,
     typicalTasks: [
       'Írd fel számjegyekkel: hatmillió-negyvenezer-nyolcszázöt!',
       'A 0, 3, 6, 9 kártyákból rakd ki a legkisebb és a legnagyobb páros négyjegyű számot!',
@@ -31,11 +42,11 @@ export const helyiertekExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NEGYEDIK,
-    body: `A 4. osztályosok felvételijén az 1–2. feladatban rendszeresen kérdezik a **számok írását, olvasását**, a **helyi értékekből összerakott számokat** (pl. „14 százas + 32 tízes”), a **számszomszédokat** és a **számkártyás számképzést** (legnagyobb, legkisebb, páros, páratlan).`,
+    body: `A 4. osztályosok felvételijén az 1–2. feladatban rendszeresen kérdezik a **számok írását, olvasását**, a **helyi értékekből összerakott számokat** (pl. „14 százas + 32 tízes”), a **római számokat és a számegyenest**, a **számszomszédokat** és a **számkártyás számképzést** (legnagyobb, legkisebb, páros, páratlan).`,
     typicalTasks: [
       'Melyik szám az: 3 ezres + 15 százas + 4 tízes + 12 egyes?',
       'Add meg a 4800 egyes, tízes és százas számszomszédait!',
-      'Rakd ki a 4, 0, 7, 1 kártyákból a legkisebb és a legnagyobb páratlan négyjegyű számot!',
+      'Írd át római számmal az 1984-et, és olvasd le a számegyenesről a megjelölt pontokat!',
     ],
   },
 
@@ -113,7 +124,7 @@ Tehát a szám **19 800-zal csökken**.`,
     type: 'example',
     title: 'Nagy számok olvasása és összehasonlítása',
     difficulty: 1,
-    basedOn: 'A tízes számrendszer és a helyiérték-táblázat',
+    basedOn: 'Nagy számok írása, olvasása és hármas tagolása',
     levels: FELSO,
     problem: `a) Írd le számjegyekkel: **tizenkétmillió-ötvenezer-kilenc**!
 b) Tedd növekvő sorrendbe: **3 045 000**, **3 405 000**, **30 450 000**, **3 054 000**!`,
@@ -125,6 +136,16 @@ b) Tedd növekvő sorrendbe: **3 045 000**, **3 405 000**, **30 450 000**, **3 0
 - egyesek csoportja: **009** (a kilenc elé két 0 kell!)
 
 Így a szám: **12 050 009**.`,
+        figure: (
+          <PlaceValueGrouping
+            groups={[
+              { name: 'milliók', digits: ' 12', sublabels: ['szM', 'tM', 'M'], accent: 'purple' },
+              { name: 'ezresek', digits: '050', sublabels: ['szE', 'tE', 'E'], accent: 'indigo' },
+              { name: 'egyesek', digits: '009', sublabels: ['sz', 't', 'e'], accent: 'emerald' },
+            ]}
+            footer="12 050 009 = tizenkétmillió-ötvenezer-kilenc"
+          />
+        ),
       },
       {
         text: `**b)** Először a számjegyek számát nézzük: a **30 450 000** nyolcjegyű, a többi hétjegyű, tehát az a legnagyobb. A hétjegyűek mind 3-mal kezdődnek, a következő eltérő jegyeket hasonlítjuk:
@@ -158,6 +179,33 @@ d) ezres számszomszédait!`,
     ],
     answer: `a) 5599 és 5601; b) 5590 és 5610; c) 5500 és 5700; d) 5000 és 6000.`,
   },
+  {
+    type: 'example',
+    title: 'Római számok oda-vissza és összehasonlítás',
+    difficulty: 1,
+    basedOn: 'Római számok és számegyenes',
+    levels: ALSO_KOZEP,
+    problem: `a) Írd át arab számjegyekkel: **CDXLIX** és **MMDCCXIV**!
+b) Írd fel római számokkal az **1996**-ot és a **744**-et!
+c) Melyik nagyobb: **CMXCIX** vagy **MXI**?`,
+    figure: <RomanNumeralsChart />,
+    steps: [
+      {
+        text: `**a)** Bontsuk fel összeadandó és kivonásos részekre:
+- $\\text{CDXLIX} = \\text{CD}(400) + \\text{XL}(40) + \\text{IX}(9) = \\mathbf{449}$.
+- $\\text{MMDCCXIV} = \\text{MM}(2000) + \\text{DCC}(700) + \\text{X}(10) + \\text{IV}(4) = \\mathbf{2714}$.`,
+      },
+      {
+        text: `**b)** Bontsuk fel helyi értékenként:
+- $1996 = 1000 + 900 + 90 + 6 = \\text{M} + \\text{CM} + \\text{XC} + \\text{VI} = \\mathbf{MCMXCVI}$.
+- $744 = 700 + 40 + 4 = \\text{DCC} + \\text{XL} + \\text{IV} = \\mathbf{DCCXLIV}$.`,
+      },
+      {
+        text: `**c)** $\\text{CMXCIX} = 900 + 90 + 9 = 999$, míg $\\text{MXI} = 1000 + 10 + 1 = 1011$. Tehát az **MXI** a nagyobb.`,
+      },
+    ],
+    answer: `a) 449 és 2714; b) MCMXCVI és DCCXLIV; c) MXI (1011 > 999).`,
+  },
 
   { type: 'section', title: 'Közepes feladatok' },
   {
@@ -178,6 +226,41 @@ d) Melyik a **legkisebb páratlan** kirakható szám?`,
       { text: `**d)** Páratlan szám végén 3 vagy 7 állhat. Hogy a szám a lehető legkisebb legyen, a **nagyobbik páratlan jegyet (7)** tesszük a végére, így elöl maradhat a kisebb 3-as: **3047** (ellenőrzés: 3-mal a végén 4073 lenne, az nagyobb).` },
     ],
     answer: `a) 7430; b) 3047; c) 7430; d) 3047.`,
+  },
+  {
+    type: 'example',
+    title: 'Számegyenes leolvasása és számok elhelyezése',
+    difficulty: 2,
+    basedOn: 'Római számok és számegyenes',
+    levels: ALSO_KOZEP,
+    problem: `Az alábbi számegyenesen a **400** és a **600** közötti szakaszt egyenlő részekre osztottuk.
+a) Mennyi egy osztásköz értéke?
+b) Milyen számot jelöl a **P** és a **Q** pont?
+c) Melyik szám van pontosan félúton **P** és **Q** között?`,
+    figure: (
+      <NumberLinePlot
+        from={400}
+        to={600}
+        step={25}
+        majorStep={100}
+        labels={[
+          { value: 400, label: '400' },
+          { value: 500, label: '500' },
+          { value: 600, label: '600' },
+        ]}
+        marks={[
+          { value: 425, label: 'P' },
+          { value: 575, label: 'Q', highlight: true },
+        ]}
+        subtitle="Olvasd le P és Q helyét az osztásköz alapján!"
+      />
+    ),
+    steps: [
+      { text: `**a)** A 400 és az 500 közötti 100 egységnyi távolság **4** egyenlő részre van osztva, tehát egy osztásköz $100 : 4 = \\mathbf{25}$.` },
+      { text: `**b)** A **P** a 400-tól 1 osztásközzel jobbra van: $400 + 25 = \\mathbf{425}$. A **Q** az 500-tól 3 osztásközzel jobbra (vagy a 600-tól 1-gyel balra) van: $500 + 3 \\cdot 25 = \\mathbf{575}$.` },
+      { text: `**c)** A 425 és az 575 közötti távolság $575 - 425 = 150$, ennek fele $75$. Félúton a $425 + 75 = \\mathbf{500}$ áll (ez látszik a beosztások szimmetriájából is: mindkettő 3-3 közre van az 500-tól!).` },
+    ],
+    answer: `a) 25; b) P = 425, Q = 575; c) 500.`,
   },
   {
     type: 'example',
@@ -223,7 +306,7 @@ $$`,
     type: 'example',
     title: 'Számjegyek összege és szorzata',
     difficulty: 2,
-    basedOn: 'Számképzés számkártyákból és számjegyes feltételek',
+    basedOn: 'Számjegyek összege, szorzata és megszámolás',
     levels: FELSO,
     problem: `a) Melyik a **legkisebb** háromjegyű szám, amelynek számjegyei összege **21**?
 b) Melyik a **legkisebb** háromjegyű szám, amelynek számjegyei **különbözőek** és összegük **21**?
@@ -237,6 +320,58 @@ c) Melyik a **legnagyobb** háromjegyű szám, amelynek számjegyei **szorzata 2
   },
 
   { type: 'section', title: 'Nehezebb feladatok' },
+  {
+    type: 'example',
+    title: 'Számjegycsere és helyiértékes gondolkodás',
+    difficulty: 3,
+    basedOn: 'Alaki érték, helyi érték, valódi érték',
+    levels: ALSO_KOZEP,
+    problem: `Egy négyjegyű szám **ezresek** és **tízesek** helyén álló számjegyét felcseréljük.
+a) Ha a szám **6342**, mennyivel változik az értéke csere után?
+b) Egy másik négyjegyű számban az ezresek jegye **3-mal nagyobb**, mint a tízesek jegye. Mennyivel lesz kisebb a szám, ha ezt a két jegyet felcseréljük?
+c) Melyik a **legnagyobb** olyan négyjegyű, **különböző** számjegyekből álló szám, amelyben az ezresek és a tízesek jegyének összege **11**, és az ezresek jegye **3-mal nagyobb** a tízesekénél?`,
+    steps: [
+      { text: `**a)** Csere után a szám **4362** lesz. A különbség: $6342 - 4362 = \\mathbf{1980}$, tehát a szám **1980-nal csökken**.` },
+      {
+        text: `**b)** Mivel az ezresek helyén lévő jegy 3-mal csökken, a tízesek helyén lévő pedig 3-mal nő:
+- az ezresek valódi értéke $3 \\cdot 1000 = 3000$-rel **csökken**,
+- a tízesek valódi értéke $3 \\cdot 10 = 30$-cal **nő**.
+
+A két változás együtt: $3000 - 30 = \\mathbf{2970}$-nel lesz kisebb a szám! (Ellenőrzés egy példával: $5221 - 2251 = 2970$ ✓.)`,
+      },
+      {
+        text: `**c)** Keresünk két számjegyet, amelyek összege 11, különbsége 3: a nagyobbik $(11 + 3) : 2 = \\mathbf{7}$ (ezresek), a kisebbik $7 - 3 = \\mathbf{4}$ (tízesek). A szám tehát $7\\,\\square\\,4\\,\\square$ alakú. Hogy a legnagyobb legyen különböző jegyekkel, a százasok helyére a **9**, az egyesek helyére a **8** kerül: **7948**.`,
+      },
+    ],
+    answer: `a) 1980-nal csökken; b) 2970-nel lesz kisebb; c) 7948.`,
+  },
+  {
+    type: 'example',
+    title: 'Háromjegyű számjegyes feltétel (összeg, szorzat és különbözőség)',
+    difficulty: 3,
+    basedOn: 'Számjegyek összege, szorzata és megszámolás',
+    levels: FELSO,
+    problem: `Hány olyan háromjegyű szám van, amelynek a számjegyei **különbözőek**, a számjegyei **szorzata 24**, és a számjegyei **összege legalább 11**? Melyik ezek közül a legnagyobb és a legkisebb, és hány **páros** van közöttük?`,
+    steps: [
+      {
+        text: `Először keressük meg a 24 összes felbontását **három különböző egyjegyű** szám szorzatára (növekvő sorrendbe írva a három jegyet):
+- ha az egyik jegy **1**: $24 = 1 \\cdot 3 \\cdot 8$ (összeg: $1 + 3 + 8 = 12 \\ge 11$ ✓) vagy $24 = 1 \\cdot 4 \\cdot 6$ (összeg: $1 + 4 + 6 = 11 \\ge 11$ ✓);
+- ha a legkisebb jegy **2**: $24 = 2 \\cdot 3 \\cdot 4$ (összeg: $2 + 3 + 4 = 9 < 11$ ✗ — a $2 \\cdot 2 \\cdot 6$ nem különböző!);
+- ha minden jegy legalább 3 lenne, a szorzat legalább $3 \\cdot 4 \\cdot 5 = 60 > 24$, tehát több nincs.`,
+      },
+      {
+        text: `Mindkét megfelelő számjegyhármasból 3 különböző jegy áll, ezért mindegyik $3 \\cdot 2 \\cdot 1 = 6$-féleképpen rakható sorba:
+- az $\\{1; 3; 8\\}$ jegyekből: 138, 183, 318, 381, 813, 831 (**6 db**);
+- az $\\{1; 4; 6\\}$ jegyekből: 146, 164, 416, 461, 614, 641 (**6 db**).
+
+Összesen tehát $6 + 6 = \\mathbf{12}$ ilyen háromjegyű szám van.`,
+      },
+      {
+        text: `A legkisebb a **138**, a legnagyobb a **831**. Párosak: az első csoportból az **8**-ra végződők (**138, 318** — 2 db), a másodikból a **4**-re vagy **6**-ra végződők (**164, 614, 146, 416** — 4 db), összesen $2 + 4 = \\mathbf{6}$ páros szám.`,
+      },
+    ],
+    answer: `12 darab; legkisebb: 138, legnagyobb: 831; 6 páros van közöttük.`,
+  },
   {
     type: 'example',
     title: 'Felcserélt számjegyek',
@@ -262,7 +397,7 @@ c) Melyik a **legnagyobb** háromjegyű szám, amelynek számjegyei **szorzata 2
     difficulty: 3,
     basedOn: 'Két- és háromjegyű számok szerkezete',
     levels: NYOLCADIK,
-    problem: `Az **0, 1, 2, 3, 4** számjegyekből háromjegyű **páros** számokat alkotunk úgy, hogy egy számjegy **legfeljebb egyszer** szerepelhet egy számban. Hány ilyen szám alkotható?`,
+    problem: `A **0, 1, 2, 3, 4** számjegyekből háromjegyű **páros** számokat alkotunk úgy, hogy egy számjegy **legfeljebb egyszer** szerepelhet egy számban. Hány ilyen szám alkotható?`,
     steps: [
       {
         text: `A 0 speciális szerepet játszik: **egyesek** helyén lehet (mert páros), de **százasok** helyén **nem** lehet! Ezért **két esetre** bontjuk a feladatot az utolsó jegy szerint.`,
@@ -293,6 +428,38 @@ c) Melyik a **legnagyobb** háromjegyű szám, amelynek számjegyei **szorzata 2
     ],
     answer: `30 darab.`,
   },
+
+  { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
+  {
+    type: 'mistake',
+    title: 'Kihagyja a 0-t a hármas tagolásból',
+    wrong: `„Ötmillió-négyezer-tizenkettő = 5 412.”`,
+    why: `Minden hármas csoportnak (kivéve a legelső bal oldali csoportot) **pontosan három számjegyből** kell állnia. A négyezer \`004\`, a tizenkettő \`012\` a saját hármasában.`,
+    right: `Ötmillió-négyezer-tizenkettő = **5 004 012** (mindig írd be a helyőrző 0-kat!).`,
+  },
+  {
+    type: 'mistake',
+    title: 'Római számoknál négy egyforma jel vagy tiltott kivonás',
+    levels: ALSO_KOZEP,
+    wrong: `„99 római számokkal: $\\text{IC}$, a 400 pedig $\\text{CCCC}$.”`,
+    why: `Egy jel legfeljebb **3-szor** ismételhető ($\\text{CCCC}$ tilos), és az I csak V vagy X előtt állhat ($\\text{IC}$ is tilos!).`,
+    right: `Helyi értékenként bontsd fel: $99 = 90 + 9 = \\mathbf{XCIX}$, és $400 = \\mathbf{CD}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Számkártyáknál 0-val kezd többjegyű számot',
+    wrong: `„A 0, 2, 5, 9 kártyákból a legkisebb négyjegyű szám a 0259.”`,
+    why: `A 0259 elejéről a 0 elmarad, ezért az valójában a **259**, vagyis csak **háromjegyű** szám.`,
+    right: `Az első helyre a legkisebb **nem nulla** jegy (2) kerül, a 0 rögtön a második helyre: **2059**.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Két tizedes törtet a tizedesjegyek hossza alapján hasonlít össze',
+    levels: FELSO,
+    wrong: `„$0{,}305 > 0{,}4$, mert $305 > 4$.”`,
+    why: `A tizedes törteket nem a vessző utáni szám „hosszával”, hanem **helyi értékenként, balról jobbra** hasonlítjuk össze. A 0,4 tizedek helyén 4 áll, a 0,305-nél csak 3.`,
+    right: `Töltsd fel ugyanannyi tizedesjegyre: $0{,}400 > 0{,}305$, tehát $0{,}4 > 0{,}305$.`,
+  },
   {
     type: 'tip',
     title: 'Mindig ellenőrizd a 3 leggyakoribb buktatót!',
@@ -300,6 +467,13 @@ c) Melyik a **legnagyobb** háromjegyű szám, amelynek számjegyei **szorzata 2
 1. **Nem 0-val kezdődik** a többjegyű szám?
 2. **Szerepelhet-e többször** ugyanaz a számjegy, vagy különböző jegyeket kért a feladat?
 3. Teljesül-e az összes mellékfeltétel (**páros/páratlan**, **helyi érték vs. valódi érték**, **legnagyobb/legkisebb**)?`,
+  },
+  {
+    type: 'tip',
+    title: 'Számegyenesen a közöket számold, római számoknál helyi értékenként bonts!',
+    levels: ALSO_KOZEP,
+    body: `- **Számegyenesnél** ne a kis vonásokat számold meg, hanem a köztük lévő **közöket** (ugrásokat)! Két szomszédos fő osztás különbségét oszd el a közök számával.
+- **Római számoknál** írás előtt bontsd fel a számot ezresekre, százasokra, tízesekre és egyesekre ($1984 = 1000 + 900 + 80 + 4 \\to \\text{MCMLXXXIV}$), így sosem kevered össze a kivonásos párokat.`,
   },
 
   { type: 'section', title: 'Így jöhet a felvételin' },
@@ -333,7 +507,7 @@ b) A **5, 0, 2, 9** kártyák mindegyikét egyszer felhasználva írd fel a **le
 c) A **17,406** számban mennyi a 6-os **valódi értéke**, és mennyi lesz a szám, ha **100-zal megszorozzuk**?`,
     steps: [
       { text: `**a)** Milliók: 8, ezresek: 300, egyesek: 042 → **8 300 042**.` },
-      { text: `**b)** Legnagyobb páratlan: a kisebbik páratlan jegyet (**5**) tesszük a végére, hogy a 9 elöl maradhasson → **9205**. Legkisebb páros: az első helyre a legkisebb nem nulla jegy (**2**) kerül, a 0 rögtön mellé; a végére a másik páros jegy már nem maradt, csak a 0 vagy a 2! Ha a 2 megy a végére, az első jegy 5 lenne (5092), ha a **0** megy a végére, az első jegy 2 lehet: **2590** ($2590 < 5092$!).` },
+      { text: `**b)** Legnagyobb páratlan: a kisebbik páratlan jegyet (**5**) tesszük a végére, hogy a 9 elöl maradhasson → **9205**. Legkisebb páros: az első helyre a legkisebb nem nulla jegy (**2**) kerül, a 0 rögtön mellé; ha a 2 megy a végére, az első jegy 5 lenne (5092), ha a **0** megy a végére, az első jegy 2 lehet: **2590** ($2590 < 5092$!).` },
       { text: `**c)** A 6-os az ezredek helyén áll, valódi értéke **0,006**. 100-zal szorozva a vessző 2 hellyel jobbra tolódik: $17{,}406 \\cdot 100 = \\mathbf{1740{,}6}$.` },
     ],
     answer: `a) 8 300 042; b) 9205 és 2590; c) 0,006 és 1740,6.`,

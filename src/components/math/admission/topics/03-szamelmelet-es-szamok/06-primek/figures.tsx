@@ -411,3 +411,198 @@ export function ParityPrimeDiagram({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. Gyors összetett-szűrők: ránézésre kizárható számok
+// ─────────────────────────────────────────────────────────────
+
+export function QuickCompositeFilters({
+  highlight,
+  maxWidth = 450,
+}: {
+  highlight?: 'even' | 'five' | 'sum3' | 'trap';
+  maxWidth?: number;
+}) {
+  const w = 446;
+  const h = 216;
+  const cards = [
+    {
+      key: 'even' as const,
+      x: 10,
+      y: 34,
+      cw: 206,
+      ch: 74,
+      fill: SOFT_INDIGO,
+      stroke: INDIGO,
+      titleColor: '#312e81',
+      title: '1. Páros végződés (n > 2)',
+      rule: 'Utolsó jegy: 0, 2, 4, 6, 8',
+      note: 'Biztosan osztható 2-vel (pl. 134)',
+    },
+    {
+      key: 'five' as const,
+      x: 230,
+      y: 34,
+      cw: 206,
+      ch: 74,
+      fill: SOFT_INDIGO,
+      stroke: INDIGO,
+      titleColor: '#312e81',
+      title: '2. Ötös végződés (n > 5)',
+      rule: 'Utolsó jegy: 0 vagy 5',
+      note: 'Biztosan osztható 5-tel (pl. 145)',
+    },
+    {
+      key: 'sum3' as const,
+      x: 10,
+      y: 120,
+      cw: 206,
+      ch: 74,
+      fill: LILAC,
+      stroke: PURPLE,
+      titleColor: '#4c1d95',
+      title: '3. Számjegyösszeg 3-mal',
+      rule: 'A jegyek összege osztható 3-mal',
+      note: 'Pl. 111 (1+1+1=3), 87 (8+7=15)',
+    },
+    {
+      key: 'trap' as const,
+      x: 230,
+      y: 120,
+      cw: 206,
+      ch: 74,
+      fill: SOFT_ROSE,
+      stroke: ROSE,
+      titleColor: '#9f1239',
+      title: '4. Végződés: 1, 3, 7, 9 ≠ prím!',
+      rule: 'Csak a 2 és 5 van kizárva',
+      note: '77 = 7·11, 91 = 7·13, 143 = 11·13',
+    },
+  ];
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Gyors szűrők az összetett számok felismeréséhez" style={{ maxWidth }}>
+      <text x={w / 2} y={19} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Mikor biztosan összetett egy 5-nél nagyobb szám?
+      </text>
+      {cards.map((c) => {
+        const isHi = highlight === c.key;
+        const dim = highlight && !isHi;
+        return (
+          <g key={c.key} opacity={dim ? 0.45 : 1}>
+            <rect
+              x={c.x}
+              y={c.y}
+              width={c.cw}
+              height={c.ch}
+              rx={9}
+              fill="#ffffff"
+              stroke={c.stroke}
+              strokeWidth={isHi ? 2.5 : 1.5}
+            />
+            <rect x={c.x} y={c.y} width={c.cw} height={24} rx={9} fill={c.fill} />
+            <rect x={c.x} y={c.y + 14} width={c.cw} height={10} fill={c.fill} />
+            <text x={c.x + c.cw / 2} y={c.y + 16} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={c.titleColor}>
+              {c.title}
+            </text>
+            <text x={c.x + c.cw / 2} y={c.y + 43} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+              {c.rule}
+            </text>
+            <text x={c.x + c.cw / 2} y={c.y + 62} textAnchor="middle" fontSize={10.5} fill={c.key === 'trap' ? '#9f1239' : MUTED} fontWeight={c.key === 'trap' ? 700 : 500}>
+              {c.note}
+            </text>
+          </g>
+        );
+      })}
+      <text x={w / 2} y={208} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={MUTED}>
+        Ha 2, 3, 5 nem osztja, még mindig ellenőrizni kell a 7, 11, 13… prímeket √n-ig!
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Prímek összegének paritási esetei (2 prím / 3 prím)
+// ─────────────────────────────────────────────────────────────
+
+export function PrimeSumParityCases({
+  highlightCase,
+  maxWidth = 450,
+}: {
+  highlightCase?: 'two-odd' | 'three-even' | 'two-even';
+  maxWidth?: number;
+}) {
+  const w = 446;
+  const h = 196;
+  const rows = [
+    {
+      key: 'two-odd' as const,
+      y: 32,
+      tag: '2 prím = PÁRATLAN',
+      expr: '2  +  páratlan prím',
+      note: 'Az egyikük biztosan 2!',
+      fill: SOFT_ROSE,
+      stroke: ROSE,
+      text: '#9f1239',
+    },
+    {
+      key: 'three-even' as const,
+      y: 84,
+      tag: '3 prím = PÁROS',
+      expr: '2  +  páratlan  +  páratlan',
+      note: 'Különbözőknél biztosan van 2!',
+      fill: LILAC,
+      stroke: PURPLE,
+      text: '#4c1d95',
+    },
+    {
+      key: 'two-even' as const,
+      y: 136,
+      tag: '2 prím = PÁROS',
+      expr: 'páratlan  +  páratlan',
+      note: 'Goldbach-keresés n/2-ig (pl. 24 = 5+19)',
+      fill: SOFT_EMERALD,
+      stroke: EMERALD,
+      text: '#065f46',
+    },
+  ];
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Prímszámok összegének paritási esetei" style={{ maxWidth }}>
+      <text x={w / 2} y={18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Prímek összegének három klasszikus paritási esete
+      </text>
+      {rows.map((r) => {
+        const isHi = highlightCase === r.key;
+        const dim = highlightCase && !isHi;
+        return (
+          <g key={r.key} opacity={dim ? 0.45 : 1}>
+            <rect
+              x={10}
+              y={r.y}
+              width={426}
+              height={42}
+              rx={8}
+              fill="#ffffff"
+              stroke={r.stroke}
+              strokeWidth={isHi ? 2.4 : 1.4}
+            />
+            <rect x={16} y={r.y + 6} width={132} height={30} rx={6} fill={r.fill} stroke={r.stroke} strokeWidth={1.1} />
+            <text x={82} y={r.y + 25} textAnchor="middle" fontSize={11} fontWeight={800} fill={r.text}>
+              {r.tag}
+            </text>
+            <text x={160} y={r.y + 18} fontSize={11.5} fontWeight={700} fill={SLATE}>
+              {r.expr}
+            </text>
+            <text x={160} y={r.y + 34} fontSize={10.5} fontWeight={600} fill={r.text}>
+              {r.note}
+            </text>
+          </g>
+        );
+      })}
+      <text x={w / 2} y={190} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+        Ha a 3 prím nem feltétlenül különböző: 2 + 2 + 2 = 6 is páros összeg!
+      </text>
+    </svg>
+  );
+}

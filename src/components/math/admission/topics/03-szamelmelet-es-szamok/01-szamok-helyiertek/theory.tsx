@@ -1,26 +1,37 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { DecimalShift, DigitCards, DigitSlots, DigitValueBreakdown, NeighborLine, PlaceValueTable } from './figures';
+import {
+  DecimalShift,
+  DigitCards,
+  DigitSlots,
+  DigitValueBreakdown,
+  NeighborLine,
+  NumberLinePlot,
+  PlaceValueGrouping,
+  PlaceValueTable,
+  RomanNumeralsChart,
+} from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
 const NEGYEDIK: ExamType[] = ['8-osztaly'];
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
 const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
+const ALSO_KOZEP: ExamType[] = ['8-osztaly', '6-osztaly'];
 
 const SUMMARY_NEGYEDIK = [
-  `**Tízes számrendszer:** minden helyi érték az előző **tízszerese** (1, 10, 100, 1000, 10 000, 100 000). A hiányzó helyi érték helyére mindig **0**-t írunk.`,
+  `**Tízes számrendszer és hármas tagolás:** minden helyi érték az előző **tízszerese** (1, 10, 100, 1000, 10 000, 100 000). A nagy számokat jobbról hármasával tagoljuk, és minden hiányzó helyre **0**-t írunk.`,
   `**Három érték:** egy számjegy **alaki értéke** maga a jegy, **helyi értéke** a hely (1, 10, 100, …), **valódi értéke** a kettő szorzata (a 47 385-ben a 7-es: alaki 7, helyi 1000, valódi 7000).`,
   `**Számszomszédok:** az egyes szomszédok 1-gyel, a tízes/százas/ezres szomszédok az a két kerek szám, amelyek közé a szám esik. Kerek szám szomszédai a tőle balra és jobbra lévő kerek számok (a 350 tízes szomszédai: 340 és 360).`,
-  `**Számképzés kártyákból:** legnagyobbhoz a jegyeket **csökkenő**, legkisebbhez **növekvő** sorrendbe tesszük — de többjegyű szám **nem kezdődhet 0-val**!`,
-  `**Páros / páratlan:** csak az **egyesek** jegye dönt (páros: 0, 2, 4, 6, 8; páratlan: 1, 3, 5, 7, 9).`,
+  `**Római számok és számegyenes:** az I, V, X, L, C, D, M jelekből állnak; egy jel legfeljebb háromszor ismételhető; kivonásnál kisebb jel áll a nagyobb előtt (IV, IX, XL, XC, CD, CM). Számegyenesen előbb mindig az **egy beosztás** értékét számold ki!`,
+  `**Számképzés és számjegyes feltételek:** legnagyobbhoz **csökkenő**, legkisebbhez **növekvő** sorrendbe tesszük a jegyeket — többjegyű szám **nem kezdődhet 0-val**! Páros/páratlan feltételnél az **egyesek** jegyével kezdj.`,
 ];
 
 const SUMMARY_FELSO = [
-  `**Helyiérték-táblázat:** az egész részben balra haladva minden helyi érték **10-szerese** az előzőnek (e, t, sz, E, tE, szE, M, tM, szM, Mrd), a tizedesvesszőtől jobbra pedig **tizedrésze** (tized, század, ezred, tízezred).`,
+  `**Helyiérték-táblázat és hármas tagolás:** az egész részben balra haladva minden helyi érték **10-szerese** az előzőnek (e, t, sz | E, tE, szE | M, tM, szM | Mrd), a tizedesvesszőtől jobbra pedig **tizedrésze** (tized, század, ezred, tízezred).`,
   `**Alaki, helyi, valódi érték:** $\\text{valódi érték} = \\text{alaki érték} \\cdot \\text{helyi érték}$. Egy szám a számjegyei valódi értékeinek összege.`,
   `**Helyiérték-eltolódás:** 10-zel, 100-zal, 1000-rel szorozva a tizedesvessző 1, 2, 3 hellyel **jobbra**, osztva **balra** tolódik.`,
   `**Számszomszédok:** mindig szigorúan kisebb és szigorúan nagyobb kerek számok (a 2400 százas szomszédai a 2300 és a 2500).`,
-  `**Számjegyes feltételek:** mindig a **legkötöttebb** helyi értékkel kezdj (pl. első jegy $\\ne 0$, utolsó jegy páros/páratlan), majd töltsd ki a többit a legnagyobb/legkisebb cél szerint.`,
+  `**Számjegyek összege és szorzata:** adott összeghez legkisebb számot hátulról **9-esekkel**, legnagyobbat elölről **9-esekkel** építünk; szorzatnál egyjegyű szorzótényezőkre bontunk. Megszámolásnál a **legkötöttebb** rekeszekkel kezdj!`,
 ];
 
 /**
@@ -31,12 +42,12 @@ export const helyiertekTheory: LessonBlock[] = [
   {
     type: 'text',
     levels: NEGYEDIK,
-    body: `A 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 **tíz számjeggyel** bármilyen nagy számot le tudunk írni — attól függően, **hová** kerül egy jegy. A 43 és a 34 ugyanabból a két jegyből áll, mégis más számot jelent. Ebben a leckében megtanulod, hogyan épülnek fel a számok a **helyiérték-táblázatban**, mi a különbség az **alaki, helyi és valódi érték** között, hogyan keresünk **számszomszédokat**, és hogyan oldunk meg **számkártyás, számjegyes** felvételi feladatokat.`,
+    body: `A 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 **tíz számjeggyel** bármilyen nagy számot le tudunk írni — attól függően, **hová** kerül egy jegy. A 43 és a 34 ugyanabból a két jegyből áll, mégis más számot jelent. Ebben a leckében megtanulod, hogyan épülnek fel a számok a **helyiérték-táblázatban**, hogyan tagoljuk a nagy számokat, mi a különbség az **alaki, helyi és valódi érték** között, hogyan olvasunk **római számokat** és **számegyenest**, és hogyan oldunk meg **számkártyás, számjegyes** felvételi feladatokat.`,
   },
   {
     type: 'text',
     levels: FELSO,
-    body: `A felvételin a számok szerkezete és a helyi érték gyakran ad gyorsan megszerezhető pontokat — és ugyanilyen könnyű rajtuk elcsúszni egy kihagyott 0 vagy egy félreolvasott feltétel miatt. Ebben a leckében áttekintjük a **nagy számok** és a **tizedes törtek** helyi értékeit, a **számszomszédokat**, a **számjegyes feltételekkel** megadott számok keresését és megszámolását, valamint a 8. osztályban elengedhetetlen **helyiértékes (algebrai) felírást** is.`,
+    body: `A felvételin a számok szerkezete és a helyi érték gyakran ad gyorsan megszerezhető pontokat — és ugyanilyen könnyű rajtuk elcsúszni egy kihagyott 0 vagy egy félreolvasott feltétel miatt. Ebben a leckében áttekintjük a **nagy számok hármas tagolását** és a **tizedes törtek** helyi értékeit, a **számszomszédokat**, a **számjegyes feltételekkel** megadott számok keresését és megszámolását, valamint a 8. osztályban elengedhetetlen **helyiértékes (algebrai) felírást** is.`,
   },
 
   // ── 1. A tízes számrendszer és a helyiérték-táblázat ───────
@@ -66,14 +77,55 @@ export const helyiertekTheory: LessonBlock[] = [
   },
   {
     type: 'text',
+    body: `Fontos a **számjegy** és a **szám** közötti különbség: számjegyből összesen tíz van (0–9), ezekből építjük fel a számokat. Egy számjegyet a benne lévő helye szerint nevezzük el: a 347 085-ben a **0** azt jelzi, hogy a százasok helyén „nincs” százas, mégis őrzi a helyet a 7 ezres és a 8 tízes között.`,
+  },
+
+  // ── 2. Nagy számok írása, olvasása és hármas tagolása ──────
+  { type: 'section', title: 'Nagy számok írása, olvasása és hármas tagolása' },
+  {
+    type: 'text',
+    levels: NEGYEDIK,
+    body: `A négy-, öt- és hatjegyű számokat hátulról (jobbról) **hármasával** tagoljuk egy szóközzel, hogy könnyebb legyen kiolvasni őket:
+- a jobb oldali három jegy az **egyesek csoportja** (százasok, tízesek, egyesek: **sz, t, e**);
+- a tőle balra álló csoport az **ezresek csoportja** (százezresek, tízezresek, ezresek: **szE, tE, E**).
+
+*Példa:* a **60 408** két csoportja: **60** (ezresek) és **408** (egyesek), kiolvasva: *hatvanezer-négyszáznyolc*.`,
+  },
+  {
+    type: 'text',
     levels: FELSO,
-    body: `**Nagy számok írása és olvasása:** a többjegyű számokat hátulról (jobbról) **hármas csoportokra** bontjuk szóközzel, hogy könnyen olvashatók legyenek:
+    body: `A többjegyű számokat jobbról balra **hármas csoportokra** bontjuk szóközzel. Minden csoportban ugyanaz a belső rend ismétlődik (**százas, tízes, egyes**):
 - **egyesek csoportja:** egyesek (e), tízesek (t), százasok (sz)
 - **ezresek csoportja:** ezresek (E), tízezresek (tE), százezresek (szE)
 - **milliók csoportja:** milliók (M), tízmilliók (tM), százmilliók (szM)
-- **milliárdok csoportja:** milliárdok (Mrd) …
+- **milliárdok csoportja:** milliárdok (Mrd), tízmilliárdok (tMrd), százmilliárdok (szMrd) …
 
-*Példa:* a **40 305 070** kiolvasva: *negyvenmillió-háromszázötezer-hetven*. Figyeld meg, hogy a hiányzó helyi értékeket minden hármas csoportban 0-val pótoljuk!`,
+*Példa:* a **40 305 070** kiolvasva: *negyvenmillió-háromszázötezer-hetven*.`,
+  },
+  {
+    type: 'figure',
+    levels: NEGYEDIK,
+    figure: (
+      <PlaceValueGrouping
+        groups={[
+          { name: 'ezresek', digits: ' 60', sublabels: ['szE', 'tE', 'E'], accent: 'indigo' },
+          { name: 'egyesek', digits: '408', sublabels: ['sz', 't', 'e'], accent: 'emerald' },
+        ]}
+        footer="60 408 = hatvanezer-négyszáznyolc (a piros szaggatott 0-k őrzik a helyet!)"
+      />
+    ),
+    caption: 'A szóköz az ezresek és az egyesek csoportját választja el. Az egyesek csoportjában mindig 3 jegy áll.',
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <PlaceValueGrouping />,
+    caption: 'Hármas tagolás a milliókig: a szaggatott piros keret jelzi a „helyőrző” 0-kat, amelyeket nem ejtünk ki, de kötelező leírni.',
+  },
+  {
+    type: 'tip',
+    title: 'Olvasd és írd a számot hátulról tagolva!',
+    body: `Ha szöveggel megadott számot kell leírnod (például *„hárommillió-tizenkettő”*), először rajzolj **hármas rekeszeket**: \`_ _ _ | _ _ _ | _ _ _\`. Töltsd ki balról a hallott szavakat, majd **minden belső csoportot egészíts ki elölről 0-kkal háromjegyűre**: \`3 | 000 | 012\` → **3 000 012**.`,
   },
   {
     type: 'mistake',
@@ -83,7 +135,7 @@ export const helyiertekTheory: LessonBlock[] = [
     right: `Húszezer-ötvenhat = **20 056** (2 tízezres, 0 ezres, 0 százas, 5 tízes, 6 egyes).`,
   },
 
-  // ── 2. Alaki érték, helyi érték, valódi érték ──────────────
+  // ── 3. Alaki érték, helyi érték, valódi érték ──────────────
   { type: 'section', title: 'Alaki érték, helyi érték, valódi érték' },
   {
     type: 'definition',
@@ -128,7 +180,7 @@ vagy rövidebben: $40\\,000 + 7\\,000 + 300 + 80 + 5$.
     right: `A 64 812-ben a 4-es **helyi értéke 1000** (ezres), a **valódi értéke 4000**, az **alaki értéke 4**.`,
   },
 
-  // ── 3. Számok összehasonlítása és számszomszédok ───────────
+  // ── 4. Számok összehasonlítása és számszomszédok ───────────
   { type: 'section', title: 'Számok összehasonlítása és számszomszédok' },
   {
     type: 'rule',
@@ -184,7 +236,82 @@ $$`,
     right: `A 2400 százas számszomszédai a **2300** és a **2500** ($2400 - 100$ és $2400 + 100$).`,
   },
 
-  // ── 4. Helyi érték a tizedes törteknél ─────────────────────
+  // ── 5. Római számok és számegyenes ─────────────────────────
+  { type: 'section', title: 'Római számok és számegyenes', levels: ALSO_KOZEP },
+  {
+    type: 'definition',
+    term: 'Római számok',
+    levels: ALSO_KOZEP,
+    body: `A római számokat **hét betűvel** írjuk, amelyekhez rögzített érték tartozik (nincs helyi érték és nincs 0!):
+- **I** $= 1$, **V** $= 5$, **X** $= 10$, **L** $= 50$, **C** $= 100$, **D** $= 500$, **M** $= 1000$.`,
+  },
+  {
+    type: 'figure',
+    levels: ALSO_KOZEP,
+    figure: <RomanNumeralsChart />,
+    caption: 'A 7 római alapjel és a 6 megengedett kivonásos pár. Más kivonás (pl. IC vagy VL) nem szabályos!',
+  },
+  {
+    type: 'rule',
+    title: 'A római számírás szabályai',
+    levels: ALSO_KOZEP,
+    body: `1. **Összeadás:** ha a jelek balról jobbra csökkennek (vagy egyenlők), az értéküket **összeadjuk**: $\\text{MDCLXVI} = 1000 + 500 + 100 + 50 + 10 + 5 + 1 = 1666$.
+2. **Ismétlési korlát:** az **I, X, C, M** jelek egymás után **legfeljebb 3-szor** állhatnak (pl. $\\text{XXX} = 30$), a **V, L, D** pedig **egyszer sem** ismételhető (hiszen $\\text{VV} = \\text{X}$).
+3. **Kivonás:** ha egy **kisebb** értékű jel közvetlenül egy **nagyobb** előtt áll, akkor kivonjuk belőle — de csak ez a **6 pár** létezik:
+   - $\\text{IV} = 4$, $\\text{IX} = 9$ (az I csak V és X előtt állhat);
+   - $\\text{XL} = 40$, $\\text{XC} = 90$ (az X csak L és C előtt állhat);
+   - $\\text{CD} = 400$, $\\text{CM} = 900$ (a C csak D és M előtt állhat).
+
+*Példa:* $\\text{MCMXCIV} = 1000 + \\text{CM}(900) + \\text{XC}(90) + \\text{IV}(4) = \\mathbf{1994}$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Négy egyforma jel vagy tiltott kivonás',
+    levels: ALSO_KOZEP,
+    wrong: `„49 római számokkal: $\\text{IL}$, a 40 pedig $\\text{XXXX}$.”`,
+    why: `Egy jel legfeljebb **háromszor** ismételhető ($\\text{XXXX}$ tilos), és az I nem állhat L előtt ($\\text{IL}$ is tilos). A számot mindig **helyi értékenként** (tízesek + egyesek) írjuk fel!`,
+    right: `$40 = \\text{XL}$, $9 = \\text{IX}$, tehát $49 = \\mathbf{XLIX}$.`,
+  },
+  {
+    type: 'rule',
+    title: 'Számegyenes leolvasása és beosztása',
+    levels: ALSO_KOZEP,
+    body: `Ha egy számegyenesen pontot kell leolvasni vagy elhelyezni, mindig ebben a sorrendben haladj:
+1. Nézd meg két **megnevezett osztásvonal** különbségét!
+2. Számold meg, **hány egyenlő részre** (közre — nem vonásra!) van osztva a szakasz!
+3. Oszd el a különbséget a részek számával: így megkapod **egy kis lépésköz** értékét.
+
+*Példa:* a 100 és a 200 közötti távolság 5 egyenlő részre van osztva → egy osztásköz $(200 - 100) : 5 = \\mathbf{20}$.`,
+  },
+  {
+    type: 'figure',
+    levels: ALSO_KOZEP,
+    figure: (
+      <NumberLinePlot
+        from={100}
+        to={220}
+        step={20}
+        majorStep={100}
+        labels={[
+          { value: 100, label: '100' },
+          { value: 200, label: '200' },
+        ]}
+        marks={[
+          { value: 140, label: 'A = 140' },
+          { value: 180, label: 'B = 180', highlight: true },
+        ]}
+        subtitle="100-tól 200-ig 5 köz van → 1 osztásköz = 100 : 5 = 20"
+      />
+    ),
+    caption: 'Mindig a két feliratozott osztás közötti közöket számold meg: 5 köz = 100 egység, tehát minden kis vonás +20.',
+  },
+  {
+    type: 'text',
+    levels: HATODIK,
+    body: `**6. osztályban tizedes törtek is megjelennek a számegyenesen:** ha a 0 és az 1 között 10 egyenlő köz van, akkor egy osztásköz $1 : 10 = \\mathbf{0{,}1}$ (tized). Ha a 2,4 és a 2,5 között van 5 köz, akkor egy osztásköz $0{,}1 : 5 = \\mathbf{0{,}02}$ (két század)!`,
+  },
+
+  // ── 6. Helyi érték a tizedes törteknél ─────────────────────
   { type: 'section', title: 'Helyi érték a tizedes törteknél', levels: FELSO },
   {
     type: 'text',
@@ -232,7 +359,7 @@ $$`,
     right: `$0{,}5 > 0{,}25$ (mert 5 tized több, mint 2 tized és 5 század).`,
   },
 
-  // ── 5. Számképzés számkártyákból és számjegyes feltételek ──
+  // ── 7. Számképzés számkártyákból és számjegyes feltételek ──
   { type: 'section', title: 'Számképzés számkártyákból és számjegyes feltételek' },
   {
     type: 'text',
@@ -241,7 +368,7 @@ $$`,
   {
     type: 'figure',
     figure: <DigitCards digits={['5', '0', '8', '2']} highlightIndices={[1]} caption="Vigyázat: a 0 nem kerülhet az első helyre!" />,
-    caption: 'A 5, 0, 8, 2 kártyákból a legnagyobb négyjegyű szám a 8520, a legkisebb pedig a 2058 (nem a 0258!).',
+    caption: 'Az 5, 0, 8, 2 kártyákból a legnagyobb négyjegyű szám a 8520, a legkisebb pedig a 2058 (nem a 0258!).',
   },
   {
     type: 'rule',
@@ -252,16 +379,26 @@ $$`,
 4. **Páros / páratlan feltétel:** előbb **rögzítsd az utolsó (egyesek) jegyét**! Legnagyobb pároshoz a lehető **legkisebb páros** jegyet tartogasd a végére (hogy a nagy jegyek elöl maradhassanak); legkisebb pároshoz a **legnagyobb páros** jegyet tedd a végére.
 5. **Különböző számjegyek vagy ismétlés megengedett?** Mindig olvasd el pontosan, hogy egy számjegy szerepelhet-e többször!`,
   },
+
+  // ── 8. Számjegyek összege, szorzata és megszámolás ────────
+  { type: 'section', title: 'Számjegyek összege, szorzata és megszámolás' },
   {
     type: 'text',
+    levels: NEGYEDIK,
+    body: `Gyakran keresünk olyan számot, amelynek adott a **számjegyei összege** vagy **szorzata**:
+- **Összeg = 8** kétjegyű számoknál: sorold fel az első jegy szerint növekvő sorrendben, hogy egy se maradjon ki! ($17, 26, 35, 44, 53, 62, 71, 80$ — összesen **8** darab; a 08 nem kétjegyű!)
+- **Szorzat = 12** kétjegyű számoknál: gondold végig, mely két egyjegyű szám szorzata 12: $2 \\cdot 6 = 12$ és $3 \\cdot 4 = 12$ → **26, 34, 43, 62** (a $1 \\cdot 12$ nem jó, mert a 12 nem számjegy!).`,
+  },
+  {
+    type: 'rule',
+    title: 'Legkisebb és legnagyobb szám adott összeghez vagy szorzathoz',
     levels: FELSO,
-    body: `**Számjegyek összege és szorzata:** gyakori kérdés, hogy „melyik a legkisebb háromjegyű szám, amelynek számjegyei összege 20?”.
-- **Legkisebb szám** adott jegyösszeghez: hátulról töltsd fel **9-esekkel**, hogy az első jegy a lehető legkisebb maradhasson! Összeg = 20 → $2 + 9 + 9 = 20$, tehát **299** (ha különböző jegyek kellenek: $3 + 8 + 9 = 20$ → **389**).
-- **Legnagyobb szám** adott jegyösszeghez: elölről töltsd fel **9-esekkel**, a végére maradhat 0 is! Összeg = 20 → **992** (különböző jegyekkel: **983**).`,
+    body: `- **Legkisebb szám adott jegyösszeghez:** hátulról (az egyesektől) töltsd fel **9-esekkel**, hogy az első jegy a lehető legkisebb maradhasson! Összeg = 20 → $2 + 9 + 9 = 20$, tehát **299** (ha különböző jegyek kellenek: $3 + 8 + 9 = 20$ → **389**).
+- **Legnagyobb szám adott jegyösszeghez:** elölről töltsd fel **9-esekkel**, a végére maradhat 0 is! Összeg = 20 → **992** (különböző jegyekkel: **983**).
+- **Adott jegyszorzatnál:** először bontsd fel a szorzatot **egyjegyű** tényezőkre (a 0 nem szerepelhet, ha a szorzat nem 0!). A legkisebb számhoz növekvő, a legnagyobbnak csökkenő sorrendbe állítsd a kiválasztott jegyeket.`,
   },
   {
     type: 'figure',
-    levels: FELSO,
     figure: (
       <DigitSlots
         slots={[
@@ -269,13 +406,20 @@ $$`,
           { header: 'tízesek', value: '0–9', note: 'bármi lehet', accent: 'indigo' },
           { header: 'egyesek', value: '0, 2, 4, 6, 8', note: 'csak páros', accent: 'purple' },
         ]}
-        footer="Mindig a legkötöttebb rekeszekkel (első és utolsó) kezdj!"
+        footer="Megszámolásnál mindig a legkötöttebb rekeszekkel (első és utolsó) kezdj!"
       />
     ),
     caption: 'A rekeszes gondolkodás segít, hogy egyetlen feltételt se felejts ki.',
   },
+  {
+    type: 'tip',
+    title: 'Különböző jegyek vs. szabad ismétlés — és az 1-es trükk szorzatnál',
+    body: `Mindig ellenőrizd a két leggyakoribb csapdát:
+1. Ha a feladat **nem** írja, hogy „különböző számjegyek”, akkor egy jegy többször is előfordulhat (pl. **299** vagy **229**).
+2. Ha a számjegyek **szorzata** adott (pl. 24), ne feledd az **1-es** számjegyet sem! A $24 = 8 \\cdot 3 \\cdot 1$ háromjegyűként megadja a **831**-et is, pedig két tényezőből ($8 \\cdot 3$) csak kétjegyű szám lenne.`,
+  },
 
-  // ── 6. Két- és háromjegyű számok szerkezete ────────────────
+  // ── 9. Két- és háromjegyű számok szerkezete ────────────────
   { type: 'section', title: 'Két- és háromjegyű számok szerkezete', levels: NYOLCADIK },
   {
     type: 'definition',
@@ -311,7 +455,14 @@ $$
 
   // ── Összefoglalás ──────────────────────────────────────────
   { type: 'summary', levels: NEGYEDIK, items: SUMMARY_NEGYEDIK },
-  { type: 'summary', levels: HATODIK, items: SUMMARY_FELSO },
+  {
+    type: 'summary',
+    levels: HATODIK,
+    items: [
+      ...SUMMARY_FELSO,
+      `**Római számok és számegyenes:** a 7 alapjel (I, V, X, L, C, D, M) és a 6 kivonásos pár (IV, IX, XL, XC, CD, CM) mellett számegyenesen mindig az **egy beosztás** értékével kezdj.`,
+    ],
+  },
   {
     type: 'summary',
     levels: NYOLCADIK,
@@ -337,6 +488,27 @@ $$
         options: ['3042', '30 042', '30 420'],
         correct: 1,
         feedback: `3 tízezres, 0 ezres, 0 százas, 4 tízes, 2 egyes → **30 042**. A százasok helyén lévő 0-t nem szabad kihagyni!`,
+      },
+      {
+        question: `Melyik szám a **„négymillió-hatvanezer-nyolc”** számjegyekkel leírva?`,
+        levels: FELSO,
+        options: ['4 060 008', '4 600 008', '4 060 080'],
+        correct: 0,
+        feedback: `Hármas tagolással: milliók \`4\`, ezresek \`060\`, egyesek \`008\` → **4 060 008**.`,
+      },
+      {
+        question: `Melyik római szám jelent **94**-et?`,
+        levels: ALSO_KOZEP,
+        options: ['XCVI', 'XCIV', 'LXXXXIV'],
+        correct: 1,
+        feedback: `$90 = \\text{XC}$, $4 = \\text{IV}$, tehát $94 = \\mathbf{XCIV}$. Az $\\text{XCVI} = 96$, a négy egyforma $\\text{XXXX}$ pedig szabálytalan.`,
+      },
+      {
+        question: `Egy számegyenesen a **200** és a **300** közötti szakasz **5** egyenlő részre van osztva. Mennyi egy osztásköz értéke?`,
+        levels: ALSO_KOZEP,
+        options: ['10', '20', '25'],
+        correct: 1,
+        feedback: `A különbség $300 - 200 = 100$, ezt osztjuk 5 egyenlő részre: $100 : 5 = \\mathbf{20}$.`,
       },
       {
         question: `Melyik két szám a **600** **százas számszomszédai**?`,
@@ -385,6 +557,6 @@ $$
   {
     type: 'link',
     target: 'examples',
-    body: `Lépésenként megoldott példák az alapoktól a felvételi feladatokig, számkártyákkal, tizedes törtekkel és pontozott vizsgafeladatokkal.`,
+    body: `Lépésenként megoldott példák az alapoktól a felvételi feladatokig, római számokkal, számegyenessel, számkártyákkal, tizedes törtekkel és pontozott vizsgafeladatokkal.`,
   },
 ];

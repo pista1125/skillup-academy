@@ -455,3 +455,233 @@ export function PrimePowerBoxes({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 5. Tízhatványok leválasztása (10, 100, 1000 gyors trükk)
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Szemlélteti a záró nullák (10 = 2·5, 100 = 2²·5², 1000 = 2³·5³) azonnali leválasztását
+ * prímtényezős felbontáskor (pl. 3600 = 36 · 100 = (2² · 3²) · (2² · 5²) = 2⁴ · 3² · 5²).
+ */
+export function TenPowerStripDiagram({
+  numberLabel = '3600',
+  nonZeroPart = '36',
+  nonZeroFactors = '2² · 3²',
+  zeroCount = 2,
+  finalCanonical = '2⁴ · 3² · 5²',
+  caption,
+  maxWidth = 440,
+}: {
+  numberLabel?: string;
+  nonZeroPart?: string;
+  nonZeroFactors?: string;
+  zeroCount?: 1 | 2 | 3;
+  finalCanonical?: string;
+  caption?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = caption ? 204 : 184;
+  const tenPow = zeroCount === 1 ? '10' : zeroCount === 2 ? '100' : '1000';
+  const tenFactors = zeroCount === 1 ? '2 · 5' : zeroCount === 2 ? '2² · 5²' : '2³ · 5³';
+
+  const leftCx = 122;
+  const rightCx = 318;
+  const topCx = 220;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Tízhatvány leválasztása prímtényezős felbontáskor" style={{ maxWidth }}>
+      {/* Felső eredeti szám */}
+      <rect x={topCx - 66} y={10} width={132} height={34} rx={8} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.8} />
+      <text x={topCx} y={32} textAnchor="middle" fontSize={17} fontWeight={800} fill="#312e81">
+        {numberLabel}
+      </text>
+
+      {/* Elágazó vonalak (nyílmentes) */}
+      <line x1={topCx - 24} y1={44} x2={leftCx} y2={66} stroke={MUTED} strokeWidth={1.8} />
+      <line x1={topCx + 24} y1={44} x2={rightCx} y2={66} stroke={MUTED} strokeWidth={1.8} />
+      <text x={topCx} y={62} textAnchor="middle" fontSize={14} fontWeight={800} fill={MUTED}>
+        ·
+      </text>
+
+      {/* Bal ág: nem nulla rész */}
+      <rect x={leftCx - 64} y={66} width={128} height={32} rx={7} fill="#fff" stroke={SLATE} strokeWidth={1.6} />
+      <text x={leftCx} y={87} textAnchor="middle" fontSize={15} fontWeight={700} fill={SLATE}>
+        {nonZeroPart}
+      </text>
+      <line x1={leftCx} y1={98} x2={leftCx} y2={112} stroke={MUTED} strokeWidth={1.6} />
+      <rect x={leftCx - 72} y={112} width={144} height={30} rx={7} fill={LILAC} stroke={PURPLE} strokeWidth={1.5} />
+      <text x={leftCx} y={132} textAnchor="middle" fontSize={14} fontWeight={800} fill="#4c1d95">
+        {nonZeroFactors}
+      </text>
+
+      {/* Jobb ág: 10^k */}
+      <rect x={rightCx - 64} y={66} width={128} height={32} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.6} />
+      <text x={rightCx} y={87} textAnchor="middle" fontSize={15} fontWeight={800} fill="#065f46">
+        {tenPow}
+      </text>
+      <line x1={rightCx} y1={98} x2={rightCx} y2={112} stroke={EMERALD} strokeWidth={1.6} />
+      <rect x={rightCx - 72} y={112} width={144} height={30} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.6} />
+      <text x={rightCx} y={132} textAnchor="middle" fontSize={14} fontWeight={800} fill="#065f46">
+        {tenFactors}
+      </text>
+
+      {/* Összevonás alul */}
+      <rect x={44} y={152} width={W - 88} height={28} rx={7} fill="#f8fafc" stroke={PURPLE} strokeWidth={1.6} />
+      <text x={W / 2} y={171} textAnchor="middle" fontSize={14} fontWeight={800} fill="#4c1d95">
+        {`Összesítve: ${numberLabel} = ${finalCanonical}`}
+      </text>
+
+      {caption && (
+        <text x={W / 2} y={H - 6} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+          {caption}
+        </text>
+      )}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6. Szorzat végi nullák: (2 · 5) = 10 párosítás
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Szemlélteti a szorzat végén lévő nullák kialakulását a 2-es és 5-ös prímtényezők
+ * (2 · 5) = 10 párba állításával, kiemelve az 5-ösök szűk keresztmetszetét és a 25 = 5 · 5 dupla 5-öst.
+ */
+export function TrailingZerosPairs({
+  twosCount = 8,
+  fivesCount = 3,
+  productLabel = '2⁸ · 3⁴ · 5³',
+  highlightDoubleFive = true,
+  note,
+  maxWidth = 440,
+}: {
+  twosCount?: number;
+  fivesCount?: number;
+  productLabel?: string;
+  highlightDoubleFive?: boolean;
+  note?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const shownTwos = Math.min(twosCount, 8);
+  const shownFives = Math.min(fivesCount, 8);
+  const pairs = Math.min(twosCount, fivesCount);
+  const shownPairs = Math.min(shownTwos, shownFives);
+  const hasOverflowTwos = twosCount > shownTwos;
+  const hasOverflowFives = fivesCount > shownFives;
+  const H = (highlightDoubleFive ? 176 : 146) + (note ? 20 : 0);
+
+  const boxW = 28;
+  const boxH = 26;
+  const gap = 8;
+  const startX = 102;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="2-es és 5-ös párok a szorzat végi nullákhoz" style={{ maxWidth }}>
+      {/* Felső címke */}
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {`Példa: ${productLabel}  →  ${pairs} darab (2 · 5) = 10 pár  →  ${pairs} záró 0`}
+      </text>
+
+      {/* 2-esek sora */}
+      <text x={90} y={50} textAnchor="end" fontSize={12.5} fontWeight={700} fill={INDIGO}>
+        {`2-esek (${twosCount} db):`}
+      </text>
+      {Array.from({ length: shownTwos }, (_, i) => {
+        const x = startX + i * (boxW + gap);
+        const paired = i < shownPairs;
+        return (
+          <g key={`two-${i}`}>
+            <rect
+              x={x}
+              y={32}
+              width={boxW}
+              height={boxH}
+              rx={6}
+              fill={paired ? SOFT_INDIGO : '#f1f5f9'}
+              stroke={paired ? INDIGO : '#cbd5e1'}
+              strokeWidth={1.6}
+            />
+            <text x={x + boxW / 2} y={50} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={paired ? '#312e81' : MUTED}>
+              2
+            </text>
+            {paired && (
+              <line
+                x1={x + boxW / 2}
+                y1={58}
+                x2={x + boxW / 2}
+                y2={86}
+                stroke={EMERALD}
+                strokeWidth={2}
+                strokeDasharray="3 2"
+              />
+            )}
+          </g>
+        );
+      })}
+      {hasOverflowTwos && (
+        <text x={startX + shownTwos * (boxW + gap) + 4} y={50} fontSize={13} fontWeight={700} fill={MUTED}>
+          …
+        </text>
+      )}
+
+      {/* 5-ösök sora */}
+      <text x={90} y={104} textAnchor="end" fontSize={12.5} fontWeight={700} fill={PURPLE}>
+        {`5-ösök (${fivesCount} db):`}
+      </text>
+      {Array.from({ length: shownFives }, (_, i) => {
+        const x = startX + i * (boxW + gap);
+        const paired = i < shownPairs;
+        return (
+          <g key={`five-${i}`}>
+            <rect
+              x={x}
+              y={86}
+              width={boxW}
+              height={boxH}
+              rx={6}
+              fill={paired ? LILAC : '#f1f5f9'}
+              stroke={paired ? PURPLE : '#cbd5e1'}
+              strokeWidth={1.6}
+            />
+            <text x={x + boxW / 2} y={104} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={paired ? '#4c1d95' : MUTED}>
+              5
+            </text>
+            {paired && (
+              <g>
+                <rect x={x - 2} y={118} width={boxW + 4} height={20} rx={5} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.3} />
+                <text x={x + boxW / 2} y={132} textAnchor="middle" fontSize={11} fontWeight={800} fill="#065f46">
+                  10
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+      {hasOverflowFives && (
+        <text x={startX + shownFives * (boxW + gap) + 4} y={104} fontSize={13} fontWeight={700} fill={MUTED}>
+          …
+        </text>
+      )}
+
+      {/* Dupla 5-ös figyelmeztető kártya */}
+      {highlightDoubleFive && (
+        <g>
+          <rect x={24} y={146} width={W - 48} height={26} rx={6} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.4} />
+          <text x={W / 2} y={163} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#9f1239">
+            Figyelem: 25 = 5 · 5 és 50 = 2 · 5 · 5 két darab 5-öst ad! (125 = 5 · 5 · 5 hármat!)
+          </text>
+        </g>
+      )}
+
+      {note && (
+        <text x={W / 2} y={H - 6} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+          {note}
+        </text>
+      )}
+    </svg>
+  );
+}

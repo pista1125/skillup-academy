@@ -1,5 +1,11 @@
 import type { LessonBlock } from '../../../types';
-import { BaseConversionLadder, BasePlaceTable, BinaryDotCards } from './figures';
+import {
+  BaseConversionLadder,
+  BaseParityRuleCard,
+  BasePlaceTable,
+  BinaryDotCards,
+  BinaryGroupingCard,
+} from './figures';
 
 /**
  * 3.10 Számrendszerek – KIDOLGOZOTT FELADATOK (csak 8. osztályosoknak: '9-osztaly').
@@ -8,11 +14,11 @@ import { BaseConversionLadder, BasePlaceTable, BinaryDotCards } from './figures'
 export const szamrendszerekExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
-    body: `A 8. osztályos felvételin (különösen a gondolkodtatóbb, szöveges vagy „szabályjátékos” feladatokban) rendszeresen felbukkan a **kettes és más alapú számrendszer**. Gyakori kérdés az oda-vissza átváltás, a **számjegyek érvényessége**, a **kisebb-nagyobb összehasonlítás** különböző alapok között, illetve az **ismeretlen alap** megtalálása egy egyenlőségből. Ha biztosan kezeled a helyiérték-hatványokat, itt gyors és biztos pontokat szerezhetsz.`,
+    body: `A 8. osztályos felvételin (különösen a gondolkodtatóbb, szöveges vagy „szabályjátékos” feladatokban) rendszeresen felbukkan a **kettes és más alapú számrendszer**. Gyakori kérdés az oda-vissza átváltás, a **2-hatványos és csoportosításos gyorsítás** ($2 \\leftrightarrow 8 \\leftrightarrow 16$), a **számjegyek érvényessége**, a **paritás és $(b-1)$-gyel oszthatóság** más alapokban, a **kölcsönzéses kivonás**, illetve az **ismeretlen alap** megtalálása egy egyenlőségből.`,
     typicalTasks: [
       'Írd át a 101101₂ és a 234₅ számokat tízes számrendszerbe, majd az 58-at kettesbe és hármasba!',
-      'Melyik b alapú számrendszerben igaz az alábbi egyenlőség: 24_b + 35_b = 62_b?',
-      'Hány olyan b ≥ 2 számrendszer van, amelyben az 50₁₀ pontosan háromjegyű számként írható fel?',
+      'Alakítsd át a 11011010₂ számot tizenhatos és nyolcas számrendszerbe 4-es, illetve 3-as csoportosítással!',
+      'Melyik x ≥ 2 alapú számrendszerben igaz: 23_x = 17₁₀ vagy 24_x + 35_x = 62_x?',
     ],
   },
 
@@ -162,6 +168,40 @@ A 15-öt tizenhatosban az **F** betű jelöli, tehát lentről felfelé olvasva:
   },
   {
     type: 'example',
+    title: 'Gyors bináris–oktális és bináris–hexadecimális átváltás',
+    difficulty: 2,
+    basedOn: 'Kettes számrendszer és 2-hatványok gyors összeadásos átváltása',
+    problem: `Tízes számrendszerbe való átszámolás nélkül végezd el a következő átváltásokat!
+a) Írd át a **$11011010_2$** számot **tizenhatos** és **nyolcas** számrendszerbe!
+b) Írd át a **$3\\text{F}_{16}$** és az **$507_8$** számokat **kettes** számrendszerbe!`,
+    steps: [
+      {
+        text: `**a) Tizenhatosba ($16 = 2^4$)** jobbról balra 4-es blokkokra osztjuk a biteket:
+$$
+1101 \\mid 1010
+$$
+- $1101_2 = 8 + 4 + 1 = 13 \\to \\mathbf{\\text{D}}$
+- $1010_2 = 8 + 2 = 10 \\to \\mathbf{\\text{A}}$
+
+Tehát $11011010_2 = \\mathbf{\\text{DA}_{16}}$.
+
+**Nyolcasba ($8 = 2^3$)** jobbról balra 3-as blokkokra osztjuk (a bal szélső $11$-et egy vezető $0$-val egészítjük ki):
+$$
+011 \\mid 011 \\mid 010
+$$
+- $011_2 = 3$, $011_2 = 3$, $010_2 = 2 \\implies \\mathbf{332_8}$. *(Ellenőrzés tízesben: $13 \\cdot 16 + 10 = 218$, és $3 \\cdot 64 + 3 \\cdot 8 + 2 = 192 + 24 + 2 = 218$. ✓)*`,
+        figure: <BinaryGroupingCard />,
+      },
+      {
+        text: `**b)** Visszafelé minden tizenhatos jegyet 4 bitre, minden nyolcas jegyet 3 bitre bontunk:
+- $3\\text{F}_{16}$: $3 = 0011_2$, $\\text{F} = 15 = 1111_2 \\implies 0011\\,1111_2 = \\mathbf{111111_2}$ (a vezető nullák elhagyhatók!).
+- $507_8$: $5 = 101_2$, $0 = 000_2$, $7 = 111_2 \\implies \\mathbf{101000111_2}$. *(Figyeld meg: a középső $0$-ból három darab $0$-t kötelező kiírni!)*`,
+      },
+    ],
+    answer: `a) $\\text{DA}_{16}$ és $332_8$; b) $111111_2$ és $101000111_2$.`,
+  },
+  {
+    type: 'example',
     title: 'Összeadás és kivonás más számrendszerben',
     difficulty: 2,
     basedOn: 'Műveletek és összefüggések számrendszerekben',
@@ -200,12 +240,50 @@ Eredmény: **$223_5$**. *(Ellenőrzés: $107 - 44 = 63 = 2 \\cdot 25 + 2 \\cdot 
   },
   {
     type: 'example',
+    title: 'Kivonás és kölcsönzés más számrendszerekben',
+    difficulty: 2,
+    basedOn: 'Műveletek és összefüggések számrendszerekben',
+    problem: `Végezd el a kivonásokat közvetlenül az adott számrendszerben (figyelve a nullákon való átkölcsönzésre!), majd ellenőrizd tízesben!
+a) $10010_2 - 1101_2$
+b) $302_5 - 134_5$
+c) $412_8 - 157_8$`,
+    steps: [
+      {
+        text: `**a)** Kettesben kölcsönzéskor $+2$ érkezik, és ha nullán lépünk át, a köztes 0-ból $2 - 1 = 1$ lesz:
+- Egyesek ($1$): $0 - 1$ nem megy, kölcsönzünk a kettesektől ($1 \\to 0$): $(0 + 2) - 1 = \\mathbf{1}$.
+- Kettesek ($2$): maradt $0$, $0 - 0 = \\mathbf{0}$.
+- Négyesek ($4$): $0 - 1$ nem megy; a nyolcasok helyén $0$ áll, ezért a tizenhatosoktól ($1 \\to 0$) kölcsönzünk, így a nyolcasok helyén $1$ marad: $(0 + 2) - 1 = \\mathbf{1}$.
+- Nyolcasok ($8$): $1 - 1 = 0$, tizenhatosok: $0$.
+
+Eredmény: **$101_2$**. *(Ellenőrzés: $18 - 13 = 5 = 4 + 1 = 101_2$. ✓)*`,
+      },
+      {
+        text: `**b)** Ötösben kölcsönzéskor $+5$ érkezik, a köztes 0-ból $5 - 1 = 4$ marad:
+- Egyesek: $2 - 4$ nem megy, az ötösök helyén $0$ áll, így a huszonötösöktől ($3 \\to 2$) kölcsönzünk! A köztes $0$ helyére **4** kerül, az egyesekhez $+5$: $(2 + 5) - 4 = \\mathbf{3}$.
+- Ötösök: $4 - 3 = \\mathbf{1}$.
+- Huszonötösök: $2 - 1 = \\mathbf{1}$.
+
+Eredmény: **$113_5$**. *(Ellenőrzés: $77 - 44 = 33 = 25 + 5 + 3 = 113_5$. ✓)*`,
+      },
+      {
+        text: `**c)** Nyolcasban kölcsönzéskor $+8$ érkezik:
+- Egyesek: $2 - 7$ nem megy, kölcsönzünk 1 nyolcast ($1 \\to 0$): $(2 + 8) - 7 = \\mathbf{3}$.
+- Nyolcasok: maradt $0$; $0 - 5$ nem megy, kölcsönzünk a 64-esektől ($4 \\to 3$): $(0 + 8) - 5 = \\mathbf{3}$.
+- Hatvannégyesek: $3 - 1 = \\mathbf{2}$.
+
+Eredmény: **$233_8$**. *(Ellenőrzés: $266 - 111 = 155 = 2 \\cdot 64 + 3 \\cdot 8 + 3$. ✓)*`,
+      },
+    ],
+    answer: `a) $101_2$; b) $113_5$; c) $233_8$.`,
+  },
+  {
+    type: 'example',
     title: 'Különböző számrendszerű számok sorrendje és párossága',
     difficulty: 2,
-    basedOn: 'Kettes, hármas, ötös, nyolcas és tizenhatos számrendszer',
+    basedOn: 'Oszthatósági és paritási szabályok más számrendszerben',
     problem: `Adott négy szám: **$11010_2$**, **$221_3$**, **$104_5$**, **$33_8$**.
 a) Tedd őket növekvő sorrendbe!
-b) Melyikük **páros**?`,
+b) Melyikük **páros**, és melyik osztható közülük **4-gyel**?`,
     steps: [
       {
         text: `**a)** Váltsuk át mindegyiket tízes számrendszerbe:
@@ -217,10 +295,14 @@ b) Melyikük **páros**?`,
 Növekvő sorrendben: $221_3 < 11010_2 < 33_8 < 104_5$ (mert $25 < 26 < 27 < 29$).`,
       },
       {
-        text: `**b)** Csak a **$11010_2$** ($= 26$) páros! Figyeld meg a csapdát: a $104_5$ utolsó jegye 4, mégis **páratlan** ($29$), mert az ötös alap páratlan, és a jegyek összege $1 + 0 + 4 = 5$ páratlan!`,
+        text: `**b)** Csak a **$11010_2$** ($= 26$) páros! Figyeld meg a két szabályt átváltás nélkül is:
+- Páros alapok ($2, 8$): az utolsó jegy dönt ($11010_2$ végén $0$ → páros; $33_8$ végén $3$ → páratlan).
+- Páratlan alapok ($3, 5$): a **számjegyek összege** dönt! A $104_5$ utolsó jegye 4, mégis **páratlan**, mert $1 + 0 + 4 = 5$ páratlan; a $221_3$-nál $2 + 2 + 1 = 5$ szintén páratlan.
+- **4-gyel oszthatóság:** négy számból csak a páros $26$ jöhetne szóba, de $26$ nem osztható 4-gyel (hiszen $11010_2$ utolsó két jegye $10$, nem $00$!). Tehát **egyik sem** osztható 4-gyel.`,
+        figure: <BaseParityRuleCard />,
       },
     ],
-    answer: `a) $221_3 < 11010_2 < 33_8 < 104_5$; b) csak a $11010_2$.`,
+    answer: `a) $221_3 < 11010_2 < 33_8 < 104_5$; b) csak a $11010_2$ páros, 4-gyel egyik sem osztható.`,
   },
 
   // ── Felvételi szintű feladatok (difficulty: 3) ─────────────
@@ -229,7 +311,7 @@ Növekvő sorrendben: $221_3 < 11010_2 < 33_8 < 104_5$ (mert $25 < 26 < 27 < 29$
     type: 'example',
     title: 'Ismeretlen számrendszer alapjának meghatározása',
     difficulty: 3,
-    basedOn: 'Műveletek és összefüggések számrendszerekben',
+    basedOn: 'Ismeretlen alapú számrendszeres felvételi egyenletek',
     problem: `Határozd meg a $b$ számrendszer alapját ($b \\ge 2$ egész), ha:
 a) $\\overline{35}_b = 29_{10}$
 b) $24_b + 35_b = 62_b$`,
@@ -253,6 +335,48 @@ Ellenőrzés: minden szereplő számjegy ($2, 3, 4, 5, 6$) kisebb 7-nél! Tízes
       },
     ],
     answer: `a) $b = 8$; b) $b = 7$.`,
+  },
+  {
+    type: 'example',
+    title: 'Ismeretlen alapú felvételi egyenletek (23ₓ = 17₁₀ és többjegyű egyenlet)',
+    difficulty: 3,
+    basedOn: 'Ismeretlen alapú számrendszeres felvételi egyenletek',
+    problem: `Oldd meg az alábbi ismeretlen alapú egyenleteket ($x \\ge 2$ egész szám)! Mindig ellenőrizd a számjegyek érvényességét is!
+a) $\\overline{23}_x = 17_{10}$
+b) $\\overline{121}_x = 36_{10}$
+c) $52_x - 24_x = 25_x$
+d) $\\overline{35}_x = 20_{10}$`,
+    steps: [
+      {
+        text: `**a)** Számjegykorlát: $x > 3$. Helyiértékes egyenlet:
+$$
+2x + 3 = 17 \\implies 2x = 14 \\implies x = \\mathbf{7}
+$$
+Mindkét jegy ($2, 3$) kisebb $7$-nél. ✓`,
+      },
+      {
+        text: `**b)** Számjegykorlát: $x > 2$. A háromjegyű szám felbontása:
+$$
+x^2 + 2x + 1 = 36 \\implies (x + 1)^2 = 36
+$$
+Mivel $x \\ge 2$ pozitív egész, csak $x + 1 = 6$ lehetséges, ahonnan $x = \\mathbf{5}$. *(Ellenőrzés: $1, 2 < 5$, és $25 + 10 + 1 = 36$. ✓)*`,
+      },
+      {
+        text: `**c)** Számjegykorlát: a legnagyobb jegy az 5, tehát $x \\ge 6$. Írjuk fel tízesben:
+$$
+(5x + 2) - (2x + 4) = 2x + 5 \\implies 3x - 2 = 2x + 5 \\implies x = \\mathbf{7}
+$$
+Minden számjegy ($2, 4, 5$) kisebb $7$-nél; tízesben $37 - 18 = 19 = 2 \\cdot 7 + 5$. ✓`,
+      },
+      {
+        text: `**d)** Számjegykorlát: szerepel benne az $5$-ös jegy, tehát kötelező, hogy $x \\ge 6$.
+$$
+3x + 5 = 20 \\implies 3x = 15 \\implies x = 5
+$$
+Mivel $5$-ös számrendszerben **nem létezik $5$-ös számjegy**, az $x = 5$ **hamis gyök**: az egyenletnek **nincs megoldása**!`,
+      },
+    ],
+    answer: `a) $x = 7$; b) $x = 5$; c) $x = 7$; d) nincs megoldás (mert $x = 5$ esetén az 5-ös jegy érvénytelen).`,
   },
   {
     type: 'example',
@@ -332,9 +456,21 @@ $$`,
     right: `$4 + 3 = 7 = 1 \\cdot 5 + 2$, tehát **2**-t írunk le és **1**-et viszünk át: $34_5 + 13_5 = 102_5$.`,
   },
   {
+    type: 'mistake',
+    title: 'Páratlan alapnál az utolsó jegyből állapítja meg a párosságot',
+    wrong: `„A $242_7$ páros szám, mert az utolsó számjegye 2.”`,
+    why: `Páratlan alapnál ($b = 7$) a magasabb helyi értékek ($7, 49, \\dots$) is páratlanok! Itt $242_7 = 2 \\cdot 49 + 4 \\cdot 7 + 2 = 98 + 28 + 2 = 128$ véletlenül páros, de csak azért, mert a jegyek összege $2 + 4 + 2 = 8$ páros. Ugyanazzal a $2$-es végződéssel a $142_7 = 49 + 28 + 2 = 79$ már **páratlan**!`,
+    right: `Páratlan alapban mindig a **számjegyek összegének** paritását vizsgáld: ha az összeg páros, a szám páros; ha páratlan, a szám páratlan.`,
+  },
+  {
     type: 'tip',
     title: 'Mindig ellenőrizz visszafelé (tízesben)!',
-    body: `Ha 10-esből átírtál egy számot $b$-esbe, vagy összeadtál két számot $b$ alapban, **10 másodperc alatt** ellenőrizheted: számold ki a $b$ alapú végeredmény értékét tízesben a helyi értékekkel! Ha visszakapod az eredeti számot, biztosan nem fordítottad meg a jegyeket és nem számoltál el maradékot.`,
+    body: `Ha 10-esből átírtál egy számot $b$-esbe, vagy összeadtál / kivontál két számot $b$ alapban, **10 másodperc alatt** ellenőrizheted: számold ki a $b$ alapú végeredmény értékét tízesben a helyi értékekkel! Ha visszakapod az eredeti eredményt, biztosan nem fordítottad meg a jegyeket és nem számoltál el átvitelt vagy kölcsönzést.`,
+  },
+  {
+    type: 'tip',
+    title: '2-es ↔ 8-as ↔ 16-os: kerüld el a felesleges tízes átváltást!',
+    body: `Ha $2$-es és $8$-as vagy $16$-os között kell váltanod, ne számold át tízesbe! A **3-as** ($8=2^3$) és **4-es** ($16=2^4$) bitcsoportosítás gyorsabb, és sokkal kisebb az esélye a számolási hibának.`,
   },
 
   // ── Így jöhet a felvételin (exam-task) ─────────────────────
@@ -384,6 +520,49 @@ Ellenőrzés: minden számjegy ($1, 2, 4, 5$) kisebb 7-nél! Tízesben: $12 + 18
       `a) 2 pont: 1 pont a helyes átírásért ($101011_2$), 1 pont a helyes összegért ($111000_2$).`,
       `b) 2 pont: 1 pont a három helyes tízesbeli értékért (34, 39, 42), 1 pont a helyes sorrendért.`,
       `c) 2 pont: 1 pont a helyes egyenlet felírásáért, 1 pont a $b = 7$ megoldásért és érvényességi ellenőrzésért.`,
+    ],
+  },
+  {
+    type: 'exam-task',
+    title: 'Felvételi gyakorló — csoportosítás, paritás és másodfokú alapkeresés',
+    points: 6,
+    problem: `Oldd meg az alábbi feladatokat!
+a) Írd át a **$10111101_2$** számot **tizenhatos** számrendszerbe közvetlen 4-es csoportosítással!
+b) Átváltás nélkül döntsd el és indokold: osztható-e **5-tel** a $341_6$ szám, és **páros**-e a $214_5$ szám?
+c) Melyik $x \\ge 2$ alapú számrendszerben teljesül a $\\overline{132}_x = 42_{10}$ egyenlet?`,
+    steps: [
+      {
+        text: `**a)** Osszuk fel a $10111101_2$ számot jobbról balra 4-es blokkokra:
+$$
+1011 \\mid 1101
+$$
+- $1011_2 = 8 + 2 + 1 = 11 \\to \\mathbf{\\text{B}}$
+- $1101_2 = 8 + 4 + 1 = 13 \\to \\mathbf{\\text{D}}$
+
+Tehát $10111101_2 = \\mathbf{\\text{BD}_{16}}$.`,
+      },
+      {
+        text: `**b)** Alkalmazzuk a más alapú szabályokat:
+- $341_6$ oszthatósága $5 = (6 - 1)$-gyel: a számjegyek összege $3 + 4 + 1 = 8$, ami **nem osztható 5-tel**, ezért a $341_6$ **nem osztható 5-tel**. *(Tízesben $3\\cdot 36 + 24 + 1 = 133$, valóban nem. ✓)*
+- $214_5$ paritása: mivel az alap ($5$) **páratlan**, a számjegyek összege dönt: $2 + 1 + 4 = 7$ **páratlan**, ezért a $214_5$ **páratlan**. *(Tízesben $50 + 5 + 4 = 59$. ✓)*`,
+      },
+      {
+        text: `**c)** Számjegykorlát: $x \\ge 4$. Írjuk fel a $\\overline{132}_x$ számot tízesben:
+$$
+x^2 + 3x + 2 = 42 \\implies x(x + 3) = 40
+$$
+Pozitív egészekre próbálva ($x \\ge 4$):
+- $x = 4$: $4 \\cdot 7 = 28 < 40$
+- $x = 5$: $5 \\cdot 8 = 40$ ✓
+
+Tehát $x = \\mathbf{5}$. Minden számjegy ($1, 2, 3$) kisebb $5$-nél! ✓`,
+      },
+    ],
+    answer: `a) $\\text{BD}_{16}$; b) a $341_6$ nem osztható 5-tel, a $214_5$ páratlan; c) $x = 5$.`,
+    scoring: [
+      `a) 2 pont: 1 pont a helyes 4-es blokkokért ($1011 \\mid 1101$), 1 pont a $\\text{BD}_{16}$ eredményért.`,
+      `b) 2 pont: 1 pont a $341_6$ oszthatóságának helyes indoklásáért, 1 pont a $214_5$ paritásának helyes indoklásáért.`,
+      `c) 2 pont: 1 pont a helyes egyenletért ($x^2 + 3x + 2 = 42$), 1 pont az $x = 5$ megoldásért és érvényességi ellenőrzésért.`,
     ],
   },
   {

@@ -535,3 +535,217 @@ export function RemainderCycleWheel({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 6. Négyzetszámok és osztók száma táblázat
+// ─────────────────────────────────────────────────────────────
+
+export interface SquareDivisorRow {
+  n: number;
+  divisors: string;
+  count: number;
+  note?: string;
+}
+
+const DEFAULT_SQUARE_ROWS: SquareDivisorRow[] = [
+  { n: 1, divisors: '1', count: 1, note: '1 = 1·1 (csak 1 osztó)' },
+  { n: 4, divisors: '1, 2, 4', count: 3, note: '2² (prím négyzete)' },
+  { n: 6, divisors: '1, 2, 3, 6', count: 4, note: 'nem négyzetszám' },
+  { n: 9, divisors: '1, 3, 9', count: 3, note: '3² (prím négyzete)' },
+  { n: 12, divisors: '1, 2, 3, 4, 6, 12', count: 6, note: 'nem négyzetszám' },
+  { n: 16, divisors: '1, 2, 4, 8, 16', count: 5, note: '4² (négyzetszám)' },
+  { n: 25, divisors: '1, 5, 25', count: 3, note: '5² (prím négyzete)' },
+];
+
+/**
+ * Összehasonlító táblázat kis számok osztóiról és az osztók darabszámáról.
+ * Kiemeli, hogy a négyzetszámoknak (1, 4, 9, 16, 25) páratlan számú osztójuk van.
+ */
+export function SquareDivisorTable({
+  rows = DEFAULT_SQUARE_ROWS,
+  title = 'Osztók száma: négyzetszámok vs. nem négyzetszámok',
+  hideCounts = false,
+  maxWidth = 450,
+}: {
+  rows?: SquareDivisorRow[];
+  title?: string;
+  hideCounts?: boolean;
+  maxWidth?: number;
+}) {
+  const W = 450;
+  const padX = 12;
+  const topY = 28;
+  const hdrH = 26;
+  const rowH = 28;
+  const H = topY + hdrH + rows.length * rowH + 28;
+
+  const col1 = padX;
+  const w1 = 44;
+  const col2 = col1 + w1;
+  const w2 = 166;
+  const col3 = col2 + w2;
+  const w3 = 72;
+  const col4 = col3 + w3;
+  const w4 = W - padX - col4;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ maxWidth }}>
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        {title}
+      </text>
+
+      {/* Fejléc */}
+      <rect x={padX} y={topY} width={W - 2 * padX} height={hdrH} rx={5} fill="#f1f5f9" stroke="#cbd5e1" strokeWidth={1.2} />
+      <text x={col1 + w1 / 2} y={topY + 17} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Szám
+      </text>
+      <text x={col2 + 8} y={topY + 17} fontSize={11} fontWeight={700} fill={SLATE}>
+        Pozitív osztók
+      </text>
+      <text x={col3 + w3 / 2} y={topY + 17} textAnchor="middle" fontSize={11} fontWeight={700} fill={SLATE}>
+        Osztószám
+      </text>
+      <text x={col4 + 8} y={topY + 17} fontSize={11} fontWeight={700} fill={SLATE}>
+        Megjegyzés
+      </text>
+
+      {rows.map((r, i) => {
+        const y = topY + hdrH + i * rowH;
+        const isOdd = r.count % 2 === 1;
+        const rowBg = isOdd ? SOFT_EMERALD : i % 2 === 0 ? '#ffffff' : '#f8fafc';
+        const stroke = isOdd ? EMERALD : '#e2e8f0';
+        const badgeBg = isOdd ? '#a7f3d0' : SOFT_INDIGO;
+        const badgeText = isOdd ? '#065f46' : '#312e81';
+        return (
+          <g key={`sq-${r.n}-${i}`}>
+            <rect x={padX} y={y + 2} width={W - 2 * padX} height={rowH - 3} rx={5} fill={rowBg} stroke={stroke} strokeWidth={isOdd ? 1.4 : 1} />
+            <text x={col1 + w1 / 2} y={y + 19} textAnchor="middle" fontSize={13} fontWeight={700} fill={isOdd ? '#065f46' : SLATE}>
+              {r.n}
+            </text>
+            <text x={col2 + 8} y={y + 19} fontSize={11.5} fontWeight={500} fill={SLATE}>
+              {r.divisors}
+            </text>
+            <rect x={col3 + 11} y={y + 5} width={w3 - 22} height={rowH - 9} rx={5} fill={badgeBg} />
+            <text x={col3 + w3 / 2} y={y + 19} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={badgeText}>
+              {hideCounts ? '?' : `${r.count} db`}
+            </text>
+            <text x={col4 + 8} y={y + 18.5} fontSize={10.5} fontWeight={isOdd ? 600 : 400} fill={isOdd ? '#065f46' : MUTED}>
+              {r.note ?? (isOdd ? 'páratlan → négyzetszám' : 'páros')}
+            </text>
+          </g>
+        );
+      })}
+
+      <text x={W / 2} y={H - 8} textAnchor="middle" fontSize={11} fontWeight={600} fill={EMERALD}>
+        Zölddel jelölve a négyzetszámok — ezeknek van páratlan számú osztójuk
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Közös maradék vs. közös hiány (számegyeneses összehasonlítás)
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Nyílmentes számegyenesen hasonlítja össze a közös maradék (`k·L + r`) és a közös hiány (`k·L - h`) esetét.
+ */
+export function CommonRemainderDiagram({
+  lcm = 24,
+  sameRemainder = 3,
+  sameDeficit = 2,
+  maxWidth = 450,
+}: {
+  lcm?: number;
+  sameRemainder?: number;
+  sameDeficit?: number;
+  maxWidth?: number;
+}) {
+  const W = 450;
+  const H = 186;
+  const x0 = 34;
+  const segW = 174;
+  const jumpDx = 42;
+  const xs = [x0, x0 + segW, x0 + 2 * segW];
+  const lineStart = x0 - 16;
+  const lineEnd = x0 + 2 * segW + jumpDx + 22;
+
+  const y1 = 64;
+  const y2 = 144;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Azonos maradék és azonos hiány összehasonlítása" style={{ maxWidth }}>
+      {/* 1. sor: Azonos maradék (L + r) */}
+      <text x={lineStart} y={20} fontSize={12} fontWeight={700} fill={INDIGO}>
+        {`1. Azonos maradék (+${sameRemainder}): N = k · ${lcm} + ${sameRemainder}`}
+      </text>
+      <line x1={lineStart} x2={lineEnd} y1={y1} y2={y1} stroke={SLATE} strokeWidth={1.8} />
+      {xs.map((xm, idx) => {
+        const m = idx * lcm;
+        const xr = xm + jumpDx;
+        return (
+          <g key={`rem-${idx}`}>
+            <line x1={xm} x2={xm} y1={y1 - 7} y2={y1 + 7} stroke={SLATE} strokeWidth={1.8} />
+            <text x={xm} y={y1 + 23} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={SLATE}>
+              {m}
+            </text>
+            {idx > 0 && (
+              <g>
+                <path
+                  d={`M ${xm} ${y1 - 6} Q ${(xm + xr) / 2} ${y1 - 30} ${xr} ${y1 - 6}`}
+                  fill="none"
+                  stroke={INDIGO}
+                  strokeWidth={1.8}
+                />
+                <text x={(xm + xr) / 2} y={y1 - 24} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={INDIGO}>
+                  {`+${sameRemainder}`}
+                </text>
+                <circle cx={xr} cy={y1} r={5} fill={INDIGO} stroke="#fff" strokeWidth={1.5} />
+                <rect x={xr - 14} y={y1 + 11} width={28} height={17} rx={5} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.1} />
+                <text x={xr} y={y1 + 23} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#312e81">
+                  {m + sameRemainder}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+
+      {/* 2. sor: Azonos hiány (L - h) */}
+      <text x={lineStart} y={102} fontSize={12} fontWeight={700} fill={ROSE}>
+        {`2. Azonos hiány (−${sameDeficit}): N = k · ${lcm} − ${sameDeficit}`}
+      </text>
+      <line x1={lineStart} x2={lineEnd} y1={y2} y2={y2} stroke={SLATE} strokeWidth={1.8} />
+      {xs.map((xm, idx) => {
+        const m = idx * lcm;
+        const xh = xm - jumpDx;
+        return (
+          <g key={`def-${idx}`}>
+            <line x1={xm} x2={xm} y1={y2 - 7} y2={y2 + 7} stroke={SLATE} strokeWidth={1.8} />
+            <text x={xm} y={y2 + 23} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={SLATE}>
+              {m}
+            </text>
+            {idx > 0 && (
+              <g>
+                <path
+                  d={`M ${xm} ${y2 - 6} Q ${(xm + xh) / 2} ${y2 - 30} ${xh} ${y2 - 6}`}
+                  fill="none"
+                  stroke={ROSE}
+                  strokeWidth={1.8}
+                />
+                <text x={(xm + xh) / 2} y={y2 - 24} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={ROSE}>
+                  {`−${sameDeficit}`}
+                </text>
+                <circle cx={xh} cy={y2} r={5} fill={ROSE} stroke="#fff" strokeWidth={1.5} />
+                <rect x={xh - 14} y={y2 + 11} width={28} height={17} rx={5} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.1} />
+                <text x={xh} y={y2 + 23} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#9f1239">
+                  {m - sameDeficit}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}

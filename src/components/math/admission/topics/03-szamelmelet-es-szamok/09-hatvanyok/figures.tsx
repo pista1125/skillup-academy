@@ -503,3 +503,107 @@ export function LastDigitCycle({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 7. Hatványok összehasonlítása közös kitevővel / közös alappal
+// ─────────────────────────────────────────────────────────────
+
+export function PowerCompareDiagram({
+  leftOrig = '2³⁰',
+  leftRewrite = '(2³)¹⁰ = 8¹⁰',
+  rightOrig = '3²⁰',
+  rightRewrite = '(3²)¹⁰ = 9¹⁰',
+  relation = '<',
+  commonNote = 'Közös kitevő (10): elég az alapokat összehasonlítani (8 < 9)',
+  maxWidth = 450,
+}: {
+  leftOrig?: string;
+  leftRewrite?: string;
+  rightOrig?: string;
+  rightRewrite?: string;
+  relation?: '<' | '>' | '=';
+  commonNote?: string;
+  maxWidth?: number;
+}) {
+  const W = 450;
+  const H = 176;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Hatványok összehasonlítása: ${leftOrig} és ${rightOrig}`} style={{ maxWidth }}>
+      {/* Bal oszlop */}
+      <rect x={16} y={12} width={174} height={42} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} />
+      <text x={103} y={39} textAnchor="middle" fontSize={21} fontWeight={800} fill="#4c1d95">
+        {leftOrig}
+      </text>
+      <line x1={103} y1={54} x2={103} y2={76} stroke={PURPLE} strokeWidth={1.8} />
+      <rect x={16} y={76} width={174} height={44} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={103} y={104} textAnchor="middle" fontSize={16.5} fontWeight={800} fill="#312e81">
+        {leftRewrite}
+      </text>
+
+      {/* Középső relációs jel */}
+      <circle cx={225} cy={33} r={16} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.4} />
+      <text x={225} y={39} textAnchor="middle" fontSize={18} fontWeight={800} fill={MUTED}>
+        ?
+      </text>
+      <circle cx={225} cy={98} r={17} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.8} />
+      <text x={225} y={105} textAnchor="middle" fontSize={20} fontWeight={800} fill="#065f46">
+        {relation}
+      </text>
+
+      {/* Jobb oszlop */}
+      <rect x={260} y={12} width={174} height={42} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} />
+      <text x={347} y={39} textAnchor="middle" fontSize={21} fontWeight={800} fill="#4c1d95">
+        {rightOrig}
+      </text>
+      <line x1={347} y1={54} x2={347} y2={76} stroke={PURPLE} strokeWidth={1.8} />
+      <rect x={260} y={76} width={174} height={44} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={347} y={104} textAnchor="middle" fontSize={16.5} fontWeight={800} fill="#312e81">
+        {rightRewrite}
+      </text>
+
+      {/* Alsó összefoglaló sáv */}
+      <rect x={16} y={134} width={418} height={30} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.3} />
+      <text x={225} y={153} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#065f46">
+        {commonNote}
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 8. Hatványok összeadása és kivonása kiemeléssel
+// ─────────────────────────────────────────────────────────────
+
+export function PowerFactorOutCard({ maxWidth = 450 }: { maxWidth?: number }) {
+  const W = 450;
+  const H = 192;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Hatványok összeadása és kivonása a kisebb hatvány kiemelésével" style={{ maxWidth }}>
+      {/* 1. sor: összeadás kiemeléssel */}
+      <rect x={12} y={10} width={426} height={58} rx={9} fill={LILAC} stroke={PURPLE} strokeWidth={1.6} />
+      <text x={24} y={29} fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        Azonos hatványok összeadása (kiemelés):
+      </text>
+      <text x={225} y={54} textAnchor="middle" fontSize={16} fontWeight={800} fill="#4c1d95">
+        2¹⁰ + 2¹⁰ = 2¹⁰ · (1 + 1) = 2¹⁰ · 2¹ = 2¹¹
+      </text>
+
+      {/* 2. sor: különböző kitevők kivonása kiemeléssel */}
+      <rect x={12} y={78} width={426} height={58} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.6} />
+      <text x={24} y={97} fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        Különböző kitevők kivonása (a kisebb hatványt emeljük ki!):
+      </text>
+      <text x={225} y={122} textAnchor="middle" fontSize={16} fontWeight={800} fill="#312e81">
+        3¹¹ − 3¹⁰ = 3¹⁰ · (3 − 1) = 2 · 3¹⁰
+      </text>
+
+      {/* 3. sor: figyelmeztetés */}
+      <rect x={12} y={146} width={426} height={36} rx={8} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.5} />
+      <text x={225} y={168} textAnchor="middle" fontSize={12} fontWeight={700} fill="#9f1239">
+        Tilos: 2¹⁰ + 2¹⁰ ≠ 2²⁰ és ≠ 4¹⁰ (összeadásra nincs kitevős szabály!)
+      </text>
+    </svg>
+  );
+}

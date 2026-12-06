@@ -1,10 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
+  CommonRemainderDiagram,
   DivisionWithRemainderBar,
   DivisorPairsArc,
   MultipleJumpLine,
   RectangleFactorModels,
   RemainderCycleWheel,
+  SquareDivisorTable,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -248,6 +250,40 @@ b) 8:00 és 10:00 között (a 8:00-t és a 10:00-t is beleszámítva) hány alka
     answer: `a) 8:30-kor; b) 5 alkalommal.`,
   },
 
+  {
+    type: 'example',
+    title: 'Négyzetszámok és pontosan 3 vagy páratlan számú osztójú számok',
+    difficulty: 2,
+    basedOn: 'Páratlan számú osztó = négyzetszám (és osztók száma kis számoknál)',
+    levels: FELSO,
+    problem: `Vizsgáljuk az **$1$-től $50$-ig** terjedő pozitív egész számokat!
+a) Hánynak van közülük **páratlan számú** pozitív osztója? Sorold fel őket!
+b) Melyek azok, amelyeknek **pontosan 3** pozitív osztójuk van?`,
+    steps: [
+      {
+        text: `**a)** Egy számnak pontosan akkor van páratlan sok osztója, ha **négyzetszám** ($k \\cdot k$). Az $1$-től $50$-ig terjedő négyzetszámok:
+- $1^2 = 1$ (1 osztó: 1)
+- $2^2 = 4$ (3 osztó: 1, 2, 4)
+- $3^2 = 9$ (3 osztó: 1, 3, 9)
+- $4^2 = 16$ (5 osztó: 1, 2, 4, 8, 16)
+- $5^2 = 25$ (3 osztó: 1, 5, 25)
+- $6^2 = 36$ (9 osztó)
+- $7^2 = 49$ (3 osztó: 1, 7, 49)
+
+A következő már $8^2 = 64 > 50$, tehát összesen **7 darab** ilyen szám van: **1, 4, 9, 16, 25, 36, 49**.`,
+        figure: <SquareDivisorTable />,
+      },
+      {
+        text: `**b)** Pontosan **3** osztója csak a **prímszámok négyzeteinek** van ($1, p, p^2$). A fenti listából:
+- az $1$-nek csak $1$ osztója van;
+- a $16 = 4^2$-nak $5$, a $36 = 6^2$-nak $9$ osztója van (összetett alapok!).
+
+Így a pontosan 3 osztójú számok 50-ig: **4, 9, 25, 49** (4 darab).`,
+      },
+    ],
+    answer: `a) 7 darab (1, 4, 9, 16, 25, 36, 49); b) 4, 9, 25, 49.`,
+  },
+
   // ── 3. Felvételi szintű feladatok ───────────────────────────
   { type: 'section', title: 'Felvételi szintű feladatok' },
   {
@@ -344,6 +380,47 @@ Az 506 teljes ciklus után (2024. gyöngy: S) a 3. elem következik: P (2025.), 
     answer: `28.`,
   },
 
+  {
+    type: 'example',
+    title: 'Hiányos maradékos szöveges feladat',
+    difficulty: 3,
+    basedOn: 'Közös maradékos felvételi feladatok lépésről lépésre',
+    levels: FELSO,
+    problem: `Marci az üveggolyóit díszdobozokba rendezi.
+- Ha **4-esével** teszi őket dobozokba, **2 golyó** marad ki.
+- Ha **6-osával** csomagolja őket, **4 golyó** marad ki.
+- Ha **8-asával** csomagolja őket, **6 golyó** marad ki.
+a) Ha $10$-nél több golyója van, **legalább** hány golyója lehet Marcinak?
+b) Kiderül, hogy a golyók száma **50 és 90 közé** esik, és **7-esével** csomagolva egyetlen golyó sem marad ki. Hány golyója van Marcinak?`,
+    steps: [
+      {
+        text: `**a) Közös hiány felismerése:** nézzük meg, mennyire van szükség mindegyik esetben egy újabb teljes dobozhoz:
+- $4 - 2 = \\mathbf{2}$ hiányzik,
+- $6 - 4 = \\mathbf{2}$ hiányzik,
+- $8 - 6 = \\mathbf{2}$ hiányzik!
+
+Tehát ha hozzáadnánk **2** golyót ($N + 2$), az már maradék nélkül osztható lenne $4$-gyel, $6$-tal és $8$-cal is. A $4, 6, 8$ legkisebb pozitív közös többszöröse a **24** (mert $8, 16, \\mathbf{24}$ osztható $4$-gyel és $6$-tal is).
+Így $N + 2 \\in \\{24, 48, 72, 96, \\dots\\}$, vagyis:
+$$
+N \\in \\{22, 46, 70, 94, \\dots\\}
+$$
+A legkisebb $10$-nél nagyobb megoldás tehát a **22**.`,
+        figure: <CommonRemainderDiagram lcm={24} sameRemainder={2} sameDeficit={2} />,
+      },
+      {
+        text: `**b)** Az $50$ és $90$ közé eső egyetlen jelölt a listánkból a **70** ($3 \\cdot 24 - 2 = 70$).
+Ellenőrizzük minden feltételre:
+- $70 : 4 = 17$, maradék **2** ✓
+- $70 : 6 = 11$, maradék **4** ✓
+- $70 : 8 = 8$, maradék **6** ✓
+- $70 : 7 = 10$, maradék **0** ✓
+
+Tehát Marcinak pontosan **70** golyója van.`,
+      },
+    ],
+    answer: `a) legalább 22 golyó; b) 70 golyó.`,
+  },
+
   // ── 4. Tipikus hibák feladatmegoldás közben ─────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
   {
@@ -368,6 +445,14 @@ Az 506 teljes ciklus után (2024. gyöngy: S) a 3. elem következik: P (2025.), 
     wrong: `„Hétfő + 7 nap = vasárnap.” vagy „Ha a maradék 0, az az 1. elem a sorozatban.”`,
     why: `7 nap múlva **ugyanaz** a nap van (hétfő + 7 = hétfő), nem a megelőző! Egy $k$ hosszú ciklusban pedig a **0 maradék** mindig a ciklus **utolsó ($k$-adik)** elemét jelenti.`,
     right: `Számolj $n = q \\cdot k + r$ alakkal: $r = 0$ esetén a ciklus $k$-adik (utolsó) eleme jön, $r = 1$ esetén az 1. elem.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Azonos hiánynál hozzáadja a hiányt az LKKT-hoz',
+    levels: FELSO,
+    wrong: `„A 4, 6, 8 osztóknál 2 hiányzik, a közös többszörös 24, tehát a keresett szám $24 + 2 = 26$.”`,
+    why: `Ha a $26$-ot elosztjuk $4$-gyel, $6$-tal vagy $8$-cal, mindenhol **$2$** lesz a maradék, nem pedig a hiányzó $2$ előtti maradék ($2, 4, 6$)! Az LKKT-ból a közös hiányt **kivonni** kell.`,
+    right: `Azonos hiánynál $N + 2 = 24 \\implies N = 24 - 2 = \\mathbf{22}$ ($22 : 6 = 3$ mar. $4$, $22 : 8 = 2$ mar. $6$ ✓).`,
   },
   {
     type: 'tip',

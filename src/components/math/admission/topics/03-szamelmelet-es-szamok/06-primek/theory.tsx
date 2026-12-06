@@ -1,5 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { EratosthenesGrid, NumberThreeGroups, ParityPrimeDiagram, PrimeCheckSteps } from './figures';
+import {
+  EratosthenesGrid,
+  NumberThreeGroups,
+  ParityPrimeDiagram,
+  PrimeCheckSteps,
+  PrimeSumParityCases,
+  QuickCompositeFilters,
+} from './figures';
 
 // Szintek (ez az altéma a 6. és a 8. osztályosoknak szól)
 const HATODIK: ExamType[] = ['6-osztaly'];
@@ -10,16 +17,16 @@ const SUMMARY_HATODIK = [
   `**Összetett szám:** olyan pozitív egész szám, amelynek **kettőnél több** pozitív osztója van (például 4, 6, 8, 9, 10).`,
   `**Az 1 és a 2 különleges szerepe:** az **1 sem nem prím, sem nem összetett** (csak egyetlen osztója van). A **2** a legkisebb prímszám, és az **egyetlen páros prím**.`,
   `**Prímszámok 50-ig (15 darab):** 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.`,
-  `**Csapdák (álprímek):** ne dőlj be a páratlan számoknak! $39 = 3 \\cdot 13$, $49 = 7 \\cdot 7$, $51 = 3 \\cdot 17$, $57 = 3 \\cdot 19$.`,
-  `**Paritási trükk:** minden 2-nél nagyobb prím páratlan, ezért ha két prím összege vagy különbsége **páratlan**, akkor az egyikük **biztosan 2**!`,
+  `**Gyors összetett-szűrő és álprímek:** a 0, 2, 4, 5, 6, 8 végű (5-nél nagyobb) számok és a 3-mal osztható jegyösszegű számok azonnal összetettek — de vigyázz az álprímekkel: $39 = 3 \\cdot 13$, $49 = 7 \\cdot 7$, $51 = 3 \\cdot 17$, $57 = 3 \\cdot 19$.`,
+  `**Paritási és Goldbach-trükk:** minden 2-nél nagyobb prím páratlan, ezért ha két prím összege vagy különbsége **páratlan**, akkor az egyikük **biztosan 2**! Páros szám felbontásánál haladj a prímszámokkal sorban $n/2$-ig.`,
 ];
 
 const SUMMARY_NYOLCADIK = [
-  `**Prím és összetett:** a prímnek pontosan 2, az összetett számnak legalább 3 pozitív osztója van. Az **1** egyikbe sem tartozik; a **2** az egyetlen páros prímszám.`,
+  `**Prím és összetett:** a prímnek pontosan 2, az összetett számnak legalább 3 pozitív osztója van. Az **1** egyikbe sem tartozik (különben nem lenne egyértelmű a prímtényezős felbontás); a **2** az egyetlen páros prímszám.`,
   `**Prímszámok 100-ig (25 darab):** 50-ig 15 darab, 50 és 100 között még 10 darab (53, 59, 61, 67, 71, 73, 79, 83, 89, 97).`,
-  `**Prímség eldöntése $\\sqrt{n}$-ig:** elég a $p \\le \\sqrt{n}$ prímszámokkal próbaosztást végezni. 100-ig elég a **2, 3, 5, 7** oszthatóságát ellenőrizni (mivel $11^2 = 121 > 100$).`,
-  `**Tipikus álprímek:** $51 = 3 \\cdot 17$, $57 = 3 \\cdot 19$, $87 = 3 \\cdot 29$, $91 = 7 \\cdot 13$, $93 = 3 \\cdot 31$.`,
-  `**Paritási érvelés:** ha két prím összege vagy különbsége páratlan, az egyikük biztosan **2**. Ha három prím összege páros, egyikük szintén biztosan **2**.`,
+  `**Gyors kizárás és próbaosztás $\\sqrt{n}$-ig:** elég a $p \\le \\sqrt{n}$ prímszámokkal próbaosztást végezni. 100-ig elég a **2, 3, 5, 7** ($11^2 = 121 > 100$), 200-ig a **2, 3, 5, 7, 11, 13** ($17^2 = 289$).`,
+  `**Tipikus álprímek:** $51 = 3 \\cdot 17$, $57 = 3 \\cdot 19$, $87 = 3 \\cdot 29$, $91 = 7 \\cdot 13$, $119 = 7 \\cdot 17$, $143 = 11 \\cdot 13$, $187 = 11 \\cdot 17$.`,
+  `**Paritási és összegtrükkök:** ha két prím összege vagy különbsége páratlan, az egyikük biztosan **2**. Ha három különböző prím összege páros, egyikük szintén biztosan **2**.`,
 ];
 
 /**
@@ -30,12 +37,12 @@ export const primekTheory: LessonBlock[] = [
   {
     type: 'text',
     levels: HATODIK,
-    body: `Vannak számok, amelyeket több kisebb egész szám szorzatára tudunk bontani — például $12 = 3 \\cdot 4$ —, és vannak olyanok, amelyek már nem bonthatók tovább kisebb tényezőkre. Ezek a **prímszámok**, a matematika „építőkövei”. Ebben a leckében megismered a prímszámok és az összetett számok pontos definícióját, az **1** és a **2** különleges szerepét, a prímszámokat 50-ig, valamint azokat a trükkös feladatokat, amelyekben két prím összegéről vagy különbségéről kérdeznek.`,
+    body: `Vannak számok, amelyeket több kisebb egész szám szorzatára tudunk bontani — például $12 = 3 \\cdot 4$ —, és vannak olyanok, amelyek már nem bonthatók tovább kisebb tényezőkre. Ezek a **prímszámok**, a matematika „építőkövei”. Ebben a leckében megismered a prímszámok és az összetett számok pontos definícióját, az **1** és a **2** különleges szerepét, a prímszámokat 50-ig, a gyors összetett-szűrést, valamint a prímek összegével és különbségével kapcsolatos felvételi trükköket.`,
   },
   {
     type: 'text',
     levels: NYOLCADIK,
-    body: `A prímszámok a számelmélet alapkövei, és a 8. osztályos felvételin is rendszeresen előkerülnek — sokszor egy jóval okosabb köntösben: meg kell mondanod egy nagyobb számról, hogy prím-e, fel kell ismerned az „álprím” csapdákat (mint az 51 vagy a 91), vagy **paritási érveléssel** kell megtalálnod két vagy három prím összegéből, különbségéből a hiányzó számokat. Ebben a leckében átvesszük a prímszámokat 100-ig, a $\\sqrt{n}$-es próbaosztás gyors módszerét és a leggyakoribb felvételi gondolatmeneteket.`,
+    body: `A prímszámok a számelmélet alapkövei, és a 8. osztályos felvételin is rendszeresen előkerülnek — sokszor ravaszabb köntösben: meg kell mondanod egy 100 fölötti számról, hogy prím-e, fel kell ismerned az „álprím” csapdákat (mint az 51, a 91 vagy a 143), vagy **paritási érveléssel** és **Goldbach-jellegű kereséssel** kell megtalálnod két-három prím összegéből, különbségéből a hiányzó számokat. Ebben a leckében rendszerezzük az 1 és a 2 szerepét, a prímszámokat 100-ig, a gyors kizárási szempontokat, a $\\sqrt{n}$-es próbaosztást és a leggyakoribb vizsgafogásokat.`,
   },
 
   // ── 1. Mi a prímszám és mi az összetett szám? ─────────────
@@ -56,26 +63,12 @@ Az osztók száma alapján a pozitív egész számok **három különböző csop
     type: 'definition',
     term: 'Prímszám és összetett szám',
     body: `- **Prímszám (törzsszám):** olyan pozitív egész szám, amelynek **pontosan két** különböző pozitív osztója van: az 1 és önmaga.
-- **Összetett szám:** olyan pozitív egész szám, amelynek **kettőnél több** (legalább három) pozitív osztója van, vagyis az 1-en és önmagán kívül van még legalább egy osztója.`,
+- **Összetett szám:** olyan pozitív egész szám, amelynek **kettőnél több** (legalább három) pozitív osztója van, vagyis az 1-en és önmagán kívül van még legalább egy osztója (felírható két 1-nél nagyobb egész szám szorzataként).`,
   },
   {
     type: 'figure',
     figure: <NumberThreeGroups />,
     caption: 'A pozitív egész számok három csoportja: az 1 külön áll, mert csak egyetlen osztója van.',
-  },
-  {
-    type: 'rule',
-    title: 'Az 1 és a 2 különleges szerepe',
-    body: `- **Az 1 nem prímszám, és nem is összetett szám!** Csak egyetlen pozitív osztója van (az 1), így nem teljesíti a „pontosan két különböző osztó” feltételt.
-- **A 2 a legkisebb prímszám**, és egyben az **egyetlen páros prímszám**.
-- *Miért nincs több páros prím?* Mert minden 2-nél nagyobb páros szám osztható 2-vel, tehát az 1-en és önmagán kívül a 2 is osztója — vagyis legalább három osztója van, tehát összetett (4, 6, 8, 10…).`,
-  },
-  {
-    type: 'mistake',
-    title: '„Az 1 prímszám, mert csak 1-gyel és önmagával osztható”',
-    wrong: `„Az 1 prím, ezért 10-ig öt prímszám van: 1, 2, 3, 5, 7.”`,
-    why: `Az 1-nél az „önmaga” is maga az 1, tehát valójában **csak egyetlen** osztója van. A prímszámnak **pontosan két különböző** osztója kell legyen (egy másik, nem elhanyagolható ok: ha az 1 prím lenne, egy szám prímtényezős felbontása nem lenne egyértelmű, hiszen $6 = 2 \\cdot 3 = 1 \\cdot 2 \\cdot 3 = 1 \\cdot 1 \\cdot 2 \\cdot 3$).`,
-    right: `Az **1 sem nem prím, sem nem összetett**. A 10-ig terjedő prímszámok (4 darab): **2, 3, 5, 7**.`,
   },
   {
     type: 'mistake',
@@ -85,15 +78,44 @@ Az osztók száma alapján a pozitív egész számok **három különböző csop
     right: `Minden 2-nél nagyobb prím páratlan, de a páratlan számok között bőven vannak összetettek is.`,
   },
 
-  // ── 2. Eratoszthenész szitája és a prímszámok listája ──────
+  // ── 2. Miért nem prím az 1, és miért különleges a 2? ──────
+  { type: 'section', title: 'Miért nem prím az 1, és miért különleges a 2?' },
+  {
+    type: 'text',
+    body: `A felvételi feladatok két kedvenc csapdája az **1** és a **2** körül forog. Mindkettőnél az osztók száma és a számok felépítése adja a pontos választ:
+- **Az 1 esete:** az 1-nek az „önmaga” is maga az 1, tehát csak **egyetlen** pozitív osztója van. Mivel a prímszámnak **pontosan két különböző** osztója kell legyen, az 1 **sem nem prím, sem nem összetett**.
+- **Miért ragaszkodik ehhez a matematika?** A *számelmélet alaptétele* szerint minden 1-nél nagyobb szám **egyetlen módon** bontható fel prímszámok szorzatára (a tényezők sorrendjétől eltekintve). Ha az 1 prím lenne, ugyanaz a szám végtelen sokféleképpen volna felírható: $6 = 2 \\cdot 3 = 1 \\cdot 2 \\cdot 3 = 1 \\cdot 1 \\cdot 2 \\cdot 3 = \\dots$, és az egyértelműség összeomlana!
+- *(Fontos megjegyzés: a **0** és a **negatív számok** sem prímszámok, mert a prím definíciója csak a pozitív egész számokra vonatkozik — ráadásul a 0-nak végtelen sok osztója van, hiszen minden nemnulla egész osztja.)*`,
+  },
+  {
+    type: 'rule',
+    title: 'A 2: a legkisebb és egyetlen páros prímszám',
+    body: `- **A 2 a legkisebb prímszám:** osztói az 1 és a 2, vagyis pontosan **két** különböző osztója van.
+- **A 2 az egyetlen páros prímszám:** minden 2-nél nagyobb páros szám ($4, 6, 8, 10, \\dots$) osztható 2-vel is, tehát az 1-en és önmagán kívül a 2 is osztója. Így minden 2-nél nagyobb páros számnak **legalább három** osztója van, vagyis biztosan összetett.
+- **Következmény:** minden $p > 2$ prímszám **páratlan**!`,
+  },
+  {
+    type: 'mistake',
+    title: '„Az 1 prímszám, mert csak 1-gyel és önmagával osztható”',
+    wrong: `„Az 1 prím, ezért 10-ig öt prímszám van: 1, 2, 3, 5, 7.”`,
+    why: `Az 1-nél az „önmaga” is 1, ezért valójában **csak 1 darab** osztója van. Ráadásul $1 \\cdot 2 \\cdot 3$ miatt elrontaná a prímtényezős felbontás egyértelműségét is.`,
+    right: `Az **1 sem nem prím, sem nem összetett**. A 10-ig terjedő prímszámok (4 darab): **2, 3, 5, 7**, a legkisebb összetett szám pedig a **4**.`,
+  },
+  {
+    type: 'tip',
+    title: 'Ellenőrizd a „páros” és „kisebb” jelzőket!',
+    body: `Ha egy igaz-hamis állításban azt látod, hogy „*Minden prímszám páratlan*” — **HAMIS**, mert ott a **2**! Ha azt látod, hogy „*A legkisebb prímszám az 1*” — **HAMIS**, a legkisebb prím a **2**, a legkisebb összetett szám a **4**, a legkisebb páratlan összetett szám pedig a **9**.`,
+  },
+
+  // ── 3. Eratoszthenész szitája és a prímszámok listája ──────
   { type: 'section', title: 'Eratoszthenész szitája és a prímszámok listája' },
   {
     type: 'text',
     body: `Az ókori görög matematikus, **Eratoszthenész** egy nagyon egyszerű, vizuális módszert talált ki arra, hogyan szűrjük ki az összetett számokat egy táblázatból:
 1. Húzzuk ki az **1-et** (nem prím).
-2. Karikázzuk be a következő szabad számot, a **2-t** (prím), majd húzzuk ki a 2 összes többi többszörösét (4, 6, 8, 10…).
-3. A következő megmaradt szám a **3** (prím) — karikázzuk be, és húzzuk ki a többszöröseit (6, 9, 12, 15…).
-4. Folytassuk az **5-tel** (25, 30, 35…), majd a **7-tel** (49, 56, 63…).
+2. Karikázzuk be a következő szabad számot, a **2-t** (prím), majd húzzuk ki a 2 összes többi többszörösét ($4, 6, 8, 10\\dots$).
+3. A következő megmaradt szám a **3** (prím) — karikázzuk be, és húzzuk ki a többszöröseit ($6, 9, 12, 15\\dots$).
+4. Folytassuk az **5-tel** ($25, 30, 35\\dots$), majd a **7-tel** ($49, 56, 63\\dots$).
 
 Amik nem lettek kihúzva, azok mind **prímszámok**!`,
   },
@@ -141,8 +163,56 @@ Amik nem lettek kihúzva, azok mind **prímszámok**!`,
 
 Figyeld meg: a 90-es években már csak **egyetlen** prímszám van, a **97**! (A 91, 93, 95, 99 mind összetett.)`,
   },
+  {
+    type: 'tip',
+    levels: NYOLCADIK,
+    title: 'Jegyezd meg sávonként a 50 fölötti prímeket!',
+    body: `Az 51–100 sávban könnyű megjegyezni a darabszámokat tízesenként (**2–2–3–2–1**):
+- **50-esek (2 db):** 53, 59 (az 51 és az 57 osztható 3-mal!)
+- **60-asok (2 db):** 61, 67 (a 63 és a 69 osztható 3-mal!)
+- **70-esek (3 db):** 71, 73, 79 (a 77 osztható 7-tel és 11-gyel!)
+- **80-asok (2 db):** 83, 89 (a 81 és a 87 osztható 3-mal!)
+- **90-esek (1 db):** csak a **97** (a 91 = $7 \\cdot 13$)!`,
+  },
 
-  // ── 3. Prímség gyors eldöntése ─────────────────────────────
+  // ── 4. Mikor biztosan összetett egy szám? ─────────────────
+  { type: 'section', title: 'Mikor biztosan összetett egy szám? (végződés, számjegyösszeg, szorzat)' },
+  {
+    type: 'text',
+    body: `Sok felvételi feladatban egyáltalán nem kell hosszasan osztogatnod ahhoz, hogy egy nagy számról azonnal rávágd: **összetett**! Elég ránézni a szám **utolsó jegyére**, a **számjegyek összegére**, vagy magára a **szorzat- vagy összegszerkezetére**.`,
+  },
+  {
+    type: 'figure',
+    figure: <QuickCompositeFilters />,
+    caption: 'Négy villámgyors szempont: a 2-vel, 5-tel, 3-mal osztható számok azonnal kiesnek, de az 1, 3, 7, 9 végződés még nem garancia!',
+  },
+  {
+    type: 'rule',
+    title: 'Gyors kizárási szabályok osztás nélkül',
+    body: `Egy 1-nél nagyobb egész szám **biztosan összetett**, ha az alábbiak közül bármelyik teljesül:
+1. **Utolsó számjegy $0, 2, 4, 6, 8$ (és a szám $> 2$):** osztható **2-vel** (pl. $134, 2026$).
+2. **Utolsó számjegy $0$ vagy $5$ (és a szám $> 5$):** osztható **5-tel** (pl. $145, 705$).
+3. **A számjegyek összege osztható $3$-mal vagy $9$-cel (és a szám $> 3$):** osztható **3-mal** (pl. $111$, mert $1+1+1=3$; $2025$, mert $2+0+2+5=9$).
+4. **Két azonos számjegyű kétjegyű szám** ($22, 33, 44, \\dots, 99$, kivéve a $11$-et): osztható **11-gyel**, hiszen $\\overline{aa} = 11 \\cdot a$.
+5. **Szorzat vagy kiemelhető összeg alakban van:** ha $n = a \\cdot b$ ($a, b > 1$), például $3 \\cdot 17 + 6 = 3 \\cdot (17 + 2) = 3 \\cdot 19$, vagy két egymást követő egész szám szorzata $n(n + 1)$ (ez mindig páros, és $n > 1$ esetén nagyobb 2-nél!).`,
+  },
+  {
+    type: 'text',
+    levels: NYOLCADIK,
+    body: `**Algebrai csapda 8. osztályban:** gyakran kérdezik, lehet-e prím például a $6k + 3$, a $4n + 2$ vagy az $n^2 - 1$ kifejezés értéke:
+- $6k + 3 = 3(2k + 1)$: ha $k \\ge 1$, biztosan **összetett** (osztható 3-mal);
+- $4n + 2 = 2(2n + 1)$: ha $n \\ge 1$, biztosan **összetett** (osztható 2-vel);
+- $n^2 - 1 = (n - 1)(n + 1)$: ha $n \\ge 3$, mindkét tényező legalább 2, ezért biztosan **összetett** (csak $n = 2$-re lesz prím: $2^2 - 1 = 3$!).`,
+  },
+  {
+    type: 'mistake',
+    title: '„1, 3, 7 vagy 9-re végződik, tehát prím”',
+    wrong: `„A 111 és az 57 biztosan prímszám, mert egyik sem páros, és nem is 5-re végződik.”`,
+    why: `Az $1, 3, 7, 9$ végződés **csak** azt zárja ki, hogy a szám osztható lenne 2-vel vagy 5-tel. A **3-mal**, **7-tel**, **11-gyel**, **13-mal** attól még bőven osztható lehet!`,
+    right: `$111 = 3 \\cdot 37$ (jegyösszege 3) és $57 = 3 \\cdot 19$ (jegyösszege 12) — mindkettő **összetett**! Ugyanígy minden 10-nél nagyobb prímszám végződik 1, 3, 7 vagy 9-re, de **fordítva ez nem igaz**!`,
+  },
+
+  // ── 5. Prímség gyors eldöntése ─────────────────────────────
   { type: 'section', title: 'Prímség gyors eldöntése' },
   {
     type: 'text',
@@ -172,7 +242,8 @@ Ez adja a gyors próbaosztás aranyszabályát.`,
 
 *Például:*
 - $n < 121$ (vagyis **100-ig minden szám**): mivel $11^2 = 121 > 100$, elég a **2, 3, 5, 7** prímekkel ellenőrizni!
-- $n < 289$ (például 200-ig): elég a **2, 3, 5, 7, 11, 13** prímeket próbálni ($17^2 = 289$).`,
+- $n < 169$ (**168-ig**): elég a **2, 3, 5, 7, 11** prímeket próbálni ($13^2 = 169$).
+- $n < 289$ (**288-ig**): elég a **2, 3, 5, 7, 11, 13** prímeket próbálni ($17^2 = 289$).`,
   },
   {
     type: 'figure',
@@ -214,27 +285,24 @@ Ez adja a gyors próbaosztás aranyszabályát.`,
   {
     type: 'rule',
     title: 'A leggyakoribb „álprím” csapdák',
-    body: `A felvételin gyakran rejtenek el olyan páratlan számokat a prímlistába, amelyek első ránézésre prímnek tűnnek, pedig **összetettek** (legtöbbször 3-mal vagy 7-tel oszthatók):
+    body: `A felvételin gyakran rejtenek el olyan páratlan számokat a prímlistába, amelyek első ránézésre prímnek tűnnek, pedig **összetettek** (legtöbbször 3-mal, 7-tel, 11-gyel vagy 13-mal oszthatók):
 
 | Szám | Jegyösszeg / próba | Felbontás |
 |---|---|---|
-| **27** | $2 + 7 = 9$ (3-mal osztható) | $3 \\cdot 9$ |
-| **39** | $3 + 9 = 12$ (3-mal osztható) | $3 \\cdot 13$ |
-| **49** | $7$-tel osztható | $7 \\cdot 7$ |
-| **51** | $5 + 1 = 6$ (3-mal osztható) | $3 \\cdot 17$ |
-| **57** | $5 + 7 = 12$ (3-mal osztható) | $3 \\cdot 19$ |
-| **87** | $8 + 7 = 15$ (3-mal osztható) | $3 \\cdot 29$ |
-| **91** | $91 = 70 + 21$ (7-tel osztható) | $7 \\cdot 13$ |
-| **93** | $9 + 3 = 12$ (3-mal osztható) | $3 \\cdot 31$ |
+| **27, 39, 51, 57, 87, 93** | jegyösszeg osztható $3$-mal | $3 \\cdot 9, \\ 3 \\cdot 13, \\ 3 \\cdot 17, \\ 3 \\cdot 19, \\ 3 \\cdot 29, \\ 3 \\cdot 31$ |
+| **49, 77, 91** | $7$-tel oszthatók ($91 = 70 + 21$) | $7 \\cdot 7, \\ 7 \\cdot 11, \\ 7 \\cdot 13$ |
+| **119, 133, 161** | $7$-tel oszthatók ($119 = 70 + 49$) | $7 \\cdot 17, \\ 7 \\cdot 19, \\ 7 \\cdot 23$ |
+| **121, 143, 187** | $11$-gyel oszthatók ($1 - 4 + 3 = 0$) | $11 \\cdot 11, \\ 11 \\cdot 13, \\ 11 \\cdot 17$ |
+| **169, 221, 247** | $13$-mal oszthatók ($221 = 130 + 91$) | $13 \\cdot 13, \\ 13 \\cdot 17, \\ 13 \\cdot 19$ |
 
-Ha bizonytalan vagy egy 100 alatti páratlan számban, **először mindig add össze a számjegyeit**, utána pedig próbáld meg kivonni belőle a 70-et (vagy 49-et, 21-et), hogy osztható-e 7-tel!`,
+Ha bizonytalan vagy egy 100 alatti páratlan számban, **először mindig add össze a számjegyeit**, utána pedig próbáld meg kivonni belőle a 70-et (vagy 49-et, 21-et), hogy osztható-e 7-tel! 100 fölött teszteld a **11**-gyel ($110, 121$ levonása vagy váltakozó jegyösszeg) és a **13**-mal ($130$ levonása) való oszthatóságot is!`,
   },
 
-  // ── 4. Paritás prímekkel: a 2-es kulcsszerepe ──────────────
+  // ── 6. Paritás prímekkel: a 2-es kulcsszerepe ──────────────
   { type: 'section', title: 'Paritás prímekkel: a 2-es kulcsszerepe' },
   {
     type: 'text',
-    body: `Nagyon sok szöveges és gondolkodtató prímes feladatot **egyetlen megfigyeléssel** meg lehet oldani: a **2** az egyetlen páros prímszám, **minden más prím páratlan**. Nézzük meg, mit jelent ez összeadáskor és kivonáskor!`,
+    body: `Nagyon sok szöveges és gondolkodtató prímes feladatot **egyetlen megfigyeléssel** meg lehet oldani: a **2** az egyetlen páros prímszám, **minden más prím páratlan**. Nézzük meg, mit jelent ez összeadáskor, kivonáskor és szorzáskor!`,
   },
   {
     type: 'rule',
@@ -261,13 +329,52 @@ Ebből következik a felvételi egyik legfontosabb trükkje:
   },
   {
     type: 'rule',
-    title: 'Három prím és szorzatok (paritás 8. osztályban)',
-    levels: NYOLCADIK,
-    body: `- **Három prímszám összege páros:** három páratlan szám összege páratlan lenne, és két páros + egy páratlan összege is páratlan. Ezért ha három különböző prím összege **páros**, akkor egyikük **biztosan 2**, a másik kettő pedig páratlan prím! *(Ha egyenlők is lehetnek, akkor lehet $2 + 2 + 2 = 6$ is.)*
-- **Prímek szorzata páros:** ha több prím szorzata páros (vagy 0-ra végződik), akkor a tényezők között biztosan szerepel a **2** (0-ra végződésnél pedig a **2** és az **5** is, hiszen $2 \\cdot 5 = 10$).`,
+    title: 'Három prím és szorzatok (paritás a felvételin)',
+    body: `- **Három prímszám összege páros:** három páratlan szám összege páratlan lenne ($\\text{ptl} + \\text{ptl} + \\text{ptl} = \\text{ptl}$), és két páros + egy páratlan összege is páratlan lenne. Ezért ha három **különböző** prím összege **páros**, akkor egyikük **biztosan 2**, a másik kettő pedig páratlan prím! *(Ha egyenlők is lehetnek, akkor létezik a $2 + 2 + 2 = 6$ eset is.)*
+- **Prímek szorzata páros vagy 0-ra végződik:** ha több prím szorzata páros, akkor a tényezők között biztosan szerepel a **2**. Ha a szorzat **0-ra végződik**, akkor osztható $10 = 2 \\cdot 5$-tel, tehát a prímek között a **2** és az **5** is biztosan ott van!`,
   },
 
-  // ── 5. Ikerprímek és szisztematikus keresés ───────────────
+  // ── 7. Prímszámok összege és különbsége (Goldbach-jellegű felvételi trükkök) ──
+  { type: 'section', title: 'Prímszámok összege és különbsége (Goldbach-jellegű felvételi trükkök)' },
+  {
+    type: 'text',
+    body: `A *Goldbach-sejtés* szerint minden 2-nél nagyobb páros szám felírható két prímszám összegeként (például $10 = 3 + 7 = 5 + 5$, $24 = 5 + 19 = 7 + 17 = 11 + 13$). Bár a sejtést még senki nem bizonyította be az összes végtelen sok számra, a kis és közepes számokra ez a felvételik egyik legkedveltebb feladattípusa!`,
+  },
+  {
+    type: 'figure',
+    figure: <PrimeSumParityCases />,
+    caption: 'Mindig a paritással kezdd! Az első két esetben a 2 azonnal kényszerítve van, a harmadikban szisztematikus keresés kell.',
+  },
+  {
+    type: 'rule',
+    title: 'Szisztematikus keresés: csak a szám feléig (n/2-ig)!',
+    body: `**Hogyan találjuk meg az összes felbontást tévedés és dupla számolás nélkül?**
+Írjuk fel például a **24**-et két prímszám összegeként minden lehetséges módon (a sorrend nem számít):
+1. Haladjunk **növekvő sorrendben** a kisebbik prímmel a **2-től legfeljebb a szám feléig** ($24 : 2 = 12$-ig)!
+2. Mindegyiknél nézzük meg a $24 - p$ különbséget, hogy prím-e:
+   - $p = 2 \\implies 24 - 2 = 22$ (összetett) ✗
+   - $p = 3 \\implies 24 - 3 = 21$ (összetett, $3 \\cdot 7$) ✗
+   - $p = 5 \\implies 24 - 5 = 19$ (**mindkettő prím!**) ✓
+   - $p = 7 \\implies 24 - 7 = 17$ (**mindkettő prím!**) ✓
+   - $p = 11 \\implies 24 - 11 = 13$ (**mindkettő prím!**) ✓
+3. **Miért állunk meg $n/2$-nél?** Mert a következő prím már $13 > 12$, és $13 + 11$ ugyanaz a pár, mint a $11 + 13$!
+
+Így **3 különböző** felbontás van: $5 + 19$, $7 + 17$, $11 + 13$.`,
+  },
+  {
+    type: 'text',
+    levels: NYOLCADIK,
+    body: `**Plusz trükkök 8. osztályosoknak:**
+- **Három prím összege:** ha például $p + q + r = 38$ és $p < q < r$, a 38 páros, így azonnal $p = 2$, és marad a kétprímes Goldbach-feladat: $q + r = 36$ (ahol $q, r > 2$).
+- **Különbségből prímek:** ha két 2-nél nagyobb prím különbsége adott (pl. $p - q = 6$), nézzük meg $q$ értékét $3$-tól felfelé; és ha $p + q$ és $p - q$ is prím (például $p = 5, q = 2 \\implies 7$ és $3$), a paritás miatt ott **kötelezően** $q = 2$!`,
+  },
+  {
+    type: 'tip',
+    title: 'Ne hagyd ki az egyenlő párt (p + p) sem, ha nincs megtiltva!',
+    body: `Ha a feladat azt kérdezi, hányféleképpen írható fel például a **14** két prímszám összegeként, figyelj arra, hogy írja-e a szöveg a **„különböző”** szót! Ha nem írja, akkor a **$7 + 7 = 14$** is érvényes felbontás a $3 + 11$ mellett!`,
+  },
+
+  // ── 8. Ikerprímek és szisztematikus keresés ───────────────
   { type: 'section', title: 'Ikerprímek és szisztematikus keresés' },
   {
     type: 'definition',
@@ -278,23 +385,21 @@ Ebből következik a felvételi egyik legfontosabb trükkje:
   },
   {
     type: 'text',
-    levels: HATODIK,
-    body: `**Hogyan bontsunk fel egy páros számot két prím összegére?** (Például: írjuk fel a 24-et két prímszám összegeként minden lehetséges módon!)
-Haladjunk **sorban** a legkisebb prímtől felfelé, és ne menjünk túl a szám felén (itt 12-n), hogy ne számoljuk ugyanazt a párt kétszer:
-- $2 + 22$ (22 nem prím)
-- $3 + 21$ (21 nem prím)
-- **$5 + 19$** ✓ (mindkettő prím!)
-- **$7 + 17$** ✓ (mindkettő prím!)
-- **$11 + 13$** ✓ (mindkettő prím!)
+    body: `**Miért csak egyetlen „prímhármas” ($p, p+2, p+4$) létezik?**
+Próbáljuk végig az első prímeket:
+- $p = 2$: $2, 4, 6$ (a 4 és a 6 összetett)
+- $p = 3$: **$3, 5, 7$** (mindhárom prím!) ✓
+- $p = 5$: $5, 7, 9$ ($9 = 3 \\cdot 3$)
+- $p = 7$: $7, 9, 11$ ($9 = 3 \\cdot 3$)
 
-Így biztosan egyik megoldás sem marad ki!`,
+Három egymást követő páratlan szám ($p, p + 2, p + 4$) közül **az egyik mindig osztható 3-mal** (mert 3-mal osztva ha $p$ maradéka 1, akkor $p+2$ osztható 3-mal; ha $p$ maradéka 2, akkor $p+4$ osztható 3-mal). Mivel 3 fölött a 3 többszörösei összetettek, a **3, 5, 7** az **egyetlen** ilyen hármas!`,
   },
   {
     type: 'text',
     levels: NYOLCADIK,
-    body: `A felvételin gyakoriak a **többfeltételes prímes keresések** is:
-- **Mírp számok (tükörprímek):** olyan prímszámok, amelyek számjegyeit fordított sorrendben kiolvasva egy **másik** prímszámot kapunk. Kétjegyű mírp párok: **13 és 31**, **17 és 71**, **37 és 73**, **79 és 97**.
-- **Szisztematikus vizsgálat:** ha $p$ és $p + 2$ vagy $p, p + 2, p + 4$ típusú prímszámokat keresünk, figyeljük a **3-mal való osztási maradékot** is! Három egymást követő páratlan szám ($p, p+2, p+4$) közül **egy biztosan osztható 3-mal** — így csak egyetlen ilyen prímhármas létezik: **3, 5, 7**!`,
+    body: `A 8. osztályos felvételin gyakoriak a **többfeltételes prímes keresések** és **tükörprímek** is:
+- **Mírp számok (tükörprímek):** olyan prímszámok, amelyek számjegyeit fordított sorrendben kiolvasva egy **másik** prímszámot kapunk. Kétjegyű prímnél mind az első, mind az utolsó számjegy csak az **1, 3, 7, 9** közül kerülhet ki (különben valamelyik irányban 2-vel vagy 5-tel osztható volna). A kétjegyű mírp párok: **13 és 31**, **17 és 71**, **37 és 73**, **79 és 97** (összesen 8 darab szám; a 19–91 pár kiesik, mert $91 = 7 \\cdot 13$).
+- **Négyzetek különbsége:** ha $p^2 - q^2 = (p - q)(p + q)$ szerepel a feladatban, bontsd szorzattá! Mivel $p - q$ és $p + q$ azonos paritású (vagy mindkettő páros, ha $p, q > 2$, vagy mindkettő páratlan, ha $q = 2$), a szorzattényezők közül gyorsan meglesz a megoldás.`,
   },
 
   // ── Összefoglaló, önellenőrzés ─────────────────────────────
@@ -329,13 +434,25 @@ Haladjunk **sorban** a legkisebb prímtől felfelé, és ne menjünk túl a szá
         feedback: `15 darab: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47. (Ha 16-ot számoltál, valószínűleg beleszámoltad az 1-et vagy egy álprímet, pl. a 39-et vagy a 49-et.)`,
       },
       {
+        question: `Osztás elvégzése nélkül: miért **biztosan összetett** a **111**?`,
+        options: ['Mert 1-re végződik.', 'Mert a számjegyek összege $1 + 1 + 1 = 3$, tehát osztható 3-mal.', 'Mert páratlan szám.'],
+        correct: 1,
+        feedback: `A 111 számjegyösszege 3, ezért biztosan osztható 3-mal ($111 = 3 \\cdot 37$). Az 1-re végződés és a páratlanság nem zárja ki a prímséget.`,
+      },
+      {
         question: `Két prímszám összege **39**. Mennyi a **nagyobbik** prím?`,
         options: ['37', '36', '38'],
         correct: 0,
         feedback: `A 39 páratlan, ezért a két prím egyike biztosan páros, vagyis **2**. A másik prím $39 - 2 = 37$ (és 37 valóban prím!).`,
       },
       {
-        question: `Melyik a legkisebb **álprím** a felsoroltak közül? (Vagyis melyik **összetett** szám?)`,
+        question: `Hány különböző módon írható fel a **20** két prímszám összegeként (a sorrend nem számít)?`,
+        options: ['1 módon', '2 módon', '3 módon'],
+        correct: 1,
+        feedback: `Próbáljuk a prímeket 10-ig: $2 + 18$ (nem), $3 + 17$ (**prímek** ✓), $5 + 15$ (nem), $7 + 13$ (**prímek** ✓). Összesen **2 módon** ($3 + 17$ és $7 + 13$).`,
+      },
+      {
+        question: `Melyik szám **összetett** az alábbiak közül (egy „álprím”)?`,
         levels: NYOLCADIK,
         options: ['89', '91', '97'],
         correct: 1,

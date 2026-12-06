@@ -537,3 +537,201 @@ export function OperationTableGrid({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 6. Nulla és egy a műveletekben (csapdák)
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Négy kártyán mutatja be a 0 és az 1 különleges szerepét a négy alapműveletben,
+ * külön kiemelve a 0-val való osztás tilalmát.
+ */
+export function ZeroOneTrapsCard({
+  maxWidth = 440,
+}: {
+  maxWidth?: number;
+}) {
+  const W = 430;
+  const H = 186;
+  const padX = 12;
+  const gapX = 12;
+  const cw = (W - 2 * padX - gapX) / 2;
+  const ch = 70;
+  const gapY = 10;
+  const top = 28;
+
+  const cards = [
+    {
+      x: padX,
+      y: top,
+      title: '0 az összeadásban és kivonásban',
+      formula: 'a + 0 = a  és  a − 0 = a',
+      sub: 'a 0 nem változtatja meg a számot',
+      bg: SOFT_EMERALD,
+      stroke: EMERALD,
+      titleColor: '#065f46',
+      formulaColor: '#065f46',
+      strokeW: 1.6,
+    },
+    {
+      x: padX + cw + gapX,
+      y: top,
+      title: '1 a szorzásban és osztásban',
+      formula: 'a · 1 = a  és  a : 1 = a',
+      sub: 'az 1-gyel való szorzás/osztás nem változtat',
+      bg: LILAC,
+      stroke: PURPLE,
+      titleColor: '#4c1d95',
+      formulaColor: '#4c1d95',
+      strokeW: 1.6,
+    },
+    {
+      x: padX,
+      y: top + ch + gapY,
+      title: '0 a szorzásban és osztandóként',
+      formula: '0 · a = 0  és  0 : a = 0',
+      sub: 'ha a ≠ 0, a szorzat és a hányados is 0',
+      bg: SOFT_INDIGO,
+      stroke: INDIGO,
+      titleColor: '#312e81',
+      formulaColor: '#312e81',
+      strokeW: 1.6,
+    },
+    {
+      x: padX + cw + gapX,
+      y: top + ch + gapY,
+      title: '0 az osztó helyén (csapda!)',
+      formula: 'a : 0  →  TILOS!',
+      sub: 'nullával osztani értelmetlen',
+      bg: SOFT_ROSE,
+      stroke: ROSE,
+      titleColor: '#9f1239',
+      formulaColor: ROSE,
+      strokeW: 2.1,
+    },
+  ];
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Műveletek a 0-val és 1-gyel" style={{ maxWidth }}>
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        A 0 és az 1 különleges szabályai a négy alapműveletben
+      </text>
+      {cards.map((c) => (
+        <g key={c.title}>
+          <rect x={c.x} y={c.y} width={cw} height={ch} rx={9} fill={c.bg} stroke={c.stroke} strokeWidth={c.strokeW} />
+          <text x={c.x + cw / 2} y={c.y + 18} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={c.titleColor}>
+            {c.title}
+          </text>
+          <text x={c.x + cw / 2} y={c.y + 41} textAnchor="middle" fontSize={15} fontWeight={800} fill={c.formulaColor}>
+            {c.formula}
+          </text>
+          <text x={c.x + cw / 2} y={c.y + 59} textAnchor="middle" fontSize={10} fontWeight={600} fill={SLATE}>
+            {c.sub}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7. Egymásba ágyazott zárójelek és törtvonal mint zárójel
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Vizualizálja a { [ ( ) ] } zárójelek belülről kifelé történő kiértékelését,
+ * valamint a törtvonalat mint láthatatlan zárójelpárt előjeles tört esetén is.
+ */
+export function NestedBracketsDiagram({
+  maxWidth = 450,
+}: {
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 226;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Egymásba ágyazott zárójelek és törtvonal" style={{ maxWidth }}>
+      {/* Felső panel: { [ ( ) ] } */}
+      <rect x={10} y={8} width={420} height={108} rx={10} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.3} />
+      <text x={W / 2} y={26} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        Egymásba ágyazott zárójelek: mindig belülről kifelé haladj!
+      </text>
+
+      {/* Külső kapcsos { } */}
+      <rect x={24} y={35} width={392} height={54} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.7} />
+      <text x={38} y={69} textAnchor="middle" fontSize={22} fontWeight={800} fill="#312e81">
+        {'{'}
+      </text>
+      <text x={67} y={67} textAnchor="middle" fontSize={13.5} fontWeight={700} fill="#312e81">
+        12 −
+      </text>
+      <text x={402} y={69} textAnchor="middle" fontSize={22} fontWeight={800} fill="#312e81">
+        {'}'}
+      </text>
+
+      {/* Középső szögletes [ ] */}
+      <rect x={96} y={41} width={282} height={42} rx={8} fill={LILAC} stroke={PURPLE} strokeWidth={1.7} />
+      <text x={110} y={68} textAnchor="middle" fontSize={20} fontWeight={800} fill="#4c1d95">
+        [
+      </text>
+      <text x={138} y={67} textAnchor="middle" fontSize={13.5} fontWeight={700} fill="#4c1d95">
+        5 −
+      </text>
+      <text x={364} y={68} textAnchor="middle" fontSize={20} fontWeight={800} fill="#4c1d95">
+        ]
+      </text>
+
+      {/* Belső kerek ( ) */}
+      <rect x={164} y={47} width={176} height={30} rx={7} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={2} />
+      <text x={252} y={67} textAnchor="middle" fontSize={13.5} fontWeight={800} fill="#9f1239">
+        (8 − 13) = −5
+      </text>
+
+      {/* Sorrend jelölések */}
+      <text x={95} y={107} textAnchor="middle" fontSize={11} fontWeight={700} fill={ROSE}>
+        1. kerek ( )
+      </text>
+      <text x={220} y={107} textAnchor="middle" fontSize={11} fontWeight={700} fill={PURPLE}>
+        2. szögletes [ ]
+      </text>
+      <text x={345} y={107} textAnchor="middle" fontSize={11} fontWeight={700} fill={INDIGO}>
+        3. kapcsos {'{ }'}
+      </text>
+
+      {/* Alsó panel: törtvonal mint zárójel */}
+      <rect x={10} y={124} width={420} height={94} rx={10} fill="#f8fafc" stroke="#cbd5e1" strokeWidth={1.3} />
+      <text x={W / 2} y={142} textAnchor="middle" fontSize={12} fontWeight={700} fill={SLATE}>
+        A törtvonal láthatatlan zárójelként fogja össze a számlálót és a nevezőt
+      </text>
+
+      {/* Bal oldali tört */}
+      <text x={42} y={184} textAnchor="middle" fontSize={18} fontWeight={800} fill={ROSE}>
+        −
+      </text>
+      <rect x={58} y={151} width={92} height={23} rx={5} fill={LILAC} stroke={PURPLE} strokeWidth={1.4} />
+      <text x={104} y={167} textAnchor="middle" fontSize={12} fontWeight={700} fill="#4c1d95">
+        18 − (−3)²
+      </text>
+      <line x1={54} x2={154} y1={179} y2={179} stroke={SLATE} strokeWidth={2.4} />
+      <rect x={58} y={184} width={92} height={23} rx={5} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.4} />
+      <text x={104} y={200} textAnchor="middle" fontSize={12} fontWeight={700} fill="#312e81">
+        1 − 4
+      </text>
+
+      {/* Egyenlőségjel */}
+      <text x={174} y={184} textAnchor="middle" fontSize={16} fontWeight={800} fill={PURPLE}>
+        =
+      </text>
+
+      {/* Jobb oldali kibontott zárójeles alak */}
+      <rect x={192} y={154} width={226} height={50} rx={8} fill="#ffffff" stroke={PURPLE} strokeWidth={1.6} />
+      <text x={305} y={175} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        −[ (18 − (−3)²) : (1 − 4) ]
+      </text>
+      <text x={305} y={194} textAnchor="middle" fontSize={11} fontWeight={700} fill={EMERALD}>
+        = −[ 9 : (−3) ] = −(−3) = +3
+      </text>
+    </svg>
+  );
+}

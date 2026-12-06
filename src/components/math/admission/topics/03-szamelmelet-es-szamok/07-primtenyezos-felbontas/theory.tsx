@@ -1,5 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { DivisionLadder, DivisorCountMatrix, FactorTreeDiagram, PrimePowerBoxes } from './figures';
+import {
+  DivisionLadder,
+  DivisorCountMatrix,
+  FactorTreeDiagram,
+  PrimePowerBoxes,
+  TenPowerStripDiagram,
+  TrailingZerosPairs,
+} from './figures';
 
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
@@ -61,6 +68,54 @@ $$
 $$
 
 Mivel a felbontás egyértelmű, ha két számnak **ugyanazok** a prímtényezői (ugyanannyiszor), akkor a két szám **egyenlő**.`,
+  },
+
+  // ── 2. A számelmélet alaptétele (egyértelműség) és gyors trükkök ──
+  {
+    type: 'section',
+    title: 'A számelmélet alaptétele (egyértelműség) és gyors trükkök: 10-esek, 100-asok leválasztása',
+  },
+  {
+    type: 'text',
+    body: `Az egyértelműség nem csupán elméleti érdekesség: a felvételin sokszor azért működnek a trükkös feladatok, mert **egyetlen** számot sem lehet kétféleképpen prímszámok szorzatára bontani.
+- Ha például tudjuk, hogy $a \\cdot b \\cdot c = 231$, és $a, b, c$ prímszámok, akkor a $231 = 3 \\cdot 7 \\cdot 11$ felbontásból **biztosan** ez a három prímszám adja az oldalakat vagy tényezőket.
+- Ha két nagy szorzat egyenlőségét kell ellenőrizni (például $12 \\cdot 35 \\stackrel{?}{=} 15 \\cdot 28$), **nem kell kiszámolni** a szorzatokat: bontsd fel mindkét oldalt prímtényezőkre ($2^2 \\cdot 3 \\cdot 5 \\cdot 7$ mindkét oldal), és ha a prímtényezők darabszáma megegyezik, a két szám egyenlő!`,
+  },
+  {
+    type: 'rule',
+    title: 'Gyors trükk: 10, 100, 1000 azonnali leválasztása',
+    body: `Ha egy szám $0$-ra végződik, **soha ne osztogasd egyesével 2-vel az osztólétrán** a legelejétől! Válaszd le rögtön a végét alkotó $10$-es hatványt:
+- $10 = 2 \\cdot 5$
+- $100 = 10 \\cdot 10 = 2 \\cdot 2 \\cdot 5 \\cdot 5 = 2^2 \\cdot 5^2$
+- $1000 = 2 \\cdot 2 \\cdot 2 \\cdot 5 \\cdot 5 \\cdot 5 = 2^3 \\cdot 5^3$
+
+Például: $3600 = 36 \\cdot 100$. A $36 = 4 \\cdot 9 = 2 \\cdot 2 \\cdot 3 \\cdot 3$, a $100 = 2 \\cdot 2 \\cdot 5 \\cdot 5$. Összevonva egyből megvan: $3600 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 5 \\cdot 5 = 2^4 \\cdot 3^2 \\cdot 5^2$.`,
+  },
+  {
+    type: 'figure',
+    figure: (
+      <TenPowerStripDiagram
+        numberLabel="3600"
+        nonZeroPart="36"
+        nonZeroFactors="2 · 2 · 3 · 3  (2² · 3²)"
+        zeroCount={2}
+        finalCanonical="2⁴ · 3² · 5²"
+        caption="Minden leválasztott 0 egy (2 · 5) párt ad: két 0 → 100 = 2² · 5²."
+      />
+    ),
+    caption: 'A záró nullák leválasztása után már csak a sokkal kisebb nemnulla részt (itt a 36-ot) kell felbontani.',
+  },
+  {
+    type: 'tip',
+    title: 'Szorzatot se szorozz ki felbontás előtt!',
+    body: `Ugyanígy működik két szám szorzatánál is: ha például a $18 \\cdot 350$ prímtényezős felbontását kérik, bontsd fel külön a $18$-at ($2 \\cdot 3 \\cdot 3$), a $35$-öt ($5 \\cdot 7$) és a $10$-et ($2 \\cdot 5$), majd rendezd sorba a prímeket: $2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 5 \\cdot 5 \\cdot 7$. Így sosem téveszted el a nagy szorzást!`,
+  },
+  {
+    type: 'mistake',
+    title: 'A 100-at nem bontja tovább, vagy rosszul bontja',
+    wrong: `„$4500 = 45 \\cdot 100 = 3 \\cdot 3 \\cdot 5 \\cdot 100$, vagy $100 = 2 \\cdot 5^2$.”`,
+    why: `A $100$ összetett szám, nem maradhat a felbontásban; ráadásul $100 = 10 \\cdot 10$-ben **két** darab $2$-es és **két** darab $5$-ös van ($2 \\cdot 5^2$ csak $50$ lenne!).`,
+    right: `Ahány $0$ áll a szám végén, **annyi $2$-es és annyi $5$-ös** jár érte: $4500 = (3^2 \\cdot 5) \\cdot (2^2 \\cdot 5^2) = 2^2 \\cdot 3^2 \\cdot 5^3$.`,
   },
 
   // ── 2. Felbontás osztólétrával és faktorfával ───────────────
@@ -326,6 +381,78 @@ $$
 - Nézzük csak az $5$-tel osztható tényezőket $1$-től $15$-ig: $5$, $10 = 2 \\cdot 5$, $15 = 3 \\cdot 5$.
 - Mindegyikben egy-egy $5$-ös van, összesen **3 darab 5-ös** (és bőven több mint 3 darab 2-es). Tehát a szorzat pontosan **3 darab 0-ra** végződik! (Figyelem: a $25 = 5 \\cdot 5$ két 5-öst ad!)`,
   },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: (
+      <TrailingZerosPairs
+        twosCount={8}
+        fivesCount={3}
+        productLabel="1 · 2 · … · 15  (nyolc+ 2-es, három 5-ös)"
+        highlightDoubleFive
+        note="Csak annyi 10-es keletkezik, ahány (2 · 5) pár összeáll: itt 3 darab 0."
+      />
+    ),
+    caption: 'A szorzat végi nullákat a (2 · 5) = 10 párok adják; az egymás utáni számok szorzatában mindig az 5-ösök a szűk keresztmetszet.',
+  },
+  {
+    type: 'tip',
+    levels: NYOLCADIK,
+    title: 'Vigyázz a „saját kézzel adott” hatványszorzatoknál!',
+    body: `Ha nem $1 \\cdot 2 \\cdots n$ szorzatról van szó, hanem például $15^4 \\cdot 24^3$-ról, akkor **nem szabad** automatikusan csak az $5$-ösöket számolni! Bontsd fel az alapokat prímekre ($15^4 = 3^4 \\cdot 5^4$, $24^3 = 2^9 \\cdot 3^3$), és vedd a két kitevő közül a **kisebbet**: $\\min(9, 4) = 4$ záró $0$.`,
+  },
+
+  // ── 8. Hogyan lesz egy számból a legkisebb szorzóval négyzetszám vagy köbszám? ──
+  {
+    type: 'section',
+    title: 'Hogyan lesz egy számból a legkisebb szorzóval négyzetszám vagy köbszám?',
+  },
+  {
+    type: 'text',
+    body: `A felvételi egyik leggyakoribb kérdéstípusa: *„Melyik a legkisebb pozitív egész szám, amellyel az adott számot megszorozva (vagy elosztva) négyzetszámot / köbszámot kapunk?”* A módszer kulcsa mindkét esetben a **csoportosítás** (6. o.) vagy a **kitevők oszthatósága** (8. o.).`,
+  },
+  {
+    type: 'rule',
+    title: 'Lépésről lépésre: legkisebb szorzó és legkisebb osztó',
+    body: `1. **Bontsd fel** a számot prímtényezőkre (ha vannak záró nullák, válaszd le a $10, 100$-at!).
+2. **Négyzetszámhoz ($k^2$):** minden prímtényezőből **páros** darab kell (6. o.: rendezzük **kettesével** párba a prímeket; 8. o.: minden kitevő legyen **2-vel osztható**).
+   - *Legkisebb szorzó:* minden páratlan darabszámú (páratlan kitevőjű) prímből pótolunk **egy-egy** darabot.
+   - *Legkisebb osztó:* ugyanezeket a páratlanul maradt „árva” prímeket osztjuk ki.
+3. **Köbszámhoz ($k^3$):** minden prímtényezőből **3-mal osztható** darab kell (rendezzük **hármasával** a prímeket; minden kitevő legyen **3-mal osztható**).
+   - *Legkisebb szorzó:* minden nem 3-mal osztható kitevőt felfelé egészítünk ki a következő $3$-as többszörösre ($1 \\to 3$-hoz kell $+2$; $2 \\to 3$-hoz kell $+1$; $4 \\to 6$-hoz kell $+2$).
+   - *Legkisebb osztó:* a $3$-mal való osztási maradékot osztjuk ki (pl. $4 \\to 3$-hoz $: p^1$, $2 \\to 0$-hoz $: p^2$).`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: (
+      <PrimePowerBoxes
+        topLabel="540 = 2² · 3³ · 5¹"
+        bottomLabel="· 50 = 30³"
+        columns={[
+          { prime: '2', topExp: '2²', bottomExp: '+ 2¹ → 2³', status: 'add' },
+          { prime: '3', topExp: '3³', bottomExp: 'rendben (3³)', status: 'ok' },
+          { prime: '5', topExp: '5¹', bottomExp: '+ 5² → 5³', status: 'add' },
+        ]}
+        note="Köbszámhoz minden kitevőnek 3-mal oszthatónak kell lennie: 2¹ · 5² = 50."
+      />
+    ),
+    caption: 'Köbszámmá kiegészítés: a 2²-höz egy 2-es, az 5¹-hez két 5-ös hiányzik, így a legkisebb szorzó 2 · 25 = 50.',
+  },
+  {
+    type: 'tip',
+    title: 'Melyik szám négyzete vagy köbe lett az eredmény?',
+    body: `Ha azt is kérdezik, **melyik szám négyzete** (vagy köbe) lett a kapott szám, nem kell gyököt vonni a hatalmas szorzatból!
+- **Négyzetszámnál:** minden prím kitevőjét **felezd meg** (vagy minden párból vegyél **egyet**), és szorozd össze! Pl. $2^4 \\cdot 3^2 \\cdot 5^2 = (2^2 \\cdot 3 \\cdot 5)^2 = 60^2$.
+- **Köbszámnál:** minden prím kitevőjét **oszd el 3-mal** (minden hármasból vegyél **egyet**)! Pl. $2^3 \\cdot 3^3 \\cdot 5^3 = (2 \\cdot 3 \\cdot 5)^3 = 30^3$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Összekeveri a legkisebb szorzót és osztót, vagy megfeledkezik a 2-szeres pótlásról',
+    wrong: `„A $180 = 2^2 \\cdot 3^2 \\cdot 5^1$ számhoz köbszámhoz elég $2 \\cdot 3 \\cdot 5 = 30$-cal szorozni.”`,
+    why: `A $30 = 2 \\cdot 3 \\cdot 5$ megszorzása $2^3 \\cdot 3^3 \\cdot 5^2$-t adna, ahol az $5$-ös kitevője csak $2$ — márpedig köbszámhoz az $5$-ösből is **3 darab** kell ($5^1$-hez még $5^2 = 25$ hiányzik)!`,
+    right: `Mindig ellenőrizd a végeredmény minden kitevőjét! $180 \\cdot (2 \\cdot 3 \\cdot 5^2) = 180 \\cdot 150 = 2^3 \\cdot 3^3 \\cdot 5^3 = 30^3 = 27\\,000$.`,
+  },
 
   // ── Összefoglaló, önellenőrzés ─────────────────────────────
   { type: 'summary', levels: HATODIK, items: SUMMARY_HATODIK },
@@ -384,6 +511,26 @@ $$
         options: ['$5$', '$6$', '$7$'],
         correct: 1,
         feedback: `Az $5$-ös prímtényezők az $5, 10, 15, 20, 25$ számokban vannak: az első négyben $1-1$ darab, a $25 = 5 \\cdot 5$-ben pedig **két** darab $5$-ös van! Ez összesen $4 + 2 = 6$ darab $5$-ös, tehát $6$ darab $0$-ra végződik.`,
+      },
+      {
+        question: `Melyik a **4500** helyes prímtényezős felbontása a $100$-as leválasztásával?`,
+        options: ['$2 \\cdot 3^2 \\cdot 5^2$', '$2^2 \\cdot 3^2 \\cdot 5^3$', '$2^2 \\cdot 3 \\cdot 5^3$'],
+        correct: 1,
+        feedback: `Válasszuk le a két nullát: $4500 = 45 \\cdot 100 = (3^2 \\cdot 5) \\cdot (2^2 \\cdot 5^2) = 2^2 \\cdot 3^2 \\cdot 5^3$.`,
+      },
+      {
+        question: `Ha $N = 2^a \\cdot 3^2$ számnak pontosan **12** pozitív osztója van, mennyi az $a$ kitevő értéke?`,
+        levels: NYOLCADIK,
+        options: ['$2$', '$3$', '$4$'],
+        correct: 1,
+        feedback: `Az osztók száma $(a+1) \\cdot (2+1) = (a+1) \\cdot 3 = 12$, ahonnan $a+1 = 4$, tehát $a = 3$.`,
+      },
+      {
+        question: `Melyik a legkisebb pozitív egész, amellyel a $180 = 2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 5$ számot **elosztva** négyzetszámot kapunk, és melyik szám négyzete lesz?`,
+        levels: HATODIK,
+        options: ['$5$-tel, és $6^2 = 36$', '$4$-gyel, és $9^2 = 81$', '$15$-tel, és $3^2 = 9$'],
+        correct: 0,
+        feedback: `A $180$-ban a $2$-esből és a $3$-asból is van pár ($2 \\cdot 2$ és $3 \\cdot 3$), csak az egyedül álló $5$-öst kell elosztani: $180 : 5 = 36 = 6^2$.`,
       },
     ],
   },

@@ -1,5 +1,13 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { GcdLcmExponentTable, PrimeVennDiagram, SimultaneousTimeline, TilingGridFigure } from './figures';
+import {
+  EuclideanDiffFigure,
+  GcdLcmExponentTable,
+  LcmSquareBuildFigure,
+  PrimeVennDiagram,
+  SimultaneousTimeline,
+  ThreeNumberExponentChart,
+  TilingGridFigure,
+} from './figures';
 
 // Szintek (ez az altéma a 6. és a 8. osztályos felvételin szerepel)
 const HATODIK: ExamType[] = ['6-osztaly'];
@@ -230,6 +238,79 @@ Behelyettesítve: $70 \\cdot b = 14 \\cdot 420 \\implies b = \\frac{14 \\cdot 42
     ],
     answer: `a) LNKO = 12, LKKT = 720; b) a másik szám 84.`,
   },
+  {
+    type: 'example',
+    title: 'Csempézés vs. találkozás: LNKO vagy LKKT a szöveges feladatban?',
+    difficulty: 2,
+    basedOn: 'Szöveges feladatok: mikor LNKO és mikor LKKT?',
+    levels: HATODIK,
+    problem: `a) **15 cm × 10 cm**-es téglalap alakú kártyákból forgatás nélkül szeretnénk a **legkisebb** tömör négyzetet kirakni. Mekkora lesz a négyzet oldala, és hány kártya kell hozzá?
+b) Egy **60 cm × 45 cm**-es plakátot a **legnagyobb** egyforma négyzetekre vágunk fel maradék nélkül. Mekkora egy négyzet oldala, és hány négyzetet kapunk?
+c) Két jelzőlámpa **12:00**-kor egyszerre villan fel. Az egyik **8 másodpercenként**, a másik **12 másodpercenként** villan. Hány másodperc múlva villannak újra egyszerre?`,
+    steps: [
+      {
+        text: `**a)** Kis téglalapokból nagy négyzetet **építünk**, ezért a négyzet oldala többszöröse a $15$-nek és a $10$-nek is → **LKKT**:
+$15 = 3 \\cdot 5$, $10 = 2 \\cdot 5 \\implies \\text{LKKT}(15; 10) = 2 \\cdot 3 \\cdot 5 = \\mathbf{30}\\text{ cm}$.
+Széltében $30 : 15 = 2$, magasságban $30 : 10 = 3$ kártya fér el, tehát $2 \\cdot 3 = \\mathbf{6}$ kártya kell.`,
+        figure: <LcmSquareBuildFigure tileW={15} tileH={10} unit="cm" />,
+      },
+      {
+        text: `**b)** Itt nagy téglalapot **darabolunk** egyforma négyzetekre, így a négyzet oldala osztója a $60$-nak és a $45$-nek → **LNKO**:
+$60 = 2^2 \\cdot 3 \\cdot 5$, $45 = 3^2 \\cdot 5 \\implies \\text{LNKO}(60; 45) = 3 \\cdot 5 = \\mathbf{15}\\text{ cm}$.
+Összesen $(60 : 15) \\cdot (45 : 15) = 4 \\cdot 3 = \\mathbf{12}$ négyzetet kapunk.`,
+      },
+      {
+        text: `**c)** Egyszerre történő ismétlődés → **LKKT**: $\\text{LKKT}(8; 12) = \\mathbf{24}$ másodperc múlva villannak újra egyszerre.`,
+        figure: <SimultaneousTimeline stepA={8} stepB={12} meet={24} labelA="1. lámpa" labelB="2. lámpa" unit="mp" />,
+      },
+    ],
+    answer: `a) 30 cm-es négyzet, 6 kártya; b) 15 cm-es négyzetek, 12 darab; c) 24 másodperc múlva.`,
+  },
+  {
+    type: 'example',
+    title: 'Három szám LNKO-ja, LKKT-ja és a szorzattétel csapdája',
+    difficulty: 2,
+    basedOn: 'Három szám LNKO-ja és LKKT-ja (a szorzattétel csapdája!)',
+    levels: NYOLCADIK,
+    problem: `Adott a **18**, a **24** és a **30** szám.
+a) Határozd meg a három szám prímtényezős felbontásával az $\\text{LNKO}(18; 24; 30)$ és az $\\text{LKKT}(18; 24; 30)$ értékét!
+b) Ellenőrizd számlálással, hogy teljesül-e az $\\text{LNKO} \\cdot \\text{LKKT} = 18 \\cdot 24 \\cdot 30$ egyenlőség! Ha nem, miért tér el a két szorzat?`,
+    steps: [
+      {
+        text: `**a)** Írjuk fel mindhárom számot kanonikus alakban:
+- $18 = 2^1 \\cdot 3^2$
+- $24 = 2^3 \\cdot 3^1$
+- $30 = 2^1 \\cdot 3^1 \\cdot 5^1$
+
+- **LNKO** (csak a mindháromban meglévő prímek, legkisebb kitevővel; az $5$-ös hiányzik a $18$-ból és a $24$-ből): $2^1 \\cdot 3^1 = \\mathbf{6}$.
+- **LKKT** (minden előforduló prím, legnagyobb kitevővel): $2^3 \\cdot 3^2 \\cdot 5^1 = 8 \\cdot 9 \\cdot 5 = \\mathbf{360}$.`,
+        figure: (
+          <ThreeNumberExponentChart
+            primes={['2', '3', '5']}
+            rows={[
+              { label: 'A = 18', powers: ['2¹', '3²', '—'] },
+              { label: 'B = 24', powers: ['2³', '3¹', '—'] },
+              { label: 'C = 30', powers: ['2¹', '3¹', '5¹'] },
+            ]}
+            gcdPowers={['2¹', '3¹', '—']}
+            lcmPowers={['2³', '3²', '5¹']}
+            gcdValue="6"
+            lcmValue="360"
+            middleLostNote="Kimaradó középső tényezők: 2¹ · 3¹ = 6 (nincs minden tényező a szorzatban)"
+            productText="6 · 360 = 2160 ≠ 18 · 24 · 30 = 12 960"
+          />
+        ),
+      },
+      {
+        text: `**b)** Számoljuk ki a két szorzatot:
+- $\\text{LNKO} \\cdot \\text{LKKT} = 6 \\cdot 360 = \\mathbf{2160}$
+- $18 \\cdot 24 \\cdot 30 = \\mathbf{12\\,960}$
+
+A két érték **nem egyenlő** ($12\\,960 : 2160 = 6$)! Azért, mert a szorzattétel csak **két** számra igaz: három számnál a középső kitevők ($2$-esből egy $2^1$, $3$-asból egy $3^1$, szorzatuk $2 \\cdot 3 = 6$) kimaradnak az LNKO és az LKKT szorzatából.`,
+      },
+    ],
+    answer: `a) LNKO = 6, LKKT = 360; b) nem teljesül (2160 ≠ 12 960), mert a szorzattétel csak két számra igaz.`,
+  },
 
   // ── Nehezebb feladatok ─────────────────────────────────────
   { type: 'section', title: 'Nehezebb feladatok' },
@@ -311,6 +392,75 @@ Mindhárom párnál az LNKO pontosan $12$, az összeg pedig $84$.`,
     ],
     answer: `Három megoldás van: (12; 72), (24; 60) és (36; 48).`,
   },
+  {
+    type: 'example',
+    title: 'Visszafelé: adott LNKO-ból és LKKT-ból a két szám',
+    difficulty: 3,
+    basedOn: 'Venn-diagramos és halmazos szemléltetés',
+    levels: NYOLCADIK,
+    problem: `Két pozitív egész szám legnagyobb közös osztója **12**, legkisebb közös többszöröse pedig **180**. Melyik lehet ez a két szám? Add meg az összes lehetséges $(a; b)$ számpárt ($a \\le b$)!`,
+    steps: [
+      {
+        text: `Használjuk a Venn-diagramos felírást! A metszet szorzata az LNKO ($d = 12$), ezért:
+$$
+a = 12x, \\quad b = 12y
+$$
+ahol $x$ és $y$ a bal és a jobb külső tartomány szorzata, így **relatív prímek**: $\\text{LNKO}(x; y) = 1$.`,
+      },
+      {
+        text: `Az LKKT a három tartomány szorzata, vagyis $12 \\cdot x \\cdot y = 180$. Osszuk el mindkét oldalt $12$-vel:
+$$
+x \\cdot y = 180 : 12 = 15
+$$`,
+      },
+      {
+        text: `Keressük a $15$ összes olyan szorzattá bontását ($x \\le y$), ahol $\\text{LNKO}(x; y) = 1$:
+- $x = 1, y = 15$ ($\\text{LNKO}(1; 15) = 1$ ✓) → $a = 12 \\cdot 1 = \\mathbf{12}$, $b = 12 \\cdot 15 = \\mathbf{180}$
+- $x = 3, y = 5$ ($\\text{LNKO}(3; 5) = 1$ ✓) → $a = 12 \\cdot 3 = \\mathbf{36}$, $b = 12 \\cdot 5 = \\mathbf{60}$.`,
+        figure: (
+          <PrimeVennDiagram
+            labelA="a = 36"
+            labelB="b = 60"
+            leftOnly={['3']}
+            common={['2', '2', '3']}
+            rightOnly={['5']}
+            gcdLabel="LNKO = 12"
+            lcmLabel="LKKT = 180"
+          />
+        ),
+      },
+    ],
+    answer: `Két számpár felel meg: (12; 180) és (36; 60).`,
+  },
+  {
+    type: 'example',
+    title: 'Különbség osztója (euklideszi gyorsítás) nagy számoknál',
+    difficulty: 3,
+    basedOn: 'Relatív prímek és a különbség osztója (euklideszi gyorsítás)',
+    problem: `Számítsd ki prímtényezős felbontás nélkül, a különbség osztójának szabályával!
+a) $\\text{LNKO}(2022; 2028)$
+b) $\\text{LNKO}(415; 430)$ — és döntsd el, egyszerűsíthető-e a $\\frac{415}{430}$ tört!
+c) Bizonyítsd be, hogy $\\text{LNKO}(2025; 2026) = 1$!`,
+    steps: [
+      {
+        text: `**a)** Minden közös osztó osztója a két szám különbségének is: $2028 - 2022 = 6$.
+Tehát $\\text{LNKO}(2022; 2028) = \\text{LNKO}(2022; 6)$.
+Mivel $2022$ páros ($2$-vel osztható) és számjegyeinek összege $2 + 0 + 2 + 2 = 6$ ($3$-mal osztható), ezért $2022$ osztható $6$-tal ($2022 = 6 \\cdot 337$). Így $\\text{LNKO}(2022; 2028) = \\mathbf{6}$.`,
+      },
+      {
+        text: `**b)** A különbség: $430 - 415 = 15$, így $\\text{LNKO}(415; 430) = \\text{LNKO}(415; 15)$.
+A $15$ osztói: $1, 3, 5, 15$. Nézzük, melyik osztja a $415$-öt:
+- $5$-re végződik → osztható **$5$-tel** ✓;
+- számjegyösszege $4 + 1 + 5 = 10$ → nem osztható $3$-mal, tehát $15$-tel sem.
+Ezért $\\text{LNKO}(415; 430) = \\mathbf{5}$, tehát a $\\frac{415}{430}$ tört **egyszerűsíthető** $5$-tel: $\\frac{415 : 5}{430 : 5} = \\frac{83}{86}$.`,
+        figure: <EuclideanDiffFigure a={430} b={415} unitSize={5} />,
+      },
+      {
+        text: `**c)** A két szám különbsége $2026 - 2025 = 1$. Mivel minden közös osztójuknak osztania kell az $1$-et is, az egyetlen pozitív közös osztójuk az **$1$**, vagyis $\\text{LNKO}(2025; 2026) = \\mathbf{1}$.`,
+      },
+    ],
+    answer: `a) 6; b) LNKO = 5, egyszerűsíthető (83/86); c) különbségük 1, ezért LNKO = 1.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
@@ -336,12 +486,25 @@ Mindhárom párnál az LNKO pontosan $12$, az összeg pedig $84$.`,
     right: `$\\text{LNKO}(15; 16) = 1$, tehát a $15$ és a $16$ **relatív prímek**, és $\\text{LKKT}(15; 16) = 15 \\cdot 16 = 240$.`,
   },
   {
+    type: 'mistake',
+    levels: NYOLCADIK,
+    title: 'Visszafejtésnél elfelejti a relatív prímségi feltételt',
+    wrong: `„Ha $\\text{LNKO}(a; b) = 10$ és $\\text{LKKT}(a; b) = 120$, akkor $x \\cdot y = 12$, így a $(20; 60)$ pár is jó, mert $x = 2, y = 6$.”`,
+    why: `Ha $x = 2$ és $y = 6$, akkor a két szám $a = 20$ és $b = 60$, amelyeknek a legnagyobb közös osztója **$20$**, nem $10$! A közös $2$-es tényező még a metszetbe tartozott volna.`,
+    right: `Csak a **relatív prím** $(x; y)$ párok jók ($\\text{LNKO}(x; y) = 1$): itt $(1; 12) \\to (10; 120)$ és $(3; 4) \\to (30; 40)$.`,
+  },
+  {
     type: 'tip',
     title: 'Gyors ellenőrzés két számnál',
     body: `Ha kiszámoltad két szám **LNKO**-ját és **LKKT**-ját, mindig két másodperc alatt ellenőrizheted az eredményt:
 1. Az LNKO $\\le$ kisebb szám, és osztja mindkettőt?
 2. Az LKKT $\\ge$ nagyobb szám, és osztható mindkettővel?
 3. Két számnál: $\\text{LNKO} \\cdot \\text{LKKT} = a \\cdot b$ teljesül? (Ha nem, biztosan elszámoltál egy kitevőt!)`,
+  },
+  {
+    type: 'tip',
+    title: 'Közeli nagy számoknál válassz különbség-trükköt!',
+    body: `Ha két nagy szám csak néhány egységgel tér el egymástól (pl. $2022$ és $2028$, vagy $415$ és $430$), ne kezdj prímtényezős létrába: előbb vond ki a kisebbet a nagyobból, mert az LNKO-juk megegyezik a különbséggel vett LNKO-val!`,
   },
 
   // ── Így jöhet a felvételin ─────────────────────────────────

@@ -5,6 +5,7 @@ import {
   LastDigitsHighlight,
   MissingDigitPattern,
   ParityRulesGrid,
+  SumDiffDivisibilityDiagram,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -457,6 +458,75 @@ A $\\overline{2b}$ kétjegyű szám akkor osztható 4-gyel, ha $b = 0$ ($20$), $
     ],
     answer: `8 darab.`,
   },
+  {
+    type: 'example',
+    title: 'Két hiányzó számjegy 45-tel és 36-tal, különböző jegyekkel',
+    difficulty: 3,
+    basedOn: 'Hiányzó számjegyek és 11-gyel oszthatóság',
+    levels: NYOLCADIK,
+    problem: `a) Keresd meg a **legnagyobb** és a **legkisebb** olyan négyjegyű $\\overline{4a8b}$ számot, amely osztható **45-tel**, és **minden számjegye különböző**!
+b) Milyen számjegyek állhatnak az $a$ és $b$ helyén, ha a $\\overline{a53b}$ négyjegyű szám osztható **36-tal**, és **minden számjegye különböző**? ($a \\neq 0$)`,
+    steps: [
+      {
+        text: `**a) 45-tel oszthatóság ($45 = 5 \\cdot 9$, relatív prímek):**
+Először az **5-tel oszthatóság** miatt $b = 0$ vagy $b = 5$:
+- **1. eset ($b = 0$):** $\\overline{4a80}$. A jegyek összege $4 + a + 8 + 0 = 12 + a$, ez akkor osztható $9$-cel, ha $12 + a = 18 \\implies a = \\mathbf{6}$ → **4680**. Minden jegye különböző ($4, 6, 8, 0$). ✓
+- **2. eset ($b = 5$):** $\\overline{4a85}$. A jegyek összege $4 + a + 8 + 5 = 17 + a$, ez akkor osztható $9$-cel, ha $17 + a = 18 \\implies a = \\mathbf{1}$ → **4185**. Minden jegye különböző ($4, 1, 8, 5$). ✓
+Tehát a legnagyobb a **4680**, a legkisebb a **4185**.`,
+        figure: (
+          <MissingDigitPattern
+            slots={[
+              { value: '4', label: 'fix', accent: 'fixed' },
+              { value: 'a', label: '2. lépés: 9-es', accent: 'indigo' },
+              { value: '8', label: 'fix', accent: 'fixed' },
+              { value: 'b', label: '1. lépés: 0 vagy 5', accent: 'purple' },
+            ]}
+            footer="45 = 5 · 9 → előbb b ∈ {0, 5}, majd ellenőrizd a különböző jegyeket!"
+          />
+        ),
+      },
+      {
+        text: `**b) 36-tal oszthatóság ($36 = 4 \\cdot 9$, relatív prímek):**
+Először a **4-gyel oszthatóság** miatt a $\\overline{3b}$ kétjegyű számnak oszthatónak kell lennie $4$-gyel, tehát $b = 2$ ($32$) vagy $b = 6$ ($36$):
+- **1. eset ($b = 2$):** a jegyösszeg $a + 5 + 3 + 2 = 10 + a$ osztható $9$-cel, és $1 \\le a \\le 9$, így $a = \\mathbf{8}$ → **8532**. A $8, 5, 3, 2$ mind különböző! ✓
+- **2. eset ($b = 6$):** a jegyösszeg $a + 5 + 3 + 6 = 14 + a$ osztható $9$-cel, így $a = \\mathbf{4}$ → **4536**. A $4, 5, 3, 6$ mind különböző! ✓`,
+      },
+      {
+        text: `**Ellenőrzés:** $4680 : 45 = 104$ ✓, $4185 : 45 = 93$ ✓; $8532 : 36 = 237$ ✓, $4536 : 36 = 126$ ✓.`,
+      },
+    ],
+    answer: `a) legnagyobb: 4680, legkisebb: 4185; b) $a = 8, b = 2$ (8532) vagy $a = 4, b = 6$ (4536).`,
+  },
+  {
+    type: 'example',
+    title: 'Oszthatóság összegnél, különbségnél és szorzatnál',
+    difficulty: 3,
+    basedOn: 'Oszthatóság összegnél, különbségnél, szorzatnál',
+    levels: FELSO,
+    problem: `a) Kiszámolás **nélkül** döntsd el, osztható-e **9-cel** a $45\\,000 + 279 - 18$ kifejezés!
+b) Osztható-e **7-tel** a $21 \\cdot 14 + 35$ és a $21 \\cdot 14 + 38$ kifejezés? Indokold!
+c) Igaz-e az alábbi állítás? *„Ha sem az $a$, sem a $b$ nem osztható $6$-tal, akkor az $(a + b)$ összegük sem osztható $6$-tal.”* Ha igaz, indokold; ha hamis, adj ellenpéldát!`,
+    steps: [
+      {
+        text: `**a)** Nézzük meg külön-külön a tagokat a $9$-es szabállyal:
+- $45\\,000$: jegyösszege $4 + 5 = 9$ → osztható $9$-cel ✓
+- $279$: jegyösszege $2 + 7 + 9 = 18$ → osztható $9$-cel ✓
+- $18$: jegyösszege $1 + 8 = 9$ → osztható $9$-cel ✓
+Mivel minden tag osztható $9$-cel, az összegük és különbségük is **osztható 9-cel**! *(Valóban: $45\\,261$ jegyösszege $18$.)*`,
+      },
+      {
+        text: `**b)** A $21 \\cdot 14$ szorzat biztosan osztható $7$-tel, mert a $21 = 7 \\cdot 3$ (és a $14 = 7 \\cdot 2$) is osztható $7$-tel:
+- A $35 = 7 \\cdot 5$ szintén osztható $7$-tel, így $21 \\cdot 14 + 35$ **osztható 7-tel**.
+- A $38 = 7 \\cdot 5 + 3$ viszont **nem** osztható $7$-tel ($3$ a maradék), tehát ha egy $7$-tel osztható számhoz hozzáadjuk a $38$-at, az összeg **nem lesz osztható 7-tel**!`,
+        figure: <SumDiffDivisibilityDiagram />,
+      },
+      {
+        text: `**c)** Az állítás **hamis**! Ha egyik tag sem osztható $6$-tal, a két maradék összeadódva még kiadhat $6$-ot.
+*Ellenpélda:* legyen $a = 2$ és $b = 4$. Sem a $2$, sem a $4$ nem osztható $6$-tal, mégis $a + b = 2 + 4 = \\mathbf{6}$, ami osztható $6$-tal! (Ugyanígy jó például $7 + 11 = 18$ is.)`,
+      },
+    ],
+    answer: `a) igen, osztható 9-cel; b) az első igen, a második nem (3 a maradék); c) hamis, pl. $2 + 4 = 6$.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
@@ -490,6 +560,14 @@ A $\\overline{2b}$ kétjegyű szám akkor osztható 4-gyel, ha $b = 0$ ($20$), $
     wrong: `„A $\\overline{a35}$ háromjegyű szám osztható 5-tel és 9-cel? Akkor $a = 1$ vagy $a = 0$... jaj, $a = 1$, de ha $\\overline{a45}$: $a = 0$ vagy $a = 9$!”`,
     why: `Ha a számot **háromjegyűnek** (vagy négyjegyűnek) nevezik, az **első jegy soha nem lehet 0**! A $045 = 45$ csak kétjegyű szám.`,
     right: `Az első helyre csak $1$ és $9$ közötti jegy kerülhet ($a \\neq 0$).`,
+  },
+  {
+    type: 'mistake',
+    title: 'Azt hiszi, két nem osztható szám összege sem osztható',
+    levels: FELSO,
+    wrong: `„A 14 és a 16 sem osztható 5-tel, tehát $14 + 16$ sem osztható 5-tel.”`,
+    why: `A két maradék összeadódva kiadhatja az osztó többszörösét: a $14$ maradéka $4$, a $16$ maradéka $1$ ($5$-tel osztva), és $4 + 1 = 5$. Valóban: $14 + 16 = 30 = 5 \\cdot 6$.`,
+    right: `Csak akkor biztos, hogy $a + b$ **nem** osztható $d$-vel, ha az egyik tag osztható $d$-vel, a másik pedig nem.`,
   },
   {
     type: 'tip',

@@ -1,5 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { EratosthenesGrid, NumberThreeGroups, ParityPrimeDiagram, PrimeCheckSteps } from './figures';
+import {
+  EratosthenesGrid,
+  NumberThreeGroups,
+  ParityPrimeDiagram,
+  PrimeCheckSteps,
+  PrimeSumParityCases,
+  QuickCompositeFilters,
+} from './figures';
 
 // Szintek (ez az altéma a 6. és a 8. osztályosoknak szól)
 const HATODIK: ExamType[] = ['6-osztaly'];
@@ -128,11 +135,12 @@ b) Két prímszám különbsége **17**. Melyik ez a két prímszám?`,
     type: 'example',
     title: 'Álprímek kiszűrése',
     difficulty: 2,
-    basedOn: 'Prímség gyors eldöntése',
+    basedOn: 'Mikor biztosan összetett egy szám? (végződés, számjegyösszeg, szorzat)',
     levels: HATODIK,
     problem: `Zsombor leírta hat páratlan számot, és azt állítja, hogy mindegyik prímszám: **27, 39, 47, 49, 51, 57**.
 a) Melyik az az **egyetlen** szám a listából, amelyik tényleg prímszám?
 b) A többi ötről mutasd meg, milyen két 1-nél nagyobb szám szorzatára bontható!`,
+    figure: <QuickCompositeFilters highlight="sum3" />,
     steps: [
       { text: `Vizsgáljuk meg az oszthatóságot 3-mal (jegyösszeggel) és 7-tel!` },
       { text: `**3-mal oszthatók:**
@@ -163,7 +171,7 @@ b) A többi ötről mutasd meg, milyen két 1-nél nagyobb szám szorzatára bon
     type: 'example',
     title: 'Páros szám felírása két prím összegeként',
     difficulty: 2,
-    basedOn: 'Ikerprímek és szisztematikus keresés',
+    basedOn: 'Prímszámok összege és különbsége (Goldbach-jellegű felvételi trükkök)',
     problem: `Írd fel a **36**-ot két prímszám összegeként **minden lehetséges módon** (az összeadandók sorrendje nem számít)!`,
     steps: [
       { text: `Haladjunk sorban a prímszámokon legfeljebb a 36 feléig, vagyis **18-ig**: 2, 3, 5, 7, 11, 13, 17.` },
@@ -303,6 +311,55 @@ b) Keress két olyan prímszámot ($p > q$), amelyek négyzetének különbsége
     ],
     answer: `a) 37 vagy 73; b) p = 7 és q = 5.`,
   },
+  {
+    type: 'example',
+    title: 'Három prímszám összege páros — a 2-es kényszerítő ereje',
+    difficulty: 3,
+    basedOn: 'Prímszámok összege és különbsége (Goldbach-jellegű felvételi trükkök)',
+    problem: `a) Három **különböző** prímszám összege **38**, és a két nagyobbik prím ikerprím-párt alkot. Melyik ez a három prímszám?
+b) Három prímszám (lehetnek egyenlők is) összege **24**, és a szorzatuk **0-ra végződik**. Melyik lehet ez a három prímszám?`,
+    figure: <PrimeSumParityCases highlightCase="three-even" />,
+    steps: [
+      { text: `**a)** A 38 **páros** szám. Három páratlan szám összege páratlan lenne, ezért a három különböző prímszám között lennie kell egy **páros prímnek** — ez csak a **2** lehet.` },
+      { text: `A két nagyobbik prím összege így $38 - 2 = 36$. Mivel ikerprímek, különbségük **2**, vagyis $q + (q + 2) = 36 \\implies 2q = 34 \\implies q = 17$, a nagyobbik pedig $17 + 2 = 19$. Mindkettő prím! ✓` },
+      { text: `**b)** Ha három egész szám szorzata **0-ra végződik**, akkor a szorzat osztható $10 = 2 \\cdot 5$-tel. Mivel a három tényező prímszám, közöttük kötelezően szerepel a **2** és az **5** is!` },
+      { text: `A harmadik prím tehát: $24 - 2 - 5 = 17$, amely valóban prímszám! Ellenőrzés: $2 + 5 + 17 = 24$, és $2 \\cdot 5 \\cdot 17 = 170$ (0-ra végződik). ✓` },
+    ],
+    answer: `a) 2, 17 és 19; b) 2, 5 és 17.`,
+  },
+  {
+    type: 'example',
+    title: 'Prímség eldöntése √n-ig nagyobb számoknál',
+    difficulty: 3,
+    basedOn: 'Prímség gyors eldöntése',
+    levels: NYOLCADIK,
+    problem: `Döntsd el az alábbi négy számról, hogy prímszám-e vagy összetett: **167, 187, 221, 247**!
+Add meg, mely prímszámokig elég ellenőrizni, az összetetteket pedig írd fel két prím szorzataként!`,
+    steps: [
+      { text: `A **167**-nél $13^2 = 169 > 167$, ezért elég **11-ig** ($2, 3, 5, 7, 11$) próbálni. A **187, 221, 247** számok mind kisebbek $17^2 = 289$-nél, így elég **13-ig** ($2, 3, 5, 7, 11, 13$) vizsgálni az oszthatóságot.` },
+      { text: `**167:** páratlan ($2$ ✗); jegyösszege $1+6+7=14$ ($3$ ✗); $7$-re végződik ($5$ ✗); $167 = 140 + 27$ ($7$ ✗); $167 = 110 + 57$ ($11$ ✗). Egyik sem osztja 11-ig → **167 prímszám**!` },
+      { text: `**187:** $2, 3, 5, 7$ ($187 = 140 + 47$) nem osztja, de $11$-gyel: $187 = 110 + 77 = 11 \\cdot 17$ → **összetett**.` },
+      {
+        text: `**221:** $2, 3, 5, 7$ ($221 = 210 + 11$), $11$ ($221 = 220 + 1$) nem osztja, viszont $13$-mal: $221 = 130 + 91 = 13 \\cdot 10 + 13 \\cdot 7 = 13 \\cdot 17$ → **összetett**!`,
+        figure: (
+          <PrimeCheckSteps
+            targetLabel="221 = ?"
+            boundLabel="15² = 225 > 221 → elég: 2..13"
+            checks={[
+              { p: 3, status: 'no', note: '2+2+1 = 5' },
+              { p: 7, status: 'no', note: '210 + 11' },
+              { p: 11, status: 'no', note: '220 + 1' },
+              { p: 13, status: 'yes', note: '13 · 17' },
+            ]}
+            verdict="221 = 13 · 17 → ÖSSZETETT!"
+            verdictTone="composite"
+          />
+        ),
+      },
+      { text: `**247:** $2, 3$ ($2+4+7=13$), $5, 7$ ($247 = 210 + 37$), $11$ ($247 = 220 + 27$) nem osztja, de $13$-mal: $247 = 260 - 13 = 13 \\cdot 19$ → **összetett**!` },
+    ],
+    answer: `167 prímszám; 187 = 11 · 17, 221 = 13 · 17, 247 = 13 · 19 (összetettek).`,
+  },
 
   // ── 4. Tipikus hibák ──────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
@@ -326,6 +383,13 @@ b) Keress két olyan prímszámot ($p > q$), amelyek négyzetének különbsége
     wrong: `„A 51 és a 91 prímszámok, mert nem oszthatók sem 2-vel, sem 5-tel, sem 9-cel.”`,
     why: `A prímséghez a **3-mal** és a **7-tel** való oszthatóságot is ellenőrizni kell (a 3-mal osztható szám nem biztos, hogy 9-cel is osztható!).`,
     right: `$51 = 3 \\cdot 17$, $57 = 3 \\cdot 19$, $87 = 3 \\cdot 29$, $91 = 7 \\cdot 13$ — mind összetett számok!`,
+  },
+  {
+    type: 'mistake',
+    title: '„1, 3, 7 vagy 9-re végződik, tehát biztosan prím”',
+    wrong: `„A 111, a 119 és a 143 prímszám, mert egyik sem páros, és egyik sem 5-re végződik.”`,
+    why: `Az 1, 3, 7 vagy 9 végződés **csak** a 2-vel és az 5-tel való oszthatóságot zárja ki. A **3-mal**, **7-tel**, **11-gyel**, **13-mal** való oszthatóságot ettől még ellenőrizni kell!`,
+    right: `$111 = 3 \\cdot 37$, $119 = 7 \\cdot 17$, $143 = 11 \\cdot 13$ — mindhárom **összetett** szám!`,
   },
   {
     type: 'tip',

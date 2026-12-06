@@ -2,9 +2,11 @@ import type { ExamType, LessonBlock } from '../../../types';
 import {
   CompositeSplitCard,
   DigitSumDiagram,
+  DivisibilityProofBlocks,
   LastDigitsHighlight,
   MissingDigitPattern,
   ParityRulesGrid,
+  SumDiffDivisibilityDiagram,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -28,6 +30,7 @@ const SUMMARY_HATODIK = [
   `**Számjegyek összege dönt:** **3-mal** (a jegyek összege osztható 3-mal), **9-cel** (a jegyek összege osztható 9-cel). Minden 9-cel osztható szám 3-mal is osztható, fordítva nem mindig!`,
   `**Összetett szabály:** **6-tal** akkor osztható, ha **2-vel és 3-mal is** osztható (páros, és a jegyek összege osztható 3-mal).`,
   `**Hiányzó számjegy pótlásakor** az utolsó jegyes feltételt ellenőrizd először, vagy keresd meg a számjegyek összegéből hiányzó maradékot.`,
+  `**Összeg, különbség, szorzat:** ha $d$ osztja $a$-t és $b$-t is, akkor $(a + b)$-t és $(a - b)$-t is osztja. Ha $d$ az egyiket osztja, a másikat nem, az összeg és a különbség sem osztható $d$-vel. Ha egy szorzat egyik tényezője osztható $d$-vel, az egész szorzat osztható $d$-vel.`,
 ];
 
 const SUMMARY_NYOLCADIK = [
@@ -36,6 +39,7 @@ const SUMMARY_NYOLCADIK = [
   `**Összetett oszthatóság:** csak **relatív prím** tényezőkre szabad bontani! Így $12 \\to 3$ és $4$ (NEM $2$ és $6$!), $15 \\to 3$ és $5$, $18 \\to 2$ és $9$, $36 \\to 4$ és $9$, $45 \\to 5$ és $9$.`,
   `**Két hiányzó számjegy ($\\overline{3a7b}$):** mindig a **végződéses feltétellel** (2, 4, 5, 8, 25) kezdj, így azonnal leszűkül $b$, majd a jegyösszegből (3, 9) számold ki $a$-t.`,
   `**11-gyel oszthatóság:** a számjegyek váltakozó előjelű összege (vagy páratlan és páros helyen álló jegyek összegének különbsége) osztható 11-gyel.`,
+  `**Helyiértékes indoklás:** $100 = 4 \\cdot 25$, $1000 = 8 \\cdot 125$, illetve $10^k = (99\\dots 9) + 1$, ezért a 9-cel és 3-mal való osztás maradéka megegyezik a számjegyek összegének maradékával.`,
 ];
 
 /**
@@ -160,6 +164,13 @@ export const oszthatosagTheory: LessonBlock[] = [
     wrong: `„A 3, 0, 7, 5 kártyákból a legnagyobb 5-tel osztható szám a 7305.”`,
     why: `A **0-ra végződő** számok is oszthatók 5-tel! Ha a 0-t tesszük a végére, az értékes 5-ös kártya elöl maradhat, így sokkal nagyobb számot kapunk.`,
     right: `A legnagyobb 5-tel osztható szám a **7530** (hiszen $7530 > 7305$, és a 7530 is osztható 5-tel).`,
+  },
+  {
+    type: 'tip',
+    title: 'Számkártyáknál két végződést is próbálj ki!',
+    body: `Ha 0 és 5 is van a kártyák között, és 5-tel osztható számot keresel:
+- a **legnagyobbhoz** a **0-t** tedd a végére (ha lehet), így az 5-ös elöl nagy helyiértékre kerül;
+- a **legkisebbhez** viszont az **5-öst** érdemes a végére tenni, hogy a 0 a második helyre ugorhasson (mert elöl úgysem állhat)!`,
   },
 
   // ── 4. Oszthatóság 4-gyel, 25-tel, 100-zal és 8-cal ────────
@@ -339,6 +350,86 @@ A $99$ és a $9$ osztható 9-cel (és így 3-mal is), tehát az első zárójel 
 - *Még egy példa:* **1331** → $(1 + 3) - (3 + 1) = 0$, ami osztható 11-gyel → $1331 = 11^3$. ✓`,
   },
 
+  // ── 8. Miért működnek a szabályok? Helyiértékes indoklás ──
+  { type: 'section', title: 'Miért működnek a szabályok? Helyiértékes indoklás', levels: NYOLCADIK },
+  {
+    type: 'text',
+    levels: NYOLCADIK,
+    body: `Az oszthatósági szabályok nem varázslatok: mindegyik közvetlenül következik a **tízes számrendszer helyiértékes felbontásából**. Ha egy számot úgy bontunk ketté, hogy az első része biztosan osztható az adott osztóval, akkor az egész szám oszthatóságáról kizárólag a **maradék rész** dönt.`,
+  },
+  {
+    type: 'rule',
+    title: 'A végződéses szabályok bizonyítása (2, 5, 10, 4, 25, 8)',
+    levels: NYOLCADIK,
+    body: `Írjuk fel a számot a $10$, $100$ vagy $1000$ többszörösére és a végződésre bontva:
+- **2, 5, 10:** bármely többjegyű szám felírható $10 \\cdot a + b$ alakban, ahol $b$ az utolsó jegy. Mivel $10 = 2 \\cdot 5$, a $10 \\cdot a$ tag mindig osztható $2$-vel, $5$-tel és $10$-zel is — ezért csak $b$ dönt.
+- **4, 25, 100:** a szám felírható $100 \\cdot k + \\overline{bc}$ alakban, ahol $\\overline{bc}$ az utolsó két jegy. Mivel $100 = 4 \\cdot 25$, a $100 \\cdot k$ rész mindig osztható $4$-gyel, $25$-tel és $100$-zal is — így csak $\\overline{bc}$ számít.
+- **8, 1000:** a szám $1000 \\cdot m + \\overline{cde}$ alakú, és mivel $1000 = 8 \\cdot 125$, az ezres rész osztható $8$-cal, tehát az utolsó három jegy ($\\overline{cde}$) dönt.`,
+  },
+  {
+    type: 'rule',
+    title: 'A 3-as, a 9-es és a 11-es szabály helyiértékes indoklása',
+    levels: NYOLCADIK,
+    body: `A $10$ hatványai mind $1$-gyel nagyobbak egy csupa $9$-es számnál: $10 = 9 + 1$, $100 = 99 + 1$, $1000 = 999 + 1$, és így tovább. Egy négyjegyű $\\overline{abcd}$ szám esetén:
+$$
+\\overline{abcd} = 1000a + 100b + 10c + d = (999a + 99b + 9c) + (a + b + c + d)
+$$
+Az első zárójel minden tagja többszöröse a $9$-nek (és így a $3$-nak is), ezért **3-mal és 9-cel is pontosan ugyanannyi maradékot ad a szám, mint a számjegyeinek összege** ($a + b + c + d$)!
+
+**A 11-es szabály sejtése:** a $10$ hatványai váltakozva $1$-gyel kisebbek vagy $1$-gyel nagyobbak $11$ egy többszörösénél:
+$$
+10 = 11 - 1, \\quad 100 = 99 + 1 = 11 \\cdot 9 + 1, \\quad 1000 = 1001 - 1 = 11 \\cdot 91 - 1
+$$
+Ezért $\\overline{abcd} = (1001a + 99b + 11c) + (-a + b - c + d)$: pontosan a **váltakozó előjelű jegyösszeg** dönt a $11$-gyel oszthatóságról.`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <DivisibilityProofBlocks />,
+    caption: 'Mindkét szabálytípus lényege ugyanaz: a helyiértékek nagy részét leválasztjuk, mert biztosan osztható.',
+  },
+  {
+    type: 'tip',
+    title: 'Maradék számolása villámgyorsan osztás nélkül',
+    levels: NYOLCADIK,
+    body: `A helyiértékes felbontásból az is következik, hogy egy nagy szám **9-es maradéka** megegyezik a számjegyösszeg 9-es maradékával, a **4-es maradéka** pedig az utolsó két jegy 4-es maradékával! Például a $85\\,739$ számjegyeinek összege $8 + 5 + 7 + 3 + 9 = 32$, és $32 = 9 \\cdot 3 + 5$, tehát $85\\,739$ pontosan **5 maradékot** ad 9-cel osztva.`,
+  },
+
+  // ── 9. Oszthatóság összegnél, különbségnél, szorzatnál ──────
+  { type: 'section', title: 'Oszthatóság összegnél, különbségnél, szorzatnál', levels: FELSO },
+  {
+    type: 'rule',
+    title: 'Műveleti oszthatósági szabályok',
+    levels: FELSO,
+    body: `Legyen $d$ egy pozitív egész szám, $a$ és $b$ pedig egész számok. Sok felvételi feladatban egy hosszú összeg vagy szorzat oszthatóságát **kiszámolás nélkül** kell eldönteni:
+1. **Összeg és különbség, ha mindkettő osztható:** ha $d \\mid a$ és $d \\mid b$, akkor $d \\mid (a + b)$ és $d \\mid (a - b)$ is teljesül. *(Ha két számot is ki lehet rakni $d$-s csomagokból, az összegük és a különbségük is kirakható.)*
+2. **Összeg és különbség, ha csak az egyik osztható:** ha $d \\mid a$, de $d \\nmid b$, akkor $d \\nmid (a + b)$ és $d \\nmid (a - b)$ — a szétosztáskor a $b$-ből származó maradék megmarad!
+3. **Szorzat egy osztható tényezővel:** ha $d \\mid a$, akkor bármely $k$ egész számra $d \\mid (a \\cdot k)$ (elég, ha a szorzat **egyetlen** tényezője osztható $d$-vel).
+4. **Két különböző osztó szorzata:** ha $d_1 \\mid a$ és $d_2 \\mid b$, akkor $(d_1 \\cdot d_2) \\mid (a \\cdot b)$ (például $4 \\mid 12$ és $9 \\mid 27$, ezért $36 \\mid 12 \\cdot 27$).`,
+  },
+  {
+    type: 'figure',
+    levels: FELSO,
+    figure: <SumDiffDivisibilityDiagram />,
+    caption: 'Ha mindkét tag d többszöröse, az összeg és a különbség is az; ha csak az egyik, akkor a maradék „kilóg”.',
+  },
+  {
+    type: 'mistake',
+    title: '„Ha egyik tag sem osztható d-vel, az összegük sem osztható”',
+    levels: FELSO,
+    wrong: `„A 12 és a 13 sem osztható 5-tel, tehát $12 + 13$ sem lehet osztható 5-tel.”`,
+    why: `A két szám maradéka összeadódhat (vagy kivonásnál kiejtheti egymást)! A $12$ maradéka $2$, a $13$ maradéka $3$ (5-tel osztva), és $2 + 3 = 5$ már osztható 5-tel. Valóban: $12 + 13 = 25 = 5 \\cdot 5$.`,
+    right: `Csak akkor biztos, hogy az összeg **nem** osztható $d$-vel, ha a két tag közül **pontosan az egyik** osztható $d$-vel. Ha **egyik sem** osztható, a maradékok döntik el!`,
+  },
+  {
+    type: 'tip',
+    title: 'Bontsd szét fejben a kerek többszörösre!',
+    levels: FELSO,
+    body: `Ha el akarod dönteni, hogy például a $7049$ osztható-e $7$-tel, vagy a $36\\,054$ osztható-e $18$-cal, válassz le egy nyilvánvaló többszöröst:
+- $7049 = 7000 + 49$: mindkét tag osztható $7$-tel, tehát a $7049$ **osztható $7$-tel** ($1007$)!
+- $36\\,054 = 36\\,000 + 54$: mindkét tag osztható $18$-cal, tehát a $36\\,054$ **osztható $18$-cal** ($2003$)!`,
+  },
+
   // ── Összefoglaló kártyák ───────────────────────────────────
   { type: 'summary', levels: NEGYEDIK, items: SUMMARY_NEGYEDIK },
   { type: 'summary', levels: HATODIK, items: SUMMARY_HATODIK },
@@ -409,6 +500,20 @@ A $99$ és a $9$ osztható 9-cel (és így 3-mal is), tehát az első zárójel 
         options: ['2541', '3412', '1453'],
         correct: 0,
         feedback: `A **2541**-nél $(2 + 4) - (5 + 1) = 6 - 6 = 0$, ami osztható 11-gyel ($2541 = 11 \\cdot 231$). A 3412-nél $(3 + 1) - (4 + 2) = -2$, az 1453-nál $(1 + 5) - (4 + 3) = -1$, egyik sem osztható 11-gyel.`,
+      },
+      {
+        question: `Tudjuk, hogy az $a$ szám osztható **7-tel**, a $b$ szám pedig **3 maradékot** ad 7-tel osztva. Melyik kifejezés osztható **biztosan** 7-tel?`,
+        levels: FELSO,
+        options: ['$a + b$', '$a + 2b$', '$2a + 7b$'],
+        correct: 2,
+        feedback: `A $2a$ osztható 7-tel (mert $a$ osztható 7-tel), és a $7b$ is osztható 7-tel (van 7-es tényezője), így az összegük ($2a + 7b$) biztosan osztható 7-tel! Az $a + b$ maradéka 3, az $a + 2b$ maradéka 6.`,
+      },
+      {
+        question: `Mennyi maradékot ad a $47\\,582$ szám **9-cel** osztva?`,
+        levels: NYOLCADIK,
+        options: ['2', '5', '8'],
+        correct: 2,
+        feedback: `A helyiértékes felbontás miatt a 9-es maradék megegyezik a számjegyek összegének 9-es maradékával: $4 + 7 + 5 + 8 + 2 = 26$, és $26 = 9 \\cdot 2 + 8$, tehát a maradék **8**.`,
       },
     ],
   },

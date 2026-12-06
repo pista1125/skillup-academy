@@ -1,10 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   IntegerNumberLine,
+  NestedBracketsDiagram,
   NumberPyramid,
   OperationTableGrid,
   OrderStepsLadder,
   SignRulesBox,
+  ZeroOneTrapsCard,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -186,20 +188,39 @@ b) Számold ki a visszajárót, és ellenőrizd becsléssel!`,
   },
   {
     type: 'example',
+    title: 'Maradékos osztás és 0-ás, 1-es csapdák',
+    difficulty: 2,
+    basedOn: 'Maradékos osztás és műveletek a 0-val és 1-gyel',
+    problem: `a) Számítsd ki felesleges szorzások nélkül:
+$$
+36 : 1 - 0 : 19 + 0 \\cdot (478 - 19 \\cdot 23)
+$$
+b) Egy maradékos osztásban az osztó $7$, a hányados $14$, és a maradék a lehető legnagyobb. Mennyi az osztandó?
+c) Miért nincs értelme a $18 : (9 - 3 \\cdot 3)$ kifejezésnek?`,
+    figure: <ZeroOneTrapsCard />,
+    steps: [
+      { text: `**a)** Mivel $36 : 1 = 36$, $0 : 19 = 0$, és $0 \\cdot (478 - 19 \\cdot 23) = 0$ (mert bármit $0$-val szorozva $0$-t kapunk, és a zárójelben nincs $0$-val osztás), az érték: $36 - 0 + 0 = 36$.` },
+      { text: `**b)** A maradék mindig kisebb az osztónál ($r < 7$), így a legnagyobb lehetséges maradék a $6$. Az osztandó ellenőrző képlete: $14 \\cdot 7 + 6 = 98 + 6 = 104$. (Ellenőrzés: $104 : 7 = 14$, maradék $6$. ✓)` },
+      { text: `**c)** Előbb a zárójel belsejét számoljuk ki: $3 \\cdot 3 = 9$, majd $9 - 9 = 0$. Így a $18 : 0$ osztást kellene elvégeznünk, de **nullával osztani tilos és értelmetlen**!` },
+    ],
+    answer: `a) $36$; b) $104$; c) a zárójel értéke $0$, és $0$-val osztani értelmetlen.`,
+  },
+  {
+    type: 'example',
     title: 'Zárójelbe zárt műveletek és előjelek',
     difficulty: 2,
     basedOn: 'Műveleti sorrend és zárójelek',
     levels: FELSO,
     problem: `Számítsd ki az alábbi kifejezések értékét!
 a) $40 - [18 - (12 - 7)] \\cdot 2$
-b) $-15 - (8 - 22) + (-3)$`,
+b) $-15 - (8 - 22) + (-3)$
+c) $18 - [15 - (6 - 11)] + (-4)$`,
     steps: [
-      { text: `**a)** Belülről kifelé haladunk: először a kerek zárójel $12 - 7 = 5$.` },
-      { text: `Ezután a szögletes zárójel: $[18 - 5] = 13$.` },
-      { text: `Majd a szorzás, végül a kivonás: $40 - 13 \\cdot 2 = 40 - 26 = 14$.` },
-      { text: `**b)** A kerek zárójel értéke $8 - 22 = -14$. Beírva: $-15 - (-14) + (-3) = -15 + 14 - 3 = -1 - 3 = -4$. (Zárójelbontással is ugyanez: $-15 - 8 + 22 - 3 = -4$.)` },
+      { text: `**a)** Belülről kifelé haladunk: először a kerek zárójel $12 - 7 = 5$, majd a szögletes zárójel $[18 - 5] = 13$. Végül a szorzás után kivonás: $40 - 13 \\cdot 2 = 40 - 26 = 14$.` },
+      { text: `**b)** A kerek zárójel értéke $8 - 22 = -14$. Beírva: $-15 - (-14) + (-3) = -15 + 14 - 3 = -1 - 3 = -4$. (Zárójelbontással ellenőrizve: $-15 - 8 + 22 - 3 = -4$. ✓)` },
+      { text: `**c)** A legbelső zárójel: $6 - 11 = -5$. Ezután a szögletes zárójel: $15 - (-5) = 15 + 5 = 20$. Végül: $18 - 20 + (-4) = -2 - 4 = -6$.` },
     ],
-    answer: `a) $14$; b) $-4$.`,
+    answer: `a) $14$; b) $-4$; c) $-6$.`,
   },
   {
     type: 'example',
@@ -311,16 +332,16 @@ c) $6$ legyen!`,
     difficulty: 3,
     basedOn: 'Műveleti sorrend és zárójelek',
     levels: HATODIK,
-    problem: `Számítsd ki az alábbi kifejezés értékét:
-$$
-25 - [14 - (9 - 16)] + \\lvert -12 + 5 \\rvert
-$$`,
+    problem: `Számítsd ki az alábbi kifejezések értékét!
+a) $25 - [14 - (9 - 16)] + \\lvert -12 + 5 \\rvert$
+b) $30 - [-8 - (15 - 22)] - \\lvert 4 - 11 \\rvert$`,
     steps: [
-      { text: `**1. lépés:** Először a belső kerek zárójelet és az abszolút értéken belüli részt számoljuk ki: $9 - 16 = -7$ és $-12 + 5 = -7$.` },
-      { text: `**2. lépés:** A szögletes zárójel belseje: $14 - (-7) = 14 + 7 = 21$. Az abszolút érték: $\\lvert -7 \\rvert = 7$.` },
-      { text: `**3. lépés:** Visszaírva: $25 - 21 + 7 = 4 + 7 = 11$.` },
+      { text: `**a)** Először a belső kerek zárójelet és az abszolút értéken belüli részt számoljuk ki: $9 - 16 = -7$ és $-12 + 5 = -7$.` },
+      { text: `A szögletes zárójel belseje: $14 - (-7) = 14 + 7 = 21$. Az abszolút érték: $\\lvert -7 \\rvert = 7$. Visszaírva: $25 - 21 + 7 = 4 + 7 = 11$.` },
+      { text: `**b)** A kerek zárójel: $15 - 22 = -7$, az abszolút érték: $\\lvert 4 - 11 \\rvert = \\lvert -7 \\rvert = 7$.` },
+      { text: `A szögletes zárójel belseje: $-8 - (-7) = -8 + 7 = -1$. Visszaírva: $30 - (-1) - 7 = 30 + 1 - 7 = 24$.` },
     ],
-    answer: `$11$.`,
+    answer: `a) $11$; b) $24$.`,
   },
   {
     type: 'example',
@@ -329,17 +350,35 @@ $$`,
     basedOn: 'Egész számok szorzása és osztása',
     levels: NYOLCADIK,
     problem: `Számítsd ki pontosan:
-$$
-[(-18) : 3 + (-2)^3] \\cdot \\lvert -5 \\rvert - (-4)^2 : 2
-$$`,
+a) $[(-18) : 3 + (-2)^3] \\cdot \\lvert -5 \\rvert - (-4)^2 : 2$
+b) $(-1)^{2025} \\cdot (-3)^2 - (-3^2) \\cdot 2$`,
     figure: <SignRulesBox mode="mul" />,
     steps: [
-      { text: `**1. lépés (hatványok és abszolút érték):** $(-2)^3 = -8$, $(-4)^2 = +16$, $\\lvert -5 \\rvert = 5$.` },
-      { text: `**2. lépés (szögletes zárójelen belüli osztás, majd összeadás):** $(-18) : 3 = -6$, így a szögletes zárójel értéke $-6 + (-8) = -14$.` },
-      { text: `**3. lépés (szorzás és osztás):** $(-14) \\cdot 5 = -70$ és $16 : 2 = 8$.` },
-      { text: `**4. lépés (kivonás):** $-70 - 8 = -78$.` },
+      { text: `**a)** Először a hatványok és az abszolút érték: $(-2)^3 = -8$, $(-4)^2 = +16$, $\\lvert -5 \\rvert = 5$.` },
+      { text: `A szögletes zárójel belseje: $(-18) : 3 = -6$, így $-6 + (-8) = -14$. Ezután szorzás és osztás: $(-14) \\cdot 5 = -70$ és $16 : 2 = 8$, végül $-70 - 8 = -78$.` },
+      { text: `**b)** Vigyázz a zárójelre! $(-1)^{2025} = -1$ (páratlan kitevő), $(-3)^2 = +9$, viszont $-3^2 = -(3 \\cdot 3) = -9$.` },
+      { text: `Beírva: $(-1) \\cdot 9 - (-9) \\cdot 2 = -9 - (-18) = -9 + 18 = 9$.` },
     ],
-    answer: `$-78$.`,
+    answer: `a) $-78$; b) $9$.`,
+  },
+  {
+    type: 'example',
+    title: 'Egymásba ágyazott zárójelek és törtvonalas kifejezések',
+    difficulty: 3,
+    basedOn: 'Összetett, egymásba ágyazott zárójelek és törtvonal mint zárójel',
+    levels: NYOLCADIK,
+    problem: `Számítsd ki az alábbi kifejezések pontos értékét!
+a) $20 - \\{ 12 - [ 5 - (8 - 13) ] \\} \\cdot (-2)$
+b) $-\\frac{18 - (-3)^2}{1 - 4} + \\frac{(-2)^3 + 20}{-6}$`,
+    figure: <NestedBracketsDiagram />,
+    steps: [
+      { text: `**a)** Haladjunk belülről kifelé: először a kerek zárójel $8 - 13 = -5$.` },
+      { text: `A szögletes zárójel: $5 - (-5) = 5 + 5 = 10$. A kapcsos zárójel: $12 - 10 = 2$.` },
+      { text: `Szorzás, majd kivonás: $20 - 2 \\cdot (-2) = 20 - (-4) = 20 + 4 = 24$.` },
+      { text: `**b)** Számoljuk ki külön az első tört számlálóját és nevezőjét: $18 - (-3)^2 = 18 - 9 = 9$ és $1 - 4 = -3$, így a tört $\\frac{9}{-3} = -3$. Az előtte álló mínuszjellel: $-(-3) = +3$.` },
+      { text: `A második tört számlálója: $(-2)^3 + 20 = -8 + 20 = 12$, nevezője $-6$, így $\\frac{12}{-6} = -2$. Összeadva: $3 + (-2) = 1$.` },
+    ],
+    answer: `a) $24$; b) $1$.`,
   },
   {
     type: 'example',
@@ -392,6 +431,14 @@ b) Mennyi a $27 \\cdot (-14) + 27 \\cdot 24 - 17 \\cdot 10$ kifejezés értéke?
     wrong: `„$-3^2 = +9$, mert mínusz szor mínusz az plusz.”`,
     why: `A hatványozás erősebb a mínuszjelnél, ha nincs zárójel! A $-3^2$ jelentése $-(3 \\cdot 3) = -9$.`,
     right: `$(-3)^2 = (-3) \\cdot (-3) = +9$, míg $-3^2 = -9$.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Elhagyja a láthatatlan zárójelet a törtvonalnál',
+    levels: NYOLCADIK,
+    wrong: `$-\\frac{12 - 4}{2} = -6 - 4 = -10$, vagy $\\frac{12 - 4}{2} = 12 - 2 = 10$.`,
+    why: `A törtvonal a teljes számlálót és a teljes nevezőt összefogja, és a tört előtti mínuszjel az **egész hányadosra** vonatkozik — külön tagot nem szabad elosztani a nevezővel.`,
+    right: `$-\\frac{12 - 4}{2} = -\\frac{8}{2} = -4$.`,
   },
   {
     type: 'tip',

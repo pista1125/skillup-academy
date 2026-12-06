@@ -2,6 +2,8 @@ import type { ExamType, LessonBlock } from '../../../types';
 import {
   LastDigitCycle,
   PowerAnatomy,
+  PowerCompareDiagram,
+  PowerFactorOutCard,
   PowerIdentitiesCards,
   ScientificNotationCard,
   SignBracketCompare,
@@ -11,6 +13,7 @@ import {
 // Szintek (ez az altéma a 6. és a 8. osztályos felvételin szerepel)
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
+const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
 
 /**
  * 3.9 Pozitív egész kitevőjű hatványok – KIDOLGOZOTT FELADATOK.
@@ -20,17 +23,17 @@ export const hatvanyokExamples: LessonBlock[] = [
   {
     type: 'exam-focus',
     levels: NYOLCADIK,
-    body: `A 8. osztályos felvételin a hatványok szinte mindig megjelennek: az 1. feladatban **negatív alapokkal, törtekkel és műveleti sorrenddel** tesztelik a pontosságot, később pedig **hatványazonosságokkal**, **közös alapra hozással**, **normálalakkal** vagy **utolsó számjegyes** gondolkodtató feladattal találkozol.`,
+    body: `A 8. osztályos felvételin a hatványok szinte mindig megjelennek: az 1. feladatban **negatív alapokkal, törtekkel és műveleti sorrenddel** tesztelik a pontosságot, később pedig **hatványazonosságokkal**, **közös alapra vagy kitevőre hozással**, **kiemeléssel**, **normálalakkal** vagy **utolsó számjegyes** gondolkodtató feladattal találkozol.`,
     typicalTasks: [
       'Számítsd ki: $(-2)^4 - 2^4 + (-3)^3 : 9 - 5^0$!',
-      'Írd fel egyetlen $2$-es hatványként: $\\frac{8^4 \\cdot 4^5}{16^3}$!',
-      'Mi a $3^{2026} + 2^{2025}$ összeg utolsó számjegye? Írd fel normálalakban: $360\\,000 \\cdot 5000$!',
+      'Írd fel egyetlen $2$-es hatványként: $\\frac{8^4 \\cdot 4^5}{16^3}$, illetve $2^{10} + 2^{10}$!',
+      'Hasonlítsd össze: $2^{30}$ és $3^{20}$! Mi a $7^{2026}$ utolsó számjegye? Írd fel normálalakban: $360\\,000 \\cdot 5000$!',
     ],
   },
   {
     type: 'exam-focus',
     levels: HATODIK,
-    body: `A 6. osztályos felvételin a hatványok leginkább **értékszámítási feladatokban**, **a 10 hatványainál**, **műveleti sorrendes** kifejezésekben és **duplázós-felezős szöveges vagy sorozatos** feladatokban szerepelnek. A biztos alap a négyzet- és köbszámok, valamint a $2$, $3$, $5$, $10$ hatványainak gyors felismerése.`,
+    body: `A 6. osztályos felvételin a hatványok leginkább **értékszámítási feladatokban**, **a 10 hatványainál**, **műveleti sorrendes** kifejezésekben, **hatványok összehasonlításában** és **duplázós-felezős szöveges vagy sorozatos** feladatokban szerepelnek. A biztos alap a négyzet- és köbszámok, valamint a $2$, $3$, $5$, $10$ hatványainak gyors felismerése.`,
     typicalTasks: [
       'Számítsd ki: $3 \\cdot 2^4 - 5^2 + 1^{100}$!',
       'Melyik a nagyobb: $2^6$ vagy $4^3$? Tedd sorrendbe: $3^4$, $4^3$, $2^6$, $10^2$!',
@@ -87,7 +90,7 @@ b) Tedd növekvő sorrendbe a következő számokat: $2^5$, $3^3$, $5^2$, $10^1$
     type: 'example',
     title: 'Negatív alapok, törtek és nulladik hatvány',
     difficulty: 1,
-    basedOn: 'Negatív alap, zárójel, törtek és a nulladik hatvány',
+    basedOn: 'Törtek, tizedes törtek és a nulladik hatvány',
     levels: NYOLCADIK,
     problem: `Számítsd ki az alábbi kifejezéseket!
 a) $(-2)^4$ és $-2^4$
@@ -145,9 +148,27 @@ c) Melyik pozitív egész számokra igaz, hogy $n^2 < 50$ és $n^3 > 50$?`,
   },
   {
     type: 'example',
+    title: 'Zárójeles előjel-csapda negatív alapokkal',
+    difficulty: 2,
+    basedOn: 'A negatív alap és a zárójel csapdája: (−2)⁴ és −2⁴',
+    levels: NYOLCADIK,
+    problem: `Számítsd ki pontosan az előjelekre figyelve!
+a) $(-2)^4 - 2^4 + (-1)^{2025} - (-1)^{2026}$
+b) $(-3)^2 - (-3^2) + (-3)^3$
+c) Melyik nagyobb: $-5^2$ vagy $(-5)^2$? Mennyi a különbségük?`,
+    figure: <SignBracketCompare base={3} exp={2} />,
+    steps: [
+      { text: `**a)** Számoljuk ki tagonként: $(-2)^4 = +16$, majd ebből kivonjuk $2^4 = 16$-ot ($16 - 16 = 0$). A $(-1)^{2025} = -1$ (páratlan kitevő), a $(-1)^{2026} = +1$ (páros kitevő). Így $0 + (-1) - 1 = \\mathbf{-2}$.` },
+      { text: `**b)** $(-3)^2 = +9$. A $(-3^2)$ zárójelén belül a négyzet csak a $3$-ra hat: $-3^2 = -9$, és ennek az ellentettjét vesszük: $-(-9) = +9$. Végül $(-3)^3 = -27$. Összesen: $9 + 9 + (-27) = 18 - 27 = \\mathbf{-9}$.` },
+      { text: `**c)** $-5^2 = -25$, míg $(-5)^2 = +25$, tehát a $(-5)^2$ a nagyobb, és a különbségük $25 - (-25) = \\mathbf{50}$.` },
+    ],
+    answer: `a) $-2$; b) $-9$; c) $(-5)^2$ nagyobb $50$-nel.`,
+  },
+  {
+    type: 'example',
     title: 'Közös alapra hozás és hatványazonosságok',
     difficulty: 2,
-    basedOn: 'A hatványozás azonosságai és közös alapra hozás',
+    basedOn: 'A hatványozás azonosságai és kiemelés',
     levels: NYOLCADIK,
     problem: `Írd fel egyetlen hatványként, majd ha egyszerű, számítsd ki az értékét!
 a) $\\frac{8^4 \\cdot 4^5}{16^3}$
@@ -168,9 +189,47 @@ $$` },
   },
   {
     type: 'example',
+    title: 'Hatványok összeadása kiemeléssel (2¹⁰ + 2¹⁰)',
+    difficulty: 2,
+    basedOn: 'A hatványozás azonosságai és kiemelés',
+    levels: NYOLCADIK,
+    problem: `Egyszerűsítsd a lehető legegyszerűbb hatványalakra (ne számold ki a pontos számjegyeket)!
+a) $2^{10} + 2^{10}$
+b) $3^{12} + 3^{12} + 3^{12}$
+c) $5^{11} - 5^{10}$
+d) $\\frac{2^{14} + 2^{13}}{3 \\cdot 2^{12}}$`,
+    figure: <PowerFactorOutCard />,
+    steps: [
+      { text: `**a)** Két egyforma szám összege a kétszerese: $2^{10} + 2^{10} = 2^{10} \\cdot (1 + 1) = 2^{10} \\cdot 2^1 = \\mathbf{2^{11}}$.` },
+      { text: `**b)** Három egyforma $3^{12}$ összege: $3 \\cdot 3^{12} = 3^1 \\cdot 3^{12} = \\mathbf{3^{13}}$.` },
+      { text: `**c)** Emeljük ki a kisebb kitevőjű hatványt ($5^{10}$): $5^{11} - 5^{10} = 5^{10} \\cdot (5 - 1) = \\mathbf{4 \\cdot 5^{10}}$.` },
+      { text: `**d)** A számlálóból emeljük ki a $2^{13}$-at: $2^{14} + 2^{13} = 2^{13} \\cdot (2 + 1) = 3 \\cdot 2^{13}$. Így a tört: $\\frac{3 \\cdot 2^{13}}{3 \\cdot 2^{12}} = 2^{13-12} = \\mathbf{2}$.` },
+    ],
+    answer: `a) $2^{11}$; b) $3^{13}$; c) $4 \\cdot 5^{10}$; d) $2$.`,
+  },
+  {
+    type: 'example',
+    title: 'Hatványok összehasonlítása közös kitevővel (2³⁰ és 3²⁰)',
+    difficulty: 2,
+    basedOn: 'Hatványok összehasonlítása (közös alapra vagy közös kitevőre hozással)',
+    levels: NYOLCADIK,
+    problem: `Melyik szám a nagyobb? Indokold számológép nélkül!
+a) $2^{30}$ vagy $3^{20}$
+b) $5^{20}$ vagy $2^{45}$
+c) $8^5$ vagy $4^8$`,
+    figure: <PowerCompareDiagram />,
+    steps: [
+      { text: `**a)** A $30$ és a $20$ legnagyobb közös osztója $10$. Hozzuk közös kitevőre ($10$-esre): $2^{30} = (2^3)^{10} = 8^{10}$, és $3^{20} = (3^2)^{10} = 9^{10}$. Mivel $8 < 9$, ezért $\\mathbf{2^{30} < 3^{20}}$.` },
+      { text: `**b)** A $20$ és a $45$ legnagyobb közös osztója $5$: $5^{20} = (5^4)^5 = 625^5$, míg $2^{45} = (2^9)^5 = 512^5$. Mivel $625 > 512$, ezért $\\mathbf{5^{20} > 2^{45}}$.` },
+      { text: `**c)** Itt közös **alapra** érdemes hozni ($2$-re): $8^5 = (2^3)^5 = 2^{15}$, míg $4^8 = (2^2)^8 = 2^{16}$. Mivel $15 < 16$, ezért $\\mathbf{8^5 < 4^8}$.` },
+    ],
+    answer: `a) $3^{20}$ a nagyobb ($2^{30} < 3^{20}$); b) $5^{20}$ a nagyobb ($5^{20} > 2^{45}$); c) $4^8$ a nagyobb ($8^5 < 4^8$).`,
+  },
+  {
+    type: 'example',
     title: 'Normálalak felírása és szorzás normálalakban',
     difficulty: 2,
-    basedOn: 'Normálalak és a hatványok utolsó számjegye',
+    basedOn: 'Normálalak',
     levels: NYOLCADIK,
     problem: `a) Írd fel normálalakban: $72\\,500\\,000$!
 b) Melyik szám normálalakja nagyobb: $4{,}8 \\cdot 10^6$ vagy $9{,}2 \\cdot 10^5$?
@@ -206,7 +265,7 @@ b) Melyik szám hiányzik a négyzetből, ha $2^{\\square} + 3^3 = 91$?`,
     type: 'example',
     title: 'Nagy hatványok összehasonlítása (közös alap vagy kitevő)',
     difficulty: 3,
-    basedOn: 'A hatványozás azonosságai és közös alapra hozás',
+    basedOn: 'Hatványok összehasonlítása (közös alapra vagy közös kitevőre hozással)',
     levels: NYOLCADIK,
     problem: `Állítsd növekvő sorrendbe számológép nélkül a következő három számot:
 $$
@@ -227,7 +286,7 @@ $$`,
     type: 'example',
     title: 'Hatványok utolsó számjegye',
     difficulty: 3,
-    basedOn: 'Normálalak és a hatványok utolsó számjegye',
+    basedOn: 'Utolsó számjegy ciklikussága',
     levels: NYOLCADIK,
     problem: `Mi a $3^{2026} + 7^{2025} - 6^{100}$ kifejezés **utolsó számjegye**?`,
     figure: <LastDigitCycle base={3} digits={['3', '9', '7', '1']} remainderNote="A 3ⁿ és a 7ⁿ is 4-es periódussal ismétlődik!" />,
@@ -238,6 +297,23 @@ $$`,
       { text: `Számoljunk csak az utolsó jegyekkel: $9 + 7 - 6 = 16 - 6 = 10$, tehát az utolsó számjegy **$0$**! (Azaz a kifejezés osztható $10$-zel.)` },
     ],
     answer: `$0$.`,
+  },
+  {
+    type: 'example',
+    title: 'A 7²⁰²⁶ és összetett hatványösszeg utolsó számjegye',
+    difficulty: 3,
+    basedOn: 'Utolsó számjegy ciklikussága',
+    levels: NYOLCADIK,
+    problem: `a) Mi a $7^{2026}$ szám utolsó számjegye?
+b) Mi a $4^{2025} + 9^{2026}$ összeg utolsó számjegye?
+c) Osztható-e $5$-tel a $2^{2024} \\cdot 7^{2026} + 5^{99}$ szám?`,
+    figure: <LastDigitCycle base={7} digits={['7', '9', '3', '1']} remainderNote="2026 : 4 = 506, maradék 2 → a 7²⁰²⁶ utolsó jegye 9!" />,
+    steps: [
+      { text: `**a)** A $7$ hatványainak utolsó jegyei $4$-es ciklusban ismétlődnek: $7, 9, 3, 1$. A kitevő $4$-es maradéka: $2026 = 4 \\cdot 506 + 2$ (maradék $2$), tehát a $2$. elem kell: **$9$**.` },
+      { text: `**b)** A $4^n$ ciklusa $2$-es ($4, 6$): $2025$ páratlan, ezért $4^{2025}$ vége **$4$**. A $9^n$ ciklusa $2$-es ($9, 1$): $2026$ páros, ezért $9^{2026}$ vége **$1$**. Az összeg utolsó jegye: $4 + 1 = \\mathbf{5}$.` },
+      { text: `**c)** A $2^n$ ciklusa $2, 4, 8, 6$: $2024$ osztható $4$-gyel (maradék $0$), ezért a $4$. elem kell, vagyis a $2^{2024}$ vége **$6$**. A $7^{2026}$ vége az a) alapján **$9$**, így a szorzat vége $6 \\cdot 9 = 54 \\to \\mathbf{4}$. A $5^{99}$ vége **$5$**, így az összeg utolsó jegye $4 + 5 = 9 \\neq 0, 5$. Tehát **nem** osztható $5$-tel.` },
+    ],
+    answer: `a) $9$; b) $5$; c) nem, mert az utolsó számjegye $9$.`,
   },
 
   // ── Tipikus hibák ──────────────────────────────────────────
@@ -266,9 +342,23 @@ $$`,
     right: `$0{,}2^3 = 0{,}2 \\cdot 0{,}2 \\cdot 0{,}2 = 0{,}008$ és $0{,}05^2 = 0{,}0025$.`,
   },
   {
+    type: 'mistake',
+    title: 'Hatványok összeadásánál összeadja a kitevőket vagy az alapokat',
+    levels: NYOLCADIK,
+    wrong: `$2^{10} + 2^{10} = 2^{20}$ vagy $4^{10}$`,
+    why: `Összeadásra nincs kitevő-összeadós vagy alap-összeadós szabály! A kitevők csak **szorzásnál** adódnak össze. Összeadásnál a közös hatványt kell **kiemelni**.`,
+    right: `$2^{10} + 2^{10} = 2^{10} \\cdot (1 + 1) = 2 \\cdot 2^{10} = 2^{11}$.`,
+  },
+  {
     type: 'tip',
     title: 'Gyors ellenőrzés párossággal és utolsó jeggyel',
     body: `Ha két hatvány összegét vagy műveleti sorát számolod ki a felvételin, **1 másodperc alatt** ellenőrizheted az eredmény paritását és utolsó számjegyét: páros alap bármely pozitív hatványa páros, páratlan alapé páratlan, és $5^n$ mindig $5$-re végződik!`,
+  },
+  {
+    type: 'tip',
+    title: 'Összehasonlításnál keress közös alapot vagy közös kitevőt!',
+    levels: FELSO,
+    body: `Ne ess neki nagy hatványok kiszámolásának! Először nézd meg, van-e közös alap (pl. $4 = 2^2, 8 = 2^3$) vagy közös osztó a kitevőkben (pl. $30$ és $20$ közös osztója $10$), amivel azonos kitevőre hozhatod őket.`,
   },
 
   // ── Így jöhet a felvételin ─────────────────────────────────

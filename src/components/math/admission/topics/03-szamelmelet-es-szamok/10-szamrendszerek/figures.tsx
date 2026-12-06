@@ -412,3 +412,233 @@ export function BaseConversionLadder({
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// 4. Bináris–oktális (3 bit) és bináris–hexadecimális (4 bit) csoportosítás
+// ─────────────────────────────────────────────────────────────
+
+export interface BinaryChunkItem {
+  bits: string;
+  valueLabel: string;
+  digit: string;
+  padded?: boolean;
+}
+
+/**
+ * Kettes számrendszerbeli bitek gyors csoportosítása:
+ * - 4-esével jobbról balra a tizenhatos (16 = 2⁴) számrendszerhez,
+ * - 3-asával jobbról balra a nyolcas (8 = 2³) számrendszerhez (bal oldali 0-kiegészítéssel).
+ */
+export function BinaryGroupingCard({
+  binaryLabel = '11011010₂',
+  hexChunks = [
+    { bits: '1101', valueLabel: '8+4+1 = 13', digit: 'D' },
+    { bits: '1010', valueLabel: '8+2 = 10', digit: 'A' },
+  ],
+  octalChunks = [
+    { bits: '011', valueLabel: '2+1 = 3', digit: '3', padded: true },
+    { bits: '011', valueLabel: '2+1 = 3', digit: '3' },
+    { bits: '010', valueLabel: '2 = 2', digit: '2' },
+  ],
+  hexResult = 'DA₁₆',
+  octalResult = '332₈',
+  maxWidth = 440,
+}: {
+  binaryLabel?: string;
+  hexChunks?: BinaryChunkItem[];
+  octalChunks?: BinaryChunkItem[];
+  hexResult?: string;
+  octalResult?: string;
+  maxWidth?: number;
+}) {
+  const W = 440;
+  const H = 268;
+  const padX = 20;
+  const innerW = W - padX * 2;
+
+  const hexGap = 12;
+  const hexBoxW = (innerW - (hexChunks.length - 1) * hexGap) / hexChunks.length;
+
+  const octGap = 10;
+  const octBoxW = (innerW - (octalChunks.length - 1) * octGap) / octalChunks.length;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Kettes számrendszer gyors csoportosítása 4-esével tizenhatosba és 3-asával nyolcasba"
+      style={{ maxWidth }}
+    >
+      {/* Fejléc */}
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Gyors csoportosítás jobbról balra: {binaryLabel}
+      </text>
+
+      {/* 1. sor: Tizenhatos (4 bit) */}
+      <text x={padX} y={40} textAnchor="start" fontSize={11.5} fontWeight={700} fill={INDIGO}>
+        Tizenhatos (16 = 2⁴) → 4 bites blokkok:
+      </text>
+      <text x={W - padX} y={40} textAnchor="end" fontSize={12} fontWeight={800} fill={PURPLE}>
+        = {hexResult}
+      </text>
+
+      {hexChunks.map((c, i) => {
+        const x = padX + i * (hexBoxW + hexGap);
+        const y = 48;
+        return (
+          <g key={`hex-${i}`}>
+            <rect x={x} y={y} width={hexBoxW} height={74} rx={8} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.5} />
+            <text x={x + hexBoxW / 2} y={y + 24} textAnchor="middle" fontSize={18} fontWeight={800} fill="#312e81" letterSpacing={2}>
+              {c.bits}
+            </text>
+            <text x={x + hexBoxW / 2} y={y + 42} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={MUTED}>
+              {c.valueLabel}
+            </text>
+            <rect x={x + hexBoxW / 2 - 22} y={y + 48} width={44} height={21} rx={5} fill="#ffffff" stroke={PURPLE} strokeWidth={1.4} />
+            <text x={x + hexBoxW / 2} y={y + 63} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={PURPLE}>
+              {c.digit}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Elválasztó vonal */}
+      <line x1={padX} x2={W - padX} y1={136} y2={136} stroke="#e2e8f0" strokeWidth={1.4} />
+
+      {/* 2. sor: Nyolcas (3 bit) */}
+      <text x={padX} y={156} textAnchor="start" fontSize={11.5} fontWeight={700} fill={EMERALD}>
+        Nyolcas (8 = 2³) → 3 bites blokkok:
+      </text>
+      <text x={W - padX} y={156} textAnchor="end" fontSize={12} fontWeight={800} fill={EMERALD}>
+        = {octalResult}
+      </text>
+
+      {octalChunks.map((c, i) => {
+        const x = padX + i * (octBoxW + octGap);
+        const y = 164;
+        return (
+          <g key={`oct-${i}`}>
+            <rect
+              x={x}
+              y={y}
+              width={octBoxW}
+              height={74}
+              rx={8}
+              fill={c.padded ? LILAC : SOFT_EMERALD}
+              stroke={c.padded ? PURPLE : EMERALD}
+              strokeWidth={1.5}
+              strokeDasharray={c.padded ? '4 2' : undefined}
+            />
+            <text x={x + octBoxW / 2} y={y + 24} textAnchor="middle" fontSize={17} fontWeight={800} fill={c.padded ? '#4c1d95' : '#065f46'} letterSpacing={1.5}>
+              {c.bits}
+            </text>
+            <text x={x + octBoxW / 2} y={y + 42} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={MUTED}>
+              {c.valueLabel}
+            </text>
+            <rect
+              x={x + octBoxW / 2 - 18}
+              y={y + 48}
+              width={36}
+              height={21}
+              rx={5}
+              fill="#ffffff"
+              stroke={c.padded ? PURPLE : EMERALD}
+              strokeWidth={1.4}
+            />
+            <text x={x + octBoxW / 2} y={y + 63} textAnchor="middle" fontSize={13.5} fontWeight={800} fill={c.padded ? PURPLE : '#065f46'}>
+              {c.digit}
+            </text>
+          </g>
+        );
+      })}
+
+      <text x={W / 2} y={256} textAnchor="middle" fontSize={11} fontWeight={600} fill={MUTED}>
+        Ha a legelső blokk rövidebb, balról 0-kkal egészítjük ki (szaggatott keret).
+      </text>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5. Párosság és oszthatóság páros vs. páratlan alapú számrendszerben
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Kétoszlopos összehasonlító ábra:
+ * - Páros alap (2, 8, 10, 16): az utolsó számjegy dönti el a párosságot.
+ * - Páratlan alap (3, 5, 7, 9): a számjegyek összege dönti el a párosságot.
+ * Alul: oszthatósági szabályok b-vel, b²-tel és (b − 1)-gyel.
+ */
+export function BaseParityRuleCard({ maxWidth = 440 }: { maxWidth?: number }) {
+  const W = 440;
+  const H = 252;
+
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Paritási és oszthatósági szabályok páros és páratlan alapú számrendszerekben"
+      style={{ maxWidth }}
+    >
+      <text x={W / 2} y={18} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={SLATE}>
+        Mikor páros egy szám a b alapú számrendszerben?
+      </text>
+
+      {/* Bal kártya: Páros alap */}
+      <rect x={16} y={28} width={198} height={134} rx={9} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.6} />
+      <text x={115} y={48} textAnchor="middle" fontSize={13} fontWeight={800} fill="#312e81">
+        Páros alap (2, 8, 10, 16)
+      </text>
+      <text x={115} y={65} textAnchor="middle" fontSize={11} fontWeight={600} fill={MUTED}>
+        b, b², b³, … mind párosak
+      </text>
+      <rect x={28} y={74} width={174} height={24} rx={6} fill="#ffffff" stroke={INDIGO} strokeWidth={1.2} />
+      <text x={115} y={90} textAnchor="middle" fontSize={12} fontWeight={800} fill={INDIGO}>
+        Az UTOLSÓ JEGY dönt!
+      </text>
+      <text x={115} y={118} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        104₈ → vége 4 (páros) → PÁROS
+      </text>
+      <text x={115} y={137} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        2A3₁₆ → vége 3 → PÁRATLAN
+      </text>
+      <text x={115} y={154} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={MUTED}>
+        (68₁₀ és 675₁₀)
+      </text>
+
+      {/* Jobb kártya: Páratlan alap */}
+      <rect x={226} y={28} width={198} height={134} rx={9} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.6} />
+      <text x={325} y={48} textAnchor="middle" fontSize={13} fontWeight={800} fill="#9f1239">
+        Páratlan alap (3, 5, 7, 9)
+      </text>
+      <text x={325} y={65} textAnchor="middle" fontSize={11} fontWeight={600} fill={MUTED}>
+        b, b², b³, … mind páratlanok!
+      </text>
+      <rect x={238} y={74} width={174} height={24} rx={6} fill="#ffffff" stroke={ROSE} strokeWidth={1.2} />
+      <text x={325} y={90} textAnchor="middle" fontSize={12} fontWeight={800} fill={ROSE}>
+        A JEGYEK ÖSSZEGE dönt!
+      </text>
+      <text x={325} y={118} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        104₅ → 1+0+4 = 5 → PÁRATLAN!
+      </text>
+      <text x={325} y={137} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        213₅ → 2+1+3 = 6 → PÁROS!
+      </text>
+      <text x={325} y={154} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={MUTED}>
+        (29₁₀ és 58₁₀)
+      </text>
+
+      {/* Alsó oszthatósági összefoglaló sáv */}
+      <rect x={16} y={172} width={408} height={70} rx={9} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.5} />
+      <text x={220} y={191} textAnchor="middle" fontSize={12} fontWeight={800} fill="#065f46">
+        Oszthatósági szabályok minden b alapú számrendszerben:
+      </text>
+      <text x={220} y={210} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={SLATE}>
+        • b-vel osztható ↔ utolsó jegy = 0    • b²-tel osztható ↔ utolsó 2 jegy = 00
+      </text>
+      <text x={220} y={229} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={PURPLE}>
+        • (b − 1)-gyel osztható ↔ a számjegyek összege osztható (b − 1)-gyel!
+      </text>
+    </svg>
+  );
+}

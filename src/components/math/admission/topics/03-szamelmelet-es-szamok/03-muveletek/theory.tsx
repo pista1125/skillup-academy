@@ -1,10 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
 import {
   IntegerNumberLine,
+  NestedBracketsDiagram,
   NumberPyramid,
   OperationTableGrid,
   OrderStepsLadder,
   SignRulesBox,
+  ZeroOneTrapsCard,
 } from './figures';
 
 // Szintek (a vizsgatípus azonosítója az iskolatípusra utal, a felirat a diák évfolyamára)
@@ -14,6 +16,7 @@ const NYOLCADIK: ExamType[] = ['9-osztaly'];
 const FELSO: ExamType[] = ['6-osztaly', '9-osztaly'];
 
 const SUMMARY_HATODIK = [
+  `**Nulla, egy és maradékos osztás:** $0 \\cdot a = 0$, $0 : a = 0$ ($a \\neq 0$), de **nullával osztani tilos!** Maradékos osztásnál $0 \\le \\text{maradék} < \\text{osztó}$.`,
   `**Műveleti sorrend:** 1. zárójelek belülről kifelé $( \\ ) \\to [ \\ ]$, 2. hatványozás, 3. szorzás és osztás **balról jobbra**, 4. összeadás és kivonás **balról jobbra**.`,
   `**Ellentett és abszolút érték:** az ellentett az ellentétes előjelű pár ($5$ ellentettje $-5$); az abszolút érték a $0$-tól mért távolság ($\\lvert -7 \\rvert = 7$, $\\lvert 7 \\rvert = 7$, $\\lvert 0 \\rvert = 0$).`,
   `**Összeadás és kivonás előjelekkel:** zárójel előtti egyforma jelekből $+$, különbözőkből $-$ lesz: $a + (-b) = a - b$ és $a - (-b) = a + b$.`,
@@ -56,17 +59,54 @@ export const muveletekTheory: LessonBlock[] = [
     title: 'Írásbeli számolás és gyors ellenőrzés',
     body: `Írásbeli műveleteknél mindig a **helyiértékek pontos egymás alá írása** az első lépés (egyes az egyes alá, tízes a tízes alá). A kész eredményt két gyors módszerrel ellenőrizd:
 1. **Becsléssel:** nézd meg, jó-e a nagyságrend ($498 + 305 \\approx 500 + 300 = 800$, tehát $803$ reális, $703$ vagy $8030$ hibás).
-2. **Fordított művelettel:** a kivonást összeadással ($742 - 285 = 457 \\iff 457 + 285 = 742$), az osztást szorzással ($432 : 12 = 36 \\iff 36 \\cdot 12 = 432$) ellenőrizzük.
+2. **Fordított művelettel:** a kivonást összeadással ($742 - 285 = 457 \\iff 457 + 285 = 742$), az osztást szorzással ($432 : 12 = 36 \\iff 36 \\cdot 12 = 432$) ellenőrizzük.`,
+  },
 
-**Nulla és egy a műveletekben:** $a + 0 = a$, $a - 0 = a$, $a \\cdot 1 = a$, $a \\cdot 0 = 0$. **Nullával osztani tilos!** ($0 : 5 = 0$, de az $5 : 0$ értelmetlen.)`,
+  // ── 2. Maradékos osztás és műveletek a 0-val és 1-gyel ───────
+  { type: 'section', title: 'Maradékos osztás és műveletek a 0-val és 1-gyel' },
+  {
+    type: 'rule',
+    title: 'Műveletek a 0-val és az 1-gyel',
+    body: `A $0$ és az $1$ különleges számok a műveletekben — a felvételin sok gyors trükk és csapda épül rájuk:
+- **Összeadás és kivonás $0$-val:** $a + 0 = a$ és $a - 0 = a$ (a szám nem változik).
+- **Szorzás és osztás $1$-gyel:** $a \\cdot 1 = a$ és $a : 1 = a$.
+- **Szorzás $0$-val:** $a \\cdot 0 = 0$ és $0 \\cdot a = 0$. Ha egy többszörös szorzatban **akár egyetlen tényező $0$**, az egész szorzat $0$!
+- **Osztás $0$-val (két eset):**
+  - Ha a **$0$ az osztandó** ($0 : a$), és $a \\neq 0$, akkor az eredmény $0$ (pl. $0 : 5 = 0$, mert $0 \\cdot 5 = 0$).
+  - Ha a **$0$ az osztó** ($a : 0$), akkor a művelet **TILOS és értelmetlen**! Nem létezik olyan szám, amelyet $0$-val megszorozva $5$-öt kapnánk.`,
   },
   {
-    type: 'text',
-    levels: NEGYEDIK,
-    body: `**Maradék nélküli és maradékos osztás:** ha egy szám nem osztható maradék nélkül, maradékot kapunk, amely mindig **kisebb az osztónál**: például $47 : 5 = 9$, maradék $2$, mert $9 \\cdot 5 + 2 = 47$ és $2 < 5$.`,
+    type: 'figure',
+    figure: <ZeroOneTrapsCard />,
+    caption: 'A 0 és az 1 szabályai: 0-t el lehet osztani nem nulla számmal (0 : a = 0), de 0-val osztani tilos!',
+  },
+  {
+    type: 'rule',
+    title: 'Maradékos osztás és ellenőrzése',
+    body: `Ha egy természetes szám nem osztható maradék nélkül egy másikkal, akkor **maradékos osztást** végzünk. Két dologra figyelj:
+1. A maradék mindig **kisebb az osztónál**: $0 \\le \\text{maradék} < \\text{osztó}$. (Tehát ha $7$-tel osztunk, a legnagyobb lehetséges maradék a $6$!)
+2. **Ellenőrzés:** $\\text{osztandó} = \\text{hányados} \\cdot \\text{osztó} + \\text{maradék}$.
+
+| Osztás | Hányados | Maradék | Ellenőrzés |
+|---|---|---|---|
+| $47 : 5$ | $9$ | $2$ ($2 < 5$) | $9 \\cdot 5 + 2 = 47$ |
+| $62 : 7$ | $8$ | $6$ ($6 < 7$) | $8 \\cdot 7 + 6 = 62$ |
+| $72 : 9$ | $8$ | $0$ (osztható) | $8 \\cdot 9 + 0 = 72$ |`,
+  },
+  {
+    type: 'mistake',
+    title: 'Nullával való osztás vagy 0 : a összekeverése',
+    wrong: `„$5 : 0 = 0$, vagy $0 : 5 = 5$.”`,
+    why: `Az osztást szorzással ellenőrizzük: az $5 : 0 = ?$ azt kérdezné, hogy $? \\cdot 0 = 5$, ami lehetetlen! A $0 : 5 = ?$ viszont $? \\cdot 5 = 0$, amire a válasz $0$.`,
+    right: `$0 : 5 = 0$, de $5 : 0$ **értelmetlen (tilos)**! Figyelj arra is, ha egy zárójelben jön ki $0$ az osztó helyén, pl. $18 : (9 - 3 \\cdot 3)$.`,
+  },
+  {
+    type: 'tip',
+    title: 'A nulla-szorzat trükk időt spórol!',
+    body: `Ha egy hosszú zárójeles kifejezés előtt vagy után $\\cdot\\ 0$ áll — például $0 \\cdot (478 - 19 \\cdot 23)$ —, **ne számold ki a zárójel belsejét**! Ha nincs benne értelmetlen osztás ($: 0$), a szorzat értéke azonnal **$0$**.`,
   },
 
-  // ── 2. Műveleti sorrend és zárójelek ────────────────────────
+  // ── 3. Műveleti sorrend és zárójelek ────────────────────────
   { type: 'section', title: 'Műveleti sorrend és zárójelek' },
   {
     type: 'text',
@@ -113,7 +153,47 @@ export const muveletekTheory: LessonBlock[] = [
     right: `Előbb a szorzás: $3 \\cdot 4 = 12$, majd $5 + 12 = 17$. (Csak akkor lenne $32$, ha zárójelben állna: $(5 + 3) \\cdot 4 = 32$.)`,
   },
 
-  // ── 3. Ügyes számolás és a műveletek tulajdonságai ──────────
+  // ── 4. Összetett, egymásba ágyazott zárójelek és törtvonal (8. o.) ─
+  { type: 'section', title: 'Összetett, egymásba ágyazott zárójelek és törtvonal mint zárójel', levels: NYOLCADIK },
+  {
+    type: 'text',
+    levels: NYOLCADIK,
+    body: `A 8. osztályos felvételin gyakoriak a háromszintű — **kerek $( \\ )$, szögletes $[ \\ ]$ és kapcsos $\\{ \\ \\}$** — zárójeleket tartalmazó kifejezések, valamint a **törtvonallal** írt osztások. Ilyenkor a legfontosabb szabály a fegyelmezett, **belülről kifelé** haladó egyszerűsítés.`,
+  },
+  {
+    type: 'figure',
+    levels: NYOLCADIK,
+    figure: <NestedBracketsDiagram />,
+    caption: 'Háromszintű zárójelben belülről kifelé haladunk, a törtvonalat pedig láthatatlan zárójelként kezeljük.',
+  },
+  {
+    type: 'rule',
+    title: 'Háromszintű zárójelek és a törtvonal mint láthatatlan zárójel',
+    levels: NYOLCADIK,
+    body: `1. **Zárójelek belülről kifelé:** előbb a kerek $( \\ )$, utána a szögletes $[ \\ ]$, végül a kapcsos $\\{ \\ \\}$ zárójelet számoljuk ki. Ha a zárójel előtt $-$ jel áll, a zárójel felbontásakor minden belső előjel megfordul!
+   - *Szemléltetés:* $20 - \\{ 12 - [ 5 - (8 - 13) ] \\} = 20 - \\{ 12 - [ 5 - (-5) ] \\} = 20 - \\{ 12 - 10 \\} = 20 - 2 = 18$.
+2. **A törtvonal mint zárójelpár:** $\\frac{A}{B} = (A) : (B)$, vagyis először külön kiszámoljuk a teljes számlálót és a teljes nevezőt, és csak utána osztunk. **Összegből vagy különbségből tilos tagonként egyszerűsíteni!**
+3. **Mínuszjel a törtvonal előtt:** a tört előtti $-$ jel az **egész** tört értékének az ellentettjét jelenti:
+   $$
+   -\\frac{18 - (-3)^2}{1 - 4} = -\\frac{18 - 9}{-3} = -\\frac{9}{-3} = -(-3) = +3
+   $$`,
+  },
+  {
+    type: 'mistake',
+    title: 'Elfelejtett láthatatlan zárójel és előjel a törtvonalnál',
+    levels: NYOLCADIK,
+    wrong: `$\\frac{12 + 8}{4} = 12 + \\frac{8}{4} = 14$, vagy $-\\frac{10 - 4}{2} = -5 - 4 = -9$.`,
+    why: `A törtvonal egy láthatatlan zárójelpárt jelent a számláló és a nevező körül; az osztást csak a teljes számláló és nevező kiszámítása után szabad elvégezni! A tört előtti mínuszjel pedig az egész hányadosra vonatkozik.`,
+    right: `$\\frac{12 + 8}{4} = \\frac{20}{4} = 5$, és $-\\frac{10 - 4}{2} = -\\frac{6}{2} = -3$.`,
+  },
+  {
+    type: 'tip',
+    title: 'Számold külön a számlálót és a nevezőt!',
+    levels: NYOLCADIK,
+    body: `Összetett törtvonalas kifejezésnél érdemes a számlálót és a nevezőt előbb külön egyszerűsíteni, és közben a nevezőről mindig ellenőrizni, hogy **nem $0$**!`,
+  },
+
+  // ── 5. Ügyes számolás és a műveletek tulajdonságai ──────────
   { type: 'section', title: 'Ügyes számolás és a műveletek tulajdonságai' },
   {
     type: 'rule',
@@ -214,6 +294,16 @@ $$
     why: `A $-(-3)$ jelentése $+3$, mert negatív számot kivonni annyi, mint az ellentettjét hozzáadni.`,
     right: `$-8 - (-3) = -8 + 3 = -5$.`,
   },
+  {
+    type: 'tip',
+    title: 'Előjeles összeadásnál gyűjtsd külön a pozitívakat és a negatívakat!',
+    levels: FELSO,
+    body: `Több tag összevonásánál írd külön a pozitív és a negatív tagokat:
+$$
+-12 + 7 - 5 + 13 = (7 + 13) + (-12 - 5) = 20 - 17 = 3
+$$
+Így sokkal ritkábban csúszik el egy előjel!`,
+  },
 
   // ── 6. Egész számok szorzása és osztása (8. osztály) ────────
   { type: 'section', title: 'Egész számok szorzása és osztása', levels: NYOLCADIK },
@@ -294,13 +384,19 @@ $$
     levels: FELSO,
     body: `**Negatív számok a táblázatokban és piramisokban:** ugyanígy visszafelé dolgozunk, csak figyelünk az előjelekre. Ha egy számpiramisban két szomszédos tégla fölött $-3$ áll, és az egyik alsó tégla $5$, akkor a másik $x = (-3) - 5 = -8$ (ellenőrzés: $5 + (-8) = -3$).`,
   },
+  {
+    type: 'tip',
+    title: 'Lépésenként írj, ne fejben egyszerre!',
+    body: `Többlépéses feladatnál mindig csak **egy szintet** egyszerűsíts egyszerre (például csak a belső zárójeleket és a hatványokat), a többi számot és előjelet pedig pontosan másold le alá! Így elkerülöd az elcsúszott mínuszjeleket.`,
+  },
 
   // ── Összefoglaló ─────────────────────────────────────────────
   {
     type: 'summary',
     levels: NEGYEDIK,
     items: [
-      `**Négy alapművelet:** összeg ($+$), különbség ($-$), szorzat ($\\cdot$), hányados ($:$). Nullával osztani tilos!`,
+      `**Négy alapművelet:** összeg ($+$), különbség ($-$), szorzat ($\\cdot$), hányados ($:$).`,
+      `**Nulla, egy és maradékos osztás:** $0 \\cdot a = 0$, $0 : a = 0$ ($a \\neq 0$), de **nullával osztani tilos!** Maradékos osztásnál $0 \\le \\text{maradék} < \\text{osztó}$.`,
       `**Műveleti sorrend:** 1. zárójel, 2. szorzás és osztás **balról jobbra**, 3. összeadás és kivonás **balról jobbra**.`,
       `**Ügyes számolás:** az összeadás és a szorzás felcserélhető és csoportosítható ($4 \\cdot 25 = 100$, $8 \\cdot 125 = 1000$).`,
       `**Ellenőrzés:** becsléssel a nagyságrendet, fordított művelettel ($+$ $\\leftrightarrow$ $-$, $\\cdot$ $\\leftrightarrow$ $:$) a pontos eredményt ellenőrizzük.`,
@@ -313,6 +409,7 @@ $$
     levels: NYOLCADIK,
     items: [
       ...SUMMARY_HATODIK,
+      `**Egymásba ágyazott zárójelek és törtvonal:** $( \\ ) \\to [ \\ ] \\to \\{ \\ \\}$ belülről kifelé; a törtvonal láthatatlan zárójelként összefogja a számlálót és a nevezőt, az előtte álló mínuszjel az egész törtre hat.`,
       `**Szorzás és osztás egész számokkal:** azonos előjelek $\\to +$, különböző előjelek $\\to -$. Páros sok negatív tényező szorzata $+$, páratlan soké $-$.`,
       `**Kiemelés és disztributivitás:** $a \\cdot b + a \\cdot c = a \\cdot (b + c)$ segítségével fejben is gyorsan számolsz.`,
       `**Hatvány és előjel:** $(-3)^2 = +9$, de $-3^2 = -9$.`,
@@ -323,6 +420,12 @@ $$
   {
     type: 'check',
     questions: [
+      {
+        question: `Mennyi a $0 \\cdot (148 - 27 \\cdot 4) + 0 : 8 + 15 : 1$ kifejezés értéke?`,
+        options: ['$0$', '$15$', 'értelmetlen'],
+        correct: 1,
+        feedback: `Mivel $0 \\cdot (\\dots) = 0$ és $0 : 8 = 0$, csak a $15 : 1 = 15$ marad, így az összeg $0 + 0 + 15 = 15$. (Itt nem osztottunk $0$-val!)`,
+      },
       {
         question: `Mennyi a $36 : 6 \\cdot 3$ kifejezés értéke?`,
         options: ['$2$', '$18$', '$6$'],
@@ -376,6 +479,13 @@ $$
         options: ['$280$', '$2800$', '$28\\,000$'],
         correct: 1,
         feedback: `Kiemeljük a $28$-at: $28 \\cdot (73 + 27) = 28 \\cdot 100 = 2800$.`,
+      },
+      {
+        question: `Mennyi a $10 - \\frac{12 - (-4)}{1 - 5}$ kifejezés értéke?`,
+        levels: NYOLCADIK,
+        options: ['$6$', '$14$', '$12$'],
+        correct: 1,
+        feedback: `A számláló $12 - (-4) = 16$, a nevező $1 - 5 = -4$, így a tört $16 : (-4) = -4$. Végül $10 - (-4) = 10 + 4 = 14$.`,
       },
     ],
   },

@@ -412,3 +412,175 @@ export function ParityRulesGrid({ maxWidth = 440 }: { maxWidth?: number }) {
     </svg>
   );
 }
+
+// ─────────────────────────────────────────────────────────────
+// Helyiértékes indoklás: miért működnek a szabályok?
+// ─────────────────────────────────────────────────────────────
+
+export function DivisibilityProofBlocks({ maxWidth = 450 }: { maxWidth?: number }) {
+  const W = 450;
+  const H = 216;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Helyiértékes indoklás az oszthatósági szabályokhoz" style={{ maxWidth }}>
+      <text x={W / 2} y={16} textAnchor="middle" fontSize={12} fontWeight={700} fill={MUTED}>
+        Helyiértékes felbontás: válasszuk le a biztosan osztható részt!
+      </text>
+
+      {/* 1. sor: 4-es és 25-ös szabály */}
+      <g>
+        <rect x={10} y={26} width={430} height={84} rx={10} fill="#f8fafc" stroke={INDIGO} strokeWidth={1.6} />
+        <text x={22} y={44} fontSize={11.5} fontWeight={700} fill="#312e81">
+          4-es és 25-ös szabály (mert 100 = 4 · 25):
+        </text>
+        <text x={72} y={77} textAnchor="end" fontSize={14.5} fontWeight={800} fill={SLATE}>
+          4728 =
+        </text>
+        <rect x={80} y={53} width={188} height={46} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.6} />
+        <text x={174} y={73} textAnchor="middle" fontSize={14} fontWeight={800} fill="#065f46">
+          47 · 100
+        </text>
+        <text x={174} y={90} textAnchor="middle" fontSize={10} fontWeight={600} fill="#047857">
+          mindig osztható 4-gyel és 25-tel
+        </text>
+        <text x={279} y={80} textAnchor="middle" fontSize={16} fontWeight={800} fill={PURPLE}>
+          +
+        </text>
+        <rect x={290} y={53} width={138} height={46} rx={7} fill={LILAC} stroke={PURPLE} strokeWidth={1.8} />
+        <text x={359} y={73} textAnchor="middle" fontSize={15} fontWeight={800} fill="#4c1d95">
+          28
+        </text>
+        <text x={359} y={90} textAnchor="middle" fontSize={10} fontWeight={700} fill={PURPLE}>
+          utolsó 2 jegy dönt!
+        </text>
+      </g>
+
+      {/* 2. sor: 3-as és 9-es szabály */}
+      <g>
+        <rect x={10} y={120} width={430} height={86} rx={10} fill="#f8fafc" stroke={PURPLE} strokeWidth={1.6} />
+        <text x={22} y={138} fontSize={11.5} fontWeight={700} fill="#4c1d95">
+          3-as és 9-es szabály (100 = 99 + 1, 10 = 9 + 1):
+        </text>
+        <text x={72} y={172} textAnchor="end" fontSize={14.5} fontWeight={800} fill={SLATE}>
+          471 =
+        </text>
+        <rect x={80} y={148} width={188} height={46} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.6} />
+        <text x={174} y={168} textAnchor="middle" fontSize={14} fontWeight={800} fill="#065f46">
+          4 · 99 + 7 · 9
+        </text>
+        <text x={174} y={185} textAnchor="middle" fontSize={10} fontWeight={600} fill="#047857">
+          mindig osztható 3-mal és 9-cel
+        </text>
+        <text x={279} y={175} textAnchor="middle" fontSize={16} fontWeight={800} fill={PURPLE}>
+          +
+        </text>
+        <rect x={290} y={148} width={138} height={46} rx={7} fill={LILAC} stroke={PURPLE} strokeWidth={1.8} />
+        <text x={359} y={168} textAnchor="middle" fontSize={14} fontWeight={800} fill="#4c1d95">
+          4 + 7 + 1
+        </text>
+        <text x={359} y={185} textAnchor="middle" fontSize={10} fontWeight={700} fill={PURPLE}>
+          jegyösszeg dönt!
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Oszthatóság összegnél és különbségnél (d-es blokkok)
+// ─────────────────────────────────────────────────────────────
+
+export function SumDiffDivisibilityDiagram({ maxWidth = 450 }: { maxWidth?: number }) {
+  const W = 450;
+  const H = 216;
+  const bw = 28;
+  const gap = 3;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Oszthatóság összegnél és különbségnél" style={{ maxWidth }}>
+      <text x={W / 2} y={16} textAnchor="middle" fontSize={12} fontWeight={700} fill={MUTED}>
+        Oszthatóság összegnél és különbségnél (d a közös osztó)
+      </text>
+
+      {/* 1. eset: mindkettő osztható d-vel */}
+      <g>
+        <rect x={10} y={24} width={430} height={76} rx={10} fill="#f8fafc" stroke={EMERALD} strokeWidth={1.6} />
+        <text x={22} y={42} fontSize={11.5} fontWeight={700} fill="#065f46">
+          1. Ha d osztja a-t ÉS d osztja b-t → d osztja (a ± b)-t is:
+        </text>
+        {[0, 1, 2].map((i) => {
+          const x = 22 + i * (bw + gap);
+          return (
+            <g key={`a1-${i}`}>
+              <rect x={x} y={54} width={bw} height={32} rx={5} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.4} />
+              <text x={x + bw / 2} y={75} textAnchor="middle" fontSize={13} fontWeight={700} fill="#065f46">
+                d
+              </text>
+            </g>
+          );
+        })}
+        <text x={125} y={76} textAnchor="middle" fontSize={16} fontWeight={800} fill={SLATE}>
+          +
+        </text>
+        {[0, 1].map((i) => {
+          const x = 138 + i * (bw + gap);
+          return (
+            <g key={`b1-${i}`}>
+              <rect x={x} y={54} width={bw} height={32} rx={5} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.4} />
+              <text x={x + bw / 2} y={75} textAnchor="middle" fontSize={13} fontWeight={700} fill="#312e81">
+                d
+              </text>
+            </g>
+          );
+        })}
+        <text x={212} y={76} textAnchor="middle" fontSize={16} fontWeight={800} fill={SLATE}>
+          =
+        </text>
+        <rect x={226} y={54} width={202} height={32} rx={7} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.6} />
+        <text x={327} y={74} textAnchor="middle" fontSize={12} fontWeight={700} fill="#065f46">
+          5 · d → osztható d-vel ✓
+        </text>
+      </g>
+
+      {/* 2. eset: az egyik osztható, a másik nem */}
+      <g>
+        <rect x={10} y={110} width={430} height={76} rx={10} fill="#f8fafc" stroke={ROSE} strokeWidth={1.6} />
+        <text x={22} y={128} fontSize={11.5} fontWeight={700} fill="#9f1239">
+          2. Ha d osztja a-t, DE b-t nem (maradék r) → d nem osztja (a ± b)-t:
+        </text>
+        {[0, 1, 2].map((i) => {
+          const x = 22 + i * (bw + gap);
+          return (
+            <g key={`a2-${i}`}>
+              <rect x={x} y={140} width={bw} height={32} rx={5} fill={SOFT_EMERALD} stroke={EMERALD} strokeWidth={1.4} />
+              <text x={x + bw / 2} y={161} textAnchor="middle" fontSize={13} fontWeight={700} fill="#065f46">
+                d
+              </text>
+            </g>
+          );
+        })}
+        <text x={125} y={162} textAnchor="middle" fontSize={16} fontWeight={800} fill={SLATE}>
+          +
+        </text>
+        <rect x={138} y={140} width={bw} height={32} rx={5} fill={SOFT_INDIGO} stroke={INDIGO} strokeWidth={1.4} />
+        <text x={138 + bw / 2} y={161} textAnchor="middle" fontSize={13} fontWeight={700} fill="#312e81">
+          d
+        </text>
+        <rect x={170} y={140} width={24} height={32} rx={5} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.6} />
+        <text x={182} y={161} textAnchor="middle" fontSize={13} fontWeight={800} fill="#9f1239">
+          r
+        </text>
+        <text x={212} y={162} textAnchor="middle" fontSize={16} fontWeight={800} fill={SLATE}>
+          =
+        </text>
+        <rect x={226} y={140} width={202} height={32} rx={7} fill={SOFT_ROSE} stroke={ROSE} strokeWidth={1.6} />
+        <text x={327} y={160} textAnchor="middle" fontSize={12} fontWeight={700} fill="#9f1239">
+          4 · d + r → maradék r ≠ 0 ✗
+        </text>
+      </g>
+
+      <text x={W / 2} y={206} textAnchor="middle" fontSize={11} fontWeight={700} fill={PURPLE}>
+        Csapda: ha egyik sem osztható d-vel, az összeg még lehet osztható (pl. 12 + 13 = 25)!
+      </text>
+    </svg>
+  );
+}

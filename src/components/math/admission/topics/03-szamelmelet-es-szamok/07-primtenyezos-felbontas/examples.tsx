@@ -1,5 +1,12 @@
 import type { ExamType, LessonBlock } from '../../../types';
-import { DivisionLadder, DivisorCountMatrix, FactorTreeDiagram, PrimePowerBoxes } from './figures';
+import {
+  DivisionLadder,
+  DivisorCountMatrix,
+  FactorTreeDiagram,
+  PrimePowerBoxes,
+  TenPowerStripDiagram,
+  TrailingZerosPairs,
+} from './figures';
 
 const HATODIK: ExamType[] = ['6-osztaly'];
 const NYOLCADIK: ExamType[] = ['9-osztaly'];
@@ -264,6 +271,40 @@ d) **elosztva** köbszámot kapunk!`,
     ],
     answer: `a) $10$; b) $10$; c) $225$; d) $15$.`,
   },
+  {
+    type: 'example',
+    title: 'Legkisebb szorzó négyzetszámhoz és köbszámhoz',
+    difficulty: 2,
+    basedOn: 'Hogyan lesz egy számból a legkisebb szorzóval négyzetszám vagy köbszám?',
+    problem: `a) Melyik a legkisebb pozitív egész szám, amellyel a $360$-at megszorozva **négyzetszámot** kapunk? Melyik szám négyzete lesz az eredmény?
+b) Melyik a legkisebb pozitív egész szám, amellyel a $108$-at megszorozva **köbszámot** ($k \\cdot k \\cdot k$) kapunk? Melyik szám köbe lesz az eredmény?`,
+    steps: [
+      {
+        text: `**a)** Válasszuk le a $10$-est a $360$ végéről: $360 = 36 \\cdot 10 = (2 \\cdot 2 \\cdot 3 \\cdot 3) \\cdot (2 \\cdot 5) = 2 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 5$.`,
+      },
+      {
+        text: `Állítsuk párba a prímeket: a $(3 \\cdot 3)$ pár kész, a három $2$-esből egy $(2 \\cdot 2)$ pár mellett marad egy árva $2$-es, és az $5$-ösnek sincs párja. Pótolnunk kell egy $2$-est és egy $5$-öst: a legkisebb szorzó $2 \\cdot 5 = 10$. Az eredmény $360 \\cdot 10 = 3600 = (2 \\cdot 2 \\cdot 3 \\cdot 5)^2 = 60^2$.`,
+      },
+      {
+        text: `**b)** Bontsuk fel a $108$-at: $108 = 4 \\cdot 27 = 2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 3$ ($= 2^2 \\cdot 3^3$).`,
+      },
+      {
+        text: `Köbszámhoz minden prímtényezőt **hármas csoportokba** rendezünk: a három $3$-as már egy teljes hármas csoport ($3 \\cdot 3 \\cdot 3$), a két $2$-esből viszont hiányzik még egy $2$-es, hogy meglegyen a $(2 \\cdot 2 \\cdot 2)$ hármas! Így a legkisebb szorzó a **$2$**, az eredmény pedig $108 \\cdot 2 = 216 = (2 \\cdot 3)^3 = 6^3$.`,
+        figure: (
+          <PrimePowerBoxes
+            topLabel="108 = 2² · 3³"
+            bottomLabel="· 2 = 216"
+            columns={[
+              { prime: '2', topExp: '2 · 2', bottomExp: '+ 2  →  2³', status: 'add' },
+              { prime: '3', topExp: '3 · 3 · 3', bottomExp: 'rendben (3³)', status: 'ok' },
+            ]}
+            note="Minden prím hármasával áll: (2 · 3)³ = 6³ = 216"
+          />
+        ),
+      },
+    ],
+    answer: `a) $10$-zel, eredmény $60^2 = 3600$; b) $2$-vel, eredmény $6^3 = 216$.`,
+  },
 
   // ── Felvételi szintű feladatok ─────────────────────────────
   { type: 'section', title: 'Felvételi szintű feladatok' },
@@ -349,6 +390,77 @@ b) Hány $0$-ra végződik a $12^4 \\cdot 15^3 \\cdot 25^2$ szorzat?`,
     ],
     answer: `a) $7$ darab $0$-ra; b) $7$ darab $0$-ra.`,
   },
+  {
+    type: 'example',
+    title: 'Osztók száma visszafelé: ismeretlen kitevő és adott osztószám',
+    difficulty: 3,
+    basedOn: 'Az osztók száma a felbontásból',
+    levels: NYOLCADIK,
+    problem: `a) Az $N = 2^a \\cdot 3^2$ számnak pontosan $12$ pozitív osztója van. Határozd meg az $a$ kitevő és $N$ értékét!
+b) Melyik a **legkisebb** pozitív egész szám, amelynek pontosan **10** pozitív osztója van?
+c) Lehet-e egy számnak pontosan **7** pozitív osztója úgy, hogy két különböző prímtényezője van?`,
+    steps: [
+      {
+        text: `**a)** Az osztók számának képlete alapján: $(a + 1) \\cdot (2 + 1) = 12$, vagyis $(a + 1) \\cdot 3 = 12$.`,
+      },
+      {
+        text: `Innen $a + 1 = 4$, tehát $a = 3$. A keresett szám: $N = 2^3 \\cdot 3^2 = 8 \\cdot 9 = 72$.`,
+      },
+      {
+        text: `**b)** A $10$ kétféleképpen írható fel $1$-nél nagyobb tényezők szorzataként (vagy egyetlen számmal):
+- Egy prímtényező ($10$): $k_1 = 9 \\implies 2^9 = 512$.
+- Két prímtényező ($5 \\cdot 2$): $k_1 = 4,\\ k_2 = 1 \\implies 2^4 \\cdot 3^1 = 16 \\cdot 3 = 48$.
+A kettő közül a legkisebb a **$48$**.`,
+      },
+      {
+        text: `**c)** Ha egy számnak két különböző prímtényezője van ($k_1 \\ge 1,\\ k_2 \\ge 1$), akkor mindkét zárójel legalább $2$: $k_1 + 1 \\ge 2$ és $k_2 + 1 \\ge 2$. Mivel a $7$ prímszám, nem bontható fel két legalább $2$-es szám szorzatára! Tehát **nem** lehet (pontosan $7$ osztója csak $p^6$ alakú számoknak van, például $2^6 = 64$-nek).`,
+      },
+    ],
+    answer: `a) $a = 3$, $N = 72$; b) $48$; c) nem lehet, mert a $7$ prímszám.`,
+  },
+  {
+    type: 'example',
+    title: 'Szorzat végén lévő nullák és gyors 10-es leválasztás',
+    difficulty: 3,
+    basedOn: 'Négyzetszámok, köbszámok és szorzat végi nullák',
+    levels: NYOLCADIK,
+    problem: `a) Hány $0$-ra végződik az $1 \\cdot 2 \\cdot 3 \\cdots 50$ szorzat?
+b) Határozd meg a $15^4 \\cdot 2400$ szorzat kanonikus alakját a $100$-as gyors leválasztásával, majd olvasd le, hány $0$-ra végződik!`,
+    steps: [
+      {
+        text: `**a)** Az $1$-től $50$-ig terjedő szorzatban minden páros szám ad $2$-est (bőven több mint $25$ darab $2$-es van), ezért ismét az $5$-ös prímtényezők száma dönt. Írjuk össze az $5$-tel osztható számokat $1$-től $50$-ig: $5, 10, 15, 20, 25, 30, 35, 40, 45, 50$ — ez $10$ szám.`,
+      },
+      {
+        text: `Vigyázat: a $25 = 5 \\cdot 5$ és az $50 = 2 \\cdot 5 \\cdot 5$ egyaránt **két** darab $5$-öst tartalmaz, vagyis még $1 + 1 = 2$ extra $5$-öst ad! Összesen $10 + 2 = 12$ darab $5$-ös van, tehát a szorzat **12 darab $0$-ra** végződik.`,
+        figure: (
+          <TrailingZerosPairs
+            twosCount={47}
+            fivesCount={12}
+            productLabel="1 · 2 · … · 50  (47 db 2-es, 12 db 5-ös)"
+            highlightDoubleFive
+            note="25 = 5² és 50 = 2 · 5² egyaránt dupla 5-öst ad → 10 + 2 = 12 záró 0"
+          />
+        ),
+      },
+      {
+        text: `**b)** Válasszuk le a $2400$-ból a $100$-at: $2400 = 24 \\cdot 100 = (2^3 \\cdot 3) \\cdot (2^2 \\cdot 5^2) = 2^5 \\cdot 3 \\cdot 5^2$.`,
+        figure: (
+          <TenPowerStripDiagram
+            numberLabel="2400"
+            nonZeroPart="24"
+            nonZeroFactors="2³ · 3"
+            zeroCount={2}
+            finalCanonical="2⁵ · 3 · 5²"
+            caption="A 2400 felbontása egy lépésben a 100 = 2² · 5² leválasztásával."
+          />
+        ),
+      },
+      {
+        text: `A másik tényező: $15^4 = (3 \\cdot 5)^4 = 3^4 \\cdot 5^4$. Összeszorozva: $15^4 \\cdot 2400 = 2^5 \\cdot 3^{4+1} \\cdot 5^{4+2} = 2^5 \\cdot 3^5 \\cdot 5^6$. Itt $5$ darab $2$-es és $6$ darab $5$-ös van — most a **$2$-esek száma a kisebb**! Ezért $\\min(5, 6) = 5$ darab $0$-ra végződik.`,
+      },
+    ],
+    answer: `a) $12$ darab $0$-ra; b) kanonikus alak: $2^5 \\cdot 3^5 \\cdot 5^6$, ezért $5$ darab $0$-ra végződik.`,
+  },
 
   // ── Tipikus hibák ──────────────────────────────────────────
   { type: 'section', title: 'Tipikus hibák feladatmegoldás közben' },
@@ -374,6 +486,13 @@ b) Hány $0$-ra végződik a $12^4 \\cdot 15^3 \\cdot 25^2$ szorzat?`,
     wrong: `„Az $1 \\cdot 2 \\cdots 25$ szorzatban az $5, 10, 15, 20, 25$ számok vannak, ez 5 darab 0.”`,
     why: `A $25 = 5 \\cdot 5$ nem egy, hanem **két** darab $5$-ös prímtényezőt tartalmaz, így két $2$-essel két $10$-est tud alkotni!`,
     right: `Összesen $5 + 1 = 6$ darab $5$-ös prímtényező van, ezért $6$ darab $0$-ra végződik.`,
+  },
+  {
+    type: 'mistake',
+    title: 'Összetett számot (pl. 4-et, 9-et, 10-et) hagy a felbontásban',
+    wrong: `„$3600 = 36 \\cdot 100 = 4 \\cdot 9 \\cdot 100$ vagy $120 = 2 \\cdot 6 \\cdot 10$.”`,
+    why: `Sem a $4$, sem a $6$, sem a $9$, sem a $10$, sem a $100$ nem prímszám! Ha összetett tényező marad a szorzatban, az oszthatóságot, az osztók számát és a négyzetszámmá kiegészítést is hibásan olvasod le.`,
+    right: `Addig bonts minden tényezőt, amíg kizárólag prímszámok ($2, 3, 5, 7, \\dots$) maradnak: $3600 = (2^2 \\cdot 3^2) \\cdot (2^2 \\cdot 5^2) = 2^4 \\cdot 3^2 \\cdot 5^2$.`,
   },
   {
     type: 'tip',
