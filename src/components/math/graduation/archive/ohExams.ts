@@ -101,8 +101,13 @@ export const taskMaxima = (e: GradExam): number[] | null => mirrorOf(e).tasks ??
  * Tájékoztató érdemjegy az írásbeli százalékából, a szokásos érettségi ponthatárokkal
  * (középszint: 25 / 40 / 60 / 80 %, emelt: 20 / 33 / 47 / 60 %). A végső jegybe a szóbeli is beszámít.
  */
+export const GRADE_LIMITS: Record<GradLevel, number[]> = {
+  kozep: [25, 40, 60, 80],
+  emelt: [20, 33, 47, 60],
+};
+
 export function estimatedGrade(level: GradLevel, pct: number): { grade: 1 | 2 | 3 | 4 | 5; label: string } {
-  const lim = level === 'kozep' ? [25, 40, 60, 80] : [20, 33, 47, 60];
+  const lim = GRADE_LIMITS[level];
   const g = (1 + lim.filter((l) => pct >= l).length) as 1 | 2 | 3 | 4 | 5;
   return { grade: g, label: ['elégtelen', 'elégséges', 'közepes', 'jó', 'jeles'][g - 1] };
 }

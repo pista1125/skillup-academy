@@ -8,6 +8,7 @@ import { GraduationOverview } from './GraduationOverview';
 import { EmeltBadge, SectionComingSoon, SubtopicComingSoon } from './GraduationComingSoon';
 import { GraduationSubtopicView, type SubtopicTab } from './GraduationSubtopicView';
 import { GradExamArchive } from './archive/GradExamArchive';
+import { GraduationTools } from './tools/GraduationTools';
 
 interface GraduationPrepProps {
   onBack: () => void;
@@ -406,7 +407,8 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
             <GradExamArchive key={level} level={level} />
           </div>
         )}
-        {(view === 'mock' || view === 'oral' || view === 'tools') && <SectionComingSoon {...SECTION_INFO[view]} />}
+        {view === 'tools' && <GraduationTools level={level} />}
+        {(view === 'mock' || view === 'oral') && <SectionComingSoon {...SECTION_INFO[view]} />}
       </main>
     </div>
   );

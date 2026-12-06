@@ -2,6 +2,7 @@ import { Clock, FileText, Target } from 'lucide-react';
 import { EXAM_FORMAT } from './examFormat';
 import { graduationBlocks, graduationTopics, visibleSubtopics } from './registry';
 import { GRAD_LEVEL_LABEL, hasContent, type GradLevel } from './types';
+import { ExamCountdown } from './tools/ExamCountdown';
 
 /** Kezdőlap: a vizsga szerkezete az adott szinten és a témakörök áttekintése a vizsgaleírás öt nagy témaköre szerint. */
 export function GraduationOverview({
@@ -11,12 +12,13 @@ export function GraduationOverview({
 }: {
   level: GradLevel;
   onOpenTopic: (topicId: string) => void;
-  onOpenSection: (section: 'papers' | 'mock') => void;
+  onOpenSection: (section: 'papers' | 'mock' | 'tools') => void;
 }) {
   const format = EXAM_FORMAT[level];
 
   return (
     <div className="p-6 max-w-5xl mx-auto w-full space-y-8 text-left">
+      <ExamCountdown compact onOpen={() => onOpenSection('tools')} />
       {/* A vizsga szerkezete */}
       <section>
         <h2 className="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
