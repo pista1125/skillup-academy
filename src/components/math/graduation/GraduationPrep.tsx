@@ -12,6 +12,7 @@ import { GraduationTools } from './tools/GraduationTools';
 import { GradTaskMap } from './taskMap/GradTaskMap';
 import { QuickTest } from './quick/QuickTest';
 import { GradErrorLog } from './errorLog/GradErrorLog';
+import { useErrorLogSync } from './errorLog/errorLog';
 import { GradFixIt } from './fixit/GradFixIt';
 
 interface GraduationPrepProps {
@@ -127,6 +128,7 @@ const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mo
 };
 
 export default function GraduationPrep({ onBack }: GraduationPrepProps) {
+  useErrorLogSync(); // a hibanapló felhős szinkronja (belépett diáknál)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 

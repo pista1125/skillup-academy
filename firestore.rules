@@ -214,6 +214,13 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Érettségi hibanapló: a diák elrontott kérdései (entries térkép). Csak a diák maga (és az admin) látja.
+    match /graduation_error_log/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow create, update: if isSelf(uid) && request.resource.data.userId == uid && request.resource.data.entries is map;
+      allow delete: if isSelf(uid) || isAdmin();
+    }
+
     // Érettségi feladatsorok (OH) próbaírásai. Azonosító: "<userId>__<próbálkozás-id>".
     match /graduation_exam_attempts/{docId} {
       allow read: if isAdmin() || isApprovedTeacher() || (signedIn() && resource.data.userId == request.auth.uid);

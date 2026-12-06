@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { useAuth } from '@/contexts/AuthContext';
 import type { GradLevel } from '../types';
 
 /**
  * Hibanapló: az elrontott kvíz- és villámteszt-kérdések, valamint az OH-próbaírások pontvesztéses feladatai.
  * Egy kérdés akkor kerül a „kijavítva” közé, ha egymás után kétszer jól oldották meg.
- * Csak helyben (localStorage) tárolódik; a kvízek utolsó hibái a felhőből is visszatöltődnek (seedFromQuizzes).
+ * Helyben (localStorage) és belépett diáknál a Firestore-ban is: `graduation_error_log/{uid}` (entries térkép).
+ * Összefésüléskor bejegyzésenként a későbbi `updatedAt` nyer (useErrorLogSync).
  *
  * Azonosítók:
  *   quiz:{altéma}:{kérdés-id}  – gyakorló kvíz kérdése
@@ -23,6 +27,8 @@ export interface ErrorEntry {
   resolvedAt?: string;
   /** a diák törölte: rejtve marad (hogy a felhős kvízadatokból ne kerüljön vissza), amíg újra el nem rontja */
   dismissed?: boolean;
+  /** utolsó módosítás (a felhős összefésüléshez) */
+  updatedAt?: string;
 }
 
 export const RESOLVE_STREAK = 2;
@@ -71,11 +77,12 @@ export function logAnswers(level: GradLevel, outcomes: AnswerOutcome[]) {
         lastWrongAt: now,
         wrongCount: (e?.wrongCount ?? 0) + 1,
         streak: 0,
+        updatedAt: now,
       };
       changed = true;
     } else if (e && !e.resolvedAt) {
       const streak = e.streak + 1;
-      log[k] = { ...e, streak, ...(streak >= RESOLVE_STREAK ? { resolvedAt: now } : {}) };
+      log[k] = { ...e, streak, updatedAt: now, ...(streak >= RESOLVE_STREAK ? { resolvedAt: now } : {}) };
       changed = true;
     }
   }
@@ -87,14 +94,16 @@ export function resolveEntry(level: GradLevel, id: string) {
   const log = readErrorLog();
   const k = entryKey(level, id);
   if (!log[k]) return;
-  log[k] = { ...log[k], resolvedAt: new Date().toISOString() };
+  const now = new Date().toISOString();
+  log[k] = { ...log[k], resolvedAt: now, updatedAt: now };
   writeErrorLog(log);
 }
 export function removeEntry(level: GradLevel, id: string) {
   const log = readErrorLog();
   const k = entryKey(level, id);
   if (!log[k]) return;
-  log[k] = { ...log[k], dismissed: true, resolvedAt: log[k].resolvedAt ?? new Date().toISOString() };
+  const now = new Date().toISOString();
+  log[k] = { ...log[k], dismissed: true, resolvedAt: log[k].resolvedAt ?? now, updatedAt: now };
   writeErrorLog(log);
 }
 
@@ -105,7 +114,7 @@ export function seedEntries(level: GradLevel, items: { id: string; subtopic: str
   for (const it of items) {
     const k = entryKey(level, it.id);
     if (log[k]) continue;
-    log[k] = { id: it.id, level, subtopic: it.subtopic, addedAt: it.at, lastWrongAt: it.at, wrongCount: 1, streak: 0 };
+    log[k] = { id: it.id, level, subtopic: it.subtopic, addedAt: it.at, lastWrongAt: it.at, wrongCount: 1, streak: 0, updatedAt: it.at };
     changed = true;
   }
   if (changed) writeErrorLog(log);
@@ -126,4 +135,59 @@ export function useErrorLog(level: GradLevel): ErrorEntry[] {
     };
   }, [level]); // eslint-disable-line react-hooks/exhaustive-deps
   return entries;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Felhős szinkron
+// ─────────────────────────────────────────────────────────────
+
+export const GRAD_ERROR_LOG_COLLECTION = 'graduation_error_log';
+const stamp = (e: ErrorEntry) => e.updatedAt ?? e.resolvedAt ?? e.lastWrongAt;
+
+/** Két napló összefésülése: bejegyzésenként a később módosított marad. */
+export function mergeErrorLogs(a: Record<string, ErrorEntry>, b: Record<string, ErrorEntry>): Record<string, ErrorEntry> {
+  const out = { ...a };
+  for (const [k, e] of Object.entries(b)) if (!out[k] || stamp(e) > stamp(out[k])) out[k] = e;
+  return out;
+}
+
+/**
+ * Belépett diáknál: belépéskor összefésüli a helyi és a felhős naplót, utána minden helyi változást
+ * (kis késleltetéssel) feltölt. Az érettségi felkészítő gyökerében kell használni.
+ */
+export function useErrorLogSync() {
+  const { user } = useAuth();
+  useEffect(() => {
+    if (!user) return;
+    const ref = doc(db, GRAD_ERROR_LOG_COLLECTION, user.uid);
+    let timer: number | undefined;
+    let ready = false;
+    const push = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        setDoc(ref, { userId: user.uid, updatedAt: new Date().toISOString(), entries: readErrorLog() }, { merge: true }).catch((err) =>
+          console.warn('A hibanapló mentése a felhőbe sikertelen (helyben megvan):', err),
+        );
+      }, 1500);
+    };
+    const onChange = () => ready && push();
+    window.addEventListener(EVENT, onChange);
+    (async () => {
+      try {
+        const snap = await getDoc(ref);
+        const remote = (snap.data()?.entries ?? {}) as Record<string, ErrorEntry>;
+        const local = readErrorLog();
+        const merged = mergeErrorLogs(remote, local);
+        ready = true;
+        if (JSON.stringify(merged) !== JSON.stringify(local)) writeErrorLog(merged);
+        if (JSON.stringify(merged) !== JSON.stringify(remote)) push();
+      } catch (err) {
+        console.warn('A hibanapló szinkronizálása sikertelen:', err);
+      }
+    })();
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(EVENT, onChange);
+    };
+  }, [user]);
 }
