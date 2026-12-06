@@ -1,0 +1,1931 @@
+[
+  {
+    "id": "f-halmaz-szita-ketto",
+    "subtopic": "e-halmazmuveletek",
+    "name": "Logikai szita két halmazra",
+    "formula": "$|A \\cup B| = |A| + |B| - |A \\cap B|$",
+    "inTable": "partly",
+    "tip": "A közös részt kétszer számolnád, ezért egyszer le kell vonni – Venn-diagrammal mindig ellenőrizd.",
+    "keywords": "szita unió elemszám Venn-diagram metszet",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-halmaz-szita-harom",
+    "subtopic": "e-halmazmuveletek",
+    "name": "Logikai szita három halmazra",
+    "formula": "$|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |A \\cap C| - |B \\cap C| + |A \\cap B \\cap C|$",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban megtalálható, de a feladatokban gyakran egyszerűbb a Venn-diagramot belülről (a hármas metszettől) kifelé kitölteni.",
+    "keywords": "szita három halmaz Venn-diagram unió elemszám",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-halmaz-de-morgan",
+    "subtopic": "e-halmazmuveletek",
+    "name": "De Morgan-azonosságok",
+    "formula": "$\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$, $\\quad \\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$",
+    "inTable": "yes",
+    "tip": "Komplementer képzésekor az unió metszetre, a metszet unióra cserélődik – a logikában ugyanez a „vagy” és az „és” tagadása.",
+    "keywords": "De Morgan komplementer unió metszet azonosság",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-reszhalmazok-szama",
+    "subtopic": "e-szamhalmazok-intervallumok",
+    "name": "Egy $n$ elemű halmaz részhalmazainak száma",
+    "formula": "$2^n$",
+    "where": "az üres halmaz és maga a halmaz is beleszámít",
+    "inTable": "partly",
+    "tip": "Gyakori hiba kihagyni az üres halmazt vagy a teljes halmazt; $k$ elemű részhalmazból $\\binom{n}{k}$ van.",
+    "keywords": "részhalmaz darabszám hatványhalmaz elemszám",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-intervallumok",
+    "subtopic": "e-szamhalmazok-intervallumok",
+    "name": "Intervallumok jelölése",
+    "formula": "$[a;b] = \\{x \\mid a \\le x \\le b\\}$, $\\ ]a;b[ = \\{x \\mid a < x < b\\}$, $\\ [a;\\infty[ = \\{x \\mid x \\ge a\\}$",
+    "inTable": "partly",
+    "tip": "A $\\infty$ felőli végpont mindig nyitott; a kerek és a fordított szögletes zárójel ugyanazt (nyílt végpont) jelenti.",
+    "keywords": "intervallum zárt nyílt félig nyílt számegyenes végtelen",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-logika-implikacio",
+    "subtopic": "e-logika",
+    "name": "Logikai műveletek igazságértéke",
+    "formula": "$A \\to B$ hamis $\\iff$ $A$ igaz és $B$ hamis; $\\ A \\lor B$ hamis $\\iff$ mindkettő hamis",
+    "where": "$\\land$: és, $\\lor$: (megengedő) vagy, $\\to$: ha…, akkor, $\\leftrightarrow$: akkor és csak akkor",
+    "inTable": "partly",
+    "tip": "Az igazságtáblázat a legtöbb kiadásban megtalálható; a „ha…, akkor” csak egy esetben hamis – ezt a tipikus hibát fejben tartsd.",
+    "keywords": "implikáció konjunkció diszjunkció ekvivalencia igazságtáblázat logikai művelet",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-logika-tagadas",
+    "subtopic": "e-logika",
+    "name": "Kvantoros állítások tagadása",
+    "formula": "$\\neg(\\forall x\\, P(x)) \\iff \\exists x\\, \\neg P(x)$, $\\quad \\neg(\\exists x\\, P(x)) \\iff \\forall x\\, \\neg P(x)$",
+    "inTable": "no",
+    "tip": "„Minden … igaz” tagadása: „van olyan, amelyre nem igaz” – nem az, hogy „egyik sem”.",
+    "keywords": "tagadás negáció minden van olyan kvantor",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szukseges-elegseges",
+    "subtopic": "e-logika",
+    "name": "Szükséges és elégséges feltétel",
+    "formula": "$A \\Rightarrow B$: $A$ elégséges $B$-hez, $B$ szükséges $A$-hoz",
+    "inTable": "no",
+    "tip": "A megfordítás ($B \\Rightarrow A$) nem következik az eredetiből – ellenpéldával cáfold, ha hamis.",
+    "keywords": "szükséges elégséges feltétel megfordítás implikáció tétel",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-indirekt-bizonyitas",
+    "subtopic": "e-bizonyitas",
+    "name": "Indirekt bizonyítás menete",
+    "inTable": "no",
+    "tip": "Feltesszük az állítás tagadását, és ebből ellentmondásra jutunk; a tagadást pontosan fogalmazd meg (pl. „van legnagyobb prím”).",
+    "keywords": "indirekt ellentmondás bizonyítási módszer tagadás",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szorzasi-szabaly",
+    "subtopic": "e-osszeszamlalas",
+    "name": "Szorzási és összeadási szabály",
+    "formula": "egymás utáni döntések: $n_1 \\cdot n_2 \\cdots n_k$; egymást kizáró esetek: $n_1 + n_2 + \\dots + n_k$",
+    "inTable": "no",
+    "tip": "„És” (egymás után) $\\to$ szorzás, „vagy” (szétválasztott esetek) $\\to$ összeadás; ha egyszerűbb, számold „összes − rossz” alakban.",
+    "keywords": "szorzási szabály összeadási szabály esetszétválasztás komplementer összes mínusz rossz",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-permutacio",
+    "subtopic": "e-permutacio-variacio",
+    "name": "Ismétlés nélküli permutáció",
+    "formula": "$P_n = n! = 1 \\cdot 2 \\cdots n$",
+    "where": "$0! = 1$",
+    "inTable": "yes",
+    "tip": "$n$ különböző elem összes sorrendje; a nehézség felismerni, hogy sorrend számít-e.",
+    "keywords": "permutáció faktoriális sorbarendezés sorrend",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-ism-permutacio",
+    "subtopic": "e-permutacio-variacio",
+    "name": "Ismétléses permutáció",
+    "formula": "$P_n^{k_1,k_2,\\dots,k_r} = \\dfrac{n!}{k_1!\\,k_2! \\cdots k_r!}$",
+    "where": "$k_1 + k_2 + \\dots + k_r = n$",
+    "inTable": "yes",
+    "tip": "Az egyforma elemek egymás közti cseréje nem ad új sorrendet, ezért osztunk (pl. szó betűinek átrendezése).",
+    "keywords": "ismétléses permutáció egyforma elemek szó betűi anagramma",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-variacio",
+    "subtopic": "e-permutacio-variacio",
+    "name": "Ismétlés nélküli variáció",
+    "formula": "$V_n^k = \\dfrac{n!}{(n-k)!} = n(n-1)\\cdots(n-k+1)$",
+    "where": "$n$ elemből $k$ kiválasztása sorrenddel, $k \\le n$",
+    "inTable": "yes",
+    "tip": "Gyakran gyorsabb a szorzási szabállyal gondolkodni (pl. dobogósok: $10 \\cdot 9 \\cdot 8$).",
+    "keywords": "variáció sorrend kiválasztás dobogó",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-ism-variacio",
+    "subtopic": "e-permutacio-variacio",
+    "name": "Ismétléses variáció",
+    "formula": "$V_n^{k,i} = n^k$",
+    "where": "$k$ hosszú sorozat $n$-féle elemből, ismétlés megengedett",
+    "inTable": "yes",
+    "tip": "Totó, PIN-kód, számjegyek: az alap a lehetőségek száma, a kitevő a helyek száma – ne cseréld fel.",
+    "keywords": "ismétléses variáció totó kód jelszó számjegy hatvány",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kombinacio",
+    "subtopic": "e-kombinacio",
+    "name": "Ismétlés nélküli kombináció",
+    "formula": "$C_n^k = \\binom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}$",
+    "where": "$n$ elemből $k$ kiválasztása, a sorrend nem számít",
+    "inTable": "yes",
+    "tip": "Csapat, bizottság, lottó, kézfogás: sorrend nélkül – ha a sorrend számít, variáció kell.",
+    "keywords": "kombináció n alatt a k binomiális együttható kiválasztás lottó",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-binom-tulajdonsagok",
+    "subtopic": "e-kombinacio",
+    "name": "A binomiális együtthatók tulajdonságai",
+    "formula": "$\\binom{n}{k} = \\binom{n}{n-k}$, $\\quad \\binom{n}{k} + \\binom{n}{k+1} = \\binom{n+1}{k+1}$, $\\quad \\sum_{k=0}^{n} \\binom{n}{k} = 2^n$",
+    "inTable": "yes",
+    "tip": "A második a Pascal-háromszög képzési szabálya: két szomszédos szám összege az alattuk lévő.",
+    "keywords": "Pascal-háromszög szimmetria binomiális együttható tulajdonság",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-binomialis-tetel",
+    "subtopic": "e-kombinacio",
+    "name": "Binomiális tétel",
+    "formula": "$(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^{k}$",
+    "inTable": "yes",
+    "tip": "A $k$-adik tagnál a $b$ kitevője $k$; negatív tagnál ($a-b$) az előjelek váltakoznak.",
+    "keywords": "binomiális tétel kifejtés hatvány Pascal",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-fokszamosszeg",
+    "subtopic": "e-grafok",
+    "name": "Fokszámok összege",
+    "formula": "$\\sum \\deg(v) = 2e$",
+    "where": "$e$: az élek száma",
+    "inTable": "partly",
+    "tip": "Minden él két csúcs fokszámát növeli; a gráfelméleti tételek nem minden kiadásban szerepelnek, ezt érdemes fejből tudni.",
+    "keywords": "fokszám összeg élek száma kétszerese gráf",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-teljes-graf-el",
+    "subtopic": "e-grafok",
+    "name": "Az $n$ pontú teljes gráf éleinek száma",
+    "formula": "$\\dfrac{n(n-1)}{2}$",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban megtalálható; fejből is levezethető: minden csúcs foka $n-1$, és minden élt kétszer számoltunk.",
+    "keywords": "teljes gráf élszám n pontú kézfogás",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-fa-elszam",
+    "subtopic": "e-grafok",
+    "name": "A fa éleinek száma",
+    "formula": "$n$ csúcsú fa: $n-1$ él",
+    "inTable": "partly",
+    "tip": "Fa = összefüggő és körmentes; ha összefüggő és $n-1$ éle van, akkor is fa.",
+    "keywords": "fa körmentes összefüggő gráf élszám",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-paratlan-fok",
+    "subtopic": "e-graf-bizonyitasok",
+    "name": "A páratlan fokú csúcsok száma páros",
+    "inTable": "no",
+    "tip": "Bizonyítás: a fokszámok összege páros ($2e$), a páros fokszámok összege páros, így páratlan fokú csúcsból páros sok van.",
+    "keywords": "páratlan fokú csúcsok páros bizonyítás gráf tétel",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-oszthatosagi-szabalyok",
+    "subtopic": "e-oszthatosag",
+    "name": "Oszthatósági szabályok",
+    "formula": "$3 \\mid n$, ill. $9 \\mid n \\iff$ a számjegyösszeg osztható 3-mal, ill. 9-cel; $\\ 4 \\mid n \\iff$ az utolsó két jegyből álló szám osztható 4-gyel",
+    "where": "2, 5, 10: utolsó jegy; 8: utolsó három jegy; 6 = 2 és 3",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban megtalálható; összetett osztónál (pl. 12 = 3 · 4) csak relatív prím tényezőkkel szabad ellenőrizni.",
+    "keywords": "oszthatósági szabály számjegyösszeg osztható 3 9 4 8",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-lnko-lkkt",
+    "subtopic": "e-oszthatosag",
+    "name": "LNKO és LKKT kapcsolata",
+    "formula": "$(a;b) \\cdot [a;b] = a \\cdot b$",
+    "where": "$(a;b)$: legnagyobb közös osztó, $[a;b]$: legkisebb közös többszörös",
+    "inTable": "partly",
+    "tip": "Prímtényezős alakból: LNKO-hoz a közös prímek a kisebb, LKKT-hoz minden prím a nagyobb kitevőn – ezt a módszert fejben kell tudni.",
+    "keywords": "LNKO LKKT legnagyobb közös osztó legkisebb közös többszörös prímtényezős felbontás",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-osztok-szama",
+    "subtopic": "e-oszthatosag",
+    "name": "Az osztók száma",
+    "formula": "$n = p_1^{\\alpha_1} p_2^{\\alpha_2} \\cdots p_k^{\\alpha_k} \\ \\Rightarrow\\ d(n) = (\\alpha_1+1)(\\alpha_2+1)\\cdots(\\alpha_k+1)$",
+    "inTable": "partly",
+    "tip": "Nem minden kiadásban szerepel; a „+1” azért kell, mert egy prím kitevője az osztóban 0 is lehet.",
+    "keywords": "osztók száma prímtényezős felbontás kitevő",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-maradekos-osztas",
+    "subtopic": "e-oszthatosag",
+    "name": "Maradékos osztás",
+    "formula": "$a = q \\cdot b + r$, $\\quad 0 \\le r < b$",
+    "where": "$b > 0$ egész",
+    "inTable": "no",
+    "tip": "A maradék sosem negatív: $-7 = (-3) \\cdot 3 + 2$; maradékosztályokkal (pl. $3k$, $3k+1$, $3k+2$) sok bizonyítás elvégezhető.",
+    "keywords": "maradékos osztás maradék hányados kongruencia",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-helyiertekes-alak",
+    "subtopic": "e-szamrendszerek",
+    "name": "Helyiértékes alak $g$ alapú számrendszerben",
+    "formula": "$\\overline{a_k a_{k-1} \\dots a_1 a_0}_{(g)} = a_k g^k + a_{k-1} g^{k-1} + \\dots + a_1 g + a_0$",
+    "where": "$0 \\le a_i \\le g - 1$",
+    "inTable": "partly",
+    "tip": "Visszafelé (10-esből) maradékos osztással: a maradékokat alulról felfelé olvasd ki.",
+    "keywords": "számrendszer kettes bináris átváltás helyiérték alap",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-abszolutertek",
+    "subtopic": "e-valos-szamok",
+    "name": "Az abszolútérték definíciója",
+    "formula": "$|x| = \\begin{cases} x, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases}$",
+    "inTable": "no",
+    "tip": "$|a-b|$ az $a$ és $b$ távolsága a számegyenesen; $\\sqrt{x^2} = |x|$, nem $x$.",
+    "keywords": "abszolútérték távolság számegyenes definíció",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-normalalak",
+    "subtopic": "e-normalalak-kerekites",
+    "name": "Normálalak",
+    "formula": "$a \\cdot 10^k$, $\\quad 1 \\le |a| < 10$, $\\ k \\in \\mathbb{Z}$",
+    "inTable": "no",
+    "tip": "$0{,}00042 = 4{,}2 \\cdot 10^{-4}$; gyakori hiba a $45 \\cdot 10^3$ alak, ami nem normálalak.",
+    "keywords": "normálalak tíz hatványa tudományos alak",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-hatvany-azonossagok",
+    "subtopic": "e-hatvanyozas",
+    "name": "A hatványozás azonosságai",
+    "formula": "$a^n a^m = a^{n+m}$, $\\ \\dfrac{a^n}{a^m} = a^{n-m}$, $\\ (a^n)^m = a^{nm}$, $\\ (ab)^n = a^n b^n$, $\\ \\left(\\dfrac{a}{b}\\right)^n = \\dfrac{a^n}{b^n}$",
+    "inTable": "yes",
+    "tip": "Összegre nincs azonosság: $(a+b)^2 \\ne a^2 + b^2$, és $a^n + a^m$ nem vonható össze.",
+    "keywords": "hatványozás azonosság kitevő szorzás osztás hatvány hatványa",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-negativ-tort-kitevo",
+    "subtopic": "e-hatvanyozas",
+    "name": "Nulla, negatív és törtkitevő",
+    "formula": "$a^0 = 1$, $\\quad a^{-n} = \\dfrac{1}{a^n}$, $\\quad a^{\\frac{p}{q}} = \\sqrt[q]{a^p}$",
+    "where": "$a \\ne 0$; törtkitevőnél $a > 0$",
+    "inTable": "yes",
+    "tip": "A negatív kitevő nem negatív számot ad: $2^{-3} = \\tfrac18$; $0^0$ nincs értelmezve.",
+    "keywords": "negatív kitevő törtkitevő racionális kitevő nulladik hatvány",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-gyok-azonossagok",
+    "subtopic": "e-gyokok",
+    "name": "A gyökvonás azonosságai",
+    "formula": "$\\sqrt[n]{ab} = \\sqrt[n]{a}\\,\\sqrt[n]{b}$, $\\ \\sqrt[n]{\\dfrac{a}{b}} = \\dfrac{\\sqrt[n]{a}}{\\sqrt[n]{b}}$, $\\ \\left(\\sqrt[n]{a}\\right)^k = \\sqrt[n]{a^k}$, $\\ \\sqrt[k]{\\sqrt[n]{a}} = \\sqrt[kn]{a}$",
+    "where": "$a, b \\ge 0$ (páros gyökkitevőnél), $b \\ne 0$",
+    "inTable": "yes",
+    "tip": "Összegre nem érvényes: $\\sqrt{a+b} \\ne \\sqrt{a} + \\sqrt{b}$.",
+    "keywords": "gyökvonás azonosság négyzetgyök n-edik gyök szorzat hányados",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-gyoktelenites",
+    "subtopic": "e-gyokok",
+    "name": "A nevező gyöktelenítése",
+    "formula": "$\\dfrac{a}{\\sqrt{b}} = \\dfrac{a\\sqrt{b}}{b}$, $\\quad \\dfrac{a}{\\sqrt{b} - \\sqrt{c}} = \\dfrac{a(\\sqrt{b} + \\sqrt{c})}{b - c}$",
+    "inTable": "no",
+    "tip": "Konjugálttal bővítünk, így az $(x-y)(x+y) = x^2 - y^2$ azonosság eltünteti a gyököt.",
+    "keywords": "gyöktelenítés nevező konjugált bővítés",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-log-definicio",
+    "subtopic": "e-logaritmus",
+    "name": "A logaritmus definíciója",
+    "formula": "$\\log_a b = c \\iff a^c = b$",
+    "where": "$a > 0$, $a \\ne 1$, $b > 0$",
+    "inTable": "partly",
+    "tip": "Szavakkal: az a kitevő, amelyre $a$-t emelve $b$-t kapunk; a feltételeket (pozitív alap $\\ne 1$, pozitív szám) fejben kell tartani.",
+    "keywords": "logaritmus definíció kitevő alap lg ln",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-log-azonossagok",
+    "subtopic": "e-logaritmus",
+    "name": "A logaritmus azonosságai",
+    "formula": "$\\log_a(xy) = \\log_a x + \\log_a y$, $\\ \\log_a \\dfrac{x}{y} = \\log_a x - \\log_a y$, $\\ \\log_a x^k = k \\log_a x$",
+    "where": "$x, y > 0$",
+    "inTable": "yes",
+    "tip": "$\\log_a(x+y)$-ra nincs azonosság; $\\log_a x^2 = 2\\log_a |x|$, ha $x$ negatív is lehet.",
+    "keywords": "logaritmus azonosság szorzat hányados hatvány",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-log-attetel",
+    "subtopic": "e-logaritmus",
+    "name": "Áttérés más alapú logaritmusra",
+    "formula": "$\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$",
+    "where": "$c > 0$, $c \\ne 1$",
+    "inTable": "yes",
+    "tip": "Számológéppel: $\\log_2 7 = \\dfrac{\\lg 7}{\\lg 2}$.",
+    "keywords": "áttérés alapváltás logaritmus számológép lg",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-nevezetes-negyzet",
+    "subtopic": "e-nevezetes-azonossagok",
+    "name": "Kéttagú összeg és különbség négyzete",
+    "formula": "$(a \\pm b)^2 = a^2 \\pm 2ab + b^2$",
+    "inTable": "yes",
+    "tip": "A $2ab$ tag kihagyása a leggyakoribb hiba; visszafelé (szorzattá alakításnál) a középső tagot keresd.",
+    "keywords": "nevezetes azonosság kéttagú négyzet binom",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-negyzetek-kulonbsege",
+    "subtopic": "e-nevezetes-azonossagok",
+    "name": "Két négyzet különbsége",
+    "formula": "$a^2 - b^2 = (a+b)(a-b)$",
+    "inTable": "yes",
+    "tip": "Két négyzet összege ($a^2 + b^2$) a valós számok körében nem alakítható szorzattá.",
+    "keywords": "négyzetek különbsége szorzattá alakítás nevezetes azonosság",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-nevezetes-kob",
+    "subtopic": "e-nevezetes-azonossagok",
+    "name": "Kéttagú összeg és különbség köbe",
+    "formula": "$(a \\pm b)^3 = a^3 \\pm 3a^2 b + 3ab^2 \\pm b^3$",
+    "inTable": "yes",
+    "tip": "Az együtthatók a Pascal-háromszög 1, 3, 3, 1 sorából jönnek; különbségnél az előjelek váltakoznak.",
+    "keywords": "köb nevezetes azonosság kéttagú harmadik hatvány",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kobok-osszege",
+    "subtopic": "e-nevezetes-azonossagok",
+    "name": "Két köb összege és különbsége",
+    "formula": "$a^3 + b^3 = (a+b)(a^2 - ab + b^2)$, $\\quad a^3 - b^3 = (a-b)(a^2 + ab + b^2)$",
+    "inTable": "yes",
+    "tip": "A második tényezőben a középső tag előjele ellentétes az első tényezőével.",
+    "keywords": "köbök összege különbsége szorzattá alakítás",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-teljes-negyzet",
+    "subtopic": "e-nevezetes-azonossagok",
+    "name": "Teljes négyzetté alakítás",
+    "formula": "$x^2 + px + q = \\left(x + \\dfrac{p}{2}\\right)^2 - \\dfrac{p^2}{4} + q$",
+    "inTable": "no",
+    "tip": "A menetet fejből kell tudni: az $x$ együtthatójának felét emeld négyzetre, add hozzá és vond is ki; ebből olvasható le a parabola csúcspontja és a kör középpontja.",
+    "keywords": "teljes négyzet csúcspont parabola kör középpont átalakítás",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-algebrai-tort-ertelmezes",
+    "subtopic": "e-algebrai-tortek",
+    "name": "Algebrai tört értelmezési tartománya és egyszerűsítése",
+    "formula": "$\\dfrac{x^2 - 9}{x^2 + 3x} = \\dfrac{(x-3)(x+3)}{x(x+3)} = \\dfrac{x-3}{x}$, $\\quad x \\ne 0,\\ x \\ne -3$",
+    "inTable": "no",
+    "tip": "Csak tényezőt szabad egyszerűsíteni, tagot nem; a kikötést az eredeti (egyszerűsítés előtti) nevezőből írd fel.",
+    "keywords": "algebrai tört egyszerűsítés kikötés értelmezési tartomány nevező",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-merlegelv",
+    "subtopic": "e-elsofoku-egyenletek",
+    "name": "Mérlegelv, egyenlőtlenség negatív számmal szorzása",
+    "formula": "$a < b,\\ c < 0 \\ \\Rightarrow\\ ac > bc$",
+    "inTable": "no",
+    "tip": "Egyenlőtlenség negatív számmal szorzásakor vagy osztásakor megfordul a reláció; a végén mindig ellenőrizz.",
+    "keywords": "mérlegelv egyenlőtlenség negatív szorzás relációjel megfordul",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-egyenletrendszer-modszer",
+    "subtopic": "e-egyenletrendszerek",
+    "name": "Lineáris egyenletrendszer megoldási módszerei",
+    "inTable": "no",
+    "tip": "Behelyettesítés (az egyikből kifejezed az egyik ismeretlent) vagy egyenlő együtthatók (az egyenleteket összeadod/kivonod); grafikusan a két egyenes metszéspontja a megoldás.",
+    "keywords": "egyenletrendszer behelyettesítés egyenlő együtthatók módszere két ismeretlen",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-megoldokeplet",
+    "subtopic": "e-masodfoku-egyenlet",
+    "name": "A másodfokú egyenlet megoldóképlete",
+    "formula": "$x_{1,2} = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
+    "where": "$ax^2 + bx + c = 0$, $a \\ne 0$",
+    "inTable": "yes",
+    "tip": "Előtte rendezd nullára az egyenletet; a $-b$ előjelét és a $b^2$-t (negatív $b$-nél is pozitív) gyakran elrontják.",
+    "keywords": "megoldóképlet másodfokú egyenlet gyökök diszkrimináns",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-diszkriminans",
+    "subtopic": "e-masodfoku-egyenlet",
+    "name": "A diszkrimináns és a megoldások száma",
+    "formula": "$D = b^2 - 4ac$: $\\ D > 0$: két, $D = 0$: egy, $D < 0$: nincs valós megoldás",
+    "inTable": "partly",
+    "tip": "A képlet benne van, de hogy a megoldások számát a diszkrimináns előjele dönti el (paraméteres feladatokban is), azt neked kell alkalmaznod.",
+    "keywords": "diszkrimináns megoldások száma paraméter",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-gyoktenyezos-alak",
+    "subtopic": "e-masodfoku-egyenlet",
+    "name": "Gyöktényezős alak",
+    "formula": "$ax^2 + bx + c = a(x - x_1)(x - x_2)$",
+    "inTable": "yes",
+    "tip": "Az $a$ főegyütthatót ne hagyd el; algebrai törtek egyszerűsítéséhez ezzel alakíts szorzattá.",
+    "keywords": "gyöktényezős alak szorzattá alakítás másodfokú",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-viete",
+    "subtopic": "e-masodfoku-egyenlet",
+    "name": "Viète-formulák",
+    "formula": "$x_1 + x_2 = -\\dfrac{b}{a}$, $\\quad x_1 x_2 = \\dfrac{c}{a}$",
+    "inTable": "yes",
+    "tip": "Csak akkor használd a gyökökre, ha $D \\ge 0$; gyakori kérdés $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$.",
+    "keywords": "Viète gyökök összege szorzata együtthatók",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-masodfoku-egyenlotlenseg",
+    "subtopic": "e-masodfoku-egyenlotlenseg",
+    "name": "Másodfokú egyenlőtlenség megoldása",
+    "formula": "$a > 0$ esetén $ax^2 + bx + c < 0 \\iff x_1 < x < x_2$",
+    "where": "$x_1 < x_2$ a gyökök",
+    "inTable": "no",
+    "tip": "Vázold a parabolát (gyökök + nyílásirány), és olvasd le, hol van a tengely alatt/felett; ha nincs gyök, a megoldás $\\mathbb{R}$ vagy $\\emptyset$.",
+    "keywords": "másodfokú egyenlőtlenség parabola előjel intervallum",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-gyokos-egyenlet",
+    "subtopic": "e-gyokos-abszolut-egyenletek",
+    "name": "Négyzetgyökös egyenlet megoldása",
+    "formula": "$\\sqrt{f(x)} = g(x) \\ \\Rightarrow\\ f(x) = g(x)^2$, $\\quad$ feltétel: $f(x) \\ge 0,\\ g(x) \\ge 0$",
+    "inTable": "no",
+    "tip": "A négyzetre emelés hamis gyököt hozhat be, ezért ellenőrzés vagy a feltételek vizsgálata kötelező.",
+    "keywords": "gyökös egyenlet négyzetre emelés hamis gyök ellenőrzés",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-abszolut-egyenlet",
+    "subtopic": "e-gyokos-abszolut-egyenletek",
+    "name": "Abszolútértékes egyenlet",
+    "formula": "$|x - a| = b\\ (b > 0) \\iff x = a + b \\ \\text{vagy}\\ x = a - b$",
+    "inTable": "no",
+    "tip": "$b < 0$-ra nincs megoldás, $b = 0$-ra egy; összetettebb esetben szedd szét a belső kifejezés előjele szerint.",
+    "keywords": "abszolútértékes egyenlet esetszétválasztás távolság",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-exp-egyenlet",
+    "subtopic": "e-exponencialis-egyenletek",
+    "name": "Exponenciális egyenlet megoldása",
+    "formula": "$a^x = b \\iff x = \\log_a b = \\dfrac{\\lg b}{\\lg a}$ $\\ (b > 0)$; $\\quad a^{f(x)} = a^{g(x)} \\iff f(x) = g(x)$",
+    "where": "$a > 0$, $a \\ne 1$",
+    "inTable": "no",
+    "tip": "A módszer (azonos alapra hozás, kiemelés, új ismeretlen $y = a^x > 0$) nincs a táblázatban; az új ismeretlen negatív értékét el kell vetni.",
+    "keywords": "exponenciális egyenlet azonos alap logaritmus új ismeretlen",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-log-egyenlet",
+    "subtopic": "e-logaritmusos-egyenletek",
+    "name": "Logaritmusos egyenlet megoldása",
+    "formula": "$\\log_a f(x) = c \\iff f(x) = a^c$, $\\quad \\log_a f(x) = \\log_a g(x) \\iff f(x) = g(x) > 0$",
+    "inTable": "no",
+    "tip": "Az értelmezési tartományt (a logaritmus argumentuma pozitív) előre írd fel, és a kapott gyököket ezzel vesd össze.",
+    "keywords": "logaritmusos egyenlet értelmezési tartomány argumentum pozitív",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szamtani-mertani-kozep",
+    "subtopic": "e-kozepertekek-parameter",
+    "name": "Számtani és mértani közép közötti egyenlőtlenség",
+    "formula": "$\\sqrt{ab} \\le \\dfrac{a + b}{2}$, $\\quad$ egyenlőség $\\iff a = b$",
+    "where": "$a, b \\ge 0$",
+    "inTable": "yes",
+    "tip": "Szélsőérték-feladatban az egyenlőség esete adja a szélsőérték helyét (pl. adott kerületű téglalapok közül a négyzet területe a legnagyobb).",
+    "keywords": "számtani közép mértani közép egyenlőtlenség szélsőérték",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-egyenes-forditott",
+    "subtopic": "e-aranyossag",
+    "name": "Egyenes és fordított arányosság",
+    "formula": "egyenes: $\\dfrac{y}{x} = k$ $\\ (y = kx)$; $\\quad$ fordított: $x \\cdot y = k$ $\\ \\left(y = \\dfrac{k}{x}\\right)$",
+    "inTable": "no",
+    "tip": "Fordított arányosság: ha az egyik 2-szeresére nő, a másik a felére csökken (pl. munkások száma és idő).",
+    "keywords": "egyenes arányosság fordított arányosság hányados szorzat állandó",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szazalekos-valtozas",
+    "subtopic": "e-szazalekszamitas",
+    "name": "Százalékos változás szorzóval",
+    "formula": "$p\\%$-os növekedés: $\\cdot\\left(1 + \\dfrac{p}{100}\\right)$, $\\quad p\\%$-os csökkenés: $\\cdot\\left(1 - \\dfrac{p}{100}\\right)$",
+    "inTable": "no",
+    "tip": "Egymás utáni változásoknál a szorzók szorzódnak: $+20\\%$ majd $-20\\%$ összesen $0{,}96$, azaz $-4\\%$; a százalékpont két százalék különbsége.",
+    "keywords": "százalékos növekedés csökkenés szorzó ÁFA árengedmény százalékpont",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kamatos-kamat",
+    "subtopic": "e-kamatos-kamat",
+    "name": "Kamatos kamat",
+    "formula": "$t_n = t_0 \\cdot \\left(1 + \\dfrac{p}{100}\\right)^n$",
+    "where": "$t_0$: kezdőtőke, $p$: kamatláb (%), $n$: évek száma",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban megtalálható; csökkenésnél (értékcsökkenés) $1 - \\tfrac{p}{100}$ a szorzó, és az időt logaritmussal kapod meg.",
+    "keywords": "kamatos kamat tőke kamatláb exponenciális növekedés",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-gyujtojaradek",
+    "subtopic": "e-hitel-megtakaritas",
+    "name": "Gyűjtőjáradék (rendszeres befizetés)",
+    "formula": "$S_n = a \\cdot q \\cdot \\dfrac{q^n - 1}{q - 1}$",
+    "where": "$a$: évenkénti befizetés az év elején, $q = 1 + \\frac{p}{100}$, $n$ év után",
+    "inTable": "partly",
+    "tip": "Nem biztos, hogy szerepel a táblázatban; a mértani sorozat összegképletéből vezesd le, és figyelj, hogy év elején vagy végén fizetnek (év végi befizetésnél nincs az első $q$ szorzó).",
+    "keywords": "gyűjtőjáradék megtakarítás rendszeres befizetés mértani sorozat összeg",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-torlesztoreszlet",
+    "subtopic": "e-hitel-megtakaritas",
+    "name": "Annuitásos hitel törlesztőrészlete",
+    "formula": "$a = \\dfrac{H \\cdot q^n (q - 1)}{q^n - 1}$",
+    "where": "$H$: hitelösszeg, $q = 1 + \\frac{p}{100}$, $n$ egyenlő részlet, az első egy periódus múlva",
+    "inTable": "partly",
+    "tip": "Nem biztos, hogy szerepel a táblázatban; levezetés: a tartozás $n$ periódus után $H q^n - a\\dfrac{q^n - 1}{q - 1} = 0$.",
+    "keywords": "hitel törlesztőrészlet annuitás kölcsön törlesztés",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-ertelmezesi-tartomany",
+    "subtopic": "e-fuggveny-fogalma",
+    "name": "A legbővebb értelmezési tartomány",
+    "formula": "$\\dfrac{1}{g(x)}$: $g(x) \\ne 0$; $\\quad \\sqrt{f(x)}$: $f(x) \\ge 0$; $\\quad \\log_a f(x)$: $f(x) > 0$",
+    "inTable": "no",
+    "tip": "Az összes feltételt egyszerre kell teljesíteni (metszet); egyenletek megoldását is ezzel kezdd.",
+    "keywords": "értelmezési tartomány kikötés nevező gyök logaritmus",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-linearis-fuggveny",
+    "subtopic": "e-alapfuggvenyek",
+    "name": "Lineáris függvény",
+    "formula": "$f(x) = mx + b$, $\\quad m = \\dfrac{y_2 - y_1}{x_2 - x_1}$",
+    "where": "$m$: meredekség, $b$: tengelymetszet az $y$ tengelyen",
+    "inTable": "partly",
+    "tip": "A grafikonok megtalálhatók, de a meredekség jelentését (1 egység jobbra $\\to$ $m$ egység fel) fejből kell tudni.",
+    "keywords": "lineáris függvény meredekség tengelymetszet egyenes",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-masodfoku-fuggveny",
+    "subtopic": "e-alapfuggvenyek",
+    "name": "Másodfokú függvény csúcspontja",
+    "formula": "$f(x) = a(x - u)^2 + v$, $\\ T(u; v)$; $\\quad u = -\\dfrac{b}{2a}$",
+    "where": "$f(x) = ax^2 + bx + c$",
+    "inTable": "partly",
+    "tip": "A csúcspontot teljes négyzetté alakítással vagy a gyökök számtani közepéből kapod; $a > 0$: felfelé nyíló, minimum.",
+    "keywords": "másodfokú függvény parabola csúcspont teljes négyzet minimum maximum",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-exp-log-fuggveny",
+    "subtopic": "e-alapfuggvenyek",
+    "name": "Exponenciális és logaritmusfüggvény",
+    "formula": "$f(x) = a^x$: $D_f = \\mathbb{R}$, $R_f = \\mathbb{R}^+$; $\\quad g(x) = \\log_a x$: $D_g = \\mathbb{R}^+$, $R_g = \\mathbb{R}$",
+    "where": "$a > 0$, $a \\ne 1$",
+    "inTable": "partly",
+    "tip": "Mindkettő $a > 1$-re szigorúan nő, $0 < a < 1$-re csökken; egymás inverzei (tükrösek az $y = x$ egyenesre).",
+    "keywords": "exponenciális függvény logaritmusfüggvény grafikon monotonitás",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-transzformaciok",
+    "subtopic": "e-fuggvenytranszformaciok",
+    "name": "Függvénytranszformációk",
+    "formula": "$f(x) + c$: $y$ irányú eltolás $c$-vel; $\\ f(x + c)$: $x$ irányú eltolás $-c$-vel; $\\ c \\cdot f(x)$: $y$ irányú nyújtás",
+    "inTable": "no",
+    "tip": "A zárójelen belüli változás „fordítva” hat: $f(x - 3)$ a grafikont 3-mal jobbra tolja.",
+    "keywords": "függvénytranszformáció eltolás nyújtás grafikon",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-monotonitas",
+    "subtopic": "e-fuggvenyjellemzes",
+    "name": "Monotonitás és szélsőérték",
+    "formula": "szigorúan nő $I$-n: $x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$",
+    "inTable": "no",
+    "tip": "A szélsőértéknél add meg a helyét ($x$) és az értékét ($y$) is – a kettő összecserélése gyakori pontvesztés.",
+    "keywords": "monoton növekvő csökkenő szélsőérték minimum maximum zérushely",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-inverz-fuggveny",
+    "subtopic": "e-osszetett-inverz",
+    "name": "Inverz függvény",
+    "formula": "$f^{-1}(f(x)) = x$; a grafikon tükrözése az $y = x$ egyenesre",
+    "where": "csak kölcsönösen egyértelmű $f$-nek van inverze",
+    "inTable": "no",
+    "tip": "Kiszámítás: $y = f(x)$-ből fejezd ki $x$-et, majd cseréld fel a betűket; $D_{f^{-1}} = R_f$.",
+    "keywords": "inverz függvény kölcsönösen egyértelmű tükrözés y=x",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-rekurzio",
+    "subtopic": "e-sorozat-fogalma",
+    "name": "Sorozat megadása rekurzióval",
+    "formula": "pl. $a_1 = 2$, $a_{n+1} = 3a_n - 1$",
+    "inTable": "no",
+    "tip": "Rekurzív megadásnál a tagokat egymás után kell kiszámolni; a kezdőtag nélkül a sorozat nincs megadva.",
+    "keywords": "rekurzió rekurzív sorozat tag képlet",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szamtani-n-edik",
+    "subtopic": "e-szamtani-sorozat",
+    "name": "Számtani sorozat $n$-edik tagja",
+    "formula": "$a_n = a_1 + (n-1)d$",
+    "where": "$d$: differencia",
+    "inTable": "yes",
+    "tip": "Két tagból: $a_n = a_k + (n-k)d$ – így kevesebb az egyenlet.",
+    "keywords": "számtani sorozat n-edik tag differencia",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szamtani-osszeg",
+    "subtopic": "e-szamtani-sorozat",
+    "name": "Számtani sorozat első $n$ tagjának összege",
+    "formula": "$S_n = \\dfrac{a_1 + a_n}{2} \\cdot n = \\dfrac{2a_1 + (n-1)d}{2} \\cdot n$",
+    "inTable": "yes",
+    "tip": "Ha $S_n$-ből kell $n$-et kiszámolni, másodfokú egyenletet kapsz – a negatív és nem egész gyököt el kell vetni.",
+    "keywords": "számtani sorozat összeg összegképlet",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szamtani-tulajdonsag",
+    "subtopic": "e-vegyes-sorozatok",
+    "name": "Számtani sorozat középső tagja",
+    "formula": "$a_n = \\dfrac{a_{n-1} + a_{n+1}}{2}$",
+    "inTable": "partly",
+    "tip": "Három szám akkor és csak akkor alkot számtani sorozatot, ha a középső a másik kettő számtani közepe – vegyes feladatokban ez adja az egyenletet.",
+    "keywords": "számtani közép szomszédos tagok három szám számtani sorozat",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-mertani-n-edik",
+    "subtopic": "e-mertani-sorozat",
+    "name": "Mértani sorozat $n$-edik tagja",
+    "formula": "$a_n = a_1 \\cdot q^{n-1}$",
+    "where": "$q$: hányados (kvóciens)",
+    "inTable": "yes",
+    "tip": "A kitevő $n-1$, nem $n$; negatív $q$-nál a tagok előjele váltakozik.",
+    "keywords": "mértani sorozat n-edik tag hányados kvóciens",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-mertani-osszeg",
+    "subtopic": "e-mertani-sorozat",
+    "name": "Mértani sorozat első $n$ tagjának összege",
+    "formula": "$S_n = a_1 \\cdot \\dfrac{q^n - 1}{q - 1}$ $\\ (q \\ne 1)$; $\\quad q = 1$: $S_n = n \\cdot a_1$",
+    "inTable": "yes",
+    "tip": "A $q = 1$ esetet külön kell kezelni; ismeretlen $n$-et logaritmussal kapsz meg.",
+    "keywords": "mértani sorozat összeg összegképlet",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-mertani-tulajdonsag",
+    "subtopic": "e-vegyes-sorozatok",
+    "name": "Mértani sorozat középső tagja",
+    "formula": "$a_n^2 = a_{n-1} \\cdot a_{n+1}$",
+    "inTable": "partly",
+    "tip": "Pozitív tagoknál a középső tag a szomszédok mértani közepe; vegyes feladatban ez és a számtani feltétel együtt ad egyenletrendszert.",
+    "keywords": "mértani közép szomszédos tagok három szám mértani sorozat",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-vegtelen-mertani-sor",
+    "subtopic": "e-vegtelen-mertani-sor",
+    "name": "Végtelen mértani sor összege",
+    "formula": "$\\sum_{n=1}^{\\infty} a_1 q^{n-1} = \\dfrac{a_1}{1 - q}$",
+    "where": "$|q| < 1$",
+    "inTable": "yes",
+    "tip": "A konvergencia feltételét ($|q| < 1$) mindig ellenőrizd és írd le.",
+    "keywords": "végtelen mértani sor összeg konvergens határérték",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-hatarertek-nevezetes",
+    "subtopic": "e-vegtelen-mertani-sor",
+    "name": "Nevezetes sorozathatárértékek",
+    "formula": "$\\lim\\limits_{n \\to \\infty} q^n = 0\\ (|q| < 1)$, $\\quad \\lim\\limits_{n \\to \\infty} \\dfrac{1}{n} = 0$, $\\quad \\lim\\limits_{n \\to \\infty} \\left(1 + \\dfrac{1}{n}\\right)^n = e$",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban megtalálható; racionális törtnél oszd el a számlálót és a nevezőt $n$ legmagasabb hatványával.",
+    "keywords": "határérték sorozat konvergens divergens e szám",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-nevezetes-hatarertek",
+    "subtopic": "e-hatarertek-folytonossag",
+    "name": "Nevezetes függvényhatárérték",
+    "formula": "$\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x} = 1$",
+    "where": "$x$ radiánban",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban megtalálható; folytonos $f$-nél $\\lim\\limits_{x \\to a} f(x) = f(a)$.",
+    "keywords": "határérték sin x per x folytonosság",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-derivalt-def",
+    "subtopic": "e-derivalas",
+    "name": "A derivált definíciója",
+    "formula": "$f'(x_0) = \\lim\\limits_{h \\to 0} \\dfrac{f(x_0 + h) - f(x_0)}{h}$",
+    "inTable": "yes",
+    "tip": "A differenciahányados a szelő, a határérték az érintő meredeksége.",
+    "keywords": "derivált differenciahányados differenciálhányados határérték meredekség",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-erinto-egyenlete",
+    "subtopic": "e-derivalas",
+    "name": "Az érintő egyenlete",
+    "formula": "$y = f'(x_0)(x - x_0) + f(x_0)$",
+    "inTable": "partly",
+    "tip": "Nem minden kiadásban szerepel ebben az alakban; ez az egyenes pont-meredekség alakja $m = f'(x_0)$-lal.",
+    "keywords": "érintő egyenlete derivált meredekség érintési pont",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-derivalt-alap",
+    "subtopic": "e-derivalas",
+    "name": "Alapfüggvények deriváltjai",
+    "formula": "$(x^n)' = nx^{n-1}$, $\\ (\\sin x)' = \\cos x$, $\\ (\\cos x)' = -\\sin x$, $\\ (e^x)' = e^x$, $\\ (a^x)' = a^x \\ln a$, $\\ (\\ln x)' = \\dfrac{1}{x}$",
+    "inTable": "yes",
+    "tip": "A $(\\cos x)' = -\\sin x$ előjelét gyakran elrontják; $(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$ a hatványszabályból jön.",
+    "keywords": "derivált deriválási szabály hatványfüggvény szinusz exponenciális logaritmus",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-derivalasi-szabalyok",
+    "subtopic": "e-derivalas",
+    "name": "Deriválási szabályok",
+    "formula": "$(fg)' = f'g + fg'$, $\\quad \\left(\\dfrac{f}{g}\\right)' = \\dfrac{f'g - fg'}{g^2}$, $\\quad (f(g(x)))' = f'(g(x)) \\cdot g'(x)$",
+    "inTable": "yes",
+    "tip": "Összetett függvénynél a belső függvény deriváltjával szorozni kell – ezt a leggyakrabban felejtik el.",
+    "keywords": "szorzat hányados összetett függvény láncszabály deriválás",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szelsoertek-derivalt",
+    "subtopic": "e-fuggvenyvizsgalat",
+    "name": "Szélsőérték és monotonitás a deriváltból",
+    "formula": "$f' > 0$: szigorúan nő; $\\ f'(x_0) = 0$ és $f'$ előjelet vált $\\Rightarrow$ helyi szélsőérték",
+    "inTable": "no",
+    "tip": "$f'(x_0) = 0$ önmagában nem elég (pl. $x^3$ a 0-ban); készíts előjeltáblázatot, zárt intervallumon a végpontokat is vizsgáld.",
+    "keywords": "szélsőérték derivált előjel monotonitás függvényvizsgálat",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-integral-alap",
+    "subtopic": "e-integralas",
+    "name": "Alapintegrálok",
+    "formula": "$\\int x^n \\, dx = \\dfrac{x^{n+1}}{n+1} + C\\ (n \\ne -1)$, $\\ \\int \\dfrac{1}{x}\\, dx = \\ln|x| + C$, $\\ \\int \\sin x \\, dx = -\\cos x + C$, $\\ \\int \\cos x \\, dx = \\sin x + C$, $\\ \\int e^x dx = e^x + C$",
+    "inTable": "yes",
+    "tip": "A $+C$ konstans határozatlan integrálnál kötelező; deriválással ellenőrizheted az eredményt.",
+    "keywords": "integrál primitív függvény határozatlan integrál alapintegrál",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-newton-leibniz",
+    "subtopic": "e-integralas",
+    "name": "Newton–Leibniz-tétel",
+    "formula": "$\\int_a^b f(x)\\, dx = F(b) - F(a)$",
+    "where": "$F$ az $f$ egy primitív függvénye",
+    "inTable": "yes",
+    "tip": "A határozott integrál előjeles terület: az $x$ tengely alatti rész negatívan számít, ezért területnél a zérushelyeknél bontsd fel.",
+    "keywords": "határozott integrál Newton-Leibniz primitív függvény terület",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-ket-gorbe-terulet",
+    "subtopic": "e-integralas",
+    "name": "Két görbe közötti terület",
+    "formula": "$T = \\int_a^b \\big(f(x) - g(x)\\big)\\, dx$, $\\quad$ ha $f(x) \\ge g(x)$ az $[a;b]$-n",
+    "inTable": "no",
+    "tip": "A határokat a metszéspontokból ($f(x) = g(x)$) kapod; mindig a felső mínusz alsó függvényt integráld.",
+    "keywords": "két görbe közötti terület határozott integrál metszéspont",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szogpar",
+    "subtopic": "e-geometriai-alapfogalmak",
+    "name": "Szögpárok",
+    "formula": "csúcsszögek és váltószögek egyenlők, egyállású szögek egyenlők, társszögek összege $180^\\circ$",
+    "inTable": "partly",
+    "tip": "A szögfajták ábrái a legtöbb kiadásban megvannak, de párhuzamos egyeneseknél a felismerés a te feladatod.",
+    "keywords": "csúcsszög váltószög egyállású szög társszög mellékszög párhuzamos",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-pitagorasz",
+    "subtopic": "e-haromszogek",
+    "name": "Pitagorasz-tétel",
+    "formula": "$a^2 + b^2 = c^2$",
+    "where": "$a, b$: befogók, $c$: átfogó (derékszögű háromszög)",
+    "inTable": "yes",
+    "tip": "Megfordítása is igaz: ha $a^2 + b^2 = c^2$, a háromszög derékszögű; mindig az átfogó áll egyedül.",
+    "keywords": "Pitagorasz derékszögű háromszög átfogó befogó",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-nevezetes-pontok",
+    "subtopic": "e-haromszogek",
+    "name": "A háromszög nevezetes pontjai",
+    "formula": "súlypont: súlyvonalak $2:1$ arányban osztják; $\\ r = \\dfrac{T}{s}$, $\\ R = \\dfrac{abc}{4T}$",
+    "where": "$s$: félkerület, $r$: beírt, $R$: köré írt kör sugara",
+    "inTable": "partly",
+    "tip": "A sugárképletek a legtöbb kiadásban megtalálhatók; fejben tartsd: beírt kör középpontja a szögfelezők, köré írté az oldalfelező merőlegesek metszéspontja.",
+    "keywords": "súlypont súlyvonal beírt kör köré írt kör magasságpont szögfelező oldalfelező merőleges",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-sokszog-szogosszeg",
+    "subtopic": "e-negyszogek-sokszogek",
+    "name": "Sokszög belső szögeinek összege",
+    "formula": "$(n - 2) \\cdot 180^\\circ$; $\\quad$ szabályos $n$-szög egy szöge: $\\dfrac{(n-2) \\cdot 180^\\circ}{n}$",
+    "inTable": "yes",
+    "tip": "A külső szögek összege mindig $360^\\circ$ – ebből gyorsan kapod a szabályos sokszög külső szögét.",
+    "keywords": "sokszög belső szög szögösszeg szabályos sokszög külső szög",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-atlok-szama",
+    "subtopic": "e-negyszogek-sokszogek",
+    "name": "Sokszög átlóinak száma",
+    "formula": "$\\dfrac{n(n - 3)}{2}$",
+    "inTable": "yes",
+    "tip": "Egy csúcsból $n-3$ átló indul; a 2-vel osztás azért kell, mert minden átlót kétszer számoltunk.",
+    "keywords": "átlók száma sokszög egy csúcsból",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-hurnegyszog",
+    "subtopic": "e-negyszogek-sokszogek",
+    "name": "Húrnégyszög és érintőnégyszög tétele",
+    "formula": "húrnégyszög: $\\alpha + \\gamma = \\beta + \\delta = 180^\\circ$; $\\quad$ érintőnégyszög: $a + c = b + d$",
+    "inTable": "yes",
+    "tip": "Mindkét tétel megfordítása is igaz, ezzel lehet eldönteni, hogy egy négyszög húr- vagy érintőnégyszög.",
+    "keywords": "húrnégyszög érintőnégyszög szemközti szögek oldalak összege",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-thalesz",
+    "subtopic": "e-kor",
+    "name": "Thalész-tétel",
+    "formula": "ha $C$ az $AB$ átmérőjű körön van ($C \\ne A, B$) $\\Rightarrow$ $ACB\\angle = 90^\\circ$",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban a tételek között szerepel; a megfordítást (derékszögű háromszög köré írt körének középpontja az átfogó felezőpontja) is tudnod kell.",
+    "keywords": "Thalész derékszög átmérő kör köré írt kör",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-keruleti-szog",
+    "subtopic": "e-kor",
+    "name": "Kerületi és középponti szögek tétele",
+    "formula": "középponti szög $= 2 \\cdot$ ugyanazon ívhez tartozó kerületi szög",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban megtalálható; az azonos ívhez tartozó kerületi szögek egyenlők – ezt látószögköríves feladatokban használod.",
+    "keywords": "kerületi szög középponti szög ív látószög",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kor-terulet",
+    "subtopic": "e-kor",
+    "name": "Kör kerülete és területe",
+    "formula": "$K = 2r\\pi$, $\\quad T = r^2 \\pi$",
+    "inTable": "yes",
+    "tip": "Az átmérő és a sugár összekeverése a tipikus hiba; pontos értéknél hagyd a $\\pi$-t a végeredményben, ha a feladat azt kéri.",
+    "keywords": "kör kerület terület sugár pí",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-korcikk",
+    "subtopic": "e-kor",
+    "name": "Körív hossza és körcikk területe",
+    "formula": "$i = 2r\\pi \\cdot \\dfrac{\\alpha}{360^\\circ} = r\\varphi$, $\\quad T_{\\text{cikk}} = r^2 \\pi \\cdot \\dfrac{\\alpha}{360^\\circ} = \\dfrac{i \\cdot r}{2}$",
+    "where": "$\\alpha$ fokban, $\\varphi$ radiánban",
+    "inTable": "yes",
+    "tip": "A középponti szög arányában kell a teljes kör adataival számolni; körszelet = körcikk − háromszög.",
+    "keywords": "körív ívhossz körcikk körszelet terület középponti szög",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-korgyuru",
+    "subtopic": "e-kerulet-terulet",
+    "name": "Körgyűrű területe",
+    "formula": "$T = (R^2 - r^2)\\pi$",
+    "inTable": "yes",
+    "tip": "Nem $(R - r)^2 \\pi$! Két kör területének különbsége.",
+    "keywords": "körgyűrű terület két kör",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-egybevagosag-alapesetek",
+    "subtopic": "e-egybevagosag",
+    "name": "Háromszögek egybevágóságának alapesetei",
+    "formula": "megegyezik: 3 oldal; 2 oldal és a közbezárt szög; 1 oldal és a rajta fekvő 2 szög; 2 oldal és a nagyobbikkal szemközti szög",
+    "inTable": "partly",
+    "tip": "Nem minden kiadásban szerepel; bizonyításban pontosan meg kell nevezni, melyik alapesetet használod.",
+    "keywords": "egybevágóság alapesetek háromszög egybevágó",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-hasonlo-terulet",
+    "subtopic": "e-hasonlosag",
+    "name": "Hasonló alakzatok kerülete, területe, térfogata",
+    "formula": "$\\dfrac{K'}{K} = \\lambda$, $\\quad \\dfrac{T'}{T} = \\lambda^2$, $\\quad \\dfrac{V'}{V} = \\lambda^3$",
+    "where": "$\\lambda$: a hasonlóság aránya",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban megtalálható; a tipikus hiba, hogy területnél is $\\lambda$-val szoroznak $\\lambda^2$ helyett.",
+    "keywords": "hasonlóság arány terület térfogat kerület",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-magassagtetel",
+    "subtopic": "e-hasonlosag",
+    "name": "Magasságtétel és befogótétel",
+    "formula": "$m^2 = p \\cdot q$, $\\quad a^2 = c \\cdot p$, $\\quad b^2 = c \\cdot q$",
+    "where": "$m$: az átfogóhoz tartozó magasság, $p, q$: az átfogó szeletei ($p$ az $a$ befogó vetülete)",
+    "inTable": "yes",
+    "tip": "A befogó négyzete az átfogónak és a befogó saját vetületének szorzata – ne a másik szelettel szorozd.",
+    "keywords": "magasságtétel befogótétel derékszögű háromszög átfogó vetület",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-haromszog-terulet",
+    "subtopic": "e-kerulet-terulet",
+    "name": "A háromszög területe",
+    "formula": "$T = \\dfrac{a \\cdot m_a}{2} = \\dfrac{ab \\sin\\gamma}{2} = \\sqrt{s(s-a)(s-b)(s-c)} = r \\cdot s$",
+    "where": "$s = \\dfrac{a+b+c}{2}$ (Hérón-képlet)",
+    "inTable": "yes",
+    "tip": "A magasság mindig az adott oldalhoz tartozó; tompaszögű háromszögnél a magasság a háromszögön kívül eshet.",
+    "keywords": "háromszög terület Hérón magasság szinusz félkerület",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-negyszog-terulet",
+    "subtopic": "e-kerulet-terulet",
+    "name": "Négyszögek területe",
+    "formula": "trapéz: $T = \\dfrac{(a + c) \\cdot m}{2}$; $\\ $ paralelogramma: $T = a \\cdot m_a$; $\\ $ rombusz, deltoid: $T = \\dfrac{e \\cdot f}{2}$",
+    "where": "$e, f$: az átlók",
+    "inTable": "yes",
+    "tip": "Az átlós képlet csak merőleges átlójú négyszögre (rombusz, deltoid, négyzet) igaz.",
+    "keywords": "trapéz paralelogramma rombusz deltoid terület átló",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szabalyos-haromszog",
+    "subtopic": "e-kerulet-terulet",
+    "name": "Szabályos háromszög magassága és területe",
+    "formula": "$m = \\dfrac{\\sqrt{3}}{2}a$, $\\quad T = \\dfrac{\\sqrt{3}}{4}a^2$",
+    "inTable": "yes",
+    "tip": "A súlypont a magasság $\\tfrac23$-ánál van: $R = \\tfrac23 m$, $r = \\tfrac13 m$.",
+    "keywords": "szabályos háromszög egyenlő oldalú magasság terület gyök 3",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szogfv-derekszog",
+    "subtopic": "e-derekszogu-haromszog",
+    "name": "Hegyesszögek szögfüggvényei",
+    "formula": "$\\sin\\alpha = \\dfrac{a}{c}$, $\\ \\cos\\alpha = \\dfrac{b}{c}$, $\\ \\operatorname{tg}\\alpha = \\dfrac{a}{b}$, $\\ \\operatorname{ctg}\\alpha = \\dfrac{b}{a}$",
+    "where": "$a$: az $\\alpha$-val szemközti, $b$: a mellette fekvő befogó, $c$: átfogó",
+    "inTable": "yes",
+    "tip": "Számológépen állítsd be a fok (DEG) módot; a szög kiszámításához az inverz függvény ($\\sin^{-1}$) kell.",
+    "keywords": "szinusz koszinusz tangens derékszögű háromszög szemközti befogó szomszédos",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-nevezetes-szogek",
+    "subtopic": "e-derekszogu-haromszog",
+    "name": "Nevezetes szögek szögfüggvényei",
+    "formula": "$\\sin 30^\\circ = \\tfrac12$, $\\ \\sin 45^\\circ = \\tfrac{\\sqrt2}{2}$, $\\ \\sin 60^\\circ = \\tfrac{\\sqrt3}{2}$, $\\ \\operatorname{tg} 30^\\circ = \\tfrac{\\sqrt3}{3}$, $\\ \\operatorname{tg} 45^\\circ = 1$, $\\ \\operatorname{tg} 60^\\circ = \\sqrt3$",
+    "where": "$\\cos\\alpha = \\sin(90^\\circ - \\alpha)$",
+    "inTable": "yes",
+    "tip": "Pontos értéket kérő feladatban ne kerekített számológépes értéket írj.",
+    "keywords": "nevezetes szögek pontos érték 30 45 60 fok",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-pitagoraszi-azonossag",
+    "subtopic": "e-egysegkor",
+    "name": "Trigonometrikus Pitagorasz-tétel",
+    "formula": "$\\sin^2\\alpha + \\cos^2\\alpha = 1$, $\\quad \\operatorname{tg}\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha}$",
+    "inTable": "yes",
+    "tip": "Ha $\\sin\\alpha$-ból számolod $\\cos\\alpha$-t, az előjelet a szög negyede dönti el.",
+    "keywords": "sin négyzet cos négyzet azonosság egységkör",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-ivmertek",
+    "subtopic": "e-egysegkor",
+    "name": "Fok és radián átváltása",
+    "formula": "$\\pi\\ \\text{rad} = 180^\\circ$, $\\quad \\varphi = \\dfrac{\\alpha \\cdot \\pi}{180^\\circ}$",
+    "inTable": "yes",
+    "tip": "Ívmértékben a számológépet RAD módba kell állítani – a módhiba a leggyakoribb számolási hiba.",
+    "keywords": "ívmérték radián fok átváltás",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szogfv-osszefuggesek",
+    "subtopic": "e-egysegkor",
+    "name": "Összefüggések a szögfüggvények között",
+    "formula": "$\\sin(180^\\circ - \\alpha) = \\sin\\alpha$, $\\ \\cos(-\\alpha) = \\cos\\alpha$, $\\ \\sin(-\\alpha) = -\\sin\\alpha$, $\\ \\cos(90^\\circ - \\alpha) = \\sin\\alpha$",
+    "inTable": "yes",
+    "tip": "Az egységkörön a pont koordinátái $(\\cos\\alpha; \\sin\\alpha)$ – ebből bármelyik összefüggés gyorsan visszanyerhető.",
+    "keywords": "egységkör pótszög kiegészítő szög előjel negyed",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szinusztetel",
+    "subtopic": "e-szinusz-koszinusztetel",
+    "name": "Szinusztétel",
+    "formula": "$\\dfrac{a}{\\sin\\alpha} = \\dfrac{b}{\\sin\\beta} = \\dfrac{c}{\\sin\\gamma} = 2R$",
+    "inTable": "yes",
+    "tip": "Szög keresésekor $\\sin\\beta = k$-nak két megoldása lehet ($\\beta$ és $180^\\circ - \\beta$): nagyobb oldallal szemben nagyobb szög van.",
+    "keywords": "szinusztétel háromszög oldal szög köré írt kör",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-koszinusztetel",
+    "subtopic": "e-szinusz-koszinusztetel",
+    "name": "Koszinusztétel",
+    "formula": "$c^2 = a^2 + b^2 - 2ab\\cos\\gamma$",
+    "inTable": "yes",
+    "tip": "Három oldalból a szöget is ezzel számold (egyértelmű); tompaszögnél $\\cos\\gamma < 0$, így a tag pozitív lesz.",
+    "keywords": "koszinusztétel háromszög oldal szög három oldal",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-trig-terulet",
+    "subtopic": "e-szinusz-koszinusztetel",
+    "name": "Háromszög területe szinusszal",
+    "formula": "$T = \\dfrac{ab\\sin\\gamma}{2}$",
+    "inTable": "yes",
+    "tip": "A szögnek a két oldal által közbezártnak kell lennie.",
+    "keywords": "háromszög terület két oldal közbezárt szög szinusz",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-sin-cos-egyenlet",
+    "subtopic": "e-trig-fuggvenyek-egyenletek",
+    "name": "$\\sin x = a$ és $\\cos x = a$ megoldása",
+    "formula": "$\\sin x = a$: $x = x_0 + k \\cdot 360^\\circ$ vagy $x = 180^\\circ - x_0 + k \\cdot 360^\\circ$; $\\quad \\cos x = a$: $x = \\pm x_0 + k \\cdot 360^\\circ$",
+    "where": "$|a| \\le 1$, $k \\in \\mathbb{Z}$",
+    "inTable": "no",
+    "tip": "A második megoldáscsalád kihagyása a leggyakoribb hiba; ha intervallum adott, csak az abba eső gyököket add meg.",
+    "keywords": "trigonometrikus egyenlet szinusz koszinusz periódus megoldás",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-addicios",
+    "subtopic": "e-addicios-tetelek",
+    "name": "Addíciós tételek",
+    "formula": "$\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$, $\\quad \\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$",
+    "inTable": "yes",
+    "tip": "A koszinusznál az előjel megfordul ($\\mp$).",
+    "keywords": "addíciós tétel összeg különbség szinusz koszinusz",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-ketszeres-szog",
+    "subtopic": "e-addicios-tetelek",
+    "name": "Kétszeres szög szögfüggvényei",
+    "formula": "$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$, $\\quad \\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha = 1 - 2\\sin^2\\alpha$, $\\quad \\operatorname{tg} 2\\alpha = \\dfrac{2\\operatorname{tg}\\alpha}{1 - \\operatorname{tg}^2\\alpha}$",
+    "inTable": "yes",
+    "tip": "Egyenletben válaszd a $\\cos 2\\alpha$ azon alakját, amellyel egyféle szögfüggvény marad.",
+    "keywords": "kétszeres szög sin 2x cos 2x félszög",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-vektor-hossz",
+    "subtopic": "e-vektorok",
+    "name": "Vektor koordinátái és hossza",
+    "formula": "$\\overrightarrow{AB} = (b_1 - a_1;\\ b_2 - a_2)$, $\\quad |\\mathbf{v}| = \\sqrt{v_1^2 + v_2^2}$",
+    "inTable": "yes",
+    "tip": "A vektor koordinátája „végpont mínusz kezdőpont”.",
+    "keywords": "vektor koordináta hossz abszolútérték két pont",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-skalaris-szorzat",
+    "subtopic": "e-vektorok",
+    "name": "Skaláris szorzat",
+    "formula": "$\\mathbf{a} \\cdot \\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\cos\\varphi = a_1 b_1 + a_2 b_2$",
+    "inTable": "yes",
+    "tip": "Két nem nullvektor pontosan akkor merőleges, ha skaláris szorzatuk 0; a szög $\\cos\\varphi = \\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}||\\mathbf{b}|}$.",
+    "keywords": "skaláris szorzat merőleges vektorok szöge",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-ket-pont-tavolsaga",
+    "subtopic": "e-pontok-tavolsag",
+    "name": "Két pont távolsága",
+    "formula": "$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$",
+    "inTable": "yes",
+    "tip": "Ez a Pitagorasz-tétel a koordináta-különbségekre; negatív koordinátáknál figyelj az előjelre.",
+    "keywords": "két pont távolsága szakasz hossza koordináta",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-felezopont",
+    "subtopic": "e-pontok-tavolsag",
+    "name": "Felezőpont és súlypont",
+    "formula": "$F\\left(\\dfrac{x_1 + x_2}{2}; \\dfrac{y_1 + y_2}{2}\\right)$, $\\quad S\\left(\\dfrac{x_1 + x_2 + x_3}{3}; \\dfrac{y_1 + y_2 + y_3}{3}\\right)$",
+    "inTable": "yes",
+    "tip": "Ha a felezőpont és az egyik végpont ismert, a másik végpont: $B = 2F - A$ koordinátánként.",
+    "keywords": "felezőpont súlypont koordináták háromszög",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-osztopont",
+    "subtopic": "e-pontok-tavolsag",
+    "name": "Osztópont",
+    "formula": "$P = \\dfrac{n \\cdot A + m \\cdot B}{m + n}$",
+    "where": "$P$ az $AB$ szakaszt $AP : PB = m : n$ arányban osztja",
+    "inTable": "yes",
+    "tip": "A közelebbi végpont kap nagyobb súlyt; harmadolópont az $A$-hoz közelebb: $\\dfrac{2A + B}{3}$.",
+    "keywords": "osztópont harmadolópont arány szakasz",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-pont-egyenes-tavolsag",
+    "subtopic": "e-pontok-tavolsag",
+    "name": "Pont és egyenes távolsága",
+    "formula": "$d = \\dfrac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$",
+    "where": "egyenes: $Ax + By + C = 0$, pont: $P(x_0; y_0)$",
+    "inTable": "yes",
+    "tip": "Az egyenest előbb rendezd nullára; alternatíva: merőleges egyenes + metszéspont + két pont távolsága.",
+    "keywords": "pont egyenes távolsága normálvektor",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-egyenes-normalvektor",
+    "subtopic": "e-egyenes-egyenlete",
+    "name": "Az egyenes normálvektoros egyenlete",
+    "formula": "$A(x - x_0) + B(y - y_0) = 0$",
+    "where": "$\\mathbf{n}(A; B)$: normálvektor, $P_0(x_0; y_0)$: az egyenes egy pontja",
+    "inTable": "yes",
+    "tip": "Irányvektorból $\\mathbf{v}(v_1; v_2)$: $\\mathbf{n}(v_2; -v_1)$ – vagy $v_2 x - v_1 y = v_2 x_0 - v_1 y_0$.",
+    "keywords": "egyenes egyenlete normálvektor irányvektor",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-egyenes-meredekseg",
+    "subtopic": "e-egyenes-egyenlete",
+    "name": "Az egyenes iránytényezős egyenlete",
+    "formula": "$y - y_0 = m(x - x_0)$, $\\quad m = \\operatorname{tg}\\alpha = \\dfrac{v_2}{v_1}$",
+    "where": "$\\alpha$: az irányszög",
+    "inTable": "yes",
+    "tip": "Függőleges egyenesnek nincs meredeksége ($x = c$ alakú).",
+    "keywords": "meredekség iránytényező irányszög egyenes egyenlete",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-parhuzamos-meroleges",
+    "subtopic": "e-egyenes-egyenlete",
+    "name": "Párhuzamos és merőleges egyenesek",
+    "formula": "párhuzamos: $m_1 = m_2$; $\\quad$ merőleges: $m_1 \\cdot m_2 = -1$",
+    "inTable": "yes",
+    "tip": "Merőleges egyenesnél a normálvektor és az irányvektor szerepet cserél.",
+    "keywords": "párhuzamos merőleges egyenesek meredekség",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kor-egyenlete",
+    "subtopic": "e-kor-egyenlete",
+    "name": "A kör egyenlete",
+    "formula": "$(x - u)^2 + (y - v)^2 = r^2$",
+    "where": "$K(u; v)$: középpont, $r$: sugár",
+    "inTable": "yes",
+    "tip": "$x^2 + y^2 + ax + by + c = 0$ alakból teljes négyzetté alakítással olvasd le a középpontot; ha a jobb oldal $\\le 0$, nem kör.",
+    "keywords": "kör egyenlete középpont sugár teljes négyzet",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kor-erinto",
+    "subtopic": "e-kor-egyenlete",
+    "name": "A kör érintője adott pontban",
+    "formula": "$(x_0 - u)(x - u) + (y_0 - v)(y - v) = r^2$",
+    "where": "$E(x_0; y_0)$ a körön van",
+    "inTable": "partly",
+    "tip": "Nem minden kiadásban szerepel; módszerrel: az érintő normálvektora a $\\overrightarrow{KE}$ sugárvektor.",
+    "keywords": "kör érintő érintési pont sugár merőleges",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-parabola-egyenlete",
+    "subtopic": "e-parabola",
+    "name": "Az $y$ tengellyel párhuzamos tengelyű parabola",
+    "formula": "$y - v = \\dfrac{1}{2p}(x - u)^2$",
+    "where": "$T(u; v)$: tengelypont, $p$: paraméter (fókusz–vezéregyenes távolság); fókusz: $F\\left(u; v + \\tfrac{p}{2}\\right)$",
+    "inTable": "yes",
+    "tip": "A parabola pontjai egyenlő távolságra vannak a fókusztól és a vezéregyenestől – ebből bármikor felírható az egyenlet.",
+    "keywords": "parabola fókusz vezéregyenes paraméter tengelypont",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-testatlo",
+    "subtopic": "e-terelemek",
+    "name": "Téglatest testátlója",
+    "formula": "$d = \\sqrt{a^2 + b^2 + c^2}$; $\\quad$ kocka: $d = a\\sqrt3$, lapátló: $a\\sqrt2$",
+    "inTable": "yes",
+    "tip": "Kétszeri Pitagorasz-tétel: előbb a lapátló, majd vele és a harmadik éllel a testátló.",
+    "keywords": "testátló lapátló téglatest kocka",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-hasab",
+    "subtopic": "e-hasab-henger",
+    "name": "Hasáb felszíne és térfogata",
+    "formula": "$V = T_{\\text{alap}} \\cdot m$, $\\quad A = 2T_{\\text{alap}} + P$",
+    "where": "$P$: a palást (oldallapok) területe",
+    "inTable": "yes",
+    "tip": "1 dm³ = 1 liter; tömeghez a sűrűséggel szorozz.",
+    "keywords": "hasáb térfogat felszín téglatest kocka alaplap palást",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-henger",
+    "subtopic": "e-hasab-henger",
+    "name": "Henger felszíne és térfogata",
+    "formula": "$V = r^2\\pi m$, $\\quad A = 2r^2\\pi + 2r\\pi m$",
+    "inTable": "yes",
+    "tip": "Nyitott edénynél csak egy alaplap kell; a palást kiterítve $2r\\pi \\times m$ méretű téglalap.",
+    "keywords": "henger térfogat felszín palást",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-gula",
+    "subtopic": "e-gula-kup",
+    "name": "Gúla felszíne és térfogata",
+    "formula": "$V = \\dfrac{T_{\\text{alap}} \\cdot m}{3}$, $\\quad A = T_{\\text{alap}} + P$",
+    "inTable": "yes",
+    "tip": "A testmagasság ($m$) és az oldallap magassága különbözik – Pitagorasszal válts közöttük.",
+    "keywords": "gúla térfogat felszín testmagasság oldallap",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kup",
+    "subtopic": "e-gula-kup",
+    "name": "Kúp felszíne és térfogata",
+    "formula": "$V = \\dfrac{r^2\\pi m}{3}$, $\\quad A = r^2\\pi + r\\pi a$",
+    "where": "$a$: alkotó, $a^2 = r^2 + m^2$",
+    "inTable": "yes",
+    "tip": "A kiterített palást $a$ sugarú körcikk, ívhossza $2r\\pi$; a középponti szög $\\dfrac{r}{a} \\cdot 360^\\circ$.",
+    "keywords": "kúp térfogat felszín alkotó palást kiterítés körcikk",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-csonka-kup",
+    "subtopic": "e-gula-kup",
+    "name": "Csonka kúp és csonka gúla",
+    "formula": "csonka kúp: $V = \\dfrac{\\pi m}{3}(R^2 + Rr + r^2)$, $\\ A = R^2\\pi + r^2\\pi + (R + r)\\pi a$; $\\quad$ csonka gúla: $V = \\dfrac{m}{3}\\left(T + \\sqrt{Tt} + t\\right)$",
+    "inTable": "yes",
+    "tip": "Alternatíva: a nagy kúpból vond ki a levágott kis kúpot (hasonlóság).",
+    "keywords": "csonka kúp csonka gúla térfogat felszín",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-gomb",
+    "subtopic": "e-gomb-osszetett-testek",
+    "name": "Gömb felszíne és térfogata",
+    "formula": "$V = \\dfrac{4r^3\\pi}{3}$, $\\quad A = 4r^2\\pi$",
+    "inTable": "yes",
+    "tip": "Félgömbnél a felszínhez a körlap ($r^2\\pi$) is hozzátartozik, ha zárt testről van szó.",
+    "keywords": "gömb térfogat felszín félgömb",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-hasonlo-testek",
+    "subtopic": "e-gomb-osszetett-testek",
+    "name": "Hasonló testek felszínének és térfogatának aránya",
+    "formula": "$\\dfrac{A'}{A} = \\lambda^2$, $\\quad \\dfrac{V'}{V} = \\lambda^3$",
+    "inTable": "partly",
+    "tip": "A legtöbb kiadásban a hasonlóságnál szerepel; vízszintes síkkal levágott kúp/gúla csúcsi része hasonló az egészhez.",
+    "keywords": "hasonló testek arány felszín térfogat",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-relativ-gyakorisag",
+    "subtopic": "e-adatok-diagramok",
+    "name": "Relatív gyakoriság, kördiagram",
+    "formula": "relatív gyakoriság $= \\dfrac{k}{n}$; $\\quad$ kördiagram középponti szöge $= \\dfrac{k}{n} \\cdot 360^\\circ$",
+    "inTable": "no",
+    "tip": "A relatív gyakoriságok összege 1 (100%); a kördiagram szögei összesen $360^\\circ$.",
+    "keywords": "gyakoriság relatív gyakoriság kördiagram középponti szög",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-atlag",
+    "subtopic": "e-kozepertekek-szoras",
+    "name": "Átlag és súlyozott átlag",
+    "formula": "$\\bar{x} = \\dfrac{x_1 + \\dots + x_n}{n}$, $\\quad \\bar{x} = \\dfrac{k_1 x_1 + \\dots + k_r x_r}{k_1 + \\dots + k_r}$",
+    "inTable": "yes",
+    "tip": "Hiányzó adathoz: összeg = átlag · darabszám.",
+    "keywords": "átlag számtani közép súlyozott átlag hiányzó adat",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-median-modusz",
+    "subtopic": "e-kozepertekek-szoras",
+    "name": "Medián és módusz",
+    "formula": "rendezett adatsorban: páratlan $n$-nél a $\\tfrac{n+1}{2}$-edik, páros $n$-nél a két középső átlaga",
+    "inTable": "partly",
+    "tip": "A definíciók a legtöbb kiadásban megvannak, de az adatsort előbb nagyság szerint rendezni kell; módusz a leggyakoribb érték (több is lehet).",
+    "keywords": "medián módusz középső érték leggyakoribb rendezés",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-szoras",
+    "subtopic": "e-kozepertekek-szoras",
+    "name": "Szórás",
+    "formula": "$\\sigma = \\sqrt{\\dfrac{(x_1 - \\bar{x})^2 + \\dots + (x_n - \\bar{x})^2}{n}}$",
+    "inTable": "yes",
+    "tip": "A számológép statisztikai módja segít; figyelj, hogy a $\\sigma_n$ (nem az $s_{n-1}$) értéket használd.",
+    "keywords": "szórás szóródás átlagtól való eltérés terjedelem",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kvartilis",
+    "subtopic": "e-kozepertekek-szoras",
+    "name": "Kvartilisek, dobozdiagram",
+    "formula": "$Q_1$: az alsó fél mediánja, $Q_2$: medián, $Q_3$: a felső fél mediánja; terjedelem $= \\max - \\min$",
+    "inTable": "partly",
+    "tip": "A kvartilisek számítási konvenciója kiadásonként eltérhet; dobozdiagramhoz a min, $Q_1$, medián, $Q_3$, max öt adat kell.",
+    "keywords": "kvartilis dobozdiagram sodrófa-diagram terjedelem medián",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-manipulacio",
+    "subtopic": "e-statisztikai-elemzes",
+    "name": "Félrevezető ábrázolás felismerése",
+    "inTable": "no",
+    "tip": "Nézd meg a tengely kezdőpontját (csonkított tengely), a skálát, a 3D-hatást és hogy terület vagy magasság arányos-e az adattal.",
+    "keywords": "manipuláció félrevezető diagram csonkított tengely skála",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-klasszikus-modell",
+    "subtopic": "e-klasszikus-valoszinuseg",
+    "name": "Klasszikus valószínűségi modell",
+    "formula": "$P(A) = \\dfrac{k}{n} = \\dfrac{\\text{kedvező esetek száma}}{\\text{összes eset száma}}$",
+    "inTable": "partly",
+    "tip": "Csak egyenlő valószínűségű elemi eseményeknél használható (két kocka összege nem ilyen, de a dobott számpárok igen); a képlet a legtöbb kiadásban megtalálható.",
+    "keywords": "klasszikus valószínűség kedvező összes eset",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-komplementer-esemeny",
+    "subtopic": "e-esemenyek",
+    "name": "Komplementer esemény",
+    "formula": "$P(\\overline{A}) = 1 - P(A)$",
+    "inTable": "partly",
+    "tip": "„Legalább egy” típusú kérdésnél szinte mindig ez a gyorsabb út: $1 - P(\\text{egy sem})$.",
+    "keywords": "komplementer ellentett esemény legalább egy",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-osszeg-valoszinuseg",
+    "subtopic": "e-esemenyek",
+    "name": "Események összegének valószínűsége",
+    "formula": "$P(A + B) = P(A) + P(B) - P(A \\cdot B)$; $\\ $ kizáró eseményeknél $P(A + B) = P(A) + P(B)$",
+    "inTable": "yes",
+    "tip": "Egymást kizáró és független események nem ugyanazok – kizáró eseményeknél $P(AB) = 0$.",
+    "keywords": "események összege kizáró események vagy valószínűség",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-fuggetlen",
+    "subtopic": "e-esemenyek",
+    "name": "Független események",
+    "formula": "$P(A \\cdot B) = P(A) \\cdot P(B)$",
+    "inTable": "yes",
+    "tip": "Csak független eseményekre igaz (pl. ismételt kockadobás, visszatevéses húzás).",
+    "keywords": "független események szorzat egyszerre valószínűség",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-felteteles",
+    "subtopic": "e-esemenyek",
+    "name": "Feltételes valószínűség",
+    "formula": "$P(A \\mid B) = \\dfrac{P(A \\cdot B)}{P(B)}$, $\\quad P(B) > 0$",
+    "inTable": "yes",
+    "tip": "„Feltéve, hogy $B$ bekövetkezett” – a $B$ lesz az új „összes eset”.",
+    "keywords": "feltételes valószínűség feltéve hogy",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-binomialis",
+    "subtopic": "e-binomialis-eloszlas",
+    "name": "Binomiális eloszlás (visszatevéses mintavétel)",
+    "formula": "$P(\\xi = k) = \\binom{n}{k} p^k (1 - p)^{n-k}$",
+    "where": "$n$ független kísérlet, $p$: egy kísérletben a siker valószínűsége",
+    "inTable": "yes",
+    "tip": "A $\\binom{n}{k}$ tényező azt számolja, melyik $k$ kísérlet a sikeres – gyakran kimarad.",
+    "keywords": "binomiális eloszlás visszatevéses mintavétel Bernoulli",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-hipergeometrikus",
+    "subtopic": "e-binomialis-eloszlas",
+    "name": "Hipergeometrikus eloszlás (visszatevés nélküli mintavétel)",
+    "formula": "$P(\\xi = k) = \\dfrac{\\binom{M}{k}\\binom{N - M}{n - k}}{\\binom{N}{n}}$",
+    "where": "$N$ elemből $M$ „jó”, $n$ elemet húzunk visszatevés nélkül",
+    "inTable": "yes",
+    "tip": "Ellenőrizd, hogy a felső számok összege $N$, az alsóké $n$.",
+    "keywords": "hipergeometrikus visszatevés nélküli mintavétel húzás selejt",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-varhato-ertek",
+    "subtopic": "e-varhato-ertek-geometriai",
+    "name": "Várható érték",
+    "formula": "$E(\\xi) = x_1 p_1 + x_2 p_2 + \\dots + x_n p_n$; $\\quad$ binomiálisnál $E(\\xi) = np$",
+    "inTable": "yes",
+    "tip": "Játéknál a nyereményből vond le a tétet; „megéri-e” kérdésnél a várható nyereség előjele dönt.",
+    "keywords": "várható érték valószínűségi változó eloszlás nyeremény",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-geometriai-valoszinuseg",
+    "subtopic": "e-varhato-ertek-geometriai",
+    "name": "Geometriai valószínűség",
+    "formula": "$P(A) = \\dfrac{\\text{a kedvező tartomány mértéke}}{\\text{a teljes tartomány mértéke}}$",
+    "where": "mérték: hossz, terület vagy térfogat",
+    "inTable": "no",
+    "tip": "Rajzold le a kedvező tartományt (pl. két véletlen szám esetén négyzetben), és területarányt számolj.",
+    "keywords": "geometriai valószínűség területarány hosszarány",
+    "levels": [
+      "emelt"
+    ]
+  },
+  {
+    "id": "f-kepletatrendezes",
+    "subtopic": "e-betukifejezesek",
+    "name": "Képlet átrendezése adott változóra",
+    "formula": "pl. $V = \\dfrac{r^2 \\pi m}{3} \\ \\Rightarrow\\ m = \\dfrac{3V}{r^2 \\pi}$, $\\ r = \\sqrt{\\dfrac{3V}{\\pi m}}$",
+    "inTable": "no",
+    "tip": "A változóra ható műveleteket fordított sorrendben „bontsd le” mindkét oldalon ugyanazzal a lépéssel; gyökvonásnál geometriai mennyiségnek csak a pozitív gyök felel meg.",
+    "keywords": "képlet átrendezése kifejezés változó egyenlet fizikai képlet",
+    "levels": [
+      "kozep",
+      "emelt"
+    ]
+  }
+]

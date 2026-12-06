@@ -14,6 +14,7 @@ import { QuickTest } from './quick/QuickTest';
 import { GradErrorLog } from './errorLog/GradErrorLog';
 import { useErrorLogSync } from './errorLog/errorLog';
 import { GradFixIt } from './fixit/GradFixIt';
+import { ProofPuzzlePage } from './oral/ProofPuzzle';
 
 interface GraduationPrepProps {
   onBack: () => void;
@@ -464,12 +465,13 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
             <GradExamArchive key={level} level={level} />
           </div>
         )}
-        {view === 'tools' && <GraduationTools level={level} />}
+        {view === 'tools' && <GraduationTools level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'map' && <GradTaskMap key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'quick' && <QuickTest key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'errors' && <GradErrorLog key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'fixit' && <GradFixIt key={`${level}-${fixitSubtopic}`} level={level} initialSubtopic={fixitSubtopic} onOpenSubtopic={openSubtopic} />}
-        {(view === 'mock' || view === 'oral') && <SectionComingSoon {...SECTION_INFO[view]} />}
+        {view === 'oral' && <ProofPuzzlePage onOpenSubtopic={openSubtopic} />}
+        {view === 'mock' && <SectionComingSoon {...SECTION_INFO[view]} />}
       </main>
     </div>
   );

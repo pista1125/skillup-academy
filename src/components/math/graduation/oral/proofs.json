@@ -1,0 +1,609 @@
+[
+ {
+  "id": "pr-gyok2-irracionalis",
+  "subtopic": "e-valos-szamok",
+  "title": "A $\\sqrt{2}$ irracionális",
+  "statement": "A $\\sqrt{2}$ nem írható fel két egész szám hányadosaként, vagyis irracionális szám.",
+  "method": "Indirekt",
+  "steps": [
+   "Tegyük fel indirekt módon, hogy $\\sqrt{2}$ racionális, azaz $\\sqrt{2} = \\frac{p}{q}$, ahol $p$ és $q$ pozitív egészek, és a tört tovább nem egyszerűsíthető (relatív prímek).",
+   "Négyzetre emelve és $q^2$-tel szorozva: $2q^2 = p^2$.",
+   "Így $p^2$ páros, ezért $p$ is páros (páratlan szám négyzete páratlan), vagyis $p = 2k$ valamely pozitív egész $k$-ra.",
+   "Ezt visszahelyettesítve $2q^2 = 4k^2$, azaz $q^2 = 2k^2$, tehát $q^2$ páros, így $q$ is páros.",
+   "Ekkor $p$ és $q$ is osztható $2$-vel, ami ellentmond annak, hogy a $\\frac{p}{q}$ tört nem egyszerűsíthető.",
+   "Tehát a feltevésünk hamis: $\\sqrt{2}$ irracionális."
+  ],
+  "decoys": [
+   "Mivel $\\sqrt{2} \\approx 1{,}414\\ldots$ végtelen tizedes tört, ezért nem lehet racionális.",
+   "A $p^2 = 2q^2$ egyenlőségből következik, hogy $p = 2q$."
+  ],
+  "note": "Tipikus kérdés: miért kell kikötni, hogy a tört nem egyszerűsíthető? Ugyanígy bizonyítható, hogy $\\sqrt{3}$ vagy bármely nem négyzetszám pozitív egész négyzetgyöke irracionális."
+ },
+ {
+  "id": "pr-vegtelen-prim",
+  "subtopic": "e-oszthatosag",
+  "title": "Végtelen sok prímszám van",
+  "statement": "A prímszámok száma végtelen, vagyis nincs legnagyobb prímszám.",
+  "method": "Indirekt (Eukleidész)",
+  "steps": [
+   "Tegyük fel indirekt módon, hogy csak véges sok prímszám van, és ezek: $p_1, p_2, \\dots, p_n$.",
+   "Képezzük az $N = p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_n + 1$ számot; ez $1$-nél nagyobb egész szám.",
+   "Minden $1$-nél nagyobb egésznek van prímosztója, így $N$-nek is van egy $q$ prímosztója; mivel csak a felsorolt prímek léteznek, $q$ valamelyik $p_i$.",
+   "Ekkor $q$ osztja a $p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_n$ szorzatot és $N$-et is, ezért osztja a különbségüket, az $1$-et is.",
+   "Ez ellentmondás, mert prímszám nem osztója az $1$-nek.",
+   "Tehát a feltevésünk hamis: végtelen sok prímszám van."
+  ],
+  "decoys": [
+   "Az $N = p_1 \\cdot p_2 \\cdot \\ldots \\cdot p_n + 1$ szám mindig prím, tehát találtunk egy új prímet.",
+   "Az $N$ szám osztható $p_1$-gyel, mert a szorzat egyik tényezője $p_1$."
+  ],
+  "note": "Gyakori tévedés, hogy $N$ maga mindig prím: $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 + 1 = 30031 = 59 \\cdot 509$. A bizonyítás csak annyit mond, hogy $N$ prímosztója nincs a listán."
+ },
+ {
+  "id": "pr-szamtani-osszeg",
+  "subtopic": "e-szamtani-sorozat",
+  "title": "A számtani sorozat első $n$ tagjának összege",
+  "statement": "Ha egy számtani sorozat első tagja $a_1$, különbsége $d$, akkor első $n$ tagjának összege $S_n = \\frac{(a_1 + a_n) \\cdot n}{2} = \\frac{(2a_1 + (n-1)d) \\cdot n}{2}$.",
+  "method": "Az összeg kétféle sorrendű felírása (Gauss-módszer)",
+  "steps": [
+   "A sorozat $k$-adik tagja $a_k = a_1 + (k-1)d$, és $S_n = a_1 + a_2 + \\dots + a_n$.",
+   "Írjuk fel az összeget kétszer egymás alá: egyszer növekvő, egyszer csökkenő sorrendben: $S_n = a_1 + a_2 + \\dots + a_n$ és $S_n = a_n + a_{n-1} + \\dots + a_1$.",
+   "Adjuk össze a két egyenlőséget tagonként; az egymás alatt álló tagok $a_k$ és $a_{n+1-k}$.",
+   "Minden ilyen pár összege $a_1 + (k-1)d + a_1 + (n-k)d = 2a_1 + (n-1)d = a_1 + a_n$, tehát nem függ $k$-tól.",
+   "Mivel $n$ darab ilyen pár van, $2S_n = n \\cdot (a_1 + a_n)$.",
+   "Tehát $S_n = \\frac{(a_1 + a_n) \\cdot n}{2}$, és $a_n = a_1 + (n-1)d$ beírásával $S_n = \\frac{(2a_1 + (n-1)d) \\cdot n}{2}$."
+  ],
+  "decoys": [
+   "Az egymás alatt álló tagok $a_k$ és $a_{n-k}$, ezek összege $2a_1 + (n-2)d$.",
+   "Mivel a tagok egyenletesen nőnek, az összeg $n \\cdot a_n$."
+  ],
+  "note": "Az $S_n = n \\cdot \\frac{a_1 + a_n}{2}$ alak szemléletesen: az összeg a tagok számának és az első és utolsó tag átlagának szorzata."
+ },
+ {
+  "id": "pr-mertani-osszeg",
+  "subtopic": "e-mertani-sorozat",
+  "title": "A mértani sorozat első $n$ tagjának összege",
+  "statement": "Ha egy mértani sorozat első tagja $a_1$, hányadosa $q \\neq 1$, akkor első $n$ tagjának összege $S_n = a_1 \\cdot \\frac{q^n - 1}{q - 1}$. (Ha $q = 1$, akkor $S_n = n \\cdot a_1$.)",
+  "method": "Szorzás a hányadossal és kivonás",
+  "steps": [
+   "Írjuk fel az összeget: $S_n = a_1 + a_1 q + a_1 q^2 + \\dots + a_1 q^{n-1}$.",
+   "Szorozzuk meg az egyenlőség mindkét oldalát $q$-val: $q S_n = a_1 q + a_1 q^2 + \\dots + a_1 q^{n-1} + a_1 q^n$.",
+   "A második egyenlőségből kivonva az elsőt, a közös $a_1 q, \\dots, a_1 q^{n-1}$ tagok kiesnek: $q S_n - S_n = a_1 q^n - a_1$.",
+   "Mindkét oldalon kiemelve: $S_n (q - 1) = a_1 (q^n - 1)$.",
+   "Mivel $q \\neq 1$, oszthatunk $(q - 1)$-gyel, tehát $S_n = a_1 \\cdot \\frac{q^n - 1}{q - 1}$."
+  ],
+  "decoys": [
+   "Kivonás után a közös tagok kiesnek, és $q S_n - S_n = a_1 q^{n-1} - a_1$ marad.",
+   "Mivel a képlet $q = 1$ esetén is értelmes, minden $q$-ra érvényes."
+  ],
+  "note": "Szóbelin meg kell indokolni a $q \\neq 1$ feltételt ($q = 1$-nél nullával osztanánk), és külön megadni a $q = 1$ esetet. Alkalmazás: gyűjtőjáradék, hiteltörlesztés."
+ },
+ {
+  "id": "pr-szamtani-mertani-kozep",
+  "subtopic": "e-kozepertekek-parameter",
+  "title": "A számtani és a mértani közép közötti egyenlőtlenség",
+  "statement": "Bármely két nemnegatív valós szám ($a, b \\ge 0$) mértani közepe nem nagyobb a számtani közepüknél: $\\sqrt{ab} \\le \\frac{a + b}{2}$; egyenlőség pontosan akkor áll fenn, ha $a = b$.",
+  "method": "Direkt (nemnegatív négyzetből kiindulva)",
+  "steps": [
+   "Legyen $a, b \\ge 0$; ekkor $\\sqrt{a}$ és $\\sqrt{b}$ értelmezett, nemnegatív valós szám.",
+   "Bármely valós szám négyzete nemnegatív, így $(\\sqrt{a} - \\sqrt{b})^2 \\ge 0$.",
+   "A zárójelet kifejtve, $(\\sqrt{a})^2 = a$ és $(\\sqrt{b})^2 = b$ miatt: $a - 2\\sqrt{a}\\sqrt{b} + b \\ge 0$.",
+   "Mivel nemnegatív számokra $\\sqrt{a}\\sqrt{b} = \\sqrt{ab}$, ez $a + b - 2\\sqrt{ab} \\ge 0$.",
+   "Átrendezve és $2$-vel osztva: $\\frac{a + b}{2} \\ge \\sqrt{ab}$.",
+   "Egyenlőség pontosan akkor van, ha $\\sqrt{a} - \\sqrt{b} = 0$, azaz $a = b$; tehát a tétel igaz."
+  ],
+  "decoys": [
+   "Bármely nemnegatív $a$, $b$ esetén $a + b \\ge 2ab$, ezért $\\frac{a + b}{2} \\ge ab$.",
+   "A zárójelet kifejtve: $(\\sqrt{a} - \\sqrt{b})^2 = a - b \\ge 0$."
+  ],
+  "note": "Alkalmazás szélsőérték-feladatokban: adott kerületű téglalapok közül a négyzet területe a legnagyobb. Geometriai szemléltetés: a magasságtétel félkörben."
+ },
+ {
+  "id": "pr-megoldokeplet",
+  "subtopic": "e-masodfoku-egyenlet",
+  "title": "A másodfokú egyenlet megoldóképlete",
+  "statement": "Az $ax^2 + bx + c = 0$ ($a \\neq 0$) egyenletnek, ha $D = b^2 - 4ac \\ge 0$, a valós megoldásai $x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$; ha $D < 0$, nincs valós megoldása.",
+  "method": "Teljes négyzetté alakítás",
+  "steps": [
+   "Mivel $a \\neq 0$, oszthatjuk az egyenletet $a$-val: $x^2 + \\frac{b}{a}x + \\frac{c}{a} = 0$.",
+   "Az első két tagot teljes négyzetté alakítjuk: $x^2 + \\frac{b}{a}x = \\left(x + \\frac{b}{2a}\\right)^2 - \\frac{b^2}{4a^2}$.",
+   "Ezt behelyettesítve és rendezve: $\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}$.",
+   "A jobb oldal nevezője pozitív, így ha $D = b^2 - 4ac < 0$, a jobb oldal negatív, és nincs valós megoldás; ha $D \\ge 0$, mindkét oldalból gyököt vonhatunk.",
+   "Gyökvonás után $x + \\frac{b}{2a} = \\pm\\frac{\\sqrt{D}}{2|a|}$, és a $\\pm$ jel miatt $|a|$ helyett írhatunk $a$-t: $x + \\frac{b}{2a} = \\pm\\frac{\\sqrt{D}}{2a}$.",
+   "Tehát $x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$."
+  ],
+  "decoys": [
+   "Gyökvonás után $x + \\frac{b}{2a} = \\frac{\\sqrt{D}}{2a}$, és ez az egyetlen megoldás.",
+   "Mivel $a \\neq 0$, a diszkrimináns mindig pozitív."
+  ],
+  "note": "A diszkrimináns előjele dönti el a megoldások számát: $D > 0$ két, $D = 0$ egy (kétszeres), $D < 0$ nulla valós gyök."
+ },
+ {
+  "id": "pr-viete",
+  "subtopic": "e-masodfoku-egyenlet",
+  "title": "A Viète-formulák",
+  "statement": "Ha az $ax^2 + bx + c = 0$ ($a \\neq 0$) egyenlet diszkriminánsa $D = b^2 - 4ac \\ge 0$, és gyökei $x_1$, $x_2$ ($D = 0$ esetén $x_1 = x_2$), akkor $x_1 + x_2 = -\\frac{b}{a}$ és $x_1 \\cdot x_2 = \\frac{c}{a}$.",
+  "method": "A megoldóképlet felhasználásával",
+  "steps": [
+   "A megoldóképlet szerint a gyökök $x_1 = \\frac{-b + \\sqrt{D}}{2a}$ és $x_2 = \\frac{-b - \\sqrt{D}}{2a}$ ($D = 0$ esetén a kettő egyenlő).",
+   "Először a két gyököt összeadjuk: a számlálókban a $+\\sqrt{D}$ és a $-\\sqrt{D}$ kiesik, így $x_1 + x_2 = \\frac{-2b}{2a} = -\\frac{b}{a}$; ez az első formula.",
+   "A második formulához most a két gyököt összeszorozzuk: a nevezők szorzata $4a^2$, a számlálóké $(-b + \\sqrt{D})(-b - \\sqrt{D})$.",
+   "A számláló az $(u + v)(u - v) = u^2 - v^2$ azonosság szerint $(-b)^2 - (\\sqrt{D})^2 = b^2 - D$.",
+   "A $D = b^2 - 4ac$ beírásával a számláló $b^2 - (b^2 - 4ac) = 4ac$.",
+   "Tehát $x_1 \\cdot x_2 = \\frac{4ac}{4a^2} = \\frac{c}{a}$, és a korábbiakkal együtt $x_1 + x_2 = -\\frac{b}{a}$."
+  ],
+  "decoys": [
+   "A szorzat számlálója $(-b)^2 + (\\sqrt{D})^2 = b^2 + D$.",
+   "Összeadáskor a $\\pm\\sqrt{D}$ tagok kiesnek, így $x_1 + x_2 = \\frac{b}{a}$."
+  ],
+  "note": "Alkalmazás: a gyökök kiszámítása nélkül megkapható pl. $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$. A gyöktényezős alak: $ax^2 + bx + c = a(x - x_1)(x - x_2)$."
+ },
+ {
+  "id": "pr-log-szorzat",
+  "subtopic": "e-logaritmus",
+  "title": "A szorzat logaritmusa",
+  "statement": "Ha $a > 0$, $a \\neq 1$ és $x, y > 0$, akkor $\\log_a(xy) = \\log_a x + \\log_a y$.",
+  "method": "A logaritmus definíciója és a hatványozás azonossága",
+  "steps": [
+   "Legyen $a > 0$, $a \\neq 1$, $x, y > 0$, és jelölje $u = \\log_a x$, $v = \\log_a y$.",
+   "A logaritmus definíciója szerint ez azt jelenti, hogy $a^u = x$ és $a^v = y$.",
+   "A két egyenlőséget összeszorozva és az azonos alapú hatványok szorzására vonatkozó azonosságot alkalmazva: $xy = a^u \\cdot a^v = a^{u+v}$.",
+   "Ez a definíció szerint azt jelenti, hogy $u + v$ az a kitevő, amelyre $a$-t emelve $xy$-t kapunk, azaz $\\log_a(xy) = u + v$ (ez a kitevő egyértelmű, mert az $a$ alapú exponenciális függvény szigorúan monoton).",
+   "Tehát $\\log_a(xy) = \\log_a x + \\log_a y$."
+  ],
+  "decoys": [
+   "A két egyenlőséget összeszorozva $xy = a^u \\cdot a^v = a^{u \\cdot v}$.",
+   "Az $u$ és $v$ kitevő pozitív, mert $x$ és $y$ pozitív."
+  ],
+  "note": "Ugyanígy bizonyítható a hányados ($\\log_a \\frac{x}{y} = \\log_a x - \\log_a y$) és a hatvány ($\\log_a x^k = k \\log_a x$) logaritmusa. Tipikus kérdés: miért kell $x, y > 0$?"
+ },
+ {
+  "id": "pr-permutacio",
+  "subtopic": "e-permutacio-variacio",
+  "title": "$n$ elem permutációinak száma",
+  "statement": "$n$ különböző elem ($n \\ge 1$) összes lehetséges sorrendjének (ismétlés nélküli permutációinak) száma $P_n = n! = 1 \\cdot 2 \\cdot \\ldots \\cdot n$.",
+  "method": "Szorzási szabály",
+  "steps": [
+   "Az $n$ elemet $n$ egymás utáni helyre (1., 2., …, $n$. hely) rakjuk; egy sorrendet úgy kapunk, hogy minden helyre egy-egy elemet teszünk.",
+   "Az 1. helyre az $n$ elem bármelyike kerülhet: $n$ lehetőség.",
+   "Bármelyik választás után a 2. helyre már csak a maradék $n - 1$ elem közül választhatunk: $n - 1$ lehetőség.",
+   "Így folytatva minden következő helyre eggyel kevesebb elem marad, az utolsó, $n$. helyre már csak $1$.",
+   "Minden helyen a lehetőségek száma független attól, hogy korábban melyik elemeket választottuk, ezért a szorzási szabály szerint a sorrendek száma $n \\cdot (n-1) \\cdot \\ldots \\cdot 2 \\cdot 1$.",
+   "Tehát $P_n = n!$."
+  ],
+  "decoys": [
+   "A 2. helyre is $n$ elem kerülhet, mert minden elemet többször is felhasználhatunk.",
+   "Az egyes helyekhez tartozó lehetőségeket összeadjuk: $n + (n - 1) + \\dots + 1$."
+  ],
+  "note": "Megállapodás szerint $0! = 1$. Tipikus kérdés: miért szorzunk és nem adunk össze? Ismétléses esetben (azonos elemek) a sorrendek száma $\\frac{n!}{k_1! \\cdot k_2! \\cdot \\ldots}$."
+ },
+ {
+  "id": "pr-kombinacio",
+  "subtopic": "e-kombinacio",
+  "title": "$n$ elem $k$-adosztályú ismétlés nélküli kombinációinak száma",
+  "statement": "$n$ különböző elem közül $k$ darabot ($0 \\le k \\le n$) a sorrendre való tekintet nélkül $\\binom{n}{k} = \\frac{n!}{k! \\, (n - k)!}$-féleképpen választhatunk ki.",
+  "method": "Kétféle összeszámlálás (a variációkból)",
+  "steps": [
+   "Jelölje $C$ a keresett számot (a $k$ elemű kiválasztások számát), és vizsgáljuk a sorrendes kiválasztásokat (variációkat) is.",
+   "Egy $k$ elemű kiválasztás elemei $k!$-féle sorrendbe rendezhetők, így minden kiválasztáshoz pontosan $k!$ sorrendes kiválasztás tartozik.",
+   "Különböző kiválasztásokból különböző sorrendes kiválasztások lesznek, és minden sorrendes kiválasztás így keletkezik, ezért a sorrendes kiválasztások száma $C \\cdot k!$.",
+   "Ugyanezt a számot közvetlenül, a szorzási szabállyal is megkapjuk: $n(n-1) \\cdot \\ldots \\cdot (n-k+1) = \\frac{n!}{(n-k)!}$, így $C \\cdot k! = \\frac{n!}{(n-k)!}$.",
+   "Tehát $k!$-sal osztva $C = \\frac{n!}{k! \\, (n - k)!} = \\binom{n}{k}$."
+  ],
+  "decoys": [
+   "Minden $k$ elemű kiválasztáshoz pontosan $k$ sorrendes kiválasztás tartozik.",
+   "A sorrendes kiválasztások száma $n^k$, mert minden helyre $n$ elem közül választhatunk."
+  ],
+  "note": "Következmény: $\\binom{n}{k} = \\binom{n}{n-k}$ (a kiválasztottak helyett a ki nem választottakat is megadhatjuk). Kapcsolat a Pascal-háromszöggel: $\\binom{n}{k} + \\binom{n}{k+1} = \\binom{n+1}{k+1}$."
+ },
+ {
+  "id": "pr-reszhalmazok-szama",
+  "subtopic": "e-szamhalmazok-intervallumok",
+  "title": "Egy $n$ elemű halmaz részhalmazainak száma",
+  "statement": "Egy $n$ elemű halmaznak ($n \\ge 0$) pontosan $2^n$ részhalmaza van (beleértve az üres halmazt és magát a halmazt is).",
+  "method": "Kölcsönösen egyértelmű megfeleltetés 0–1 sorozatokkal",
+  "steps": [
+   "Legyen $H = \\{a_1, a_2, \\dots, a_n\\}$; egy $B \\subseteq H$ részhalmazt az határoz meg, hogy $H$ egyes elemei benne vannak-e $B$-ben.",
+   "Rendeljük $B$-hez azt az $n$ hosszú 0–1 sorozatot, amelynek $i$-edik jegye $1$, ha $a_i \\in B$, és $0$, ha $a_i \\notin B$.",
+   "Ez a megfeleltetés kölcsönösen egyértelmű: különböző részhalmazokhoz különböző sorozat tartozik, és minden sorozat valamelyik részhalmazé, így a részhalmazok száma megegyezik az $n$ hosszú 0–1 sorozatok számával.",
+   "Így elég a sorozatokat megszámolni: mindegyik helyre $2$ jegy kerülhet egymástól függetlenül, ezért a szorzási szabály szerint számuk $2 \\cdot 2 \\cdot \\ldots \\cdot 2 = 2^n$.",
+   "Tehát $H$-nak $2^n$ részhalmaza van; ebben benne van az üres halmaz (csupa $0$) és maga $H$ is (csupa $1$)."
+  ],
+  "decoys": [
+   "Minden elem vagy benne van a részhalmazban, vagy nincs, ezért a részhalmazok száma $2n$.",
+   "Az üres halmaz nem részhalmaz, ezért a részhalmazok száma $2^n - 1$."
+  ],
+  "note": "Más bizonyítás: a $k$ elemű részhalmazok száma $\\binom{n}{k}$, így $\\binom{n}{0} + \\binom{n}{1} + \\dots + \\binom{n}{n} = 2^n$. Teljes indukcióval is bizonyítható (új elem hozzávételekor a részhalmazok száma duplázódik)."
+ },
+ {
+  "id": "pr-fokszamosszeg",
+  "subtopic": "e-grafok",
+  "title": "A fokszámok összege az élek számának kétszerese",
+  "statement": "Bármely véges gráfban a csúcsok fokszámainak összege az élek számának kétszerese: $d_1 + d_2 + \\dots + d_n = 2e$ (a hurokél a fokszámba kétszer számít).",
+  "method": "Kétféle összeszámlálás (élvégek)",
+  "steps": [
+   "Legyen a gráfnak $n$ csúcsa és $e$ éle, a csúcsok fokszámai $d_1, d_2, \\dots, d_n$.",
+   "A fokszám definíciója szerint $d_i$ az $i$-edik csúcsba befutó élvégek száma (a hurokél két élvéget ad), így a $d_1 + d_2 + \\dots + d_n$ összeg a gráf összes élvégének csúcsonként összeszámolt száma.",
+   "Ebben az összegben minden élt pontosan kétszer számolunk, mert minden élnek pontosan két vége van: egyszer az egyik, egyszer a másik végpontjánál (a hurokélt a saját csúcsánál kétszer).",
+   "Így minden él $2$-vel járul hozzá az összeghez, ezért $d_1 + d_2 + \\dots + d_n = 2e$.",
+   "Tehát bármely gráfban a fokszámok összege az élek számának kétszerese."
+  ],
+  "decoys": [
+   "Minden élet mindkét végpontjánál számolunk, ezért az élvégek száma $e^2$.",
+   "A fokszámok összege egyenlő a csúcsok számának kétszeresével."
+  ],
+  "note": "Következmény (gyakori szóbeli kérdés): a páratlan fokú csúcsok száma páros, mert a fokszámösszeg páros."
+ },
+ {
+  "id": "pr-ket-esemeny-osszege",
+  "subtopic": "e-esemenyek",
+  "title": "Két esemény összegének valószínűsége",
+  "statement": "Tetszőleges $A$ és $B$ eseményre $P(A + B) = P(A) + P(B) - P(AB)$.",
+  "method": "Felbontás egymást kizáró eseményekre",
+  "steps": [
+   "Jelölje $B\\overline{A}$ azt az eseményt, hogy $B$ bekövetkezik, de $A$ nem; felhasználjuk, hogy egymást kizáró események összegének valószínűsége a valószínűségek összege.",
+   "$B = AB + B\\overline{A}$ ($B$ bekövetkezésekor $A$ vagy bekövetkezik, vagy nem), ahol $AB$ és $B\\overline{A}$ kizárják egymást, így $P(B) = P(AB) + P(B\\overline{A})$.",
+   "Ebből kifejezve: $P(B\\overline{A}) = P(B) - P(AB)$.",
+   "Másrészt $A + B = A + B\\overline{A}$, ahol $A$ és $B\\overline{A}$ kizárják egymást, ezért $P(A + B) = P(A) + P(B\\overline{A})$, és ide az előbbi kifejezést helyettesítve $P(A + B) = P(A) + P(B) - P(AB)$.",
+   "Tehát tetszőleges $A$ és $B$ eseményre $P(A + B) = P(A) + P(B) - P(AB)$."
+  ],
+  "decoys": [
+   "Mivel $A$ és $B$ kizárják egymást, $P(A + B) = P(A) + P(B)$.",
+   "Bármely két eseményre $P(AB) = P(A) \\cdot P(B)$."
+  ],
+  "note": "Ha $A$ és $B$ kizárják egymást, $P(AB) = 0$, és visszakapjuk az additivitást. A képlet a logikai szita valószínűségi alakja (Venn-diagrammal szemléltethető)."
+ },
+ {
+  "id": "pr-oszthatosag-3",
+  "subtopic": "e-oszthatosag",
+  "title": "A $3$-mal való oszthatóság szabálya",
+  "statement": "Egy pozitív egész szám pontosan akkor osztható $3$-mal, ha számjegyeinek összege osztható $3$-mal.",
+  "method": "Helyiértékes felbontás",
+  "steps": [
+   "Legyen a szám tízes számrendszerbeli alakja $N = a_k \\cdot 10^k + \\dots + a_1 \\cdot 10 + a_0$, ahol $a_0, \\dots, a_k$ a számjegyek.",
+   "Minden tagban írjuk $10^m$ helyére $(10^m - 1) + 1$-et: $N = a_k(10^k - 1) + \\dots + a_1(10 - 1) + (a_k + \\dots + a_1 + a_0)$.",
+   "Itt $10^m - 1 = 99\\ldots9$ osztható $9$-cel, így $3$-mal is, ezért az első rész, $A = a_k(10^k - 1) + \\dots + a_1(10 - 1)$ osztható $3$-mal; az $S = a_k + \\dots + a_0$ számjegyösszeggel $N = A + S$.",
+   "Így $N - S = A$ osztható $3$-mal, vagyis $N$ és $S$ ugyanazt a maradékot adja $3$-mal osztva.",
+   "Tehát $N$ pontosan akkor osztható $3$-mal (maradéka $0$), ha a számjegyösszege, $S$ osztható $3$-mal."
+  ],
+  "decoys": [
+   "Mivel $10$ osztható $3$-mal, minden $a_m \\cdot 10^m$ tag osztható $3$-mal.",
+   "Ha $N$ osztható $3$-mal, akkor minden számjegye is osztható $3$-mal."
+  ],
+  "note": "Ugyanez a bizonyítás adja a $9$-cel való oszthatóság szabályát, mert $10^m - 1$ osztható $9$-cel is. A tétel „pontosan akkor” alakú: mindkét irányt igazolja."
+ },
+ {
+  "id": "pr-indukcio-gauss",
+  "subtopic": "e-bizonyitas",
+  "title": "Az első $n$ pozitív egész összege (teljes indukcióval)",
+  "statement": "Minden $n$ pozitív egészre $1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$.",
+  "method": "Teljes indukció",
+  "steps": [
+   "Kezdő lépés, $n = 1$: a bal oldal $1$, a jobb oldal $\\frac{1 \\cdot 2}{2} = 1$, tehát az állítás igaz.",
+   "Indukciós feltevés: tegyük fel, hogy valamely $k \\ge 1$ egészre igaz, hogy $1 + 2 + \\dots + k = \\frac{k(k+1)}{2}$.",
+   "Ebből kell belátnunk az állítást $n = k + 1$-re, vagyis hogy $1 + 2 + \\dots + k + (k+1) = \\frac{(k+1)(k+2)}{2}$.",
+   "A bal oldal első $k$ tagjának összegét az indukciós feltevés szerint helyettesítve: $\\frac{k(k+1)}{2} + (k + 1)$.",
+   "$(k+1)$-et kiemelve: $(k+1)\\left(\\frac{k}{2} + 1\\right) = \\frac{(k+1)(k+2)}{2}$, ami éppen a $k + 1$-re vonatkozó állítás.",
+   "Tehát az állítás $n = 1$-re igaz, és $k$-ról $k + 1$-re öröklődik, így minden pozitív egész $n$-re igaz."
+  ],
+  "decoys": [
+   "Indukciós feltevés: tegyük fel, hogy az állítás minden pozitív egész $n$-re igaz.",
+   "Elég még belátni, hogy $n = 2$-re és $n = 3$-ra is igaz, ebből már minden $n$-re következik."
+  ],
+  "note": "A képlet a számtani sorozat összegképletének speciális esete. Tipikus kérdés: miért nem elég néhány $n$-re ellenőrizni, és miért szükséges a kezdő lépés?"
+ },
+ {
+  "id": "pr-szorzatszabaly",
+  "subtopic": "e-derivalas",
+  "title": "A szorzatfüggvény deriváltja",
+  "statement": "Ha az $f$ és $g$ függvény differenciálható az $x_0$ pontban, akkor $f \\cdot g$ is differenciálható ott, és $(f \\cdot g)'(x_0) = f'(x_0) \\, g(x_0) + f(x_0) \\, g'(x_0)$.",
+  "method": "A derivált definíciója (differenciahányados határértéke)",
+  "steps": [
+   "Írjuk fel $f \\cdot g$ differenciahányadosát $x_0$-ban ($h \\neq 0$): $\\frac{f(x_0 + h) g(x_0 + h) - f(x_0) g(x_0)}{h}$.",
+   "A számlálóhoz adjuk hozzá és vonjuk is le az $f(x_0) \\, g(x_0 + h)$ tagot (ez nem változtat az értékén).",
+   "Csoportosítva: $\\frac{f(x_0 + h) - f(x_0)}{h} \\cdot g(x_0 + h) + f(x_0) \\cdot \\frac{g(x_0 + h) - g(x_0)}{h}$.",
+   "Ha $h \\to 0$, a két differenciahányados határértéke $f'(x_0)$, illetve $g'(x_0)$, mert $f$ és $g$ differenciálható $x_0$-ban. Továbbá $g(x_0 + h) \\to g(x_0)$, mert a differenciálható $g$ folytonos $x_0$-ban.",
+   "A szorzat és az összeg határértékére vonatkozó szabályok szerint így a differenciahányados határértéke létezik, és $f'(x_0) \\, g(x_0) + f(x_0) \\, g'(x_0)$.",
+   "Tehát $f \\cdot g$ differenciálható $x_0$-ban, és $(f \\cdot g)'(x_0) = f'(x_0) \\, g(x_0) + f(x_0) \\, g'(x_0)$."
+  ],
+  "decoys": [
+   "A szorzat differenciahányadosa a két differenciahányados szorzata, így $(f \\cdot g)'(x_0) = f'(x_0) \\cdot g'(x_0)$.",
+   "Mivel $g$ folytonos $x_0$-ban, ezért ott differenciálható is."
+  ],
+  "note": "Alkalmazás: $(x^2)' = (x \\cdot x)' = 1 \\cdot x + x \\cdot 1 = 2x$. Tipikus kérdés: miért folytonos a differenciálható függvény (a megfordítás nem igaz, pl. $|x|$ a $0$-ban)."
+ },
+ {
+  "id": "pr-szogosszeg",
+  "subtopic": "e-haromszogek",
+  "title": "A háromszög belső szögeinek összege",
+  "statement": "Bármely háromszög belső szögeinek összege $180°$: $\\alpha + \\beta + \\gamma = 180°$.",
+  "method": "Párhuzamos egyenessel (váltószögek)",
+  "steps": [
+   "Legyen az $ABC$ háromszög $A$-nál lévő szöge $\\alpha$, $B$-nél lévő szöge $\\beta$, $C$-nél lévő szöge $\\gamma$.",
+   "Húzzunk a $C$ csúcson át egy $e$ egyenest párhuzamosan az $AB$ oldallal. Az $e$ egyenes $C$-nél egy egyenesszöget ($180°$-ot) határoz meg, amelyet a $CA$ és a $CB$ félegyenes három szögre bont: egy $A$ felőli szögre, a $\\gamma$ szögre és egy $B$ felőli szögre.",
+   "Az $AC$ egyenes a párhuzamos $AB$ és $e$ egyenesek szelője, ezért az $A$ felőli szög az $\\alpha$ váltószöge, tehát egyenlő $\\alpha$-val; ugyanígy a $BC$ szelő miatt a $B$ felőli szög egyenlő $\\beta$-val.",
+   "A $C$-nél lévő három szög hézag és átfedés nélkül kitölti az egyenesszöget, ezért $\\alpha + \\gamma + \\beta = 180°$.",
+   "Tehát a háromszög belső szögeinek összege $180°$."
+  ],
+  "decoys": [
+   "Mivel a háromszög külső szögeinek összege $360°$, a belső szögek összege $3 \\cdot 180° - 360° = 180°$.",
+   "Az $e \\parallel AB$ miatt az $ABC$ háromszög egyenlő szárú, ezért $\\alpha = \\beta$."
+  ],
+  "note": "Következmény: a háromszög külső szöge egyenlő a nem mellette fekvő két belső szög összegével; az $n$-szög belső szögeinek összege $(n-2)\\cdot 180°$."
+ },
+ {
+  "id": "pr-pitagorasz",
+  "subtopic": "e-haromszogek",
+  "title": "Pitagorasz-tétel",
+  "statement": "Bármely derékszögű háromszögben a befogók négyzetösszege egyenlő az átfogó négyzetével: $a^2 + b^2 = c^2$.",
+  "method": "Átdarabolás",
+  "steps": [
+   "Legyenek a derékszögű háromszög befogói $a$ és $b$, átfogója $c$, hegyesszögei $\\alpha$ és $\\beta$; ekkor $\\alpha + \\beta = 90°$.",
+   "Vegyünk egy $a + b$ oldalú négyzetet, és mindegyik oldalát osszuk fel egy $a$ és egy $b$ hosszú szakaszra úgy, hogy a csúcsok körül körbe haladva minden csúcsból először az $a$, majd a $b$ hosszú szakasz következzen.",
+   "A szomszédos oldalakon lévő osztópontokat összekötve a nagy négyzet sarkainál négy, az eredetivel egybevágó derékszögű háromszög keletkezik (befogóik $a$ és $b$), így a belső négyszög mind a négy oldala $c$ hosszú.",
+   "A nagy négyzet minden oldalán egy osztópontnál az egyik háromszög $\\alpha$, a másik $\\beta$ szöge és a belső négyszög egy szöge egyenesszöget alkot, ezért a belső négyszög minden szöge $180° - (\\alpha + \\beta) = 90°$, vagyis a belső négyszög $c$ oldalú négyzet.",
+   "A nagy négyzet területét kétféleképpen felírva: $(a + b)^2 = 4 \\cdot \\frac{ab}{2} + c^2$.",
+   "Kifejtve: $a^2 + 2ab + b^2 = 2ab + c^2$, és mindkét oldalból $2ab$-t elvéve $a^2 + b^2 = c^2$.",
+   "Tehát a befogók négyzetösszege egyenlő az átfogó négyzetével."
+  ],
+  "decoys": [
+   "A belső négyszög négyzet, mert mind a négy oldala $c$ hosszú.",
+   "A nagy négyzet területe $a^2 + b^2$, mert oldalai $a$ és $b$ hosszú szakaszokból állnak."
+  ],
+  "note": "Szóbelin a megfordítását is érdemes tudni: ha egy háromszög oldalaira $a^2 + b^2 = c^2$ teljesül, akkor a háromszög derékszögű (a $c$ oldallal szemközti szöge $90°$)."
+ },
+ {
+  "id": "pr-thalesz",
+  "subtopic": "e-kor",
+  "title": "Thalész-tétel",
+  "statement": "Ha egy kör $AB$ átmérőjének végpontjait összekötjük a kör $A$-tól és $B$-től különböző bármely $C$ pontjával, akkor az $ACB$ szög derékszög.",
+  "method": "Egyenlő szárú háromszögekkel",
+  "steps": [
+   "Legyen a kör középpontja $O$, sugara $r$; $O$ az $AB$ átmérő felezőpontja, és $C$ a kör egy $A$-tól és $B$-től különböző pontja.",
+   "Kössük össze $C$-t $O$-val. Mivel $OA = OB = OC = r$, az $AOC$ és a $BOC$ háromszög egyenlő szárú.",
+   "Egyenlő szárú háromszögben az alapon fekvő szögek egyenlők, ezért $OAC\\angle = OCA\\angle = \\alpha$ és $OBC\\angle = OCB\\angle = \\beta$.",
+   "Mivel $O$ az $AB$ szakasz belső pontja, a $CO$ félegyenes az $ACB$ szöget két részre bontja, így $ACB\\angle = \\alpha + \\beta$.",
+   "Az $ABC$ háromszög szögei tehát $\\alpha$, $\\beta$ és $\\alpha + \\beta$, a szögösszeg miatt $2\\alpha + 2\\beta = 180°$, azaz $\\alpha + \\beta = 90°$.",
+   "Tehát $ACB\\angle = 90°$, a szög derékszög."
+  ],
+  "decoys": [
+   "Mivel az $ABC$ háromszög derékszögű, a $C$ pont rajta van az $AB$ átmérőjű körön.",
+   "Az $AOC$ és a $BOC$ háromszög egybevágó, ezért $\\alpha = \\beta = 45°$."
+  ],
+  "note": "A tétel megfordítása is igaz: ha az $ACB$ szög derékszög, akkor $C$ rajta van az $AB$ átmérőjű körön. Együtt: a sík azon pontjai, amelyekből az $AB$ szakasz derékszögben látszik, az $AB$ átmérőjű kör pontjai $A$ és $B$ kivételével."
+ },
+ {
+  "id": "pr-keruleti-kozepponti",
+  "subtopic": "e-kor",
+  "title": "A kerületi és a középponti szögek tétele",
+  "statement": "Egy körben bármely ívhez tartozó középponti szög kétszerese az ugyanahhoz az ívhez tartozó bármely kerületi szögnek. (Bizonyítás arra az esetre, amikor a kör középpontja a kerületi szög szögtartományának belsejében van.)",
+  "method": "Esetszétválasztás – a középpont a szögtartományban",
+  "steps": [
+   "Legyen a kör középpontja $O$, az $AB$ ívhez tartozó kerületi szög csúcsa a körön lévő $C$ pont, $ACB\\angle = \\gamma$, a középponti szög $AOB\\angle = \\omega$; tegyük fel, hogy $O$ az $ACB$ szögtartomány belsejében van.",
+   "Húzzuk meg a $C$-n és $O$-n átmenő átmérőt, másik végpontja legyen $D$. Mivel $O$ a szögtartományban van, a $CO$ félegyenes a $\\gamma$ szöget két részre bontja: $\\gamma = \\gamma_1 + \\gamma_2$, ahol $\\gamma_1 = ACO\\angle$ és $\\gamma_2 = OCB\\angle$.",
+   "Az $AOC$ háromszögben $OA = OC = r$, ezért egyenlő szárú, így $OAC\\angle = OCA\\angle = \\gamma_1$; ugyanígy a $BOC$ háromszögben $OBC\\angle = OCB\\angle = \\gamma_2$.",
+   "Az $AOC$ háromszög $O$-nál lévő külső szöge, $AOD\\angle$, a nem mellette fekvő két belső szög összege: $AOD\\angle = 2\\gamma_1$; ugyanígy a $BOC$ háromszögben $DOB\\angle = 2\\gamma_2$.",
+   "Az $OD$ félegyenes az $AOB$ szögtartományban halad, ezért $\\omega = AOD\\angle + DOB\\angle = 2\\gamma_1 + 2\\gamma_2$.",
+   "Tehát $\\omega = 2(\\gamma_1 + \\gamma_2) = 2\\gamma$: a középponti szög a kerületi szög kétszerese."
+  ],
+  "decoys": [
+   "Mivel $OA = OB = OC$, az $ABC$ háromszög egyenlő oldalú, így $\\gamma = 60°$.",
+   "Az $AOC$ háromszög $O$-nál lévő külső szöge egyenlő az $A$-nál lévő belső szögével: $AOD\\angle = \\gamma_1$."
+  ],
+  "note": "A teljes bizonyításhoz még két eset kell: ha $O$ a kerületi szög egyik szárán van (ez a fenti egyik fele), és ha $O$ a szögtartományon kívül esik (ekkor különbséggel számolunk). Következmény: egy ívhez tartozó kerületi szögek egyenlők; a Thalész-tétel speciális eset ($\\omega = 180°$)."
+ },
+ {
+  "id": "pr-szogfelezo",
+  "subtopic": "e-hasonlosag",
+  "title": "A belső szögfelező tétele",
+  "statement": "A háromszög bármely belső szögfelezője a szemközti oldalt a szög melletti két oldal arányában osztja: ha az $ABC$ háromszög $C$-nél lévő szögfelezője az $AB$ oldalt a $D$ pontban metszi, akkor $AD : DB = AC : BC$.",
+  "method": "Párhuzamos szelők tételével",
+  "steps": [
+   "Legyen $AC = b$, $BC = a$, a $C$-nél lévő szög $\\gamma$, és a szögfelező az $AB$ oldalt $D$-ben metssze; ekkor $ACD\\angle = DCB\\angle = \\frac{\\gamma}{2}$.",
+   "Húzzunk a $B$ ponton át párhuzamost a $CD$ egyenessel; ez az $AC$ egyenest a $C$-n túl, egy $E$ pontban metszi.",
+   "A $BE \\parallel CD$ miatt $CEB\\angle = ACD\\angle = \\frac{\\gamma}{2}$ (egyállású szögek, $AE$ a szelő) és $CBE\\angle = DCB\\angle = \\frac{\\gamma}{2}$ (váltószögek, $BC$ a szelő).",
+   "A $BCE$ háromszögnek így két szöge egyenlő, tehát egyenlő szárú: $CE = CB = a$.",
+   "Az $A$ csúcsú szög két szárát ($AB$ és $AE$) a párhuzamos $CD$ és $EB$ egyenesek metszik, ezért a párhuzamos szelők tétele szerint $AD : DB = AC : CE$.",
+   "Tehát $CE = a$ behelyettesítésével $AD : DB = b : a = AC : BC$."
+  ],
+  "decoys": [
+   "A $CD$ szögfelező merőleges az $AB$ oldalra, ezért $D$ az $AB$ felezőpontja.",
+   "Az $ADC$ és a $BDC$ háromszög hasonló, mert $C$-nél lévő szögeik egyenlők."
+  ],
+  "note": "Gyakori alternatív bizonyítás: az $ADC$ és $BDC$ háromszögek területarányával (közös a $C$-ből húzott magasságuk, és $D$ a két szártól egyenlő távol van). Alkalmazás: a szögfelező által létrehozott szakaszok kiszámítása."
+ },
+ {
+  "id": "pr-sulyvonalak",
+  "subtopic": "e-vektorok",
+  "title": "A háromszög súlyvonalai",
+  "statement": "A háromszög három súlyvonala egy pontban metszi egymást, és ez a pont (a súlypont) mindegyik súlyvonalat $2 : 1$ arányban osztja, a csúcs felőli rész a hosszabb.",
+  "method": "Vektorokkal (osztópont helyvektora)",
+  "steps": [
+   "Legyenek az $A$, $B$, $C$ csúcsok helyvektorai egy tetszőleges $O$ pontból $\\vec a$, $\\vec b$, $\\vec c$, és legyen $F_a$ a $BC$ oldal felezőpontja, helyvektora $\\vec f_a = \\frac{\\vec b + \\vec c}{2}$.",
+   "Az $AF_a$ súlyvonalon legyen $P_a$ az a pont, amelyre $AP_a : P_aF_a = 2 : 1$; az osztópont helyvektorának képlete szerint $\\vec p_a = \\frac{\\vec a + 2\\vec f_a}{3}$.",
+   "Behelyettesítve $\\vec f_a$-t: $\\vec p_a = \\frac{\\vec a + \\vec b + \\vec c}{3}$.",
+   "Ugyanígy a $B$-ből és a $C$-ből induló súlyvonal $2 : 1$ arányú osztópontjára $\\vec p_b = \\frac{\\vec b + 2 \\cdot \\frac{\\vec a + \\vec c}{2}}{3} = \\frac{\\vec a + \\vec b + \\vec c}{3}$ és $\\vec p_c = \\frac{\\vec a + \\vec b + \\vec c}{3}$.",
+   "A három helyvektor egyenlő, ezért $P_a = P_b = P_c$: ez a pont mindhárom súlyvonalon rajta van.",
+   "Tehát a súlyvonalak egy $S$ pontban metszik egymást, $\\vec s = \\frac{\\vec a + \\vec b + \\vec c}{3}$, és $S$ mindegyik súlyvonalat a csúcs felől $2 : 1$ arányban osztja."
+  ],
+  "decoys": [
+   "Az $AF_a$ szakasz $2 : 1$ arányú osztópontjának helyvektora $\\frac{2\\vec a + \\vec f_a}{3}$.",
+   "A súlyvonal merőleges a szemközti oldalra, ezért a súlypont egybeesik a magasságponttal."
+  ],
+  "note": "A súlypont koordinátái a csúcsok koordinátáinak számtani közepei: $S\\left(\\frac{x_1 + x_2 + x_3}{3}; \\frac{y_1 + y_2 + y_3}{3}\\right)$."
+ },
+ {
+  "id": "pr-magassagtetel",
+  "subtopic": "e-hasonlosag",
+  "title": "Magasságtétel",
+  "statement": "Derékszögű háromszögben az átfogóhoz tartozó magasság mértani közepe annak a két szakasznak, amelyekre a magasság talppontja az átfogót osztja: $m = \\sqrt{pq}$.",
+  "method": "Hasonló háromszögekkel",
+  "steps": [
+   "Legyen az $ABC$ háromszögben $C$-nél derékszög, $T$ a $C$-ből húzott magasság talppontja az $AB$ átfogón, $m = CT$, $p = AT$, $q = TB$, a hegyesszögek $\\alpha$ ($A$-nál) és $\\beta$ ($B$-nél), $\\alpha + \\beta = 90°$.",
+   "Az $ATC$ háromszög $T$-nél derékszögű, ezért $C$-nél lévő szöge $ACT\\angle = 90° - \\alpha = \\beta$; hasonlóan a $CTB$ háromszögben $TCB\\angle = 90° - \\beta = \\alpha$.",
+   "Az $ATC$ és a $CTB$ háromszög szögei páronként egyenlők ($90°$, $\\alpha$, $\\beta$), ezért a két háromszög hasonló.",
+   "A hasonló háromszögekben a megfelelő oldalak aránya egyenlő: a $\\beta$-val szemközti oldalak $AT = p$ és $CT = m$, az $\\alpha$-val szemköztiek $CT = m$ és $TB = q$, így $\\frac{p}{m} = \\frac{m}{q}$.",
+   "Az aránypárból $m^2 = pq$.",
+   "Tehát, mivel $m > 0$, $m = \\sqrt{pq}$."
+  ],
+  "decoys": [
+   "Az $ATC$ és a $CTB$ háromszög egybevágó, mert a $CT$ oldaluk közös.",
+   "A Pitagorasz-tétel miatt $m^2 = p^2 + q^2$."
+  ],
+  "note": "Rokon tétel a befogótétel: $a = \\sqrt{cq}$ és $b = \\sqrt{cp}$, ugyanígy hasonló háromszögekkel ($CTB \\sim ACB$) bizonyítható. A magasságtétel megfordítása is igaz."
+ },
+ {
+  "id": "pr-szinusztetel",
+  "subtopic": "e-szinusz-koszinusztetel",
+  "title": "Szinusztétel",
+  "statement": "Bármely háromszögben az oldalak aránya egyenlő a velük szemközti szögek szinuszainak arányával: $a : b : c = \\sin\\alpha : \\sin\\beta : \\sin\\gamma$.",
+  "method": "A magasság kétféle kifejezésével",
+  "steps": [
+   "Legyenek az $ABC$ háromszög oldalai $a$, $b$, $c$, szemközti szögei $\\alpha$, $\\beta$, $\\gamma$, és legyen $T$ a $C$-ből az $AB$ egyenesére bocsátott merőleges talppontja, $m_c = CT$.",
+   "Ha $\\alpha$ és $\\beta$ hegyesszög, akkor $T$ az $AB$ szakaszon van, és a $T$-nél derékszögű $ATC$ háromszögből $m_c = b\\sin\\alpha$, a $BTC$ háromszögből $m_c = a\\sin\\beta$; ha $\\alpha$ (vagy $\\beta$) tompaszög, $T$ az $AB$ szakaszon kívül esik, a derékszögű háromszögben $\\alpha$ helyett $180° - \\alpha$ szerepel, de $\\sin(180° - \\alpha) = \\sin\\alpha$; ha pedig $\\alpha = 90°$, akkor $T = A$ és $m_c = b = b\\sin 90°$, így az összefüggések minden esetben igazak.",
+   "A magasság két kifejezése egyenlő: $b\\sin\\alpha = a\\sin\\beta$.",
+   "Mivel $0° < \\alpha, \\beta < 180°$, a szinuszok pozitívak, így átrendezve $\\frac{a}{b} = \\frac{\\sin\\alpha}{\\sin\\beta}$.",
+   "Ugyanígy az $A$-ból húzott $m_a$ magassággal $\\frac{b}{c} = \\frac{\\sin\\beta}{\\sin\\gamma}$, tehát $a : b : c = \\sin\\alpha : \\sin\\beta : \\sin\\gamma$."
+  ],
+  "decoys": [
+   "Az $ATC$ derékszögű háromszögből $m_c = b\\cos\\alpha$.",
+   "Az $ABC$ háromszög derékszögű, ezért $\\sin\\gamma = 1$."
+  ],
+  "note": "Kiegészítés: az arány értéke a köré írt kör átmérője, $\\frac{a}{\\sin\\alpha} = 2r$. Alkalmazás: két szög és egy oldal, illetve két oldal és a nagyobbikkal szemközti szög ismeretében a háromszög kiszámítása."
+ },
+ {
+  "id": "pr-koszinusztetel",
+  "subtopic": "e-szinusz-koszinusztetel",
+  "title": "Koszinusztétel",
+  "statement": "Bármely háromszögben bármely oldal négyzete egyenlő a másik két oldal négyzetösszegéből kivonva e két oldal és az általuk közrezárt szög koszinuszának kétszeres szorzatát: $c^2 = a^2 + b^2 - 2ab\\cos\\gamma$.",
+  "method": "Vektorokkal (skaláris szorzat)",
+  "steps": [
+   "Legyen $\\vec a = \\overrightarrow{CB}$ és $\\vec b = \\overrightarrow{CA}$; ekkor $|\\vec a| = a$, $|\\vec b| = b$, és a két vektor szöge $\\gamma$.",
+   "Az $AB$ oldal vektora a két vektor különbsége: $\\overrightarrow{AB} = \\overrightarrow{CB} - \\overrightarrow{CA} = \\vec a - \\vec b$, és hossza $c$.",
+   "Egy vektor hosszának négyzete egyenlő a vektor önmagával vett skaláris szorzatával: $c^2 = (\\vec a - \\vec b) \\cdot (\\vec a - \\vec b)$.",
+   "A skaláris szorzás disztributív és kommutatív, ezért kifejtve $c^2 = \\vec a \\cdot \\vec a - 2\\,\\vec a \\cdot \\vec b + \\vec b \\cdot \\vec b$.",
+   "Itt $\\vec a \\cdot \\vec a = a^2$, $\\vec b \\cdot \\vec b = b^2$, és a skaláris szorzat definíciója szerint $\\vec a \\cdot \\vec b = ab\\cos\\gamma$.",
+   "Tehát $c^2 = a^2 + b^2 - 2ab\\cos\\gamma$."
+  ],
+  "decoys": [
+   "Kifejtve $(\\vec a - \\vec b) \\cdot (\\vec a - \\vec b) = \\vec a \\cdot \\vec a - \\vec b \\cdot \\vec b$.",
+   "A skaláris szorzat definíciója szerint $\\vec a \\cdot \\vec b = ab\\sin\\gamma$."
+  ],
+  "note": "Ha $\\gamma = 90°$, akkor $\\cos\\gamma = 0$, és a Pitagorasz-tételt kapjuk: a koszinusztétel annak általánosítása. Alkalmazás: három oldalból a szögek, két oldalból és a közrezárt szögből a harmadik oldal."
+ },
+ {
+  "id": "pr-terulet-szinusz",
+  "subtopic": "e-szinusz-koszinusztetel",
+  "title": "A háromszög területe két oldallal és a közrezárt szöggel",
+  "statement": "Bármely háromszög területe egyenlő két oldala és az általuk közrezárt szög szinusza szorzatának felével: $T = \\frac{ab\\sin\\gamma}{2}$.",
+  "method": "Magassággal, esetszétválasztással",
+  "steps": [
+   "Legyen az $ABC$ háromszögben $BC = a$, $CA = b$, a $C$-nél lévő szög $\\gamma$, és $D$ az $A$-ból a $BC$ egyenesére bocsátott merőleges talppontja, $m_a = AD$; ekkor $T = \\frac{a \\cdot m_a}{2}$, tehát $m_a$-t kell kifejeznünk.",
+   "Ha $D \\ne C$, az $ADC$ háromszög $D$-nél derékszögű, átfogója $AC = b$; ha $\\varphi$ jelöli ennek a háromszögnek a $C$-nél lévő hegyesszögét, akkor $m_a = b\\sin\\varphi$.",
+   "Ha $\\gamma$ hegyesszög, akkor $\\varphi = \\gamma$; ha $\\gamma$ tompaszög, $D$ a $BC$ egyenesén a $C$-n túl van, így $\\varphi = 180° - \\gamma$ és $\\sin(180° - \\gamma) = \\sin\\gamma$; ha $\\gamma = 90°$, akkor $D = C$ és $m_a = b = b\\sin 90°$. Így minden esetben $m_a = b\\sin\\gamma$.",
+   "A területképletbe behelyettesítve $T = \\frac{a \\cdot m_a}{2} = \\frac{a \\cdot b\\sin\\gamma}{2}$.",
+   "Tehát $T = \\frac{ab\\sin\\gamma}{2}$; mivel bármelyik csúcsot választhattuk $C$-nek, az állítás bármely két oldalra és az általuk közrezárt szögre igaz."
+  ],
+  "decoys": [
+   "Ha $\\gamma$ tompaszög, akkor $m_a = b\\cos\\gamma$.",
+   "A terület $T = \\frac{ab}{2}$, mert $a$ és $b$ a háromszög két oldala."
+  ],
+  "note": "Alkalmazás: paralelogramma területe $T = ab\\sin\\alpha$; a szinusztétel ebből is levezethető, ha a területet háromféleképpen írjuk fel."
+ },
+ {
+  "id": "pr-skalaris-koordinatak",
+  "subtopic": "e-vektorok",
+  "title": "A skaláris szorzat kiszámítása koordinátákból",
+  "statement": "Ha az $\\vec a(a_1; a_2)$ és $\\vec b(b_1; b_2)$ síkbeli vektorok, akkor skaláris szorzatuk $\\vec a \\cdot \\vec b = a_1 b_1 + a_2 b_2$.",
+  "method": "Bázisvektorokkal (a skaláris szorzat tulajdonságai)",
+  "steps": [
+   "Legyenek $\\vec i$ és $\\vec j$ a koordináta-rendszer $x$ és $y$ tengely irányú, egymásra merőleges egységvektorai; ekkor $\\vec a = a_1\\vec i + a_2\\vec j$ és $\\vec b = b_1\\vec i + b_2\\vec j$.",
+   "Ezért $\\vec a \\cdot \\vec b = (a_1\\vec i + a_2\\vec j) \\cdot (b_1\\vec i + b_2\\vec j)$.",
+   "A skaláris szorzás disztributív, és a számszorzó kiemelhető, így $\\vec a \\cdot \\vec b = a_1 b_1 (\\vec i \\cdot \\vec i) + a_1 b_2 (\\vec i \\cdot \\vec j) + a_2 b_1 (\\vec j \\cdot \\vec i) + a_2 b_2 (\\vec j \\cdot \\vec j)$.",
+   "Mivel $\\vec i$ és $\\vec j$ egységvektorok, $\\vec i \\cdot \\vec i = \\vec j \\cdot \\vec j = 1$; mivel merőlegesek, $\\vec i \\cdot \\vec j = \\vec j \\cdot \\vec i = 1 \\cdot 1 \\cdot \\cos 90° = 0$.",
+   "Tehát behelyettesítve $\\vec a \\cdot \\vec b = a_1 b_1 + a_2 b_2$."
+  ],
+  "decoys": [
+   "Mivel $\\vec i$ és $\\vec j$ egységvektorok, $\\vec i \\cdot \\vec j = 1$.",
+   "A skaláris szorzat a két vektor hosszának szorzata: $\\vec a \\cdot \\vec b = |\\vec a| \\cdot |\\vec b|$."
+  ],
+  "note": "Következmény: két vektor pontosan akkor merőleges, ha $a_1 b_1 + a_2 b_2 = 0$; a két vektor szöge $\\cos\\varphi = \\frac{a_1 b_1 + a_2 b_2}{|\\vec a| \\cdot |\\vec b|}$ alapján számolható. Más bizonyítás a koszinusztétellel is lehetséges."
+ },
+ {
+  "id": "pr-ket-pont-tavolsaga",
+  "subtopic": "e-pontok-tavolsag",
+  "title": "Két pont távolsága",
+  "statement": "Az $A(x_1; y_1)$ és $B(x_2; y_2)$ pontok távolsága $AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.",
+  "method": "Pitagorasz-tétellel",
+  "steps": [
+   "Legyen $A(x_1; y_1)$ és $B(x_2; y_2)$, és tegyük fel először, hogy $x_1 \\ne x_2$ és $y_1 \\ne y_2$. Vegyük fel a $C(x_2; y_1)$ pontot.",
+   "Az $AC$ szakasz párhuzamos az $x$ tengellyel, a $BC$ szakasz az $y$ tengellyel, ezért $C$-nél derékszög van: az $ABC$ háromszög derékszögű, átfogója $AB$.",
+   "A befogók hossza: $AC = |x_2 - x_1|$ és $BC = |y_2 - y_1|$, mert egy tengellyel párhuzamos szakasz hossza a változó koordináták különbségének abszolút értéke.",
+   "A Pitagorasz-tétel szerint $AB^2 = |x_2 - x_1|^2 + |y_2 - y_1|^2 = (x_2 - x_1)^2 + (y_2 - y_1)^2$, mert egy szám abszolút értékének négyzete egyenlő a szám négyzetével.",
+   "Mivel a távolság nemnegatív, gyökvonással $AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.",
+   "Végül ha $x_1 = x_2$ (vagy $y_1 = y_2$), a két pont egy tengellyel párhuzamos egyenesen van, és $AB = |y_2 - y_1| = \\sqrt{0^2 + (y_2 - y_1)^2}$; tehát a képlet minden esetben igaz."
+  ],
+  "decoys": [
+   "A Pitagorasz-tétel szerint $AB = |x_2 - x_1| + |y_2 - y_1|$.",
+   "Mivel $(x_2 - x_1)^2 = x_2^2 - x_1^2$, a távolság négyzete $x_2^2 - x_1^2 + y_2^2 - y_1^2$."
+  ],
+  "note": "Vektorosan: $AB$ az $\\overrightarrow{AB}(x_2 - x_1; y_2 - y_1)$ vektor hossza. Alkalmazás: a kör egyenletének felírása ($(x - u)^2 + (y - v)^2 = r^2$)."
+ },
+ {
+  "id": "pr-felezopont",
+  "subtopic": "e-pontok-tavolsag",
+  "title": "A szakasz felezőpontjának koordinátái",
+  "statement": "Az $A(x_1; y_1)$ és $B(x_2; y_2)$ végpontú szakasz $F$ felezőpontjának koordinátái $F\\left(\\frac{x_1 + x_2}{2}; \\frac{y_1 + y_2}{2}\\right)$.",
+  "method": "Vektorokkal (helyvektorok)",
+  "steps": [
+   "Legyenek az $A$, $B$ pontok helyvektorai (az origóból) $\\vec a(x_1; y_1)$ és $\\vec b(x_2; y_2)$, az $F$ felezőpont helyvektora $\\vec f$.",
+   "Mivel $F$ az $AB$ szakasz felezőpontja, $\\overrightarrow{AF} = \\frac{1}{2}\\overrightarrow{AB}$.",
+   "Az $\\overrightarrow{AB} = \\vec b - \\vec a$ felhasználásával $\\vec f = \\vec a + \\overrightarrow{AF} = \\vec a + \\frac{1}{2}(\\vec b - \\vec a)$.",
+   "Rendezve: $\\vec f = \\frac{\\vec a + \\vec b}{2}$.",
+   "Vektorok összeadása és számmal szorzása koordinátánként történik, tehát $F\\left(\\frac{x_1 + x_2}{2}; \\frac{y_1 + y_2}{2}\\right)$."
+  ],
+  "decoys": [
+   "Mivel a felezőpont a szakasz közepén van, $\\vec f = \\frac{\\vec b - \\vec a}{2}$.",
+   "Az $\\overrightarrow{AB} = \\vec a - \\vec b$ felhasználásával $\\vec f = \\vec a + \\frac{1}{2}(\\vec a - \\vec b)$."
+  ],
+  "note": "Általánosítás: az $AB$ szakaszt $m : n$ arányban osztó pont helyvektora $\\frac{n\\vec a + m\\vec b}{m + n}$; a súlypont koordinátái hasonlóan adódnak."
+ },
+ {
+  "id": "pr-hasonlo-terulet",
+  "subtopic": "e-hasonlosag",
+  "title": "Hasonló háromszögek területének aránya",
+  "statement": "Ha két háromszög hasonló, és a hasonlóság aránya $\\lambda$, akkor területük aránya $\\lambda^2$.",
+  "method": "Alap és magasság arányával",
+  "steps": [
+   "Legyen az $ABC$ háromszög hasonló az $A'B'C'$ háromszöghöz, a hasonlóság aránya $\\lambda$, vagyis minden szakasz képe az eredeti $\\lambda$-szorosa; legyen $c = AB$, ekkor $c' = A'B' = \\lambda c$.",
+   "Legyen $D$ a $C$-ből húzott $m_c$ magasság talppontja. A hasonlóság szögtartó, ezért a $CD \\perp AB$ merőlegesség megmarad: a $C'D'$ szakasz a $C'$-ből húzott magasság, és hossza $m_c' = \\lambda m_c$.",
+   "A képháromszög területe: $T' = \\frac{c' \\cdot m_c'}{2} = \\frac{\\lambda c \\cdot \\lambda m_c}{2}$.",
+   "Átrendezve: $T' = \\lambda^2 \\cdot \\frac{c \\cdot m_c}{2} = \\lambda^2 T$.",
+   "Tehát a területek aránya $\\frac{T'}{T} = \\lambda^2$."
+  ],
+  "decoys": [
+   "Mivel minden oldal $\\lambda$-szorosára változik, a terület is $\\lambda$-szorosára változik.",
+   "A hasonlóság a magasságot nem változtatja meg, ezért $m_c' = m_c$."
+  ],
+  "note": "Bármely hasonló sokszögre is igaz (háromszögekre bontással); hasonló testek térfogatának aránya $\\lambda^3$, felszínük aránya $\\lambda^2$."
+ },
+ {
+  "id": "pr-sin2-cos2",
+  "subtopic": "e-egysegkor",
+  "title": "Trigonometrikus Pitagorasz-összefüggés",
+  "statement": "Bármely $\\alpha$ szögre (valós számra) $\\sin^2\\alpha + \\cos^2\\alpha = 1$.",
+  "method": "Az egységkörrel",
+  "steps": [
+   "Derékszögű koordináta-rendszerben vegyük az origó középpontú egységkört, és legyen $P$ az a pont, amelybe az $(1; 0)$ pont az origó körüli $\\alpha$ szögű elforgatással jut.",
+   "A szögfüggvények általános definíciója szerint $P$ koordinátái $(\\cos\\alpha; \\sin\\alpha)$, és mivel $P$ az egységkörön van, $OP = 1$.",
+   "A két pont távolságának képletével $OP = \\sqrt{(\\cos\\alpha - 0)^2 + (\\sin\\alpha - 0)^2} = \\sqrt{\\cos^2\\alpha + \\sin^2\\alpha}$.",
+   "Összevetve a két kifejezést: $\\sqrt{\\cos^2\\alpha + \\sin^2\\alpha} = 1$.",
+   "Tehát négyzetre emelve $\\sin^2\\alpha + \\cos^2\\alpha = 1$ minden $\\alpha$-ra."
+  ],
+  "decoys": [
+   "Mivel $\\sin\\alpha + \\cos\\alpha = 1$, ezt négyzetre emelve kapjuk az állítást.",
+   "A szögfüggvények definíciója szerint $P$ koordinátái $(\\sin\\alpha; \\cos\\alpha)$."
+  ],
+  "note": "Hegyesszögre a derékszögű háromszögből is látszik ($\\frac{a^2 + b^2}{c^2} = 1$), de az egységkörös bizonyítás minden szögre érvényes. Alkalmazás: egyik szögfüggvényből a másik kiszámítása (előjelvizsgálattal)."
+ }
+]
