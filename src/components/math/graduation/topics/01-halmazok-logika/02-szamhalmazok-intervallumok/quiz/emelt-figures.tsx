@@ -20,7 +20,7 @@ export function EmeltParamInterval({
   aFrom = 1,
   aTo = 5,
   paramLabel = 'Bₐ = [a; a + 2[',
-  ariaLabel = 'Rögzített A intervallum és eltolható paraméteres B_a intervallum számegyenesen',
+  ariaLabel = 'Rögzített A intervallum és eltolható paraméteres Bₐ intervallum számegyenesen',
 }: {
   aFrom?: number;
   aTo?: number;
@@ -47,15 +47,15 @@ export function EmeltParamInterval({
       <circle cx={xOf(aFrom)} cy={62} r={5} fill={PURPLE} stroke={PURPLE} strokeWidth={2} />
       <circle cx={xOf(aTo)} cy={62} r={5} fill={PURPLE} stroke={PURPLE} strokeWidth={2} />
 
-      {/* Mozgó B_a vázlatosan (szaggatott keret) */}
-      <rect x={xOf(2.4)} y={14} width={xOf(4.4) - xOf(2.4)} height={22} rx={6} fill="#fff1f2" stroke={ROSE} strokeWidth={1.5} strokeDasharray="4 3" />
+      {/* Mozgó Bₐ vázlatosan (szaggatott keret) */}
+      <rect x={xOf(1.7)} y={14} width={xOf(5.1) - xOf(1.7)} height={22} rx={6} fill="#fff1f2" stroke={ROSE} strokeWidth={1.5} strokeDasharray="4 3" />
       <text x={xOf(3.4)} y={29} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ROSE}>
         {paramLabel}
       </text>
-      <text x={xOf(1.6)} y={29} textAnchor="middle" fontSize={14} fontWeight={700} fill={ROSE}>
+      <text x={xOf(1.1)} y={29} textAnchor="middle" fontSize={14} fontWeight={700} fill={ROSE}>
         ←
       </text>
-      <text x={xOf(5.2)} y={29} textAnchor="middle" fontSize={14} fontWeight={700} fill={ROSE}>
+      <text x={xOf(5.7)} y={29} textAnchor="middle" fontSize={14} fontWeight={700} fill={ROSE}>
         →
       </text>
 

@@ -104,7 +104,7 @@ c) „Minden rombusz négyzet.”`,
       },
       {
         text: `**c)** *Tagadás:* „Van olyan rombusz, amely nem négyzet.”
-*Igazságérték:* Az eredeti állítás **hamis** (ellenpélda: egy $60°$-os és $120°$-os szögű rombusz nem négyzet).`,
+*Igazságérték:* Az eredeti állítás **hamis** (ellenpélda: egy $60^\\circ$-os és $120^\\circ$-os szögű rombusz nem négyzet).`,
       },
     ],
     answer: `a) Tagadás: „Van olyan kétjegyű, 5-re végződő szám, amely nem osztható 10-zel.” (eredeti: H); b) Tagadás: „Minden pozitív egész szám négyzete nagyobb vagy egyenlő önmagánál.” (eredeti: H); c) Tagadás: „Van olyan rombusz, amely nem négyzet.” (eredeti: H).`,

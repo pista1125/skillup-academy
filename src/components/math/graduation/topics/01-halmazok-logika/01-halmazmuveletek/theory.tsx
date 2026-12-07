@@ -375,7 +375,7 @@ Tehát $|A \\cup B \\cup C| = 103 - 32 + 3 = 74$, és egyikkel sem osztható $10
         question: `Hány olyan 1 és 60 közötti egész szám van, amely osztható 4-gyel vagy 6-tal?`,
         options: ['$25$', '$20$', '$23$'],
         correct: 1,
-        feedback: `4-gyel osztható $60/4 = 15$, 6-tal osztható $60/6 = 10$, mindkettővel ($\text{lkkt}(4;6) = 12$) osztható $60/12 = 5$. A szita szerint $15 + 10 - 5 = 20$. (A 23 a hibás $4 \\cdot 6 = 24$-es osztásból jönne.)`,
+        feedback: `4-gyel osztható $60/4 = 15$, 6-tal osztható $60/6 = 10$, mindkettővel ($\\text{lkkt}(4;6) = 12$) osztható $60/12 = 5$. A szita szerint $15 + 10 - 5 = 20$. (A 23 a hibás $4 \\cdot 6 = 24$-es osztásból jönne.)`,
       },
       {
         question: `Három halmazra $|A| = 20$, $|B| = 18$, $|C| = 15$, a három páros metszet $7$, $6$, $5$, a hármas metszet $2$. Mennyi $|A \\cup B \\cup C|$?`,

@@ -106,11 +106,11 @@ export const logikaQuizKozep: PracticeQuizSet = {
       options: [
         '„Minden prímszám páratlan.”',
         '„Van olyan negatív szám, amelynek a négyzete negatív.”',
-        '„Van olyan háromszög, amelynek belső szögei összege $200°$.”',
+        '„Van olyan háromszög, amelynek belső szögei összege $200^\\circ$.”',
         '„Minden négyzet téglalap.”',
       ],
       correctAnswer: 3,
-      explanation: `Minden négyzetnek négy derékszöge van, tehát minden négyzet téglalap (**I**). Az első hamis (ellenpélda: $2$ páros prím); a második hamis (valós szám négyzete mindig $\\ge 0$); a negyedik hamis (háromszög szögeinek összege mindig $180°$).`,
+      explanation: `Minden négyzetnek négy derékszöge van, tehát minden négyzet téglalap (**I**). Az első hamis (ellenpélda: $2$ páros prím); a második hamis (valós szám négyzete mindig $\\ge 0$); a negyedik hamis (háromszög szögeinek összege mindig $180^\\circ$).`,
       questionTypeBadge: 'Igaz vagy hamis?',
     },
     {

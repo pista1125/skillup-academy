@@ -66,7 +66,7 @@ export const kombinacioTheory: GradLessonBlock[] = [
 Mivel egy halmazban az elemek **sorrendje nem számít** és minden elem **legfeljebb egyszer** szerepelhet, a $k$-adosztályú kombinációk száma megegyezik az $n$-elemű halmaz $k$-elemű részhalmazainak számával. Jele:
 
 $$
-C_n^k = \\binom{n}{k} \\quad (\\text{kiolvasva: „}n\\text{ alatt a }k\\text{”}).
+C_n^k = \\binom{n}{k} \\quad (\\text{kiolvasva: } n \\text{ alatt a } k).
 $$`,
   },
   {

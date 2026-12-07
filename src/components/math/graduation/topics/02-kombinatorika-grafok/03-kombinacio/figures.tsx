@@ -364,7 +364,7 @@ export function PascalSymmetryAndRowSums() {
             <line x1="358" y1={y} x2="386" y2={y} stroke={GRID} strokeWidth="1.6" />
             <rect x="392" y={y - 12} width="106" height="24" rx="7" fill={INDIGO_BG} stroke={INDIGO} strokeWidth="1.2" />
             <text x="445" y={y + 4} textAnchor="middle" fontSize="11.5" fontWeight="700" fill={DARK_INDIGO}>
-              2^{r} = {sum}
+              2<tspan dy="-4" fontSize="8.5">{r}</tspan><tspan dy="4"> = {sum}</tspan>
             </text>
           </g>
         );

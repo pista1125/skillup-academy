@@ -190,6 +190,17 @@ function assertValidSvg(node: ReactNode, label: string) {
   expect(html, `${label} missing aria-label`).toMatch(/aria-label="[^"]+"/);
   expect(html, `${label} contains NaN`).not.toContain('NaN');
   expect(html, `${label} contains undefined`).not.toContain('undefined');
+  const textContent = html.replace(/<[^>]+>/g, ' ');
+  expect(textContent, `${label} SVG text contains raw caret (^)`).not.toMatch(/[0-9a-zA-Z)]\^[0-9a-zA-Z({\-+]/);
+  expect(textContent, `${label} SVG text contains raw underscore (_)`).not.toMatch(/[a-zA-Z]_[a-zA-Z0-9]/);
+}
+
+function assertCleanPlainText(text: string, label: string) {
+  const withoutSetDiff = text.replace(/\s\\\s/g, ' ');
+  expect(withoutSetDiff, `${label} plain text contains raw '$'`).not.toContain('$');
+  expect(withoutSetDiff, `${label} plain text contains raw '^'`).not.toMatch(/[0-9a-zA-Z)]\^[0-9a-zA-Z({\-+]/);
+  expect(withoutSetDiff, `${label} plain text contains raw '_'`).not.toMatch(/[a-zA-Z]_[a-zA-Z0-9]/);
+  expect(withoutSetDiff, `${label} plain text contains raw LaTeX command`).not.toMatch(/\\[a-zA-Z]+/);
 }
 
 function assertValidMarkdown(text: string, label: string, inline = false) {
@@ -357,6 +368,7 @@ describe('Érettségi – 2. témakör (2. Kombinatorika és gráfok)', () => {
 
           expect(q.explanation.trim().length).toBeGreaterThan(30);
           expect(q.questionTypeBadge.trim().length).toBeGreaterThan(1);
+          assertCleanPlainText(q.questionTypeBadge, `${q.id}.questionTypeBadge`);
 
           if (q.figure) figCount++;
         }
@@ -367,6 +379,7 @@ describe('Érettségi – 2. témakör (2. Kombinatorika és gráfok)', () => {
         expect(quiz.cheatSheets?.length ?? 0).toBe(3);
         quiz.cheatSheets?.forEach((card) => {
           expect(card.title.trim().length).toBeGreaterThan(0);
+          assertCleanPlainText(card.title, `${spec.id} ${level} cheatSheet.title`);
           expect(card.items.length).toBeGreaterThanOrEqual(3);
         });
       }

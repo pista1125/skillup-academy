@@ -348,7 +348,7 @@ export const grafokQuizEmelt: PracticeQuizSet = {
       ],
     },
     {
-      title: 'Komplementer gráf ($\\overline{G}$)',
+      title: 'Komplementer gráf (Ḡ)',
       items: [
         'Fokszám: $d_{\\overline{G}}(v) = (n - 1) - d_G(v)$.',
         'Élszám: $|E(G)| + |E(\\overline{G})| = \\binom{n}{2} = \\frac{n(n - 1)}{2}$.',

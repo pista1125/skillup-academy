@@ -104,7 +104,7 @@ export function TriangleAnglesFig({ maxWidth = 340 }: { maxWidth?: number }) {
     >
       {/* Párhuzamos egyenes C-n át */}
       <line x1={40} y1={40} x2={300} y2={40} stroke={PURPLE} strokeWidth={2} strokeDasharray="6 4" />
-      <text x={294} y={32} fontSize={12} fontWeight={700} fill={PURPLE}>
+      <text x={300} y={32} textAnchor="end" fontSize={12} fontWeight={700} fill={PURPLE}>
         e ∥ AB
       </text>
 
@@ -182,7 +182,7 @@ export function ParityTilesFig({ maxWidth = 340 }: { maxWidth?: number }) {
       <text x={293} y={60} textAnchor="middle" fontSize={14} fontWeight={700} fill={MUTED}>
         ?
       </text>
-      <text x={170} y={114} textAnchor="middle" fontSize={10.5} fill={MUTED}>
+      <text x={170} y={114} textAnchor="middle" fontSize={9.8} fill={MUTED}>
         Két tetszőleges páratlan szám: 2a + 1 és 2b + 1 (a, b ∈ ℤ)
       </text>
     </svg>

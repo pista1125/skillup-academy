@@ -226,7 +226,7 @@ b) Sorold fel egy lehetséges módon a még hátralévő mérkőzéseket!`,
 Ellenőrzés: 6 különböző él, minden fokszám pontosan stimmel.`,
       },
     ],
-    answer: `a) **9** lejátszott és **6** hátralévő meccs; b) egy lehetséges hátralévő lista: **$E–F, E–C, E–A, F–D, F–B, C–D$**.`,
+    answer: `a) **9** lejátszott és **6** hátralévő meccs; b) egy lehetséges hátralévő lista: **$E-F, E-C, E-A, F-D, F-B, C-D$**.`,
   },
 
   // ── Emelt szintű feladatok ─────────────────────────────────

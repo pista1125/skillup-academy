@@ -592,7 +592,7 @@ export function CantorDiagonalGrid({ maxWidth = 500 }: { maxWidth?: number }) {
 
   return (
     <svg
-      viewBox="0 0 460 264"
+      viewBox="0 0 460 278"
       role="img"
       aria-label="Cantor-féle átlós bejárás a pozitív racionális számok megszámlálhatóságához"
       style={{ maxWidth }}
@@ -659,8 +659,11 @@ export function CantorDiagonalGrid({ maxWidth = 500 }: { maxWidth?: number }) {
         }),
       )}
 
-      <text x={234} y={252} textAnchor="middle" fontSize={12} fontWeight={600} fill={SLATE}>
-        Sorrend: 1/1,  1/2,  2/1,  3/1,  1/3,  1/4,  2/3,  3/2,  4/1, …  (minden p/q sorra kerül!)
+      <text x={230} y={252} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={SLATE}>
+        Sorrend: 1/1, 1/2, 2/1, 3/1, 1/3, 1/4, 2/3, 3/2, 4/1, …
+      </text>
+      <text x={230} y={268} textAnchor="middle" fontSize={11} fill={MUTED}>
+        (minden p/q sorra kerül!)
       </text>
     </svg>
   );

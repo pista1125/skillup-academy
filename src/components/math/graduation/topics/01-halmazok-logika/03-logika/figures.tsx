@@ -163,7 +163,7 @@ export function ImplicationEquivalenceTable() {
         );
       })}
 
-      <text x={230} y={208} textAnchor="middle" fontSize={11.5} fill={MUTED}>
+      <text x={230} y={208} textAnchor="middle" fontSize={10} fill={MUTED}>
         Az implikáció csak az I ⇒ H esetben hamis; az ekvivalencia azonos értékeknél igaz.
       </text>
     </svg>
@@ -295,7 +295,7 @@ export function QuantifierFlipDiagram() {
         pl. „Egyik prím sem páros.”
       </text>
 
-      <text x={245} y={205} textAnchor="middle" fontSize={11} fill={MUTED}>
+      <text x={245} y={205} textAnchor="middle" fontSize={10.5} fill={MUTED}>
         Szabály: a kvantor átfordul (minden ↔ van olyan), és a tulajdonságot is tagadjuk!
       </text>
     </svg>
@@ -510,7 +510,7 @@ export function XorCompareTable() {
         );
       })}
 
-      <text x={230} y={205} textAnchor="middle" fontSize={11.2} fill={MUTED}>
+      <text x={230} y={205} textAnchor="middle" fontSize={10.5} fill={MUTED}>
         A ⊕ B pontosan akkor igaz, ha A és B különböző (vagyis A ⊕ B ≡ ¬(A ⇔ B)).
       </text>
     </svg>

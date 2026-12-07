@@ -267,7 +267,7 @@ Több, páronként diszjunkt esetre ugyanez igaz: $|A_1 \\cup A_2 \\cup \\dots \
     body: `Ha az összes eset halmaza $U$, és a jó esetek halmaza $A$, akkor a rossz (nem jó) esetek halmaza $\\overline{A} = U \\setminus A$, és
 
 $$
-|A| = |U| - |\\overline{A}| \\quad \\text{(„jó = összes − rossz”)}.
+|A| = |U| - |\\overline{A}| \\quad (\\text{jó} = \\text{összes} - \\text{rossz}).
 $$
 
 Tipikus fordítások:

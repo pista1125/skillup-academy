@@ -405,7 +405,7 @@ export function PigeonholeSquare({ maxWidth = 340 }: { maxWidth?: number }) {
 
   return (
     <svg
-      viewBox="0 0 340 218"
+      viewBox="0 0 340 230"
       className="w-full h-auto block mx-auto"
       style={{ maxWidth }}
       role="img"
@@ -455,8 +455,11 @@ export function PigeonholeSquare({ maxWidth = 340 }: { maxWidth?: number }) {
         1
       </text>
 
-      <text x={170} y={204} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={DARK_PURPLE}>
-        5 pont, 4 kis négyzet → 2 pont egy 1×1-es negyedben (d ≤ √2)
+      <text x={170} y={202} textAnchor="middle" fontSize={11} fontWeight={700} fill={DARK_PURPLE}>
+        5 pont, 4 kis négyzet →
+      </text>
+      <text x={170} y={218} textAnchor="middle" fontSize={11} fontWeight={700} fill={DARK_PURPLE}>
+        2 pont egy 1×1-es negyedben (d ≤ √2)
       </text>
     </svg>
   );
