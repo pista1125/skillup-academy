@@ -1,0 +1,367 @@
+import type { PracticeQuizSet } from '../../../../types';
+import {
+  EmeltComplementFig,
+  EmeltDisjointTrianglesFig,
+  EmeltIsoPairFig,
+  EmeltNotTreeFig,
+  EmeltWalkGraphFig,
+} from './emelt-figures';
+
+/**
+ * 2.4 Gráfok alapjai – emelt szintű gyakorló kvíz (érettségi).
+ * easy: séta/út/körséta/kör, komplementer élszáma és fokszáma, K_n élszáma, izomorfia alapjai;
+ * medium: komplementer fokszámsorozata, nem-izomorfia indoklása, fokszámsorozat realizálhatósága, önkomplementer feltétel;
+ * hard: önkomplementer n-ek, nem izomorf reguláris gráfok és fák száma, egyszerre fa G és Ḡ, biztos összefüggőség élszáma.
+ */
+export const grafokQuizEmelt: PracticeQuizSet = {
+  easy: [
+    {
+      id: 'grf-e-e-1',
+      question: `Az ábrán látható gráfon az $A - B - E - B - D$ csúcssorozat melyik fogalomnak felel meg (a legszűkebb kategória)?`,
+      options: ['Út', 'Séta', 'Körséta', 'Kör'],
+      correctAnswer: 1,
+      explanation: `Mivel $A \\ne D$, a sorozat nyílt (nem körséta és nem kör). Mivel a $B$ csúcs (és a $BE$ él) kétszer szerepel, nem lehet út – tehát **séta**.`,
+      questionTypeBadge: 'Séta és út',
+      figure: <EmeltWalkGraphFig />,
+    },
+    {
+      id: 'grf-e-e-2',
+      question: `Hány éle van az ábrán látható 5 csúcsú $G$ gráf **komplementerének** ($\\overline{G}$)?`,
+      options: ['$6$', '$4$', '$5$', '$10$'],
+      correctAnswer: 0,
+      explanation: `Az 5 csúcsú teljes gráfnak ($K_5$) $\\frac{5 \\cdot 4}{2} = 10$ éle van. A $G$ gráfnak 4 éle van, ezért $|E(\\overline{G})| = 10 - 4 = 6$.`,
+      questionTypeBadge: 'Komplementer élszáma',
+      figure: <EmeltComplementFig />,
+    },
+    {
+      id: 'grf-e-e-3',
+      question: `Hány éle van a 9 csúcsú teljes gráfnak ($K_9$)?`,
+      options: ['$72$', '$45$', '$36$', '$27$'],
+      correctAnswer: 2,
+      explanation: `$|E(K_9)| = \\binom{9}{2} = \\frac{9 \\cdot 8}{2} = 36$. A 72 a 2-vel való osztás elhagyása.`,
+      questionTypeBadge: 'Teljes gráf',
+    },
+    {
+      id: 'grf-e-e-4',
+      question: `Egy 8 csúcsú egyszerű $G$ gráf egyik $v$ csúcsának fokszáma $5$. Mekkora ugyanennek a $v$ csúcsnak a fokszáma a komplementer $\\overline{G}$ gráfban?`,
+      options: ['$3$', '$5$', '$4$', '$2$'],
+      correctAnswer: 3,
+      explanation: `Minden $v$ csúcsra $d_G(v) + d_{\\overline{G}}(v) = n - 1 = 7$, ezért $d_{\\overline{G}}(v) = 7 - 5 = 2$. (A 3 a tipikus hiba: $n$-ből vontuk ki $n - 1$ helyett.)`,
+      questionTypeBadge: 'Komplementer fokszáma',
+    },
+    {
+      id: 'grf-e-e-5',
+      question: `Legfeljebb hány **élből** állhat egy **út** egy $n$ csúcsú egyszerű gráfban?`,
+      options: ['$n - 1$', '$n$', '$\\frac{n(n-1)}{2}$', '$n - 2$'],
+      correctAnswer: 0,
+      explanation: `Az útban minden csúcs különböző, ezért legfeljebb $n$ csúcs szerepelhet benne, amelyek között legfeljebb $n - 1$ él van.`,
+      questionTypeBadge: 'Út hossza',
+    },
+    {
+      id: 'grf-e-e-6',
+      question: `Egy 7 csúcsú egyszerű $G$ gráfnak 9 éle van. Hány éle van a komplementer $\\overline{G}$ gráfnak?`,
+      options: ['$14$', '$12$', '$11$', '$19$'],
+      correctAnswer: 1,
+      explanation: `$|E(K_7)| = \\frac{7 \\cdot 6}{2} = 21$, tehát $|E(\\overline{G})| = 21 - 9 = 12$.`,
+      questionTypeBadge: 'Komplementer élszáma',
+    },
+    {
+      id: 'grf-e-e-7',
+      question: `Melyik állítás **biztosan igaz** két izomorf egyszerű gráfra ($G_1 \\cong G_2$)?`,
+      options: [
+        'Csak a csúcsaik száma egyezik meg, a fokszámaik eltérhetnek',
+        'A síkbeli rajzuk pontosan egybevágó',
+        'Azonos a fokszámsorozatuk és a komponenseik száma is',
+        'Mindkettő összefüggő',
+      ],
+      correctAnswer: 2,
+      explanation: `Az izomorfia élőrző bijekció a csúcsok között, ezért megőrzi a csúcsszámot, élszámot, fokszámsorozatot, komponensek számát és a körök hosszát is. Nem kell, hogy összefüggők legyenek, és a rajzuk is kinézhet másképp.`,
+      questionTypeBadge: 'Izomorfia',
+    },
+    {
+      id: 'grf-e-e-8',
+      question: `Egy $n$ csúcsú egyszerű $G$ gráfra mennyi $|E(G)| + |E(\\overline{G})|$?`,
+      options: ['$n(n - 1)$', '$n^2$', '$2n - 2$', '$\\frac{n(n - 1)}{2}$'],
+      correctAnswer: 3,
+      explanation: `$G$ és $\\overline{G}$ élei pontosan a $K_n$ teljes gráf összes élét adják ki átfedés nélkül, ezért összegük $|E(K_n)| = \\frac{n(n - 1)}{2}$.`,
+      questionTypeBadge: 'Komplementer',
+    },
+    {
+      id: 'grf-e-e-9',
+      question: `Az ábrán látható gráfon a $B - C - D - B$ csúcssorozat mi?`,
+      options: ['Kör', 'Út', 'Nyílt séta', 'Olyan körséta, amely nem kör'],
+      correctAnswer: 0,
+      explanation: `Zárt ($B = B$), 3 élből áll ($BC, CD, DB$), és a kezdő=végponttól eltekintve minden csúcs és él különböző – tehát **kör** (egy 3-as kör, azaz háromszög).`,
+      questionTypeBadge: 'Kör fogalma',
+      figure: <EmeltWalkGraphFig />,
+    },
+    {
+      id: 'grf-e-e-10',
+      question: `Mi az $n$ csúcsú teljes gráf ($K_n$) **komplementer gráfja**?`,
+      options: [
+        'Egy $n$ csúcsú kör ($C_n$)',
+        'Az $n$ csúcsú üres gráf (0 él, $n$ izolált csúcs)',
+        'Egy $n$ csúcsú fa',
+        'Önmaga ($K_n$)',
+      ],
+      correctAnswer: 1,
+      explanation: `A $K_n$-ben minden lehetséges csúcspár között van él, ezért $\\overline{K_n}$-ben egyetlen él sincs: $n$ izolált csúcsból áll.`,
+      questionTypeBadge: 'Komplementer',
+    },
+  ],
+
+  medium: [
+    {
+      id: 'grf-e-m-1',
+      question: `Egy 6 csúcsú egyszerű $G$ gráf fokszámsorozata $(5, 4, 3, 2, 2, 2)$. Mi a komplementer $\\overline{G}$ gráf fokszámsorozata (csökkenő sorrendben)?`,
+      options: [
+        '$(4, 4, 4, 3, 2, 1)$',
+        '$(5, 4, 3, 2, 2, 2)$',
+        '$(3, 3, 3, 2, 1, 0)$',
+        '$(3, 3, 2, 2, 1, 0)$',
+      ],
+      correctAnswer: 2,
+      explanation: `Mivel $n - 1 = 5$, minden fokszámot $5$-ből vonunk ki: $5-5=0$, $5-4=1$, $5-3=2$, $5-2=3$ (háromszor). Csökkenő sorrendben: $(3, 3, 3, 2, 1, 0)$.`,
+      questionTypeBadge: 'Komplementer fokszámsorozat',
+    },
+    {
+      id: 'grf-e-m-2',
+      question: `Izomorf-e az ábrán látható $G_1$ és $G_2$ gráf?`,
+      options: [
+        'Nem, mert $G_2$-ben van háromszög, míg $G_1$-ben nincs',
+        'Igen, mert mindkettő 6 csúcsú, 7 élű és összefüggő',
+        'Igen, mert mindkettő fokszámsorozata $(3, 3, 2, 2, 2, 2)$',
+        'Nem, mert $G_1$ nem összefüggő',
+      ],
+      correctAnswer: 0,
+      explanation: `Mindkét gráf 6 csúcsú, 7 élű, összefüggő és $(3,3,2,2,2,2)$ fokszámsorozatú – mégsem izomorfak! $G_2$-ben a rövid átló háromszöget (3-as kört) alkot, míg $G_1$-ben csak 4-es és 6-os körök vannak.`,
+      questionTypeBadge: 'Izomorfia vizsgálat',
+      figure: <EmeltIsoPairFig />,
+    },
+    {
+      id: 'grf-e-m-3',
+      question: `Melyik állítás **igaz** az ábrán látható $G$ gráf ($K_3 \\cup K_3$) komplementerére ($\\overline{G}$)?`,
+      options: [
+        'Nem összefüggő, és 6 éle van',
+        'Összefüggő, 9 éle van, és minden csúcsa 3 fokú',
+        'Összefüggő, 12 éle van, és minden csúcsa 4 fokú',
+        'Fa, mert 6 csúcsa van',
+      ],
+      correctAnswer: 1,
+      explanation: `$G$-nek 6 éle van, minden fokszáma $2$. Így $\\overline{G}$-nek $15 - 6 = 9$ éle van, minden fokszáma $5 - 2 = 3$, és mivel $G$ nem összefüggő, $\\overline{G}$ biztosan összefüggő (valójában a $K_{3,3}$ gráf).`,
+      questionTypeBadge: 'Komplementer szerkezete',
+      figure: <EmeltDisjointTrianglesFig />,
+    },
+    {
+      id: 'grf-e-m-4',
+      question: `Egy 8 csúcsú egyszerű $G$ gráfnak 11 éle van. Lehet-e $G$ izomorf a saját komplementerével ($G \\cong \\overline{G}$)?`,
+      options: [
+        'Igen, mert 8 páros szám',
+        'Igen, ha $G$ összefüggő',
+        'Nem, mert $G \\cong \\overline{G}$ esetén mindkettőnek 16 éle lenne',
+        'Nem, mert $G \\cong \\overline{G}$ esetén mindkettőnek 14 éle kellene hogy legyen',
+      ],
+      correctAnswer: 3,
+      explanation: `Ha $G \\cong \\overline{G}$, akkor az élszámaik egyenlők: $|E(G)| = |E(\\overline{G})| = \\frac{|E(K_8)|}{2} = \\frac{28}{2} = 14$. Mivel $|E(G)| = 11 \\ne 14$, biztosan nem lehetnek izomorfak.`,
+      questionTypeBadge: 'Önkomplementer gráf',
+    },
+    {
+      id: 'grf-e-m-5',
+      question: `Az ábrán látható 7 csúcsú, 6 élű $G$ gráfról melyik állítás **igaz**?`,
+      options: [
+        'Fa, és $\\overline{G}$-nek 15 éle van',
+        'Nem fa (mert nem összefüggő és van benne kör), és $\\overline{G}$-nek 15 éle van',
+        'Nem fa, és $\\overline{G}$-nek 14 éle van',
+        'Nem fa, és $\\overline{G}$ sem összefüggő',
+      ],
+      correctAnswer: 1,
+      explanation: `Bár $n - 1 = 6$ éle van, $G$ 2 komponensű és tartalmazza az $A-B-C$ háromszöget, tehát nem fa. Komplementere a tétel miatt összefüggő, élszáma pedig $|E(K_7)| - 6 = 21 - 6 = 15$.`,
+      questionTypeBadge: 'Fa és komplementer',
+      figure: <EmeltNotTreeFig />,
+    },
+    {
+      id: 'grf-e-m-6',
+      question: `Melyik 4 elemű fokszámsorozat **nem valósítható meg** egyszerű gráffal?`,
+      options: [
+        '$(3, 3, 2, 2)$',
+        '$(3, 2, 2, 1)$',
+        '$(3, 3, 3, 1)$',
+        '$(2, 2, 2, 2)$',
+      ],
+      correctAnswer: 2,
+      explanation: `A $(3, 3, 3, 1)$ sorozatban három 3 fokú csúcs van, amelyek mindegyike össze van kötve a maradék 3 csúccsal, így a 4. csúcs fokszáma is legalább 3 lenne (ellentmondás az $1$-gyel). A többi megvalósítható: $K_4$ mínusz egy él, háromszög egy levéllel, illetve $C_4$.`,
+      questionTypeBadge: 'Realizálhatóság',
+    },
+    {
+      id: 'grf-e-m-7',
+      question: `Hány éle van egy 9 csúcsú **önkomplementer** egyszerű gráfnak ($G \\cong \\overline{G}$)?`,
+      options: ['$18$', '$16$', '$20$', 'Nem létezik ilyen gráf'],
+      correctAnswer: 0,
+      explanation: `$|E(K_9)| = \\frac{9 \\cdot 8}{2} = 36$. Mivel $G \\cong \\overline{G}$, az éleik száma egyenlő, tehát $|E(G)| = 36 / 2 = 18$.`,
+      questionTypeBadge: 'Önkomplementer gráf',
+    },
+    {
+      id: 'grf-e-m-8',
+      question: `Egy 10 csúcsú egyszerű $G$ gráf két különálló komponensből áll: egy $K_4$ és egy $K_6$ teljes gráfból. Hány éle van a komplementer $\\overline{G}$ gráfnak?`,
+      options: ['$21$', '$25$', '$24$', '$20$'],
+      correctAnswer: 2,
+      explanation: `$|E(G)| = \\binom{4}{2} + \\binom{6}{2} = 6 + 15 = 21$. Mivel $|E(K_{10})| = \\frac{10 \\cdot 9}{2} = 45$, így $|E(\\overline{G})| = 45 - 21 = 24$. (Közvetlenül is: $\\overline{G}$-ben pontosan a két komponens közötti $4 \\cdot 6 = 24$ él fut.)`,
+      questionTypeBadge: 'Komplementer élszáma',
+    },
+    {
+      id: 'grf-e-m-9',
+      question: `Melyik állítás **hamis** egy egyszerű gráfban található **körsétáról**?`,
+      options: [
+        'A kezdő- és végpontja megegyezik',
+        'Minden kör egyben körséta is',
+        'A körsétában egy belső csúcs többször is szerepelhet',
+        'A körsétában a kezdő- és végponttól eltekintve minden csúcsnak különbözőnek kell lennie',
+      ],
+      correctAnswer: 3,
+      explanation: `Az utolsó állítás a **kör** definíciója, nem a körsétáé! A körsétában (zárt sétában) szabadon ismétlődhetnek belső csúcsok és élek is.`,
+      questionTypeBadge: 'Körséta vs. kör',
+    },
+    {
+      id: 'grf-e-m-10',
+      question: `Egy $n$ csúcsú ($n \\ge 5$) egyszerű $G$ gráf **fa**. Hány éle van a komplementer $\\overline{G}$ gráfnak?`,
+      options: [
+        '$\\frac{(n - 1)(n - 2)}{2}$',
+        '$\\frac{n(n - 1)}{2} - n$',
+        '$\\frac{n(n - 3)}{2}$',
+        '$n - 1$',
+      ],
+      correctAnswer: 0,
+      explanation: `A fa élszáma $n - 1$, ezért $|E(\\overline{G})| = \\frac{n(n - 1)}{2} - (n - 1) = (n - 1)\\left(\\frac{n}{2} - 1\\right) = \\frac{(n - 1)(n - 2)}{2}$. (Próbáld ki $n = 6$-ra: $15 - 5 = 10$, és $\\frac{5 \\cdot 4}{2} = 10$.)`,
+      questionTypeBadge: 'Komplementer képlet',
+    },
+  ],
+
+  hard: [
+    {
+      id: 'grf-e-h-1',
+      question: `Az alábbi csúcsszámok közül melyiknél **biztosan nem létezik** önkomplementer egyszerű gráf ($G \\cong \\overline{G}$)?`,
+      options: ['$n = 4$', '$n = 5$', '$n = 7$', '$n = 8$'],
+      correctAnswer: 2,
+      explanation: `Önkomplementer gráfnál $|E(G)| = \\frac{|E(K_n)|}{2}$, ezért $|E(K_n)| = \\frac{n(n - 1)}{2}$ csak **páros** lehet. $n = 7$ esetén $|E(K_7)| = 21$, ami páratlan, így 7 csúcson biztosan nem létezik önkomplementer gráf! (A többinél $6, 10, 28$ mind páros.)`,
+      questionTypeBadge: 'Önkomplementer feltétel',
+    },
+    {
+      id: 'grf-e-h-2',
+      question: `Hány páronként **nem izomorf**, 7 csúcsú egyszerű gráf létezik, amelyben **minden csúcs fokszáma 2**?`,
+      options: ['$1$', '$2$', '$3$', '$4$'],
+      correctAnswer: 1,
+      explanation: `Minden 2-reguláris egyszerű gráf legalább 3 hosszú körök diszjunkt uniója. A $7$-et legalább 3-as összeadandókra pontosan kétféleképpen bonthatjuk: $7$ ($C_7$) és $4 + 3$ ($C_4 \\cup C_3$). Tehát pontosan **2** ilyen nem izomorf gráf van.`,
+      questionTypeBadge: 'Izomorfia-osztályok',
+    },
+    {
+      id: 'grf-e-h-3',
+      question: `Az alábbi 6 elemű fokszámsorozatok közül melyik **nem valósítható meg** egyszerű gráffal?`,
+      options: [
+        '$(5, 4, 4, 3, 2, 2)$',
+        '$(4, 4, 3, 3, 2, 2)$',
+        '$(3, 3, 3, 3, 2, 2)$',
+        '$(5, 4, 4, 4, 2, 1)$',
+      ],
+      correctAnswer: 3,
+      explanation: `A $(5, 4, 4, 4, 2, 1)$ sorozatnál az 5 fokú mindenkihez kapcsolódik, az 1 fokú csak hozzá; így a három 4 fokú csúcs mindegyike kapcsolódik a maradék 4 csúcshoz, köztük a 2 fokúnak szánt csúcshoz is – annak tehát legalább 4 lenne a fokszáma (ellentmondás). Redukcióval is: $(5,4,4,4,2,1) \\to (3,3,3,1,0) \\to (2,2,0,0) \\to (1,-1,0)$.`,
+      questionTypeBadge: 'Realizálhatóság',
+    },
+    {
+      id: 'grf-e-h-4',
+      question: `Egy 6 csúcsú fa fokszámsorozata $(3, 3, 1, 1, 1, 1)$. Hány éle és mi a fokszámsorozata a komplementer $\\overline{G}$ gráfnak?`,
+      options: [
+        '10 él, fokszámsorozat: $(4, 4, 4, 4, 2, 2)$',
+        '10 él, fokszámsorozat: $(5, 5, 5, 5, 3, 3)$',
+        '9 él, fokszámsorozat: $(4, 4, 4, 4, 2, 2)$',
+        '11 él, fokszámsorozat: $(4, 4, 4, 4, 3, 3)$',
+      ],
+      correctAnswer: 0,
+      explanation: `A 6 csúcsú fának $5$ éle van, ezért $|E(\\overline{G})| = 15 - 5 = 10$. Mivel $n - 1 = 5$, $\\overline{G}$ fokszámai $5 - 3 = 2$ (kétszer) és $5 - 1 = 4$ (négyszer), csökkenő sorrendben $(4, 4, 4, 4, 2, 2)$.`,
+      questionTypeBadge: 'Fa komplementere',
+    },
+    {
+      id: 'grf-e-h-5',
+      question: `Hány páronként **nem izomorf fa** létezik **5 csúcson**?`,
+      options: ['$2$', '$3$', '$4$', '$5$'],
+      correctAnswer: 1,
+      explanation: `5 csúcsú fa fokszámainak összege $2 \\cdot 4 = 8$, legalább 2 levele van, és a legnagyobb fokszám $2, 3$ vagy $4$ lehet:
+- max. fokszám 4: csillaggráf, $(4, 1, 1, 1, 1)$;
+- max. fokszám 3: $(3, 2, 1, 1, 1)$ (egyféle szerkezet);
+- max. fokszám 2: út ($P_5$), $(2, 2, 2, 1, 1)$.
+Összesen pontosan **3** nem izomorf 5 csúcsú fa létezik.`,
+      questionTypeBadge: 'Fák leszámlálása',
+    },
+    {
+      id: 'grf-e-h-6',
+      question: `Melyik $n \\ge 2$ csúcsszám esetén lehet egy $n$ csúcsú egyszerű $G$ gráf és a komplementere ($\\overline{G}$) **egyszerre fa**?`,
+      options: [
+        'Csak $n = 3$ esetén',
+        'Minden $n \\ge 4$ páros szám esetén',
+        'Csak $n = 4$ esetén',
+        'Egyetlen $n \\ge 2$ esetén sem',
+      ],
+      correctAnswer: 2,
+      explanation: `Ha mindkettő fa, akkor mindkettőnek $n - 1$ éle van, tehát $(n - 1) + (n - 1) = \\frac{n(n - 1)}{2}$. Mivel $n - 1 > 0$, oszthatunk vele: $2 = \\frac{n}{2} \\implies n = 4$. És $n = 4$-re valóban működik: a $P_4$ út komplementere is $P_4$!`,
+      questionTypeBadge: 'Fa és komplementer',
+    },
+    {
+      id: 'grf-e-h-7',
+      question: `Egy 8 csúcsú egyszerű $G$ gráf **nem összefüggő**. Legalább hány éle van a komplementer $\\overline{G}$ gráfnak?`,
+      options: ['$8$', '$6$', '$14$', '$7$'],
+      correctAnswer: 3,
+      explanation: `$|E(\\overline{G})| = 28 - |E(G)|$, tehát $\\overline{G}$-nek akkor van a legkevesebb éle, ha $G$-nek a legtöbb. Egy 8 csúcsú nem összefüggő egyszerű gráfnak legfeljebb $\\binom{7}{2} = 21$ éle lehet ($K_7 \\cup K_1$), ezért $|E(\\overline{G})| \\ge 28 - 21 = 7$. (Ez a $K_{1,7}$ csillaggráf.)`,
+      questionTypeBadge: 'Szélsőérték',
+    },
+    {
+      id: 'grf-e-h-8',
+      question: `Egy 7 csúcsú egyszerű gráfban minden csúcs fokszáma **legalább 3**. Legalább hány éle van a gráfnak?`,
+      options: ['$11$', '$10$', '$12$', '$14$'],
+      correctAnswer: 0,
+      explanation: `A fokszámok összege legalább $7 \\cdot 3 = 21$, de a kézfogás-tétel miatt a fokszámok összege **páros**, tehát legalább $22$. Így $|E| \\ge 22 / 2 = 11$ (és a $(4, 3, 3, 3, 3, 3, 3)$ sorozat meg is valósítható).`,
+      questionTypeBadge: 'Minimális élszám',
+    },
+    {
+      id: 'grf-e-h-9',
+      question: `Egy 9 csúcsú egyszerű $G$ gráf minden csúcsának fokszáma $4$. Hány éle van a komplementer $\\overline{G}$ gráfnak?`,
+      options: ['$20$', '$18$', '$16$', '$24$'],
+      correctAnswer: 1,
+      explanation: `$\\overline{G}$-ben minden csúcs fokszáma $(9 - 1) - 4 = 4$, tehát $|E(\\overline{G})| = \\frac{9 \\cdot 4}{2} = 18$. (Ellenőrzés: $|E(G)| = 18$, és $18 + 18 = 36 = |E(K_9)|$.)`,
+      questionTypeBadge: 'Reguláris komplementer',
+    },
+    {
+      id: 'grf-e-h-10',
+      question: `Legalább hány éle kell hogy legyen egy 10 csúcsú egyszerű gráfnak ahhoz, hogy **biztosan összefüggő** legyen?`,
+      options: ['$10$', '$36$', '$37$', '$45$'],
+      correctAnswer: 2,
+      explanation: `Egy 10 csúcsú **nem összefüggő** egyszerű gráfnak legfeljebb $\\binom{9}{2} = 36$ éle lehet ($K_9 \\cup K_1$). Ha ennél eggyel több, azaz **37 éle** van, akkor már biztosan nem fér el két külön komponensben, tehát a gráf garantáltan összefüggő!`,
+      questionTypeBadge: 'Biztos összefüggőség',
+    },
+  ],
+
+  cheatSheets: [
+    {
+      title: 'Séta, út, körséta, kör',
+      items: [
+        '**Séta:** csúcs és él is ismétlődhet. **Út:** minden csúcs különböző (max. $n - 1$ él).',
+        '**Körséta:** zárt séta ($v_0 = v_k$), belső csúcsok ismétlődhetnek.',
+        '**Kör:** zárt, legalább 3 él, csak $v_0 = v_k$ egyezik meg.',
+      ],
+    },
+    {
+      title: 'Komplementer gráf ($\\overline{G}$)',
+      items: [
+        'Fokszám: $d_{\\overline{G}}(v) = (n - 1) - d_G(v)$.',
+        'Élszám: $|E(G)| + |E(\\overline{G})| = \\binom{n}{2} = \\frac{n(n - 1)}{2}$.',
+        '$G$ és $\\overline{G}$ közül **legalább az egyik összefüggő**.',
+      ],
+    },
+    {
+      title: 'Izomorfia és realizálhatóság',
+      items: [
+        'Izomorfia ($G_1 \\cong G_2$): élőrző bijekció. Azonos fokszámsorozat szükséges, de **nem elégséges** ($C_6 \\not\\cong K_3 \\cup K_3$).',
+        'Nem-izomorfia bizonyítása: keress eltérő invariánst (komponensek száma, háromszögek száma, szomszédok fokszáma).',
+        'Redukció (Havel–Hakimi): legnagyobb $d_1$ törlése, következő $d_1$ fokszámból $-1$, ismétlés csupa 0-ig vagy ellentmondásig.',
+      ],
+    },
+  ],
+};

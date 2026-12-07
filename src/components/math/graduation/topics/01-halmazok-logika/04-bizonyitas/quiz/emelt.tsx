@@ -1,0 +1,415 @@
+import type { PracticeQuizSet } from '../../../../types';
+import {
+  GridColoringFig,
+  IndirectFlowFig,
+  InductionTableFig,
+  RemaindersBoxesFig,
+  TrianglePigeonholeFig,
+} from './emelt-figures';
+
+/**
+ * 1.4 Tételek és bizonyítási módszerek – emelt szintű gyakorló kvíz (érettségi).
+ * easy: indirekt feltevés, skatulyaelv alap- és általánosított alak, teljes indukció lépései;
+ * medium: √2/√3/log₂3 irracionalitása, maradékosztályos és geometriai skatulyaelv, indukció oszthatóságra és bázisra;
+ * hard: Eukleidész bizonyítás csapdája, Pólya-féle hibás indukció, ismeretségi gráf, összetett skatulyaelv és egyenlőtlenség-indukció.
+ */
+
+export const bizonyitasQuizEmelt: PracticeQuizSet = {
+  easy: [
+    {
+      id: 'biz-e-e-1',
+      question: `Mi a helyes **indirekt feltevés** az alábbi állítás bizonyításához? *„Ha $n^2$ páros, akkor $n$ is páros.”*`,
+      options: [
+        '$n^2$ páratlan és $n$ páros.',
+        '$n^2$ páros és $n$ páratlan.',
+        '$n^2$ páratlan és $n$ páratlan.',
+        '$n^2$ páros és $n$ páros.',
+      ],
+      correctAnswer: 1,
+      explanation: `Indirekt bizonyításnál a feltétel ($A$: „$n^2$ páros”) igaz marad, az állítás ($B$: „$n$ páros”) helyett pedig a **tagadását** ($\\neg B$: „$n$ páratlan”) tesszük fel. Ebből $n = 2k + 1 \\Rightarrow n^2 = 4k^2 + 4k + 1$ páratlan, ellentmondás! A többi opció rosszul tagadja az $A \\Rightarrow B$ implikációt.`,
+      questionTypeBadge: 'Indirekt feltevés',
+    },
+    {
+      id: 'biz-e-e-2',
+      question: `Egy fiókban 4-féle színű zokni van összekeverve. Legalább hány zoknit kell vakon kivenni ahhoz, hogy **biztosan** legyen köztük egy azonos színű pár?`,
+      options: ['$4$', '$5$', '$8$', '$9$'],
+      correctAnswer: 1,
+      explanation: `4 szín = 4 skatulya. A legrosszabb esetben az első 4 zokni mind különböző színű. Az **5.** zokni a skatulyaelv szerint már biztosan megegyezik valamelyik korábbi színnel ($4 + 1 = 5$). A 4 nem elég; a 8 és 9 feleslegesen sok (a 9 már 3 egyszínűt is garantálna!).`,
+      questionTypeBadge: 'Skatulyaelv alap',
+    },
+    {
+      id: 'biz-e-e-3',
+      question: `Mi a **teljes indukció** két kötelező része egy $n \\ge 1$-re szóló állítás bizonyításánál?`,
+      options: [
+        'Bázislépés ($n = 1$) és indukciós lépés ($k \\Rightarrow k + 1$).',
+        'Kipróbálás $n = 1, 2, 3$-ra és egy ellenpélda keresése.',
+        'Indirekt feltevés és ellentmondás.',
+        'Csak az indukciós lépés ($k \\Rightarrow k + 1$).',
+      ],
+      correctAnswer: 0,
+      explanation: `A teljes indukció elvéhez mindkét lépés elengedhetetlen: a **bázislépés** ($n = n_0$, itt $n = 1$) és az **indukciós lépés** (tetszőleges $k \\ge n_0$-ra $A(k) \\Rightarrow A(k + 1)$). A bázislépés elhagyása hamis állításokra is „működő” álbizonyításhoz vezet.`,
+      questionTypeBadge: 'Teljes indukció elve',
+    },
+    {
+      id: 'biz-e-e-4',
+      question: `Az ábra alapján mi a helyes **indirekt feltevés** a *„$\\sqrt{3}$ irracionális”* tétel bizonyításához?`,
+      options: [
+        '$\\sqrt{3}$ egész szám.',
+        '$\\sqrt{3} = \\frac{p}{q}$, ahol $p, q \\in \\mathbb{Z}^+$ és $(p; q) = 1$.',
+        '$\\sqrt{3}$ negatív valós szám.',
+        '$\\sqrt{3} = \\frac{p}{q}$, ahol $p$ és $q$ mindkettő páros.',
+      ],
+      correctAnswer: 1,
+      explanation: `Az „irracionális” tagadása a **racionális**: felírható $\\frac{p}{q}$ egyszerűsített törtként, ahol $p, q \\in \\mathbb{Z}^+$ és **$(p; q) = 1$** (relatív prímek). Az „egész szám” túl szűk tagadás (a törteket nem zárná ki!), a párosság pedig még nem ismert feltevéskor.`,
+      questionTypeBadge: 'Irracionalitás',
+      figure: <IndirectFlowFig statement="B: „√3 irracionális”" />,
+    },
+    {
+      id: 'biz-e-e-5',
+      question: `13 ember közül biztosan van legalább 2, aki ugyanabban a hónapban született. Legalább hány ember kell ahhoz, hogy biztosan legyen legalább **3**, aki ugyanabban a hónapban született?`,
+      options: ['$24$', '$25$', '$36$', '$37$'],
+      correctAnswer: 1,
+      explanation: `12 hónap (skatulya) van. Az általánosított skatulyaelv szerint $2 \\cdot 12 + 1 = 25$ ember már garantálja, hogy legalább egy hónapban legalább 3-an születtek. 24 ember esetén minden hónapra juthat pontosan 2 fő; a 37 már 4 azonos hónapút garantál.`,
+      questionTypeBadge: 'Általánosított skatulyaelv',
+    },
+    {
+      id: 'biz-e-e-6',
+      question: `Az $1 + 2 + 3 + \\dots + n = \\frac{n(n + 1)}{2}$ állítás teljes indukciós bizonyításában mit jelent a **bázislépés** ($n = 1$)?`,
+      options: [
+        'Feltesszük, hogy $1 + 2 + \\dots + k = \\frac{k(k+1)}{2}$.',
+        'Ellenőrizzük: bal oldal $= 1$, jobb oldal $= \\frac{1 \\cdot 2}{2} = 1$, tehát $n = 1$-re igaz.',
+        'Mindkét oldalhoz hozzáadunk $(k + 1)$-et.',
+        'Kipróbáljuk $n = 100$-ra is.',
+      ],
+      correctAnswer: 1,
+      explanation: `A bázislépés az állítás közvetlen ellenőrzése a kezdő $n_0$ értékre (itt $n = 1$: $1 = \\frac{1 \\cdot 2}{2} = 1$). Az 1. opció az indukciós feltevés, a 3. az indukciós lépés része.`,
+      questionTypeBadge: 'Bázislépés',
+    },
+    {
+      id: 'biz-e-e-7',
+      question: `Az ábrán egy 5-tel való osztás 5 maradékosztálya látható. Legalább hány egész számot kell megadni ahhoz, hogy biztosan legyen köztük kettő, amelynek a **különbsége osztható 5-tel**?`,
+      options: ['$5$', '$6$', '$10$', '$11$'],
+      correctAnswer: 1,
+      explanation: `5 maradékosztály = 5 skatulya. Ha **6** egész számot adunk meg, kettő biztosan ugyanabba a maradékosztályba esik (azonos a 5-ös maradékuk), így a különbségük osztható 5-tel. 5 szám még nem elég (pl. $0, 1, 2, 3, 4$).`,
+      questionTypeBadge: 'Maradékosztályok',
+      figure: <RemaindersBoxesFig modulus={5} />,
+    },
+    {
+      id: 'biz-e-e-8',
+      question: `Melyik állítás **tagadása** az, hogy *„minden $x \\in A$-ra $x > 0$”*?`,
+      options: [
+        'Minden $x \\in A$-ra $x \\le 0$.',
+        'Létezik olyan $x \\in A$, amelyre $x \\le 0$.',
+        'Létezik olyan $x \\in A$, amelyre $x < 0$.',
+        'Minden $x \\in A$-ra $x < 0$.',
+      ],
+      correctAnswer: 1,
+      explanation: `A „minden” ($\\forall$) tagadása „létezik” ($\\exists$), és a $> 0$ tagadása $\\le 0$ (a **0 is** beleesik!). Tehát: *„létezik olyan $x \\in A$, amelyre $x \\le 0$”*. Az 1. és 4. opció túl erős, a 3. elfelejti a $0$ esetet.`,
+      questionTypeBadge: 'Tagadás kvantorral',
+    },
+    {
+      id: 'biz-e-e-9',
+      question: `Az ábrán egy $3 \\times 3$-as tábla 9 mezőjét 2 színnel (piros és kék) színezzük ki. Mit garantál biztosan a skatulyaelv?`,
+      options: [
+        'Minden szín pontosan 4-szer vagy 5-ször szerepel.',
+        'Legalább az egyik színből legalább 5 mező van.',
+        'Legalább az egyik színből legalább 6 mező van.',
+        'Van egy teljesen egyszínű sor.',
+      ],
+      correctAnswer: 1,
+      explanation: `9 mező, 2 szín: $\\lceil 9/2 \\rceil = 5$, tehát **legalább az egyik színből legalább 5 mező** van ($2 \\cdot 4 + 1 = 9$). A 6 nem garantált (lehet 5 piros, 4 kék); az 1. opció hamis (lehet 9 piros, 0 kék is!); az egyszínű sor sem garantált (pl. sakktábla-színezésnél nincs).`,
+      questionTypeBadge: 'Skatulyaelv színezéssel',
+      figure: <GridColoringFig />,
+    },
+    {
+      id: 'biz-e-e-10',
+      question: `Melyik klasszikus szóbeli érettségi tételt szoktuk **teljes indukcióval** bizonyítani?`,
+      options: [
+        '$\\sqrt{2}$ irracionalitása',
+        'Végtelen sok prímszám létezése',
+        'A Bernoulli-egyenlőtlenség: $(1 + x)^n \\ge 1 + nx$ ($x > -1,\\; n \\in \\mathbb{Z}^+$)',
+        'A háromszög belső szögeinek összege $180^\\circ$',
+      ],
+      correctAnswer: 2,
+      explanation: `A **Bernoulli-egyenlőtlenség** minden $n \\ge 1$ egészre szól, klasszikus teljes indukciós tétel. A $\\sqrt{2}$ irracionalitása és a végtelen sok prímszám **indirekt**, a háromszög szögeinek összege pedig **direkt geometriai** bizonyítás.`,
+      questionTypeBadge: 'Szóbeli tételek',
+    },
+  ],
+
+  medium: [
+    {
+      id: 'biz-e-m-1',
+      question: `A $\\sqrt{2}$ irracionalitásának bizonyításában eljutunk a $2q^2 = p^2$ egyenlethez. Miért következik ebből, hogy **$p$ páros**?`,
+      options: [
+        'Mert $q$ páros.',
+        'Mert $p^2$ páros, és páratlan szám négyzete mindig páratlan (vagy a 2 prímszám, így $2 \\mid p^2 \\Rightarrow 2 \\mid p$).',
+        'Mert minden négyzetszám páros.',
+        'Mert $(p; q) = 1$.',
+      ],
+      correctAnswer: 1,
+      explanation: `A $2q^2 = p^2$ egyenletből $p^2$ páros. Ha $p$ páratlan lenne ($2k + 1$), akkor $p^2 = 4k^2 + 4k + 1$ is páratlan lenne, tehát $p$-nek párosnak kell lennie! (Fontos: ez prímszámra igaz; pl. $4 \\mid p^2$-ből nem következik, hogy $4 \\mid p$, mert $p = 2$-re $4 \\mid 4$.)`,
+      questionTypeBadge: '√2 irracionalitása',
+    },
+    {
+      id: 'biz-e-m-2',
+      question: `Az ábrán egy 2 egység oldalú szabályos háromszög 4 kis háromszögre van osztva. Ha **9 pontot** helyezünk el a nagy háromszögben, mit garantál az általánosított skatulyaelv?`,
+      options: [
+        'Legalább 2 pont van egy kis háromszögben, távolságuk $\\le 1$.',
+        'Legalább 3 pont esik ugyanabba a kis háromszögbe (azaz legalább 3 pont páronként $\\le 1$ távolságra van).',
+        'Minden kis háromszögbe legalább 2 pont esik.',
+        'Legalább 4 pont esik ugyanabba a kis háromszögbe.',
+      ],
+      correctAnswer: 1,
+      explanation: `4 kis háromszög (skatulya) és $9 = 2 \\cdot 4 + 1$ pont → az általánosított skatulyaelv szerint **legalább egy kis háromszögbe legalább 3 pont esik**! Az 1. opció gyengébb a valódinál (már 5 pontnál is igaz), a 3. téves („minden” helyett „legalább egy”), a 4.-hez 13 pont kellene.`,
+      questionTypeBadge: 'Geometriai skatulyaelv',
+      figure: <TrianglePigeonholeFig />,
+    },
+    {
+      id: 'biz-e-m-3',
+      question: `A táblázat a $2^n > n^2 + 1$ egyenlőtlenség értékeit mutatja $n = 1, 2, 3, 4, 5$-re. Mi legyen a **bázislépés** ($n_0$), ha teljes indukcióval akarjuk bizonyítani az egyenlőtlenséget minden $n \\ge n_0$-ra?`,
+      options: ['$n_0 = 1$', '$n_0 = 4$', '$n_0 = 5$', '$n_0 = 2$'],
+      correctAnswer: 2,
+      explanation: `A táblázatból: $n = 1$: $2 > 2$ (hamis), $n = 2$: $4 > 5$ (hamis), $n = 3$: $8 > 10$ (hamis), $n = 4$: $16 > 17$ (hamis), **$n = 5$: $32 > 26$ (igaz!)**, és innentől minden $n \\ge 5$-re igaz. Tehát $n_0 = 5$.`,
+      questionTypeBadge: 'Kezdőérték (bázis)',
+      figure: <InductionTableFig />,
+    },
+    {
+      id: 'biz-e-m-4',
+      question: `Teljes indukcióval bizonyítjuk, hogy minden $n \\ge 1$-re $4 \\mid 5^n - 1$. Melyik átírás használja fel közvetlenül az indukciós feltevést ($4 \\mid 5^k - 1$)?`,
+      options: [
+        '$5^{k+1} - 1 = 5(5^k - 1) + 4$',
+        '$5^{k+1} - 1 = 5(5^k - 1) - 4$',
+        '$5^{k+1} - 1 = 4 \\cdot 5^k + 1$',
+        '$5^{k+1} - 1 = 5^k + 4$',
+      ],
+      correctAnswer: 0,
+      explanation: `Ellenőrizzük a zárójelfelbontást: $5(5^k - 1) + 4 = 5^{k+1} - 5 + 4 = 5^{k+1} - 1$ ✓. Mivel $4 \\mid (5^k - 1)$ és $4 \\mid 4$, az összeg is osztható 4-gyel! A többi opció algebrailag sem egyenlő $5^{k+1} - 1$-gyel.`,
+      questionTypeBadge: 'Indukció oszthatóságra',
+    },
+    {
+      id: 'biz-e-m-5',
+      question: `Indirekt módon bizonyítjuk, hogy $\\log_2 5$ irracionális. Ha feltesszük, hogy $\\log_2 5 = \\frac{p}{q}$ ($p, q \\in \\mathbb{Z}^+$), milyen egyenlethez jutunk, ami **ellentmondást** ad?`,
+      options: ['$2p = 5q$', '$2^p = 5^q$', '$p^2 = 5q^2$', '$2^q = 5^p$'],
+      correctAnswer: 1,
+      explanation: `A logaritmus definíciója szerint $\\log_2 5 = \\frac{p}{q} \\Leftrightarrow 2^{p/q} = 5$. Mindkét oldalt $q$-adik hatványra emelve: **$2^p = 5^q$**. A bal oldal páros (utolsó számjegye 2, 4, 6 vagy 8), a jobb oldal páratlan (5-re végződik) – ellentmondás! A $2^q = 5^p$ felcseréli a számlálót és a nevezőt.`,
+      questionTypeBadge: 'Logaritmus irracionalitása',
+    },
+    {
+      id: 'biz-e-m-6',
+      question: `Az $\\frac{1}{1 \\cdot 2} + \\frac{1}{2 \\cdot 3} + \\dots + \\frac{1}{n(n + 1)} = \\frac{n}{n + 1}$ képlet teljes indukciós bizonyításában mit kell hozzáadni az indukciós feltevés jobb oldalához ($\\frac{k}{k + 1}$)?`,
+      options: [
+        '$\\frac{1}{k(k + 1)}$',
+        '$\\frac{1}{(k + 1)(k + 2)}$',
+        '$\\frac{k + 1}{k + 2}$',
+        '$\\frac{1}{k + 1}$',
+      ],
+      correctAnswer: 1,
+      explanation: `Az $n = k + 1$-re vonatkozó összeg utolsó tagja $\\frac{1}{(k + 1)(k + 2)}$. Összeadva: $\\frac{k}{k + 1} + \\frac{1}{(k + 1)(k + 2)} = \\frac{k(k + 2) + 1}{(k + 1)(k + 2)} = \\frac{(k + 1)^2}{(k + 1)(k + 2)} = \\frac{k + 1}{k + 2}$ ✓. A $\\frac{1}{k(k+1)}$ a $k$-adik tag (már benne van!), a $\\frac{k+1}{k+2}$ pedig a cél-eredmény.`,
+      questionTypeBadge: 'Indukció összegképletre',
+    },
+    {
+      id: 'biz-e-m-7',
+      question: `Egy dobozban 10 piros, 10 kék és 10 zöld golyó van. Legalább hány golyót kell vakon kihúzni ahhoz, hogy **biztosan** legyen köztük **4 egyszínű**?`,
+      options: ['$9$', '$10$', '$12$', '$13$'],
+      correctAnswer: 1,
+      explanation: `3 szín (3 skatulya). A legrosszabb esetben minden színből legfeljebb 3-at húzunk ki: $3 \\cdot 3 = 9$ golyó, még nincs 4 egyszínű. A **10.** golyó biztosan 4-re emeli valamelyik színt ($3 \\cdot 3 + 1 = 10$). A 12 és 13 feleslegesen sok (13 már 5 egyszínűt garantál).`,
+      questionTypeBadge: 'Legrosszabb eset',
+    },
+    {
+      id: 'biz-e-m-8',
+      question: `Tudjuk, hogy $\\sqrt{2}$ irracionális. Melyik indirekt lépés bizonyítja, hogy **$3\\sqrt{2} - 1$** is irracionális?`,
+      options: [
+        'Ha $3\\sqrt{2} - 1 = r \\in \\mathbb{Q}$, akkor $\\sqrt{2} = \\frac{r + 1}{3} \\in \\mathbb{Q}$, ellentmondás!',
+        'Mivel $3$ és $1$ racionális, a különbségük irracionális.',
+        'Négyzetre emeljük: $(3\\sqrt{2} - 1)^2 = 19 - 6\\sqrt{2}$, tehát egész.',
+        'Mivel $\\sqrt{2}$ irracionális, bármely vele képzett kifejezés irracionális.',
+      ],
+      correctAnswer: 0,
+      explanation: `Ha $3\\sqrt{2} - 1 = r$ racionális lenne, akkor $\\sqrt{2} = \\frac{r + 1}{3}$ is racionális lenne (mivel a racionális számok zártak összeadásra és nem nulla számmal való osztásra) – ellentmondás! A 4. opció hamis (pl. $\\sqrt{2} \\cdot \\sqrt{2} = 2 \\in \\mathbb{Q}$).`,
+      questionTypeBadge: 'Irracionalitás továbbvitele',
+    },
+    {
+      id: 'biz-e-m-9',
+      question: `A Bernoulli-egyenlőtlenség ($(1 + x)^n \\ge 1 + nx$) teljes indukciós bizonyításában **hol** használjuk ki az $x > -1$ feltételt?`,
+      options: [
+        'A bázislépésben ($n = 1$), különben $1 + x \\ne 1 + x$.',
+        'Az indukciós lépésben, amikor mindkét oldalt megszorozzuk $(1 + x)$-szel, mert csak $1 + x > 0$ esetén nem fordul meg a relációjel.',
+        'A végén, hogy $kx^2 \\ge 0$ legyen.',
+        'Sehol, a tétel minden valós $x$-re igaz.',
+      ],
+      correctAnswer: 1,
+      explanation: `Az indukciós lépésben a $(1 + x)^k \\ge 1 + kx$ egyenlőtlenséget $(1 + x)$-szel szorozzuk. Ehhez **szükséges**, hogy $1 + x > 0$ (azaz $x > -1$), különben a $\\ge$ jel megfordulna! (A $kx^2 \\ge 0$ minden valós $x$-re igaz; $x = -3, n = 3$-ra viszont $(-2)^3 = -8$ és $1 + 3(-3) = -8$, de $x = -3, n = 5$-re $(-2)^5 = -32 < -14$, tehát nem igaz minden $x$-re.)`,
+      questionTypeBadge: 'Feltétel szerepe',
+    },
+    {
+      id: 'biz-e-m-10',
+      question: `Legalább hány egész számot kell kiválasztani az $\\{1, 2, 3, \\dots, 20\\}$ halmazból ahhoz, hogy biztosan legyen köztük kettő, amelynek az **összege 21**?`,
+      options: ['$10$', '$11$', '$12$', '$20$'],
+      correctAnswer: 1,
+      explanation: `Alkossunk **10 párt** (10 skatulya), amelyek összege 21: $\\{1, 20\\},\\; \\{2, 19\\},\\; \\dots,\\; \\{10, 11\\}$. Ha **11** számot választunk, a skatulyaelv szerint kettő biztosan ugyanabból a párból kerül ki, így az összegük 21! 10 szám még nem elég (pl. $1, 2, \\dots, 10$ közül semelyik kettő összege nem 21).`,
+      questionTypeBadge: 'Párosításos skatulyaelv',
+    },
+  ],
+
+  hard: [
+    {
+      id: 'biz-e-h-1',
+      question: `Eukleidész bizonyításában (végtelen sok prímszám) feltesszük, hogy csak $p_1, \\dots, p_n$ prímszám létezik, és képezzük az $N = p_1 p_2 \\cdots p_n + 1$ számot. Melyik állítás **igaz** $N$-ről?`,
+      options: [
+        '$N$ biztosan prímszám, ezért találtunk egy új prímet.',
+        '$N$ nem feltétlenül prím, de minden prímosztója különböző $p_1, \\dots, p_n$-től, ami ellentmondás.',
+        '$N$ biztosan osztható 2-vel.',
+        '$N$ biztosan összetett szám.',
+      ],
+      correctAnswer: 1,
+      explanation: `Nagyon fontos érettségi csapda: $N$ **nem feltétlenül prím** (pl. $2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 + 1 = 30\\,031 = 59 \\cdot 509$), de lehet prím is (pl. $2 \\cdot 3 + 1 = 7$). A bizonyítás azért működik, mert $N > 1$-nek van prímosztója, és az nem lehet egyik $p_i$ sem (különben $p_i \\mid 1$ lenne).`,
+      questionTypeBadge: 'Eukleidész csapdája',
+    },
+    {
+      id: 'biz-e-h-2',
+      question: `Egy társaságban $n \\ge 2$ ember van (az ismeretség kölcsönös). Hogyan bizonyítjuk skatulyaelvvel, hogy **van két ember, akinek ugyanannyi ismerőse van**?`,
+      options: [
+        'Mindenkinek $0, 1, \\dots, n$ ismerőse lehet, ez $n + 1$ skatulya.',
+        'Az ismerősök száma $0, 1, \\dots, n - 1$ lehet, de a $0$ és az $n - 1$ egyszerre nem fordulhat elő, így legfeljebb $n - 1$ skatulya van $n$ emberre.',
+        'Mindenki legalább 1 embert ismer, így csak $1, \\dots, n - 1$ lehet.',
+        'Ha $n$ páros, akkor kettesével párba állíthatók.',
+      ],
+      correctAnswer: 1,
+      explanation: `Az ismerősök száma $0$-tól $n - 1$-ig terjedhet ($n$ érték). Ha azonban valakinek $n - 1$ ismerőse van (mindenkit ismer), akkor senkinek sem lehet $0$ ismerőse! Tehát a $0$ és az $n - 1$ skatulya **nem lehet egyszerre foglalt**: legfeljebb **$n - 1$** különböző érték jut **$n$** emberre → legalább ketten azonos számú ismerőssel bírnak.`,
+      questionTypeBadge: 'Ismeretségi gráf',
+    },
+    {
+      id: 'biz-e-h-3',
+      question: `**Pólya híres álbizonyítása** („minden ló egyszínű”):
+- Bázis ($n = 1$): 1 ló nyilván egyszínű.
+- Indukciós lépés: $k + 1$ lóból az első $k$ egyszínű (ind. felt.), az utolsó $k$ is egyszínű (ind. felt.), és mivel van **közös lovuk**, mind a $k + 1$ ló egyszínű!
+
+**Pontosan hol romlik el** a bizonyítás?`,
+      options: [
+        'A bázislépés ($n = 1$) hamis.',
+        'Az indukciós lépés $k = 1 \\Rightarrow k + 1 = 2$ esetén hibás, mert a két 1-elemű csoportnak nincs közös lova!',
+        'Az indukciós lépés csak páros $k$-ra működik.',
+        'A bázislépést $n = 0$-ra kellett volna ellenőrizni.',
+      ],
+      correctAnswer: 1,
+      explanation: `Zseniális csapda: $k \\ge 2$-re az első $k$ és az utolsó $k$ lónak valóban van $k - 1 \\ge 1$ közös lova, így az átmenet $2 \\Rightarrow 3 \\Rightarrow 4 \\dots$ működne! De **$k = 1 \\Rightarrow 2$ esetén** az első 1 lónak és az utolsó 1 lónak **0 közös lova van**, tehát az első dominó nem dönti le a másodikat!`,
+      questionTypeBadge: 'Hibás indukció',
+    },
+    {
+      id: 'biz-e-h-4',
+      question: `Miért **nem működik** a $\\sqrt{2}$ irracionalitásának bizonyítása szó szerint $\\sqrt{4}$-re ($4q^2 = p^2$)?`,
+      options: [
+        'Mert $4q^2 = p^2$-ből $4 \\mid p^2$, de ebből **nem következik**, hogy $4 \\mid p$ (csak az, hogy $2 \\mid p$)!',
+        'Mert $\\sqrt{4}$ nem emelhető négyzetre.',
+        'Mert $(p; q) = 1$ nem írható fel.',
+        'Mert $4$ páros szám.',
+      ],
+      correctAnswer: 0,
+      explanation: `A kulcslépés a prímosztó-tulajdonság: ha $p$ prím, akkor $p \\mid a^2 \\Rightarrow p \\mid a$. De $4$ **nem prím** ($4 = 2^2$), ezért $4 \\mid p^2$-ből csak $2 \\mid p$ következik! Ekkor $p = 2k \\Rightarrow 4q^2 = 4k^2 \\Rightarrow q^2 = k^2$, amiből $q = k$ ($p/q = 2/1$), semmilyen ellentmondás nincs.`,
+      questionTypeBadge: 'Bizonyítás érvényessége',
+    },
+    {
+      id: 'biz-e-h-5',
+      question: `Egy $2 \\times 2$-es négyzetbe **17 pontot** teszünk. Ha 16 darab $\\frac{1}{2} \\times \\frac{1}{2}$-es kis négyzetre osztjuk, legfeljebb mekkora távolság garantálható két pont között?`,
+      options: ['$\\frac{1}{2}$', '$\\frac{\\sqrt{2}}{2}$', '$1$', '$\\sqrt{2}$'],
+      correctAnswer: 1,
+      explanation: `16 kis négyzet (skatulya) és 17 pont → kettő ugyanabba a $\\frac{1}{2} \\times \\frac{1}{2}$-es kis négyzetbe esik. Egy $\\frac{1}{2}$ oldalú négyzetben bármely két pont távolsága legfeljebb az átló hossza: $\\frac{1}{2} \\cdot \\sqrt{2} = \\frac{\\sqrt{2}}{2}$. A $\\frac{1}{2}$ csak az oldalhossz, nem az átló!`,
+      questionTypeBadge: 'Geometriai skatulyaelv',
+    },
+    {
+      id: 'biz-e-h-6',
+      question: `Teljes indukcióval bizonyítjuk, hogy minden $n \\ge 4$ egészre $n! > 2^n$. Az indukciós lépésben $(k + 1)! = (k + 1) \\cdot k! > (k + 1) \\cdot 2^k$. Melyik egyenlőtlenség fejezi be a bizonyítást?`,
+      options: [
+        'Mivel $k \\ge 4$, ezért $k + 1 > 2$, így $(k + 1) \\cdot 2^k > 2 \\cdot 2^k = 2^{k+1}$.',
+        'Mivel $k + 1 > 0$, ezért $(k + 1) \\cdot 2^k > 2^{k+1}$.',
+        'Mivel $2^k > k$, ezért kész.',
+        'A bázislépés $n = 3$-ra is igaz, ezért kész.',
+      ],
+      correctAnswer: 0,
+      explanation: `Célunk a $2^{k+1} = 2 \\cdot 2^k$ elérése. Mivel $k \\ge 4$, biztosan $k + 1 \\ge 5 > 2$, így $(k + 1) \\cdot 2^k > 2 \\cdot 2^k = 2^{k+1}$ ✓. A $k + 1 > 0$ túl gyenge ($k = 0$-ra $1 \\cdot 2^0 < 2^1$); $n = 3$-ra pedig $3! = 6 < 8 = 2^3$, tehát hamis.`,
+      questionTypeBadge: 'Indukció egyenlőtlenségre',
+    },
+    {
+      id: 'biz-e-h-7',
+      question: `Az $\\{1, 2, 3, \\dots, 2n\\}$ halmazból kiválasztunk **$n + 1$** különböző számot. Melyik állítás **mindig igaz** (skatulyaelvvel igazolható)?`,
+      options: [
+        'Van köztük két olyan szám, amely relatív prím (sőt szomszédos).',
+        'Mindegyikük páratlan.',
+        'Van köztük legalább egy prímszám.',
+        'Az összegük páros.',
+      ],
+      correctAnswer: 0,
+      explanation: `Osszuk a $2n$ számot **$n$ szomszédos párra**: $\\{1, 2\\},\\; \\{3, 4\\},\\; \\dots,\\; \\{2n - 1, 2n\\}$. Mivel $n + 1$ számot választunk az $n$ skatulyából, kettő ugyanabból a párból kerül ki, tehát **szomszédosak** – és két szomszédos egész mindig relatív prím! A többi állítás könnyen cáfolható (pl. $n = 5$ esetén a $\\{1, 4, 6, 8, 9, 10\\}$ hatosban nincs prím és nem minden elem páratlan; az összeg pedig könnyen lehet páratlan is).`,
+      questionTypeBadge: 'Számelméleti skatulyaelv',
+    },
+    {
+      id: 'biz-e-h-8',
+      question: `Egy diák a $2 + 4 + 6 + \\dots + 2n = n^2 + n + 3$ nyilvánvalóan hamis állításra helyesen levezette, hogy ha $k$-ra igaz, akkor $(k + 1)$-re is igaz ($k^2 + k + 3 + 2(k + 1) = (k + 1)^2 + (k + 1) + 3$). Hogyan lehetséges ez?`,
+      options: [
+        'Elrontotta az algebrai átalakítást.',
+        'Az indukciós lépés csak egy „ha… akkor…” implikáció: hamis feltevésből hamis következmény is érvényesen levezethető, de a bázislépés ($2 \\ne 5$) elbukik!',
+        'Az állítás igaz nagy $n$-ekre.',
+        'A teljes indukció elve hibás.',
+      ],
+      correctAnswer: 1,
+      explanation: `Az algebrai átalakítás **teljesen helyes**! A $k \\Rightarrow k + 1$ öröklődés igaz (a $+3$ konstans minden lépésben „továbböröklődik”), de mivel a bázislépés ($n = 1$: $2 = 5$) **hamis**, a dominósor soha nem indul el.`,
+      questionTypeBadge: 'Bázislépés fontossága',
+    },
+    {
+      id: 'biz-e-h-9',
+      question: `Bizonyítani akarjuk teljes indukcióval, hogy minden $n \\ge 1$-re $9 \\mid 4^n + 15n - 1$. Ha $f(k) = 4^k + 15k - 1$, melyik kifejezés segít legkönnyebben az indukciós lépésben?`,
+      options: [
+        '$f(k + 1) - 4f(k) = -45k + 18 = 9(-5k + 2)$',
+        '$f(k + 1) - f(k) = 3 \\cdot 4^k + 15$',
+        '$f(k + 1) + f(k) = 5 \\cdot 4^k + 30k + 13$',
+        '$f(k + 1) = 4f(k)$',
+      ],
+      correctAnswer: 0,
+      explanation: `Számoljuk ki: $f(k + 1) - 4f(k) = (4^{k+1} + 15k + 14) - (4^{k+1} + 60k - 4) = -45k + 18 = 9(-5k + 2)$, ami nyilvánvalóan osztható 9-cel! Így $f(k + 1) = 4f(k) + 9(-5k + 2)$ is osztható 9-cel ✓. A 2. opcióban $3 \\cdot 4^k + 15$ nem nyilvánvalóan osztható 9-cel egy lépésben (bár igaz, mert $4^k \\equiv 1 \\pmod 3$, de újabb állítás kellene hozzá).`,
+      questionTypeBadge: 'Haladó indukció',
+    },
+    {
+      id: 'biz-e-h-10',
+      question: `Egy sík minden pontját kiszínezzük **2 színnel** (piros vagy kék). Hogyan bizonyítható skatulyaelvvel, hogy **van két azonos színű pont, amelyek távolsága pontosan $1$ egység**?`,
+      options: [
+        'Veszünk egy 1 oldalú négyzetet, annak 4 csúcsa van.',
+        'Veszünk egy 1 oldalú szabályos háromszöget: 3 csúcs, 2 szín → legalább 2 csúcs azonos színű, és távolságuk pontosan 1!',
+        'Veszünk egy 1 sugarú kört és 3 pontot a kerületén.',
+        'Veszünk 3 egy egyenesre eső pontot.',
+      ],
+      correctAnswer: 1,
+      explanation: `Egy **1 egység oldalú szabályos háromszög** 3 csúcsát 2 színnel színezve a skatulyaelv szerint legalább két csúcs azonos színű – és a szabályos háromszögben bármely két csúcs távolsága pontosan **1**! A négyzet átlója $\\sqrt{2}$ (a 2 azonos színű csúcs lehetne szemközti is, bár 4 csúcsnál 2 színnel lehet 2-2 szemközti egyszínű, amelyek távolsága $\\sqrt{2}$, nem 1!).`,
+      questionTypeBadge: 'Geometriai ötlet',
+    },
+  ],
+
+  cheatSheets: [
+    {
+      title: 'Indirekt bizonyítás',
+      items: [
+        'Feltétel (A) igaz + állítás tagadása (¬B) igaz → ellentmondás ⚡ → B igaz.',
+        'Kvantorok tagadása: „minden x-re P” ↔ „van x, amelyre ¬P”; „> 0” ↔ „≤ 0”.',
+        '√p irracionalitása: √p = p₁/q₁, (p₁; q₁) = 1 → mindkettő osztható p-vel (ellentmondás!).',
+        'Végtelen sok prím (Eukleidész): N = p₁…pₙ + 1 nem biztos, hogy prím, de van új prímosztója!',
+      ],
+    },
+    {
+      title: 'Skatulyaelv',
+      items: [
+        'Alap: n + 1 tárgy, n skatulya → legalább 1 skatulyában ≥ 2 tárgy.',
+        'Általános: k·n + 1 tárgy, n skatulya → legalább 1 skatulyában ≥ k + 1 tárgy.',
+        'Számelmélet: különbség osztható d-vel → d maradékosztály (d + 1 szám elég).',
+        'Geometria: 2×2 négyzet → 4 db 1×1 négyzet (d ≤ √2); 2 oldalú szab. △ → 4 db 1 oldalú △ (d ≤ 1).',
+      ],
+    },
+    {
+      title: 'Teljes indukció',
+      items: [
+        '1. Bázislépés (n = n₀, figyelj: lehet n₀ > 1 is!) – kihagyása súlyos hiba!',
+        '2. Indukciós feltevés: egy rögzített k ≥ n₀-ra igaz A(k).',
+        '3. Indukciós lépés: A(k) felhasználásával igazold A(k + 1)-et!',
+        'Oszthatóságnál: f(k + 1) − c·f(k) osztható d-vel; egyenlőtlenségnél: k ≥ n₀ használata!',
+      ],
+    },
+  ],
+};
