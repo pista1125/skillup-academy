@@ -1,4 +1,9 @@
-import { comingSoonSubtopic as cs, type GraduationTopic } from '../../types';
+import type { GraduationTopic } from '../../types';
+import { fuggvenyFogalmaSubtopic } from './01-fuggveny-fogalma';
+import { alapfuggvenyekSubtopic } from './02-alapfuggvenyek';
+import { fuggvenytranszformaciokSubtopic } from './03-fuggvenytranszformaciok';
+import { fuggvenyjellemzesSubtopic } from './04-fuggvenyjellemzes';
+import { osszetettInverzSubtopic } from './05-osszetett-inverz';
 
 /** 8. Függvények */
 export const fuggvenyekTopic: GraduationTopic = {
@@ -7,42 +12,10 @@ export const fuggvenyekTopic: GraduationTopic = {
   icon: '📈',
   block: 'fuggvenyek',
   subtopics: [
-    cs({
-      id: 'e-fuggveny-fogalma',
-      title: 'A függvény fogalma, értelmezési tartomány, értékkészlet',
-      shortTitle: 'A függvény fogalma',
-      requirementsKozep:
-        'Függvény mint hozzárendelés, értelmezési tartomány, értékkészlet, helyettesítési érték; függvény megadása képlettel, táblázattal, grafikonnal.',
-      requirementsEmelt: 'A középszint anyaga, továbbá a legbővebb értelmezési tartomány meghatározása összetett képletekhez.',
-    }),
-    cs({
-      id: 'e-alapfuggvenyek',
-      title: 'Alapfüggvények és grafikonjuk',
-      shortTitle: 'Alapfüggvények',
-      requirementsKozep:
-        'Lineáris, abszolútérték-, másodfokú, négyzetgyök-, fordított arányosság-, exponenciális és logaritmusfüggvény grafikonja és tulajdonságai; grafikonról leolvasás, egyenlet grafikus megoldása.',
-      requirementsEmelt: 'A középszint anyaga, továbbá a trigonometrikus függvények és a logaritmusfüggvény részletes vizsgálata.',
-    }),
-    cs({
-      id: 'e-fuggvenytranszformaciok',
-      title: 'Függvénytranszformációk',
-      requirementsKozep: 'f(x) + c, f(x + c), c·f(x) transzformációk, a hozzárendelési szabály és a grafikon összekapcsolása.',
-      requirementsEmelt: 'A középszint anyaga, továbbá f(c·x), −f(x), f(−x), |f(x)| és több transzformáció egymás után.',
-    }),
-    cs({
-      id: 'e-fuggvenyjellemzes',
-      title: 'Függvények jellemzése',
-      shortTitle: 'Függvényjellemzés',
-      requirementsKozep: 'Zérushely, monotonitás, szélsőérték (helye és értéke) leolvasása grafikonról és meghatározása alapfüggvényeknél.',
-      requirementsEmelt: 'A középszint anyaga, továbbá paritás, periodicitás, korlátosság, konvexitás; jellemzés indoklással.',
-    }),
-    cs({
-      id: 'e-osszetett-inverz',
-      title: 'Összetett és inverz függvény',
-      levels: ['emelt'],
-      requirementsKozep: '',
-      requirementsEmelt:
-        'Függvények kompozíciója, az inverz függvény fogalma, létezésének feltétele, grafikonja (tükrözés az y = x egyenesre); 2024 óta csak emelt szinten.',
-    }),
+    fuggvenyFogalmaSubtopic, // 8.1
+    alapfuggvenyekSubtopic, // 8.2
+    fuggvenytranszformaciokSubtopic, // 8.3
+    fuggvenyjellemzesSubtopic, // 8.4
+    osszetettInverzSubtopic, // 8.5 (csak emelt)
   ],
 };
