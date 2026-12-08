@@ -26,5 +26,6 @@ export * from './volume-surface';
 export * from './word-search';
 export * from './number-line';
 export * from './feedback';
+export * from './idokitolto';
 export * from './ToolsCatalog';
 

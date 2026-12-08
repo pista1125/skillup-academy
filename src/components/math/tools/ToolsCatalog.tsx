@@ -389,6 +389,22 @@ export const TOOLS_CATALOG_DATA: ToolItem[] = [
 
   // 7. KREATÍV & NYOMTATHATÓ PDF FELADATOK
   {
+    id: 'idokitolto',
+    title: 'Időkitöltő feladatlap',
+    desc: 'Rövid gyakorlófeladatok egy fekvő A4-es lapra, megoldókulccsal a hátoldalon.',
+    icon: <span className="text-xl">⏱️</span>,
+    category: 'sec-creative',
+    categoryName: 'Nyomtatható PDF',
+    accentGradient: 'from-emerald-500 to-teal-600',
+    iconBg: 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400',
+    grades: 'Tanári',
+    gradeGroup: 'teacher',
+    tags: ['PDF', 'Feladatlap', 'Gyakorlás'],
+    isPdf: true,
+    isNew: true,
+    badge: 'PDF'
+  },
+  {
     id: 'puzzle-maker',
     title: 'Keresztrejtvény Készítő',
     desc: 'Matekos keresztrejtvény generálás nyomtatható PDF-ben.',

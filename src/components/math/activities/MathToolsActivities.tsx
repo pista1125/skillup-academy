@@ -72,6 +72,7 @@ const VennReadingGame = lazy(() => import("@/components/math/games/venn/VennRead
 const VolumeQuiz = lazy(() => import("@/components/math/grade-5/hosszusag-terulet-terfogat/teglatest-kocka-terfogata/VolumeQuiz").then(m => ({ default: m.VolumeQuiz })))
 const VolumeSurfaceTool = lazy(() => import("@/components/math/tools/volume-surface").then(m => ({ default: m.VolumeSurfaceTool })))
 const WordProblemsModule = lazy(() => import("@/components/math/grade-5/aranyossag-szoveges-feladatok/WordProblemsModule").then(m => ({ default: m.WordProblemsModule })))
+const IdokitoltoTool = lazy(() => import("@/components/math/tools/idokitolto").then(m => ({ default: m.IdokitoltoTool })))
 const WordSearchTool = lazy(() => import("@/components/math/tools/word-search").then(m => ({ default: m.WordSearchTool })))
 
 export const MathToolsActivities: React.FC<ActivityRouterProps> = ({
@@ -317,6 +318,10 @@ export const MathToolsActivities: React.FC<ActivityRouterProps> = ({
 
                   {(activityType === 'scientific-calculator' || activityType === 'tudomanyos-szamologep') && (
                     <ScientificCalculator onBack={handleBack} />
+                  )}
+
+                  {activityType === 'idokitolto' && (
+                    <IdokitoltoTool onBack={handleBack} />
                   )}
 
                   {activityType === 'word-search' && (
