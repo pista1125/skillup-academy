@@ -48,10 +48,10 @@ export function PracticeBoxes({ onTools, onCompetency, onGames }: PracticeBoxesP
       text: 'Gyakorlás játékosan, akár barátokkal',
       icon: <Gamepad2 className="w-5 h-5" />,
       onClick: onGames,
-      border: 'border-amber-700',
-      band: 'bg-amber-700',
-      link: 'text-amber-700 dark:text-amber-400',
-      ring: 'focus-visible:ring-amber-300',
+      border: 'border-red-700',
+      band: 'bg-red-700',
+      link: 'text-red-700 dark:text-red-400',
+      ring: 'focus-visible:ring-red-300',
     },
   ];
 

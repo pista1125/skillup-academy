@@ -16,28 +16,28 @@ interface Stage {
   heading: string;
 }
 
-/** Tagozatonként egy szín (a logó színeiből): alsó zöld, felső kék, középiskola narancs. */
+/** Tagozatonként egy szín (a logó színeiből): alsó kék, felső zöld, középiskola piros. */
 const stages: Stage[] = [
   {
     name: 'Alsó tagozat',
     grades: [1, 2, 3, 4],
-    tile: 'bg-emerald-700 hover:bg-emerald-800 focus-visible:ring-emerald-300',
-    selected: 'bg-emerald-900 ring-4 ring-emerald-300',
-    heading: 'text-emerald-700 dark:text-emerald-400',
-  },
-  {
-    name: 'Felső tagozat',
-    grades: [5, 6, 7, 8],
     tile: 'bg-blue-700 hover:bg-blue-800 focus-visible:ring-blue-300',
     selected: 'bg-blue-900 ring-4 ring-blue-300',
     heading: 'text-blue-700 dark:text-blue-400',
   },
   {
+    name: 'Felső tagozat',
+    grades: [5, 6, 7, 8],
+    tile: 'bg-emerald-700 hover:bg-emerald-800 focus-visible:ring-emerald-300',
+    selected: 'bg-emerald-900 ring-4 ring-emerald-300',
+    heading: 'text-emerald-700 dark:text-emerald-400',
+  },
+  {
     name: 'Középiskola',
     grades: ['high-1', 'high-2', 'high-3', 'high-4'],
-    tile: 'bg-amber-700 hover:bg-amber-800 focus-visible:ring-amber-300',
-    selected: 'bg-amber-900 ring-4 ring-amber-300',
-    heading: 'text-amber-700 dark:text-amber-400',
+    tile: 'bg-red-700 hover:bg-red-800 focus-visible:ring-red-300',
+    selected: 'bg-red-900 ring-4 ring-red-300',
+    heading: 'text-red-700 dark:text-red-400',
   },
 ];
 
@@ -108,16 +108,16 @@ export function GradeSelector({ selectedGrade, onSelectGrade }: GradeSelectorPro
             onClick={() => onSelectGrade('graduation')}
             aria-pressed={selectedGrade === 'graduation'}
             className={cn(
-              'text-left flex items-center gap-3.5 px-4 py-3 rounded-xl border transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300',
-              'bg-orange-50 border-orange-200 dark:bg-orange-950/30 dark:border-orange-900',
-              selectedGrade === 'graduation' && 'ring-4 ring-amber-300',
+              'text-left flex items-center gap-3.5 px-4 py-3 rounded-xl border transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-300',
+              'bg-red-50 border-red-200 dark:bg-red-950/40 dark:border-red-900',
+              selectedGrade === 'graduation' && 'ring-4 ring-red-300',
             )}
           >
-            <span className="shrink-0 w-10 h-10 rounded-lg bg-amber-700 text-white flex items-center justify-center">
+            <span className="shrink-0 w-10 h-10 rounded-lg bg-red-700 text-white flex items-center justify-center">
               <GraduationCap className="w-5 h-5" />
             </span>
             <span className="min-w-0">
-              <span className="block font-display font-bold text-base sm:text-lg text-orange-900 dark:text-orange-200">Érettségi felkészítés</span>
+              <span className="block font-display font-bold text-base sm:text-lg text-red-900 dark:text-red-200">Érettségi felkészítés</span>
               <span className="block text-sm text-slate-700 dark:text-zinc-300">Közép- és emelt szint: témakörök és korábbi feladatsorok.</span>
             </span>
           </button>
