@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ChevronRight, Download, Loader2, Minus, Plus, RefreshCw, Settings2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, Bookmark, ChevronRight, Download, Loader2, Minus, Plus, RefreshCw, Save, Settings2, Trash2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -17,6 +17,8 @@ import type { TaskType } from './engine/types';
 import { makeRng } from './engine/util';
 import { DEFAULT_COUNT, composeDocument, type SheetConfig } from './render/compose';
 import type { Density } from './render/layout';
+import { PRESET_NAME_MAX, deletePreset, savePreset, subscribePresets, type Preset } from './presets';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface IdokitoltoToolProps {
   onBack?: () => void;
@@ -143,6 +145,61 @@ export function IdokitoltoTool({ onBack }: IdokitoltoToolProps) {
     } catch { /* a beállítások mentése nem létfontosságú */ }
   }, [settings]);
 
+  // ── Mentett összeállítások ──
+  const { user } = useAuth();
+  const uid = user?.uid ?? null;
+  const [presets, setPresets] = useState<Preset[]>([]);
+  const [activePresetId, setActivePresetId] = useState<string | null>(null);
+  const [presetName, setPresetName] = useState('');
+  const [presetsOpen, setPresetsOpen] = useState(false);
+  const [savingPreset, setSavingPreset] = useState(false);
+  useEffect(() => subscribePresets(uid, DEFAULTS, setPresets), [uid]);
+  const activePreset = presets.find((p) => p.id === activePresetId) ?? null;
+
+  const openPresets = (open: boolean) => {
+    setPresetsOpen(open);
+    if (open) setPresetName(activePreset?.name ?? (settings.title.trim() || DEFAULTS.title));
+  };
+
+  const storePreset = async () => {
+    const name = presetName.trim();
+    if (!name || !settings.selected.length) return;
+    const same = presets.find((p) => p.name.toLocaleLowerCase('hu') === name.toLocaleLowerCase('hu'));
+    setSavingPreset(true);
+    try {
+      const id = await savePreset(uid, { id: same?.id, name, settings, seed }, DEFAULTS);
+      setActivePresetId(id);
+      toast.success(same ? `„${name}” frissítve.` : `„${name}” elmentve.`);
+    } catch (e) {
+      console.error('Összeállítás mentése:', e);
+      toast.error('Nem sikerült menteni az összeállítást.');
+    } finally {
+      setSavingPreset(false);
+    }
+  };
+
+  const loadPreset = (p: Preset) => {
+    setSettings(p.settings);
+    setSeed(p.seed);
+    setActivePresetId(p.id);
+    setActivePage(0);
+    const g = TYPE_BY_ID[p.settings.selected[0]]?.grade;
+    if (g) setGrade(g);
+    setPresetsOpen(false);
+    toast.success(`„${p.name}” betöltve.`);
+  };
+
+  const removePreset = async (p: Preset) => {
+    if (!window.confirm(`Törlöd a(z) „${p.name}” összeállítást?`)) return;
+    try {
+      await deletePreset(uid, p.id);
+      if (activePresetId === p.id) setActivePresetId(null);
+    } catch (e) {
+      console.error('Összeállítás törlése:', e);
+      toast.error('Nem sikerült törölni.');
+    }
+  };
+
   const patch = (p: Partial<Settings>) => setSettings((s) => ({ ...s, ...p }));
   const title = settings.title.trim() || DEFAULTS.title;
 
@@ -249,6 +306,60 @@ export function IdokitoltoTool({ onBack }: IdokitoltoToolProps) {
                 </Button>
               )}
               <h1 className="text-lg font-bold leading-tight">Időkitöltő feladatlap</h1>
+              <Popover open={presetsOpen} onOpenChange={openPresets}>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" size="sm" className="ml-auto h-8 gap-1.5" title="Mentett összeállítások">
+                    <Bookmark className="h-4 w-4" />
+                    <span className="max-w-[110px] truncate">{activePreset ? activePreset.name : 'Mentettek'}</span>
+                    {presets.length > 0 && !activePreset && (
+                      <span className="rounded-full bg-muted px-1.5 text-xs font-semibold tabular-nums">{presets.length}</span>
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-80 space-y-3">
+                  <div>
+                    <p className="mb-1.5 text-sm font-semibold">A mostani összeállítás mentése</p>
+                    <form className="flex gap-1.5" onSubmit={(e) => { e.preventDefault(); void storePreset(); }}>
+                      <Input
+                        value={presetName} maxLength={PRESET_NAME_MAX} placeholder="Név, pl. 6.b – törtek"
+                        onChange={(e) => setPresetName(e.target.value)} className="h-9" aria-label="Az összeállítás neve"
+                      />
+                      <Button type="submit" size="sm" className="h-9 shrink-0 gap-1" disabled={!presetName.trim() || !settings.selected.length || savingPreset}>
+                        {savingPreset ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Mentés
+                      </Button>
+                    </form>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {!settings.selected.length
+                        ? 'Előbb jelölj ki legalább egy feladattípust.'
+                        : presets.some((p) => p.name.toLocaleLowerCase('hu') === presetName.trim().toLocaleLowerCase('hu'))
+                          ? 'Ilyen nevű már van: a mentés felülírja.'
+                          : uid ? 'A fiókodba mentjük, minden gépen eléred.' : 'Bejelentkezés nélkül csak ebbe a böngészőbe mentjük.'}
+                    </p>
+                  </div>
+                  <div className="border-t pt-2">
+                    <p className="mb-1 text-sm font-semibold">Mentett összeállítások</p>
+                    {presets.length === 0 ? (
+                      <p className="text-xs text-muted-foreground">Még nincs mentett összeállításod. A mentés a kijelölt típusokat, a beállításokat és a számokat is megőrzi, így ugyanazt a lapot később újra kinyomtathatod.</p>
+                    ) : (
+                      <ul className="max-h-64 space-y-0.5 overflow-y-auto">
+                        {presets.map((p) => (
+                          <li key={p.id} className={cn('flex items-center gap-1 rounded-md', p.id === activePresetId && 'bg-primary/10')}>
+                            <button type="button" onClick={() => loadPreset(p)} className="min-w-0 flex-1 rounded-md px-2 py-1.5 text-left hover:bg-muted">
+                              <span className="block truncate text-sm font-medium">{p.name}</span>
+                              <span className="block text-xs text-muted-foreground">
+                                {p.settings.selected.length} típus · {[...new Set(p.settings.selected.map((id) => TYPE_BY_ID[id]?.grade).filter(Boolean))].sort((a, b) => a! - b!).map((g) => `${g}.`).join(', ')} o.
+                              </span>
+                            </button>
+                            <button type="button" onClick={() => void removePreset(p)} aria-label={`${p.name} törlése`} className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive">
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </PopoverContent>
+              </Popover>
             </div>
             <div className="grid grid-cols-6 gap-1" role="tablist" aria-label="Évfolyam">
               {GRADES.map((g) => {

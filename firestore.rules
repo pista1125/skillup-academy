@@ -186,6 +186,25 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // Az Időkitöltő feladatlap-készítő elmentett összeállításai: mindenki csak a sajátját látja és írja.
+    function validWorksheetPreset(d) {
+      return d.keys().hasOnly(['ownerUid', 'tool', 'name', 'settings', 'seed', 'updatedAt'])
+        && d.ownerUid == request.auth.uid
+        && d.tool == 'idokitolto'
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.settings is map
+        && d.settings.get('selected', []) is list && d.settings.get('selected', []).size() <= 400
+        && d.seed is int
+        && d.updatedAt is string;
+    }
+    match /worksheet_presets/{id} {
+      allow read, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn() && validWorksheetPreset(request.resource.data);
+      allow update: if signedIn() && resource.data.ownerUid == request.auth.uid
+        && validWorksheetPreset(request.resource.data)
+        && request.resource.data.tool == resource.data.tool;
+    }
+
     // Felvételi gyakorló kvízek eredményei: diákonként egy dokumentum (altéma × szint rekordok).
     // Olvasás: a diák maga, jóváhagyott tanár (osztálynézet) és admin. Írás: csak a diák a sajátját.
     match /admission_progress/{uid} {
