@@ -205,6 +205,25 @@ service cloud.firestore {
         && request.resource.data.tool == resource.data.tool;
     }
 
+    // A Totó-készítő elmentett totói: mindenki csak a sajátját látja és írja.
+    function validTotoPreset(d) {
+      return d.keys().hasOnly(['ownerUid', 'name', 'title', 'questions', 'solutionWord', 'isTopToBottom', 'groupCount', 'updatedAt'])
+        && d.ownerUid == request.auth.uid
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.title is string && d.title.size() <= 120
+        && d.questions is list && d.questions.size() <= 40
+        && d.solutionWord is string && d.solutionWord.size() <= 60
+        && d.isTopToBottom is bool
+        && d.groupCount is int && d.groupCount >= 1 && d.groupCount <= 4
+        && d.updatedAt is string;
+    }
+    match /toto_presets/{id} {
+      allow read, delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn() && validTotoPreset(request.resource.data);
+      allow update: if signedIn() && resource.data.ownerUid == request.auth.uid
+        && validTotoPreset(request.resource.data);
+    }
+
     // Felvételi gyakorló kvízek eredményei: diákonként egy dokumentum (altéma × szint rekordok).
     // Olvasás: a diák maga, jóváhagyott tanár (osztálynézet) és admin. Írás: csak a diák a sajátját.
     match /admission_progress/{uid} {

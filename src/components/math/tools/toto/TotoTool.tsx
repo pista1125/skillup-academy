@@ -13,8 +13,19 @@ import {
     ChevronUp,
     Trophy,
     Sigma,
-    GripVertical
+    GripVertical,
+    Bookmark,
+    Save
 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+    TOTO_PRESET_NAME_MAX,
+    deleteTotoPreset,
+    saveTotoPreset,
+    subscribeTotoPresets,
+    type TotoPreset
+} from './presets';
 import { cn } from '@/lib/utils';
 import { createMeasure, ensureScreenFonts } from '@/lib/vectorPdf/fonts';
 import { InlineSvg } from '@/lib/vectorPdf/InlineSvg';
@@ -109,6 +120,78 @@ export function TotoTool({ onBack }: TotoToolProps) {
 
     const [groupCount, setGroupCount] = useState(2);
     const [isExporting, setIsExporting] = useState(false);
+
+    // ── Mentett totók (bejelentkezve a fiókba, különben a böngészőbe) ──
+    const uid = user?.uid ?? null;
+    const [presets, setPresets] = useState<TotoPreset[]>([]);
+    const [activePresetId, setActivePresetId] = useState<string | null>(null);
+    const [presetName, setPresetName] = useState('');
+    const [presetsOpen, setPresetsOpen] = useState(false);
+    const [savingPreset, setSavingPreset] = useState(false);
+    useEffect(() => subscribeTotoPresets(uid, setPresets), [uid]);
+    const activePreset = presets.find(p => p.id === activePresetId) ?? null;
+    const sameNamePreset = (name: string) =>
+        presets.find(p => p.name.toLocaleLowerCase('hu') === name.trim().toLocaleLowerCase('hu'));
+
+    const openPresets = (open: boolean) => {
+        setPresetsOpen(open);
+        if (open) setPresetName(activePreset?.name ?? (title.trim() || 'Totó'));
+    };
+
+    const storePreset = async () => {
+        const name = presetName.trim();
+        if (!name) return;
+        const same = sameNamePreset(name);
+        setSavingPreset(true);
+        try {
+            const id = await saveTotoPreset(uid, {
+                id: same?.id,
+                name,
+                data: {
+                    title,
+                    questions: questions.map(({ question, options, correctAnswerIndex, randomLetters }) => ({ question, options, correctAnswerIndex, randomLetters })),
+                    solutionWord,
+                    isTopToBottom,
+                    groupCount,
+                },
+            });
+            setActivePresetId(id);
+            toast.success(same ? `„${name}” frissítve.` : `„${name}” elmentve.`);
+        } catch (err) {
+            console.error('Totó mentése:', err);
+            toast.error('Nem sikerült menteni a totót.');
+        } finally {
+            setSavingPreset(false);
+        }
+    };
+
+    const loadPreset = (p: TotoPreset) => {
+        if (!p.questions.length) {
+            toast.error('Ebben a mentésben nincs kérdés.');
+            return;
+        }
+        setQuestions(p.questions.map((q, i) => ({ ...q, id: nextId + i })));
+        setNextId(nextId + p.questions.length);
+        setTitle(p.title);
+        setSolutionWord(p.solutionWord);
+        setIsTopToBottom(p.isTopToBottom);
+        setGroupCount(p.groupCount);
+        setActivePresetId(p.id);
+        setAiError('');
+        setPresetsOpen(false);
+        toast.success(`„${p.name}” betöltve.`);
+    };
+
+    const removePreset = async (p: TotoPreset) => {
+        if (!window.confirm(`Törlöd a(z) „${p.name}” totót?`)) return;
+        try {
+            await deleteTotoPreset(uid, p.id);
+            if (activePresetId === p.id) setActivePresetId(null);
+        } catch (err) {
+            console.error('Totó törlése:', err);
+            toast.error('Nem sikerült törölni.');
+        }
+    };
 
     // Track active target for quick math symbol insertion
     const [activeTarget, setActiveTarget] = useState<{ qId: number; field: 'question' | number } | null>(null);
@@ -306,10 +389,62 @@ export function TotoTool({ onBack }: TotoToolProps) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="h-8 text-xs font-bold border-slate-200" 
+                    <Popover open={presetsOpen} onOpenChange={openPresets}>
+                        <PopoverTrigger asChild>
+                            <Button variant="outline" size="sm" className="h-8 text-xs font-bold border-slate-200 gap-1" title="Mentett totók">
+                                <Bookmark className="w-3.5 h-3.5 text-amber-600" />
+                                <span className="max-w-[120px] truncate">{activePreset ? activePreset.name : 'Mentettek'}</span>
+                                {presets.length > 0 && !activePreset && (
+                                    <span className="rounded-full bg-slate-100 px-1.5 text-[10px] font-bold tabular-nums">{presets.length}</span>
+                                )}
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent align="end" className="w-80 space-y-3">
+                            <div>
+                                <p className="mb-1.5 text-sm font-semibold">A mostani totó mentése</p>
+                                <form className="flex gap-1.5" onSubmit={(e) => { e.preventDefault(); void storePreset(); }}>
+                                    <Input
+                                        value={presetName} maxLength={TOTO_PRESET_NAME_MAX} placeholder="Név, pl. 7.a – hatványozás"
+                                        onChange={(e) => setPresetName(e.target.value)} className="h-9" aria-label="A totó neve a mentésben"
+                                    />
+                                    <Button type="submit" size="sm" className="h-9 shrink-0 gap-1 bg-amber-500 hover:bg-amber-600 text-white" disabled={!presetName.trim() || savingPreset}>
+                                        {savingPreset ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Mentés
+                                    </Button>
+                                </form>
+                                <p className="mt-1 text-xs text-slate-500">
+                                    {sameNamePreset(presetName)
+                                        ? 'Ilyen nevű már van: a mentés felülírja.'
+                                        : uid ? 'A fiókodba mentjük, minden gépen eléred.' : 'Bejelentkezés nélkül csak ebbe a böngészőbe mentjük.'}
+                                </p>
+                            </div>
+                            <div className="border-t pt-2">
+                                <p className="mb-1 text-sm font-semibold">Mentett totók</p>
+                                {presets.length === 0 ? (
+                                    <p className="text-xs text-slate-500">Még nincs mentett totód. A mentés a kérdéseket, a válaszokat, a megfejtést és a sarokbetűket is megőrzi, így ugyanazt a lapot később újra kinyomtathatod.</p>
+                                ) : (
+                                    <ul className="max-h-64 space-y-0.5 overflow-y-auto">
+                                        {presets.map((p) => (
+                                            <li key={p.id} className={cn('flex items-center gap-1 rounded-md', p.id === activePresetId && 'bg-amber-50')}>
+                                                <button type="button" onClick={() => loadPreset(p)} className="min-w-0 flex-1 rounded-md px-2 py-1.5 text-left hover:bg-slate-100">
+                                                    <span className="block truncate text-sm font-medium">{p.name}</span>
+                                                    <span className="block truncate text-xs text-slate-500">
+                                                        {p.questions.length} kérdés{p.solutionWord ? ` · megfejtés: ${p.solutionWord}` : ''}
+                                                    </span>
+                                                </button>
+                                                <button type="button" onClick={() => void removePreset(p)} aria-label={`${p.name} törlése`} className="shrink-0 rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600">
+                                                    <Trash2 className="h-4 w-4" />
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+                        </PopoverContent>
+                    </Popover>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-8 text-xs font-bold border-slate-200"
                         onClick={() => setShowPreview(!showPreview)}
                     >
                         <Eye className="w-3.5 h-3.5 mr-1 text-slate-500" /> {showPreview ? 'Szerkesztés' : 'Megoldókulcs'}
