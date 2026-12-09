@@ -303,24 +303,28 @@ Ezzel $(1 + x)^{k+1} \\ge 1 + (k + 1)x$ igaz. A teljes indukció elve szerint mi
   { type: 'section', title: 'Tipikus hibák' },
   {
     type: 'mistake',
+    title: 'Néhány példa kipróbálása bizonyítás helyett',
     wrong: `„Bizonyítsd be, hogy két páratlan szám összege páros!” → $3 + 5 = 8$, $7 + 11 = 18$, $1 + 9 = 10$, mind páros, tehát igaz.`,
     why: `Véges sok (akár 100) példa kipróbálása **nem bizonyítás** általános állításra! Az érettségin erre 0 pont jár.`,
     right: `Legyen a két páratlan szám $2a + 1$ és $2b + 1$ ($a, b \\in \\mathbb{Z}$). Összegük $2a + 2b + 2 = 2(a + b + 1)$, ami osztható 2-vel, tehát páros.`,
   },
   {
     type: 'mistake',
+    title: 'Kiindulás a bizonyítandó állításból',
     wrong: `„Igazold, hogy $x^2 + 4 \\ge 4x$!” → Feltesszük, hogy $x^2 + 4 \\ge 4x$, rendezzük: $(x - 2)^2 \\ge 0$, ez igaz, kész.`,
     why: `Ha a bizonyítandó állításból indulsz ki anélkül, hogy megindokolnád a lépések **megfordíthatóságát (ekvivalenciáját)**, az körkörös érvelés (hamis állításból is lehet igazra jutni, pl. $-1 = 1 \\Rightarrow (-1)^2 = 1^2$).`,
     right: `Indulj a biztosan igaz állításból: minden valós $x$-re $(x - 2)^2 \\ge 0 \\Rightarrow x^2 - 4x + 4 \\ge 0 \\Rightarrow x^2 + 4 \\ge 4x$ (vagy írd ki egyértelműen az $\\Leftrightarrow$ ekvivalenciajeleket!).`,
   },
   {
     type: 'mistake',
+    title: 'Osztás nullát is felvevő kifejezéssel',
     wrong: `„Oldjuk meg / bizonyítsuk: $(a - b)(a + b) = b(a - b)$, osszunk $(a - b)$-vel: $a + b = b$.”`,
     why: `Ha $a = b$, akkor $a - b = 0$, és **nullával osztani tilos**! Betűs kifejezéssel csak akkor oszthatsz, ha előbb kizárod (vagy külön esetként megvizsgálod), hogy az értéke 0.`,
     right: `Két eset: 1. $a = b$ (ekkor $0 = 0$ teljesül); 2. $a \\ne b$, ekkor oszthatunk $(a - b) \\ne 0$-val.`,
   },
   {
     type: 'mistake',
+    title: 'Teljes indukció bázislépés nélkül',
     levels: EMELT,
     wrong: `Teljes indukciónál az indukciós lépés leírása után késznek tekintjük a bizonyítást a **bázislépés** ($n = n_0$) ellenőrzése nélkül.`,
     why: `Az öröklődés ($k \\Rightarrow k + 1$) önmagában hamis állításokra is teljesülhet (pl. $1 + 2 + \\dots + n = \\frac{n(n+1)}{2} + 7$). Ha az első dominót nem löktük meg, egyetlen dominó sem dől el!`,
@@ -329,6 +333,7 @@ Ezzel $(1 + x)^{k+1} \\ge 1 + (k + 1)x$ igaz. A teljes indukció elve szerint mi
   },
   {
     type: 'mistake',
+    title: 'A skatulyaelv túláltalánosítása',
     levels: EMELT,
     wrong: `„25 diák született a hét 7 napján, tehát **minden** napon legalább 4 diák született / **átlagosan** 4 diák született.”`,
     why: `A skatulyaelv nem minden skatulyáról szól, hanem arról, hogy **legalább egy** skatulyában van legalább $\\lceil 25/7 \\rceil = 4$ elem! A többi nap akár üres is lehet.`,

@@ -120,7 +120,7 @@ export type LessonBlock<L extends string = ExamType> = BlockBase<L> &
         scoring?: Md[];
       }
     /** Tipikus hiba: rossz gondolatmenet → miért rossz → helyesen. */
-    | { type: 'mistake'; title: string; wrong: Md; why: Md; right: Md }
+    | { type: 'mistake'; title: string; wrong: Md; why: Md; right: Md; figure?: ReactNode }
     /** Trükk, ellenőrzési fogás. */
     | { type: 'tip'; title: string; body: Md }
     /** Gyors önellenőrzés: azonnali visszajelzéses mini-kérdések. */

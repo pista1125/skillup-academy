@@ -372,6 +372,9 @@ function MistakeCard({ block }: { block: Extract<LessonBlock, { type: 'mistake' 
           <div className="mt-2 text-xs text-slate-500">
             <Md className="text-xs text-slate-600">{`**Miért rossz?** ${block.why}`}</Md>
           </div>
+          {block.figure && (
+            <div className="mt-3 mx-auto max-w-[320px] [&_svg]:w-full [&_svg]:h-auto">{block.figure}</div>
+          )}
         </div>
         <div className="p-4 bg-emerald-50/40">
           <div className="text-xs font-black text-emerald-700 mb-1.5">✓ Helyesen</div>
