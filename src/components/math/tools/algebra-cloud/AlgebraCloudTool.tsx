@@ -10,6 +10,7 @@ import {
   THEME_CATEGORIES,
   ABSTRACT_VARIABLES,
   formatCloudExpression,
+  createInitialCloud,
 } from './data';
 import { CloudBox } from './CloudBox';
 import { FactoringCloudStage } from './FactoringCloudStage';

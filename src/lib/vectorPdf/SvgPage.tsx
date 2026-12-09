@@ -36,6 +36,8 @@ function node(c: Cmd, i: number) {
           stroke={c.stroke ?? (c.fill ? 'none' : '#000000')} strokeWidth={c.lw}
         />
       );
+    case 'image':
+      return <image key={i} href={c.src} x={f(c.x)} y={f(c.y)} width={f(c.w)} height={f(c.h)} preserveAspectRatio="xMidYMid meet" />;
     case 'poly': {
       const pts = c.pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
       const props = { fill: c.fill ?? 'none', stroke: c.stroke ?? (c.fill ? 'none' : '#000000'), strokeWidth: c.lw };

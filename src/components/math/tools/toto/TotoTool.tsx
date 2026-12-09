@@ -559,6 +559,11 @@ export function TotoTool({ onBack }: TotoToolProps) {
                                 </Button>
                             </div>
                         </div>
+                        {!solutionWordMatch && (
+                            <p className="text-xs text-amber-600 font-bold animate-pulse">
+                                ⚠️ A megfejtés hossza ({solutionWord.replace(/\s+/g, '').length}) nem egyezik a kérdésekkel ({questions.length})!
+                            </p>
+                        )}
                     </div>
 
                     {/* Compact Math Quick Toolbar */}
@@ -787,11 +792,6 @@ export function TotoTool({ onBack }: TotoToolProps) {
                         >
                             <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Véletlen betűk újragenerálása
                         </Button>
-                        {!solutionWordMatch && (
-                            <p className="text-xs text-amber-600 font-bold animate-pulse text-center">
-                                ⚠️ A megfejtés hossza ({solutionWord.replace(/\s+/g, '').length}) nem egyezik a kérdésekkel ({questions.length})!
-                            </p>
-                        )}
                         {pages?.overflow && (
                             <p className="text-xs text-amber-600 font-bold text-center">
                                 ⚠️ Túl sok szöveg: a lap a legkisebb betűmérettel sem fér el teljesen. Rövidíts a kérdéseken!

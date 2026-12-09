@@ -32,6 +32,8 @@ export function InlineSvg({ inline, measure, size = 10, scale = 3, className }: 
             return <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} fill={c.fill ? paint(c.fill) : 'none'} stroke={c.fill ? 'none' : paint(c.stroke)} strokeWidth={c.lw} />;
           case 'circle':
             return <circle key={i} cx={c.cx} cy={c.cy} r={c.r} fill={c.fill ? paint(c.fill) : 'none'} stroke={paint(c.stroke)} strokeWidth={c.lw} />;
+          case 'image':
+            return <image key={i} href={c.src} x={c.x} y={c.y} width={c.w} height={c.h} />;
           case 'poly': {
             const pts = c.pts.map((p) => p.join(',')).join(' ');
             return c.closed

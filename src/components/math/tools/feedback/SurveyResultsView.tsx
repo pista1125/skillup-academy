@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, onSnapshot } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
@@ -14,14 +14,19 @@ import {
   Filter,
   Eye,
   RefreshCw,
-  Printer
+  Printer,
+  Loader2
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { MATH_SURVEY_TEMPLATE } from '@/data/mathSurveyTemplate';
 import { SurveyResponse } from '@/types/surveyFeedback';
-import { SurveyPdfReport } from './SurveyPdfReport';
-import { exportElementToPDF } from '@/utils/pdfExport';
+import { format } from 'date-fns';
+import { hu } from 'date-fns/locale';
+import { buildPdf, safeFileName } from '@/lib/vectorPdf/renderPdf';
+import { SvgPage } from '@/lib/vectorPdf/SvgPage';
+import { useVectorMeasure } from '@/lib/vectorPdf/useMeasure';
+import { buildSurveyPages } from './surveyPdf';
 
 interface SurveyResultsViewProps {
   session: any;
@@ -36,7 +41,7 @@ export function SurveyResultsView({ session, onBack }: SurveyResultsViewProps) {
   const [isExporting, setIsExporting] = useState(false);
   const [showPrintPreview, setShowPrintPreview] = useState(false);
 
-  const reportRef = useRef<HTMLDivElement>(null);
+  const { measure, fontError } = useVectorMeasure();
   const template = MATH_SURVEY_TEMPLATE;
 
   useEffect(() => {
@@ -69,14 +74,24 @@ export function SurveyResultsView({ session, onBack }: SurveyResultsViewProps) {
 
   const totalResponses = responses.length;
 
+  const reportPages = useMemo(() => {
+    if (!measure) return null;
+    return buildSurveyPages({
+      className: session?.class_name || 'Osztály',
+      dateLabel: format(new Date(), 'yyyy. MMMM d.', { locale: hu }),
+      responses,
+    }, measure);
+  }, [measure, responses, session?.class_name]);
+
   const handleDownloadPdf = async () => {
-    if (!reportRef.current) {
-      return toast.error('A PDF sablon nem található.');
+    if (!reportPages) {
+      return toast.error(fontError ? 'Nem sikerült betölteni a betűkészletet.' : 'A PDF még készül, próbáld újra egy pillanat múlva.');
     }
     setIsExporting(true);
     try {
       const fileName = `DiakZona_Visszajelzes_${session?.class_name || 'Osztaly'}_${new Date().toISOString().slice(0, 10)}`;
-      await exportElementToPDF(reportRef.current, fileName);
+      const pdf = await buildPdf(reportPages, 'Visszajelző lap összesítő');
+      pdf.save(`${safeFileName(fileName)}.pdf`);
     } catch (e) {
       console.error('Error exporting PDF:', e);
       toast.error('Hiba történt a PDF exportálás során.');
@@ -606,36 +621,38 @@ export function SurveyResultsView({ session, onBack }: SurveyResultsViewProps) {
         </div>
       )}
 
-      {/* Rejtett vagy előnézetben megjelenő PDF Riport elem az exportElementToPDF-hez */}
-      <div className={cn(
-        "rounded-2xl border border-slate-200 overflow-hidden bg-slate-100 p-2 sm:p-4",
-        showPrintPreview ? "block" : "hidden"
-      )}>
-        <div className="flex justify-between items-center mb-3 px-2">
-          <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <Printer className="w-4 h-4 text-purple-600" /> Nyomtatási / PDF Előnézet
-          </span>
-          <Button size="sm" onClick={handleDownloadPdf} className="h-7 text-xs bg-purple-600">
-            Letöltés PDF-ben
-          </Button>
-        </div>
-        <div className="overflow-x-auto shadow-inner bg-slate-300 p-2 rounded-xl">
-          <SurveyPdfReport
-            ref={reportRef}
-            session={session}
-            responses={responses}
-          />
-        </div>
-      </div>
-
-      {/* Mindig renderelt rejtett PDF sablon, ha nincs nyitva az előnézet */}
-      {!showPrintPreview && (
-        <div style={{ position: 'absolute', left: '-9999px', top: '-9999px' }}>
-          <SurveyPdfReport
-            ref={reportRef}
-            session={session}
-            responses={responses}
-          />
+      {/* A letöltendő PDF oldalai (ugyanaz a rajz, mint a PDF) */}
+      {showPrintPreview && (
+        <div className="rounded-2xl border border-slate-200 overflow-hidden bg-slate-100 p-2 sm:p-4">
+          <div className="flex justify-between items-center mb-3 px-2">
+            <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+              <Printer className="w-4 h-4 text-purple-600" /> Nyomtatási / PDF Előnézet
+              {reportPages && <span className="font-normal text-slate-500">({reportPages.length} oldal)</span>}
+            </span>
+            <Button size="sm" onClick={handleDownloadPdf} disabled={!reportPages || isExporting} className="h-7 text-xs bg-purple-600">
+              Letöltés PDF-ben
+            </Button>
+          </div>
+          {fontError ? (
+            <p className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600">
+              Nem sikerült betölteni a betűkészletet. Frissítsd az oldalt, és próbáld újra.
+            </p>
+          ) : reportPages ? (
+            <div className="space-y-3 max-w-3xl mx-auto">
+              {reportPages.map((p, i) => (
+                <SvgPage
+                  key={i}
+                  page={p}
+                  label={`A visszajelző összesítő ${i + 1}. oldala`}
+                  className="w-full h-auto bg-white border border-slate-200 shadow-md"
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="flex justify-center py-12">
+              <Loader2 className="animate-spin text-slate-400" />
+            </div>
+          )}
         </div>
       )}
     </div>

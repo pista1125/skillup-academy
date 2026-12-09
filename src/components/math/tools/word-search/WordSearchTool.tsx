@@ -1,19 +1,21 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { 
-    Grid2X2, 
-    Plus, 
-    Trash2, 
-    Download, 
+import { useState, useEffect, useMemo } from 'react';
+import {
+    Grid2X2,
+    Plus,
+    Trash2,
+    Download,
     Settings,
     Eye,
-    EyeOff
+    EyeOff,
+    Loader2
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { notoSansRegularBase64 } from '@/assets/fonts/NotoSans-Regular-base64';
-import { notoSansBoldBase64 } from '@/assets/fonts/NotoSans-Bold-base64';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import jsPDF from 'jspdf';
+import { buildPdf } from '@/lib/vectorPdf/renderPdf';
+import { SvgPage } from '@/lib/vectorPdf/SvgPage';
+import { useVectorMeasure } from '@/lib/vectorPdf/useMeasure';
+import { buildWordSearchPages, type PlacedWord } from './wordSearchPdf';
 // ----------------------------------------------------------------------
 // Types & Algorithms
 // ----------------------------------------------------------------------
@@ -22,13 +24,6 @@ type Direction = 'RIGHT' | 'LEFT' | 'DOWN' | 'UP' | 'DIAGONAL_DR' | 'DIAGONAL_DL
 const BASIC_DIRECTIONS: Direction[] = ['RIGHT', 'LEFT', 'DOWN', 'UP'];
 const DIAGONAL_DIRECTIONS: Direction[] = ['DIAGONAL_DR', 'DIAGONAL_DL', 'DIAGONAL_UR', 'DIAGONAL_UL'];
 const ALL_DIRECTIONS: Direction[] = [...BASIC_DIRECTIONS, ...DIAGONAL_DIRECTIONS];
-
-interface PlacedWord {
-    word: string;
-    row: number;
-    col: number;
-    dir: Direction;
-}
 
 interface GridCell {
     letter: string;
@@ -91,9 +86,10 @@ export function WordSearchTool() {
     const [showWordsOnStudentSheet, setShowWordsOnStudentSheet] = useState<boolean>(true);
     
     const [grid, setGrid] = useState<GridCell[][]>([]);
-    const [placedWordsList, setPlacedWordsList] = useState<string[]>([]);
+    const [placedWords, setPlacedWords] = useState<PlacedWord[]>([]);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
     const [isExporting, setIsExporting] = useState<boolean>(false);
+    const { measure, fontError } = useVectorMeasure();
 
     // ----------------------------------------------------------------------
     // Handlers
@@ -122,7 +118,7 @@ export function WordSearchTool() {
             if (w.length > maxDim) {
                 setErrorMsg(`A "${w}" szó túl hosszú a jelenlegi rácshoz (${maxDim} mező). Növeld a méretet!`);
                 setGrid([]);
-                setPlacedWordsList([]);
+                setPlacedWords([]);
                 return;
             }
         }
@@ -134,7 +130,7 @@ export function WordSearchTool() {
 
         // Sort words strictly by length descending (hardest first)
         const sortedWords = [...words].sort((a, b) => b.length - a.length);
-        const placed: string[] = [];
+        const placed: PlacedWord[] = [];
         
         // Determine available directions based on toggles
         const activePool: Direction[] = [];
@@ -147,7 +143,7 @@ export function WordSearchTool() {
         if (activePool.length === 0) {
             setErrorMsg('Válassz ki legalább egy irányt!');
             setGrid([]);
-            setPlacedWordsList([]);
+            setPlacedWords([]);
             return;
         }
 
@@ -181,7 +177,7 @@ export function WordSearchTool() {
                      if (canPlaceWord(newGrid, word, row, col, dir)) {
                         placeWord(newGrid, word, row, col, dir);
                         placedSuccessfully = true;
-                        placed.push(word);
+                        placed.push({ word, row, col, dir });
                      }
                 }
                 attempts++;
@@ -190,7 +186,7 @@ export function WordSearchTool() {
             if (!placedSuccessfully) {
                 setErrorMsg(`Nem sikerült minden szót elhelyezni (pl. "${word}"). Túl sok a szó a megadott mérethez, növeld a rács méretét!`);
                 setGrid([]);
-                setPlacedWordsList([]);
+                setPlacedWords([]);
                 return;
             }
         }
@@ -205,7 +201,7 @@ export function WordSearchTool() {
         }
 
         setGrid(newGrid);
-        setPlacedWordsList(placed.sort());
+        setPlacedWords(placed);
         setShowSolution(true); // Default to showing solution so teacher sees they were placed
     };
 
@@ -219,158 +215,25 @@ export function WordSearchTool() {
     // ----------------------------------------------------------------------
     // PDF Export
     // ----------------------------------------------------------------------
+    const pages = useMemo(() => {
+        if (!measure || grid.length === 0) return null;
+        return buildWordSearchPages({
+            letters: grid.map((row) => row.map((c) => c.letter)),
+            placed: placedWords,
+            directions: ['RIGHT', 'LEFT', 'DOWN', 'UP', 'DIAGONAL'].filter((d) => enabledDirections.has(d)),
+            showWords: showWordsOnStudentSheet,
+        }, measure);
+    }, [measure, grid, placedWords, enabledDirections, showWordsOnStudentSheet]);
+
     const exportToPDF = async () => {
-        if (grid.length === 0) return;
+        if (!pages) return;
         setIsExporting(true);
-
         try {
-            const pdf = new jsPDF('p', 'mm', 'a4');
-            
-            pdf.addFileToVFS('NotoSans-Regular.ttf', notoSansRegularBase64);
-            pdf.addFont('NotoSans-Regular.ttf', 'NotoSans', 'normal');
-            
-            pdf.addFileToVFS('NotoSans-Bold.ttf', notoSansBoldBase64);
-            pdf.addFont('NotoSans-Bold.ttf', 'NotoSans', 'bold');
-
-            const MARGIN = 20;
-            const PAGE_WIDTH = pdf.internal.pageSize.getWidth();
-            const PAGE_HEIGHT = pdf.internal.pageSize.getHeight();
-
-            const fixText = (text: string) => {
-                return pdf.splitTextToSize(text, 1000)[0] || '';
-            };
-
-            const drawPage = (isSolution: boolean, titleStr: string) => {
-                pdf.setTextColor(51, 65, 85);
-                pdf.setFont("NotoSans", "bold");
-                pdf.setFontSize(22);
-                pdf.text(fixText(titleStr), PAGE_WIDTH / 2, MARGIN + 10, { align: 'center' });
-
-            const MAX_GRID_WIDTH = PAGE_WIDTH - (MARGIN * 2);
-            const cellSizeRaw = Math.min(MAX_GRID_WIDTH / gridWidth, 14);
-            const cellSize = Math.max(cellSizeRaw, 5);
-
-            const totalGridWidth = cellSize * gridWidth;
-            const startX = (PAGE_WIDTH - totalGridWidth) / 2;
-            const startY = MARGIN + 25;
-
-            const gridFontSize = cellSize * 1.8;
-
-            for (let r = 0; r < gridHeight; r++) {
-                for (let c = 0; c < gridWidth; c++) {
-                    const x = startX + (c * cellSize);
-                    const y = startY + (r * cellSize);
-                    const cell = grid[r][c];
-
-                    pdf.setDrawColor(100, 100, 100);
-                    
-                    if (isSolution && cell.isPartOfWord) {
-                        pdf.setFillColor(34, 197, 94);
-                    } else {
-                        pdf.setFillColor(255, 255, 255);
-                    }
-                    
-                    pdf.setLineWidth(0.2);
-                    pdf.rect(x, y, cellSize, cellSize, 'FD');
-
-                    if (isSolution && cell.isPartOfWord) {
-                        pdf.setTextColor(255, 255, 255);
-                        pdf.setFont("NotoSans", "bold");
-                    } else {
-                        pdf.setTextColor(51, 65, 85);
-                        pdf.setFont("NotoSans", "normal");
-                    }
-                    
-                    pdf.setFontSize(gridFontSize);
-                    const textY = y + (cellSize * 0.70); 
-                    pdf.text(fixText(cell.letter), x + (cellSize / 2), textY, { align: 'center' });
-                }
-            }
-
-            let sectionY = startY + (gridHeight * cellSize) + 15;
-
-            // Helper for drawing arrows manually (for 100% reliability)
-            const drawPDFArrow = (p: any, x: number, y: number, dir: string) => {
-                const size = 5;
-                const headSize = 2;
-                p.setDrawColor(79, 70, 229);
-                p.setFillColor(79, 70, 229);
-                p.setLineWidth(1.2);
-
-                if (dir === 'RIGHT') {
-                    p.line(x - size, y, x + size, y);
-                    p.triangle(x + size, y, x + size - headSize, y - headSize, x + size - headSize, y + headSize, 'FD');
-                } else if (dir === 'LEFT') {
-                    p.line(x + size, y, x - size, y);
-                    p.triangle(x - size, y, x - size + headSize, y - headSize, x - size + headSize, y + headSize, 'FD');
-                } else if (dir === 'UP') {
-                    p.line(x, y + size, x, y - size);
-                    p.triangle(x, y - size, x - headSize, y - size + headSize, x + headSize, y - size + headSize, 'FD');
-                } else if (dir === 'DOWN') {
-                    p.line(x, y - size, x, y + size);
-                    p.triangle(x, y + size, x - headSize, y + size - headSize, x + headSize, y + size - headSize, 'FD');
-                } else if (dir === 'DIAGONAL') {
-                    const offset = size / 1.414;
-                    const hOffset = headSize / 1.414;
-                    p.line(x - offset, y + offset, x + offset, y - offset);
-                    p.triangle(x + offset, y - offset, x + offset - headSize, y - offset, x + offset, y - offset + headSize, 'FD');
-                }
-            };
-
-            // 1. SEARCH DIRECTIONS (Always visible)
-            pdf.setTextColor(51, 65, 85);
-            pdf.setFont("NotoSans", "bold");
-            pdf.setFontSize(14);
-            pdf.text(fixText("Keresési irányok:"), MARGIN, sectionY);
-
-            const dirs = Array.from(enabledDirections);
-            let arrowX = MARGIN + pdf.getTextWidth(fixText("Keresési irányok: ")) + 8;
-            
-            dirs.forEach((d) => {
-                drawPDFArrow(pdf, arrowX, sectionY - 1.5, d);
-                arrowX += 15;
-            });
-
-            sectionY += 15;
-
-            sectionY += 15;
-
-            // 2. WORD LIST (Conditional for student, always for teacher)
-            if (showWordsOnStudentSheet || isSolution) {
-                pdf.setTextColor(51, 65, 85);
-                pdf.setFont("NotoSans", "bold");
-                pdf.setFontSize(14);
-                pdf.text(fixText("Keresendő szavak:"), MARGIN, sectionY);
-
-                pdf.setFont("NotoSans", "normal");
-                pdf.setFontSize(12);
-                let currentY = sectionY + 10;
-                const colWidth = (PAGE_WIDTH - (MARGIN * 2)) / 3;
-
-                placedWordsList.forEach((w, index) => {
-                    const colNum = index % 3;
-                    if (index > 0 && colNum === 0) {
-                        currentY += 8;
-                    }
-                    pdf.text(fixText(w), MARGIN + (colNum * colWidth), currentY);
-                });
-            }
-
-            const footerY = PAGE_HEIGHT - 10;
-            pdf.setTextColor(180, 180, 180);
-            pdf.setFont("NotoSans", "normal");
-            pdf.setFontSize(8);
-            pdf.text(fixText('Készült a DiákZóna Szókereső Készítő alkalmazásával - diakzona.hu'), PAGE_WIDTH / 2, footerY, { align: 'center' });
-        };
-
-        drawPage(false, 'Szókereső');
-        pdf.addPage();
-        drawPage(true, 'Szókereső - Megoldókulcs');
-
-        pdf.save('szokereso_feladat.pdf');
+            const pdf = await buildPdf([pages.task, pages.key], 'Szókereső');
+            pdf.save('szokereso_feladat.pdf');
         } catch (error) {
             console.error('Error generating PDF:', error);
-            setErrorMsg('Hiba tortént a letoltés soran.');
+            setErrorMsg('Hiba történt a letöltés során.');
         } finally {
             setIsExporting(false);
         }
@@ -559,7 +422,7 @@ export function WordSearchTool() {
                                         onClick={() => setShowSolution(!showSolution)}
                                         className="border-slate-300 text-slate-600 focus:ring-0"
                                     >
-                                        {showSolution ? <><EyeOff className="w-4 h-4 mr-2" /> Megoldás Elrejtése</> : <><Eye className="w-4 h-4 mr-2" /> Megoldás Mutatása</>}
+                                        {showSolution ? <><EyeOff className="w-4 h-4 mr-2" /> Feladatlap</> : <><Eye className="w-4 h-4 mr-2" /> Megoldókulcs</>}
                                     </Button>
                                     <Button 
                                         onClick={exportToPDF}
@@ -573,43 +436,25 @@ export function WordSearchTool() {
                             )}
                         </div>
 
-                        <div className="bg-slate-50 border border-slate-200 rounded-xl p-8 flex-1 flex flex-col items-center justify-center overflow-auto min-h-[500px]">
+                        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6 flex-1 flex flex-col items-center justify-center overflow-auto min-h-[500px]">
                             {grid.length === 0 ? (
                                 <div className="text-center text-slate-400">
                                     <Grid2X2 className="w-16 h-16 mx-auto mb-4 opacity-20" />
                                     <p>Állítsd be a paramétereket és kattints a "Generálás" gombra!</p>
                                 </div>
+                            ) : fontError ? (
+                                <p className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600">
+                                    Nem sikerült betölteni a betűkészletet. Frissítsd az oldalt, és próbáld újra.
+                                </p>
+                            ) : pages ? (
+                                <SvgPage
+                                    page={showSolution ? pages.key : pages.task}
+                                    label={showSolution ? 'A szókereső megoldókulcsa' : 'A szókereső feladatlapja'}
+                                    className="w-full max-w-2xl h-auto bg-white border border-slate-200 shadow-md"
+                                />
                             ) : (
-                                <div className="flex flex-col items-center gap-8">
-                                    <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${gridWidth}, minmax(0, 1fr))` }}>
-                                        {grid.map((row, rIdx) => 
-                                            row.map((cell, cIdx) => (
-                                                <div 
-                                                    key={`${rIdx}-${cIdx}`}
-                                                    className={`
-                                                        w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-lg sm:text-xl font-black rounded-md transition-all
-                                                        ${showSolution && cell.isPartOfWord 
-                                                            ? 'bg-green-100 text-green-700 shadow-sm ring-1 ring-green-300' 
-                                                            : 'bg-white text-slate-600 border border-slate-200'}
-                                                    `}
-                                                >
-                                                    {cell.letter}
-                                                </div>
-                                            ))
-                                        )}
-                                    </div>
-
-                                    {/* Word Bank Preview */}
-                                    <div className="w-full max-w-2xl bg-white p-6 rounded-xl border shadow-sm">
-                                        <h4 className="font-bold text-slate-700 mb-4 border-b pb-2">Keresd meg ezeket:</h4>
-                                        <div className="flex flex-wrap gap-4 justify-center">
-                                            {placedWordsList.map((w, idx) => (
-                                                <span key={idx} className="font-bold tracking-widest text-indigo-700 bg-indigo-50 px-3 py-1 rounded-md border border-indigo-100">
-                                                    {w}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
+                                <div className="flex aspect-[210/297] w-full max-w-2xl items-center justify-center bg-white border border-slate-200">
+                                    <Loader2 className="animate-spin text-slate-400" />
                                 </div>
                             )}
                         </div>

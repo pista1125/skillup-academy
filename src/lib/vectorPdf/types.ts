@@ -16,7 +16,9 @@ export type Cmd =
   | { k: 'line'; x1: number; y1: number; x2: number; y2: number; w: number; color?: string; dash?: number[] }
   | { k: 'rect'; x: number; y: number; w: number; h: number; lw: number; stroke?: string; fill?: string }
   | { k: 'circle'; cx: number; cy: number; r: number; lw: number; stroke?: string; fill?: string }
-  | { k: 'poly'; pts: [number, number][]; closed?: boolean; lw: number; stroke?: string; fill?: string };
+  | { k: 'poly'; pts: [number, number][]; closed?: boolean; lw: number; stroke?: string; fill?: string }
+  /** Raszterkép (data: URL) a megadott téglalapba; csak a felhasználó saját képeihez. */
+  | { k: 'image'; x: number; y: number; w: number; h: number; src: string };
 
 export interface Page {
   w: number;
@@ -59,6 +61,7 @@ export function shift(cmds: Cmd[], dx: number, dy: number): Cmd[] {
       case 'rect': return { ...c, x: c.x + dx, y: c.y + dy };
       case 'circle': return { ...c, cx: c.cx + dx, cy: c.cy + dy };
       case 'poly': return { ...c, pts: c.pts.map(([x, y]) => [x + dx, y + dy] as [number, number]) };
+      case 'image': return { ...c, x: c.x + dx, y: c.y + dy };
     }
   });
 }

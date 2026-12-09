@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     ArrowLeft,
@@ -15,7 +15,10 @@ import {
     Loader2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import jsPDF from 'jspdf';
+import { buildPdf } from '@/lib/vectorPdf/renderPdf';
+import { SvgPage } from '@/lib/vectorPdf/SvgPage';
+import { useVectorMeasure } from '@/lib/vectorPdf/useMeasure';
+import { buildSudokuPages, type SudokuPuzzle } from './sudokuPdf';
 import { generateSudoku, SudokuType, SudokuDifficulty } from '@/lib/sudokuUtils';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
@@ -30,167 +33,43 @@ export function SudokuGeneratorTool({ onBack }: SudokuGeneratorToolProps) {
     const [type, setType] = useState<SudokuType>('classic');
     const [difficulty, setDifficulty] = useState<SudokuDifficulty>('medium');
     const [quantity, setQuantity] = useState<Quantity>(1);
-    const [previewPuzzle, setPreviewPuzzle] = useState<{ board: number[][]; solution: number[][] } | null>(null);
+    const [puzzles, setPuzzles] = useState<SudokuPuzzle[]>([]);
+    const [showKey, setShowKey] = useState(false);
     const [isGenerating, setIsGenerating] = useState(false);
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
     const { user } = useAuth();
+    const { measure, fontError } = useVectorMeasure();
 
-    // Initial preview
+    // Az előnézet pontosan azokat a feladványokat mutatja, amelyek a PDF-be kerülnek.
+    const refreshPreview = () => {
+        setPuzzles(Array.from({ length: quantity }, () => generateSudoku(type, difficulty)));
+    };
+
     useEffect(() => {
         refreshPreview();
-    }, [type, difficulty]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [type, difficulty, quantity]);
 
-    const refreshPreview = () => {
-        const p = generateSudoku(type, difficulty);
-        setPreviewPuzzle(p);
-    };
+    const pages = useMemo(
+        () => (measure && puzzles.length ? buildSudokuPages(puzzles, type, difficulty, measure) : null),
+        [measure, puzzles, type, difficulty],
+    );
 
-    const pdfSanitize = (text: string) => {
-        if (!text) return '';
-        return text
-            .replace(/ő/g, 'ö').replace(/Ő/g, 'Ö')
-            .replace(/ű/g, 'ü').replace(/Ű/g, 'Ü')
-            .replace(/–/g, '-');
-    };
-
-    const downloadPDF = () => {
+    const downloadPDF = async () => {
         if (!user) {
             setIsAuthModalOpen(true);
             return;
         }
+        if (!pages) return;
         setIsGenerating(true);
-
-        // Use a timeout to allow the UI to update the loading state
-        setTimeout(() => {
-            try {
-                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-                const pageW = 210;
-                const marginX = 20;
-                const contentW = pageW - marginX * 2;
-
-                // Collect puzzles for the PDF
-                const puzzles = Array.from({ length: quantity }, () => generateSudoku(type, difficulty));
-
-                const renderSudokuPage = (isSolution: boolean) => {
-                    // Header
-                    doc.setFont('helvetica', 'bold');
-                    doc.setFontSize(22);
-                    doc.setTextColor(37, 99, 235); // Blue-600
-                    const title = `Sudoku ${type === 'classic' ? 'Klasszikus' : type === 'extreme' ? 'Extrém-X' : type === 'mini6' ? 'Junior 6x6' : 'Mini 4x4'}`;
-                    doc.text(pdfSanitize(title), pageW / 2, 20, { align: 'center' });
-
-                    if (isSolution) {
-                        doc.setFontSize(10);
-                        doc.setTextColor(219, 39, 119); // Pink-600
-                        doc.text('MEGOLDÓKULCS - TANÁRI PÉLDÁNY', pageW / 2, 27, { align: 'center' });
-                    }
-
-                    doc.setTextColor(120, 120, 120);
-                    doc.setFont('helvetica', 'normal');
-                    doc.setFontSize(10);
-                    const diffText = `Nehézség: ${difficulty === 'easy' ? 'Könnyű' : difficulty === 'medium' ? 'Közepes' : difficulty === 'hard' ? 'Nehéz' : 'Profi'}`;
-                    doc.text(pdfSanitize(diffText), pageW / 2, isSolution ? 32 : 27, { align: 'center' });
-
-                    // Grid Layout Logic
-                    let cols = 1;
-                    let rows = 1;
-                    if (quantity === 2) { rows = 2; }
-                    else if (quantity === 4) { cols = 2; rows = 2; }
-                    else if (quantity === 6) { cols = 2; rows = 3; }
-
-                    const availableH = 240;
-                    const gridStartY = 45;
-                    const cellW = contentW / cols;
-                    const cellH = availableH / rows;
-                    const sudokuPadding = 10;
-                    const sudokuSize = Math.min(cellW - sudokuPadding * 2, cellH - sudokuPadding * 2);
-
-                    puzzles.forEach((p, idx) => {
-                        const colIdx = idx % cols;
-                        const rowIdx = Math.floor(idx / cols);
-                        const centerX = marginX + colIdx * cellW + cellW / 2;
-                        const centerY = gridStartY + rowIdx * cellH + cellH / 2;
-
-                        const startX = centerX - sudokuSize / 2;
-                        const startY = centerY - sudokuSize / 2;
-
-                        const boardToRender = isSolution ? p.solution : p.board;
-                        const size = boardToRender.length;
-                        const subW = type === 'mini4' ? 2 : type === 'mini6' ? 3 : 3;
-                        const subH = type === 'mini4' ? 2 : type === 'mini6' ? 2 : 3;
-                        const cellSize = sudokuSize / size;
-
-                        // Puzzle Title
-                        doc.setFont('helvetica', 'bold');
-                        doc.setFontSize(10);
-                        doc.setTextColor(100, 100, 100);
-                        doc.text(`${idx + 1}. feladvány`, startX, startY - 3);
-
-                        // Draw Grid
-                        doc.setDrawColor(200, 200, 200);
-                        doc.setLineWidth(0.1);
-
-                        for (let r = 0; r < size; r++) {
-                            for (let c = 0; c < size; c++) {
-                                const x = startX + c * cellSize;
-                                const y = startY + r * cellSize;
-
-                                // Color diagonal for extreme
-                                if (type === 'extreme' && (r === c || r + c === size - 1)) {
-                                    doc.setFillColor(255, 241, 242); // Rose-50
-                                    doc.rect(x, y, cellSize, cellSize, 'F');
-                                }
-
-                                doc.rect(x, y, cellSize, cellSize);
-
-                                const val = boardToRender[r][c];
-                                if (val !== 0) {
-                                    const isInitial = p.board[r][c] !== 0;
-                                    doc.setFont('helvetica', isInitial ? 'bold' : 'normal');
-                                    doc.setFontSize(cellSize * 2);
-                                    doc.setTextColor(isInitial ? 0 : 79); // Black or Indigo-ish
-                                    if (!isInitial && isSolution) doc.setTextColor(79, 70, 229);
-                                    doc.text(val.toString(), x + cellSize / 2, y + cellSize / 2 + cellSize * 0.35, { align: 'center' });
-                                }
-                            }
-                        }
-
-                        // Thick borders
-                        doc.setDrawColor(0, 0, 0);
-                        doc.setLineWidth(0.5);
-                        doc.rect(startX, startY, sudokuSize, sudokuSize);
-
-                        // Subgrid lines
-                        for (let i = 1; i < size / subW; i++) {
-                            const x = startX + i * subW * cellSize;
-                            doc.line(x, startY, x, startY + sudokuSize);
-                        }
-                        for (let i = 1; i < size / subH; i++) {
-                            const y = startY + i * subH * cellSize;
-                            doc.line(startX, y, startX + sudokuSize, y);
-                        }
-                    });
-
-                    // Footer
-                    doc.setFontSize(8);
-                    doc.setTextColor(180, 180, 180);
-                    doc.text(pdfSanitize('Készült a DiákZóna Sudoku Generátorral - diakzona.hu'), pageW / 2, 285, { align: 'center' });
-                };
-
-                // Page 1: Puzzles
-                renderSudokuPage(false);
-
-                // Page 2: Solutions
-                doc.addPage();
-                renderSudokuPage(true);
-
-                doc.save(`Sudoku_${type}_${difficulty}_${quantity}db.pdf`);
-                setIsGenerating(false);
-            } catch (err) {
-                console.error('PDF generation error:', err);
-                setIsGenerating(false);
-            }
-        }, 100);
+        try {
+            const pdf = await buildPdf([pages.task, pages.key], 'Sudoku');
+            pdf.save(`Sudoku_${type}_${difficulty}_${quantity}db.pdf`);
+        } catch (err) {
+            console.error('PDF generation error:', err);
+        } finally {
+            setIsGenerating(false);
+        }
     };
 
     return (
@@ -357,7 +236,7 @@ export function SudokuGeneratorTool({ onBack }: SudokuGeneratorToolProps) {
                                 className="rounded-xl border-slate-200 gap-2 font-bold text-xs"
                             >
                                 <RefreshCw className="w-3.5 h-3.5" />
-                                Frissítés
+                                Új feladványok
                             </Button>
                         </div>
 
@@ -367,51 +246,41 @@ export function SudokuGeneratorTool({ onBack }: SudokuGeneratorToolProps) {
                                 <FileText className="w-20 h-20 text-slate-100" />
                             </div>
 
-                            {previewPuzzle && (
-                                <div className="max-w-md w-full bg-white shadow-2xl rounded-2xl p-6 border border-slate-200 animate-in fade-in zoom-in duration-500">
-                                    <div className="text-center mb-6">
-                                        <h4 className="font-black text-slate-800 text-xl mb-1">Sudoku Feladvány</h4>
-                                        <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">{type} • {difficulty}</p>
-                                    </div>
-
-                                    <div
-                                        className={cn(
-                                            "grid gap-px bg-slate-800 border-2 border-slate-800 rounded-lg overflow-hidden mx-auto",
-                                            type === 'mini4' ? "grid-cols-4 w-48 h-48" :
-                                                type === 'mini6' ? "grid-cols-6 w-60 h-40" :
-                                                    "grid-cols-9 w-64 h-64 sm:w-80 sm:h-80"
-                                        )}
-                                    >
-                                        {previewPuzzle.board.map((row, r) =>
-                                            row.map((val, c) => {
-                                                const size = previewPuzzle.board.length;
-                                                const subW = type === 'mini4' ? 2 : type === 'mini6' ? 3 : 3;
-                                                const subH = type === 'mini4' ? 2 : type === 'mini6' ? 2 : 3;
-                                                const isDiagonal = type === 'extreme' && (r === c || r + c === size - 1);
-
-                                                return (
-                                                    <div
-                                                        key={`${r}-${c}`}
-                                                        className={cn(
-                                                            "flex items-center justify-center font-bold bg-white text-slate-800 relative",
-                                                            type === 'mini4' ? "text-xl" : type === 'mini6' ? "text-lg" : "text-base",
-                                                            (c + 1) % subW === 0 && c < size - 1 && "border-r-2 border-r-slate-800",
-                                                            (r + 1) % subH === 0 && r < size - 1 && "border-b-2 border-b-slate-800",
-                                                            isDiagonal && "bg-rose-50/50"
-                                                        )}
-                                                    >
-                                                        {val !== 0 ? val : ""}
-                                                    </div>
-                                                );
-                                            })
-                                        )}
-                                    </div>
-                                    <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-center gap-2">
-                                        <Sparkles className="w-4 h-4 text-amber-500" />
-                                        <span className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Ezekkel a beállításokkal nyomtatunk</span>
-                                    </div>
+                            <div className="w-full max-w-[520px] space-y-3">
+                                <div className="flex justify-center gap-1">
+                                    {([[false, 'Feladatlap'], [true, 'Megoldókulcs']] as const).map(([k, label]) => (
+                                        <button
+                                            key={label}
+                                            type="button"
+                                            onClick={() => setShowKey(k)}
+                                            className={cn(
+                                                'px-3 py-1 rounded-lg text-xs font-bold border transition-all',
+                                                showKey === k ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
+                                            )}
+                                        >
+                                            {label}
+                                        </button>
+                                    ))}
                                 </div>
-                            )}
+                                {fontError ? (
+                                    <p className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600">
+                                        Nem sikerült betölteni a betűkészletet. Frissítsd az oldalt, és próbáld újra.
+                                    </p>
+                                ) : pages ? (
+                                    <SvgPage
+                                        page={showKey ? pages.key : pages.task}
+                                        label={showKey ? 'A sudoku megoldókulcsa' : 'A sudoku feladatlapja'}
+                                        className="w-full h-auto bg-white shadow-2xl border border-slate-200 relative"
+                                    />
+                                ) : (
+                                    <div className="flex aspect-[210/297] w-full items-center justify-center bg-white shadow-2xl border border-slate-200">
+                                        <Loader2 className="animate-spin text-slate-400" />
+                                    </div>
+                                )}
+                                <p className="flex items-center justify-center gap-2 text-[10px] font-bold text-slate-400 tracking-widest uppercase">
+                                    <Sparkles className="w-4 h-4 text-amber-500" /> Pontosan ez kerül a PDF-be
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>

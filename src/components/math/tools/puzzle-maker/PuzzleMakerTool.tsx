@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     ArrowLeft,
@@ -19,12 +19,13 @@ import {
     GripVertical
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import jsPDF from 'jspdf';
+import { buildPdf, safeFileName } from '@/lib/vectorPdf/renderPdf';
+import { SvgPage } from '@/lib/vectorPdf/SvgPage';
+import { useVectorMeasure } from '@/lib/vectorPdf/useMeasure';
+import { buildPuzzlePages } from './puzzlePdf';
 import { invokeAiFunction } from '@/lib/aiService';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
-import { notoSansRegularBase64 } from '@/assets/fonts/NotoSans-Regular-base64';
-import { notoSansBoldBase64 } from '@/assets/fonts/NotoSans-Bold-base64';
 
 interface PuzzleQuestion {
     id: number;
@@ -87,6 +88,7 @@ export function PuzzleMakerTool({ onBack }: PuzzleMakerToolProps) {
     const [isDraggingVisually, setIsDraggingVisually] = useState<boolean>(false);
 
     const [isExporting, setIsExporting] = useState<boolean>(false);
+    const { measure, fontError } = useVectorMeasure();
 
     const applyDynamicOffsets = (qs: PuzzleQuestion[]): PuzzleQuestion[] => {
         const hasHighlight = qs.some(q => q.highlightIndex !== undefined && q.highlightIndex >= 0);
@@ -206,150 +208,18 @@ export function PuzzleMakerTool({ onBack }: PuzzleMakerToolProps) {
         }
     };
 
+    // A lap: ugyanebből a rajzból készül az előnézet és a PDF.
+    const pages = useMemo(
+        () => (measure ? buildPuzzlePages({ title: puzzleTitle, rows: questions }, measure) : null),
+        [measure, puzzleTitle, questions],
+    );
+
     const downloadPDF = async () => {
-        if (!isValid) return;
+        if (!isValid || !pages) return;
         setIsExporting(true);
-
         try {
-            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-            
-            doc.addFileToVFS('NotoSans-Regular.ttf', notoSansRegularBase64);
-            doc.addFont('NotoSans-Regular.ttf', 'NotoSans', 'normal');
-            
-            doc.addFileToVFS('NotoSans-Bold.ttf', notoSansBoldBase64);
-            doc.addFont('NotoSans-Bold.ttf', 'NotoSans', 'bold');
-
-            const pageW = 210;
-            const marginX = 15;
-            const contentW = pageW - marginX * 2;
-
-            const fixText = (text: string) => {
-                return doc.splitTextToSize(text, 1000)[0] || '';
-            };
-
-            const renderPage = (isSolution: boolean) => {
-            // Header
-            doc.setFont('NotoSans', 'bold');
-            doc.setTextColor(121, 87, 213); // Violet-500
-            doc.setFontSize(22);
-            doc.text(fixText(puzzleTitle), pageW / 2, 20, { align: 'center' });
-
-            if (isSolution) {
-                doc.setTextColor(219, 39, 119); // Pink-600
-                doc.setFont('NotoSans', 'bold');
-                doc.setFontSize(10);
-                doc.text(fixText('MEGOLDÓKULCS - TANÁRI PÉLDÁNY'), pageW / 2, 27, { align: 'center' });
-            }
-
-            doc.setTextColor(120, 120, 120);
-            doc.setFont('NotoSans', 'normal');
-            doc.setFontSize(10);
-            const instructionText = isSolution
-                ? 'Ellenőrizd a megoldásokat az alábbi táblázat alapján!'
-                : 'Töltsd ki az üres kockákat a kérdésekre kapott válaszokkal!';
-            doc.text(fixText(instructionText), pageW / 2, 32, { align: 'center' });
-            doc.setTextColor(0, 0, 0);
-
-            // === PUZZLE GRID ===
-            const cellSize = 8;
-            const gridStartY = 45;
-            const rowHeight = cellSize + 4;
-
-            questions.forEach((q, idx) => {
-                const answerChars = q.answer.toUpperCase().split('');
-                const rowY = gridStartY + idx * rowHeight;
-
-                // Question number label
-                doc.setFont('NotoSans', 'bold');
-                doc.setFontSize(9);
-                doc.text(fixText(`${idx + 1}.`), marginX, rowY + cellSize / 2 + 1);
-
-                // Draw cells
-                const cellsStartX = marginX + 10 + (q.offset || 0) * (cellSize + 1);
-                answerChars.forEach((char, charIdx) => {
-                    const cx = cellsStartX + charIdx * (cellSize + 1);
-                    const isSpace = char === ' ';
-                    const isHighlighted = q.highlightIndex === charIdx;
-
-                    if (isSpace) {
-                        // Draw solid filled block for spaces
-                        doc.setFillColor(100, 100, 100);
-                        doc.setDrawColor(100, 100, 100);
-                        doc.rect(cx, rowY, cellSize, cellSize, 'FD'); // Fill and border
-                    } else {
-                        // Regular cell
-                        if (isHighlighted) {
-                            // Highlighted column cell
-                            doc.setFillColor(240, 245, 255); // Very light blue
-                            doc.setDrawColor(79, 70, 229); // Indigo-600 outline
-                            doc.setLineWidth(0.6);
-                            doc.rect(cx, rowY, cellSize, cellSize, 'FD');
-                        } else {
-                            // Normal cell
-                            doc.setFillColor(255, 255, 255);
-                            doc.setDrawColor(100, 100, 100);
-                            doc.setLineWidth(0.3);
-                            doc.rect(cx, rowY, cellSize, cellSize, 'FD');
-                        }
-
-                        if (isSolution) {
-                            doc.setFont('NotoSans', 'bold');
-                            doc.setFontSize(10);
-                            doc.setTextColor(isHighlighted ? 79 : 0, isHighlighted ? 70 : 0, isHighlighted ? 229 : 0);
-                            doc.text(fixText(char), cx + cellSize / 2, rowY + cellSize / 2 + 1.2, { align: 'center' });
-                            doc.setTextColor(0, 0, 0);
-                        }
-                    }
-                });
-            });
-
-            // === QUESTIONS ===
-            const questionsStartY = gridStartY + questions.length * rowHeight + 15;
-
-            doc.setDrawColor(240, 240, 240);
-            doc.setLineWidth(0.5);
-            doc.line(marginX, questionsStartY - 8, marginX + contentW, questionsStartY - 8);
-
-            doc.setFont('NotoSans', 'bold');
-            doc.setTextColor(79, 70, 229); // Indigo-600
-            doc.setFontSize(14);
-            doc.text(fixText('Kérdések'), marginX, questionsStartY);
-            doc.setTextColor(0, 0, 0);
-
-            doc.setFont('NotoSans', 'normal');
-            doc.setFontSize(11);
-
-            questions.forEach((q, idx) => {
-                const qY = questionsStartY + 10 + idx * 8;
-
-                // New page if overflow
-                if (qY > 280) {
-                    doc.addPage();
-                }
-
-                doc.setFont('NotoSans', 'bold');
-                doc.setFontSize(11);
-                doc.text(fixText(`${idx + 1}.`), marginX, qY);
-                doc.setFont('NotoSans', 'normal');
-                doc.text(fixText(q.question), marginX + 8, qY);
-            });
-
-            // Footer
-            const footerY = 285;
-            doc.setTextColor(180, 180, 180);
-            doc.setFont('NotoSans', 'normal');
-            doc.setFontSize(8);
-            doc.text(fixText('Készült a DiákZóna Online Rejtvénykészítővel - diakzona.hu'), pageW / 2, footerY, { align: 'center' });
-        };
-
-        // Page 1: Student Version
-        renderPage(false);
-
-        // Page 2: Teacher Version
-        doc.addPage();
-        renderPage(true);
-
-        doc.save(`${puzzleTitle.replace(/\s+/g, '_')}.pdf`);
+            const pdf = await buildPdf([pages.task, pages.key], puzzleTitle || 'Rejtvény');
+            pdf.save(`${safeFileName(puzzleTitle || 'rejtveny')}.pdf`);
         } catch (error) {
             console.error('PDF Generation failed:', error);
             setAiError('Hiba történt a letöltés során.');
@@ -676,7 +546,7 @@ export function PuzzleMakerTool({ onBack }: PuzzleMakerToolProps) {
                             className="flex-1 rounded-xl gap-2 border-2 hover:border-violet-300 hover:bg-violet-50 transition-all"
                         >
                             <Eye className="w-4 h-4" />
-                            {showPreview ? 'Szerkesztés' : 'Előnézet'}
+                            {showPreview ? 'Rejtvény' : 'Megoldókulcs'}
                         </Button>
                         <Button
                             onClick={downloadPDF}
@@ -712,89 +582,29 @@ export function PuzzleMakerTool({ onBack }: PuzzleMakerToolProps) {
                         </span>
                     </div>
 
-                    {/* PDF-like preview */}
-                    <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-inner" style={{ aspectRatio: '210/297', maxHeight: '600px', overflow: 'auto' }}>
-                        {/* Title */}
-                        <h4 className="text-center font-black text-lg mb-1 text-slate-800">
-                            {puzzleTitle || 'Rejtvény címe'}
-                        </h4>
-                        <p className="text-center text-[10px] text-slate-400 mb-5">
-                            Töltsd ki a megoldásokat a kockákba!
+                    {/* A letöltendő PDF oldala */}
+                    {fontError ? (
+                        <p className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600">
+                            Nem sikerült betölteni a betűkészletet. Frissítsd az oldalt, és próbáld újra.
                         </p>
-
-                        {/* Grid Section */}
-                        <div className="space-y-2 mb-6">
-                            {questions.map((q, idx) => (
-                                <div key={q.id} className="flex items-center gap-2">
-                                    <span className="w-5 text-right text-[10px] font-bold text-slate-500 flex-shrink-0">
-                                        {idx + 1}.
-                                    </span>
-                                    <div className="flex gap-0.5" style={{ marginLeft: `${(q.offset || 0) * 1.75}rem` }}>
-                                        {q.answer ? (
-                                            q.answer.split('').map((char, ci) => {
-                                                const isSpace = char === ' ';
-                                                const isHighlighted = q.highlightIndex === ci;
-
-                                                if (isSpace) {
-                                                    return (
-                                                        <div
-                                                            key={ci}
-                                                            className="w-6 h-6 sm:w-7 sm:h-7 bg-slate-800 rounded-sm flex-shrink-0"
-                                                        />
-                                                    );
-                                                }
-
-                                                return (
-                                                    <div
-                                                        key={ci}
-                                                        className={cn(
-                                                            "w-6 h-6 sm:w-7 sm:h-7 border border-slate-300 rounded-sm flex-shrink-0",
-                                                            isHighlighted ? "bg-emerald-100/50 border-emerald-300 border-2" : "bg-slate-50"
-                                                        )}
-                                                    />
-                                                );
-                                            })
-                                        ) : (
-                                            <div className="text-[10px] text-slate-300 italic">
-                                                (megoldás)
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-                            ))}
+                    ) : pages ? (
+                        <>
+                            <SvgPage
+                                page={showPreview ? pages.key : pages.task}
+                                label={showPreview ? 'A rejtvény megoldókulcsa' : 'A rejtvény'}
+                                className="w-full h-auto bg-white border border-slate-200 shadow-md"
+                            />
+                            {pages.overflow && (
+                                <p className="mt-2 text-xs text-amber-600 font-bold text-center">
+                                    ⚠️ Túl sok szöveg: a lap a legkisebb betűmérettel sem fér el teljesen. Rövidíts a kérdéseken!
+                                </p>
+                            )}
+                        </>
+                    ) : (
+                        <div className="flex aspect-[210/297] w-full items-center justify-center bg-white border border-slate-200">
+                            <Loader2 className="animate-spin text-slate-400" />
                         </div>
-
-                        {/* Separator */}
-                        <div className="border-t border-slate-200 my-4" />
-
-                        {/* Questions Section */}
-                        <div>
-                            <h5 className="font-bold text-xs text-slate-700 mb-2">Kérdések</h5>
-                            <div className="space-y-1.5">
-                                {questions.map((q, idx) => (
-                                    <div key={q.id} className="flex gap-2 text-[11px]">
-                                        <span className="font-bold text-slate-500 flex-shrink-0">
-                                            {idx + 1}.
-                                        </span>
-                                        <span className="text-slate-700">
-                                            {q.question || (
-                                                <span className="text-slate-300 italic">
-                                                    (kérdés szövege)
-                                                </span>
-                                            )}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Footer */}
-                        <div className="mt-6 pt-3 border-t border-slate-100 text-center">
-                            <p className="text-[8px] text-slate-300">
-                                Készült a DiákZóna Online Rejtvénykészítővel
-                            </p>
-                        </div>
-                    </div>
+                    )}
                 </div>
             </div>
         </div>

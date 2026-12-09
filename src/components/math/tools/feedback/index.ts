@@ -3,7 +3,6 @@ export { StudentFeedbackHub as default } from './StudentFeedbackHub';
 export * from './StudentSurveyForm';
 export * from './SurveySetup';
 export * from './SurveyResultsView';
-export * from './SurveyPdfReport';
 export * from './FeedbackResults';
 export * from './TargetBoardSetup';
 export * from './TargetBoardGame';

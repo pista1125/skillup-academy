@@ -1,6 +1,6 @@
 /**
- * Rajzutasítás-oldalak kirajzolása jsPDF-be – valódi szöveggel és vonalakkal,
- * kép nélkül.
+ * Rajzutasítás-oldalak kirajzolása jsPDF-be – valódi szöveggel és vonalakkal;
+ * raszterkép csak a felhasználó saját (feltöltött) képeinél kerül bele.
  */
 import { jsPDF } from 'jspdf';
 import { PDF_FONT, loadFontData, registerPdfFonts } from './fonts';
@@ -46,6 +46,16 @@ function draw(doc: jsPDF, c: Cmd): void {
     case 'circle': {
       const style = shapeStyle(doc, c);
       if (style) doc.circle(c.cx, c.cy, c.r, style);
+      break;
+    }
+    case 'image': {
+      const m = /^data:image\/(png|jpe?g|webp|gif)/i.exec(c.src);
+      if (!m) break;
+      try {
+        doc.addImage(c.src, m[1].toUpperCase().replace('JPG', 'JPEG'), c.x, c.y, c.w, c.h);
+      } catch (e) {
+        console.warn('Kép kihagyva a PDF-ből:', e);
+      }
       break;
     }
     case 'poly': {

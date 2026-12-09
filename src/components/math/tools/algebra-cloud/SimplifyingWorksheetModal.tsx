@@ -1,7 +1,11 @@
 import React, { useState, useMemo } from 'react';
 import { CloudContainer, CloudItem, RepresentationMode } from './types';
 import { formatCloudExpression } from './data';
-import { exportElementToPDF } from '@/utils/pdfExport';
+import { buildPdf, safeFileName } from '@/lib/vectorPdf/renderPdf';
+import { SvgPage } from '@/lib/vectorPdf/SvgPage';
+import { useVectorMeasure } from '@/lib/vectorPdf/useMeasure';
+import { emojiImage } from '@/lib/vectorPdf/images';
+import { buildAlgebraWorksheetPages, type WsTask } from './algebraWorksheetPdf';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -16,7 +20,8 @@ import {
   Sparkles,
   BookOpen,
   LayoutGrid,
-  Check
+  Check,
+  Loader2
 } from 'lucide-react';
 
 export interface SimplifyingTask {
@@ -412,29 +417,74 @@ export const SimplifyingWorksheetModal: React.FC<SimplifyingWorksheetModalProps>
     toast.info('Feladat eltávolítva');
   };
 
-  // Group tasks into pages based on layout
-  const pages = useMemo(() => {
-    const perPage = layout === '2-per-page' ? 2 : 4;
-    const chunks: SimplifyingTask[][] = [];
-    for (let i = 0; i < tasks.length; i += perPage) {
-      chunks.push(tasks.slice(i, i + perPage));
-    }
-    return chunks.length > 0 ? chunks : [[]];
-  }, [tasks, layout]);
 
   // Handle Native Print
-  const handlePrint = () => {
-    window.print();
-  };
 
   // Handle PDF Download
+
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const { measure, fontError } = useVectorMeasure();
+  const toWsTask = (task: SimplifyingTask): WsTask => {
+    const mode = task.repMode || globalRepMode;
+    const expr = formatUncombinedExpression(task.items, mode);
+    return {
+      headline: expr,
+      sideNote: 'Egyneműek összevonása',
+      mode,
+      givenLabel: 'Kiinduló halmaz elemei (különálló tagok):',
+      groups: [{ items: task.items, text: expr }],
+      workLabel: 'Csoportosítsd, és rajzold vagy írd be az egynemű elemeket az összevont felhőbe:',
+      workBoxes: 1,
+      workHint: 'Összevont eredmény helye (itt csoportosítsd az azonos elemeket!)',
+      eqLabel: 'Matematikai felírás (összevonás)',
+      eqHint: 'Írd be az összevont eredményt!',
+      eqLeft: expr,
+      eqKind: 'answer',
+      solution: computeSimplification(task.items, mode).simplifiedExpr,
+    };
+  };
+  const pdfPages = useMemo(() => {
+    if (!measure) return null;
+    return buildAlgebraWorksheetPages({
+      title: worksheetTitle,
+      instructions,
+      showHeader,
+      perPage: layout === '4-per-page' ? 4 : 2,
+      color: colorMode === 'color',
+      includeSolutions,
+      theme: 'indigo',
+      footerLabel: 'Készült a DiákZóna Algebra-felhő eszközével',
+      tasks: tasks.map(toWsTask),
+    }, measure, emojiImage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [measure, worksheetTitle, instructions, showHeader, layout, colorMode, includeSolutions, tasks, globalRepMode]);
+
+  const handlePrint = async () => {
+    if (!pdfPages) return;
+    // A lapot még a kattintáskor nyitjuk meg (különben a böngésző letilthatja),
+    // és a kész PDF-et töltjük bele; onnan nyomtatható.
+    const win = window.open('', '_blank');
+    try {
+      const pdf = await buildPdf(pdfPages, worksheetTitle);
+      const url = pdf.output('bloburl').toString();
+      if (win) win.location.href = url;
+      else window.open(url, '_blank');
+    } catch (err) {
+      win?.close();
+      console.error('PDF print error:', err);
+      toast.error('Nem sikerült elkészíteni a PDF-et.');
+    }
+  };
+
   const handleDownloadPDF = async () => {
+    if (!pdfPages) return;
     setIsExportingPdf(true);
     try {
-      await exportElementToPDF('printable-combining-terms-worksheet', worksheetTitle);
+      const pdf = await buildPdf(pdfPages, worksheetTitle);
+      pdf.save(`${safeFileName(worksheetTitle || 'feladatlap')}.pdf`);
     } catch (err) {
-      console.error(err);
+      console.error('PDF export error:', err);
+      toast.error('Nem sikerült elkészíteni a PDF-et.');
     } finally {
       setIsExportingPdf(false);
     }
@@ -759,325 +809,30 @@ export const SimplifyingWorksheetModal: React.FC<SimplifyingWorksheetModalProps>
         <main className="flex-1 min-w-0 bg-slate-200/70 dark:bg-slate-950 p-4 md:p-6 overflow-y-auto flex flex-col items-center gap-6">
           <div className="text-[11px] font-bold text-slate-500 flex items-center gap-1.5 self-start max-w-2xl mx-auto w-full">
             <span>📄</span>
-            <span>A4 Lap Előnézet ({pages.length} oldal) – Nyomtatáskor vagy PDF letöltéskor pontosan így fog kinézni:</span>
+            <span>A4 Lap Előnézet ({pdfPages?.length ?? 0} oldal) – Nyomtatáskor vagy PDF letöltéskor pontosan így fog kinézni:</span>
           </div>
 
           {/* Printable Worksheet Element */}
-          <div id="printable-combining-terms-worksheet" className="w-full max-w-[210mm] space-y-6">
-            {pages.map((pageTasks, pageIdx) => (
-              <div
-                key={`page-${pageIdx}`}
-                className={cn(
-                  "print-page relative w-full bg-white text-slate-900 shadow-2xl rounded-sm flex flex-col justify-between border border-slate-300",
-                  layout === '4-per-page' ? "p-4 sm:p-5" : "p-5 sm:p-6 md:p-7",
-                  "min-h-[297mm] transition-all"
-                )}
-                style={{ aspectRatio: '210 / 297' }}
-              >
-                {/* 1. Page Header (On Page 1 or with title) */}
-                {pageIdx === 0 && (
-                  <header className={cn("border-b-2 border-slate-800 flex-shrink-0", layout === '4-per-page' ? "pb-2 mb-2.5" : "pb-2.5 mb-2.5")}>
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h1 className={cn("font-black tracking-tight text-slate-900", layout === '4-per-page' ? "text-lg md:text-xl" : "text-xl md:text-2xl")}>
-                          {worksheetTitle}
-                        </h1>
-                        <p className={cn("font-medium text-slate-600 mt-0.5", layout === '4-per-page' ? "text-[11px]" : "text-xs")}>
-                          {instructions}
-                        </p>
-                      </div>
-                      <div className="text-right flex-shrink-0">
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-300">
-                          SNI & Gyakorló Feladatlap
-                        </span>
-                      </div>
-                    </div>
-
-                    {showHeader && (
-                      <div className={cn(
-                        "grid grid-cols-4 gap-3 border-t border-dashed border-slate-300 font-bold text-slate-700",
-                        layout === '4-per-page' ? "mt-2 pt-1.5 text-[11px]" : "mt-2 pt-1.5 text-xs"
-                      )}>
-                        <div className="border-b border-dotted border-slate-400 pb-0.5">
-                          <span>Név:</span>
-                        </div>
-                        <div className="border-b border-dotted border-slate-400 pb-0.5">
-                          <span>Osztály:</span>
-                        </div>
-                        <div className="border-b border-dotted border-slate-400 pb-0.5">
-                          <span>Dátum:</span>
-                        </div>
-                        <div className="border-b border-dotted border-slate-400 pb-0.5 text-right">
-                          <span>Pontszám: _____ / _____</span>
-                        </div>
-                      </div>
-                    )}
-                  </header>
-                )}
-
-                {pageIdx > 0 && (
-                  <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-300 text-xs font-bold text-slate-500 flex-shrink-0">
-                    <span>{worksheetTitle}</span>
-                    <span>{pageIdx + 1}. Oldal</span>
-                  </div>
-                )}
-
-                {/* 2. Tasks Container */}
-                <div
-                  className={cn(
-                    "flex-1 grid my-auto",
-                    layout === '2-per-page' ? "grid-cols-1 gap-3.5" : "grid-cols-2 gap-3 sm:gap-4"
-                  )}
-                >
-                  {pageTasks.map(task => {
-                    const taskMode = task.repMode || globalRepMode;
-                    const uncombExpr = formatUncombinedExpression(task.items, taskMode);
-                    const isCompact = layout === '4-per-page';
-                    const totalCount = task.items.reduce((sum, it) => sum + Math.abs(it.coeff), 0);
-
-                    return (
-                      <div
-                        key={task.id}
-                        className={cn(
-                          "rounded-2xl border-2 flex flex-col justify-between transition-all h-full",
-                          isCompact ? "p-3 sm:p-3.5" : "p-3.5 sm:p-4",
-                          colorMode === 'color'
-                            ? "border-indigo-300 bg-gradient-to-b from-sky-50/40 via-white to-indigo-50/30"
-                            : "border-slate-800 bg-white"
-                        )}
-                        style={{ minHeight: layout === '2-per-page' ? '92mm' : undefined }}
-                      >
-                        {/* Task Title Header */}
-                        <div className="flex items-center justify-between pb-1 border-b border-slate-200 flex-shrink-0">
-                          <span className={cn("font-black text-slate-900", isCompact ? "text-sm" : "text-base")}>
-                            {task.title}: <strong className="font-mono text-indigo-700 whitespace-nowrap">{uncombExpr}</strong>
-                          </span>
-                          <span className={cn("font-bold text-slate-500 whitespace-nowrap", isCompact ? "text-[11px]" : "text-xs")}>
-                            Egyneműek összevonása
-                          </span>
-                        </div>
-
-                        {/* Top: The Given Uncombined Cloud - Figures have NO '+' signs */}
-                        <div className={cn(
-                          "rounded-xl border flex flex-col justify-start mt-1.5 flex-shrink-0",
-                          isCompact ? "p-2 min-h-[80px]" : "p-2.5 min-h-[90px]",
-                          colorMode === 'color'
-                            ? "bg-sky-50/50 border-sky-200"
-                            : "bg-slate-50 border-slate-300"
-                        )}>
-                          <div className="flex items-center justify-between text-[11px] leading-tight mb-1 flex-shrink-0">
-                            <div className="flex items-center gap-1.5">
-                              <span className={isCompact ? "text-xs" : "text-sm"}>☁️</span>
-                              <span className="font-extrabold text-slate-800">
-                                Kiinduló halmaz elemei (Különálló tagok):
-                              </span>
-                            </div>
-                            <span className="text-[10px] text-slate-400 font-bold">
-                              {taskMode === 'concrete' && '🍎 Egyenként'}
-                              {taskMode === 'concrete-fused' && '🔢 Csoportos'}
-                              {taskMode === 'bridge' && '🌉 Áthidaló'}
-                              {taskMode === 'abstract' && '📐 Algebrai'}
-                            </span>
-                          </div>
-
-                          {/* Items drawn in this cloud based on didactic mode - NO + signs */}
-                          {taskMode === 'concrete' ? (
-                            <div className="flex-1 flex items-center justify-center gap-1.5 flex-wrap content-center py-1">
-                              {task.items.flatMap((it) => {
-                                const absCount = Math.abs(it.coeff);
-                                const isNeg = it.coeff < 0;
-                                return Array.from({ length: absCount }).map((_, iIdx) => ({
-                                  it,
-                                  isNeg,
-                                  iIdx,
-                                }));
-                              }).map(({ it, isNeg }, globalIdx) => {
-                                const iconSize = getConcreteIconSize(totalCount, isCompact);
-                                return (
-                                  <div
-                                    key={globalIdx}
-                                    className={cn(
-                                      "rounded-full border-2 flex items-center justify-center select-none relative shadow-2xs font-bold leading-none overflow-visible",
-                                      iconSize,
-                                      colorMode === 'color'
-                                        ? isNeg ? "bg-rose-50 border-rose-300 text-rose-900" : "bg-white border-sky-300 text-slate-800"
-                                        : "bg-white border-slate-400 text-slate-800"
-                                    )}
-                                  >
-                                    <span className="leading-none select-none flex items-center justify-center">
-                                      {it.emoji || (it.symbol === '1' ? '🪙' : it.symbol)}
-                                    </span>
-                                    {isNeg && (
-                                      <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-rose-500 text-white text-[8px] font-black flex items-center justify-center">
-                                        -
-                                      </span>
-                                    )}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          ) : taskMode === 'concrete-fused' ? (
-                            <div className="flex-1 flex items-center justify-center gap-2 flex-wrap content-center py-1">
-                              {task.items.map((it, i) => (
-                                <div
-                                  key={i}
-                                  className={cn(
-                                    "rounded-xl border-2 font-black flex items-center gap-1.5 whitespace-nowrap",
-                                    isCompact ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-sm",
-                                    colorMode === 'color'
-                                      ? "bg-indigo-50 border-indigo-200 text-indigo-900"
-                                      : "bg-white border-slate-400 text-slate-900"
-                                  )}
-                                >
-                                  <span className={isCompact ? "text-base" : "text-lg"}>{it.emoji || it.symbol}</span>
-                                  <span>{it.coeff} db</span>
-                                  {it.label && <span className="text-[10px] text-slate-400 font-medium">({it.label})</span>}
-                                </div>
-                              ))}
-                            </div>
-                          ) : taskMode === 'bridge' ? (
-                            <div className="flex-1 flex items-center justify-center gap-2 flex-wrap content-center py-1">
-                              {task.items.map((it, i) => (
-                                <div
-                                  key={i}
-                                  className={cn(
-                                    "rounded-lg border font-black flex items-center gap-1 font-mono whitespace-nowrap",
-                                    isCompact ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-sm",
-                                    colorMode === 'color'
-                                      ? "bg-indigo-50 border-indigo-200 text-indigo-900"
-                                      : "bg-white border-slate-400 text-slate-900"
-                                  )}
-                                >
-                                  <span className="font-black text-indigo-700">
-                                    {it.coeff}{it.symbol === '1' ? '' : it.symbol}
-                                  </span>
-                                  {it.emoji && <span className={cn("not-italic", isCompact ? "text-sm" : "text-base")}>{it.emoji}</span>}
-                                </div>
-                              ))}
-                            </div>
-                          ) : (
-                            <div className="flex-1 flex items-center justify-center gap-2 flex-wrap content-center py-1 font-mono text-xs font-black text-slate-800">
-                              <span>{uncombExpr}</span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Bottom: Drawing Area (The Large Combined Cloud) */}
-                        <div className={cn("flex-1 flex flex-col justify-start mt-2 mb-1.5", isCompact ? "" : "mt-2 mb-1.5")}>
-                          <p className={cn("font-bold text-slate-500 mb-1 flex-shrink-0", isCompact ? "text-[11px]" : "text-xs")}>
-                            ✍️ Csoportosítsd és rajzold vagy írd be az egynemű elemeket az összevont felhőbe:
-                          </p>
-                          <div
-                            className={cn(
-                              "relative rounded-2xl border-2 border-dashed bg-white w-full flex-1 flex flex-col items-center justify-center p-2.5",
-                              isCompact ? "min-h-[75px]" : "min-h-[85px]",
-                              colorMode === 'color' ? "border-indigo-300 bg-indigo-50/20" : "border-slate-500 bg-white"
-                            )}
-                          >
-                            <span className="text-slate-300 text-xs font-bold select-none text-center">
-                              ☁️ Összevont eredmény helye (itt csoportosítsd az azonos elemeket!)
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Mathematical Conclusion Line (Egyneműek Összevonása) */}
-                        <div className={cn(
-                          "rounded-xl border flex flex-col flex-shrink-0",
-                          isCompact ? "py-1.5 px-3 gap-0.5" : "py-2 px-3.5 gap-1",
-                          colorMode === 'color'
-                            ? "bg-indigo-50/70 border-indigo-200 text-indigo-950"
-                            : "bg-slate-50 border-slate-300 text-slate-900"
-                        )}>
-                          <div className="flex items-center justify-between">
-                            <span className={cn("font-black uppercase tracking-wider text-slate-500", isCompact ? "text-[10px]" : "text-xs")}>
-                              Matematikai felírás (Összevonás):
-                            </span>
-                            <span className={cn("font-bold text-indigo-700", isCompact ? "text-[9px]" : "text-[10px]")}>
-                              Írd be az összevont eredményt!
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-2 flex-nowrap font-mono font-black text-xs md:text-sm whitespace-nowrap overflow-x-visible">
-                            <span className="whitespace-nowrap px-2.5 py-0.5 rounded bg-white border border-slate-200 shadow-2xs text-slate-900 font-extrabold tracking-wide">
-                              {uncombExpr}
-                            </span>
-                            <span className="text-slate-600 font-black whitespace-nowrap">=</span>
-                            {/* Answer Box */}
-                            <div
-                              className={cn(
-                                "rounded-md border-2 border-dashed border-indigo-400 bg-white flex items-center justify-center flex-shrink-0 shadow-2xs whitespace-nowrap",
-                                isCompact ? "h-6 min-w-[120px]" : "h-7 min-w-[160px]"
-                              )}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* 3. Page Footer */}
-                <footer className="mt-2 pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-400 font-bold flex-shrink-0">
-                  <span>Készült a diákzóna.hu eszközével</span>
-                  <span>{pageIdx + 1} / {pages.length + (includeSolutions ? 1 : 0)} oldal</span>
-                </footer>
-              </div>
-            ))}
-
-            {/* Optional Solutions Page */}
-            {includeSolutions && (
-              <div
-                className="print-page relative w-full bg-white text-slate-900 shadow-2xl rounded-sm p-8 md:p-10 flex flex-col justify-between border border-slate-300 min-h-[297mm]"
-                style={{ aspectRatio: '210 / 297' }}
-              >
-                <div>
-                  <header className="border-b-2 border-slate-800 pb-3 mb-6">
-                    <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
-                      <Sparkles className="w-5 h-5 text-indigo-600" />
-                      Megoldókulcs: {worksheetTitle}
-                    </h2>
-                    <p className="text-xs text-slate-500 font-medium mt-0.5">
-                      Tanári segédlet és ellenőrző lap
-                    </p>
-                  </header>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    {tasks.map((task, idx) => {
-                      const taskMode = task.repMode || globalRepMode;
-                      const uncombExpr = formatUncombinedExpression(task.items, taskMode);
-                      return (
-                        <div
-                          key={task.id}
-                          className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2"
-                        >
-                          <div className="flex items-center justify-between border-b border-slate-200 pb-1">
-                            <span className="font-black text-xs text-slate-800">
-                              {idx + 1}. Feladat
-                            </span>
-                            <span className="text-[10px] font-bold text-slate-500">
-                              Összevonás
-                            </span>
-                          </div>
-                          <div className="font-mono text-xs font-bold text-slate-600">
-                            Kiinduló: <strong>{uncombExpr}</strong>
-                          </div>
-                          <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-300 font-mono font-black text-xs text-emerald-900 flex items-center gap-1.5">
-                            <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                            <span>{uncombExpr} = <strong>{task.solution.simplifiedExpr}</strong></span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <footer className="mt-6 pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-400 font-bold">
-                  <span>Készült a diákzóna.hu eszközével</span>
-                  <span>{pages.length + 1} / {pages.length + 1} oldal</span>
-                </footer>
-              </div>
-            )}
-          </div>
+          {fontError ? (
+            <p className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600 max-w-[210mm] w-full">
+              Nem sikerült betölteni a betűkészletet. Frissítsd az oldalt, és próbáld újra.
+            </p>
+          ) : pdfPages ? (
+            <div className="w-full max-w-[210mm] space-y-6">
+              {pdfPages.map((p, i) => (
+                <SvgPage
+                  key={i}
+                  page={p}
+                  label={`A feladatlap ${i + 1}. oldala`}
+                  className="w-full h-auto bg-white shadow-2xl border border-slate-300"
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="flex aspect-[210/297] w-full max-w-[210mm] items-center justify-center bg-white">
+              <Loader2 className="animate-spin text-slate-400" />
+            </div>
+          )}
         </main>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     ArrowLeft,
@@ -18,16 +18,18 @@ import {
     Sigma,
     Upload
 } from 'lucide-react';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
-import { toPng } from 'html-to-image';
 import { cn } from '@/lib/utils';
-import jsPDF from 'jspdf';
+import { InlineSvg } from '@/lib/vectorPdf/InlineSvg';
+import { loadImageAsset, type ImageAsset } from '@/lib/vectorPdf/images';
+import { parseMathText } from '@/lib/vectorPdf/latex';
+import { buildPdf, safeFileName } from '@/lib/vectorPdf/renderPdf';
+import { SvgPage } from '@/lib/vectorPdf/SvgPage';
+import type { Measure } from '@/lib/vectorPdf/types';
+import { useVectorMeasure } from '@/lib/vectorPdf/useMeasure';
+import { buildMatchingPages, posOf, type MatchingSheet } from './matchingPdf';
 import { invokeAiFunction } from '@/lib/aiService';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
-import { notoSansRegularBase64 } from '@/assets/fonts/NotoSans-Regular-base64';
-import { notoSansBoldBase64 } from '@/assets/fonts/NotoSans-Bold-base64';
 import { toast } from 'sonner';
 
 export type MatchingItemType = 'text' | 'math' | 'image';
@@ -66,25 +68,11 @@ const COLORS = [
 ];
 const LABELS = ['A', 'B', 'C', 'D'];
 
-const sanitizeLatex = (tex: string) => {
-    if (!tex) return '';
-    return tex
-        .replace(/\u000c/g, '\\f')
-        .replace(/\n/g, ' ')
-        .replace(/\r/g, ' ');
-};
-
-const MathRenderer = ({ tex, className }: { tex: string, className?: string }) => {
-    try {
-        const sanitized = sanitizeLatex(tex);
-        const html = katex.renderToString(sanitized, {
-            throwOnError: false,
-            displayMode: false
-        });
-        return <span className={cn("inline-block", className)} dangerouslySetInnerHTML={{ __html: html }} />;
-    } catch (e) {
-        return <span className={className}>{tex}</span>;
-    }
+/** A beírt elem kis képe – ugyanaz a szedés, mint a PDF-ben. */
+const MathRenderer = ({ tex, measure, className }: { tex: string; measure: Measure | null; className?: string }) => {
+    const inline = useMemo(() => parseMathText(tex.includes('$') ? tex : `$${tex}$`), [tex]);
+    if (!measure) return <span className={className}>{tex}</span>;
+    return <InlineSvg inline={inline} measure={measure} size={10} scale={3.2} className={cn('max-w-full', className)} />;
 };
 
 export function MatchingCreator({ onBack }: MatchingCreatorProps) {
@@ -109,15 +97,13 @@ export function MatchingCreator({ onBack }: MatchingCreatorProps) {
     const [aiSuccess, setAiSuccess] = useState(false);
 
     const [isExporting, setIsExporting] = useState(false);
-    const gridRef = useRef<HTMLDivElement>(null);
-    const hiddenRenderRef = useRef<HTMLDivElement>(null);
-
-    const cols = 4;
-    const colLabels = ['A', 'B', 'C', 'D'];
+    const { measure, fontError } = useVectorMeasure();
+    const [images, setImages] = useState<Record<string, ImageAsset | null>>({});
 
     useEffect(() => {
         handleShuffle();
-    }, [showPreview, groupSize]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [groupSize]);
 
     useEffect(() => {
         if (shuffledItems.length === 0) return;
@@ -155,32 +141,32 @@ export function MatchingCreator({ onBack }: MatchingCreatorProps) {
         }
 
         items.forEach((item, idx) => {
-            const colIdx = idx % cols;
-            const rowIdx = Math.floor(idx / cols) + 1;
-            item.gridPos = `${colLabels[colIdx]}${rowIdx}`;
+            item.gridPos = posOf(idx);
         });
 
         setShuffledItems(items);
     };
 
-    const groupToSolutionMap = React.useMemo(() => {
-        const map = new Map<string, string>();
-        if (!solution.trim()) return map;
-        const mainItems = shuffledItems.filter(it => it.elementIndex === 0);
-        mainItems.forEach((it, i) => {
-            map.set(it.groupId, solution[i % solution.length]?.toUpperCase() || '');
+    // A képelemek betöltése (PNG-vé alakítva), hogy a lapra és a PDF-be is bekerüljenek.
+    useEffect(() => {
+        const srcs = [...new Set(shuffledItems.filter(it => it.type === 'image' && it.content).map(it => it.content))];
+        const missing = srcs.filter(src => !(src in images));
+        if (!missing.length) return;
+        let alive = true;
+        Promise.all(missing.map(async src => [src, await loadImageAsset(src)] as const)).then(results => {
+            if (alive) setImages(prev => ({ ...prev, ...Object.fromEntries(results) }));
         });
-        return map;
-    }, [shuffledItems, solution]);
+        return () => { alive = false; };
+    }, [shuffledItems, images]);
 
-    const getSolutionChar = (groupId: string) => groupToSolutionMap.get(groupId) || '';
-
-    const getPartnerGridPos = (groupId: string, currentIndex: number) => {
-        return shuffledItems
-            .filter(it => it.groupId === groupId && it.elementIndex !== currentIndex)
-            .sort((a, b) => a.elementIndex - b.elementIndex)
-            .map(it => it.gridPos || '');
-    };
+    const sheet: MatchingSheet = useMemo(() => ({
+        title,
+        groupSize,
+        solution,
+        items: shuffledItems.map(it => ({ pos: it.gridPos || '', content: it.content, type: it.type, groupId: it.groupId, elementIndex: it.elementIndex })),
+        images,
+    }), [title, groupSize, solution, shuffledItems, images]);
+    const pages = useMemo(() => (measure && sheet.items.length ? buildMatchingPages(sheet, measure) : null), [measure, sheet]);
 
     const addGroup = () => {
         if (groups.length >= MAX_PAIRS) return;
@@ -311,300 +297,11 @@ export function MatchingCreator({ onBack }: MatchingCreatorProps) {
             return;
         }
 
+        if (!pages) return;
         setIsExporting(true);
         try {
-            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-            doc.addFileToVFS('NotoSans-Regular.ttf', notoSansRegularBase64);
-            doc.addFont('NotoSans-Regular.ttf', 'NotoSans', 'normal');
-            doc.addFileToVFS('NotoSans-Bold.ttf', notoSansBoldBase64);
-            doc.addFont('NotoSans-Bold.ttf', 'NotoSans', 'bold');
-
-            const pageW = 210;
-            const marginX = 20;
-            const contentW = pageW - marginX * 2;
-            
-            const renderPage = async (isSolution: boolean) => {
-                doc.setFont('NotoSans', 'bold');
-                doc.setTextColor(59, 130, 246);
-                doc.setFontSize(22);
-                doc.text(title, pageW / 2, 20, { align: 'center' });
-
-                doc.setFontSize(10);
-                doc.setTextColor(100, 100, 100);
-                doc.setFont('NotoSans', 'normal');
-                doc.text('Párosítsd össze az összetartozó elemeket!', pageW / 2, 28, { align: 'center' });
-
-                if (isSolution) {
-                    doc.setTextColor(220, 38, 38);
-                    doc.setFont('NotoSans', 'bold');
-                    doc.text('MEGOLDÓKULCS', pageW / 2, 34, { align: 'center' });
-                }
-
-                const rowCount = Math.ceil(shuffledItems.length / cols);
-                const gridX = marginX;
-                const gridY = 45;
-                const gridImageW = contentW;
-
-                const tempContainer = document.createElement('div');
-                tempContainer.style.position = 'fixed';
-                tempContainer.style.left = '-9999px';
-                tempContainer.style.top = '0';
-                document.body.appendChild(tempContainer);
-
-                try {
-                    const style = document.createElement('style');
-                    style.innerHTML = `
-                        .pdf-grid { 
-                            display: grid; 
-                            grid-template-columns: 40px repeat(${cols}, 1fr); 
-                            border-top: 2px solid black; 
-                            border-left: 2px solid black; 
-                            background: white;
-                            width: 800px;
-                        }
-                        .pdf-cell { 
-                            border-right: 2px solid black; 
-                            border-bottom: 2px solid black; 
-                            height: 100px; 
-                            display: flex; 
-                            align-items: center; 
-                            justify-content: center; 
-                            padding: 10px;
-                            font-family: 'Noto Sans', sans-serif;
-                            overflow: hidden;
-                        }
-                        .pdf-header { background: #f8fafc; font-weight: bold; font-size: 24px; }
-                        .pdf-side-label { background: #f8fafc; font-weight: bold; font-size: 24px; }
-                        .pdf-content { font-weight: bold; font-size: 28px; text-align: center; }
-                        .pdf-math { font-size: 42px; width: 100%; display: flex; justify-content: center; }
-                    `;
-                    tempContainer.appendChild(style);
-
-                    const gridEl = document.createElement('div');
-                    gridEl.className = 'pdf-grid';
-
-                    const corner = document.createElement('div');
-                    corner.className = 'pdf-cell pdf-header';
-                    gridEl.appendChild(corner);
-
-                    colLabels.forEach(l => {
-                        const cell = document.createElement('div');
-                        cell.className = 'pdf-cell pdf-header';
-                        cell.innerText = l;
-                        gridEl.appendChild(cell);
-                    });
-
-                    for (let r = 0; r < rowCount; r++) {
-                        const labelCell = document.createElement('div');
-                        labelCell.className = 'pdf-cell pdf-side-label';
-                        labelCell.innerText = `${r + 1}.`;
-                        gridEl.appendChild(labelCell);
-
-                        for (let c = 0; c < cols; c++) {
-                            const idx = r * cols + c;
-                            const item = shuffledItems[idx];
-                            const cell = document.createElement('div');
-                            cell.className = 'pdf-cell pdf-content';
-
-                            if (item) {
-                                if (item.type === 'math') {
-                                    const sanitized = sanitizeLatex(item.content);
-                                    const mathHtml = katex.renderToString(sanitized, { throwOnError: false });
-                                    cell.innerHTML = `<div class="pdf-math">${mathHtml}</div>`;
-                                } else if (item.type === 'image') {
-                                    cell.innerHTML = `<img src="${item.content}" crossorigin="anonymous" style="max-width: 100%; max-height: 100%; object-fit: contain;" />`;
-                                } else {
-                                    cell.innerText = item.content;
-                                }
-                            }
-                            gridEl.appendChild(cell);
-                        }
-                    }
-
-                    tempContainer.appendChild(gridEl);
-
-                    const imgs = gridEl.querySelectorAll('img');
-                    await Promise.all(Array.from(imgs).map(img => {
-                        if (img.complete) return Promise.resolve();
-                        return new Promise(res => { 
-                            img.onload = res; 
-                            img.onerror = () => {
-                                const parent = img.parentElement;
-                                if (parent) {
-                                    parent.innerHTML = '<div style="font-size: 8px; color: #94a3b8; border: 1px dashed #cbd5e1; padding: 4px; border-radius: 4px;">Kép hiba</div>';
-                                }
-                                res(null); 
-                            };
-                            setTimeout(res, 5000);
-                        });
-                    }));
-
-                    const dataUrl = await toPng(gridEl, { 
-                        pixelRatio: 2, 
-                        backgroundColor: 'white',
-                        cacheBust: true 
-                    });
-                    const imgProps = doc.getImageProperties(dataUrl);
-                    const pdfImgH = (imgProps.height * gridImageW) / imgProps.width;
-                    
-                    doc.addImage(dataUrl, 'PNG', gridX, gridY, gridImageW, pdfImgH);
-                    
-                    let sheetY = gridY + pdfImgH + 15;
-                    if (sheetY > 220) {
-                        doc.addPage();
-                        sheetY = 20;
-                    }
-
-                    doc.setFont('NotoSans', 'bold');
-                    doc.setFontSize(14);
-                    doc.setTextColor(0);
-                    doc.text('Keresd a párját!', marginX, sheetY);
-                    
-                    doc.setFontSize(9);
-                    doc.setFont('NotoSans', 'normal');
-                    doc.setTextColor(100);
-                    doc.text('Párosítsd össze az elemeket, majd keresd ki a kódot!', marginX, sheetY + 6);
-                    
-                    sheetY += 15;
-
-                    const mainItems = shuffledItems.filter(it => it.elementIndex === 0);
-                    const otherItems = shuffledItems.filter(it => it.elementIndex !== 0).sort((a, b) => (a.gridPos || '').localeCompare(b.gridPos || ''));
-                    const isTwoColumn = mainItems.length >= 7;
-
-                    doc.setFontSize(11);
-                    doc.setTextColor(0);
-                    
-                    const itemsPerCol = isTwoColumn ? Math.ceil(mainItems.length / 2) : mainItems.length;
-                    const colW = isTwoColumn ? (contentW - 10) / 2 : contentW * 0.6;
-                    const rowH = 10;
-
-                    const lineSpacing = groupSize === 2 ? 23 : (groupSize === 3 ? 16 : 12);
-                    const lineLength = groupSize === 2 ? 23 : (groupSize === 3 ? 12 : 9);
-
-                    for (let i = 0; i < mainItems.length; i++) {
-                        const item = mainItems[i];
-                        const colIdx = isTwoColumn ? Math.floor(i / itemsPerCol) : 0;
-                        const rowIdx = isTwoColumn ? i % itemsPerCol : i;
-                        
-                        const x = marginX + colIdx * (colW + 10);
-                        const y = sheetY + rowIdx * rowH;
-
-                        doc.setFont('NotoSans', 'bold');
-                        doc.text(`${item.gridPos} - `, x, y);
-                        
-                        doc.setDrawColor(200);
-                        doc.setLineDash([1, 1], 0);
-                        for (let d = 0; d < groupSize - 1; d++) {
-                            const lineX = x + 12 + (d * lineSpacing);
-                            doc.line(lineX, y + 1, lineX + lineLength, y + 1);
-                        }
-                        doc.setLineDash([], 0);
-
-                        const boxX = x + 12 + ((groupSize - 1) * lineSpacing) + 3;
-                        doc.setDrawColor(180);
-                        doc.rect(boxX, y - 5, 7, 7);
-
-                        if (isSolution) {
-                            doc.setTextColor(220, 38, 38);
-                            const partners = getPartnerGridPos(item.groupId, 0);
-                            doc.setFontSize(9);
-                            partners.forEach((p, pIdx) => {
-                                doc.text(p, x + 12 + (pIdx * lineSpacing) + (lineLength/2), y, { align: 'center' });
-                            });
-                            
-                            doc.setFontSize(11);
-                            doc.text(getSolutionChar(item.groupId), boxX + 3.5, y + 0.5, { align: 'center' });
-                            doc.setTextColor(0);
-                        }
-                    }
-
-                    let keyX = marginX;
-                    let keyY = sheetY + itemsPerCol * rowH + 10;
-                    let customTableW = contentW;
-
-                    if (!isTwoColumn) {
-                        keyX = marginX + colW + 5;
-                        keyY = sheetY;
-                        customTableW = contentW - colW - 5;
-                    }
-
-                    if (keyY > 260 && isTwoColumn) {
-                        doc.addPage();
-                        keyY = 20;
-                    }
-
-                    if (solution.trim()) {
-                        doc.setFont('NotoSans', 'bold');
-                        doc.setFontSize(10);
-                        doc.setTextColor(150);
-                        doc.text('MEGOLDÓKULCS', keyX + customTableW / 2, keyY - 5, { align: 'center' });
-
-                        const keyCellW = Math.min(12, customTableW / 6);
-                        const keyCellH = 12;
-                        const itemsPerRow = Math.floor(customTableW / keyCellW);
-                        
-                        otherItems.forEach((it, idx) => {
-                            const row = Math.floor(idx / itemsPerRow);
-                            const col = idx % itemsPerRow;
-                            const x = keyX + col * keyCellW;
-                            const currY = keyY + row * (keyCellH + 5);
-
-                            doc.setDrawColor(200);
-                            doc.rect(x, currY, keyCellW, keyCellH / 2);
-                            doc.rect(x, currY + keyCellH / 2, keyCellW, keyCellH / 2);
-                            
-                            doc.setFontSize(7);
-                            doc.setTextColor(100);
-                            doc.text(it.gridPos || '', x + keyCellW / 2, currY + 4, { align: 'center' });
-                            
-                            doc.setFontSize(10);
-                            doc.setFont('NotoSans', 'bold');
-                            doc.setTextColor(59, 130, 246);
-                            doc.text(getSolutionChar(it.groupId), x + keyCellW / 2, currY + 10, { align: 'center' });
-                        });
-
-                        if (isSolution) {
-                            let mapY = keyY + Math.ceil(otherItems.length / itemsPerRow) * (keyCellH + 5) + 8;
-                            const mapX = isTwoColumn ? marginX : keyX;
-                            const mapW = isTwoColumn ? contentW : customTableW;
-
-                            if (mapY > 260) {
-                                doc.addPage();
-                                mapY = 20;
-                            }
-                            
-                            doc.setFontSize(9);
-                            doc.setTextColor(120);
-                            doc.text('Párkereső kulcs:', mapX, mapY);
-                            
-                            doc.setFontSize(8);
-                            doc.setFont('NotoSans', 'normal');
-                            const mappings = mainItems.map(it => `${it.gridPos} \u2192 ${getPartnerGridPos(it.groupId, 0).join(' \u2192 ')}`);
-                            const colsToUse = isTwoColumn ? 3 : 2;
-                            const mapColW = mapW / colsToUse;
-                            
-                            mappings.forEach((m, i) => {
-                                const r = Math.floor(i / colsToUse);
-                                const c = i % colsToUse;
-                                doc.text(m, mapX + c * mapColW, mapY + 6 + r * 5);
-                            });
-                        }
-                    }
-                } finally {
-                    document.body.removeChild(tempContainer);
-                }
-
-                doc.setFontSize(8);
-                doc.setTextColor(180);
-                doc.setFont('NotoSans', 'normal');
-                doc.text('Készült a diákzóna.hu párosító készítővel', pageW / 2, 285, { align: 'center' });
-            };
-
-            await renderPage(false);
-            doc.addPage();
-            await renderPage(true);
-
-            doc.save(`${title.replace(/\s+/g, '_')}.pdf`);
+            const pdf = await buildPdf([pages.task, pages.key], title || 'Párosító');
+            pdf.save(`${safeFileName(title || 'parosito')}.pdf`);
         } catch (err) {
             console.error(err);
             toast.error('Hiba a PDF generálása során');
@@ -618,12 +315,6 @@ export function MatchingCreator({ onBack }: MatchingCreatorProps) {
     return (
         <div className="space-y-6">
             <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
-            
-            <div 
-                ref={hiddenRenderRef} 
-                className="fixed -left-[9999px] top-0 pointer-events-none"
-                aria-hidden="true"
-            />
             
             <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
                 <Button variant="ghost" size="sm" onClick={onBack} className="text-white hover:bg-white/20 border border-white/20 mb-4">
@@ -757,7 +448,7 @@ export function MatchingCreator({ onBack }: MatchingCreatorProps) {
                                                 </div>
                                                 {el.content.trim() && (
                                                     <div className="ml-8 p-2 bg-white rounded-lg border border-slate-100 min-h-[40px] flex items-center justify-center">
-                                                        {el.type === 'math' && <MathRenderer tex={el.content} className="text-sm font-bold" />}
+                                                        {el.type === 'math' && <MathRenderer tex={el.content} measure={measure} />}
                                                         {el.type === 'text' && <span className="text-sm font-bold">{el.content}</span>}
                                                         {el.type === 'image' && (
                                                             el.content.startsWith('http') || el.content.startsWith('data:') ? (
@@ -777,7 +468,7 @@ export function MatchingCreator({ onBack }: MatchingCreatorProps) {
 
                     <div className="flex gap-3">
                         <Button variant="outline" className="flex-1 font-bold border-2" onClick={() => setShowPreview(!showPreview)}>
-                            <Eye className="w-4 h-4 mr-2" /> {showPreview ? 'Szerkesztés' : 'Előnézet'}
+                            <Eye className="w-4 h-4 mr-2" /> {showPreview ? 'Feladatlap' : 'Megoldókulcs'}
                         </Button>
                         <Button className="flex-1 bg-blue-600 hover:bg-blue-700 font-bold" onClick={downloadPDF} disabled={isExporting}>
                             {isExporting ? <Loader2 className="animate-spin mr-2" /> : <Download className="w-4 h-4 mr-2" />} PDF Letöltés
@@ -788,116 +479,33 @@ export function MatchingCreator({ onBack }: MatchingCreatorProps) {
                 </div>
 
                 <div className="bg-white rounded-3xl border-2 border-dashed border-slate-200 p-6 flex flex-col items-center min-h-[600px]">
-                    <div className="w-full max-w-[400px] aspect-[210/297] bg-white shadow-2xl border border-slate-200 rounded-sm p-6 overflow-hidden flex flex-col relative text-slate-800">
-                        <h4 className="text-center font-black text-blue-600 text-lg mb-6">{title}</h4>
-                        
-                        <div className="flex-1 overflow-y-auto custom-scrollbar pr-1">
-                            <div className="grid grid-cols-[30px_repeat(4,1fr)] border-t border-l border-slate-800">
-                                <div className="h-8 border-r border-b border-slate-800 bg-slate-50 flex items-center justify-center font-bold text-xs" />
-                                {colLabels.map(l => (
-                                    <div key={l} className="h-8 border-r border-b border-slate-800 bg-slate-50 flex items-center justify-center font-bold text-xs">{l}</div>
-                                ))}
-
-                                {Array.from({ length: Math.ceil(shuffledItems.length / cols) }).map((_, r) => (
-                                    <React.Fragment key={`row-${r}`}>
-                                        <div className="h-20 border-r border-b border-slate-800 bg-slate-50 flex items-center justify-center font-bold text-xs">{r + 1}.</div>
-                                        {colLabels.map((c, cIdx) => {
-                                            const item = shuffledItems[r * cols + cIdx];
-                                            return (
-                                                <div key={`${r}-${cIdx}`} className="h-20 border-r border-b border-slate-800 flex items-center justify-center p-2 text-center group relative overflow-hidden">
-                                                    {item ? (
-                                                        <div className="w-full h-full flex items-center justify-center">
-                                                            {item.type === 'math' && <MathRenderer tex={item.content} className="text-sm font-bold scale-110" />}
-                                                            {item.type === 'text' && <span className="text-xs font-bold leading-tight break-words">{item.content}</span>}
-                                                            {item.type === 'image' && <img src={item.content} alt="" className="max-h-full max-w-full object-contain" />}
-                                                            {showPreview && <div className="absolute top-1 right-1 w-2 h-2 rounded-full bg-blue-500 opacity-20" />}
-                                                        </div>
-                                                    ) : null}
-                                                </div>
-                                            );
-                                        })}
-                                    </React.Fragment>
-                                ))}
+                    <div className="w-full max-w-[520px]">
+                        {fontError ? (
+                            <p className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600">
+                                Nem sikerült betölteni a betűkészletet. Frissítsd az oldalt, és próbáld újra.
+                            </p>
+                        ) : pages ? (
+                            <SvgPage
+                                page={showPreview ? pages.key : pages.task}
+                                label={showPreview ? 'A párosító megoldókulcsa' : 'A párosító feladatlapja'}
+                                className="w-full h-auto bg-white shadow-2xl border border-slate-200"
+                            />
+                        ) : (
+                            <div className="flex aspect-[210/297] w-full items-center justify-center bg-white shadow-2xl border border-slate-200 text-sm text-slate-400 p-6 text-center">
+                                {measure ? 'Tölts ki legalább két teljes csoportot, és itt megjelenik a lap.' : <Loader2 className="animate-spin" />}
                             </div>
-
-                            <div className="mt-8 space-y-6 px-2">
-                                {(() => {
-                                    const mainItems = shuffledItems.filter(it => it.elementIndex === 0);
-                                    const otherItems = shuffledItems.filter(it => it.elementIndex !== 0).sort((a, b) => (a.gridPos || '').localeCompare(b.gridPos || ''));
-                                    const isTwoColumn = mainItems.length >= 7;
-
-                                    return (
-                                        <div className={cn("flex gap-4", isTwoColumn ? "flex-col" : "flex-row")}>
-                                            <div className={cn("space-y-4", isTwoColumn ? "w-full" : "w-[60%]")}>
-                                                <div>
-                                                    <h5 className="font-bold text-sm">Keresd a párját!</h5>
-                                                    <p className="text-[10px] font-medium italic text-slate-500">Párosítsd össze az elemeket!</p>
-                                                </div>
-                                                
-                                                <div className={cn("grid gap-x-4 gap-y-2 pt-2", isTwoColumn ? "grid-cols-2" : "grid-cols-1")}>
-                                                    {mainItems.map((it, i) => (
-                                                        <div key={i} className="flex items-center gap-2">
-                                                            <span className="text-[10px] font-bold w-12">{it.gridPos} - </span>
-                                                            <div className="flex-1 flex gap-1 items-center justify-start">
-                                                                {Array.from({ length: groupSize - 1 }).map((_, d) => (
-                                                                    <div key={d} className="flex-1 h-4 border-b border-slate-200 border-dashed relative">
-                                                                        {solution && showPreview && (
-                                                                            <div className="absolute inset-0 flex items-center justify-center text-[7px] font-bold text-red-500 -top-0.5">
-                                                                                {getPartnerGridPos(it.groupId, 0)[d] || ''}
-                                                                            </div>
-                                                                        )}
-                                                                    </div>
-                                                                ))}
-                                                            </div>
-                                                            <div className="w-5 h-5 border-2 border-slate-300 rounded flex items-center justify-center text-[10px] font-black text-blue-600 bg-slate-50">
-                                                                {solution && showPreview ? getSolutionChar(it.groupId) : ''}
-                                                            </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-
-                                            {solution && (
-                                                <div className={cn("pt-4", isTwoColumn ? "border-t border-slate-100" : "flex-1 border-l border-slate-100 pl-4")}>
-                                                    <h5 className="font-bold text-[10px] mb-3 text-center uppercase tracking-wider text-slate-400">Kulcs</h5>
-                                                    <div className={cn("grid gap-1", isTwoColumn ? "grid-cols-6" : "grid-cols-3")}>
-                                                        {otherItems.map((it, i) => (
-                                                            <div key={i} className="flex flex-col border border-slate-200 rounded overflow-hidden shadow-sm">
-                                                                <div className="bg-slate-50 text-[7px] font-bold py-0.5 border-b border-slate-200 text-center">{it.gridPos}</div>
-                                                                <div className="bg-white text-[9px] font-black py-0.5 text-center text-blue-600">{getSolutionChar(it.groupId)}</div>
-                                                            </div>
-                                                        ))}
-                                                    </div>
-                                                    
-                                                    {showPreview && (
-                                                        <div className="mt-4 pt-3 border-t border-slate-50">
-                                                            <h6 className="text-[8px] font-bold text-slate-400 uppercase mb-2">Párkereső:</h6>
-                                                            <div className={cn("grid gap-1", isTwoColumn ? "grid-cols-3" : "grid-cols-2")}>
-                                                                {mainItems.map((it, i) => (
-                                                                    <div key={i} className="text-[7px] text-slate-500 font-medium">
-                                                                        {it.gridPos} → {getPartnerGridPos(it.groupId, 0).join(' → ')}
-                                                                    </div>
-                                                                ))}
-                                                            </div>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            )}
-                                        </div>
-                                    );
-                                })()}
-                            </div>
-                            
-                            <div className="absolute bottom-2 left-0 right-0 text-center">
-                                <span className="text-[6px] text-slate-300 uppercase tracking-widest font-medium">Készült a diákzóna.hu párosító készítővel</span>
-                            </div>
-                        </div>
+                        )}
                     </div>
-                    
+
                     <div className="mt-6 flex flex-col items-center gap-2">
                         <Button variant="ghost" size="sm" onClick={handleShuffle} className="text-slate-400 hover:text-blue-500 text-[10px]">
                             <RotateCcw className="w-3 h-3 mr-1" /> Rács újrakeverése
                         </Button>
+                        {pages?.overflow && (
+                            <p className="text-xs text-amber-600 font-bold text-center">
+                                ⚠️ Túl sok tartalom: a lap a legkisebb betűmérettel sem fér el teljesen.
+                            </p>
+                        )}
                     </div>
                 </div>
             </div>

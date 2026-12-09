@@ -337,6 +337,7 @@ export const FactoringCloudStage: React.FC<FactoringCloudStageProps> = ({
       id: 'total-factored-cloud',
       title: 'Eredeti Kifejezés',
       multiplier: 1,
+      colorTheme: 'blue',
       items: Array.from(totalItemsMap.values()).map((v, idx) => ({
         id: `total-item-${idx}`,
         symbol: v.symbol,

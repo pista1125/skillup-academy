@@ -3,9 +3,10 @@
  * hasábokban), totótáblázat a válaszokkal, megfejtéssáv, majd ugyanez megoldókulccsal.
  * A rajzutasításokból készül a képernyős előnézet és a PDF is.
  */
+import { stackLines } from '@/lib/vectorPdf/blocks';
 import { wrapInline } from '@/lib/vectorPdf/inline';
 import { parseMathText } from '@/lib/vectorPdf/latex';
-import { PT, shift, type Cmd, type InlineBox, type Measure, type Page } from '@/lib/vectorPdf/types';
+import { PT, shift, type Cmd, type Measure, type Page } from '@/lib/vectorPdf/types';
 
 export interface TotoItem {
   question: string;
@@ -63,30 +64,6 @@ export function cornerLetter(sheet: TotoSheet, qIdx: number, oIdx: number): stri
   return q.correctAnswerIndex === oIdx ? solutionChar(sheet, qIdx) : q.randomLetters[oIdx] ?? '';
 }
 
-interface Para {
-  h: number;
-  w: number;
-  /** A bal felső sarokhoz képest; `align` szerint a megadott szélességen belül. */
-  cmds: Cmd[];
-  firstBaseline: number;
-}
-
-/** Sorok egymás alá szedve. */
-function stack(lines: InlineBox[], size: number, width: number, align: 'left' | 'center' = 'left'): Para {
-  const em = size * PT;
-  const gap = 0.28 * em;
-  const cmds: Cmd[] = [];
-  let y = 0;
-  let firstBaseline = 0;
-  lines.forEach((l, i) => {
-    const base = y + Math.max(l.asc, 0.74 * em);
-    if (i === 0) firstBaseline = base;
-    cmds.push(...shift(l.cmds, align === 'center' ? (width - l.w) / 2 : 0, base));
-    y = base + Math.max(l.desc, 0.22 * em) + gap;
-  });
-  return { h: Math.max(0, y - gap), w: Math.max(0, ...lines.map((l) => l.w)), cmds, firstBaseline };
-}
-
 const text = (x: number, y: number, s: string, size: number, opts: Partial<Extract<Cmd, { k: 'text' }>> = {}): Cmd =>
   ({ k: 'text', x, y, s, size, color: INK, ...opts });
 
@@ -127,7 +104,7 @@ function buildPage(sheet: TotoSheet, measure: Measure, key: boolean, s: number):
 
   // ── Fejléc ──
   const titleSize = s * 1.7;
-  const title = stack(
+  const title = stackLines(
     wrapInline([sheet.title.trim().toLocaleUpperCase('hu') || 'TOTÓ'], titleSize, CW, measure, { bold: true, color: AMBER }),
     titleSize, CW, 'center',
   );
@@ -177,7 +154,7 @@ function buildPage(sheet: TotoSheet, measure: Measure, key: boolean, s: number):
       const x = M + c * (cellW + gapX);
       let cy = y;
       qs.slice(start, start + per).forEach((q, k) => {
-        const para = stack(wrapInline(parseMathText(q.question || '…'), s, cellW - numW, measure), s, cellW - numW);
+        const para = stackLines(wrapInline(parseMathText(q.question || '…'), s, cellW - numW, measure), s, cellW - numW);
         cmds.push(text(x + numW - 1.2, cy + para.firstBaseline, `${start + k + 1}.`, s, { bold: true, color: AMBER, align: 'right' }));
         cmds.push(...shift(para.cmds, x + numW, cy));
         cy += para.h + qGap;
@@ -223,7 +200,7 @@ function buildPage(sheet: TotoSheet, measure: Measure, key: boolean, s: number):
     const paras = [0, 1, 2].map((oi) => {
       const correct = key && q.correctAnswerIndex === oi;
       const lines = wrapInline(parseMathText(q.options[oi] || '…'), s, optW - 2 * (padX + letterRoom), measure, correct ? { bold: true, color: GREEN } : {});
-      return stack(lines, s, optW - 2 * (padX + letterRoom), 'center');
+      return stackLines(lines, s, optW - 2 * (padX + letterRoom), 'center');
     });
     const contentH = Math.max(...paras.map((p) => p.h));
     const rowH = Math.max(2.5 * em, contentH + 3.4);

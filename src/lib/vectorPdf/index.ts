@@ -5,3 +5,5 @@ export * from './renderPdf';
 export * from './SvgPage';
 export * from './latex';
 export * from './InlineSvg';
+export * from './blocks';
+export * from './useMeasure';
