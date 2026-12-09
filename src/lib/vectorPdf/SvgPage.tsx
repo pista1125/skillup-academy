@@ -27,6 +27,7 @@ function node(c: Cmd, i: number) {
         <rect
           key={i} x={f(c.x)} y={f(c.y)} width={f(c.w)} height={f(c.h)} fill={c.fill ?? 'none'}
           stroke={c.stroke ?? (c.fill ? 'none' : '#000000')} strokeWidth={c.lw}
+          rx={c.r ? f(c.r) : undefined} strokeDasharray={c.dash?.join(" ")}
         />
       );
     case 'circle':

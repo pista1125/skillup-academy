@@ -14,7 +14,7 @@ export type Measure = (text: string, sizePt: number, bold?: boolean) => number;
 export type Cmd =
   | { k: 'text'; x: number; y: number; s: string; size: number; bold?: boolean; color?: string; align?: 'left' | 'center' | 'right' }
   | { k: 'line'; x1: number; y1: number; x2: number; y2: number; w: number; color?: string; dash?: number[] }
-  | { k: 'rect'; x: number; y: number; w: number; h: number; lw: number; stroke?: string; fill?: string }
+  | { k: 'rect'; x: number; y: number; w: number; h: number; lw: number; stroke?: string; fill?: string; /** Lekerekítés sugara (mm). */ r?: number; dash?: number[] }
   | { k: 'circle'; cx: number; cy: number; r: number; lw: number; stroke?: string; fill?: string }
   | { k: 'poly'; pts: [number, number][]; closed?: boolean; lw: number; stroke?: string; fill?: string }
   /** Raszterkép (data: URL) a megadott téglalapba; csak a felhasználó saját képeihez. */

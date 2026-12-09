@@ -40,7 +40,11 @@ function draw(doc: jsPDF, c: Cmd): void {
       break;
     case 'rect': {
       const style = shapeStyle(doc, c);
-      if (style) doc.rect(c.x, c.y, c.w, c.h, style);
+      if (!style) break;
+      if (c.dash) doc.setLineDashPattern(c.dash, 0);
+      if (c.r) doc.roundedRect(c.x, c.y, c.w, c.h, c.r, c.r, style);
+      else doc.rect(c.x, c.y, c.w, c.h, style);
+      if (c.dash) doc.setLineDashPattern([], 0);
       break;
     }
     case 'circle': {
