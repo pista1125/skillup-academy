@@ -69,6 +69,104 @@
           "title": "Mit tanultunk ma?"
         }
       ]
+    },
+    {
+      "id": "8_01_logikai_feladatok_feladatmegoldas",
+      "kind": "gyakorlo",
+      "title": "Logikai feladatok – feladatmegoldás",
+      "video": "videok/8_osztaly/8_01_logikai_feladatok_feladatmegoldas.mp4",
+      "poster": "videok/8_osztaly/8_01_logikai_feladatok_feladatmegoldas.jpg",
+      "duration": 897.2,
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Bevezetés"
+        },
+        {
+          "start": 50.4,
+          "title": "1. feladat: Állítás vagy nem?"
+        },
+        {
+          "start": 75.1,
+          "title": "Megoldás: állítás vagy nem?"
+        },
+        {
+          "start": 137.1,
+          "title": "2. feladat: Tagadd!"
+        },
+        {
+          "start": 167.1,
+          "title": "Megoldás: tagadás"
+        },
+        {
+          "start": 216.7,
+          "title": "3. feladat: Tagadd az ÉS-t!"
+        },
+        {
+          "start": 290.5,
+          "title": "4. feladat: Melyik szám az?"
+        },
+        {
+          "start": 318,
+          "title": "Megoldás: melyik szám az?"
+        },
+        {
+          "start": 364.5,
+          "title": "5. feladat: Igaz vagy hamis?"
+        },
+        {
+          "start": 388.6,
+          "title": "Megoldás: igaz vagy hamis?"
+        },
+        {
+          "start": 420.9,
+          "title": "Bónusz: mindig A?"
+        },
+        {
+          "start": 466.5,
+          "title": "6. feladat: A hét napjai"
+        },
+        {
+          "start": 494.9,
+          "title": "Megoldás: a hét napjai"
+        },
+        {
+          "start": 534.6,
+          "title": "7. feladat: Golyók a dobozban"
+        },
+        {
+          "start": 572.9,
+          "title": "Megoldás: a) két azonos színű"
+        },
+        {
+          "start": 600.1,
+          "title": "Megoldás: b) biztosan kék"
+        },
+        {
+          "start": 632.8,
+          "title": "Megoldás: c) mindhárom szín"
+        },
+        {
+          "start": 671.1,
+          "title": "8. feladat: Cipők a sötétben"
+        },
+        {
+          "start": 710,
+          "title": "Megoldás: cipők a sötétben"
+        },
+        {
+          "start": 758.1,
+          "title": "9. feladat: Ki kicsoda?"
+        },
+        {
+          "start": 792.8,
+          "title": "Megoldás: ki kicsoda?"
+        },
+        {
+          "start": 845.2,
+          "title": "Mit gyakoroltunk?"
+        }
+      ]
     }
   ]
 }
