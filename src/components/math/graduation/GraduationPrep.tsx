@@ -9,6 +9,7 @@ import { EmeltBadge, SectionComingSoon, SubtopicComingSoon } from './GraduationC
 import { GraduationSubtopicView, type SubtopicTab } from './GraduationSubtopicView';
 import { GradExamArchive } from './archive/GradExamArchive';
 import { GraduationTools } from './tools/GraduationTools';
+import { FormulaFinder } from './tools/FormulaFinder';
 import { GradTaskMap } from './taskMap/GradTaskMap';
 import { QuickTest } from './quick/QuickTest';
 import { GradErrorLog } from './errorLog/GradErrorLog';
@@ -21,68 +22,109 @@ interface GraduationPrepProps {
 }
 
 /** Fő nézetek: áttekintés, altéma, illetve az önálló menüpontok. */
-type View = 'overview' | 'subtopic' | 'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools';
+type View = 'overview' | 'subtopic' | 'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools' | 'formulas';
 
-const SECTIONS: { view: Exclude<View, 'overview' | 'subtopic'>; icon: string; label: string; tone: string; active: string }[] = [
+type SectionGroup = 'exam' | 'practice';
+
+const SECTION_GROUPS: { id: SectionGroup; title: string }[] = [
+  { id: 'exam', title: 'Vizsgasorok' },
+  { id: 'practice', title: 'Gyakorló eszközök' },
+];
+
+const SECTIONS: {
+  view: Exclude<View, 'overview' | 'subtopic'>;
+  group: SectionGroup;
+  icon: string;
+  label: string;
+  /** rövid felirat a 2 oszlopos csempére */
+  short: string;
+  tone: string;
+  active: string;
+}[] = [
   {
     view: 'papers',
+    group: 'exam',
     icon: '📝',
     label: 'Érettségi feladatsorok (OH, 2020–2026)',
+    short: 'OH-feladatsorok',
     tone: 'border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200',
     active: 'bg-amber-500 text-white border-amber-400 shadow-md shadow-amber-900/30',
   },
   {
     view: 'map',
+    group: 'practice',
     icon: '🗺️',
     label: 'Feladattérkép',
+    short: 'Feladattérkép',
     tone: 'border-orange-500/30 bg-orange-500/10 hover:bg-orange-500/20 text-orange-200',
     active: 'bg-orange-500 text-white border-orange-400 shadow-md shadow-orange-900/30',
   },
   {
     view: 'quick',
+    group: 'practice',
     icon: '⚡',
     label: 'Villámteszt',
+    short: 'Villámteszt',
     tone: 'border-yellow-500/30 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-200',
     active: 'bg-yellow-500 text-white border-yellow-400 shadow-md shadow-yellow-900/30',
   },
   {
     view: 'errors',
+    group: 'practice',
     icon: '📕',
     label: 'Hibanapló',
+    short: 'Hibanapló',
     tone: 'border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200',
     active: 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-900/30',
   },
   {
     view: 'fixit',
+    group: 'practice',
     icon: '🔍',
     label: 'Javítsd ki!',
+    short: 'Javítsd ki!',
     tone: 'border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200',
     active: 'bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-900/30',
   },
   {
     view: 'mock',
+    group: 'exam',
     icon: '🎯',
     label: 'Próbaérettségi',
+    short: 'Próbaérettségi',
     tone: 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200',
     active: 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-900/30',
   },
   {
     view: 'oral',
+    group: 'exam',
     icon: '🎤',
     label: 'Szóbeli tételek',
+    short: 'Szóbeli tételek',
     tone: 'border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200',
     active: 'bg-sky-500 text-white border-sky-400 shadow-md shadow-sky-900/30',
   },
   {
     view: 'tools',
-    icon: '🧰',
-    label: 'Eszköztár',
+    group: 'practice',
+    icon: '🧮',
+    label: 'Jegykalkulátor',
+    short: 'Jegykalkulátor',
     tone: 'border-slate-500/30 bg-slate-500/10 hover:bg-slate-500/20 text-slate-200',
     active: 'bg-slate-500 text-white border-slate-400 shadow-md shadow-slate-900/30',
   },
+  {
+    view: 'formulas',
+    group: 'practice',
+    icon: '📘',
+    label: 'Függvénytábla',
+    short: 'Függvénytábla',
+    tone: 'border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-200',
+    active: 'bg-indigo-500 text-white border-indigo-400 shadow-md shadow-indigo-900/30',
+  },
 ];
 
-const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools', { title: string; intro: string; items: string[] }> = {
+const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools' | 'formulas', { title: string; intro: string; items: string[] }> = {
   papers: {
     title: 'Érettségi feladatsorok',
     intro: 'Az Oktatási Hivatal 2020–2026 közötti matematika-érettségi feladatsorai, közép- és emelt szinten, májusi és októberi vizsgaidőszakból.',
@@ -117,14 +159,14 @@ const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mo
     ],
   },
   tools: {
-    title: 'Eszköztár',
-    intro: 'Hasznos segédletek a felkészüléshez és a vizsganapra.',
-    items: [
-      'Függvénytáblázat-kereső: mi van benne, és mit kell mégis fejben tudni',
-      'Számológép-tippek (fok/radián, statisztikai mód, logaritmus)',
-      'Ponthatár- és felvételipont-kalkulátor',
-      'Visszaszámláló a májusi írásbeliig',
-    ],
+    title: 'Jegykalkulátor',
+    intro: 'Várható érettségi jegy és felvételi pontszám kiszámítása.',
+    items: ['Jegykalkulátor a vizsgapontokból', 'Ponthatár- és felvételipont-kalkulátor'],
+  },
+  formulas: {
+    title: 'Függvénytábla',
+    intro: 'Függvénytáblázat-kereső: mi van benne, és mit kell mégis fejben tudni.',
+    items: [],
   },
 };
 
@@ -141,6 +183,8 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
   const [initialTab, setInitialTab] = useState<SubtopicTab>('lesson');
   /** a „Javítsd ki!” szűrése egy altémára (az altéma oldaláról nyitva) */
   const [fixitSubtopic, setFixitSubtopic] = useState<string | undefined>();
+  /** a „Gyakorlás és vizsga” blokk nyitva van-e; altémánál magától becsukódik, hogy a tananyag kerüljön előre */
+  const [isToolsOpen, setIsToolsOpen] = useState(true);
 
   const activeTopic = useMemo(
     () => graduationTopics.find((t) => t.id === selectedTopicId) ?? graduationTopics[0],
@@ -176,7 +220,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
       if (isEmeltOnly(found.subtopic.levels) || isEmeltOnly(found.topic.levels)) setLevel('emelt');
     }
     const ful = p.get('ful');
-    if (ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'fixit' || ful === 'mock' || ful === 'oral' || ful === 'tools') setView(ful);
+    if (ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'fixit' || ful === 'mock' || ful === 'oral' || ful === 'tools' || ful === 'formulas') setView(ful);
     if (ful === 'fixit' && found) setFixitSubtopic(found.subtopic.id);
     if (found && (ful === 'quiz' || ful === 'examples')) setInitialTab(ful);
   }, []);
@@ -186,6 +230,11 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
   }, [view, activeSubtopic?.id]);
+
+  // Nézetváltáskor a blokk igazodik: altémánál csukva, áttekintésen és az eszközök nézeteiben nyitva (kézzel bármikor átállítható).
+  useEffect(() => {
+    setIsToolsOpen(view !== 'subtopic');
+  }, [view]);
 
   const openTopic = (topicId: string) => {
     const topic = graduationTopics.find((t) => t.id === topicId);
@@ -219,6 +268,16 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
         ? activeSubtopic?.title ?? ''
         : SECTION_INFO[view].title;
 
+  const visibleSections = SECTIONS.filter((s) => s.view !== 'oral' || level === 'emelt');
+  const activeSection = visibleSections.find((s) => s.view === view);
+
+  const openSection = (target: (typeof SECTIONS)[number]['view']) => {
+    setView(target);
+    if (target === 'fixit') setFixitSubtopic(undefined);
+    setIsMobileMenuOpen(false);
+    if (isSidebarCollapsed) setIsSidebarCollapsed(false);
+  };
+
   // Sima függvényként hívjuk (nem komponensként), különben minden rendereléskor újraépülne a <nav>, és a görgetés a tetejére ugrana.
   const renderSidebarContent = (showFull: boolean) => (
     <>
@@ -237,26 +296,68 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
           {showFull && <span>Áttekintés</span>}
         </button>
 
-        <div className="space-y-1.5">
-          {SECTIONS.filter((s) => s.view !== 'oral' || level === 'emelt').map((s) => (
+        {showFull ? (
+          <div className="space-y-1.5">
             <button
-              key={s.view}
-              onClick={() => {
-                setView(s.view);
-                if (s.view === 'fixit') setFixitSubtopic(undefined);
-                setIsMobileMenuOpen(false);
-                if (isSidebarCollapsed) setIsSidebarCollapsed(false);
-              }}
-              className={cn(
-                'w-full text-left p-2.5 rounded-xl transition-all font-semibold text-xs flex items-center gap-2.5 border',
-                view === s.view ? s.active : s.tone,
-              )}
+              onClick={() => setIsToolsOpen((o) => !o)}
+              aria-expanded={isToolsOpen}
+              className="w-full flex items-center gap-2 px-2 pt-2 pb-1 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-200 border-t border-slate-800 transition-colors"
             >
-              <span className="text-base">{s.icon}</span>
-              {showFull && <span className="line-clamp-2">{s.label}</span>}
+              <ChevronDown className={cn('w-3.5 h-3.5 transition-transform', !isToolsOpen && '-rotate-90')} />
+              <span className="flex-1 text-left">Gyakorlás és vizsga</span>
+              {!isToolsOpen && activeSection && (
+                <span className="normal-case tracking-normal font-bold text-[10px] text-slate-200 bg-slate-800 border border-slate-700 rounded-full px-2 py-0.5 truncate max-w-[9rem]">
+                  {activeSection.icon} {activeSection.short}
+                </span>
+              )}
+              {(isToolsOpen || !activeSection) && (
+                <span className="tracking-normal font-bold text-slate-500 tabular-nums">{visibleSections.length}</span>
+              )}
             </button>
-          ))}
-        </div>
+
+            {isToolsOpen &&
+              SECTION_GROUPS.map((g) => {
+                const items = visibleSections.filter((s) => s.group === g.id);
+                return (
+                  <div key={g.id} className="space-y-1">
+                    <div className="px-2 text-[9px] font-bold uppercase tracking-wider text-slate-500">{g.title}</div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {items.map((s) => (
+                        <button
+                          key={s.view}
+                          onClick={() => openSection(s.view)}
+                          title={s.label}
+                          className={cn(
+                            'min-w-0 text-left px-2 py-1.5 rounded-lg transition-all font-semibold text-[11px] flex items-center gap-1.5 border',
+                            view === s.view ? s.active : s.tone,
+                          )}
+                        >
+                          <span className="text-sm shrink-0">{s.icon}</span>
+                          <span className="truncate">{s.short}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        ) : (
+          <div className="space-y-1.5">
+            {visibleSections.map((s) => (
+              <button
+                key={s.view}
+                onClick={() => openSection(s.view)}
+                title={s.label}
+                className={cn(
+                  'w-full text-left p-2.5 rounded-xl transition-all font-semibold text-xs flex items-center gap-2.5 border',
+                  view === s.view ? s.active : s.tone,
+                )}
+              >
+                <span className="text-base">{s.icon}</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {graduationBlocks.map((block) => {
           const topics = graduationTopics.filter((t) => t.block === block.id && visibleSubtopics(t, level).length > 0);
@@ -465,7 +566,12 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
             <GradExamArchive key={level} level={level} />
           </div>
         )}
-        {view === 'tools' && <GraduationTools level={level} onOpenSubtopic={openSubtopic} />}
+        {view === 'tools' && <GraduationTools level={level} />}
+        {view === 'formulas' && (
+          <div className="p-6 max-w-4xl mx-auto w-full text-left">
+            <FormulaFinder key={level} level={level} onOpenSubtopic={openSubtopic} />
+          </div>
+        )}
         {view === 'map' && <GradTaskMap key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'quick' && <QuickTest key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'errors' && <GradErrorLog key={level} level={level} onOpenSubtopic={openSubtopic} />}

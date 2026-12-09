@@ -18,7 +18,7 @@ export function GraduationOverview({
 
   return (
     <div className="p-6 max-w-5xl mx-auto w-full space-y-8 text-left">
-      <ExamCountdown compact onOpen={() => onOpenSection('tools')} />
+      <ExamCountdown />
       {/* A vizsga szerkezete */}
       <section>
         <h2 className="text-lg font-black text-slate-800 mb-3 flex items-center gap-2">
