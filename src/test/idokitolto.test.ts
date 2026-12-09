@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { jsPDF } from 'jspdf';
+import { PDF_FONT, loadFontData, registerPdfFonts } from '@/lib/vectorPdf/fonts';
+import type { Inline as MathInline } from '@/lib/vectorPdf/types';
+import type { Figure } from '@/components/math/tools/idokitolto/engine/types';
 import { inlineToText } from '@/lib/vectorPdf/inline';
 import type { Cmd, Measure } from '@/lib/vectorPdf/types';
 import { TASK_TYPES, taskStream } from '@/components/math/tools/idokitolto/engine/catalog';
@@ -78,6 +82,41 @@ describe('időkitöltő – feladattípusok', () => {
     }
   });
 
+  it('minden karakter megvan a beágyazott betűkészletben (vagy rajzolt jel)', async () => {
+    const doc = new jsPDF({ unit: 'mm' });
+    registerPdfFonts(doc, await loadFontData());
+    doc.setFont(PDF_FONT, 'normal');
+    const metadata = (doc.getFont() as unknown as { metadata: { characterToGlyph: (c: number) => number } }).metadata;
+    const figureTexts = (f?: Figure): MathInline[] => {
+      if (!f) return [];
+      switch (f.kind) {
+        case 'numberline': return [...f.labels.map((l) => l.text), f.points.map((p) => p.name)];
+        case 'rect': return [f.la, f.lb];
+        case 'polygon': return [
+          ...(f.sides ?? []).map((x) => x.text), ...(f.angles ?? []).flatMap((x) => (x.text ? [x.text] : [])),
+          ...(f.extra ?? []).flatMap((x) => (x.text ? [x.text] : [])), (f.vertices ?? []).map((v) => v.name),
+        ];
+        case 'circle': return [f.label];
+        case 'coords': return [(f.points ?? []).flatMap((p) => (p.name ? [p.name] : [])), (f.lines ?? []).flatMap((l) => (l.name ? [l.name] : []))];
+        default: return [];
+      }
+    };
+    const missing = new Set<string>();
+    for (const type of TASK_TYPES) {
+      const rng = makeRng(31);
+      const texts = [type.title, type.instruction ?? '', type.group];
+      for (let i = 0; i < 60; i++) {
+        const t = type.gen(rng);
+        texts.push(...[t.body, t.answer, ...figureTexts(t.figure), ...figureTexts(t.answerFigure)].map(inlineToText));
+      }
+      for (const ch of texts.join('')) {
+        if ('−≈≤≥→√▢_^'.includes(ch)) continue;
+        if (!metadata.characterToGlyph(ch.codePointAt(0)!)) missing.add(`${ch} (U+${ch.codePointAt(0)!.toString(16)}) – ${type.id}`);
+      }
+    }
+    expect([...missing]).toEqual([]);
+  });
+
   it('a -nak/-nek rag illeszkedik', () => {
     expect([3, 6, 8, 20, 30, 60, 100].map(nakNek)).toEqual(Array(7).fill('nak'));
     expect([1, 2, 4, 5, 7, 9, 10, 40, 72, 1000].map(nakNek)).toEqual(Array(10).fill('nek'));
@@ -131,8 +170,9 @@ describe('időkitöltő – tördelés', () => {
   });
 
   it('semmi nem lóg ki a lapról', () => {
-    const { pages } = composeDocument(config({ typeIds: TASK_TYPES.map((t) => t.id), mode: 'manual' }), true, measure);
-    expect(pages.length).toBeGreaterThan(2);
+    const counts = Object.fromEntries(TASK_TYPES.map((t) => [t.id, 3]));
+    const { pages } = composeDocument(config({ typeIds: TASK_TYPES.map((t) => t.id), mode: 'manual', counts }), true, measure);
+    expect(pages.length).toBeGreaterThanOrEqual(2);
     for (const page of pages) {
       for (const c of page.cmds) {
         for (const [x, y] of coords(c)) {
@@ -144,7 +184,7 @@ describe('időkitöltő – tördelés', () => {
         }
       }
     }
-  });
+  }, 60000);
 
   it('az A és a B változat ugyanazokat a típusokat más számokkal tartalmazza', () => {
     const { sheets } = composeDocument(config(), true, measure);

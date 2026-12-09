@@ -129,7 +129,8 @@ function buildRows(cells: Cell[], style: FlowStyle, numW: number, measure: Measu
     used = 0;
   };
   for (const c of cells) {
-    if (used + c.span > UNITS) flush();
+    // Ábrás és ábra nélküli feladat nem kerül egy sorba.
+    if (used + c.span > UNITS || (current.length > 0 && !!current[0].fig !== !!c.fig)) flush();
     current.push(c);
     used += c.span;
   }
@@ -168,15 +169,15 @@ function flow(blocks: FlowBlock[], style: FlowStyle, measure: Measure, chrome: (
 
     if (hasHeader) {
       const base = y + headSize * PT * 0.78;
-      const titleW = measure(block.title!, headSize, true);
-      cmds.push({ k: 'text', x: x0, y: base, s: block.title!, size: headSize, bold: true });
-      let end = x0 + titleW;
+      // A matematikai szedőn át, hogy a rajzolt jelek (−, ≈, ≤ …) itt is megjelenjenek.
+      const title = layoutInline([block.title!], headSize, measure, { bold: true });
+      cmds.push(...shift(title.cmds, x0, base));
+      let end = x0 + title.w;
       if (block.instruction) {
-        const insSize = headSize * 0.92;
-        const insW = measure(block.instruction, insSize, false);
-        if (end + 2.2 + insW <= x0 + HALF_W) {
-          cmds.push({ k: 'text', x: end + 2.2, y: base, s: block.instruction, size: insSize, color: GRAY });
-          end += 2.2 + insW;
+        const ins = layoutInline([block.instruction], headSize * 0.92, measure, { color: GRAY });
+        if (end + 2.2 + ins.w <= x0 + HALF_W) {
+          cmds.push(...shift(ins.cmds, end + 2.2, base));
+          end += 2.2 + ins.w;
         }
       }
       if (end + 3 < x0 + HALF_W) {

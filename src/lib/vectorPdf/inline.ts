@@ -117,6 +117,16 @@ function layoutNodes(nodes: Inline, size: number, ctx: Ctx): InlineBox {
         desc: base.desc,
         cmds: [...base.cmds, ...shift(exp.cmds, base.w + 0.03 * em, -rise)],
       });
+    } else if (node.t === 'sub') {
+      const base = layoutNodes(node.base, size, ctx);
+      const sub = layoutNodes(node.sub, size * 0.66, ctx);
+      const drop = 0.2 * em;
+      add({
+        w: base.w + sub.w + 0.03 * em,
+        asc: base.asc,
+        desc: Math.max(base.desc, drop + sub.desc),
+        cmds: [...base.cmds, ...shift(sub.cmds, base.w + 0.03 * em, drop)],
+      });
     } else if (node.t === 'sqrt') {
       const inner = layoutNodes(node.of, size, ctx);
       const top = -(inner.asc + 0.14 * em);
@@ -169,6 +179,7 @@ export function inlineToText(nodes: Inline): string {
     if (typeof n === 'string') return n;
     if (n.t === 'frac') return `${inlineToText(n.n)}/${inlineToText(n.d)}`;
     if (n.t === 'sup') return `${inlineToText(n.base)}^${inlineToText(n.exp)}`;
+    if (n.t === 'sub') return `${inlineToText(n.base)}_${inlineToText(n.sub)}`;
     if (n.t === 'sqrt') return `√(${inlineToText(n.of)})`;
     return n.box ? '▢' : '___';
   }).join('');

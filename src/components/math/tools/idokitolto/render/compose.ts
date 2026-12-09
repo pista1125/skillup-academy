@@ -39,8 +39,11 @@ interface Entry {
   done: boolean;
 }
 
+/** Típuson belül az ábra nélküli feladatok jönnek előbb, az ábrások utánuk (külön sorokban). */
+const figureLast = (tasks: Task[]): Task[] => [...tasks.filter((t) => !t.figure), ...tasks.filter((t) => t.figure)];
+
 const groupedBlocks = (entries: Entry[], count: (e: Entry) => number): Block[] =>
-  entries.map((e) => ({ title: e.type.title, instruction: e.type.instruction, uniform: true, tasks: e.stream.take(count(e)) }));
+  entries.map((e) => ({ title: e.type.title, instruction: e.type.instruction, uniform: true, tasks: figureLast(e.stream.take(count(e))) }));
 
 export function composeSheet(cfg: SheetConfig, measure: Measure): Sheet {
   const types = cfg.typeIds.map((id) => TYPE_BY_ID[id]).filter(Boolean);
@@ -56,6 +59,8 @@ export function composeSheet(cfg: SheetConfig, measure: Measure): Sheet {
     blocks = groupedBlocks(entries, (e) => Math.max(1, cfg.counts[e.type.id] ?? DEFAULT_COUNT));
   } else {
     const byRows = (e: Entry) => e.rows * e.perRow;
+    // Ha típusonként egy sor sem fér egy oldalra, nincs mit bővíteni.
+    if (!fits(groupedBlocks(entries, byRows))) entries.forEach((e) => { e.done = true; });
     // Körbejárva soronként bővítjük a típusokat, amíg az oldal meg nem telik.
     for (let guard = 0; guard < 400 && entries.some((e) => !e.done); guard++) {
       for (const e of entries) {

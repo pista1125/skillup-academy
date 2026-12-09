@@ -1,13 +1,27 @@
+import { GRADE1 } from './grade1';
+import { GRADE2 } from './grade2';
+import { GRADE3 } from './grade3';
+import { GRADE4 } from './grade4';
 import { GRADE5 } from './grade5';
+import { GRADE6 } from './grade6';
+import { GRADE7 } from './grade7';
+import { GRADE8 } from './grade8';
+import { GRADE9 } from './grade9';
+import { GRADE10 } from './grade10';
+import { GRADE11 } from './grade11';
+import { GRADE12 } from './grade12';
 import type { Task, TaskType } from './types';
 import { hashString, makeRng } from './util';
 
-export const TASK_TYPES: TaskType[] = [...GRADE5];
+export const TASK_TYPES: TaskType[] = [
+  ...GRADE1, ...GRADE2, ...GRADE3, ...GRADE4, ...GRADE5, ...GRADE6,
+  ...GRADE7, ...GRADE8, ...GRADE9, ...GRADE10, ...GRADE11, ...GRADE12,
+];
 
 export const TYPE_BY_ID: Record<string, TaskType> = Object.fromEntries(TASK_TYPES.map((t) => [t.id, t]));
 
 /** Az eszközben megjelenő évfolyamok; amelyikhez még nincs típus, az „Hamarosan”. */
-export const GRADES = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+export const GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 
 export const typesForGrade = (grade: number) => TASK_TYPES.filter((t) => t.grade === grade);
 

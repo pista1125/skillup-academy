@@ -250,7 +250,7 @@ export function IdokitoltoTool({ onBack }: IdokitoltoToolProps) {
               )}
               <h1 className="text-lg font-bold leading-tight">Időkitöltő feladatlap</h1>
             </div>
-            <div className="grid grid-cols-8 gap-1" role="tablist" aria-label="Évfolyam">
+            <div className="grid grid-cols-6 gap-1" role="tablist" aria-label="Évfolyam">
               {GRADES.map((g) => {
                 const available = typesForGrade(g).length > 0;
                 const picked = settings.selected.filter((id) => TYPE_BY_ID[id]?.grade === g).length;
