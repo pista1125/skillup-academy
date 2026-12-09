@@ -92,12 +92,8 @@ function nodeJs(nodes: Inline): string {
     let js: string;
     if (typeof n === 'string') js = strJs(n);
     else if (n.t === 'frac') js = `((${nodeJs(n.n)})/(${nodeJs(n.d)}))`;
-    else if (n.t === 'sqrt') js = `Math.sqrt(${nodeJs(n.of)})`;
-    else if (n.t === 'sup' && text(n.base) === '' && typeof nodes[i + 1] === 'object' && (nodes[i + 1] as { t: string }).t === 'sqrt') {
-      const of = (nodes[i + 1] as { of: Inline }).of;
-      js = `NROOT(${nodeJs(of)}, ${nodeJs(n.exp)})`;
-      i++;
-    } else if (n.t === 'sup') js = `((${nodeJs(n.base)})**(${nodeJs(n.exp)}))`;
+    else if (n.t === 'sqrt') js = n.index ? `NROOT(${nodeJs(n.of)}, ${nodeJs(n.index)})` : `Math.sqrt(${nodeJs(n.of)})`;
+    else if (n.t === 'sup') js = `((${nodeJs(n.base)})**(${nodeJs(n.exp)}))`;
     else if (n.t === 'sub' && text(n.base) === 'log') js = `LOG[${text(n.sub)}]`;
     else throw new Error(`nem értékelhető elem: ${JSON.stringify(n)}`);
     const prev = parts[parts.length - 1] ?? '';

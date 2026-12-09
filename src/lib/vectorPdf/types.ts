@@ -33,8 +33,8 @@ export type MNode =
   | { t: 'sup'; base: Inline; exp: Inline }
   /** Alsó index (pl. log₂, aₙ). */
   | { t: 'sub'; base: Inline; sub: Inline }
-  /** Négyzetgyök, a vonal a teljes kifejezés fölé kerül. */
-  | { t: 'sqrt'; of: Inline }
+  /** Gyök (index nélkül négyzetgyök), a vonal a teljes kifejezés fölé kerül. */
+  | { t: 'sqrt'; of: Inline; index?: Inline }
   /** Kitöltendő hely: vonal (w em szélesen) vagy négyzet. */
   | { t: 'blank'; w?: number; box?: boolean };
 

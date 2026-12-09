@@ -24,7 +24,10 @@ export const sub = (base: string | Inline, s: string | number | Inline): MNode =
 });
 export const sqrt = (of: string | number | Inline): MNode => ({ t: 'sqrt', of: typeof of === 'number' ? [num(of)] : asInline(of) });
 /** n-edik gyök: a gyökkitevő a gyökjel bal felső sarkában. */
-export const root = (n: number, of: string | number | Inline): Inline => (n === 2 ? [sqrt(of)] : [sup('', String(n)), sqrt(of)]);
+export const root = (n: number, of: string | number | Inline): Inline => {
+  const s = sqrt(of) as Extract<MNode, { t: 'sqrt' }>;
+  return n === 2 ? [s] : [{ ...s, index: [String(n)] }];
+};
 
 export const X1 = sub('x', 1);
 export const X2 = sub('x', 2);

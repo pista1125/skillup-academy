@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     ArrowLeft,
@@ -16,15 +16,18 @@ import {
     GripVertical
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import jsPDF from 'jspdf';
-import { toPng } from 'html-to-image';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
+import { createMeasure, ensureScreenFonts } from '@/lib/vectorPdf/fonts';
+import { InlineSvg } from '@/lib/vectorPdf/InlineSvg';
+import { hasMathMarkup, parseMathText } from '@/lib/vectorPdf/latex';
+import { buildPdf, safeFileName } from '@/lib/vectorPdf/renderPdf';
+import { SvgPage } from '@/lib/vectorPdf/SvgPage';
+import type { Measure } from '@/lib/vectorPdf/types';
 import { invokeAiFunction } from '@/lib/aiService';
 import { repairLatexControlChars } from '@/lib/aiJson';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { toast } from 'sonner';
+import { buildTotoPages, type TotoSheet } from './totoPdf';
 
 interface TotoQuestion {
     id: number;
@@ -43,100 +46,11 @@ const MAX_QUESTIONS = 15;
 
 const HUNGARIAN_ALPHABET = 'AÁBCDEÉFGHIÍJKLMNOÓÖŐPQRSTUÚÜŰVWXYZ'.split('');
 
-export const sanitizeLatex = (tex: string) => {
-    if (!tex) return '';
-    return tex
-        .replace(/\u000c/g, '\\f')
-        .replace(/\n/g, ' ')
-        .replace(/\r/g, ' ');
-};
-
-function escapeHtml(text: string): string {
-    return text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-}
-
-/**
- * Parses and renders LaTeX formulas ($...$) and raw math expressions (powers, fractions, products) into KaTeX HTML.
- */
-export function renderMathHtml(text: string): string {
-    if (!text) return '';
-
-    // 1. Explicit $...$ syntax
-    if (text.includes('$')) {
-        const parts = text.split(/(\$[^\$]+\$)/g);
-        return parts.map(part => {
-            if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
-                const mathExp = part.slice(1, -1);
-                try {
-                    return katex.renderToString(sanitizeLatex(mathExp), {
-                        throwOnError: false,
-                        displayMode: false
-                    });
-                } catch {
-                    return escapeHtml(part);
-                }
-            }
-            return escapeHtml(part);
-        }).join('');
-    }
-
-    // 2. Contains explicit LaTeX commands like \frac, \sqrt, \cdot, \times, \pm, etc.
-    if (/\\(frac|sqrt|cdot|times|pm|approx|le|ge|ne|alpha|beta|pi|circ|text)/.test(text)) {
-        try {
-            return katex.renderToString(sanitizeLatex(text), {
-                throwOnError: false,
-                displayMode: false
-            });
-        } catch {
-            return escapeHtml(text);
-        }
-    }
-
-    // 3. Raw math expressions with caret (^) or multiplication (*)
-    if (/\^|\b[0-9a-zA-Z_]+\^[0-9a-zA-Z_]+|\([^)]+\)\^[0-9a-zA-Z_]+/.test(text)) {
-        const isPureMath = !text.includes(' ') || /^[\d\w\s\+\-\*\/\^\(\)\=\.\,\:\<\>\\\{\}]+$/.test(text);
-        if (isPureMath) {
-            const converted = text
-                .replace(/(\([^)]+\)|[a-zA-Z0-9]+)\^([a-zA-Z0-9]+|\([^)]+\))/g, '$1^{$2}')
-                .replace(/\s*\*\s*/g, ' \\cdot ');
-            try {
-                return katex.renderToString(sanitizeLatex(converted), {
-                    throwOnError: false,
-                    displayMode: false
-                });
-            } catch {
-                return escapeHtml(text);
-            }
-        } else {
-            // Mixed text with math formulas (e.g. "Mennyi az 5^2 * 5^3 eredménye?")
-            const mathTokenRegex = /(\(?\w+\)?\^\w+(?:\s*[\*·\+\-\/]\s*\(?\w+\)?\^\w+)*)/g;
-            return text.replace(mathTokenRegex, (match) => {
-                const converted = match
-                    .replace(/(\([^)]+\)|[a-zA-Z0-9]+)\^([a-zA-Z0-9]+|\([^)]+\))/g, '$1^{$2}')
-                    .replace(/\s*\*\s*/g, ' \\cdot ');
-                try {
-                    return katex.renderToString(sanitizeLatex(converted), {
-                        throwOnError: false,
-                        displayMode: false
-                    });
-                } catch {
-                    return match;
-                }
-            });
-        }
-    }
-
-    return escapeHtml(text);
-}
-
-export const TotoMathView = ({ text, className }: { text: string; className?: string }) => {
-    const html = renderMathHtml(text);
-    return <span className={cn("inline-block", className)} dangerouslySetInnerHTML={{ __html: html }} />;
+/** A beírt képlet kis képe a szerkesztőmező alatt – ugyanaz a szedés, mint a PDF-ben. */
+const MathHint = ({ text, measure, size = 9 }: { text: string; measure: Measure | null; size?: number }) => {
+    const inline = useMemo(() => parseMathText(text), [text]);
+    if (!measure) return <span className="text-slate-500">{text}</span>;
+    return <InlineSvg inline={inline} measure={measure} size={size} scale={3.2} className="max-w-full" />;
 };
 
 const MATH_SHORTCUTS = [
@@ -154,6 +68,16 @@ const MATH_SHORTCUTS = [
 export function TotoTool({ onBack }: TotoToolProps) {
     const { user, loading: authLoading } = useAuth();
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+    const [measure, setMeasure] = useState<Measure | null>(null);
+    const [fontError, setFontError] = useState(false);
+
+    useEffect(() => {
+        let alive = true;
+        Promise.all([createMeasure(), ensureScreenFonts()])
+            .then(([m]) => { if (alive) setMeasure(() => m); })
+            .catch(() => { if (alive) setFontError(true); });
+        return () => { alive = false; };
+    }, []);
 
     const [questions, setQuestions] = useState<TotoQuestion[]>([
         { 
@@ -322,302 +246,32 @@ export function TotoTool({ onBack }: TotoToolProps) {
         }
     };
 
-    const getOptionSymbol = (idx: number) => {
-        if (idx === 0) return '1';
-        if (idx === 1) return '2';
-        return 'X';
-    };
-
-    const getSolutionChar = (qIdx: number) => {
-        if (!solutionWord) {
-            const q = questions[qIdx];
-            return q ? getOptionSymbol(q.correctAnswerIndex) : '';
-        }
-        const cleanWord = solutionWord.replace(/\s+/g, '').toUpperCase();
-        if (isTopToBottom) {
-            return cleanWord[qIdx] || '';
-        } else {
-            const reversedIdx = cleanWord.length - 1 - qIdx;
-            return cleanWord[reversedIdx] || '';
-        }
-    };
-
     const isValid = questions.every(q => q.question.trim() && q.options.every(o => o.trim()));
     const solutionWordMatch = !solutionWord || solutionWord.replace(/\s+/g, '').length === questions.length;
 
-    /**
-     * Builds the high-resolution HTML template for a PDF page (without footer / alléc).
-     */
-    const buildPdfPageHtml = (isSolution: boolean) => {
-        const questionsPerCell = Math.ceil(questions.length / groupCount);
-        const colCount = groupCount <= 2 ? groupCount : 2;
-        const rowCount = groupCount > 2 ? 2 : 1;
-
-        let questionGridHtml = '';
-
-        if (rowCount === 1) {
-            questionGridHtml = `
-                <div style="display: grid; grid-template-columns: repeat(${colCount}, 1fr); gap: 20px; position: relative;">
-                    ${Array.from({ length: colCount }).map((_, c) => {
-                        const qStart = c * questionsPerCell;
-                        const qEnd = Math.min(qStart + questionsPerCell, questions.length);
-                        const cellQs = questions.slice(qStart, qEnd);
-
-                        return `
-                            <div style="position: relative; padding-right: 6px;">
-                                ${cellQs.map((q, idxInCell) => {
-                                    const globalIdx = qStart + idxInCell;
-                                    return `
-                                        <div style="font-size: 10px; line-height: 1.35; margin-bottom: 5px; color: #000000; display: flex; align-items: baseline;">
-                                            <span style="font-weight: 800; color: #d97706; margin-right: 5px; flex-shrink: 0;">${globalIdx + 1}.</span>
-                                            <span style="font-weight: 500;">${renderMathHtml(q.question)}</span>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        `;
-                    }).join('')}
-                    ${colCount > 1 ? `
-                        <div style="position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px dashed #cbd5e1; transform: translateX(-50%);">
-                            <span style="position: absolute; top: -8px; left: -5px; font-size: 11px; color: #94a3b8;">✂</span>
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        } else {
-            // 2x2 grid for 4 groups
-            questionGridHtml = `
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; position: relative;">
-                    ${Array.from({ length: 4 }).map((_, cellIdx) => {
-                        const qStart = cellIdx * questionsPerCell;
-                        const qEnd = Math.min(qStart + questionsPerCell, questions.length);
-                        const cellQs = questions.slice(qStart, qEnd);
-                        if (cellQs.length === 0) return '<div></div>';
-
-                        return `
-                            <div style="padding: 4px;">
-                                ${cellQs.map((q, idxInCell) => {
-                                    const globalIdx = qStart + idxInCell;
-                                    return `
-                                        <div style="font-size: 9.5px; line-height: 1.3; margin-bottom: 4px; color: #000000; display: flex; align-items: baseline;">
-                                            <span style="font-weight: 800; color: #d97706; margin-right: 4px; flex-shrink: 0;">${globalIdx + 1}.</span>
-                                            <span style="font-weight: 500;">${renderMathHtml(q.question)}</span>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        `;
-                    }).join('')}
-                    <div style="position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px dashed #cbd5e1; transform: translateX(-50%);">
-                        <span style="position: absolute; top: -8px; left: -5px; font-size: 11px; color: #94a3b8;">✂</span>
-                    </div>
-                    <div style="position: absolute; top: 50%; left: 0; right: 0; border-top: 1.5px dashed #cbd5e1; transform: translateY(-50%);">
-                        <span style="position: absolute; left: -8px; top: -7px; font-size: 11px; color: #94a3b8;">✂</span>
-                    </div>
-                </div>
-            `;
-        }
-
-        const tableRowsHtml = questions.map((q, qIdx) => {
-            const solChar = getSolutionChar(qIdx);
-
-            const optionsCells = q.options.map((opt, oIdx) => {
-                const isCorrect = q.correctAnswerIndex === oIdx;
-                const letter = solutionWord ? (isCorrect ? solChar : q.randomLetters[oIdx]) : '';
-                const isHighlighted = isSolution && isCorrect;
-
-                return `
-                    <div style="
-                        position: relative; 
-                        border: 1px solid #cbd5e1; 
-                        padding: 6px 14px 6px 6px; 
-                        font-size: 9.5px; 
-                        min-height: 35px; 
-                        display: flex; 
-                        align-items: center; 
-                        justify-content: center; 
-                        text-align: center;
-                        ${isHighlighted ? 'background: #f0fdf4; border: 2px solid #22c55e; font-weight: 700; color: #15803d;' : 'background: #ffffff; color: #000000; font-weight: 500;'}
-                    ">
-                        <div style="width: 100%; color: #000000;">${renderMathHtml(opt)}</div>
-                        ${letter ? `
-                            <span style="position: absolute; right: 3px; bottom: 2px; font-size: 7.5px; font-weight: 800; color: ${isHighlighted ? '#16a34a' : '#475569'};">
-                                ${letter}
-                            </span>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-
-            return `
-                <div style="display: grid; grid-template-columns: 60px 1fr 1fr 1fr; margin-top: -1px;">
-                    <div style="
-                        font-size: 9.5px; 
-                        font-weight: 800; 
-                        color: #000000; 
-                        text-align: center; 
-                        background: #f8fafc; 
-                        border: 1px solid #cbd5e1; 
-                        padding: 6px 3px;
-                        min-height: 35px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                    ">
-                        ${qIdx + 1}.
-                    </div>
-                    ${optionsCells}
-                </div>
-            `;
-        }).join('');
-
-        const solBoxesHtml = questions.map((_, i) => {
-            const char = isSolution ? getSolutionChar(i) : '';
-            return `
-                <div style="flex: 1; min-width: 14px;">
-                    <div style="background: #f1f5f9; border: 1px solid #cbd5e1; border-bottom: none; font-size: 8px; font-weight: 700; text-align: center; padding: 2px 0; color: #000000;">
-                        ${i + 1}
-                    </div>
-                    <div style="background: #ffffff; border: 1px solid #cbd5e1; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #000000;">
-                        ${char}
-                    </div>
-                </div>
-            `;
-        }).join('');
-
-        return `
-            <div style="
-                width: 800px; 
-                height: 1131px;
-                min-height: 1131px; 
-                background: #ffffff; 
-                padding: 28px 36px 20px 36px; 
-                box-sizing: border-box; 
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-                color: #000000;
-                display: flex;
-                flex-direction: column;
-                justify-content: flex-start;
-                gap: 12px;
-            ">
-                <!-- Header -->
-                <div style="text-align: center; margin-bottom: 4px;">
-                    <h1 style="color: #d97706; font-size: 20px; font-weight: 900; margin: 0 0 2px 0; text-transform: uppercase; letter-spacing: 0.5px;">
-                        ${escapeHtml(title)}
-                    </h1>
-                    <p style="color: #000000; font-size: 9.5px; margin: 0 0 4px 0; font-weight: 500;">
-                        Válaszd ki a helyes megoldást a három lehetőség közül!
-                    </p>
-                    ${isSolution ? `
-                        <div style="display: inline-block; color: #dc2626; font-weight: 800; font-size: 10.5px; letter-spacing: 1px; background: #fef2f2; border: 1px solid #fecaca; padding: 2px 14px; border-radius: 9999px; margin-top: 2px;">
-                            MEGOLDÓKULCS
-                        </div>
-                    ` : ''}
-                </div>
-
-                <!-- Questions Section -->
-                <div>
-                    <div style="font-size: 10.5px; font-weight: 800; color: #000000; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 2px;">
-                        Kérdések
-                    </div>
-                    ${questionGridHtml}
-                </div>
-
-                <!-- Totó Table -->
-                <div>
-                    <div style="font-size: 10.5px; font-weight: 800; color: #000000; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 2px;">
-                        Válaszok (Totó táblázat)
-                    </div>
-                    
-                    <!-- Table Header -->
-                    <div style="display: grid; grid-template-columns: 60px 1fr 1fr 1fr; background: #f1f5f9; border: 1.5px solid #cbd5e1; font-weight: 800; font-size: 9.5px; text-align: center; color: #000000;">
-                        <div style="padding: 6px 4px; border-right: 1px solid #cbd5e1;">Sorszám</div>
-                        <div style="padding: 6px 4px; border-right: 1px solid #cbd5e1;">1</div>
-                        <div style="padding: 6px 4px; border-right: 1px solid #cbd5e1;">2</div>
-                        <div style="padding: 6px 4px;">X (3)</div>
-                    </div>
-
-                    <!-- Rows -->
-                    ${tableRowsHtml}
-                </div>
-
-                <!-- Solution Strip -->
-                <div style="margin-top: 4px;">
-                    <div style="margin-bottom: 4px;">
-                        <span style="font-size: 9.5px; font-weight: 800; color: #000000; text-transform: uppercase;">
-                            Megoldás sáv (Betűk a sarkokból)
-                        </span>
-                    </div>
-                    <div style="display: flex; gap: 2px; width: 100%;">
-                        ${solBoxesHtml}
-                    </div>
-                </div>
-
-                <!-- Footer / Vízjel -->
-                <div style="margin-top: auto; padding-top: 8px; border-top: 1px dashed #cbd5e1; text-align: center; font-size: 8.5px; font-weight: 500; color: #64748b; letter-spacing: 0.3px;">
-                    Készült a DiákZóna Totó Készítővel – <span style="font-weight: 700; color: #334155;">diakzona.hu</span>
-                </div>
-            </div>
-        `;
-    };
+    // Vektoros lap: ugyanazokból a rajzutasításokból készül az előnézet és a PDF.
+    const sheet: TotoSheet = useMemo(() => ({
+        title, questions, solutionWord, isTopToBottom, groupCount,
+    }), [title, questions, solutionWord, isTopToBottom, groupCount]);
+    const pages = useMemo(() => (measure ? buildTotoPages(sheet, measure) : null), [sheet, measure]);
 
     const downloadPDF = async () => {
-        if (!isValid) return;
+        if (!isValid || !pages) return;
         if (!solutionWordMatch) {
             setAiError(`A megfejtés hossza (${solutionWord.replace(/\s+/g, '').length}) nem egyezik a kérdések számával (${questions.length})!`);
             return;
         }
 
         setIsExporting(true);
-        const toastId = toast.loading('PDF dokumentum generálása nyomdai minőségben...');
-
-        const tempContainer = document.createElement('div');
-        tempContainer.style.position = 'fixed';
-        tempContainer.style.left = '-9999px';
-        tempContainer.style.top = '0';
-        document.body.appendChild(tempContainer);
-
         try {
-            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-            const pageW = 210;
-            const pageH = 297;
-
-            // --- Page 1: Feladatlap ---
-            tempContainer.innerHTML = buildPdfPageHtml(false);
-            const page1El = tempContainer.firstElementChild as HTMLElement;
-
-            const canvas1 = await toPng(page1El, {
-                pixelRatio: 2,
-                backgroundColor: '#ffffff',
-                cacheBust: true
-            });
-
-            doc.addImage(canvas1, 'PNG', 0, 0, pageW, pageH);
-
-            // --- Page 2: Megoldókulcs ---
-            tempContainer.innerHTML = buildPdfPageHtml(true);
-            const page2El = tempContainer.firstElementChild as HTMLElement;
-
-            const canvas2 = await toPng(page2El, {
-                pixelRatio: 2,
-                backgroundColor: '#ffffff',
-                cacheBust: true
-            });
-
-            doc.addPage();
-            doc.addImage(canvas2, 'PNG', 0, 0, pageW, pageH);
-
-            const safeFilename = title.replace(/[^a-zA-Z0-9áéíóöőúüűÁÉÍÓÖŐÚÜŰ]/g, '_').toLowerCase();
-            doc.save(`${safeFilename}_toto.pdf`);
-            toast.success('PDF sikeresen letöltve!', { id: toastId });
+            const pdf = await buildPdf([pages.task, pages.key], title || 'Totó');
+            pdf.save(`${safeFileName(title || 'toto')}-toto.pdf`);
+            toast.success('PDF sikeresen letöltve!');
         } catch (err: any) {
             console.error('PDF generálási hiba:', err);
-            toast.error('Hiba a PDF generálása során', { id: toastId });
+            toast.error('Hiba a PDF generálása során');
             setAiError('Hiba a PDF generálása során: ' + (err.message || ''));
         } finally {
-            if (document.body.contains(tempContainer)) {
-                document.body.removeChild(tempContainer);
-            }
             setIsExporting(false);
         }
     };
@@ -808,7 +462,7 @@ export function TotoTool({ onBack }: TotoToolProps) {
                         </div>
                         <div className="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
                             {questions.map((q, qIdx) => {
-                                const hasQuestionMath = /[\$\^\\\*]/.test(q.question);
+                                const hasQuestionMath = hasMathMarkup(q.question);
 
                                 return (
                                     <div 
@@ -918,13 +572,13 @@ export function TotoTool({ onBack }: TotoToolProps) {
                                                 <div className="ml-11 text-[11px] text-slate-700 bg-amber-50/70 border border-amber-200/60 rounded px-2 py-0.5 flex items-center gap-1.5">
                                                     <Sparkles className="w-3 h-3 text-amber-500 shrink-0" />
                                                     <span className="font-semibold text-amber-900 text-[9px] uppercase">Képlet:</span>
-                                                    <TotoMathView text={q.question} />
+                                                    <MathHint text={q.question} measure={measure} />
                                                 </div>
                                             )}
                                         </div>
                                         <div className="grid grid-cols-3 gap-2 pl-5">
                                             {q.options.map((opt, oIdx) => {
-                                                const hasOptMath = /[\$\^\\\*]/.test(opt);
+                                                const hasOptMath = hasMathMarkup(opt);
                                                 return (
                                                     <div key={oIdx} className="space-y-0.5">
                                                         <div className="flex items-center gap-1">
@@ -948,7 +602,7 @@ export function TotoTool({ onBack }: TotoToolProps) {
                                                         />
                                                         {hasOptMath && (
                                                             <div className="text-[10.5px] text-slate-800 bg-amber-50/70 border border-amber-200/50 rounded px-1 py-0.5 truncate flex items-center justify-center min-h-[18px]">
-                                                                <TotoMathView text={opt} />
+                                                                <MathHint text={opt} measure={measure} size={8.5} />
                                                             </div>
                                                         )}
                                                     </div>
@@ -968,162 +622,32 @@ export function TotoTool({ onBack }: TotoToolProps) {
                     )}
                 </div>
 
-                {/* Right: Live Preview (7 cols) */}
+                {/* Right: Live Preview (7 cols) – a letöltendő PDF oldala */}
                 <div className="lg:col-span-7 xl:col-span-7 bg-slate-50/80 rounded-2xl border border-slate-200/80 p-3 sm:p-5 flex flex-col items-center justify-start space-y-4">
-                    <div className="w-full max-w-[820px] bg-white shadow-md border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5">
-                        {/* Title & Subtitle */}
-                        <div className="text-center space-y-1">
-                            <h3 className="text-lg sm:text-2xl font-black text-amber-600 uppercase tracking-wide">
-                                {title || 'Totó Kvíz'}
-                            </h3>
-                            <p className="text-xs text-slate-400 font-medium">
-                                Válaszd ki a helyes megoldást a három lehetőség közül!
+                    <div className="w-full max-w-[820px]">
+                        {fontError ? (
+                            <p className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600">
+                                Nem sikerült betölteni a betűkészletet. Frissítsd az oldalt, és próbáld újra.
                             </p>
-                            {showPreview && (
-                                <div className="inline-block mx-auto mt-1 px-3 py-0.5 text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-full">
-                                    MEGOLDÓKULCS NÉZET
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Questions Section (Dynamic Multi-column Layout matching PDF) */}
-                        <div className="space-y-2">
-                            <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
-                                <h4 className="text-xs sm:text-sm font-black text-slate-700 uppercase tracking-wider">
-                                    Kérdések
-                                </h4>
-                                <span className="text-[11px] font-semibold text-slate-400">
-                                    {groupCount} csoportos elosztás
-                                </span>
+                        ) : pages ? (
+                            <SvgPage
+                                page={showPreview ? pages.key : pages.task}
+                                label={showPreview ? 'A totó megoldókulcsa' : 'A totó feladatlapja'}
+                                className="w-full h-auto bg-white shadow-md border border-slate-200"
+                            />
+                        ) : (
+                            <div className="flex aspect-[210/297] w-full items-center justify-center bg-white shadow-md border border-slate-200">
+                                <Loader2 className="animate-spin text-slate-400" />
                             </div>
-
-                            <div className={cn(
-                                "grid gap-3 relative",
-                                groupCount === 1 ? "grid-cols-1" :
-                                groupCount === 2 ? "grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-dashed sm:divide-slate-200" :
-                                groupCount === 3 ? "grid-cols-1 sm:grid-cols-3" :
-                                "grid-cols-1 sm:grid-cols-2"
-                            )}>
-                                {Array.from({ length: groupCount <= 2 ? groupCount : (groupCount === 3 ? 3 : 4) }).map((_, cellIdx) => {
-                                    const questionsPerCell = Math.ceil(questions.length / groupCount);
-                                    const qStart = cellIdx * questionsPerCell;
-                                    const qEnd = Math.min(qStart + questionsPerCell, questions.length);
-                                    const cellQs = questions.slice(qStart, qEnd);
-                                    if (cellQs.length === 0) return null;
-
-                                    return (
-                                        <div key={cellIdx} className={cn("space-y-2 relative pr-2", cellIdx > 0 && groupCount === 2 && "sm:pl-4")}>
-                                            {cellQs.map((q, idxInCell) => {
-                                                const globalIdx = qStart + idxInCell;
-                                                return (
-                                                    <div key={q.id} className="text-xs sm:text-sm text-slate-800 flex items-baseline leading-relaxed">
-                                                        <span className="font-bold text-amber-600 mr-2 shrink-0">
-                                                            {globalIdx + 1}.
-                                                        </span>
-                                                        <div className="font-medium">
-                                                            <TotoMathView text={q.question || '...'} />
-                                                        </div>
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        {/* Totó Answers Table */}
-                        <div className="space-y-2">
-                            <h4 className="text-xs sm:text-sm font-black text-slate-700 uppercase tracking-wider border-b border-slate-200 pb-1.5">
-                                Válaszok (Totó táblázat)
-                            </h4>
-
-                            <div className="border border-slate-300 rounded-lg overflow-hidden shadow-2xs">
-                                {/* Table Header */}
-                                <div className="grid grid-cols-[55px_1fr_1fr_1fr] sm:grid-cols-[70px_1fr_1fr_1fr] bg-slate-100 border-b border-slate-300 font-bold text-xs sm:text-sm text-slate-700 text-center">
-                                    <div className="py-2 border-r border-slate-300">Sorszám</div>
-                                    <div className="py-2 border-r border-slate-300">1</div>
-                                    <div className="py-2 border-r border-slate-300">2</div>
-                                    <div className="py-2">X (3)</div>
-                                </div>
-
-                                {/* Table Rows */}
-                                {questions.map((q, qIdx) => {
-                                    const solChar = getSolutionChar(qIdx);
-
-                                    return (
-                                        <div 
-                                            key={q.id} 
-                                            className="grid grid-cols-[55px_1fr_1fr_1fr] sm:grid-cols-[70px_1fr_1fr_1fr] border-b border-slate-200 last:border-b-0"
-                                        >
-                                            <div className="bg-slate-50 font-bold text-xs sm:text-sm text-slate-700 py-2 text-center border-r border-slate-300 flex items-center justify-center">
-                                                {qIdx + 1}.
-                                            </div>
-
-                                            {[0, 1, 2].map(oIdx => {
-                                                const isCorrect = q.correctAnswerIndex === oIdx;
-                                                const char = solutionWord ? (isCorrect ? solChar : q.randomLetters[oIdx]) : '';
-                                                const isHighlighted = isCorrect && showPreview;
-
-                                                return (
-                                                    <div 
-                                                        key={oIdx} 
-                                                        className={cn(
-                                                            "relative p-2 sm:p-2.5 min-h-[38px] flex items-center justify-center text-center text-xs sm:text-sm transition-all",
-                                                            oIdx < 2 && "border-r border-slate-200",
-                                                            isHighlighted 
-                                                                ? "bg-emerald-50 text-emerald-950 font-bold border-2 border-emerald-500 z-10" 
-                                                                : "bg-white text-slate-800"
-                                                        )}
-                                                    >
-                                                        <div className="w-full">
-                                                            <TotoMathView text={q.options[oIdx] || '...'} />
-                                                        </div>
-
-                                                        {char && (
-                                                            <span className={cn(
-                                                                "absolute bottom-1 right-1.5 text-[9px] sm:text-[10px] font-black",
-                                                                isHighlighted ? "text-emerald-600 font-extrabold" : "text-slate-300"
-                                                            )}>
-                                                                {char}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        {/* Solution Strip (Megoldás sáv) */}
-                        <div className="space-y-2 pt-1">
-                            <h4 className="text-xs sm:text-sm font-black text-slate-700 uppercase tracking-wider">
-                                Megoldás sáv (Betűk a sarkokból)
-                            </h4>
-
-                            <div className="flex gap-1 overflow-x-auto pb-1">
-                                {questions.map((_, i) => (
-                                    <div key={i} className="flex flex-col flex-1 min-w-[24px] sm:min-w-[28px]">
-                                        <div className="bg-slate-100 border border-slate-300 border-b-0 text-[10px] sm:text-xs font-bold text-slate-600 py-1 text-center">
-                                            {i + 1}
-                                        </div>
-                                        <div className="bg-white border border-slate-300 h-8 sm:h-9 flex items-center justify-center text-xs sm:text-sm font-black text-amber-600">
-                                            {showPreview ? getSolutionChar(i) : ''}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
+                        )}
                     </div>
 
                     {/* Preview Controls */}
                     <div className="flex flex-col items-center gap-1.5">
-                        <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            onClick={() => setQuestions(updateNoiseLetters(questions))} 
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setQuestions(updateNoiseLetters(questions))}
                             className="text-slate-500 hover:text-amber-600 text-xs h-8 px-3"
                         >
                             <RotateCcw className="w-3.5 h-3.5 mr-1.5" /> Véletlen betűk újragenerálása
@@ -1131,6 +655,11 @@ export function TotoTool({ onBack }: TotoToolProps) {
                         {!solutionWordMatch && (
                             <p className="text-xs text-amber-600 font-bold animate-pulse text-center">
                                 ⚠️ A megfejtés hossza ({solutionWord.replace(/\s+/g, '').length}) nem egyezik a kérdésekkel ({questions.length})!
+                            </p>
+                        )}
+                        {pages?.overflow && (
+                            <p className="text-xs text-amber-600 font-bold text-center">
+                                ⚠️ Túl sok szöveg: a lap a legkisebb betűmérettel sem fér el teljesen. Rövidíts a kérdéseken!
                             </p>
                         )}
                     </div>
