@@ -75,7 +75,7 @@ export function SidebarMenu() {
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="bg-white/10 text-white hover:bg-white/20 border border-white/20 shadow-md backdrop-blur-md transition-all hover:scale-105 active:scale-95 rounded-xl h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0 relative"
+                        className="bg-white/10 text-white hover:bg-white/20 hover:text-white border border-white/25 transition-colors rounded-lg h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0 relative"
                     >
                         <Menu className="w-4 h-4 sm:w-6 sm:h-6" />
                         {pendingTeacherCount > 0 && (

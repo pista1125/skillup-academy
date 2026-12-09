@@ -53,14 +53,9 @@ import {
   Building2,
   UserCheck,
   UserX,
-  Video,
   Search,
   ChevronRight
 } from 'lucide-react';
-import { SidebarMenu } from '@/components/SidebarMenu';
-import { UserMenu } from '@/components/auth/UserMenu';
-import { ExploreMenu } from '@/components/nav/ExploreMenu';
-import { HeaderSearch } from '@/components/search/HeaderSearch';
 import {
   Dialog,
   DialogContent,
@@ -99,7 +94,7 @@ import {
   revokeTeacherAccess 
 } from '@/services/teacherRequestService';
 import { Profile } from '@/contexts/AuthContext';
-import { BrandName } from '@/components/BrandName';
+import { AppHeader } from '@/components/layout/AppHeader';
 import { MySubscriptions } from '@/components/paywall/MySubscriptions';
 // Felvételi eredmények (lustán töltve: a felkészítő feladatsorai csak itt kellenek)
 const MyAdmissionProgress = lazy(() => import('@/components/math/admission/progress/MyAdmissionProgress'));
@@ -664,58 +659,7 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-16 flex flex-col">
       {/* Platform Sticky Main Header */}
-      <div className="sticky top-0 z-50 w-full">
-        <div className="bg-gradient-math text-white py-2 md:py-3 px-3 md:px-4 shadow-xl relative transition-all duration-300">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-50">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-400/10 rounded-full -ml-24 -mb-24 blur-2xl"></div>
-          </div>
-
-          <div className="w-full px-2 lg:px-12 relative z-10">
-            <div className="flex justify-between items-center gap-1.5">
-              <div className="flex items-center gap-1 sm:gap-2.5">
-                <SidebarMenu />
-                <Button
-                  variant="ghost"
-                  onClick={() => navigate('/')}
-                  className="bg-white/10 text-white hover:bg-white/20 font-black px-1.5 sm:px-3 border border-white/20 shadow-md backdrop-blur-md transition-all hover:scale-105 active:scale-95 flex items-center gap-1 sm:gap-2 h-8 sm:h-10 rounded-xl overflow-hidden"
-                >
-                  <img src="/logo_header.png" alt="DiákZóna" className="h-6 sm:h-8 object-contain" />
-                  <BrandName className="text-sm sm:text-lg md:text-xl" />
-                </Button>
-              </div>
-
-              <div className="flex items-center gap-1 sm:gap-2">
-                <HeaderSearch />
-
-                <ExploreMenu />
-                <UserMenu />
-                <Button
-                  variant="default"
-                  onClick={() => navigate('/korrepetalas')}
-                  className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700 font-extrabold px-2.5 sm:px-3.5 shadow-md shadow-purple-500/30 border border-white/20 transition-all hover:scale-105 active:scale-95 h-8 sm:h-9 flex items-center gap-1.5 rounded-xl"
-                  title="Online Korrepetálás"
-                >
-                  <Video className="w-4 h-4 flex-shrink-0" />
-                  <span className="hidden md:inline text-xs sm:text-sm">Online Korrepetálás</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => { window.location.assign('https://kviz.diakzona.hu/'); }}
-                  className="bg-emerald-500 text-white hover:bg-emerald-600 font-extrabold px-2.5 sm:px-3.5 shadow-md shadow-emerald-500/30 border-none transition-all hover:scale-105 active:scale-95 h-8 sm:h-9 flex items-center gap-1.5 rounded-xl"
-                  title="Online Kvíz"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0">
-                    <circle cx="12" cy="3" r="1.8" />
-                    <path d="M13 6.5L8 14H12.5L10.5 21.5L17 12H12.5L13.5 6.5H13Z" />
-                  </svg>
-                  <span className="hidden md:inline text-xs sm:text-sm">Online Kvíz</span>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <AppHeader />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
         

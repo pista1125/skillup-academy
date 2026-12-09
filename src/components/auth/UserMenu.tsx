@@ -69,7 +69,7 @@ export function UserMenu() {
     }, [user, isAdmin]);
 
     if (loading) {
-        return <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 animate-pulse" />;
+        return <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 animate-pulse" />;
     }
 
     const initials = profile?.full_name
@@ -85,7 +85,7 @@ export function UserMenu() {
                 <Button
                     variant="ghost"
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="bg-white/10 text-white hover:bg-white/20 font-bold px-2 sm:px-3.5 border border-white/20 shadow-md backdrop-blur-md transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5 rounded-xl h-8 sm:h-9"
+                    className="bg-white/15 text-white hover:bg-white/25 hover:text-white font-bold px-2 sm:px-4 border border-white/30 transition-colors flex items-center gap-1.5 rounded-full h-8 sm:h-10"
                     title="Bejelentkezés"
                 >
                     <LogIn className="w-4 h-4 flex-shrink-0" />
@@ -97,12 +97,12 @@ export function UserMenu() {
                         <Button
                             variant="ghost"
                             className={cn(
-                                "bg-white/10 text-white hover:bg-white/20 font-bold p-1 sm:pl-2 sm:pr-3.5 border border-white/20 shadow-md backdrop-blur-md transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5 sm:gap-2.5 rounded-xl h-8 sm:h-9 ring-offset-primary focus:ring-2 focus:ring-white/50 relative",
+                                "bg-white/15 text-white hover:bg-white/25 hover:text-white font-bold p-1 sm:pl-1 sm:pr-4 border border-white/30 transition-colors flex items-center gap-1.5 sm:gap-2.5 rounded-full h-8 sm:h-10 ring-offset-primary focus:ring-2 focus:ring-white/50 relative",
                                 pendingTeacherCount > 0 && "ring-2 ring-amber-400 bg-amber-500/20"
                             )}
                             title={profile?.full_name || user?.email || 'Fiók'}
                         >
-                            <Avatar className="h-6 w-6 sm:h-7 sm:w-7 border border-white/30 shadow-sm flex-shrink-0">
+                            <Avatar className="h-6 w-6 sm:h-8 sm:w-8 border border-white/40 shadow-sm flex-shrink-0">
                                 <AvatarImage src={displayAvatar} />
                                 <AvatarFallback className={cn(
                                     "text-[8px] sm:text-[10px] font-black text-white",
@@ -111,7 +111,7 @@ export function UserMenu() {
                                     {initials}
                                 </AvatarFallback>
                             </Avatar>
-                            <span className="hidden sm:inline text-xs sm:text-sm tracking-tight truncate max-w-[80px] md:max-w-[120px]">
+                            <span className="hidden sm:inline text-sm tracking-tight truncate max-w-[90px] md:max-w-[160px]">
                                 {profile?.full_name || user?.email}
                             </span>
                             {totalAlertCount > 0 && (

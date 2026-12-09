@@ -9,15 +9,11 @@ import { ScrollSpySidebar } from "@/components/math/shared/ScrollSpySidebar";
 import { GradeSelector } from '@/components/GradeSelector';
 import { VENN_READING_OBJECTS, VENN_READING_NUMBERS } from '@/data/vennReadingLevels';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { SidebarMenu } from '@/components/SidebarMenu';
 import { SiteFooter } from '@/components/SiteFooter';
-import { UserMenu } from '@/components/auth/UserMenu';
-import { ExploreMenu } from '@/components/nav/ExploreMenu';
 import { OnlineTutoringModal } from '@/components/tutoring/OnlineTutoringModal';
 import { ToolsCatalog } from '@/components/math/tools';
 import { GAMES, SEARCH_PATH, SECTION_PARAM } from '@/data/navCatalog';
 import { setCurrentLesson } from '@/lib/currentLesson';
-import { HeaderSearch } from '@/components/search/HeaderSearch';
 import { SearchResultsView } from '@/components/search/SearchResultsView';
 // Az évfolyam-nézeteket közvetlenül a saját fájljukból töltjük be (NEM a views/index.ts-en át),
 // különben mind a 12 nézet bekerülne a MathPage csomagjába. Így minden évfolyam külön, igény szerint töltődik le.
@@ -84,6 +80,7 @@ import {
   BookOpen,
   Binary,
   Gamepad2,
+  UserCircle,
   Zap,
   Search,
   X,
@@ -102,7 +99,6 @@ import {
   Flag,
   ArrowRightLeft,
   GraduationCap,
-  Video,
   PieChart,
   CheckCircle2,
   Layers,
@@ -132,7 +128,9 @@ import {
   Lock
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { BrandName } from '@/components/BrandName';
+import { AppHeader } from '@/components/layout/AppHeader';
+import { PracticeBoxes } from '@/components/home/PracticeBoxes';
+import { MathBackdrop } from '@/components/home/MathBackdrop';
 import { GatedContent } from '@/components/paywall/PaywallGate';
 import { SubscriptionReturnNotice } from '@/components/paywall/SubscriptionReturnNotice';
 import { useEntitlements } from '@/contexts/EntitlementsContext';
@@ -1041,59 +1039,7 @@ export default function MathPage() {
     )}>
       {/* Header */}
       {(activityType !== 'symmetry-construction' && activityType !== 'perimeter-area' && activityType !== 'algebra-cloud') || view !== 'activity' ? (
-        <div className="sticky top-0 z-50 w-full">
-          {/* Main Header */}
-          <div className="bg-gradient-math text-white py-2 md:py-3 px-3 md:px-4 shadow-xl relative transition-all duration-300">
-            {/* Decorative background elements */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-50">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-400/10 rounded-full -ml-24 -mb-24 blur-2xl"></div>
-            </div>
-
-            <div className="w-full px-2 lg:px-12 relative z-10">
-              <div className="flex justify-between items-center gap-1.5">
-                <div className="flex items-center gap-1 sm:gap-2.5">
-                  <SidebarMenu />
-                  <Button
-                    variant="ghost"
-                    onClick={handleHome}
-                    className="bg-white/10 text-white hover:bg-white/20 font-black px-1.5 sm:px-3 border border-white/20 shadow-md backdrop-blur-md transition-all hover:scale-105 active:scale-95 flex items-center gap-1 sm:gap-2 h-8 sm:h-10 rounded-xl overflow-hidden"
-                  >
-                    <img src="/logo_header.png" alt="DiákZóna" className="h-6 sm:h-8 object-contain" />
-                    <BrandName className="text-sm sm:text-lg md:text-xl" />
-                  </Button>
-                </div>
-
-                <div className="flex items-center gap-1 sm:gap-2">
-                  <HeaderSearch />
-                  <ExploreMenu />
-                  <UserMenu />
-                  <Button
-                    variant="default"
-                    onClick={() => navigate('/korrepetalas')}
-                    className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700 font-extrabold px-2.5 sm:px-3.5 shadow-md shadow-purple-500/30 border border-white/20 transition-all hover:scale-105 active:scale-95 h-8 sm:h-9 flex items-center gap-1.5 rounded-xl"
-                    title="Online Korrepetálás"
-                  >
-                    <Video className="w-4 h-4 flex-shrink-0" />
-                    <span className="hidden md:inline text-xs sm:text-sm">Online Korrepetálás</span>
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    onClick={() => { window.location.assign('https://kviz.diakzona.hu/'); }}
-                    className="bg-emerald-500 text-white hover:bg-emerald-600 font-extrabold px-2.5 sm:px-3.5 shadow-md shadow-emerald-500/30 border-none transition-all hover:scale-105 active:scale-95 h-8 sm:h-9 flex items-center gap-1.5 rounded-xl"
-                    title="Online Kvíz"
-                  >
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0">
-                      <circle cx="12" cy="3" r="1.8" />
-                      <path d="M13 6.5L8 14H12.5L10.5 21.5L17 12H12.5L13.5 6.5H13Z" />
-                    </svg>
-                    <span className="hidden md:inline text-xs sm:text-sm">Online Kvíz</span>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <AppHeader onHome={handleHome} />
       ) : null}
 
 
@@ -1119,72 +1065,45 @@ export default function MathPage() {
         )}
 
         {view === 'main-select' && (
-          <div className="animate-slide-up space-y-12">
+          <div className="animate-slide-up space-y-5 max-w-6xl mx-auto -mt-3 pb-8">
+            <MathBackdrop />
             <section>
+              <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h1 className="font-display font-bold text-2xl sm:text-[28px] tracking-tight text-slate-900 dark:text-white">Válassz évfolyamot</h1>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400">Matematika 1–12. osztály, felvételi és érettségi felkészítés.</p>
+              </div>
               <GradeSelector
                 selectedGrade={selectedGrade}
                 onSelectGrade={handleGradeSelect}
               />
             </section>
 
-            <section className="pt-4 border-t border-slate-100 flex flex-col md:flex-row gap-4">
-              <Button
-                onClick={() => { setView('tools-select'); updateURL('tools-select', null, null, null); }}
-                className="flex-1 h-20 text-lg font-bold gap-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 group transition-all"
-              >
-                <div className="p-2 bg-white/10 rounded-lg group-hover:rotate-12 transition-transform">
-                  <Wrench className="w-6 h-6" />
-                </div>
-                Matek Eszközök
-                <ChevronRight className="w-6 h-6 ml-auto" />
-              </Button>
-
-              <Button
-                onClick={() => { setView('competency-select'); updateURL('competency-select', null, null, null); }}
-                className="flex-1 h-20 text-lg font-bold gap-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 shadow-lg shadow-emerald-500/20 group transition-all text-white"
-              >
-                <div className="p-2 bg-white/10 rounded-lg group-hover:rotate-12 transition-transform">
-                  <Target className="w-6 h-6" />
-                </div>
-                Kompetencia felkészítés
-                <ChevronRight className="w-6 h-6 ml-auto" />
-              </Button>
-
-              <Button
-                onClick={() => { setView('games-select'); updateURL('games-select', null, null, null); }}
-                className="flex-1 h-20 text-lg font-bold gap-4 bg-gradient-to-r from-pink-600 to-orange-600 hover:from-pink-700 hover:to-orange-700 shadow-lg shadow-pink-500/20 group transition-all"
-              >
-                <div className="p-2 bg-white/10 rounded-lg group-hover:rotate-12 transition-transform">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                Matek Játékok
-                <ChevronRight className="w-6 h-6 ml-auto" />
-              </Button>
+            <section>
+              <PracticeBoxes
+                onTools={() => { setView('tools-select'); updateURL('tools-select', null, null, null); }}
+                onCompetency={() => { setView('competency-select'); updateURL('competency-select', null, null, null); }}
+                onGames={() => { setView('games-select'); updateURL('games-select', null, null, null); }}
+              />
             </section>
 
             {/* --- NEW SECTIONS --- */}
 
             {/* Math Quote Section */}
-            <section className="py-12 px-6 bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl shadow-xl text-center relative overflow-hidden">
-              <div className="absolute -top-10 -left-10 text-9xl text-white/5 font-black">&ldquo;</div>
-              <div className="absolute -bottom-10 -right-10 text-9xl text-white/5 font-black">&rdquo;</div>
+            <section className="!mt-16 py-10 px-6 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl text-center relative overflow-hidden">
+              <div aria-hidden="true" className="absolute top-2 left-6 text-[96px] leading-[0.8] font-serif text-blue-100 dark:text-zinc-800 select-none">&ldquo;</div>
               <div className="relative z-10 max-w-2xl mx-auto">
-                <blockquote className="text-2xl md:text-3xl font-bold text-white mb-6 leading-tight">
-                  <span className="text-primary-300">„</span>A természet könyve a <span className="text-primary font-black underline decoration-primary/50 underline-offset-4">matematika</span> nyelvén íródott.<span className="text-primary-300">”</span>
+                <blockquote className="font-display text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-4 leading-tight">
+                  A természet könyve a <span className="text-blue-700 dark:text-blue-400">matematika</span> nyelvén íródott.
                 </blockquote>
-                <p className="text-slate-400 font-medium uppercase tracking-widest text-sm">— Galileo Galilei —</p>
+                <p className="text-slate-500 dark:text-zinc-400 font-bold uppercase tracking-widest text-xs">Galileo Galilei</p>
               </div>
             </section>
 
             {/* Developer Bio Section */}
-            <section className="bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden">
+            <section className="bg-white dark:bg-zinc-900 rounded-2xl shadow-sm border border-slate-200 dark:border-zinc-800 overflow-hidden">
               <div className="flex flex-col lg:flex-row">
                 {/* Photo Area */}
                 <div className="lg:w-2/5 xl:w-1/3 relative bg-slate-900 overflow-hidden min-h-[300px] lg:min-h-full flex-shrink-0">
-                  <div className="absolute inset-0 opacity-30">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full blur-3xl -mr-32 -mt-32"></div>
-                    <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500 rounded-full blur-3xl -ml-24 -mb-24"></div>
-                  </div>
                   <img
                     src="/orsos_istvan.jpg"
                     alt="Orsós István"
@@ -1196,10 +1115,10 @@ export default function MathPage() {
 
                 {/* Content Area */}
                 <div className="lg:w-2/3 p-8 lg:p-10 flex flex-col justify-center">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-bold text-xs uppercase tracking-widest w-fit mb-4">
-                    <Sparkles className="w-3.5 h-3.5" /> A Fejlesztőről
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-bold text-xs uppercase tracking-widest w-fit mb-4">
+                    <UserCircle className="w-3.5 h-3.5" /> A fejlesztőről
                   </div>
-                  <h2 className="text-3xl font-black text-slate-800 mb-2">Orsós István</h2>
+                  <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-white mb-2">Orsós István</h2>
                   <p className="text-lg font-bold text-slate-500 mb-6 border-b border-slate-100 pb-6">Tanár • Mentor • Önkéntes</p>
 
                   <div className="space-y-4 mb-8">
@@ -1207,24 +1126,24 @@ export default function MathPage() {
                       Elhivatott <span className="font-bold text-slate-800">matematikus és fizikus</span> vagyok, aki szenvedéllyel oktat és mentorál. Több éves tapasztalatom van középiskolai tanításban és egyetemi mentorprogramokban.
                     </p>
                     <p className="text-slate-600 leading-relaxed text-sm md:text-base">
-                      Célom, hogy tudásommal és tapasztalataimmal minél több embernek segíthessek a fejlődésben és az önmegvalósításban. Aktívan foglalkozom <span className="font-bold text-primary">3D nyomtatással</span> és technológiai innovációkkal.
+                      Célom, hogy tudásommal és tapasztalataimmal minél több embernek segíthessek a fejlődésben és az önmegvalósításban. Aktívan foglalkozom <span className="font-bold text-blue-700 dark:text-blue-400">3D nyomtatással</span> és technológiai innovációkkal.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                    <div className="bg-slate-50 dark:bg-zinc-800 rounded-xl p-3 text-center border border-slate-200 dark:border-zinc-700">
                       <div className="font-black text-slate-800">PTE</div>
                       <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Mat-Fiz Mester</div>
                     </div>
-                    <div className="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                    <div className="bg-slate-50 dark:bg-zinc-800 rounded-xl p-3 text-center border border-slate-200 dark:border-zinc-700">
                       <div className="font-black text-slate-800">2020<span className="text-slate-400 font-normal">óta</span></div>
                       <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Tanár</div>
                     </div>
-                    <div className="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                    <div className="bg-slate-50 dark:bg-zinc-800 rounded-xl p-3 text-center border border-slate-200 dark:border-zinc-700">
                       <div className="font-black text-slate-800">Python</div>
                       <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Programozás</div>
                     </div>
-                    <div className="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                    <div className="bg-slate-50 dark:bg-zinc-800 rounded-xl p-3 text-center border border-slate-200 dark:border-zinc-700">
                       <div className="font-black text-slate-800">3D</div>
                       <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Nyomtatás</div>
                     </div>
@@ -1236,8 +1155,8 @@ export default function MathPage() {
             {/* Site Stats Section */}
             <section className="mb-12">
               <div className="text-center mb-8">
-                <h2 className="font-display text-2xl font-bold text-slate-800 mb-2">Mit találsz a DiákZónán?</h2>
-                <p className="text-slate-500">Folyamatosan bővülő, interaktív matematikai tartalom, ami a tanulást játékká teszi.</p>
+                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Mit találsz a DiákZónán?</h2>
+                <p className="text-slate-600 dark:text-zinc-400">Folyamatosan bővülő, interaktív matematikai tartalom, ami a tanulást játékká teszi.</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -1250,33 +1169,33 @@ export default function MathPage() {
 
                   return (
                     <>
-                      <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center hover:border-primary/50 transition-all hover:-translate-y-1">
-                        <div className="p-4 rounded-2xl bg-purple-50 text-purple-600 mb-4">
+                      <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 flex flex-col items-center text-center">
+                        <div className="p-4 rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 mb-4">
                           <Wrench className="w-8 h-8" />
                         </div>
-                        <div className="text-4xl font-black text-slate-800 mb-1">{toolsCount}</div>
-                        <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Interaktív Eszköz</div>
+                        <div className="font-display text-4xl font-bold text-slate-900 dark:text-white mb-1">{toolsCount}</div>
+                        <div className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Interaktív Eszköz</div>
                       </div>
-                      <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center hover:border-pink-500/50 transition-all hover:-translate-y-1">
-                        <div className="p-4 rounded-2xl bg-pink-50 text-pink-500 mb-4">
+                      <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 flex flex-col items-center text-center">
+                        <div className="p-4 rounded-xl bg-orange-50 text-amber-700 dark:bg-orange-950/40 dark:text-amber-300 mb-4">
                           <Gamepad2 className="w-8 h-8" />
                         </div>
-                        <div className="text-4xl font-black text-slate-800 mb-1">{gamesCount}</div>
-                        <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Oktató Játék</div>
+                        <div className="font-display text-4xl font-bold text-slate-900 dark:text-white mb-1">{gamesCount}</div>
+                        <div className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Oktató Játék</div>
                       </div>
-                      <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center hover:border-blue-500/50 transition-all hover:-translate-y-1">
-                        <div className="p-4 rounded-2xl bg-blue-50 text-blue-500 mb-4">
+                      <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 flex flex-col items-center text-center">
+                        <div className="p-4 rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 mb-4">
                           <BookOpen className="w-8 h-8" />
                         </div>
-                        <div className="text-4xl font-black text-slate-800 mb-1">{topicsCount}</div>
-                        <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Rendszerezett Témakör</div>
+                        <div className="font-display text-4xl font-bold text-slate-900 dark:text-white mb-1">{topicsCount}</div>
+                        <div className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Rendszerezett Témakör</div>
                       </div>
-                      <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center hover:border-emerald-500/50 transition-all hover:-translate-y-1">
-                        <div className="p-4 rounded-2xl bg-emerald-50 text-emerald-600 mb-4">
+                      <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 flex flex-col items-center text-center">
+                        <div className="p-4 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 mb-4">
                           <Target className="w-8 h-8" />
                         </div>
-                        <div className="text-4xl font-black text-slate-800 mb-1">{exercisesCount.toLocaleString('hu-HU')}</div>
-                        <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Gyakorló Feladat</div>
+                        <div className="font-display text-4xl font-bold text-slate-900 dark:text-white mb-1">{exercisesCount.toLocaleString('hu-HU')}</div>
+                        <div className="text-xs font-bold text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Gyakorló Feladat</div>
                       </div>
                     </>
                   )

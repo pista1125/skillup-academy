@@ -8,7 +8,11 @@ import { cn } from '@/lib/utils';
 import { ExploreSections } from './ExploreSections';
 
 const triggerClass =
-  'bg-white/10 text-white hover:bg-white/20 hover:text-white font-bold border border-white/20 shadow-md backdrop-blur-md transition-all hover:scale-105 active:scale-95 rounded-xl h-8 sm:h-9 data-[state=open]:bg-white/25';
+  'bg-white/10 text-white hover:bg-white/20 hover:text-white font-bold border border-white/20 transition-colors rounded-lg h-8 sm:h-9 data-[state=open]:bg-white/25';
+
+/** Asztalon szöveges link a fejlécben (keret és árnyék nélkül). */
+const desktopTriggerClass =
+  'bg-transparent text-white/90 hover:bg-white/10 hover:text-white font-bold transition-colors rounded-lg h-9 data-[state=open]:bg-white/15 data-[state=open]:text-white';
 
 /**
  * Fejléc „Tananyagok” menü: osztályok, eszközök, kompetencia és játékok egy helyen.
@@ -32,7 +36,7 @@ export function ExploreMenu() {
         <PopoverTrigger asChild>
           <Button
             variant="ghost"
-            className={cn(triggerClass, 'hidden lg:flex items-center gap-1.5 px-3.5')}
+            className={cn(desktopTriggerClass, 'hidden lg:flex items-center gap-1.5 px-3')}
             aria-label="Tananyagok"
           >
             <LayoutGrid className="w-4 h-4 shrink-0" />

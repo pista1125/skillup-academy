@@ -1,133 +1,127 @@
 import { GradeLevel } from '@/types/education';
 import { GraduationCap, School } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface GradeSelectorProps {
   selectedGrade: GradeLevel | null;
   onSelectGrade: (grade: GradeLevel) => void;
 }
 
-const elementaryGrades: GradeLevel[] = [1, 2, 3, 4, 5, 6, 7, 8];
-const highSchoolGrades: GradeLevel[] = ['high-1', 'high-2', 'high-3', 'high-4'];
+interface Stage {
+  name: string;
+  grades: GradeLevel[];
+  /** Csempe: telt szín, hover és kiválasztott állapot */
+  tile: string;
+  selected: string;
+  heading: string;
+}
 
-const gradeLabels: Record<GradeLevel, string> = {
-  1: '1. osztály',
-  2: '2. osztály',
-  3: '3. osztály',
-  4: '4. osztály',
-  5: '5. osztály',
-  6: '6. osztály',
-  7: '7. osztály',
-  8: '8. osztály',
-  'high-1': '9. osztály',
-  'high-2': '10. osztály',
-  'high-3': '11. osztály',
-  'high-4': '12. osztály',
-  'graduation': 'Érettségi',
-  'admission': 'Felvételi',
-};
+/** Tagozatonként egy szín (a logó színeiből): alsó zöld, felső kék, középiskola narancs. */
+const stages: Stage[] = [
+  {
+    name: 'Alsó tagozat',
+    grades: [1, 2, 3, 4],
+    tile: 'bg-emerald-700 hover:bg-emerald-800 focus-visible:ring-emerald-300',
+    selected: 'bg-emerald-900 ring-4 ring-emerald-300',
+    heading: 'text-emerald-700 dark:text-emerald-400',
+  },
+  {
+    name: 'Felső tagozat',
+    grades: [5, 6, 7, 8],
+    tile: 'bg-blue-700 hover:bg-blue-800 focus-visible:ring-blue-300',
+    selected: 'bg-blue-900 ring-4 ring-blue-300',
+    heading: 'text-blue-700 dark:text-blue-400',
+  },
+  {
+    name: 'Középiskola',
+    grades: ['high-1', 'high-2', 'high-3', 'high-4'],
+    tile: 'bg-amber-700 hover:bg-amber-800 focus-visible:ring-amber-300',
+    selected: 'bg-amber-900 ring-4 ring-amber-300',
+    heading: 'text-amber-700 dark:text-amber-400',
+  },
+];
 
-const gradeColors: Record<string, { base: string; selected: string; hover: string }> = {
-  '1': { base: 'bg-emerald-50 border-emerald-100 text-emerald-700', selected: 'bg-emerald-600 text-white shadow-emerald-200', hover: 'hover:border-emerald-400 hover:bg-emerald-100' },
-  '2': { base: 'bg-sky-50 border-sky-100 text-sky-700', selected: 'bg-sky-600 text-white shadow-sky-200', hover: 'hover:border-sky-400 hover:bg-sky-100' },
-  '3': { base: 'bg-amber-50 border-amber-100 text-amber-700', selected: 'bg-amber-500 text-white shadow-amber-200', hover: 'hover:border-amber-400 hover:bg-amber-100' },
-  '4': { base: 'bg-rose-50 border-rose-100 text-rose-700', selected: 'bg-rose-600 text-white shadow-rose-200', hover: 'hover:border-rose-400 hover:bg-rose-100' },
-  '5': { base: 'bg-indigo-50 border-indigo-100 text-indigo-700', selected: 'bg-indigo-600 text-white shadow-indigo-200', hover: 'hover:border-indigo-400 hover:bg-indigo-100' },
-  '6': { base: 'bg-violet-50 border-violet-100 text-violet-700', selected: 'bg-violet-600 text-white shadow-violet-200', hover: 'hover:border-violet-400 hover:bg-violet-100' },
-  '7': { base: 'bg-teal-50 border-teal-100 text-teal-700', selected: 'bg-teal-600 text-white shadow-teal-200', hover: 'hover:border-teal-400 hover:bg-teal-100' },
-  '8': { base: 'bg-pink-50 border-pink-100 text-pink-700', selected: 'bg-pink-600 text-white shadow-pink-200', hover: 'hover:border-pink-400 hover:bg-pink-100' },
-  'high': { base: 'bg-slate-50 border-slate-200 text-slate-700', selected: 'bg-slate-800 text-white shadow-slate-200', hover: 'hover:border-slate-400 hover:bg-slate-100' }
+const gradeNumber = (grade: GradeLevel): number | string => {
+  if (typeof grade === 'number') return grade;
+  const m = /^high-(\d)$/.exec(grade);
+  return m ? 8 + Number(m[1]) : grade;
 };
 
 export function GradeSelector({ selectedGrade, onSelectGrade }: GradeSelectorProps) {
-  const getGradeStyle = (grade: GradeLevel) => {
-    const isSelected = selectedGrade === grade;
-    const isElementary = typeof grade === 'number';
-    const colorKey = isElementary ? grade.toString() : 'high';
-    const colors = gradeColors[colorKey] || gradeColors['high'];
-
-    return `
-      p-3 rounded-xl font-bold transition-all duration-200 border-2
-      ${isSelected
-        ? `${colors.selected} shadow-lg scale-105 border-transparent`
-        : `${colors.base} ${colors.hover} border-border`
-      }
-    `;
-  };
   return (
-    <div className="space-y-8">
-      {/* Elementary School */}
-      <div>
-        <div className="flex items-center gap-2 mb-4">
-          <School className="w-5 h-5 text-primary" />
-          <h3 className="font-display font-bold text-lg">Általános iskola</h3>
-        </div>
-        <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-          {elementaryGrades.map((grade) => (
-            <button
-              key={grade}
-              onClick={() => onSelectGrade(grade)}
-              className={`${getGradeStyle(grade)} text-lg`}
-            >
-              {grade}.
-            </button>
-          ))}
-        </div>
+    <div className="space-y-5">
+      {/* Évfolyamok tagozatonként */}
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:px-5 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 shadow-sm">
+        {stages.map((stage) => (
+          <div key={stage.name}>
+            <h2 className={cn('font-display font-semibold text-[15px] mb-2', stage.heading)}>{stage.name}</h2>
+            <div className="grid grid-cols-4 md:grid-cols-2 gap-2">
+              {stage.grades.map((grade) => {
+                const isSelected = selectedGrade === grade;
+                return (
+                  <button
+                    key={grade}
+                    type="button"
+                    onClick={() => onSelectGrade(grade)}
+                    aria-pressed={isSelected}
+                    aria-label={`${gradeNumber(grade)}. osztály`}
+                    className={cn(
+                      'h-12 sm:h-[52px] rounded-lg text-white flex items-center justify-center gap-1.5 transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4',
+                      isSelected ? stage.selected : stage.tile,
+                    )}
+                  >
+                    <span className="font-display font-bold text-xl sm:text-2xl leading-none">{gradeNumber(grade)}.</span>
+                    <span className="hidden sm:inline text-[13px] font-bold">osztály</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
 
-      {/* High School */}
+      {/* Vizsgafelkészítés */}
       <div>
-        <div className="flex items-center gap-2 mb-4">
-          <GraduationCap className="w-5 h-5 text-primary" />
-          <h3 className="font-display font-bold text-lg">Középiskola</h3>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          {highSchoolGrades.map((grade) => (
-            <button
-              key={grade}
-              onClick={() => onSelectGrade(grade)}
-              className={getGradeStyle(grade)}
-            >
-              {gradeLabels[grade]}
-            </button>
-          ))}
-        </div>
-      </div>
+        <h2 className="mb-2 text-xs font-extrabold tracking-[0.08em] uppercase text-slate-600 dark:text-zinc-400">Vizsgafelkészítés</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => onSelectGrade('admission')}
+            aria-pressed={selectedGrade === 'admission'}
+            className={cn(
+              'text-left flex items-center gap-3.5 px-4 py-3 rounded-xl border transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300',
+              'bg-blue-50 border-blue-200 dark:bg-blue-950/40 dark:border-blue-900',
+              selectedGrade === 'admission' && 'ring-4 ring-blue-300',
+            )}
+          >
+            <span className="shrink-0 w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center">
+              <School className="w-5 h-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-display font-bold text-base sm:text-lg text-blue-900 dark:text-blue-200">Felvételi felkészítés</span>
+              <span className="block text-sm text-slate-700 dark:text-zinc-300">Központi írásbeli: témakörök, feladatsorok, próbafelvételi.</span>
+            </span>
+          </button>
 
-      {/* Special Preparations */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {/* Admission Prep */}
-        <button
-          onClick={() => onSelectGrade('admission')}
-          className={`
-            p-5 rounded-2xl font-black text-xl transition-all duration-300 flex items-center justify-center gap-3 border-2
-            ${selectedGrade === 'admission'
-              ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xl scale-[1.02] border-transparent'
-              : 'bg-white border-emerald-100 text-emerald-700 hover:border-emerald-400 hover:bg-emerald-50 shadow-sm'
-            }
-          `}
-        >
-          <div className={`p-2 rounded-lg ${selectedGrade === 'admission' ? 'bg-white/20' : 'bg-emerald-100'}`}>
-            <School className="w-6 h-6" />
-          </div>
-          Felvételi felkészítés
-        </button>
-
-        {/* Graduation Prep */}
-        <button
-          onClick={() => onSelectGrade('graduation')}
-          className={`
-            p-5 rounded-2xl font-black text-xl transition-all duration-300 flex items-center justify-center gap-3 border-2
-            ${selectedGrade === 'graduation'
-              ? 'bg-gradient-to-r from-purple-600 via-pink-600 to-orange-600 text-white shadow-xl scale-[1.02] border-transparent'
-              : 'bg-white border-purple-100 text-purple-700 hover:border-purple-400 hover:bg-purple-50 shadow-sm'
-            }
-          `}
-        >
-          <div className={`p-2 rounded-lg ${selectedGrade === 'graduation' ? 'bg-white/20' : 'bg-purple-100'}`}>
-            <GraduationCap className="w-6 h-6" />
-          </div>
-          Érettségi felkészítés
-        </button>
+          <button
+            type="button"
+            onClick={() => onSelectGrade('graduation')}
+            aria-pressed={selectedGrade === 'graduation'}
+            className={cn(
+              'text-left flex items-center gap-3.5 px-4 py-3 rounded-xl border transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300',
+              'bg-orange-50 border-orange-200 dark:bg-orange-950/30 dark:border-orange-900',
+              selectedGrade === 'graduation' && 'ring-4 ring-amber-300',
+            )}
+          >
+            <span className="shrink-0 w-10 h-10 rounded-lg bg-amber-700 text-white flex items-center justify-center">
+              <GraduationCap className="w-5 h-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-display font-bold text-base sm:text-lg text-orange-900 dark:text-orange-200">Érettségi felkészítés</span>
+              <span className="block text-sm text-slate-700 dark:text-zinc-300">Közép- és emelt szint: témakörök és korábbi feladatsorok.</span>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );
