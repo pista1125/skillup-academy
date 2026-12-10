@@ -61,6 +61,7 @@ export const Grade8View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g8-sec-logika" number={1} title="Logika feladatok" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-8-szamok-betuk-logika-feladatok" kind="magyarazo" />
                 <ActivityPlaceholder
                   title="Logikai feladatok"
                   subtitle="Állítások, tagadás, műveletek, Skatulya-elv"
@@ -70,6 +71,7 @@ export const Grade8View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="grade-8-szamok-betuk-logika-feladatok" kind="gyakorlo" />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -80,7 +82,6 @@ export const Grade8View: React.FC<GradeViewProps> = ({
                   color="indigo"
                   {...getTopicProgress('g8-logic')}
                 />
-                <LessonVideoCards lessonId="grade-8-szamok-betuk-logika-feladatok" />
               </div>
             </section>
           )}

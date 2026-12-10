@@ -163,5 +163,6 @@ const mb = (f) => (fs.statSync(f).size / 1024 / 1024).toFixed(1);
 console.log(`
 Feltöltés (${mb(outVideo)} MB videó + borítókép → ${storageDir}/):
   node scripts/video/upload-to-storage.mjs "${outPoster}" ${storageDir}/${id}.jpg "${outVideo}" ${storageDir}/${id}.mp4
-Utána: <LessonVideoCards lessonId="${lesson}" /> a GradeNView-ba, commit + push.
+Utána a GradeNView-ba: <LessonVideoCards lessonId="${lesson}" kind="${kind}" />
+  sorrend: magyarázó videó → Tananyag → gyakorló videó → Kvíz; commit + push.
 `);

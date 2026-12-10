@@ -1,17 +1,31 @@
 import React, { useState } from 'react';
 import { Clock, ListVideo, Play } from 'lucide-react';
 import { ActivityPlaceholder } from '@/components/math/shared/ActivityPlaceholder';
-import { LessonVideo, VIDEO_KIND_LABEL, formatMinutes, getLessonVideos, posterUrl } from '@/lib/lessonVideos';
+import { LessonVideo, LessonVideoKind, VIDEO_KIND_LABEL, formatMinutes, getLessonVideos, posterUrl } from '@/lib/lessonVideos';
 import { LessonVideoDialog } from './LessonVideoDialog';
 
+const KIND_ORDER: Record<LessonVideoKind, number> = { magyarazo: 0, gyakorlo: 1 };
+
 /**
- * Videókártyák a témakör-nézet rácsába, a lecke Tananyag / Kvíz kártyái mellé.
- * Ha a leckéhez még nincs videó, nem jelenít meg semmit.
+ * Videókártyák a témakör-nézet rácsába. A lecke kártyáinak sorrendje:
+ *   <LessonVideoCards kind="magyarazo" /> → Tananyag → <LessonVideoCards kind="gyakorlo" /> → Kvíz
+ * Ha a leckéhez (az adott fajtából) még nincs videó, nem jelenít meg semmit.
  *
  * @param lessonId a lecke TheoryTemplate-jének documentId-ja
+ * @param kind csak ezt a fajtát mutatja; elhagyva mindet (magyarázó, majd gyakorló)
  */
-export function LessonVideoCards({ lessonId, color = 'rose' }: { lessonId: string; color?: string }) {
-  const videos = getLessonVideos(lessonId);
+export function LessonVideoCards({
+  lessonId,
+  kind,
+  color = 'rose',
+}: {
+  lessonId: string;
+  kind?: LessonVideoKind;
+  color?: string;
+}) {
+  const videos = getLessonVideos(lessonId)
+    .filter((v) => !kind || v.kind === kind)
+    .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
   const [open, setOpen] = useState<LessonVideo | null>(null);
   if (videos.length === 0) return null;
   return (
