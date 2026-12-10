@@ -105,6 +105,7 @@ const ClassGraduationView = lazy(() => import('@/components/math/graduation/prog
 const StudentAssignments = lazy(() => import('@/components/assignments/StudentAssignments'));
 const ClassAssignmentsView = lazy(() => import('@/components/assignments/ClassAssignmentsView'));
 import { AdminPaywallPanel } from '@/components/paywall/AdminPaywallPanel';
+import { AdminPasswordPanel } from '@/components/admin/AdminPasswordPanel';
 import { TeacherGrantsProvider, TeacherLicenseBar, StudentGrantControl, gradeFromClassName } from '@/components/paywall/TeacherLicense';
 import { CreditCard as CreditCardIcon } from 'lucide-react';
 import { useFriends } from '@/services/friendsService';
@@ -126,7 +127,7 @@ export default function ProfilePage() {
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || '');
   const [role, setRole] = useState<'teacher' | 'student'>(profile?.role || 'student');
-  const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'friends' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall'>('personal');
+  const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'friends' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall' | 'admin-passwords'>('personal');
   const friendsState = useFriends();
   /** Az Aktivitásaim fül alfülei: évfolyamos eredmények, felvételi, kiosztott feladatok. */
   const [activitySub, setActivitySub] = useState<'grades' | 'admission' | 'graduation' | 'tasks' | 'tournaments'>('grades');
@@ -155,7 +156,7 @@ export default function ProfilePage() {
     if (tab === 'felveteli' || tab === 'erettsegi' || tab === 'feladatok' || tab === 'bajnoksagok') {
       setActiveTab('activity');
       setActivitySub(tab === 'felveteli' ? 'admission' : tab === 'erettsegi' ? 'graduation' : tab === 'bajnoksagok' ? 'tournaments' : 'tasks');
-    } else if (tab && ['personal', 'classes', 'friends', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall'].includes(tab)) {
+    } else if (tab && ['personal', 'classes', 'friends', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall', 'admin-passwords'].includes(tab)) {
       setActiveTab(tab as any);
     }
   }, [location.search]);
@@ -816,6 +817,22 @@ export default function ProfilePage() {
                   >
                     <Lock className="w-4 h-4 mr-3 text-indigo-500" />
                     <span>Fizetőfal</span>
+                  </Button>
+                )}
+
+                {isAdmin && (
+                  <Button
+                    variant="ghost"
+                    onClick={() => setActiveTab('admin-passwords')}
+                    className={cn(
+                      "w-full justify-start rounded-2xl py-3 px-4 font-bold text-sm transition-all",
+                      activeTab === 'admin-passwords'
+                        ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 shadow-2xs border border-emerald-100 dark:border-emerald-900"
+                        : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    )}
+                  >
+                    <KeyRound className="w-4 h-4 mr-3 text-emerald-500" />
+                    <span>Jelszó visszaállítása</span>
                   </Button>
                 )}
 
@@ -2346,6 +2363,13 @@ export default function ProfilePage() {
               {activeTab === 'admin-paywall' && isAdmin && (
                 <div className="space-y-8 animate-in fade-in duration-300">
                   <AdminPaywallPanel />
+                </div>
+              )}
+
+              {/* ADMIN: JELSZÓ VISSZAÁLLÍTÁSA */}
+              {activeTab === 'admin-passwords' && isAdmin && (
+                <div className="space-y-8 animate-in fade-in duration-300">
+                  <AdminPasswordPanel />
                 </div>
               )}
 

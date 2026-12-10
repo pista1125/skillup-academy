@@ -1383,3 +1383,78 @@ async function sendSubscriptionWelcomeEmail(subscriptionId: string): Promise<voi
     throw err;
   }
 }
+
+// ===========================================================================
+// 13. Admin: felhasználó keresése és jelszavának beállítása (csak az admin hívhatja)
+// ===========================================================================
+// A régi jelszó nem olvasható ki (a Firebase csak hash-t tárol), csak új állítható be.
+// Minden csere naplózódik az adminAuditLog gyűjteményben (a jelszó NEM kerül bele).
+
+function requireAdmin(request: { auth?: { uid: string; token: Record<string, unknown> } }) {
+  if (!request.auth || !isAdminToken(request.auth.token)) {
+    throw new HttpsError('permission-denied', 'Ehhez a művelethez nincs jogosultságod.');
+  }
+  return request.auth;
+}
+
+interface AdminUserRow { uid: string; email: string; displayName: string; providers: string[]; disabled: boolean; lastSignIn: string | null }
+
+const toAdminUserRow = (u: admin.auth.UserRecord): AdminUserRow => ({
+  uid: u.uid,
+  email: u.email || '',
+  displayName: u.displayName || '',
+  providers: u.providerData.map((p) => p.providerId),
+  disabled: u.disabled,
+  lastSignIn: u.metadata.lastSignInTime || null,
+});
+
+export const adminSearchUsers = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
+  requireAdmin(request);
+  const q = String(request.data?.query || '').trim().toLowerCase();
+  if (q.length < 3) throw new HttpsError('invalid-argument', 'Legalább 3 karaktert írj be a kereséshez!');
+
+  const results: AdminUserRow[] = [];
+  let pageToken: string | undefined;
+  do {
+    const page = await admin.auth().listUsers(1000, pageToken);
+    for (const u of page.users) {
+      const hay = `${u.email || ''} ${u.displayName || ''}`.toLowerCase();
+      if (hay.includes(q)) results.push(toAdminUserRow(u));
+    }
+    pageToken = page.pageToken;
+  } while (pageToken && results.length < 50);
+
+  // Pontos egyezés legyen elöl, utána ábécérend.
+  results.sort((a, b) => Number(b.email.toLowerCase() === q) - Number(a.email.toLowerCase() === q) || a.email.localeCompare(b.email));
+  return { users: results.slice(0, 30) };
+});
+
+export const adminSetUserPassword = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
+  const caller = requireAdmin(request);
+  const uid = String(request.data?.uid || '').trim();
+  const password = String(request.data?.password || '');
+  if (!uid) throw new HttpsError('invalid-argument', 'Hiányzik a felhasználó azonosítója.');
+  if (password.length < 6) throw new HttpsError('invalid-argument', 'A jelszó legalább 6 karakter legyen!');
+  if (password.length > 128) throw new HttpsError('invalid-argument', 'A jelszó túl hosszú.');
+
+  let user: admin.auth.UserRecord;
+  try {
+    user = await admin.auth().getUser(uid);
+  } catch {
+    throw new HttpsError('not-found', 'Nincs ilyen felhasználó.');
+  }
+  if (!user.providerData.some((p) => p.providerId === 'password')) {
+    // Pl. csak Google-fiókkal belépő felhasználó: a jelszó beállítása mellé e-mail+jelszó belépést kap.
+    logger.info('adminSetUserPassword: jelszó hozzáadása nem jelszavas fiókhoz', { uid });
+  }
+
+  await admin.auth().updateUser(uid, { password });
+  await getDb().collection('adminAuditLog').add({
+    action: 'setPassword',
+    targetUid: uid,
+    targetEmail: user.email || '',
+    byUid: caller.uid,
+    at: admin.firestore.FieldValue.serverTimestamp(),
+  });
+  return { ok: true, email: user.email || '' };
+});
