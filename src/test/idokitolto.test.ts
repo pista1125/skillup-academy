@@ -169,6 +169,23 @@ describe('időkitöltő – tördelés', () => {
     expect(sheet.perType).toEqual({ 'w5-szorzas': 5, 'w5-tort-osszeadas': 9 });
   });
 
+  it('automatikus módban a rögzített darabszám marad, a többi típus tölti ki az oldalt', () => {
+    const ids = ['w5-szorzas', 'w5-tort-osszeadas', 'w5-sorrend'];
+    const sheet = composeSheet(config({ typeIds: ids, counts: { 'w5-tort-osszeadas': 3 } }), measure);
+    expect(sheet.taskPages).toHaveLength(1);
+    expect(sheet.perType['w5-tort-osszeadas']).toBe(3);
+    expect(sheet.perType['w5-szorzas']).toBeGreaterThan(3);
+    expect(sheet.perType['w5-sorrend']).toBeGreaterThan(3);
+  });
+
+  it('a típusok a megadott sorrendben kerülnek a lapra', () => {
+    const ids = ['w5-sorrend', 'w5-szorzas', 'w5-tort-osszeadas'];
+    const titles = (order: string[]) => composeSheet(config({ typeIds: order }), measure).blocks.map((b) => b.title);
+    const byId = (id: string) => TASK_TYPES.find((t) => t.id === id)!.title;
+    expect(titles(ids)).toEqual(ids.map(byId));
+    expect(titles([...ids].reverse())).toEqual([...ids].reverse().map(byId));
+  });
+
   it('semmi nem lóg ki a lapról', () => {
     const counts = Object.fromEntries(TASK_TYPES.map((t) => [t.id, 3]));
     const { pages } = composeDocument(config({ typeIds: TASK_TYPES.map((t) => t.id), mode: 'manual', counts }), true, measure);

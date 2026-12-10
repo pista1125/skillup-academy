@@ -1,6 +1,8 @@
 /**
  * A feladatlap összeállítása a kiválasztott típusokból: automatikus módban
- * pontosan egy oldalt tölt meg, kézi módban a megadott darabszámokat veszi.
+ * pontosan egy oldalt tölt meg (a `counts`-ban szereplő típusok darabszáma fix, a többi
+ * kitölti a maradék helyet), kézi módban minden típusból a megadott darabszámot veszi.
+ * A típusok a `typeIds` sorrendjében kerülnek a lapra.
  */
 import type { Measure, Page } from '@/lib/vectorPdf/types';
 import { TYPE_BY_ID, taskStream, type TaskStream } from '../engine/catalog';
@@ -36,6 +38,8 @@ interface Entry {
   stream: TaskStream;
   perRow: number;
   rows: number;
+  /** Automatikus módban a tanár által rögzített darabszám: ezt a típust nem bővítjük. */
+  fixed?: number;
   done: boolean;
 }
 
@@ -50,7 +54,9 @@ export function composeSheet(cfg: SheetConfig, measure: Measure): Sheet {
   const entries: Entry[] = types.map((type) => {
     const stream = taskStream(type, cfg.seed);
     const widest = Math.max(...stream.take(6).map((t) => taskSpan(t, cfg.style.density, measure)));
-    return { type, stream, perRow: Math.max(1, Math.floor(UNITS_PER_ROW / widest)), rows: 1, done: false };
+    const n = cfg.counts[type.id];
+    const fixed = cfg.mode === 'auto' && Number.isFinite(n) ? Math.max(1, n) : undefined;
+    return { type, stream, perRow: Math.max(1, Math.floor(UNITS_PER_ROW / widest)), rows: 1, fixed, done: fixed !== undefined };
   });
   const fits = (blocks: Block[]) => buildTaskPages(blocks, cfg.style, measure).length <= 1;
   let blocks: Block[];
@@ -58,7 +64,7 @@ export function composeSheet(cfg: SheetConfig, measure: Measure): Sheet {
   if (cfg.mode === 'manual') {
     blocks = groupedBlocks(entries, (e) => Math.max(1, cfg.counts[e.type.id] ?? DEFAULT_COUNT));
   } else {
-    const byRows = (e: Entry) => e.rows * e.perRow;
+    const byRows = (e: Entry) => e.fixed ?? e.rows * e.perRow;
     // Ha típusonként egy sor sem fér egy oldalra, nincs mit bővíteni.
     if (!fits(groupedBlocks(entries, byRows))) entries.forEach((e) => { e.done = true; });
     // Körbejárva soronként bővítjük a típusokat, amíg az oldal meg nem telik.

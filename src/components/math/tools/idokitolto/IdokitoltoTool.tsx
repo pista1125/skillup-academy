@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Bookmark, ChevronRight, Download, Loader2, Minus, Plus, RefreshCw, Save, Settings2, Trash2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, Bookmark, ChevronDown, ChevronRight, ChevronUp, Download, GripVertical, Loader2, Minus, Plus, RefreshCw, Save, Settings2, Trash2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -87,6 +87,31 @@ function InlinePreview({ inline, measure }: { inline: Inline; measure: Measure }
         return null;
       })}
     </svg>
+  );
+}
+
+/**
+ * Darabszám-mező: gépelés közben a saját szövegét mutatja, és csak érvényes számot ad tovább.
+ * Üresen hagyva „auto” (automatikus módban), kilépéskor visszaáll a tényleges értékre.
+ */
+function CountInput({ value, auto, label, onCommit }: { value: number; auto: boolean; label: string; onCommit: (n: number | null) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown = draft ?? (auto ? '' : String(value));
+  return (
+    <input
+      type="text" inputMode="numeric" aria-label={label}
+      value={shown} placeholder={auto ? String(value) : undefined}
+      onFocus={(e) => e.target.select()}
+      onChange={(e) => {
+        const s = e.target.value.replace(/\D/g, '').slice(0, 2);
+        setDraft(s);
+        const n = Number(s);
+        if (s !== '' && n >= 1) onCommit(Math.min(60, n));
+      }}
+      onBlur={() => { if (draft === '' && auto !== true) onCommit(null); setDraft(null); }}
+      onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+      className="h-6 w-10 border-x bg-transparent text-center text-sm font-semibold tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground"
+    />
   );
 }
 
@@ -224,20 +249,44 @@ export function IdokitoltoTool({ onBack }: IdokitoltoToolProps) {
     return out;
   }, [grade]);
 
-  const toggle = (id: string) => patch({
-    selected: settings.selected.includes(id) ? settings.selected.filter((x) => x !== id) : [...settings.selected, id],
-  });
+  // A „Lap tartalma” fül mintái: bármelyik évfolyamról lehetnek típusok.
+  const pickedExamples = useMemo(() => {
+    const out: Record<string, Inline> = {};
+    settings.selected.forEach((id) => { if (TYPE_BY_ID[id]) out[id] = examples[id] ?? exampleOf(TYPE_BY_ID[id]); });
+    return out;
+  }, [settings.selected, examples]);
+
+  /** A kijelölésből kivett típus darabszáma is törlődik, így visszavéve újra „auto”. */
+  const withoutCounts = (counts: Record<string, number>, ids: string[]) =>
+    Object.fromEntries(Object.entries(counts).filter(([id]) => !ids.includes(id)));
+
+  const toggle = (id: string) => (settings.selected.includes(id)
+    ? patch({ selected: settings.selected.filter((x) => x !== id), counts: withoutCounts(settings.counts, [id]) })
+    : patch({ selected: [...settings.selected, id] }));
 
   const toggleGroup = (types: TaskType[]) => {
     const ids = types.map((t) => t.id);
     const all = ids.every((id) => settings.selected.includes(id));
-    patch({ selected: all ? settings.selected.filter((id) => !ids.includes(id)) : [...new Set([...settings.selected, ...ids])] });
+    patch(all
+      ? { selected: settings.selected.filter((id) => !ids.includes(id)), counts: withoutCounts(settings.counts, ids) }
+      : { selected: [...new Set([...settings.selected, ...ids])] });
   };
 
-  const setCount = (id: string, delta: number) => {
-    const next = Math.min(60, Math.max(1, (settings.counts[id] ?? DEFAULT_COUNT) + delta));
-    patch({ counts: { ...settings.counts, [id]: next } });
-  };
+  /** null: „auto” (a típus kitölti a maradék helyet). */
+  const setCountValue = (id: string, n: number | null) => setSettings((s) => {
+    const counts = { ...s.counts };
+    if (n === null || !Number.isFinite(n)) delete counts[id];
+    else counts[id] = Math.min(60, Math.max(1, Math.round(n)));
+    return { ...s, counts };
+  });
+
+  const moveType = (from: number, to: number) => setSettings((s) => {
+    if (from === to || from < 0 || to < 0 || from >= s.selected.length || to >= s.selected.length) return s;
+    const selected = [...s.selected];
+    const [id] = selected.splice(from, 1);
+    selected.splice(to, 0, id);
+    return { ...s, selected };
+  });
 
   const download = async () => {
     if (!doc?.pages.length) return;
@@ -256,6 +305,17 @@ export function IdokitoltoTool({ onBack }: IdokitoltoToolProps) {
 
   const sheet = doc?.sheets[0];
   const overflow = !!sheet && sheet.taskPages.length > 1;
+
+  /** A sorban mutatott darabszám: rögzített, kézi alapérték vagy a lapra ténylegesen került szám. */
+  const shownCount = (id: string) =>
+    settings.counts[id] ?? (settings.mode === 'manual' ? DEFAULT_COUNT : sheet?.perType[id] ?? DEFAULT_COUNT);
+  const stepCount = (id: string, delta: number) => setCountValue(id, shownCount(id) + delta);
+
+  const [leftTab, setLeftTab] = useState<'types' | 'order'>('types');
+  const [dragArmed, setDragArmed] = useState<string | null>(null);
+  const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const [dragOver, setDragOver] = useState<number | null>(null);
+  const endDrag = () => { setDragArmed(null); setDragFrom(null); setDragOver(null); };
   const tabs = useMemo(() => {
     if (!doc) return [];
     return doc.sheets.flatMap((s, si) => {
@@ -361,6 +421,14 @@ export function IdokitoltoTool({ onBack }: IdokitoltoToolProps) {
                 </PopoverContent>
               </Popover>
             </div>
+            <div className="mb-2.5 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label="Panel">
+              {([['types', 'Feladattípusok'], ['order', `A lap tartalma (${settings.selected.length})`]] as const).map(([id, label]) => (
+                <button key={id} type="button" role="tab" aria-selected={leftTab === id} onClick={() => setLeftTab(id)} className={segment(leftTab === id)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            {leftTab === 'types' && (
             <div className="grid grid-cols-6 gap-1" role="tablist" aria-label="Évfolyam">
               {GRADES.map((g) => {
                 const available = typesForGrade(g).length > 0;
@@ -386,8 +454,11 @@ export function IdokitoltoTool({ onBack }: IdokitoltoToolProps) {
                 );
               })}
             </div>
+            )}
           </div>
 
+          {leftTab === 'types' ? (
+          <>
           <div className="min-h-0 flex-1 overflow-y-auto p-2">
             {groupsForGrade(grade).map(({ group, types }) => {
               const picked = types.filter((t) => settings.selected.includes(t.id)).length;
@@ -435,43 +506,124 @@ export function IdokitoltoTool({ onBack }: IdokitoltoToolProps) {
             })}
           </div>
 
-          <div className="shrink-0 border-t bg-muted/40 p-2.5">
-            <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-xs font-semibold text-muted-foreground">Kijelölve: {settings.selected.length} típus</span>
+          <div className="flex shrink-0 items-center justify-between gap-2 border-t bg-muted/40 px-3 py-2">
+            <span className="text-xs font-semibold text-muted-foreground">Kijelölve: {settings.selected.length} típus</span>
+            {settings.selected.length > 0 && (
+              <button type="button" onClick={() => setLeftTab('order')} className="text-xs font-medium text-primary underline-offset-2 hover:underline">
+                Sorrend és darabszám →
+              </button>
+            )}
+          </div>
+          </>
+          ) : (
+          <>
+          <div className="min-h-0 flex-1 overflow-y-auto p-2">
+            {!settings.grouped && settings.selected.length > 1 && (
+              <p className="mb-2 rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs text-amber-700 dark:bg-amber-950/40 dark:text-amber-400">
+                A feladatok most összekeverve kerülnek a lapra, így a sorrend nem érvényesül. A Beállításokban kapcsold be a „Témánként csoportosítva” opciót.
+              </p>
+            )}
+            {settings.selected.length === 0 ? (
+              <p className="p-3 text-sm text-muted-foreground">
+                Még nincs kiválasztott típus. A „Feladattípusok” fülön pipáld ki, miből legyenek feladatok. Több évfolyamból is válogathatsz.
+              </p>
+            ) : (
+              <ol className="space-y-1">
+                {settings.selected.map((id, i) => {
+                  const t = TYPE_BY_ID[id];
+                  if (!t) return null;
+                  const pinned = settings.counts[id] !== undefined;
+                  const auto = settings.mode === 'auto' && !pinned;
+                  const count = shownCount(id);
+                  const target = dragOver === i && dragFrom !== null && dragFrom !== i;
+                  return (
+                    <li
+                      key={id}
+                      draggable={dragArmed === id}
+                      onDragStart={(e) => { setDragFrom(i); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); }}
+                      onDragOver={(e) => { if (dragFrom === null) return; e.preventDefault(); setDragOver(i); }}
+                      onDrop={(e) => { e.preventDefault(); if (dragFrom !== null) moveType(dragFrom, i); endDrag(); }}
+                      onDragEnd={endDrag}
+                      className={cn(
+                        'rounded-lg border bg-background p-1.5 transition-colors',
+                        dragFrom === i && 'opacity-50',
+                        target && (dragFrom! < i ? 'border-b-2 border-b-primary' : 'border-t-2 border-t-primary'),
+                      )}
+                    >
+                      <div className="flex items-start gap-1">
+                        <button
+                          type="button" aria-label="Húzd az átrendezéshez" title="Húzd az átrendezéshez"
+                          onPointerDown={() => setDragArmed(id)} onPointerUp={() => setDragArmed(null)}
+                          className="mt-0.5 shrink-0 cursor-grab rounded p-1 text-muted-foreground hover:bg-muted active:cursor-grabbing"
+                        >
+                          <GripVertical className="h-4 w-4" />
+                        </button>
+                        <span className="mt-1 w-5 shrink-0 text-right text-sm font-semibold tabular-nums text-muted-foreground">{i + 1}.</span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium leading-snug">{t.title}</p>
+                          <p className="text-xs text-muted-foreground">{t.grade}. o. · {t.group}</p>
+                          {measure && pickedExamples[id] && (
+                            <div className="mt-0.5 overflow-hidden text-muted-foreground">
+                              <InlinePreview inline={pickedExamples[id]} measure={measure} />
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex shrink-0 flex-col">
+                          <button type="button" onClick={() => moveType(i, i - 1)} disabled={i === 0} aria-label="Feljebb" title="Feljebb" className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30">
+                            <ChevronUp className="h-4 w-4" />
+                          </button>
+                          <button type="button" onClick={() => moveType(i, i + 1)} disabled={i === settings.selected.length - 1} aria-label="Lejjebb" title="Lejjebb" className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30">
+                            <ChevronDown className="h-4 w-4" />
+                          </button>
+                        </div>
+                        <button type="button" onClick={() => toggle(id)} aria-label={`${t.title} eltávolítása`} title="Eltávolítás" className="shrink-0 rounded p-1 text-muted-foreground hover:bg-destructive/10 hover:text-destructive">
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <div className="mt-1 flex items-center gap-1.5 pl-[3.25rem]">
+                        <span className="text-xs text-muted-foreground">Darab:</span>
+                        <div className="flex items-center rounded-md border">
+                          <button type="button" onClick={() => stepCount(id, -1)} disabled={count <= 1} aria-label="Kevesebb" className="rounded-l-md p-1 hover:bg-muted disabled:opacity-30"><Minus className="h-3.5 w-3.5" /></button>
+                          <CountInput
+                            value={count} auto={auto} label={`${t.title} – darabszám`}
+                            onCommit={(n) => setCountValue(id, n === null && settings.mode === 'manual' ? DEFAULT_COUNT : n)}
+                          />
+                          <button type="button" onClick={() => stepCount(id, 1)} disabled={count >= 60} aria-label="Több" className="rounded-r-md p-1 hover:bg-muted disabled:opacity-30"><Plus className="h-3.5 w-3.5" /></button>
+                        </div>
+                        {settings.mode === 'auto' && (auto ? (
+                          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground" title="Kitölti a lap maradék helyét">auto</span>
+                        ) : (
+                          <button type="button" onClick={() => setCountValue(id, null)} className="text-xs text-primary underline-offset-2 hover:underline" title="Ez a típus újra kitölti a maradék helyet">
+                            vissza auto-ra
+                          </button>
+                        ))}
+                        {settings.mode === 'auto' && pinned && sheet && sheet.perType[id] !== undefined && sheet.perType[id] < count && (
+                          <span className="text-xs text-amber-600" title="Ebből a típusból nem készíthető több különböző feladat, vagy nem fér el">lapon: {sheet.perType[id]}</span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </div>
+
+          <div className="shrink-0 border-t bg-muted/40 px-3 py-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-muted-foreground">
+                {settings.mode === 'auto'
+                  ? 'Az „auto” típusok kitöltik a lapot, a megadott számú típusból pontosan annyi lesz.'
+                  : 'Minden típusból pontosan a megadott számú feladat kerül a lapra.'}
+              </span>
               {settings.selected.length > 0 && (
-                <button type="button" onClick={() => patch({ selected: [] })} className="text-xs text-muted-foreground underline-offset-2 hover:underline">
+                <button type="button" onClick={() => patch({ selected: [], counts: {} })} className="shrink-0 text-xs text-muted-foreground underline-offset-2 hover:underline">
                   Mind törlése
                 </button>
               )}
             </div>
-            {settings.selected.length === 0 ? (
-              <p className="text-xs text-muted-foreground">Pipáld ki fent, miből legyenek feladatok. Több évfolyamból is válogathatsz.</p>
-            ) : (
-              <ul className="flex max-h-28 flex-wrap gap-1 overflow-y-auto">
-                {settings.selected.map((id) => {
-                  const t = TYPE_BY_ID[id];
-                  if (!t) return null;
-                  return (
-                    <li key={id} className="flex items-center gap-1 rounded-full border bg-background py-0.5 pl-2.5 pr-1 text-xs">
-                      <span className="max-w-[150px] truncate" title={`${t.grade}. o. – ${t.title}`}>{t.title}</span>
-                      {settings.mode === 'manual' ? (
-                        <span className="flex items-center">
-                          <button type="button" onClick={() => setCount(id, -1)} aria-label="Kevesebb" className="rounded-full p-0.5 hover:bg-muted"><Minus className="h-3 w-3" /></button>
-                          <span className="w-5 text-center font-semibold tabular-nums">{settings.counts[id] ?? DEFAULT_COUNT}</span>
-                          <button type="button" onClick={() => setCount(id, 1)} aria-label="Több" className="rounded-full p-0.5 hover:bg-muted"><Plus className="h-3 w-3" /></button>
-                        </span>
-                      ) : (
-                        sheet?.perType[id] !== undefined && <span className="font-semibold tabular-nums text-muted-foreground">{sheet.perType[id]}</span>
-                      )}
-                      <button type="button" onClick={() => toggle(id)} aria-label={`${t.title} eltávolítása`} className="rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground">
-                        <X className="h-3 w-3" />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
           </div>
+          </>
+          )}
         </aside>
 
         {/* ─── Jobb: beállítások és a lap ───────────────────────────── */}
