@@ -91,6 +91,7 @@ export const Grade8View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g8-sec-halmazok-alap" number={2} title="Mit tudunk a halmazokról?" color="violet" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-8-szamok-betuk-halmazok-alap" kind="magyarazo" />
                 <ActivityPlaceholder
                   title="Halmazok Alapjai"
                   subtitle="Jelölések, üres halmaz, 2ⁿ részhalmaz"

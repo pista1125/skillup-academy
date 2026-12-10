@@ -1,4 +1,80 @@
 {
+  "grade-8-szamok-betuk-halmazok-alap": [
+    {
+      "id": "8_02_mit_tudunk_a_halmazokrol",
+      "kind": "magyarazo",
+      "title": "Mit tudunk a halmazokról?",
+      "video": "videok/8_osztaly/8_02_mit_tudunk_a_halmazokrol.mp4",
+      "poster": "videok/8_osztaly/8_02_mit_tudunk_a_halmazokrol.jpg",
+      "duration": 814.9,
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Bevezetés"
+        },
+        {
+          "start": 61.3,
+          "title": "Mi az a halmaz?"
+        },
+        {
+          "start": 113.3,
+          "title": "Hogyan adhatunk meg egy halmazt?"
+        },
+        {
+          "start": 154.5,
+          "title": "Rajzoljuk le!"
+        },
+        {
+          "start": 207.6,
+          "title": "Eleme, nem eleme, elemszám"
+        },
+        {
+          "start": 265.7,
+          "title": "Mikor egyenlő két halmaz?"
+        },
+        {
+          "start": 301.2,
+          "title": "A MATEMATIKA szó betűi"
+        },
+        {
+          "start": 355.9,
+          "title": "Véges, végtelen, üres"
+        },
+        {
+          "start": 394.5,
+          "title": "Az üres halmaz"
+        },
+        {
+          "start": 444.4,
+          "title": "Nevezetes számhalmazok"
+        },
+        {
+          "start": 508.9,
+          "title": "Mi az a részhalmaz?"
+        },
+        {
+          "start": 545.1,
+          "title": "A részhalmaz szabályai"
+        },
+        {
+          "start": 595.5,
+          "title": "Elem vagy részhalmaz?"
+        },
+        {
+          "start": 639.8,
+          "title": "Hány részhalmaza van?"
+        },
+        {
+          "start": 684.8,
+          "title": "Miért éppen 2ⁿ?"
+        },
+        {
+          "start": 755.8,
+          "title": "Mit tanultunk ma?"
+        }
+      ]
+    }
+  ],
   "grade-8-szamok-betuk-logika-feladatok": [
     {
       "id": "8_01_logikai_feladatok",
