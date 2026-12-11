@@ -25,6 +25,8 @@ interface ActivityPlaceholderProps {
     tag?: string;
     /** Hány sorban látszhat az alcím (alapból 1). */
     subtitleLines?: 1 | 2;
+    /** Mini-ábra (SVG) a fejlécben az emoji/ikon helyett. */
+    figure?: React.ReactNode;
 }
 
 export function ActivityPlaceholder({
@@ -43,7 +45,8 @@ export function ActivityPlaceholder({
     completedLevelsCount = 0,
     levelScores,
     tag,
-    subtitleLines = 1
+    subtitleLines = 1,
+    figure
 }: ActivityPlaceholderProps) {
     const gradientClasses: Record<string, string> = {
         blue: "from-blue-400 to-blue-600",
@@ -141,7 +144,9 @@ export function ActivityPlaceholder({
                     </div>
                 ) : null)}
 
-                {emoji ? (
+                {figure ? (
+                    <div className="z-10 drop-shadow-sm group-hover:scale-105 transition-transform duration-300">{figure}</div>
+                ) : emoji ? (
                     <span className="text-4xl drop-shadow-sm group-hover:scale-110 transition-transform duration-300 z-10">{emoji}</span>
                 ) : (
                     <div className="p-2.5 bg-white/20 backdrop-blur-sm rounded-xl shadow-sm group-hover:scale-110 transition-transform duration-300 text-white z-10">

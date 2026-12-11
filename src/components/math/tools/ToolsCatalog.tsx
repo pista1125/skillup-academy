@@ -30,6 +30,7 @@ import {
 import { cn } from '@/lib/utils';
 import { ActivityPlaceholder } from '@/components/math/shared/ActivityPlaceholder';
 import { SectionHeader } from '@/components/math/shared/SectionHeader';
+import { toolFigure } from './ToolFigures';
 
 export type ToolCategory =
   | 'sec-basics'
@@ -1015,6 +1016,7 @@ function ToolLauncher({ tool, isFavorite, onToggleFavorite, onOpen }: ToolLaunch
         subtitleLines={2}
         type={cardType(tool)}
         emoji={tool.emoji}
+        figure={toolFigure(tool.id)}
         icon={tool.icon}
         color={cardColor(tool)}
         tag={cardTag(tool)}
