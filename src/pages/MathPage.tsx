@@ -524,6 +524,9 @@ export default function MathPage() {
     ))
   );
 
+  // Bal menüs, teljes képernyős elrendezés: évfolyamok témakörválasztója és az Eszköztár.
+  const isSidebarLayout = (isUpperGradeLayout && view === 'topic-select') || view === 'tools-select';
+
   const getGradeLabel = (grade: GradeLevel | null): string => {
     if (!grade) return '';
     if (grade === 'graduation') return 'Érettségi';
@@ -1035,7 +1038,7 @@ export default function MathPage() {
   return (
     <div className={cn(
       "min-h-screen bg-transparent text-foreground flex flex-col",
-      ((activityType === 'symmetry-construction' || activityType === 'perimeter-area' || activityType === 'algebra-cloud') || (isUpperGradeLayout && view === 'topic-select')) && "p-0 overflow-hidden h-screen"
+      ((activityType === 'symmetry-construction' || activityType === 'perimeter-area' || activityType === 'algebra-cloud') || isSidebarLayout) && "p-0 overflow-hidden h-screen"
     )}>
       {/* Header */}
       {(activityType !== 'symmetry-construction' && activityType !== 'perimeter-area' && activityType !== 'algebra-cloud') || view !== 'activity' ? (
@@ -1046,9 +1049,9 @@ export default function MathPage() {
 
       {/* Content */}
       <div className={cn(
-        (activityType !== 'chess-game' && activityType !== 'perimeter-area' && activityType !== 'snake-game' && activityType !== 'tower-builder' && activityType !== 'grade2-blocks' && activityType !== 'grade3-blocks' && activityType !== 'grade3-tower-builder' && activityType !== 'toto-maker' && activityType !== 'student-feedback' && !(isUpperGradeLayout && view === 'topic-select')) && "container mx-auto px-4 py-8",
+        (activityType !== 'chess-game' && activityType !== 'perimeter-area' && activityType !== 'snake-game' && activityType !== 'tower-builder' && activityType !== 'grade2-blocks' && activityType !== 'grade3-blocks' && activityType !== 'grade3-tower-builder' && activityType !== 'toto-maker' && activityType !== 'student-feedback' && !isSidebarLayout) && "container mx-auto px-4 py-8",
         "transition-all duration-500",
-        (isUpperGradeLayout && view === 'topic-select')
+        isSidebarLayout
           ? "w-full p-0 max-w-none flex-1 overflow-hidden"
           : (activityType === 'chess-game' || activityType === 'perimeter-area' || activityType === 'algebra-cloud' || activityType === 'snake-game' || activityType === 'tower-builder' || activityType === 'grade2-blocks' || activityType === 'grade3-blocks' || activityType === 'grade3-tower-builder'
             ? "max-w-none p-0 w-full h-full"

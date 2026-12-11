@@ -21,6 +21,10 @@ interface ActivityPlaceholderProps {
         2?: number;
         3?: number;
     };
+    /** Kis címke a kártya aljának jobb sarkában (pl. korosztály). */
+    tag?: string;
+    /** Hány sorban látszhat az alcím (alapból 1). */
+    subtitleLines?: 1 | 2;
 }
 
 export function ActivityPlaceholder({
@@ -37,7 +41,9 @@ export function ActivityPlaceholder({
     bestScore,
     attemptsCount,
     completedLevelsCount = 0,
-    levelScores
+    levelScores,
+    tag,
+    subtitleLines = 1
 }: ActivityPlaceholderProps) {
     const gradientClasses: Record<string, string> = {
         blue: "from-blue-400 to-blue-600",
@@ -69,6 +75,9 @@ export function ActivityPlaceholder({
         "Tananyag": "bg-blue-600 text-white",
         "Mese": "bg-rose-500 text-white",
         "Videó": "bg-red-600 text-white",
+        "Eszköz": "bg-indigo-600 text-white",
+        "PDF": "bg-amber-500 text-white",
+        "Tanári": "bg-rose-600 text-white",
     };
 
     const typeLabel: Record<string, string> = {
@@ -82,6 +91,9 @@ export function ActivityPlaceholder({
         "Tananyag": "MEGNYITÁS »",
         "Mese": "MESÉLJ »",
         "Videó": "LEJÁTSZÁS »",
+        "Eszköz": "MEGNYITÁS »",
+        "PDF": "KÉSZÍTÉS »",
+        "Tanári": "INDÍTÁS »",
     };
 
     const isQuizOrTest = type === 'Kvíz' || type === 'Teszt';
@@ -151,7 +163,7 @@ export function ActivityPlaceholder({
             <div className="p-3 flex-1 flex flex-col justify-between">
                 <div>
                     <h4 className="font-bold text-[11px] text-slate-800 dark:text-slate-200 group-hover:text-primary transition-colors leading-tight line-clamp-2">{title}</h4>
-                    <p className="text-[9px] text-slate-400 dark:text-slate-500 mt-0.5 line-clamp-1">{subtitle}</p>
+                    <p className={cn("text-[9px] text-slate-400 dark:text-slate-500 mt-0.5", subtitleLines === 2 ? "line-clamp-2" : "line-clamp-1")}>{subtitle}</p>
 
                     {/* 3 Difficulty Level Status Pills for Quizzes */}
                     {isQuizOrTest && (
@@ -209,6 +221,10 @@ export function ActivityPlaceholder({
                     {attemptsCount && attemptsCount > 1 ? (
                         <span className="text-[8px] text-slate-400 font-bold">
                             {attemptsCount}x
+                        </span>
+                    ) : tag ? (
+                        <span className="text-[8px] font-black text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+                            {tag}
                         </span>
                     ) : null}
                 </div>
