@@ -73,6 +73,72 @@
           "title": "Mit tanultunk ma?"
         }
       ]
+    },
+    {
+      "id": "8_02_mit_tudunk_a_halmazokrol_feladatmegoldas",
+      "kind": "gyakorlo",
+      "title": "Mit tudunk a halmazokról? – feladatmegoldás",
+      "video": "videok/8_osztaly/8_02_mit_tudunk_a_halmazokrol_feladatmegoldas.mp4",
+      "poster": "videok/8_osztaly/8_02_mit_tudunk_a_halmazokrol_feladatmegoldas.jpg",
+      "duration": 675.1,
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Bevezetés"
+        },
+        {
+          "start": 50.7,
+          "title": "1. feladat: Halmaz vagy nem?"
+        },
+        {
+          "start": 75.2,
+          "title": "Megoldás: halmaz vagy nem?"
+        },
+        {
+          "start": 113.5,
+          "title": "2. feladat: Sorold fel az elemeit!"
+        },
+        {
+          "start": 190.2,
+          "title": "3. feladat: Hány eleme van?"
+        },
+        {
+          "start": 261.2,
+          "title": "4. feladat: Igaz vagy hamis?"
+        },
+        {
+          "start": 282.3,
+          "title": "Megoldás: igaz vagy hamis?"
+        },
+        {
+          "start": 322.2,
+          "title": "5. feladat: Részhalmaz-e?"
+        },
+        {
+          "start": 374.5,
+          "title": "6. feladat: Részhalmazok"
+        },
+        {
+          "start": 400.1,
+          "title": "Megoldás: részhalmazok"
+        },
+        {
+          "start": 456.1,
+          "title": "7. feladat: Visszafelé"
+        },
+        {
+          "start": 491.3,
+          "title": "Megoldás: visszafelé"
+        },
+        {
+          "start": 557,
+          "title": "8. feladat: Halmazok láncban"
+        },
+        {
+          "start": 627.6,
+          "title": "Mit gyakoroltunk?"
+        }
+      ]
     }
   ],
   "grade-8-szamok-betuk-logika-feladatok": [
@@ -82,66 +148,66 @@
       "title": "Logikai feladatok",
       "video": "videok/8_osztaly/8_01_logikai_feladatok.mp4",
       "poster": "videok/8_osztaly/8_01_logikai_feladatok.jpg",
-      "duration": 742.7,
+      "duration": 753.1,
       "chapters": [
         {
           "start": 0,
           "title": "Bevezetés"
         },
         {
-          "start": 45.5,
+          "start": 55.8,
           "title": "Mi az a matematikai állítás?"
         },
         {
-          "start": 83.3,
+          "start": 93.6,
           "title": "Állítás vagy nem?"
         },
         {
-          "start": 160.5,
+          "start": 170.9,
           "title": "Állítások tagadása"
         },
         {
-          "start": 226.2,
+          "start": 236.6,
           "title": "A „minden” és a „van olyan” tagadása"
         },
         {
-          "start": 296.4,
+          "start": 306.7,
           "title": "Összetett állítások"
         },
         {
-          "start": 347.8,
+          "start": 358.1,
           "title": "Az igazságtáblázat"
         },
         {
-          "start": 380.5,
+          "start": 390.8,
           "title": "A skatulya-elv"
         },
         {
-          "start": 428.2,
+          "start": 438.6,
           "title": "13 diák, 12 hónap"
         },
         {
-          "start": 477.4,
+          "start": 487.7,
           "title": "Hét dobás egy kockával"
         },
         {
-          "start": 513,
+          "start": 523.3,
           "title": "Zoknik a sötétben"
         },
         {
-          "start": 555.5,
+          "start": 565.8,
           "title": "A legrosszabb eset módszere"
         },
         {
-          "start": 581.9,
+          "start": 592.2,
           "title": "Húzzuk ki a golyókat!"
         },
         {
-          "start": 617.7,
+          "start": 628,
           "title": "Lovagok és lókötők szigete"
         },
         {
-          "start": 681.2,
+          "start": 691.5,
           "title": "Mit tanultunk ma?"
         }
       ]

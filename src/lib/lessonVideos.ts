@@ -33,10 +33,13 @@ export interface LessonVideo {
 
 const FIREBASE_STORAGE_BASE = 'https://firebasestorage.googleapis.com/v0/b/diakzona.firebasestorage.app/o';
 
-const storageUrl = (path: string) => `${FIREBASE_STORAGE_BASE}/${encodeURIComponent(path)}?alt=media`;
+// a `v` paraméter (videóhossz) gyorsítótár-törő: ha egy videót ugyanazon a néven cserélünk le,
+// a böngésző ne a régit adja vissza az új fejezetidőkkel (a Storage 1 napig cache-el)
+const storageUrl = (path: string, v: number) =>
+  `${FIREBASE_STORAGE_BASE}/${encodeURIComponent(path)}?alt=media&v=${v}`;
 
-export const videoUrl = (v: LessonVideo) => storageUrl(v.video);
-export const posterUrl = (v: LessonVideo) => (v.poster ? storageUrl(v.poster) : undefined);
+export const videoUrl = (v: LessonVideo) => storageUrl(v.video, v.duration);
+export const posterUrl = (v: LessonVideo) => (v.poster ? storageUrl(v.poster, v.duration) : undefined);
 
 const REGISTRY = data as unknown as Record<string, LessonVideo[]>;
 

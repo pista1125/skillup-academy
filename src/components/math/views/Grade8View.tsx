@@ -101,6 +101,7 @@ export const Grade8View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="violet"
                 />
+                <LessonVideoCards lessonId="grade-8-szamok-betuk-halmazok-alap" kind="gyakorlo" />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
