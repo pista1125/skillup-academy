@@ -74,22 +74,25 @@ interface MaterialGalleryProps {
     initialMaterialId?: string | null;
 }
 
+// A kulcs String(grade): így a futásidőben esetleg szövegként érkező évfolyam ('8', '9') is működik.
+const MATERIALS_BY_GRADE: Record<string, Material[]> = {
+    '1': GRADE_1_MATERIALS,
+    '2': GRADE_2_MATERIALS,
+    '3': GRADE_3_MATERIALS,
+    '4': GRADE_4_MATERIALS,
+    '5': GRADE_5_MATERIALS,
+    '6': GRADE_6_MATERIALS,
+    '7': GRADE_7_MATERIALS,
+    '8': GRADE_8_MATERIALS,
+    'high-1': GRADE_9_MATERIALS, '9': GRADE_9_MATERIALS,
+    'high-2': GRADE_10_MATERIALS, '10': GRADE_10_MATERIALS,
+    'high-3': GRADE_11_MATERIALS, '11': GRADE_11_MATERIALS,
+    'high-4': GRADE_12_MATERIALS, '12': GRADE_12_MATERIALS,
+    graduation: GRADUATION_MATERIALS,
+};
+
 export function MaterialGallery({ grade, onView, initialMaterialId }: MaterialGalleryProps) {
-    const materials =
-        (grade === 1 || grade === '1') ? GRADE_1_MATERIALS :
-        (grade === 2 || grade === '2') ? GRADE_2_MATERIALS :
-        (grade === 3 || grade === '3') ? GRADE_3_MATERIALS :
-        (grade === 4 || grade === '4') ? GRADE_4_MATERIALS :
-        (grade === 5 || grade === '5') ? GRADE_5_MATERIALS :
-        (grade === 6 || grade === '6') ? GRADE_6_MATERIALS :
-        (grade === 7 || grade === '7') ? GRADE_7_MATERIALS :
-        (grade === 8 || grade === '8') ? GRADE_8_MATERIALS :
-        (grade === 'high-1' || grade === 9 || grade === '9') ? GRADE_9_MATERIALS :
-        (grade === 'high-2' || grade === 10 || grade === '10') ? GRADE_10_MATERIALS :
-        (grade === 'high-3' || grade === 11 || grade === '11') ? GRADE_11_MATERIALS :
-        (grade === 'high-4' || grade === 12 || grade === '12') ? GRADE_12_MATERIALS :
-        (grade === 'graduation') ? GRADUATION_MATERIALS :
-        GRADE_1_MATERIALS;
+    const materials = MATERIALS_BY_GRADE[String(grade)] ?? GRADE_1_MATERIALS;
 
     useEffect(() => {
         if (initialMaterialId) {
