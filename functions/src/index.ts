@@ -27,6 +27,7 @@ import {
   classStudentIds,
   subscriptionInvoiceLabel,
 } from "./billing";
+import { buildMathTutorPrompt } from "./mathTutorPrompt";
 
 if (!admin.apps.length) {
   admin.initializeApp();
@@ -211,26 +212,29 @@ export const generateMatchingPairs = onRequest({ cors: ALLOWED_ORIGINS }, async 
 export const mathAiAssistant = onRequest({ cors: ALLOWED_ORIGINS }, async (req, res) => {
   try {
     const { messages = [], context = {} } = req.body || {};
-    const { examType, topicTitle, subtopicTitle } = context || {};
-    const examName = examType === 'graduation' ? 'Magyar Érettségi Felkészítő' : 'Középiskolai Felvételi Felkészítő';
-
-    const safeTopic = String(topicTitle || 'Matematika').slice(0, 80);
-    const safeSubtopic = String(subtopicTitle || '').slice(0, 80);
-
-    const systemPrompt = `Te a SkillUp Akadémia barátságos, türelmes AI Matematika Korrepetitora vagy. KONTEXTUS: ${examName}, ${safeTopic} ${safeSubtopic ? `(${safeSubtopic})` : ''}. FORMÁZÁS: Használj $ jelet sorközi LaTeX képletekhez ($x^2 = 4$)!`;
+    const { examType, topicTitle, subtopicTitle, levelOrGrade, brief } = context || {};
+    const systemPrompt = buildMathTutorPrompt({
+      examType: examType === 'graduation' ? 'graduation' : 'admission',
+      topicTitle: String(topicTitle || 'Matematika').slice(0, 120),
+      subtopicTitle: String(subtopicTitle || '').slice(0, 120),
+      levelOrGrade: String(levelOrGrade || '').slice(0, 120),
+      brief: typeof brief === 'string' ? brief.slice(0, 9000) : '',
+    });
 
     // Limit conversation history to latest 8 messages and clamp length to avoid token abuse
+    // a szerep csak user/assistant lehet (a kliens ne írhassa felül a rendszerpromptot)
     const safeMessages = (Array.isArray(messages) ? messages : []).slice(-8).map((m: any) => {
-      if (typeof m.content === 'string') {
-        return { role: m.role || 'user', content: m.content.slice(0, 1000) };
+      const role: 'user' | 'assistant' = m?.role === 'assistant' ? 'assistant' : 'user';
+      if (typeof m?.content === 'string') {
+        return { role, content: m.content.slice(0, 2000) };
       }
-      return m;
+      return { role, content: Array.isArray(m?.content) ? m.content : '' };
     });
 
     const completion = await getOpenAI().chat.completions.create({
       model: "gpt-4o",
       messages: [{ role: "system", content: systemPrompt }, ...safeMessages],
-      temperature: 0.7
+      temperature: 0.3 // matekban a pontosság fontosabb a változatosságnál
     });
 
     const replyText = completion.choices[0]?.message?.content || "Sajnálom, nem tudtam választ generálni.";

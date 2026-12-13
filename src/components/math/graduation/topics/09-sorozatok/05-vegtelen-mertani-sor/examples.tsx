@@ -138,7 +138,8 @@ Mivel $\\lvert q \\rvert = 1{,}5 \\ge 1$, a sor **divergens** ($S_n \\to +\\inft
     type: 'mistake',
     title: 'Az összegképlet alkalmazása |q| ≥ 1 esetén',
     wrong: `„Az $1 + 2 + 4 + 8 + \\dots$ mértani sorban $a_1 = 1$, $q = 2$, ezért az összege $S = \\frac{1}{1 - 2} = -1$.”`,
-    right: `Pozitív számok összege nyilván nem lehet $-1$! A $S = \\frac{a_1}{1 - q}$ képletet KIZÁRÓLAG $\\lvert q \\rvert < 1$ esetén szabad használni. Ha $\\lvert q \\rvert \\ge 1$, a sor divergens és nincs véges összege.`,
+    why: `Az $S = \\frac{a_1}{1 - q}$ képlet levezetése azon múlik, hogy $q^n \\to 0$. Ez csak $\\lvert q \\rvert < 1$ esetén igaz; $q = 2$-nél a részletösszegek minden határon túl nőnek, a sornak nincs véges összege.`,
+    right: `A $S = \\frac{a_1}{1 - q}$ képletet KIZÁRÓLAG $\\lvert q \\rvert < 1$ esetén szabad használni. Ha $\\lvert q \\rvert \\ge 1$, a sor divergens és nincs véges összege.`,
   },
   {
     type: 'example',
@@ -211,6 +212,7 @@ $$`,
     type: 'mistake',
     title: 'Területösszegnél a λ hasonlósági arány használata λ² helyett',
     wrong: `„A négyzetek oldalai $\\frac{\\sqrt{2}}{2}$-szeresére csökkennek, ezért a területek összege $T_{\\text{össz}} = \\frac{64}{1 - \\sqrt{2}/2} = 64(2 + \\sqrt{2})\\text{ cm}^2$.”`,
+    why: `A $\\frac{\\sqrt{2}}{2}$ az **oldalak** (hosszúságok) aránya. A területek nem ennyiszeresükre, hanem ennek a négyzetére csökkennek, így a mértani sor hányadosa nem $\\frac{\\sqrt{2}}{2}$.`,
     right: `Hasonló síkidomoknál a **kerületek** aránya $\\lambda$, de a **területek** aránya mindig $\\lambda^2$! Mivel $\\lambda = \\frac{\\sqrt{2}}{2}$, a területek hányadosa $q_T = \\lambda^2 = \\frac{1}{2}$, így $T_{\\text{össz}} = \\frac{64}{1 - 1/2} = 128\\text{ cm}^2$.`,
   },
   {
@@ -240,6 +242,7 @@ Ellenőrzés a zárt képlettel: $s = 15 \\cdot \\frac{1 + 0{,}6}{1 - 0{,}6} = 1
     type: 'mistake',
     title: 'A kezdeti esés megduplázása vagy a 2-es szorzó elhagyása pattogó labdánál',
     wrong: `„A pattanási magasságok összege $\\frac{15}{1 - 0{,}6} = 37{,}5\\text{ m}$, és mivel fel-le pattog, megszorozzuk $2$-vel: $75\\text{ m}$.”`,
+    why: `A kétszeres szorzó csak a pattanásokra igaz (fel, majd ugyanannyit le). A kezdeti $15\\text{ m}$-es esés előtt a labda nem ment fel, ezt az utat csak egyszer kell számolni, a megoldás viszont azt is megduplázta.`,
     right: `A labdát $15\\text{ m}$ magasságból **ejtették le**, tehát az első $15\\text{ m}$-t NEM tette meg felfelé, csak egyszer lefelé! Ezért $75 - 15 = 60\\text{ m}$ a helyes eredmény ($s = h_0 + 2\\frac{h_0 q}{1 - q}$).`,
   },
 
@@ -290,6 +293,7 @@ $$`,
     type: 'mistake',
     title: 'A |q(x)| < 1 konvergenciafeltétel ellenőrzésének elhagyása',
     wrong: `„Az $x^2 + x - 3 = 0$ egyenlet két gyöke $x_1 = \\frac{-1 + \\sqrt{13}}{2}$ és $x_2 = \\frac{-1 - \\sqrt{13}}{2}$, mindkettő megoldás, mert egyik sem $\\pm 1$.”`,
+    why: `Az egyenlet a sor összegképletéből született, az pedig csak $\\lvert q \\rvert < 1$ esetén érvényes. Az egyenlet gyökei közül tehát csak azok jók, amelyeknél a sor konvergens; a $q \\neq \\pm 1$ vizsgálata ehhez nem elég.`,
     right: `Az $x_2 \\approx -2{,}303$ gyökre a hányados $q = x_2 - 1 \\approx -3{,}303$, amelyre $\\lvert q \\rvert > 1$, így a bal oldali végtelen sor divergens! Paraméteres soros egyenletnél **kötelező** szűrni a $\\lvert q(x) \\rvert < 1$ tartományra.`,
   },
   {
@@ -328,7 +332,8 @@ Ellenőrzés: a sor $6 - 3 + 1{,}5 - \\dots$ (összege $\\frac{6}{1{,}5} = 4$), 
     type: 'mistake',
     title: 'Negatív q esetén az 1 − (−r) = 1 + r előjel elrontása',
     wrong: `„A $6 - 3 + 1{,}5 - 0{,}75 + \\dots$ sorban $a_1 = 6$, $q = -0{,}5$, ezért $S = \\frac{6}{1 - 0{,}5} = 12$.”`,
-    right: `Mivel $q = -0{,}5$ negatív, a nevezőben $1 - q = 1 - (-0{,}5) = 1 + 0{,}5 = 1{,}5$ áll! Így $S = \\frac{6}{1{,}5} = 4$. (Gyors ellenőrzés: pozitív $a_1$-nél alternáló sor összege mindig kisebb $a_1$-nél!)`,
+    why: `A nevezőbe $1 - q$ kerül, nem $1 - \\lvert q \\rvert$. Negatív hányadosnál a kivonás összeadássá válik; a megoldás az előjelet elhagyta, mintha $q = +0{,}5$ lenne.`,
+    right: `A nevezőben $1 - q = 1 - (-0{,}5) = 1 + 0{,}5 = 1{,}5$ áll! Így $S = \\frac{6}{1{,}5} = 4$. (Gyors ellenőrzés: pozitív $a_1$-nél alternáló sor összege mindig kisebb $a_1$-nél!)`,
   },
 
   // ── 5. OH-pontozású emelt szintű vizsgafeladatok ────────────

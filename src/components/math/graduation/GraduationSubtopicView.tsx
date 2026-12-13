@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { BookOpen, ListChecks, PenLine, SearchCheck } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { BookOpen, Bot, ListChecks, PenLine, SearchCheck, Video } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { AdmissionLessonRenderer } from '../admission/lesson/AdmissionLessonRenderer';
@@ -11,19 +11,29 @@ import { GradeLinks } from './GradeLinks';
 import { ExamOccurrences } from './taskMap/ExamOccurrences';
 import { logAnswers } from './errorLog/errorLog';
 import { fixItCount } from './fixit/GradFixIt';
+import { MathAiChatbot } from '../ai/MathAiChatbot';
+import { graduationTutorBrief } from '../ai/tutorBrief';
+import { ExamVideosPanel } from '@/components/video/ExamVideosPanel';
+import { getLessonVideos } from '@/lib/lessonVideos';
 
-export type SubtopicTab = 'lesson' | 'examples' | 'quiz';
+export type SubtopicTab = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz';
 
-/** Tartalommal rendelkező altéma: Tananyag / Kidolgozott feladatok / Gyakorló kvíz fülek. */
+/**
+ * Tartalommal rendelkező altéma fülei, a felvételivel azonos sorrendben:
+ * Tananyag / Kidolgozott feladatok / AI Korrepetitor / Videótár / Gyakorló kvíz.
+ */
 export function GraduationSubtopicView({
   subtopic,
   number,
+  topicTitle,
   level,
   initialTab = 'lesson',
   onOpenFixIt,
 }: {
   subtopic: GraduationSubtopic;
   number: string;
+  /** a témakör címe (az AI korrepetitornak) */
+  topicTitle: string;
   level: GradLevel;
   initialTab?: SubtopicTab;
   /** a „Javítsd ki!” megnyitása erre az altémára szűrve */
@@ -39,8 +49,26 @@ export function GraduationSubtopicView({
   const tabs: { id: SubtopicTab; label: string; icon: JSX.Element; show: boolean }[] = [
     { id: 'lesson', label: 'Tananyag', icon: <BookOpen className="w-4 h-4" />, show: !!subtopic.lesson },
     { id: 'examples', label: 'Kidolgozott feladatok', icon: <PenLine className="w-4 h-4" />, show: !!subtopic.workedExamples },
+    { id: 'ai-assistant', label: 'AI Korrepetitor', icon: <Bot className="w-4 h-4 text-emerald-600" />, show: true },
+    { id: 'videos', label: 'Videótár', icon: <Video className="w-4 h-4" />, show: true },
     { id: 'quiz', label: 'Gyakorló kvíz', icon: <ListChecks className="w-4 h-4" />, show: !!quiz },
   ];
+
+  const tutorBrief = useMemo(
+    () =>
+      graduationTutorBrief({
+        level,
+        number,
+        topicTitle,
+        subtopicTitle: subtopic.title,
+        requirements: level === 'kozep' ? subtopic.requirementsKozep : subtopic.requirementsEmelt || subtopic.requirementsKozep,
+        lesson: subtopic.lesson,
+        workedExamples: subtopic.workedExamples,
+        hasQuiz: !!quiz,
+        videoCount: getLessonVideos(subtopic.id).length,
+      }),
+    [subtopic, level, number, topicTitle, quiz],
+  );
 
   return (
     <ExamWordingContext.Provider value={ERETTSEGI_WORDING}>
@@ -64,7 +92,7 @@ export function GraduationSubtopicView({
           ))}
       </div>
 
-      <div className="p-6 max-w-4xl mx-auto w-full text-left">
+      <div className={cn('max-w-4xl mx-auto w-full text-left', tab === 'ai-assistant' ? 'p-3 sm:p-4' : 'p-6')}>
         {tab === 'lesson' && subtopic.lesson && (
           <>
             <AdmissionLessonRenderer
@@ -99,6 +127,17 @@ export function GraduationSubtopicView({
             )}
           </>
         )}
+        {tab === 'ai-assistant' && (
+          <MathAiChatbot
+            key={`${subtopic.id}-${level}`}
+            examType="graduation"
+            topicTitle={topicTitle}
+            subtopicTitle={`${number} ${subtopic.title}`}
+            levelOrGrade={`${GRAD_LEVEL_LABEL[level].toLowerCase()}ű érettségi`}
+            brief={tutorBrief}
+          />
+        )}
+        {tab === 'videos' && <ExamVideosPanel subtopicId={subtopic.id} title={`${number} ${subtopic.shortTitle ?? subtopic.title}`} />}
         {tab === 'quiz' && quiz && (
           <PracticeQuiz
             key={`${subtopic.id}-${level}`}

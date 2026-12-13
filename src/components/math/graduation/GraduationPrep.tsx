@@ -206,7 +206,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
     }
   }, [level, activeTopic]);
 
-  // Mélylink: /erettsegi?szint=kozep|emelt&altema=<altéma-id>&ful=papers|mock|oral|tools|quiz|examples
+  // Mélylink: /erettsegi?szint=kozep|emelt&altema=<altéma-id>&ful=papers|mock|oral|tools|quiz|examples|videos|ai-assistant
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const szint = p.get('szint');
@@ -222,7 +222,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
     const ful = p.get('ful');
     if (ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'fixit' || ful === 'mock' || ful === 'oral' || ful === 'tools' || ful === 'formulas') setView(ful);
     if (ful === 'fixit' && found) setFixitSubtopic(found.subtopic.id);
-    if (found && (ful === 'quiz' || ful === 'examples')) setInitialTab(ful);
+    if (found && (ful === 'quiz' || ful === 'examples' || ful === 'videos' || ful === 'ai-assistant')) setInitialTab(ful);
   }, []);
 
   // Nézetváltáskor a tartalom a tetejéről induljon.
@@ -550,6 +550,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
           <GraduationSubtopicView
             subtopic={activeSubtopic}
             number={subtopicNumber(activeTopic, activeSubtopic)}
+            topicTitle={activeTopic.title}
             level={level}
             initialTab={initialTab}
             onOpenFixIt={() => {

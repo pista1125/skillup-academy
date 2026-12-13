@@ -17,8 +17,6 @@ import {
   CheckCircle2,
   Info,
   Calendar,
-  Play,
-  X,
   ChevronDown,
   ChevronUp,
   Clock,
@@ -51,6 +49,9 @@ const MD_PLUGINS = {
 };
 
 import { MathAiChatbot } from '../ai/MathAiChatbot';
+import { ADMISSION_LEVEL_TEXT, admissionTutorBrief } from '../ai/tutorBrief';
+import { ExamVideosPanel } from '@/components/video/ExamVideosPanel';
+import { getLessonVideos } from '@/lib/lessonVideos';
 import { Bot } from 'lucide-react';
 
 interface AdmissionPrepProps {
@@ -67,8 +68,9 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   // Set default topic/subtopic
-  const [selectedTopicId, setSelectedTopicId] = useState<string>('a-logic-comb');
-  const [selectedSubtopicId, setSelectedSubtopicId] = useState<string>('a-comb-elemi');
+  // Kezdőoldal: az 1. témakör első altémája (1.1)
+  const [selectedTopicId, setSelectedTopicId] = useState<string>(admissionTopics[0].id);
+  const [selectedSubtopicId, setSelectedSubtopicId] = useState<string>(admissionTopics[0].subtopics[0].id);
 
   // Exam type: regular 9th grade, 6-class, or 8-class gymnasium
   const [examType, setExamType] = useState<ExamType>('9-osztaly');
@@ -116,6 +118,31 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       }
     }
   }, [examType, activeTopic]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Az altéma sorszáma a témakörön belül (pl. „1.1”). */
+  const subtopicNo = useMemo(() => {
+    const topicNo = activeTopic.title.match(/^(\d+)\./)?.[1];
+    const idx = activeTopic.subtopics.findIndex((s) => s.id === activeSubtopic.id);
+    return topicNo && idx >= 0 ? `${topicNo}.${idx + 1}` : undefined;
+  }, [activeTopic, activeSubtopic]);
+
+  /** Az AI korrepetitor eligazítása: oldaltérkép, vizsgaszabályok, az altéma tartalomjegyzéke. */
+  const tutorBrief = useMemo(
+    () =>
+      admissionTutorBrief({
+        level: examType,
+        number: subtopicNo,
+        topicTitle: activeTopic.title,
+        subtopicTitle: activeSubtopic.title,
+        requirements:
+          examType === '9-osztaly' ? activeSubtopic.requirements9th : examType === '6-osztaly' ? activeSubtopic.requirements6th : activeSubtopic.requirements8th,
+        lesson: activeSubtopic.lesson,
+        workedExamples: activeSubtopic.workedExamples,
+        hasQuiz: !!activeSubtopic.practiceQuiz?.[examType],
+        videoCount: getLessonVideos(activeSubtopic.id).length,
+      }),
+    [examType, subtopicNo, activeTopic, activeSubtopic],
+  );
 
   /** Tervezett, még tartalom nélküli altéma: a fülek helyett az előzetes kártya látszik. */
   const showComingSoon = !!activeSubtopic.comingSoon && !STANDALONE.includes(activeTab);
@@ -225,13 +252,6 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     }
   };
 
-  // Video simulated play state
-  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
-  const handlePlayVideo = () => {
-    setIsPlayingVideo(true);
-    toast.info('Videó betöltése... DiákZóna Stúdió elindítva! 🎬');
-  };
-
   // Altémaváltáskor a tartalom a tetejéről induljon (a bal oldali menü görgetése marad).
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -318,7 +338,6 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                         key={subtopic.id}
                         onClick={() => {
                           setSelectedSubtopicId(subtopic.id);
-                          setIsPlayingVideo(false);
                           setIsMobileMenuOpen(false);
                         }}
                         className={cn(
@@ -478,7 +497,6 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               <button
                 onClick={() => {
                   setExamType('9-osztaly');
-                  setIsPlayingVideo(false);
                 }}
                 className={cn(
                   "px-3 py-1.5 rounded-xl text-[10px] font-black transition-all",
@@ -492,7 +510,6 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               <button
                 onClick={() => {
                   setExamType('6-osztaly');
-                  setIsPlayingVideo(false);
                 }}
                 className={cn(
                   "px-3 py-1.5 rounded-xl text-[10px] font-black transition-all",
@@ -506,7 +523,6 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               <button
                 onClick={() => {
                   setExamType('8-osztaly');
-                  setIsPlayingVideo(false);
                 }}
                 className={cn(
                   "px-3 py-1.5 rounded-xl text-[10px] font-black transition-all",
@@ -733,102 +749,19 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
           {activeTab === 'ai-assistant' && (
             <div className="animate-slide-up">
               <MathAiChatbot
+                key={`${activeSubtopic.id}-${examType}`}
                 examType="admission"
                 topicTitle={activeTopic.title}
-                subtopicTitle={activeSubtopic.title}
-                levelOrGrade={
-                  examType === '9-osztaly'
-                    ? '8. osztályos (4 évfolyamos gimnázium)'
-                    : examType === '6-osztaly'
-                    ? '6. osztályos gimnázium'
-                    : '4. osztályos gimnázium'
-                }
+                subtopicTitle={subtopicNo ? `${subtopicNo} ${activeSubtopic.title}` : activeSubtopic.title}
+                levelOrGrade={ADMISSION_LEVEL_TEXT[examType]}
+                brief={tutorBrief}
               />
             </div>
           )}
 
           {/* 3. Videos Tab */}
           {activeTab === 'videos' && (
-            <div className="animate-slide-up space-y-6 text-left">
-              <div className="flex items-center justify-between border-b pb-4 mb-4">
-                <div className="flex items-center gap-2">
-                  <Video className="w-6 h-6 text-red-500" />
-                  <h2 className="text-lg font-black text-slate-800">
-                    Oktatóvideók és Magyarázatok
-                  </h2>
-                </div>
-                <span className="text-xs font-bold bg-red-100 text-red-700 px-3 py-1 rounded-full">
-                  1 Videó elérhető
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 space-y-4">
-                  {isPlayingVideo ? (
-                    <div className="aspect-video bg-black rounded-2xl overflow-hidden flex flex-col justify-center items-center shadow-lg relative border-4 border-slate-900 group">
-                      <iframe
-                        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1"
-                        title="Oktató Videó"
-                        className="w-full h-full"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      ></iframe>
-                      <button
-                        onClick={() => setIsPlayingVideo(false)}
-                        className="absolute top-4 right-4 p-2 bg-black/60 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/80"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ) : (
-                    <div
-                      onClick={handlePlayVideo}
-                      className="aspect-video bg-slate-900 rounded-2xl overflow-hidden relative shadow-lg group cursor-pointer flex flex-col justify-center items-center text-white transition-all hover:scale-[1.01]"
-                    >
-                      <div className="absolute inset-0 bg-cover bg-center opacity-60 filter blur-xs" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800')" }} />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent" />
-
-                      <div className="relative z-10 flex flex-col items-center text-center p-6 space-y-4">
-                        <div className="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center shadow-lg text-white group-hover:scale-115 group-hover:bg-red-500 transition-all duration-300">
-                          <Play className="w-8 h-8 fill-current ml-1" />
-                        </div>
-                        <div>
-                          <h3 className="text-base font-black">{activeSubtopic.title} felvételi videó</h3>
-                          <p className="text-xs text-slate-300 mt-1">Elméleti áttekintés és típusfeladatok levezetése.</p>
-                        </div>
-                      </div>
-                      <div className="absolute bottom-4 right-4 bg-black/70 px-2 py-1 rounded text-[10px] font-bold">
-                        10:15
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="space-y-2">
-                    <h3 className="text-base font-black text-slate-800">
-                      {activeSubtopic.title} – Felvételi típusfeladatok megoldása
-                    </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
-                      Ezen a videón végigmegyünk a leggyakoribb felvételi típusfeladatokon lépésről lépésre. Megtanuljuk a gyors számolási technikákat és a gyakori buktatók elkerülését.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <h3 className="text-xs font-black uppercase text-slate-400 tracking-wider">Lejátszási lista</h3>
-                  <div className="space-y-2">
-                    <div className="p-3 bg-purple-50 border border-purple-100 rounded-xl flex items-start gap-3 cursor-pointer">
-                      <div className="p-2 bg-purple-600 text-white rounded-lg flex-shrink-0 mt-0.5">
-                        <Play className="w-4 h-4 fill-current ml-0.5" />
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-black text-slate-800 line-clamp-1">1. rész: Összefoglaló és trükkök</h4>
-                        <p className="text-[10px] text-slate-400 mt-0.5">Hossz: 10 perc • Készítette: Orsós István</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <ExamVideosPanel subtopicId={activeSubtopic.id} title={activeSubtopic.shortTitle ?? activeSubtopic.title} />
           )}
 
           {/* 4. Quiz Tab */}

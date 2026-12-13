@@ -19,6 +19,8 @@ import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
 import 'katex/dist/katex.min.css';
 import { invokeAiFunction } from '../../../lib/aiService';
+import { BrandName } from '@/components/BrandName';
+import { TUTOR_BRIEF_MAX } from './tutorBrief';
 
 export interface ChatMessage {
   id: string;
@@ -33,6 +35,8 @@ export interface MathAiChatbotProps {
   topicTitle: string;
   subtopicTitle: string;
   levelOrGrade: string;
+  /** Oldalfüggő eligazítás (oldaltérkép, vizsgaszabályok, az altéma tartalma) – lásd tutorBrief.ts */
+  brief?: string;
 }
 
 /**
@@ -78,17 +82,18 @@ export function MathAiChatbot({
   examType,
   topicTitle,
   subtopicTitle,
-  levelOrGrade
+  levelOrGrade,
+  brief
 }: MathAiChatbotProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome',
       role: 'assistant',
-      content: `Szia! 👋 A **SkillUp AI Korrepetitor** vagyok. 
+      content: `Szia! 👋 Az **AI Korrepetitorod** vagyok.
       
 Jelenleg a **${topicTitle}** témakör **${subtopicTitle}** fejezetében tudok segíteni (${levelOrGrade}).
 
-Tegyél fel egy kérdést, kérjezz elméletet, kérj feladatot, vagy **másold be közvetlenül a képernyőfotót (Ctrl+V)** / küldj egy képet!`,
+Tegyél fel egy kérdést, kérdezz az elméletről, kérj feladatot, vagy **másold be közvetlenül a képernyőfotót (Ctrl+V)** / küldj egy képet!`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -216,7 +221,8 @@ Tegyél fel egy kérdést, kérjezz elméletet, kérj feladatot, vagy **másold 
           examType,
           topicTitle,
           subtopicTitle,
-          levelOrGrade
+          levelOrGrade,
+          brief: brief?.slice(0, TUTOR_BRIEF_MAX)
         }
       });
 
@@ -281,7 +287,7 @@ Készen állok a **${topicTitle} > ${subtopicTitle}** témakör feladataira. Mib
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-extrabold text-sm tracking-wide">SkillUp AI Korrepetitor</h3>
+              <h3 className="font-extrabold text-sm tracking-wide"><BrandName /> AI Korrepetitor</h3>
               <span className="px-2 py-0.5 bg-emerald-400/20 border border-emerald-300/30 text-emerald-200 text-[10px] font-bold rounded-full uppercase tracking-wider">
                 GPT-4o Vision
               </span>

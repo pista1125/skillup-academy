@@ -5,6 +5,8 @@
 
 import { auth } from './firebase';
 import { parseAiJson } from './aiJson';
+// közös a Cloud Functionnel, hogy a két útvonal promptja ne térjen el
+import { buildMathTutorPrompt } from '../../functions/src/mathTutorPrompt';
 
 const isLocal = typeof window !== 'undefined' && 
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
@@ -188,10 +190,14 @@ FONTOS MATEMATIKAI ÉS FORMÁZÁSI SZABÁLYOK:
 
       if (name === 'math-ai-assistant') {
         const { messages = [], context = {} } = payload;
-        const { examType, topicTitle, subtopicTitle, levelOrGrade } = context;
-        const examName = examType === 'graduation' ? 'Magyar Érettségi Felkészítő' : 'Középiskolai Felvételi Felkészítő';
-
-        const systemPrompt = `Te a SkillUp Akadémia barátságos AI Matematika Korrepetitora vagy. KONTEXTUS: ${examName}, ${topicTitle || 'Matematika'}. FORMÁZÁS: Használj $ jelet sorközi LaTeX képletekhez ($x^2 = 4$)!`;
+        const { examType, topicTitle, subtopicTitle, levelOrGrade, brief } = context;
+        const systemPrompt = buildMathTutorPrompt({
+          examType: examType === 'graduation' ? 'graduation' : 'admission',
+          topicTitle: topicTitle || 'Matematika',
+          subtopicTitle: subtopicTitle || '',
+          levelOrGrade: levelOrGrade || '',
+          brief,
+        });
 
         const resp = await fetch('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
@@ -202,7 +208,7 @@ FONTOS MATEMATIKAI ÉS FORMÁZÁSI SZABÁLYOK:
           body: JSON.stringify({
             model: "gpt-4o",
             messages: [{ role: "system", content: systemPrompt }, ...messages],
-            temperature: 0.7
+            temperature: 0.3
           })
         });
 
