@@ -1,41 +1,21 @@
+// A tasks/<cella>/*.js feladatfájlokból évfolyamonként egy-egy lapos feladatlistát generál:
+//   consolidated_tasks_g4.ts, consolidated_tasks_g6.ts, consolidated_tasks_g8.ts
+// Futtatás (a repó gyökeréből): node src/components/math/competency-matrix/consolidate_local.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { ROOT, GRADES, loadSlots, flattenLevel } from './tools/taskFiles.mjs';
+import { serialize } from './tools/serialize.mjs';
 
-const baseTasksDir = 'src/components/math/competency-matrix/tasks';
-const targetFile = 'src/components/math/competency-matrix/consolidated_tasks.ts';
+const slots = await loadSlots();
 
-function run() {
-  if (!fs.existsSync(baseTasksDir)) {
-    console.error(`Directory not found: ${baseTasksDir}`);
-    return;
-  }
-  
-  const folders = fs.readdirSync(baseTasksDir)
-    .filter(f => fs.statSync(path.join(baseTasksDir, f)).isDirectory());
-  
-  let allTasks = [];
-  let fileCount = 0;
-  
-  for (const folder of folders) {
-    if (folder === 'scripts') continue;
-    const folderPath = path.join(baseTasksDir, folder);
-    const files = fs.readdirSync(folderPath)
-      .filter(f => f.endsWith('.js') && f !== 'index.js')
-      .sort();
-      
-    for (const file of files) {
-      const content = fs.readFileSync(path.join(folderPath, file), 'utf8')
-        .replace('export default', '')
-        .trim()
-        .replace(/;$/, '');
-      allTasks.push(content);
-      fileCount++;
-    }
-  }
-
-  const finalContent = 'export const COMPETENCY_TASKS: any[] = [\n' + allTasks.join(',\n') + '\n];\n';
-  fs.writeFileSync(targetFile, finalContent, 'utf8');
-  console.log(`Successfully consolidated ${fileCount} tasks into ${targetFile}`);
+for (const grade of GRADES) {
+  const tasks = slots.map((s) => flattenLevel(s.obj, grade)).filter(Boolean);
+  const body = tasks.map((t) => serialize(t)).join(',\n');
+  const content =
+    `// GENERÁLT FÁJL — ne szerkeszd kézzel! Forrás: tasks/<cella>/*.js (levels[${grade}]).\n` +
+    `// Újragenerálás: node src/components/math/competency-matrix/consolidate_local.mjs\n` +
+    `export const COMPETENCY_TASKS: any[] = [\n${body}${tasks.length ? '\n' : ''}];\n`;
+  const target = path.join(ROOT, `consolidated_tasks_g${grade}.ts`);
+  fs.writeFileSync(target, content, 'utf8');
+  console.log(`${grade}. évfolyam: ${tasks.length} feladat → ${path.basename(target)}`);
 }
-
-run();

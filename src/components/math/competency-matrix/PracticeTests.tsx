@@ -13,7 +13,8 @@ import {
 import { exportCompetencySubmissionToPDF, formatAnswer } from '@/utils/competencyPdfExport';
 import { Download, CheckCircle, UserCheck, Lock, RotateCcw, Play, AlertTriangle } from 'lucide-react';
 
-import { ALL_PRACTICE_TESTS } from './loader';
+import type { CompetencyPracticeTest } from './loader';
+import type { CompetencyGrade } from './grades';
 
 interface Task {
   id: string;
@@ -49,22 +50,24 @@ interface PracticeTestsProps {
   isFullscreen?: boolean;
   toggleFullscreen?: () => void;
   initialTestId?: string | null;
+  /** A kiválasztott évfolyam próbamérései (loader.buildPracticeTests). */
+  tests: CompetencyPracticeTest[];
+  grade: CompetencyGrade;
 }
 
-export default function PracticeTests({ contentAreas, thinkingLevels, isFullscreen = false, toggleFullscreen, initialTestId = null }: PracticeTestsProps) {
+export default function PracticeTests({ contentAreas, thinkingLevels, isFullscreen = false, toggleFullscreen, initialTestId = null, tests, grade }: PracticeTestsProps) {
   const { user, profile } = useAuth();
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
-  const [tests] = useState(ALL_PRACTICE_TESTS);
-  const [list] = useState(ALL_PRACTICE_TESTS.map(t => ({
+  const list = useMemo(() => tests.map(t => ({
     id: t.id,
     title: t.title,
     taskCount: t.tasks.length,
-    breakdown: t.tasks.reduce((acc: any, task: any) => {
+    breakdown: t.tasks.reduce<Record<string, number>>((acc, task: any) => {
       acc[task.contentArea] = (acc[task.contentArea] || 0) + 1;
       return acc;
     }, {})
-  })));
+  })), [tests]);
   const [selectedId, setSelectedId] = useState<string | null>(initialTestId || null);
   const [test, setTest] = useState<any>(null);
   const [cursor, setCursor] = useState(0);
@@ -181,6 +184,7 @@ export default function PracticeTests({ contentAreas, thinkingLevels, isFullscre
       studentEmail: user.email || '',
       testId: test.id,
       testTitle: test.title,
+      grade,
       startedAt: now,
       status: 'in_progress',
       durationSeconds: 0,
@@ -337,6 +341,7 @@ export default function PracticeTests({ contentAreas, thinkingLevels, isFullscre
         studentEmail: user?.email || '',
         testId: test.id,
         testTitle: test.title,
+        grade,
         startedAt: startTimeRef.current || new Date().toISOString(),
         status: 'in_progress',
         durationSeconds: Math.max(1, durationSeconds),
@@ -414,6 +419,7 @@ export default function PracticeTests({ contentAreas, thinkingLevels, isFullscre
       studentEmail: user?.email || '',
       testId: test.id,
       testTitle: test.title,
+      grade,
       startedAt: startTimeRef.current || new Date().toISOString(),
       completedAt: new Date().toISOString(),
       status: 'completed',
@@ -485,6 +491,12 @@ export default function PracticeTests({ contentAreas, thinkingLevels, isFullscre
             </div>
           </div>
         </div>
+        {list.length === 0 && (
+          <div className="empty-state">
+            A {grade}. évfolyamos próbamérések fejlesztés alatt állnak: akkor jelennek meg, amikor
+            {' '}a mátrix minden cellájában elég feladat elkészült. Addig a Feladatböngészőben gyakorolhatsz.
+          </div>
+        )}
         <div className="probameres-grid">
           {list.map((t) => (
             <button key={t.id} className="probameres-card" onClick={() => setSelectedId(t.id)}>

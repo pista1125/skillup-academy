@@ -38,6 +38,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import MathView from './MathView';
+import { gradeOfSubmission, practiceTestId, type CompetencyGrade } from './grades';
 
 const MD_PLUGINS = { remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [rehypeKatex] };
 
@@ -50,13 +51,21 @@ const AREA_LABELS: { [key: string]: { name: string; color: string } } = {
 
 interface TeacherTestResultsViewProps {
   onBackToBrowse?: () => void;
+  /** Csak ennek az évfolyamnak a beküldései látszanak. */
+  grade: CompetencyGrade;
+  /** A választott évfolyam elérhető próbaméréseinek száma. */
+  practiceTestCount: number;
 }
 
-export default function TeacherTestResultsView({ onBackToBrowse }: TeacherTestResultsViewProps) {
+export default function TeacherTestResultsView({ onBackToBrowse, grade, practiceTestCount }: TeacherTestResultsViewProps) {
   const { user, profile } = useAuth();
   const navigate = useNavigate();
 
-  const [submissions, setSubmissions] = useState<CompetencyTestSubmission[]>([]);
+  const [allSubmissions, setSubmissions] = useState<CompetencyTestSubmission[]>([]);
+  const submissions = useMemo(
+    () => allSubmissions.filter((s) => gradeOfSubmission(s) === grade),
+    [allSubmissions, grade]
+  );
   const [loading, setLoading] = useState(true);
   const [selectedSubmission, setSelectedSubmission] = useState<CompetencyTestSubmission | null>(null);
   const [modalFilter, setModalFilter] = useState<'all' | 'wrong' | 'correct'>('all');
@@ -400,11 +409,11 @@ export default function TeacherTestResultsView({ onBackToBrowse }: TeacherTestRe
             style={{ maxWidth: 190 }}
           >
             <option value="all">Minden próbamérés</option>
-            {Array.from({ length: 10 }).map((_, i) => {
-              const num = String(i + 1).padStart(2, '0');
+            {Array.from({ length: practiceTestCount }).map((_, i) => {
+              const id = practiceTestId(grade, i + 1);
               return (
-                <option key={num} value={`PM-${num}`}>
-                  {i + 1}. Próbateszt (PM-{num})
+                <option key={id} value={id}>
+                  {i + 1}. Próbateszt ({id})
                 </option>
               );
             })}

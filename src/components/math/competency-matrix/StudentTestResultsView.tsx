@@ -24,6 +24,7 @@ import {
   GraduationCap
 } from 'lucide-react';
 import MathView from './MathView';
+import { gradeOfSubmission, practiceTestId, type CompetencyGrade } from './grades';
 
 const AREA_LABELS: { [key: string]: { name: string; color: string } } = {
   M: { name: 'Mennyiségek', color: '#2563eb' },
@@ -41,12 +42,20 @@ const LEVEL_LABELS: { [key: string]: { name: string; color: string } } = {
 interface StudentTestResultsViewProps {
   onBackToBrowse?: () => void;
   onSelectPractice?: (testId?: string) => void;
+  /** Csak ennek az évfolyamnak a beküldései látszanak. */
+  grade: CompetencyGrade;
+  /** A választott évfolyam elérhető próbaméréseinek száma. */
+  practiceTestCount: number;
 }
 
-export default function StudentTestResultsView({ onBackToBrowse, onSelectPractice }: StudentTestResultsViewProps) {
+export default function StudentTestResultsView({ onBackToBrowse, onSelectPractice, grade, practiceTestCount }: StudentTestResultsViewProps) {
   const { user, profile } = useAuth();
 
-  const [submissions, setSubmissions] = useState<CompetencyTestSubmission[]>([]);
+  const [allSubmissions, setSubmissions] = useState<CompetencyTestSubmission[]>([]);
+  const submissions = useMemo(
+    () => allSubmissions.filter((s) => gradeOfSubmission(s) === grade),
+    [allSubmissions, grade]
+  );
   const [loading, setLoading] = useState(true);
   const [selectedSubmission, setSelectedSubmission] = useState<CompetencyTestSubmission | null>(null);
   const [modalFilter, setModalFilter] = useState<'all' | 'wrong' | 'correct'>('all');
@@ -314,8 +323,8 @@ export default function StudentTestResultsView({ onBackToBrowse, onSelectPractic
               style={{ padding: '6px 10px', fontSize: 12 }}
             >
               <option value="all">Minden Próbamérés</option>
-              {Array.from({ length: 10 }).map((_, idx) => {
-                const id = `PM-${(idx + 1).toString().padStart(2, '0')}`;
+              {Array.from({ length: practiceTestCount }).map((_, idx) => {
+                const id = practiceTestId(grade, idx + 1);
                 return <option key={id} value={id}>{id} ({idx + 1}. Próbateszt)</option>;
               })}
             </select>
@@ -382,10 +391,10 @@ export default function StudentTestResultsView({ onBackToBrowse, onSelectPractic
               ? 'Próbáld ki az 1. Országos Kompetenciamérés Próbatesztet 31 változatos feladattal, és kövesd nyomon a fejlődésedet!'
               : 'Próbáld meg módosítani a fenti szűrőket vagy a tesztválasztást.'}
           </p>
-          {onSelectPractice && (
-            <button 
-              className="btn btn-primary" 
-              onClick={() => onSelectPractice('PM-01')}
+          {onSelectPractice && practiceTestCount > 0 && (
+            <button
+              className="btn btn-primary"
+              onClick={() => onSelectPractice(practiceTestId(grade, 1))}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 20px' }}
             >
               <Play className="w-4 h-4 fill-current" />

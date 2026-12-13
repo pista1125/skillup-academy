@@ -26,8 +26,10 @@ import {
   TOOLS_CATALOG_DATA,
 } from '@/components/math/tools/ToolsCatalog';
 import { CONTENT_AREAS } from '@/components/math/competency-matrix/taxonomy';
+import { COMPETENCY_GRADES } from '@/components/math/competency-matrix/grades';
 import {
   COMPETENCY_AREA_PARAM,
+  COMPETENCY_GRADE_PARAM,
   COMPETENCY_VIEW_PARAM,
   COMPETENCY_VIEWS,
   ELEMENTARY_GRADES,
@@ -226,6 +228,19 @@ export function ExploreSections({ variant, onNavigate }: ExploreSectionsProps) {
 
   const competencyBody = (
     <div>
+      <SubLabel>Évfolyam</SubLabel>
+      <div className="grid grid-cols-3 gap-1.5 mb-1">
+        {COMPETENCY_GRADES.map((g) => (
+          <button
+            key={g}
+            type="button"
+            onClick={() => onNavigate(`/kompetencia?${COMPETENCY_GRADE_PARAM}=${g}`)}
+            className="px-2 py-1.5 rounded-xl text-[13px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 dark:text-emerald-300 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+          >
+            {g}. osztály
+          </button>
+        ))}
+      </div>
       <SubLabel>Feladatbank</SubLabel>
       <div className="space-y-0.5">
         <LinkRow

@@ -1,9 +1,13 @@
+// GENERÁLT FÁJL — ne szerkeszd kézzel! Forrás: tasks/<cella>/*.js (levels[6]).
+// Újragenerálás: node src/components/math/competency-matrix/consolidate_local.mjs
 export const COMPETENCY_TASKS: any[] = [
 {
   id: 'A-A-01',
+  slotId: 'A-A-01',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'L-alak területe',
   difficulty: 4,
@@ -33,9 +37,11 @@ $T_\\text{kivágott} = 4 \\cdot 3 = 12$ m²
 },
 {
   id: 'A-A-02',
+  slotId: 'A-A-02',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'A',
+  contentSub: '3.3.3',
   thinkingSub: '2.4',
   title: 'Koordináták',
   difficulty: 4,
@@ -82,9 +88,11 @@ Ez az **R** pont.`
 },
 {
   id: 'A-A-03',
+  slotId: 'A-A-03',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.2',
   thinkingLevel: 'A',
+  contentSub: '3.2.2',
   thinkingSub: '2.4',
   title: 'Dobozba pakolás',
   difficulty: 5,
@@ -117,9 +125,11 @@ Ez az **R** pont.`
 },
 {
   id: 'A-A-04',
+  slotId: 'A-A-04',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'A',
+  contentSub: '3.1.2',
   thinkingSub: '2.3',
   title: 'Mintázat kiegészítése',
   difficulty: 4,
@@ -164,9 +174,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-05',
+  slotId: 'A-A-05',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Kertterv — kerítés',
   difficulty: 3,
@@ -189,9 +201,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-06',
+  slotId: 'A-A-06',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Festés — fal területe',
   difficulty: 3,
@@ -216,9 +230,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-07',
+  slotId: 'A-A-07',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'A',
+  contentSub: '3.3.3',
   thinkingSub: '2.4',
   title: 'Kincskereső térkép',
   difficulty: 4,
@@ -262,9 +278,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-08',
+  slotId: 'A-A-08',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'A',
+  contentSub: '3.2.4',
   thinkingSub: '2.3',
   title: 'Labdák csomagolása',
   difficulty: 4,
@@ -292,9 +310,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-09',
+  slotId: 'A-A-09',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'A',
+  contentSub: '3.1.2',
   thinkingSub: '2.4',
   title: 'Tetris-mintázat tükrözése',
   difficulty: 4,
@@ -328,9 +348,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-10',
+  slotId: 'A-A-10',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Csempézés a konyhában',
   difficulty: 4,
@@ -355,9 +377,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-11',
+  slotId: 'A-A-11',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.2',
   thinkingLevel: 'A',
+  contentSub: '3.2.2',
   thinkingSub: '2.4',
   title: 'Befoglaló doboz',
   difficulty: 5,
@@ -384,9 +408,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-12',
+  slotId: 'A-A-12',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'A',
+  contentSub: '3.1.1',
   thinkingSub: '2.3',
   title: 'Tetőépítés — háromszög',
   difficulty: 5,
@@ -410,9 +436,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-13',
+  slotId: 'A-A-13',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'A',
+  contentSub: '3.1.1',
   thinkingSub: '2.3',
   title: 'Szoborcsoport — szimmetria',
   difficulty: 4,
@@ -441,9 +469,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-14',
+  slotId: 'A-A-14',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'A',
+  contentSub: '3.3.3',
   thinkingSub: '2.4',
   title: 'Kerékpáros útvonal',
   difficulty: 4,
@@ -480,9 +510,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-15',
+  slotId: 'A-A-15',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Parketta burkolás',
   difficulty: 4,
@@ -507,9 +539,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-16',
+  slotId: 'A-A-16',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'A',
+  contentSub: '3.2.4',
   thinkingSub: '2.3',
   title: 'Akvárium térfogata',
   difficulty: 3,
@@ -532,9 +566,11 @@ Minden egyes csúcsnak van egy **tükörképe** a tengelyen túl, azonos $y$ koo
 },
 {
   id: 'A-A-17',
+  slotId: 'A-A-17',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'A',
+  contentSub: '3.1.2',
   thinkingSub: '2.3',
   title: 'Tükrözés a $y$-tengelyre',
   difficulty: 3,
@@ -573,9 +609,11 @@ $B(5;3) \\to B'(\\mathbf{-5;3})$.`
 },
 {
   id: 'A-A-18',
+  slotId: 'A-A-18',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'A',
+  contentSub: '3.1.1',
   thinkingSub: '2.3',
   title: 'Szabályos ötszög szöge',
   difficulty: 4,
@@ -594,9 +632,11 @@ Egy szög: $\\dfrac{540°}{5} = \\mathbf{108°}$.`
 },
 {
   id: 'A-A-19',
+  slotId: 'A-A-19',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.1',
   thinkingLevel: 'A',
+  contentSub: '3.2.1',
   thinkingSub: '2.4',
   title: 'Építőkockák — oldalnézet',
   difficulty: 4,
@@ -605,7 +645,10 @@ Egy szög: $\\dfrac{540°}{5} = \\mathbf{108°}$.`
   visual: {
     type: 'comparison',
     shapes: [
-      { label: 'elől', kind: '3 alsó + 2 felső lépcsős' }
+      {
+        label: 'elől',
+        kind: '3 alsó + 2 felső lépcsős'
+      }
     ]
   },
   options: ['3', '4', '5', '6'],
@@ -617,9 +660,11 @@ Itt minden kocka különböző pozícióban van (lépcsős alakzat), ezért **mi
 },
 {
   id: 'A-A-20',
+  slotId: 'A-A-20',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.4',
   title: 'Téglalap — ismert terület',
   difficulty: 4,
@@ -642,9 +687,11 @@ $K = 2 \\cdot (8 + 6) = \\mathbf{28}$ m.`
 },
 {
   id: 'A-A-21',
+  slotId: 'A-A-21',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'A',
+  contentSub: '3.3.1',
   thinkingSub: '2.4',
   title: 'Térkép — útvonal',
   difficulty: 4,
@@ -674,9 +721,11 @@ $K = 2 \\cdot (8 + 6) = \\mathbf{28}$ m.`
 },
 {
   id: 'A-A-22',
+  slotId: 'A-A-22',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Fenyőfa tetőszerkezet',
   difficulty: 4,
@@ -698,9 +747,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-23',
+  slotId: 'A-A-23',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Háromszög területe — virágágyás',
   difficulty: 3,
@@ -720,9 +771,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-24',
+  slotId: 'A-A-24',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'A',
+  contentSub: '3.3.1',
   thinkingSub: '2.3',
   title: 'Égtájak — fordulás',
   difficulty: 3,
@@ -745,21 +798,31 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-25',
+  slotId: 'A-A-25',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'A',
+  contentSub: '3.3.1',
   thinkingSub: '2.3',
   title: 'Léghajó útvonala',
   difficulty: 4,
-  scenario: `Egy léghajó **(3; 2)** pontból indul. Útvonala: **északra 4**, majd **keletre 3**, majd **délre 1**.`,
+  scenario: 'Egy léghajó **(3; 2)** pontból indul. Útvonala: **északra 4**, majd **keletre 3**, majd **délre 1**.',
   question: 'Melyik koordinátájú pontban ér földet?',
   visual: {
     type: 'treasureMap',
     gridW: 10,
     gridH: 8,
-    start: { x: 3, y: 2, label: 'L' },
+    start: {
+      x: 3,
+      y: 2,
+      label: 'L'
+    },
     islands: [
-      { x: 6, y: 5, label: 'X' }
+      {
+        x: 6,
+        y: 5,
+        label: 'X'
+      }
     ]
   },
   options: ['(6; 5)', '(6; 6)', '(7; 5)', '(3; 5)'],
@@ -775,9 +838,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-26',
+  slotId: 'A-A-26',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'A',
+  contentSub: '3.1.2',
   thinkingSub: '2.2',
   title: 'Téglalap szimmetriatengelyei',
   difficulty: 3,
@@ -798,9 +863,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-27',
+  slotId: 'A-A-27',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Szabályos hatszög kerülete',
   difficulty: 3,
@@ -817,9 +884,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-28',
+  slotId: 'A-A-28',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Képkeret — területe',
   difficulty: 4,
@@ -848,9 +917,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-29',
+  slotId: 'A-A-29',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'A',
+  contentSub: '3.1.2',
   thinkingSub: '2.3',
   title: 'Tükrözés az $x$-tengelyre',
   difficulty: 3,
@@ -877,9 +948,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-30',
+  slotId: 'A-A-30',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'A',
+  contentSub: '3.2.4',
   thinkingSub: '2.3',
   title: 'Akvárium — festendő felület',
   difficulty: 4,
@@ -907,9 +980,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-31',
+  slotId: 'A-A-31',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Szabályos háromszög — kerület/oldal',
   difficulty: 3,
@@ -929,9 +1004,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-32',
+  slotId: 'A-A-32',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'A',
+  contentSub: '3.3.1',
   thinkingSub: '2.3',
   title: 'Forgás 180°',
   difficulty: 3,
@@ -954,9 +1031,11 @@ $T = \\dfrac{8 \\cdot 3}{2} = \\dfrac{24}{2} = \\mathbf{12}$ m².`
 },
 {
   id: 'A-A-33',
+  slotId: 'A-A-33',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'A',
+  contentSub: '3.2.4',
   thinkingSub: '2.3',
   title: 'Ajándékcsomag borítása',
   difficulty: 5,
@@ -981,9 +1060,11 @@ $A = 2(200 + 50 + 100) = 2 \\cdot 350 = \\mathbf{700}$ cm².`
 },
 {
   id: 'A-A-34',
+  slotId: 'A-A-34',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'A',
+  contentSub: '3.3.3',
   thinkingSub: '2.3',
   title: 'Két pont távolsága',
   difficulty: 3,
@@ -1015,9 +1096,11 @@ $A = 2(200 + 50 + 100) = 2 \\cdot 350 = \\mathbf{700}$ cm².`
 },
 {
   id: 'A-A-35',
+  slotId: 'A-A-35',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'A',
+  contentSub: '3.3.3',
   thinkingSub: '2.3',
   title: 'Csillagkép — koordináták',
   difficulty: 4,
@@ -1030,10 +1113,26 @@ $A = 2(200 + 50 + 100) = 2 \\cdot 350 = \\mathbf{700}$ cm².`
     yMin: 0,
     yMax: 6,
     points: [
-      { label: 'A', x: 1, y: 2 },
-      { label: 'B', x: 4, y: 2 },
-      { label: 'C', x: 4, y: 5 },
-      { label: 'D', x: 1, y: 5 }
+      {
+        label: 'A',
+        x: 1,
+        y: 2
+      },
+      {
+        label: 'B',
+        x: 4,
+        y: 2
+      },
+      {
+        label: 'C',
+        x: 4,
+        y: 5
+      },
+      {
+        label: 'D',
+        x: 1,
+        y: 5
+      }
     ]
   },
   options: ['6', '9', '12', '15'],
@@ -1048,9 +1147,11 @@ Ez valójában egy **négyzet** $3 \\times 3$-as. Területe: $3 \\cdot 3 = \\mat
 },
 {
   id: 'A-A-36',
+  slotId: 'A-A-36',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.4',
   title: 'Háromszög — hiányzó oldal',
   difficulty: 4,
@@ -1070,9 +1171,11 @@ Ez valójában egy **négyzet** $3 \\times 3$-as. Területe: $3 \\cdot 3 = \\mat
 },
 {
   id: 'A-A-37',
+  slotId: 'A-A-37',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'A',
+  contentSub: '3.1.2',
   thinkingSub: '2.3',
   title: 'Középpontos tükrözés',
   difficulty: 4,
@@ -1106,9 +1209,11 @@ $(3;-2) \\to (\\mathbf{-3;2})$.`
 },
 {
   id: 'A-A-38',
+  slotId: 'A-A-38',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'A',
+  contentSub: '3.1.2',
   thinkingSub: '2.3',
   title: 'Asztalterítő mintája — szimmetria',
   difficulty: 4,
@@ -1140,9 +1245,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-39',
+  slotId: 'A-A-39',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'A',
+  contentSub: '3.2.4',
   thinkingSub: '2.3',
   title: 'Kocka felszíne — hálóból',
   difficulty: 3,
@@ -1165,9 +1272,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-40',
+  slotId: 'A-A-40',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'A',
+  contentSub: '3.3.1',
   thinkingSub: '2.4',
   title: 'Túra — 3 szakasz',
   difficulty: 5,
@@ -1190,9 +1299,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-41',
+  slotId: 'A-A-41',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Terület — arány',
   difficulty: 4,
@@ -1211,9 +1322,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-42',
+  slotId: 'A-A-42',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Jelzőtábla — háromszög',
   difficulty: 3,
@@ -1233,9 +1346,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-43',
+  slotId: 'A-A-43',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'A',
+  contentSub: '3.3.3',
   thinkingSub: '2.3',
   title: 'Felezőpont',
   difficulty: 4,
@@ -1267,9 +1382,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-44',
+  slotId: 'A-A-44',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Rácsos alak területe',
   difficulty: 4,
@@ -1298,9 +1415,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-45',
+  slotId: 'A-A-45',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'A',
+  contentSub: '3.1.1',
   thinkingSub: '2.3',
   title: 'Szabályos nyolcszög szöge',
   difficulty: 5,
@@ -1317,9 +1436,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-46',
+  slotId: 'A-A-46',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'A',
+  contentSub: '3.2.4',
   thinkingSub: '2.3',
   title: 'Medence térfogata',
   difficulty: 4,
@@ -1342,9 +1463,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-47',
+  slotId: 'A-A-47',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'A',
+  contentSub: '3.1.2',
   thinkingSub: '2.3',
   title: 'Háromszög tükrözése',
   difficulty: 4,
@@ -1381,9 +1504,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-48',
+  slotId: 'A-A-48',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'A',
+  contentSub: '3.3.3',
   thinkingSub: '2.4',
   title: 'Térképen — úthossz',
   difficulty: 5,
@@ -1418,9 +1543,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-49',
+  slotId: 'A-A-49',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.2',
   thinkingLevel: 'A',
+  contentSub: '3.2.2',
   thinkingSub: '2.3',
   title: 'Befoglaló kocka — henger',
   difficulty: 5,
@@ -1443,9 +1570,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-A-50',
+  slotId: 'A-A-50',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'A',
+  contentSub: '3.1.3',
   thinkingSub: '2.3',
   title: 'Biztonsági zóna játszótéren',
   difficulty: 5,
@@ -1474,9 +1603,11 @@ A közös szimmetriák: **4 tengely**.`
 },
 {
   id: 'A-K-01',
+  slotId: 'A-K-01',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'K',
+  contentSub: '3.3.3',
   thinkingSub: '3.1',
   title: 'Kincskereső térkép',
   difficulty: 7,
@@ -1534,9 +1665,11 @@ A végpont **(7; 4)** → **② sziget**.`
 },
 {
   id: 'A-K-02',
+  slotId: 'A-K-02',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.2',
   title: 'Szabálytalan kert',
   difficulty: 7,
@@ -1582,9 +1715,11 @@ $5 + 6 + 5 + 3 = \\mathbf{19}$ négyzet → **19 m²**.`
 },
 {
   id: 'A-K-03',
+  slotId: 'A-K-03',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.5',
   title: 'Kocka festése',
   difficulty: 7,
@@ -1611,9 +1746,11 @@ Ellenőrzés: $8+12+6+1 = 27$ ✓
 },
 {
   id: 'A-K-04',
+  slotId: 'A-K-04',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.2',
   title: 'L-alakú kertterv',
   difficulty: 5,
@@ -1647,9 +1784,11 @@ $K = 2 \\cdot (14 + 9) = \\mathbf{46}$ m.`
 },
 {
   id: 'A-K-05',
+  slotId: 'A-K-05',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'K',
+  contentSub: '3.3.3',
   thinkingSub: '3.3',
   title: 'Hajózási útvonal',
   difficulty: 6,
@@ -1690,9 +1829,11 @@ $K = 2 \\cdot (14 + 9) = \\mathbf{46}$ m.`
 },
 {
   id: 'A-K-06',
+  slotId: 'A-K-06',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.2',
   title: 'Akvárium felszíne',
   difficulty: 6,
@@ -1719,9 +1860,11 @@ $K = 2 \\cdot (14 + 9) = \\mathbf{46}$ m.`
 },
 {
   id: 'A-K-07',
+  slotId: 'A-K-07',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'K',
+  contentSub: '3.1.2',
   thinkingSub: '3.3',
   title: 'Szimmetrikus kertrajz',
   difficulty: 6,
@@ -1755,9 +1898,11 @@ $K = 2 \\cdot (14 + 9) = \\mathbf{46}$ m.`
 },
 {
   id: 'A-K-08',
+  slotId: 'A-K-08',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.3',
   title: 'Lépcsős építmény térfogata',
   difficulty: 7,
@@ -1781,9 +1926,11 @@ $K = 2 \\cdot (14 + 9) = \\mathbf{46}$ m.`
 },
 {
   id: 'A-K-09',
+  slotId: 'A-K-09',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'K',
+  contentSub: '3.3.1',
   thinkingSub: '3.3',
   title: 'Túraútvonal égtájak szerint',
   difficulty: 7,
@@ -1813,9 +1960,11 @@ $K = 2 \\cdot (14 + 9) = \\mathbf{46}$ m.`
 },
 {
   id: 'A-K-10',
+  slotId: 'A-K-10',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'K',
+  contentSub: '3.3.3',
   thinkingSub: '3.3',
   title: 'Többlépcsős útvonal',
   difficulty: 6,
@@ -1851,9 +2000,11 @@ Végpont $(7;4)$: $x>0, y>0$ → **északkeletre**.`
 },
 {
   id: 'A-K-11',
+  slotId: 'A-K-11',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.5',
   title: 'Festett kocka — 1 oldal',
   difficulty: 6,
@@ -1871,9 +2022,11 @@ Végpont $(7;4)$: $x>0, y>0$ → **északkeletre**.`
 },
 {
   id: 'A-K-12',
+  slotId: 'A-K-12',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'K',
+  contentSub: '3.3.3',
   thinkingSub: '3.3',
   title: 'Kiállítás — tárlók elrendezése',
   difficulty: 6,
@@ -1890,10 +2043,26 @@ A szervezők egy új tárlót (T₅) szeretnének elhelyezni, amely **a már kij
     yMin: 0,
     yMax: 7,
     points: [
-      { label: 'T₁', x: 1, y: 2 },
-      { label: 'T₂', x: 5, y: 2 },
-      { label: 'T₃', x: 5, y: 6 },
-      { label: 'T₄', x: 1, y: 6 }
+      {
+        label: 'T₁',
+        x: 1,
+        y: 2
+      },
+      {
+        label: 'T₂',
+        x: 5,
+        y: 2
+      },
+      {
+        label: 'T₃',
+        x: 5,
+        y: 6
+      },
+      {
+        label: 'T₄',
+        x: 1,
+        y: 6
+      }
     ]
   },
   options: ['(2; 4)', '(3; 4)', '(3; 3)', '(4; 4)'],
@@ -1908,9 +2077,11 @@ A szervezők egy új tárlót (T₅) szeretnének elhelyezni, amely **a már kij
 },
 {
   id: 'A-K-13',
+  slotId: 'A-K-13',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'K',
+  contentSub: '3.1.2',
   thinkingSub: '3.3',
   title: 'Szimmetriatengelyek összetett alakzatnál',
   difficulty: 6,
@@ -1927,9 +2098,11 @@ A szervezők egy új tárlót (T₅) szeretnének elhelyezni, amely **a már kij
 },
 {
   id: 'A-K-14',
+  slotId: 'A-K-14',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.2',
   thinkingLevel: 'K',
+  contentSub: '3.2.2',
   thinkingSub: '3.3',
   title: 'Legkisebb befoglaló kocka',
   difficulty: 6,
@@ -1958,9 +2131,11 @@ A szervezők egy új tárlót (T₅) szeretnének elhelyezni, amely **a már kij
 },
 {
   id: 'A-K-15',
+  slotId: 'A-K-15',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.5',
   title: 'Festett kocka — belseje',
   difficulty: 6,
@@ -1978,9 +2153,11 @@ A szervezők egy új tárlót (T₅) szeretnének elhelyezni, amely **a már kij
 },
 {
   id: 'A-K-16',
+  slotId: 'A-K-16',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'K',
+  contentSub: '3.3.3',
   thinkingSub: '3.3',
   title: 'Kincskeresés — rövidebb út',
   difficulty: 6,
@@ -2018,9 +2195,11 @@ $A$ **közelebb**, távolsága **4 egység**.`
 },
 {
   id: 'A-K-17',
+  slotId: 'A-K-17',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'K',
+  contentSub: '3.1.2',
   thinkingSub: '3.3',
   title: 'Tükrözés és eltolás',
   difficulty: 6,
@@ -2047,9 +2226,11 @@ $A$ **közelebb**, távolsága **4 egység**.`
 },
 {
   id: 'A-K-18',
+  slotId: 'A-K-18',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'K',
+  contentSub: '3.1.1',
   thinkingSub: '3.3',
   title: 'Ismeretlen szabályos sokszög',
   difficulty: 6,
@@ -2072,9 +2253,11 @@ $40n = 360 \\Rightarrow n = \\mathbf{9}$.`
 },
 {
   id: 'A-K-19',
+  slotId: 'A-K-19',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.5',
   title: 'Festett kocka 4×4×4 — 2 oldal',
   difficulty: 7,
@@ -2092,9 +2275,11 @@ $40n = 360 \\Rightarrow n = \\mathbf{9}$.`
 },
 {
   id: 'A-K-20',
+  slotId: 'A-K-20',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.3',
   title: 'Kert — téglalap + háromszög',
   difficulty: 6,
@@ -2118,9 +2303,11 @@ $T = 40 + 12 = \\mathbf{52}$ m².`
 },
 {
   id: 'A-K-21',
+  slotId: 'A-K-21',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'K',
+  contentSub: '3.1.2',
   thinkingSub: '3.3',
   title: 'Kettős tükrözés',
   difficulty: 7,
@@ -2149,9 +2336,11 @@ Két egymásra merőleges tengelyre tükrözés = **középpontos tükrözés** 
 },
 {
   id: 'A-K-22',
+  slotId: 'A-K-22',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'K',
+  contentSub: '3.1.1',
   thinkingSub: '3.2',
   title: 'Háromszög típusa szög alapján',
   difficulty: 6,
@@ -2171,9 +2360,11 @@ Két egymásra merőleges tengelyre tükrözés = **középpontos tükrözés** 
 },
 {
   id: 'A-K-23',
+  slotId: 'A-K-23',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.2',
   thinkingLevel: 'K',
+  contentSub: '3.2.2',
   thinkingSub: '3.3',
   title: 'Dobozba pakolás — több réteg',
   difficulty: 6,
@@ -2196,9 +2387,11 @@ Két egymásra merőleges tengelyre tükrözés = **középpontos tükrözés** 
 },
 {
   id: 'A-K-24',
+  slotId: 'A-K-24',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'K',
+  contentSub: '3.1.1',
   thinkingSub: '3.2',
   title: 'Sokszög belső szögei — hatszög',
   difficulty: 6,
@@ -2221,9 +2414,11 @@ Szabályos hatszögnél minden szög egyenlő: $\\dfrac{720°}{6} = \\mathbf{120
 },
 {
   id: 'A-K-25',
+  slotId: 'A-K-25',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'K',
+  contentSub: '3.3.1',
   thinkingSub: '3.3',
   title: 'Navigáció égtájjal — visszaút',
   difficulty: 6,
@@ -2235,10 +2430,22 @@ Szabályos hatszögnél minden szög egyenlő: $\\dfrac{720°}{6} = \\mathbf{120
     type: 'compass',
     center: 'S',
     points: [
-      { label: 'É3', direction: 'N' },
-      { label: 'K4', direction: 'E' },
-      { label: 'D1', direction: 'S' },
-      { label: 'Ny2', direction: 'W' }
+      {
+        label: 'É3',
+        direction: 'N'
+      },
+      {
+        label: 'K4',
+        direction: 'E'
+      },
+      {
+        label: 'D1',
+        direction: 'S'
+      },
+      {
+        label: 'Ny2',
+        direction: 'W'
+      }
     ]
   },
   options: ['ÉK, 4 km', 'ÉK, 6 km', 'É, 2 km', 'K, 2 km'],
@@ -2257,9 +2464,11 @@ Manhattan-távolság: $|2| + |2| = \\mathbf{4}$ km.`
 },
 {
   id: 'A-K-26',
+  slotId: 'A-K-26',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'K',
+  contentSub: '3.1.2',
   thinkingSub: '3.2',
   title: 'Forgásszimmetria',
   difficulty: 6,
@@ -2276,9 +2485,11 @@ Manhattan-távolság: $|2| + |2| = \\mathbf{4}$ km.`
 },
 {
   id: 'A-K-27',
+  slotId: 'A-K-27',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.3',
   title: 'Tó területének becslése',
   difficulty: 6,
@@ -2300,9 +2511,11 @@ Manhattan-távolság: $|2| + |2| = \\mathbf{4}$ km.`
 },
 {
   id: 'A-K-28',
+  slotId: 'A-K-28',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.1',
   thinkingLevel: 'K',
+  contentSub: '3.2.1',
   thinkingSub: '3.3',
   title: 'Kocka hálójának kiválasztása',
   difficulty: 6,
@@ -2318,9 +2531,11 @@ Manhattan-távolság: $|2| + |2| = \\mathbf{4}$ km.`
 },
 {
   id: 'A-K-29',
+  slotId: 'A-K-29',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.3',
   title: 'Képkeret — belső négyzettel',
   difficulty: 6,
@@ -2341,9 +2556,11 @@ Manhattan-távolság: $|2| + |2| = \\mathbf{4}$ km.`
 },
 {
   id: 'A-K-30',
+  slotId: 'A-K-30',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'K',
+  contentSub: '3.3.1',
   thinkingSub: '3.3',
   title: 'Irányok és koordináta',
   difficulty: 6,
@@ -2371,9 +2588,11 @@ $(-2; 1) + (3; -3) = (\\mathbf{1; -2})$.`
 },
 {
   id: 'A-K-31',
+  slotId: 'A-K-31',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.3',
   title: 'Melyik nagyobb? — térfogat',
   difficulty: 6,
@@ -2395,9 +2614,11 @@ Különbség: $216 - 180 = \\mathbf{36}$ cm³. A **kocka** nagyobb.`
 },
 {
   id: 'A-K-32',
+  slotId: 'A-K-32',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'K',
+  contentSub: '3.3.3',
   thinkingSub: '3.3',
   title: 'Négy pont — milyen alakzat?',
   difficulty: 6,
@@ -2440,9 +2661,11 @@ $T = 4 \\cdot 3 = \\mathbf{12}$ területegység.`
 },
 {
   id: 'A-K-33',
+  slotId: 'A-K-33',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.1',
   thinkingLevel: 'K',
+  contentSub: '3.2.1',
   thinkingSub: '3.3',
   title: 'Nem kocka-háló',
   difficulty: 6,
@@ -2458,9 +2681,11 @@ $T = 4 \\cdot 3 = \\mathbf{12}$ területegység.`
 },
 {
   id: 'A-K-34',
+  slotId: 'A-K-34',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'K',
+  contentSub: '3.1.2',
   thinkingSub: '3.3',
   title: 'Téglalap vs négyzet — tengelyek',
   difficulty: 6,
@@ -2479,9 +2704,11 @@ $T = 4 \\cdot 3 = \\mathbf{12}$ területegység.`
 },
 {
   id: 'A-K-35',
+  slotId: 'A-K-35',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.5',
   title: 'Festett kocka 5×5×5 — 3 oldal',
   difficulty: 7,
@@ -2499,9 +2726,11 @@ $T = 4 \\cdot 3 = \\mathbf{12}$ területegység.`
 },
 {
   id: 'A-K-36',
+  slotId: 'A-K-36',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.3',
   title: 'Háromszög a koordinátarendszerben',
   difficulty: 6,
@@ -2542,9 +2771,11 @@ $T = \\dfrac{6 \\cdot 4}{2} = \\mathbf{12}$.`
 },
 {
   id: 'A-K-37',
+  slotId: 'A-K-37',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.3',
   title: 'Tó területének pontos becslése',
   difficulty: 6,
@@ -2555,11 +2786,27 @@ $T = \\dfrac{6 \\cdot 4}{2} = \\mathbf{12}$.`
     w: 8,
     h: 8,
     shadedCells: [
-      [2, 2], [3, 2], [4, 2],
-      [1, 3], [2, 3], [3, 3], [4, 3], [5, 3],
-      [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4],
-      [2, 5], [3, 5], [4, 5], [5, 5],
-      [3, 6], [4, 6], [5, 6]
+      [2, 2],
+      [3, 2],
+      [4, 2],
+      [1, 3],
+      [2, 3],
+      [3, 3],
+      [4, 3],
+      [5, 3],
+      [1, 4],
+      [2, 4],
+      [3, 4],
+      [4, 4],
+      [5, 4],
+      [6, 4],
+      [2, 5],
+      [3, 5],
+      [4, 5],
+      [5, 5],
+      [3, 6],
+      [4, 6],
+      [5, 6]
     ]
   },
   options: ['12 m²', '15 m²', '18 m²', '21 m²'],
@@ -2574,9 +2821,11 @@ $T = \\dfrac{6 \\cdot 4}{2} = \\mathbf{12}$.`
 },
 {
   id: 'A-K-38',
+  slotId: 'A-K-38',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'K',
+  contentSub: '3.3.1',
   thinkingSub: '3.4',
   title: 'Visszatérés — vektorösszeg',
   difficulty: 7,
@@ -2608,9 +2857,11 @@ $y$: $3 + 2 - 4 + y = 0 \\Rightarrow y = -1$.
 },
 {
   id: 'A-K-39',
+  slotId: 'A-K-39',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.3',
   title: 'Medence csempézése — alj és oldalak',
   difficulty: 7,
@@ -2638,9 +2889,11 @@ $\\dfrac{400000}{400} = \\mathbf{1000}$ db.`
 },
 {
   id: 'A-K-40',
+  slotId: 'A-K-40',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'K',
+  contentSub: '3.1.1',
   thinkingSub: '3.3',
   title: 'Szabályos 12-szög',
   difficulty: 7,
@@ -2658,9 +2911,11 @@ Egy szög: $\\dfrac{1800°}{12} = \\mathbf{150°}$.`
 },
 {
   id: 'A-K-41',
+  slotId: 'A-K-41',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.2',
   thinkingLevel: 'K',
+  contentSub: '3.2.2',
   thinkingSub: '3.3',
   title: 'Raktár — dobozok',
   difficulty: 7,
@@ -2682,9 +2937,11 @@ Egy szög: $\\dfrac{1800°}{12} = \\mathbf{150°}$.`
 },
 {
   id: 'A-K-42',
+  slotId: 'A-K-42',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'K',
+  contentSub: '3.1.2',
   thinkingSub: '3.2',
   title: 'Csillag szimmetriatengelyei',
   difficulty: 6,
@@ -2701,9 +2958,11 @@ Egy szög: $\\dfrac{1800°}{12} = \\mathbf{150°}$.`
 },
 {
   id: 'A-K-43',
+  slotId: 'A-K-43',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.1',
   thinkingLevel: 'K',
+  contentSub: '3.2.1',
   thinkingSub: '3.3',
   title: 'Háló területe → felszín',
   difficulty: 6,
@@ -2721,9 +2980,11 @@ $a^2 = 9 \\Rightarrow a = \\mathbf{3}$ cm.`
 },
 {
   id: 'A-K-44',
+  slotId: 'A-K-44',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'K',
+  contentSub: '3.3.3',
   thinkingSub: '3.3',
   title: 'A negyedik csúcs',
   difficulty: 7,
@@ -2761,9 +3022,11 @@ $\\overrightarrow{AB} = (5;0)$. Ezért $D = C - (5;0) = (7-5; 3-0) = (\\mathbf{2
 },
 {
   id: 'A-K-45',
+  slotId: 'A-K-45',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'K',
+  contentSub: '3.1.3',
   thinkingSub: '3.3',
   title: 'Körgyűrű becslés',
   difficulty: 7,
@@ -2784,13 +3047,15 @@ $\\overrightarrow{AB} = (5;0)$. Ezért $D = C - (5;0) = (7-5; 3-0) = (\\mathbf{2
 },
 {
   id: 'A-K-46',
+  slotId: 'A-K-46',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.3',
   title: 'Medence feltöltése',
   difficulty: 7,
-  scenario: `Egy medence alakja **téglatest**, méretei **8 m × 3 m × 1{,}5 m**. A vizet **80 liter/perc** sebességgel töltik.`,
+  scenario: 'Egy medence alakja **téglatest**, méretei **8 m × 3 m × 1{,}5 m**. A vizet **80 liter/perc** sebességgel töltik.',
   question: 'Hány **óra** alatt telik meg **színig** a medence?',
   visual: {
     type: 'box3d',
@@ -2812,9 +3077,11 @@ $\\overrightarrow{AB} = (5;0)$. Ezért $D = C - (5;0) = (7-5; 3-0) = (\\mathbf{2
 },
 {
   id: 'A-K-47',
+  slotId: 'A-K-47',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.3',
   title: 'Fél akvárium',
   difficulty: 6,
@@ -2839,9 +3106,11 @@ Fele: $\\mathbf{30}$ l.`
 },
 {
   id: 'A-K-48',
+  slotId: 'A-K-48',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'K',
+  contentSub: '3.2.4',
   thinkingSub: '3.5',
   title: 'Ajándékcsomag — selyemszalag',
   difficulty: 7,
@@ -2852,7 +3121,11 @@ Fele: $\\mathbf{30}$ l.`
   question: 'Hány cm szalag kell összesen?',
   visual: {
     type: 'box3d',
-    box: { l: 12, w: 12, h: 12 },
+    box: {
+      l: 12,
+      w: 12,
+      h: 12
+    },
     cubeEdge: 12,
     unit: 'cm'
   },
@@ -2869,9 +3142,11 @@ Fele: $\\mathbf{30}$ l.`
 },
 {
   id: 'A-K-49',
+  slotId: 'A-K-49',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'K',
+  contentSub: '3.1.2',
   thinkingSub: '3.3',
   title: 'Labirintus — szimmetria',
   difficulty: 6,
@@ -2885,11 +3160,26 @@ A labirintus a **függőleges középtengelyre** szimmetrikus.`,
     type: 'symmetryHalf',
     axis: 'y',
     halfPoints: [
-      { x: 1, y: 1 },
-      { x: 1, y: 2 },
-      { x: 1, y: 3 },
-      { x: 2, y: 3 },
-      { x: 3, y: 3 }
+      {
+        x: 1,
+        y: 1
+      },
+      {
+        x: 1,
+        y: 2
+      },
+      {
+        x: 1,
+        y: 3
+      },
+      {
+        x: 2,
+        y: 3
+      },
+      {
+        x: 3,
+        y: 3
+      }
     ]
   },
   options: ['5', '8', '9', '10'],
@@ -2907,9 +3197,11 @@ A labirintus a **függőleges középtengelyre** szimmetrikus.`,
 },
 {
   id: 'A-K-50',
+  slotId: 'A-K-50',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'K',
+  contentSub: '3.3.3',
   thinkingSub: '3.5',
   title: 'Háromszög tükrözése koordinátarendszerben',
   difficulty: 7,
@@ -2926,9 +3218,21 @@ A háromszöget az $x$-tengelyre tükrözzük, majd az eredményt **2 egységgel
     yMin: -5,
     yMax: 5,
     points: [
-      { label: 'A', x: 2, y: 1 },
-      { label: 'B', x: 5, y: 1 },
-      { label: 'C', x: 4, y: 4 }
+      {
+        label: 'A',
+        x: 2,
+        y: 1
+      },
+      {
+        label: 'B',
+        x: 5,
+        y: 1
+      },
+      {
+        label: 'C',
+        x: 4,
+        y: 4
+      }
     ]
   },
   options: ['(4; −2)', '(4; 2)', '(4; −6)', '(−4; 4)'],
@@ -2946,9 +3250,11 @@ A háromszöget az $x$-tengelyre tükrözzük, majd az eredményt **2 egységgel
 },
 {
   id: 'A-T-01',
+  slotId: 'A-T-01',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.3',
   title: 'Tengelyes tükörkép',
   difficulty: 2,
@@ -2971,9 +3277,11 @@ A háromszöget az $x$-tengelyre tükrözzük, majd az eredményt **2 egységgel
 },
 {
   id: 'A-T-02',
+  slotId: 'A-T-02',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'T',
+  contentSub: '3.3.1',
   thinkingSub: '1.3',
   title: 'Égtájak — térkép',
   difficulty: 2,
@@ -3004,9 +3312,11 @@ A háromszöget az $x$-tengelyre tükrözzük, majd az eredményt **2 egységgel
 },
 {
   id: 'A-T-03',
+  slotId: 'A-T-03',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'T',
+  contentSub: '3.1.1',
   thinkingSub: '1.1',
   title: 'Háromszög oldalai',
   difficulty: 3,
@@ -3028,9 +3338,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-04',
+  slotId: 'A-T-04',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.1',
   thinkingLevel: 'T',
+  contentSub: '3.2.1',
   thinkingSub: '1.3',
   title: 'Kocka hálója',
   difficulty: 3,
@@ -3052,9 +3364,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-05',
+  slotId: 'A-T-05',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.1',
   title: 'Téglalap kerülete — origami',
   difficulty: 1,
@@ -3079,9 +3393,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-06',
+  slotId: 'A-T-06',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.1',
   title: 'Pizzaszelet — téglalap területe',
   difficulty: 2,
@@ -3106,9 +3422,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-07',
+  slotId: 'A-T-07',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'T',
+  contentSub: '3.3.1',
   thinkingSub: '1.3',
   title: 'Kerékpárút — égtáj',
   difficulty: 1,
@@ -3135,9 +3453,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-08',
+  slotId: 'A-T-08',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'T',
+  contentSub: '3.1.1',
   thinkingSub: '1.1',
   title: 'Szabályos háromszög kerülete',
   difficulty: 2,
@@ -3160,9 +3480,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-09',
+  slotId: 'A-T-09',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'T',
+  contentSub: '3.3.3',
   thinkingSub: '1.3',
   title: 'Csillagkép pontja',
   difficulty: 2,
@@ -3208,9 +3530,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-10',
+  slotId: 'A-T-10',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.3',
   title: 'Pillangó szimmetria',
   difficulty: 2,
@@ -3244,9 +3568,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-11',
+  slotId: 'A-T-11',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.1',
   thinkingLevel: 'T',
+  contentSub: '3.2.1',
   thinkingSub: '1.3',
   title: 'Parketta mintázat',
   difficulty: 3,
@@ -3279,9 +3605,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-12',
+  slotId: 'A-T-12',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'T',
+  contentSub: '3.2.4',
   thinkingSub: '1.1',
   title: 'Kocka térfogata',
   difficulty: 2,
@@ -3308,9 +3636,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-13',
+  slotId: 'A-T-13',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.1',
   title: 'Téglalap területe — csempe',
   difficulty: 1,
@@ -3335,9 +3665,11 @@ $K = 5 + 5 + 8 = \\mathbf{18}$ cm.`
 },
 {
   id: 'A-T-14',
+  slotId: 'A-T-14',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'T',
+  contentSub: '3.1.1',
   thinkingSub: '1.2',
   title: 'Óramutatók szöge',
   difficulty: 2,
@@ -3359,9 +3691,11 @@ Egy óraosztás: $360° / 12 = 30°$.
 },
 {
   id: 'A-T-15',
+  slotId: 'A-T-15',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.3',
   title: 'Betű — vízszintes tengelyes tükörkép',
   difficulty: 2,
@@ -3384,9 +3718,11 @@ A helyes válasz: **B**.`
 },
 {
   id: 'A-T-16',
+  slotId: 'A-T-16',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'T',
+  contentSub: '3.3.3',
   thinkingSub: '1.3',
   title: 'Rajzterem koordinátái',
   difficulty: 2,
@@ -3399,9 +3735,21 @@ A helyes válasz: **B**.`
     yMin: 0,
     yMax: 6,
     points: [
-      { label: 'F', x: 2, y: 1 },
-      { label: 'K', x: 4, y: 3 },
-      { label: 'R', x: 1, y: 4 }
+      {
+        label: 'F',
+        x: 2,
+        y: 1
+      },
+      {
+        label: 'K',
+        x: 4,
+        y: 3
+      },
+      {
+        label: 'R',
+        x: 1,
+        y: 4
+      }
     ]
   },
   options: ['F', 'K', 'R', 'Mindhárom azonos magasságban'],
@@ -3417,9 +3765,11 @@ A helyes válasz: **R**.`
 },
 {
   id: 'A-T-17',
+  slotId: 'A-T-17',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'T',
+  contentSub: '3.3.3',
   thinkingSub: '1.3',
   title: 'Koordináta leolvasása',
   difficulty: 2,
@@ -3458,9 +3808,11 @@ A helyes válasz: **R**.`
 },
 {
   id: 'A-T-18',
+  slotId: 'A-T-18',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.3',
   title: 'Zászló szimmetriatengelye',
   difficulty: 2,
@@ -3485,9 +3837,11 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
 },
 {
   id: 'A-T-19',
+  slotId: 'A-T-19',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'T',
+  contentSub: '3.2.4',
   thinkingSub: '1.1',
   title: 'Téglatest térfogata — doboz',
   difficulty: 2,
@@ -3513,9 +3867,11 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
 },
 {
   id: 'A-T-20',
+  slotId: 'A-T-20',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.1',
   title: 'Háromszög kerülete — vitorla',
   difficulty: 2,
@@ -3535,9 +3891,11 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
 },
 {
   id: 'A-T-21',
+  slotId: 'A-T-21',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.1',
   title: 'Téglalap kerülete — virágágyás',
   difficulty: 1,
@@ -3558,9 +3916,11 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
 },
 {
   id: 'A-T-22',
+  slotId: 'A-T-22',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.2',
   title: 'Tetris-mintázat területe',
   difficulty: 2,
@@ -3593,9 +3953,11 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
 },
 {
   id: 'A-T-23',
+  slotId: 'A-T-23',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.1',
   title: 'Négyzet területe — fénykép',
   difficulty: 1,
@@ -3616,9 +3978,11 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
 },
 {
   id: 'A-T-24',
+  slotId: 'A-T-24',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'T',
+  contentSub: '3.1.1',
   thinkingSub: '1.2',
   title: 'Szabályos háromszög szöge',
   difficulty: 1,
@@ -3638,9 +4002,11 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
 },
 {
   id: 'A-T-25',
+  slotId: 'A-T-25',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'T',
+  contentSub: '3.1.1',
   thinkingSub: '1.2',
   title: 'Négyzet szöge',
   difficulty: 1,
@@ -3661,9 +4027,11 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
 },
 {
   id: 'A-T-26',
+  slotId: 'A-T-26',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.2',
   title: 'L-alak kerülete — parkoló',
   difficulty: 3,
@@ -3671,8 +4039,14 @@ A téglalap függőleges felezővonalára is tükrös (a sávok ott is egybeesne
   question: 'Mekkora a parkoló **kerülete**?',
   visual: {
     type: 'polygonL',
-    outer: { w: 7, h: 5 },
-    cut: { w: 3, h: 2 },
+    outer: {
+      w: 7,
+      h: 5
+    },
+    cut: {
+      w: 3,
+      h: 2
+    },
     unit: 'm'
   },
   options: ['17 m', '19 m', '22 m', '24 m'],
@@ -3684,9 +4058,11 @@ $K = 2 \\cdot (7 + 5) = 2 \\cdot 12 = \\mathbf{24}$ m.`
 },
 {
   id: 'A-T-27',
+  slotId: 'A-T-27',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'T',
+  contentSub: '3.3.3',
   thinkingSub: '1.3',
   title: 'Origó koordinátái',
   difficulty: 1,
@@ -3713,9 +4089,11 @@ $K = 2 \\cdot (7 + 5) = 2 \\cdot 12 = \\mathbf{24}$ m.`
 },
 {
   id: 'A-T-28',
+  slotId: 'A-T-28',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.3',
   title: 'Rácsos terület — parketta',
   difficulty: 2,
@@ -3741,9 +4119,11 @@ $K = 2 \\cdot (7 + 5) = 2 \\cdot 12 = \\mathbf{24}$ m.`
 },
 {
   id: 'A-T-29',
+  slotId: 'A-T-29',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.1',
   title: 'L-alak területe — kis telek',
   difficulty: 3,
@@ -3768,9 +4148,11 @@ $K = 2 \\cdot (7 + 5) = 2 \\cdot 12 = \\mathbf{24}$ m.`
 },
 {
   id: 'A-T-30',
+  slotId: 'A-T-30',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'T',
+  contentSub: '3.3.1',
   thinkingSub: '1.3',
   title: 'Hajó fordulás',
   difficulty: 2,
@@ -3780,7 +4162,10 @@ $K = 2 \\cdot (7 + 5) = 2 \\cdot 12 = \\mathbf{24}$ m.`
     type: 'compass',
     center: 'H',
     points: [
-      { label: 'indul', direction: 'SE' }
+      {
+        label: 'indul',
+        direction: 'SE'
+      }
     ]
   },
   options: ['Északkeletre', 'Északnyugatra', 'Délnyugatra', 'Keletre'],
@@ -3794,9 +4179,11 @@ A helyes válasz: **Északkeletre**.`
 },
 {
   id: 'A-T-31',
+  slotId: 'A-T-31',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.3',
   title: 'Origami kihajtogatás',
   difficulty: 2,
@@ -3806,9 +4193,18 @@ A helyes válasz: **Északkeletre**.`
     type: 'symmetryHalf',
     axis: 'y',
     halfPoints: [
-      { x: 1, y: 1 },
-      { x: 2, y: 3 },
-      { x: 1, y: 4 }
+      {
+        x: 1,
+        y: 1
+      },
+      {
+        x: 2,
+        y: 3
+      },
+      {
+        x: 1,
+        y: 4
+      }
     ]
   },
   options: ['(3; 1)', '(4; 3)', '(5; 1)', '(4; 4)'],
@@ -3826,9 +4222,11 @@ A felsorolt négy válaszból a **(4; 3)** az egyetlen valódi tükörkép.`
 },
 {
   id: 'A-T-32',
+  slotId: 'A-T-32',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.3',
   title: 'Betű tükörképe — M',
   difficulty: 2,
@@ -3850,9 +4248,11 @@ A helyes válasz: **W**.`
 },
 {
   id: 'A-T-33',
+  slotId: 'A-T-33',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'T',
+  contentSub: '3.2.4',
   thinkingSub: '1.1',
   title: 'Kocka felszíne — játékkocka',
   difficulty: 2,
@@ -3875,9 +4275,11 @@ A helyes válasz: **W**.`
 },
 {
   id: 'A-T-34',
+  slotId: 'A-T-34',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.3',
   title: 'Szimmetriatengely — betű',
   difficulty: 2,
@@ -3896,9 +4298,11 @@ A helyes válasz: **W**.`
 },
 {
   id: 'A-T-35',
+  slotId: 'A-T-35',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'T',
+  contentSub: '3.3.3',
   thinkingSub: '1.3',
   title: 'Síknegyed meghatározása',
   difficulty: 2,
@@ -3925,9 +4329,11 @@ A helyes válasz: **W**.`
 },
 {
   id: 'A-T-36',
+  slotId: 'A-T-36',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'T',
+  contentSub: '3.1.1',
   thinkingSub: '1.2',
   title: 'Sokszög megnevezése',
   difficulty: 1,
@@ -3944,9 +4350,11 @@ A helyes válasz: **W**.`
 },
 {
   id: 'A-T-37',
+  slotId: 'A-T-37',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'T',
+  contentSub: '3.3.3',
   thinkingSub: '1.3',
   title: 'Kincseshelyek olvasása',
   difficulty: 2,
@@ -3986,9 +4394,11 @@ A helyes válasz: **W**.`
 },
 {
   id: 'A-T-38',
+  slotId: 'A-T-38',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.1',
   thinkingLevel: 'T',
+  contentSub: '3.2.1',
   thinkingSub: '1.3',
   title: 'Kocka — felülnézet',
   difficulty: 2,
@@ -3997,10 +4407,22 @@ A helyes válasz: **W**.`
   visual: {
     type: 'comparison',
     shapes: [
-      { label: 'A', kind: '1×4 sor' },
-      { label: 'B', kind: '2×2 négyzet' },
-      { label: 'C', kind: '1×1 négyzet' },
-      { label: 'D', kind: '4×4 négyzet' }
+      {
+        label: 'A',
+        kind: '1×4 sor'
+      },
+      {
+        label: 'B',
+        kind: '2×2 négyzet'
+      },
+      {
+        label: 'C',
+        kind: '1×1 négyzet'
+      },
+      {
+        label: 'D',
+        kind: '4×4 négyzet'
+      }
     ]
   },
   options: ['A (1×4 sor)', 'B (2×2)', 'C (1×1)', 'D (4×4)'],
@@ -4014,9 +4436,11 @@ Négy kocka egymás mellett egyenes vonalban — fentről nézve **négy négyze
 },
 {
   id: 'A-T-39',
+  slotId: 'A-T-39',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'T',
+  contentSub: '3.2.4',
   thinkingSub: '1.1',
   title: 'Akvárium térfogata',
   difficulty: 2,
@@ -4042,9 +4466,11 @@ Négy kocka egymás mellett egyenes vonalban — fentről nézve **négy négyze
 },
 {
   id: 'A-T-40',
+  slotId: 'A-T-40',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.4',
   thinkingLevel: 'T',
+  contentSub: '3.2.4',
   thinkingSub: '1.1',
   title: 'Téglatest felszíne — kicsi doboz',
   difficulty: 3,
@@ -4067,9 +4493,11 @@ Négy kocka egymás mellett egyenes vonalban — fentről nézve **négy négyze
 },
 {
   id: 'A-T-41',
+  slotId: 'A-T-41',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.3',
   title: 'Pont vízszintes tükörképe',
   difficulty: 2,
@@ -4092,9 +4520,11 @@ Négy kocka egymás mellett egyenes vonalban — fentről nézve **négy négyze
 },
 {
   id: 'A-T-42',
+  slotId: 'A-T-42',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.2',
   title: 'Tetőcserép — sorok',
   difficulty: 2,
@@ -4114,9 +4544,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'A-T-43',
+  slotId: 'A-T-43',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.3',
   thinkingLevel: 'T',
+  contentSub: '3.3.3',
   thinkingSub: '1.3',
   title: 'Kincseshajó távolsága',
   difficulty: 2,
@@ -4146,9 +4578,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'A-T-44',
+  slotId: 'A-T-44',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.2',
   thinkingLevel: 'T',
+  contentSub: '3.1.2',
   thinkingSub: '1.2',
   title: 'Szabályos hatszög szimmetriái',
   difficulty: 3,
@@ -4165,9 +4599,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'A-T-45',
+  slotId: 'A-T-45',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.2.1',
   thinkingLevel: 'T',
+  contentSub: '3.2.1',
   thinkingSub: '1.3',
   title: 'Kocka nézete',
   difficulty: 2,
@@ -4190,9 +4626,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'A-T-46',
+  slotId: 'A-T-46',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.1',
   title: 'Csempefedés — darabszám',
   difficulty: 3,
@@ -4213,9 +4651,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'A-T-47',
+  slotId: 'A-T-47',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'T',
+  contentSub: '3.1.1',
   thinkingSub: '1.2',
   title: 'Háromszög belső szögei',
   difficulty: 1,
@@ -4235,9 +4675,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'A-T-48',
+  slotId: 'A-T-48',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.1',
   thinkingLevel: 'T',
+  contentSub: '3.1.1',
   thinkingSub: '1.2',
   title: 'Négyszög belső szögei',
   difficulty: 2,
@@ -4258,9 +4700,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'A-T-49',
+  slotId: 'A-T-49',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.1.3',
   thinkingLevel: 'T',
+  contentSub: '3.1.3',
   thinkingSub: '1.3',
   title: 'Rácsos alakzat területe',
   difficulty: 2,
@@ -4287,9 +4731,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'A-T-50',
+  slotId: 'A-T-50',
+  grade: 6,
   contentArea: 'A',
-  contentSub: '3.3.1',
   thinkingLevel: 'T',
+  contentSub: '3.3.1',
   thinkingSub: '1.3',
   title: 'Hajó délre',
   difficulty: 2,
@@ -4319,9 +4765,11 @@ $5 \\cdot 12 = \\mathbf{60}$ cserép.`
 },
 {
   id: 'H-A-01',
+  slotId: 'H-A-01',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'A',
+  contentSub: '2.2.1',
   thinkingSub: '2.3',
   title: 'Recept arányosítása',
   difficulty: 4,
@@ -4368,9 +4816,11 @@ Más megoldás: $600 \\cdot \\tfrac{6}{4} = 600 \\cdot 1{,}5 = 900$ ml.`
 },
 {
   id: 'H-A-02',
+  slotId: 'H-A-02',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Százalékalap',
   difficulty: 5,
@@ -4404,9 +4854,11 @@ Ellenőrzés: $25 \\cdot 0{,}6 = 15$ lány. ✓`
 },
 {
   id: 'H-A-03',
+  slotId: 'H-A-03',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Mozaik mintázat',
   difficulty: 4,
@@ -4445,9 +4897,11 @@ $a_n = 1 + 2(n-1) = 2n - 1$
 },
 {
   id: 'H-A-04',
+  slotId: 'H-A-04',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.3',
   thinkingLevel: 'A',
+  contentSub: '2.1.3',
   thinkingSub: '2.4',
   title: 'Telefondíj — hozzárendelési szabály',
   difficulty: 5,
@@ -4475,9 +4929,11 @@ $\\text{havidíj} = 2500 + 12 \\cdot 45 = 2500 + 540 = \\mathbf{3040}$ Ft.`
 },
 {
   id: 'H-A-05',
+  slotId: 'H-A-05',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.2',
   thinkingLevel: 'A',
+  contentSub: '2.2.2',
   thinkingSub: '2.3',
   title: 'Térkép méretaránya',
   difficulty: 4,
@@ -4509,9 +4965,11 @@ $6 \\cdot 50\\,000 = 300\\,000$ cm.
 },
 {
   id: 'H-A-06',
+  slotId: 'H-A-06',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Kabát leárazása',
   difficulty: 4,
@@ -4543,9 +5001,11 @@ Más módon: $12\\,000 \\cdot 0{,}75 = 9\\,000$ Ft.`
 },
 {
   id: 'H-A-07',
+  slotId: 'H-A-07',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.3',
   thinkingLevel: 'A',
+  contentSub: '2.1.3',
   thinkingSub: '2.4',
   title: 'Taxi viteldíj',
   difficulty: 4,
@@ -4573,9 +5033,11 @@ $\\text{díj} = 800 + 280 \\cdot 7 = 800 + 1960 = \\mathbf{2760}$ Ft.`
 },
 {
   id: 'H-A-08',
+  slotId: 'H-A-08',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'A',
+  contentSub: '2.2.1',
   thinkingSub: '2.3',
   title: 'Gyümölcskosár',
   difficulty: 4,
@@ -4611,9 +5073,11 @@ Körte: $2 \\cdot 6 = 12$. Ellenőrzés: $18 + 12 = 30$ ✓`
 },
 {
   id: 'H-A-09',
+  slotId: 'H-A-09',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'A',
+  contentSub: '2.1.4',
   thinkingSub: '2.2',
   title: 'Autó üzemanyag',
   difficulty: 4,
@@ -4641,9 +5105,11 @@ Maradék: $50 - 21 = \\mathbf{29}$ liter.`
 },
 {
   id: 'H-A-10',
+  slotId: 'H-A-10',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'A',
+  contentSub: '2.4.1',
   thinkingSub: '2.2',
   title: 'Baktériumszaporodás',
   difficulty: 5,
@@ -4667,9 +5133,11 @@ Maradék: $50 - 21 = \\mathbf{29}$ liter.`
 },
 {
   id: 'H-A-11',
+  slotId: 'H-A-11',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'A',
+  contentSub: '2.3.2',
   thinkingSub: '2.3',
   title: 'Ismeretlen szám',
   difficulty: 4,
@@ -4700,9 +5168,11 @@ Ellenőrzés: $4 \\cdot 7 + 7 = 28 + 7 = 35$ ✓`
 },
 {
   id: 'H-A-12',
+  slotId: 'H-A-12',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.2',
   thinkingLevel: 'A',
+  contentSub: '2.1.2',
   thinkingSub: '2.1',
   title: 'Zsebpénz növekedése',
   difficulty: 4,
@@ -4748,9 +5218,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-13',
+  slotId: 'H-A-13',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Százalékalap — 60% = 15',
   difficulty: 4,
@@ -4778,9 +5250,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-14',
+  slotId: 'H-A-14',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Százalékalap — 40% = 8',
   difficulty: 4,
@@ -4808,9 +5282,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-15',
+  slotId: 'H-A-15',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Százalékalap — 25% = 7',
   difficulty: 4,
@@ -4838,9 +5314,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-16',
+  slotId: 'H-A-16',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Áremelés — 15%',
   difficulty: 4,
@@ -4849,8 +5327,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Eredeti ár', formula: '100%', result: '?' },
-      { label: 'Új ár', formula: '115% = 345 Ft', result: '' }
+      {
+        label: 'Eredeti ár',
+        formula: '100%',
+        result: '?'
+      },
+      {
+        label: 'Új ár',
+        formula: '115% = 345 Ft',
+        result: ''
+      }
     ]
   },
   options: ['280 Ft', '300 Ft', '320 Ft', '330 Ft'],
@@ -4860,9 +5346,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-17',
+  slotId: 'H-A-17',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Kamatszámítás — éves',
   difficulty: 4,
@@ -4872,9 +5360,14 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
     type: 'formula',
     formula: 'kamat = 5% · betét',
     variables: [
-      { name: 'kamat', desc: '2500 Ft' }
+      {
+        name: 'kamat',
+        desc: '2500 Ft'
+      }
     ],
-    example: { betét: '?' }
+    example: {
+      'betét': '?'
+    }
   },
   options: ['40 000 Ft', '45 000 Ft', '50 000 Ft', '55 000 Ft'],
   answer: '50 000 Ft',
@@ -4883,9 +5376,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-18',
+  slotId: 'H-A-18',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Leárazás — 30% kedvezmény',
   difficulty: 4,
@@ -4894,9 +5389,18 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'priceTag',
     items: [
-      { name: 'Kedvezmény', price: '30%' },
-      { name: 'Levont összeg', price: '1800 Ft' },
-      { name: 'Eredeti ár', price: '?' }
+      {
+        name: 'Kedvezmény',
+        price: '30%'
+      },
+      {
+        name: 'Levont összeg',
+        price: '1800 Ft'
+      },
+      {
+        name: 'Eredeti ár',
+        price: '?'
+      }
     ]
   },
   options: ['5000 Ft', '6000 Ft', '7200 Ft', '9000 Ft'],
@@ -4906,9 +5410,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-19',
+  slotId: 'H-A-19',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'ÁFA — nettó ár',
   difficulty: 4,
@@ -4918,9 +5424,14 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
     type: 'formula',
     formula: 'bruttó = nettó · 1,27',
     variables: [
-      { name: 'bruttó', desc: '25 400 Ft' }
+      {
+        name: 'bruttó',
+        desc: '25 400 Ft'
+      }
     ],
-    example: { nettó: '?' }
+    example: {
+      'nettó': '?'
+    }
   },
   options: ['18 500 Ft', '20 000 Ft', '21 500 Ft', '24 000 Ft'],
   answer: '20 000 Ft',
@@ -4929,9 +5440,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-20',
+  slotId: 'H-A-20',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Szavazás — eredmény',
   difficulty: 4,
@@ -4940,8 +5453,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'pieChart',
     slices: [
-      { label: 'Szavazott', value: 25, color: '#22c55e' },
-      { label: 'Nem szavazott', value: 75, color: '#9ca3af' }
+      {
+        label: 'Szavazott',
+        value: 25,
+        color: '#22c55e'
+      },
+      {
+        label: 'Nem szavazott',
+        value: 75,
+        color: '#9ca3af'
+      }
     ]
   },
   options: ['120', '150', '160', '180'],
@@ -4951,9 +5472,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-21',
+  slotId: 'H-A-21',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'A',
+  contentSub: '2.2.1',
   thinkingSub: '2.3',
   title: 'Arányosság — 4:6',
   difficulty: 4,
@@ -4981,9 +5504,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-22',
+  slotId: 'H-A-22',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'A',
+  contentSub: '2.2.1',
   thinkingSub: '2.3',
   title: 'Arányosság — 3:5',
   difficulty: 4,
@@ -5011,9 +5536,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-23',
+  slotId: 'H-A-23',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'A',
+  contentSub: '2.2.1',
   thinkingSub: '2.3',
   title: 'Arányosság — 2:7',
   difficulty: 4,
@@ -5041,9 +5568,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-24',
+  slotId: 'H-A-24',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'A',
+  contentSub: '2.2.1',
   thinkingSub: '2.3',
   title: 'Arányosság — 5:8',
   difficulty: 4,
@@ -5071,9 +5600,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-25',
+  slotId: 'H-A-25',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Sorozat 10. eleme',
   difficulty: 4,
@@ -5107,9 +5638,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-26',
+  slotId: 'H-A-26',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Sorozat 8. eleme',
   difficulty: 4,
@@ -5143,9 +5676,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-27',
+  slotId: 'H-A-27',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Sorozat 6. eleme',
   difficulty: 4,
@@ -5179,9 +5714,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-28',
+  slotId: 'H-A-28',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Sorozat 10. eleme',
   difficulty: 4,
@@ -5215,9 +5752,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-29',
+  slotId: 'H-A-29',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.3',
   thinkingLevel: 'A',
+  contentSub: '2.1.3',
   thinkingSub: '2.4',
   title: 'Telefondíj — 45 perc',
   difficulty: 4,
@@ -5243,9 +5782,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-30',
+  slotId: 'H-A-30',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.3',
   thinkingLevel: 'A',
+  contentSub: '2.1.3',
   thinkingSub: '2.4',
   title: 'Telefondíj — 60 perc',
   difficulty: 4,
@@ -5271,9 +5812,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-31',
+  slotId: 'H-A-31',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.3',
   thinkingLevel: 'A',
+  contentSub: '2.1.3',
   thinkingSub: '2.4',
   title: 'Telefondíj — 80 perc',
   difficulty: 4,
@@ -5299,9 +5842,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-32',
+  slotId: 'H-A-32',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.3',
   thinkingLevel: 'A',
+  contentSub: '2.1.3',
   thinkingSub: '2.4',
   title: 'Telefondíj — 100 perc',
   difficulty: 4,
@@ -5327,9 +5872,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-33',
+  slotId: 'H-A-33',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Tippek aránya',
   difficulty: 4,
@@ -5338,8 +5885,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Jó tipp', formula: '9', result: '' },
-      { label: 'Összes', formula: '12', result: '' }
+      {
+        label: 'Jó tipp',
+        formula: '9',
+        result: ''
+      },
+      {
+        label: 'Összes',
+        formula: '12',
+        result: ''
+      }
     ]
   },
   options: ['70%', '72%', '75%', '80%'],
@@ -5349,9 +5904,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-34',
+  slotId: 'H-A-34',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Osztály — fiúk aránya',
   difficulty: 4,
@@ -5360,8 +5917,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'pieChart',
     slices: [
-      { label: 'Fiú', value: 44, color: '#2563eb' },
-      { label: 'Lány', value: 56, color: '#ec4899' }
+      {
+        label: 'Fiú',
+        value: 44,
+        color: '#2563eb'
+      },
+      {
+        label: 'Lány',
+        value: 56,
+        color: '#ec4899'
+      }
     ]
   },
   options: ['40%', '42%', '44%', '46%'],
@@ -5371,9 +5936,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-35',
+  slotId: 'H-A-35',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Baktériumszaporodás — arány',
   difficulty: 5,
@@ -5383,9 +5950,14 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
     type: 'formula',
     formula: 'N\' = N · 1,18',
     variables: [
-      { name: 'N', desc: '5000' }
+      {
+        name: 'N',
+        desc: '5000'
+      }
     ],
-    example: { növekedés: '18%' }
+    example: {
+      'növekedés': '18%'
+    }
   },
   options: ['5600', '5800', '5900', '6100'],
   answer: '5900',
@@ -5394,9 +5966,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-36',
+  slotId: 'H-A-36',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Felhőtarifa — adatkvóta',
   difficulty: 4,
@@ -5405,8 +5979,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Elhasznált', formula: '200 − 38 = 162', result: '' },
-      { label: 'Összes', formula: '200', result: '' }
+      {
+        label: 'Elhasznált',
+        formula: '200 − 38 = 162',
+        result: ''
+      },
+      {
+        label: 'Összes',
+        formula: '200',
+        result: ''
+      }
     ]
   },
   options: ['75%', '78%', '80%', '81%'],
@@ -5416,9 +5998,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-37',
+  slotId: 'H-A-37',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Kamat — 2 év',
   difficulty: 5,
@@ -5428,11 +6012,22 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
     type: 'formula',
     formula: 'T_n = T_0 · (1 + p)^n',
     variables: [
-      { name: 'T_0', desc: '20 000' },
-      { name: 'p', desc: '0,04' },
-      { name: 'n', desc: '2' }
+      {
+        name: 'T_0',
+        desc: '20 000'
+      },
+      {
+        name: 'p',
+        desc: '0,04'
+      },
+      {
+        name: 'n',
+        desc: '2'
+      }
     ],
-    example: { eredmény: '?' }
+    example: {
+      'eredmény': '?'
+    }
   },
   options: ['21 200 Ft', '21 632 Ft', '21 800 Ft', '22 000 Ft'],
   answer: '21 632 Ft',
@@ -5441,9 +6036,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-38',
+  slotId: 'H-A-38',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Gyűjtés — célteljesítés',
   difficulty: 4,
@@ -5452,8 +6049,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'pieChart',
     slices: [
-      { label: 'Gyűjtött', value: 75, color: '#22c55e' },
-      { label: 'Hiány', value: 25, color: '#9ca3af' }
+      {
+        label: 'Gyűjtött',
+        value: 75,
+        color: '#22c55e'
+      },
+      {
+        label: 'Hiány',
+        value: 25,
+        color: '#9ca3af'
+      }
     ]
   },
   options: ['60%', '70%', '75%', '80%'],
@@ -5463,9 +6068,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-39',
+  slotId: 'H-A-39',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Áremelés után leárazás',
   difficulty: 5,
@@ -5474,9 +6081,21 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Eredeti', formula: '5000 Ft', result: '' },
-      { label: '+10%', formula: '5500', result: '' },
-      { label: '−10%', formula: '?', result: '' }
+      {
+        label: 'Eredeti',
+        formula: '5000 Ft',
+        result: ''
+      },
+      {
+        label: '+10%',
+        formula: '5500',
+        result: ''
+      },
+      {
+        label: '−10%',
+        formula: '?',
+        result: ''
+      }
     ]
   },
   options: ['4900 Ft', '4950 Ft', '5000 Ft', '5050 Ft'],
@@ -5486,9 +6105,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-40',
+  slotId: 'H-A-40',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'A',
+  contentSub: '2.2.3',
   thinkingSub: '2.3',
   title: 'Vitaminterv — napi adag',
   difficulty: 4,
@@ -5498,10 +6119,18 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
     type: 'formula',
     formula: 'arány = 50 / 80',
     variables: [
-      { name: 'fogyasztott', desc: '50 mg' },
-      { name: 'cél', desc: '80 mg' }
+      {
+        name: 'fogyasztott',
+        desc: '50 mg'
+      },
+      {
+        name: 'cél',
+        desc: '80 mg'
+      }
     ],
-    example: { eredmény: '?' }
+    example: {
+      'eredmény': '?'
+    }
   },
   options: ['50%', '60%', '62,5%', '75%'],
   answer: '62,5%',
@@ -5510,9 +6139,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-41',
+  slotId: 'H-A-41',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.2',
   thinkingLevel: 'A',
+  contentSub: '2.2.2',
   thinkingSub: '2.3',
   title: 'Térkép — 1:200 000',
   difficulty: 4,
@@ -5521,8 +6152,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Térkép', formula: '7 cm', result: '' },
-      { label: 'Valóság', formula: '7 · 200 000 cm', result: '?' }
+      {
+        label: 'Térkép',
+        formula: '7 cm',
+        result: ''
+      },
+      {
+        label: 'Valóság',
+        formula: '7 · 200 000 cm',
+        result: '?'
+      }
     ]
   },
   options: ['1,4 km', '14 km', '140 km', '1400 km'],
@@ -5532,9 +6171,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-42',
+  slotId: 'H-A-42',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'A',
+  contentSub: '2.2.1',
   thinkingSub: '2.3',
   title: 'Recept arányosítás — palacsinta',
   difficulty: 4,
@@ -5544,8 +6185,14 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
     type: 'recipe',
     title: 'Palacsinta alapanyagok',
     ingredients: [
-      { name: 'Liszt (4 fő)', amount: '250 g' },
-      { name: 'Kért fő', amount: '10 fő' }
+      {
+        name: 'Liszt (4 fő)',
+        amount: '250 g'
+      },
+      {
+        name: 'Kért fő',
+        amount: '10 fő'
+      }
     ]
   },
   options: ['500 g', '600 g', '625 g', '750 g'],
@@ -5555,9 +6202,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-43',
+  slotId: 'H-A-43',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'A',
+  contentSub: '2.2.1',
   thinkingSub: '2.3',
   title: 'Festék — gipszkarton',
   difficulty: 4,
@@ -5566,8 +6215,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: '3 L', formula: '24 m²', result: '' },
-      { label: '? L', formula: '40 m²', result: '' }
+      {
+        label: '3 L',
+        formula: '24 m²',
+        result: ''
+      },
+      {
+        label: '? L',
+        formula: '40 m²',
+        result: ''
+      }
     ]
   },
   options: ['4 L', '5 L', '6 L', '8 L'],
@@ -5577,9 +6234,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-44',
+  slotId: 'H-A-44',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.2',
   thinkingLevel: 'A',
+  contentSub: '2.2.2',
   thinkingSub: '2.3',
   title: 'Modellautó — méretarány',
   difficulty: 4,
@@ -5588,8 +6247,16 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Modell', formula: '18 cm', result: '' },
-      { label: 'Valóság', formula: '18 · 24', result: '?' }
+      {
+        label: 'Modell',
+        formula: '18 cm',
+        result: ''
+      },
+      {
+        label: 'Valóság',
+        formula: '18 · 24',
+        result: '?'
+      }
     ]
   },
   options: ['360 cm', '420 cm', '432 cm', '480 cm'],
@@ -5599,9 +6266,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-45',
+  slotId: 'H-A-45',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Zsebpénz — sorozat',
   difficulty: 4,
@@ -5618,9 +6287,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-46',
+  slotId: 'H-A-46',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Színházszékek — n-edik sor',
   difficulty: 4,
@@ -5629,10 +6300,22 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'tileRows',
     rows: [
-      { count: 18, label: '1. sor' },
-      { count: 20, label: '2. sor' },
-      { count: 22, label: '3. sor' },
-      { count: 24, label: '4. sor' }
+      {
+        count: 18,
+        label: '1. sor'
+      },
+      {
+        count: 20,
+        label: '2. sor'
+      },
+      {
+        count: 22,
+        label: '3. sor'
+      },
+      {
+        count: 24,
+        label: '4. sor'
+      }
     ]
   },
   options: ['30', '32', '34', '36'],
@@ -5642,9 +6325,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-47',
+  slotId: 'H-A-47',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Vonatkocsi — ülések',
   difficulty: 4,
@@ -5661,9 +6346,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-48',
+  slotId: 'H-A-48',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'A',
+  contentSub: '2.4.2',
   thinkingSub: '2.2',
   title: 'Könyvespolc — sorozat',
   difficulty: 4,
@@ -5672,10 +6359,22 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
   visual: {
     type: 'tileRows',
     rows: [
-      { count: 24, label: '1. polc' },
-      { count: 21, label: '2. polc' },
-      { count: 18, label: '3. polc' },
-      { count: 15, label: '4. polc' }
+      {
+        count: 24,
+        label: '1. polc'
+      },
+      {
+        count: 21,
+        label: '2. polc'
+      },
+      {
+        count: 18,
+        label: '3. polc'
+      },
+      {
+        count: 15,
+        label: '4. polc'
+      }
     ]
   },
   options: ['6', '9', '12', '15'],
@@ -5685,9 +6384,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-49',
+  slotId: 'H-A-49',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.3',
   thinkingLevel: 'A',
+  contentSub: '2.1.3',
   thinkingSub: '2.4',
   title: 'Taxiviteldíj — 12 km',
   difficulty: 4,
@@ -5697,9 +6398,14 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
     type: 'formula',
     formula: 'díj = 900 + 320 · km',
     variables: [
-      { name: 'km', desc: 'megtett km' }
+      {
+        name: 'km',
+        desc: 'megtett km'
+      }
     ],
-    example: { km: 12 }
+    example: {
+      km: 12
+    }
   },
   options: ['3840 Ft', '4200 Ft', '4740 Ft', '5040 Ft'],
   answer: '4740 Ft',
@@ -5708,9 +6414,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-A-50',
+  slotId: 'H-A-50',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.3',
   thinkingLevel: 'A',
+  contentSub: '2.1.3',
   thinkingSub: '2.4',
   title: 'Uszodabérlet — alkalmak',
   difficulty: 4,
@@ -5720,9 +6428,14 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
     type: 'formula',
     formula: 'díj = 7500 + 450 · (alkalom − 10)',
     variables: [
-      { name: 'alkalom', desc: '14' }
+      {
+        name: 'alkalom',
+        desc: '14'
+      }
     ],
-    example: { eredmény: '?' }
+    example: {
+      'eredmény': '?'
+    }
   },
   options: ['8400 Ft', '9300 Ft', '9750 Ft', '13 800 Ft'],
   answer: '9300 Ft',
@@ -5731,9 +6444,11 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
 },
 {
   id: 'H-K-01',
+  slotId: 'H-K-01',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Pontdiagram értelmezése',
   difficulty: 7,
@@ -5790,7 +6505,12 @@ Május: 5 200 Ft. Június: $5\\,200 + 800 = \\mathbf{6\\,000}$ Ft.`
       }
     ]
   },
-  options: ['Több edzés → gyorsabb (rövidebb) futóidő', 'Több edzés → lassabb (hosszabb) futóidő', 'Nincs kapcsolat az edzés és a futóidő között', 'Csak a lassabb futók edzenek sokat'],
+  options: [
+    'Több edzés → gyorsabb (rövidebb) futóidő',
+    'Több edzés → lassabb (hosszabb) futóidő',
+    'Nincs kapcsolat az edzés és a futóidő között',
+    'Csak a lassabb futók edzenek sokat'
+  ],
   answer: 'Több edzés → gyorsabb (rövidebb) futóidő',
   keywords: ['pontdiagram', 'összefüggés', 'változók kapcsolata'],
   solution: `**Trend leolvasása a pontdiagramról:**
@@ -5804,9 +6524,11 @@ A pontok **csökkenő trendet** mutatnak: ha $x$ (edzés) nő, $y$ (idő) csökk
 },
 {
   id: 'H-K-02',
+  slotId: 'H-K-02',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Két testvér — életkor',
   difficulty: 7,
@@ -5849,9 +6571,11 @@ Ellenőrzés 5 év múlva: Peti 10, Anna 20 → $20 = 2 \\cdot 10$ ✓`
 },
 {
   id: 'H-K-03',
+  slotId: 'H-K-03',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Takarékoskodás',
   difficulty: 7,
@@ -5878,9 +6602,11 @@ Első tag: $a_1 = 500$. Különbség: $d = 200$.
 },
 {
   id: 'H-K-04',
+  slotId: 'H-K-04',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.1',
   thinkingLevel: 'K',
+  contentSub: '2.2.1',
   thinkingSub: '3.2',
   title: 'Családi torta — arányok',
   difficulty: 6,
@@ -5916,9 +6642,11 @@ Eszti 3 rész $= 9$ szelet, tehát 1 rész $= 3$ szelet.
 },
 {
   id: 'H-K-05',
+  slotId: 'H-K-05',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'K',
+  contentSub: '2.1.1',
   thinkingSub: '3.1',
   title: 'Két vonat találkozása',
   difficulty: 6,
@@ -5998,9 +6726,11 @@ Ekkor mindkét vonat a 150 km-es pontnál van.`
 },
 {
   id: 'H-K-06',
+  slotId: 'H-K-06',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Mozijegy',
   difficulty: 6,
@@ -6042,9 +6772,11 @@ Ellenőrzés: $5 \\cdot 1800 + 2 \\cdot 1200 = 9000 + 2400 = 11\\,400$ Ft ✓`
 },
 {
   id: 'H-K-07',
+  slotId: 'H-K-07',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Energiafelhasználás',
   difficulty: 6,
@@ -6083,9 +6815,11 @@ Ellenőrzés: $5 \\cdot 1800 + 2 \\cdot 1200 = 9000 + 2400 = 11\\,400$ Ft ✓`
 },
 {
   id: 'H-K-08',
+  slotId: 'H-K-08',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Színházlátogatók',
   difficulty: 6,
@@ -6112,9 +6846,11 @@ $a_{10} = 80 + 9 \\cdot 15 = 80 + 135 = 215$.
 },
 {
   id: 'H-K-09',
+  slotId: 'H-K-09',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.2.3',
   thinkingLevel: 'K',
+  contentSub: '2.2.3',
   thinkingSub: '3.2',
   title: 'Kétlépcsős áremelés',
   difficulty: 7,
@@ -6158,9 +6894,11 @@ Ellenőrzés: $4500 \\cdot 1{,}1 = 4950$, majd $4950 \\cdot 0{,}8 = 3960$ ✓`
 },
 {
   id: 'H-K-10',
+  slotId: 'H-K-10',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Edzés/hét (óra) × 100m idő (mp)',
   difficulty: 6,
@@ -6220,9 +6958,11 @@ Ellenőrzés: $4500 \\cdot 1{,}1 = 4950$, majd $4950 \\cdot 0{,}8 = 3960$ ✓`
 },
 {
   id: 'H-K-11',
+  slotId: 'H-K-11',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Órák tanulás × Jegy',
   difficulty: 6,
@@ -6282,9 +7022,11 @@ Ellenőrzés: $4500 \\cdot 1{,}1 = 4950$, majd $4950 \\cdot 0{,}8 = 3960$ ✓`
 },
 {
   id: 'H-K-12',
+  slotId: 'H-K-12',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Magasság (cm) × Tömeg (kg)',
   difficulty: 6,
@@ -6336,9 +7078,11 @@ Ellenőrzés: $4500 \\cdot 1{,}1 = 4950$, majd $4950 \\cdot 0{,}8 = 3960$ ✓`
 },
 {
   id: 'H-K-13',
+  slotId: 'H-K-13',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Testvérek kora',
   difficulty: 7,
@@ -6366,9 +7110,11 @@ Ellenőrzés: $4500 \\cdot 1{,}1 = 4950$, majd $4950 \\cdot 0{,}8 = 3960$ ✓`
 },
 {
   id: 'H-K-14',
+  slotId: 'H-K-14',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Testvérek kora',
   difficulty: 7,
@@ -6396,9 +7142,11 @@ Ellenőrzés: $4500 \\cdot 1{,}1 = 4950$, majd $4950 \\cdot 0{,}8 = 3960$ ✓`
 },
 {
   id: 'H-K-15',
+  slotId: 'H-K-15',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Testvérek kora',
   difficulty: 7,
@@ -6426,9 +7174,11 @@ Ellenőrzés: $4500 \\cdot 1{,}1 = 4950$, majd $4950 \\cdot 0{,}8 = 3960$ ✓`
 },
 {
   id: 'H-K-16',
+  slotId: 'H-K-16',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Sorozat összege',
   difficulty: 7,
@@ -6453,9 +7203,11 @@ $S = \\dfrac{(500+2700) \\cdot 12}{2} = 19200$.
 },
 {
   id: 'H-K-17',
+  slotId: 'H-K-17',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Sorozat összege',
   difficulty: 7,
@@ -6480,9 +7232,11 @@ $S = \\dfrac{(100+1000) \\cdot 10}{2} = 5500$.
 },
 {
   id: 'H-K-18',
+  slotId: 'H-K-18',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Sorozat összege',
   difficulty: 7,
@@ -6507,9 +7261,11 @@ $S = \\dfrac{(50+1000) \\cdot 20}{2} = 11500$.
 },
 {
   id: 'H-K-19',
+  slotId: 'H-K-19',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Sorozat összege',
   difficulty: 7,
@@ -6534,9 +7290,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-20',
+  slotId: 'H-K-20',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Ár × Kereslet',
   difficulty: 6,
@@ -6551,14 +7309,38 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 0,
     yMax: 120,
     points: [
-      { x: 250, y: 110 },
-      { x: 300, y: 95 },
-      { x: 350, y: 82 },
-      { x: 400, y: 70 },
-      { x: 450, y: 55 },
-      { x: 500, y: 42 },
-      { x: 600, y: 28 },
-      { x: 650, y: 18 }
+      {
+        x: 250,
+        y: 110
+      },
+      {
+        x: 300,
+        y: 95
+      },
+      {
+        x: 350,
+        y: 82
+      },
+      {
+        x: 400,
+        y: 70
+      },
+      {
+        x: 450,
+        y: 55
+      },
+      {
+        x: 500,
+        y: 42
+      },
+      {
+        x: 600,
+        y: 28
+      },
+      {
+        x: 650,
+        y: 18
+      }
     ]
   },
   options: ['Drágább → kevesebbet adnak el', 'Ár nő → Eladás nő', 'Nincs kapcsolat', 'Egyenes arány'],
@@ -6568,9 +7350,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-21',
+  slotId: 'H-K-21',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Napsütés × Fagylaltfogyás',
   difficulty: 6,
@@ -6585,25 +7369,53 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 0,
     yMax: 60,
     points: [
-      { x: 2, y: 8 },
-      { x: 4, y: 15 },
-      { x: 6, y: 22 },
-      { x: 7, y: 28 },
-      { x: 8, y: 34 },
-      { x: 10, y: 44 },
-      { x: 12, y: 52 }
+      {
+        x: 2,
+        y: 8
+      },
+      {
+        x: 4,
+        y: 15
+      },
+      {
+        x: 6,
+        y: 22
+      },
+      {
+        x: 7,
+        y: 28
+      },
+      {
+        x: 8,
+        y: 34
+      },
+      {
+        x: 10,
+        y: 44
+      },
+      {
+        x: 12,
+        y: 52
+      }
     ]
   },
-  options: ['Több napsütés → több fagylalt', 'Napsütés nő → Fogyás csökken', 'Nincs kapcsolat', 'Fordított arány'],
+  options: [
+    'Több napsütés → több fagylalt',
+    'Napsütés nő → Fogyás csökken',
+    'Nincs kapcsolat',
+    'Fordított arány'
+  ],
   answer: 'Több napsütés → több fagylalt',
   keywords: ['pontdiagram', 'egyenes'],
   solution: 'A pontok trendje: **Több napsütés → több fagylalt**.'
 },
 {
   id: 'H-K-22',
+  slotId: 'H-K-22',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Autó sebessége × fogyasztás',
   difficulty: 6,
@@ -6618,12 +7430,30 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 4,
     yMax: 14,
     points: [
-      { x: 50, y: 6.5 },
-      { x: 70, y: 5.8 },
-      { x: 90, y: 5.6 },
-      { x: 110, y: 6.2 },
-      { x: 130, y: 8 },
-      { x: 150, y: 11 }
+      {
+        x: 50,
+        y: 6.5
+      },
+      {
+        x: 70,
+        y: 5.8
+      },
+      {
+        x: 90,
+        y: 5.6
+      },
+      {
+        x: 110,
+        y: 6.2
+      },
+      {
+        x: 130,
+        y: 8
+      },
+      {
+        x: 150,
+        y: 11
+      }
     ]
   },
   options: ['U-alakú: 90 km/h körül minimum', 'Mindig csökken', 'Mindig nő', 'Nincs kapcsolat'],
@@ -6633,9 +7463,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-23',
+  slotId: 'H-K-23',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Vonatok szembe — számítás',
   difficulty: 6,
@@ -6645,11 +7477,22 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     type: 'formula',
     formula: 't = s / (v_1 + v_2)',
     variables: [
-      { name: 's', desc: '180 km' },
-      { name: 'v_1', desc: '70 km/h' },
-      { name: 'v_2', desc: '90 km/h' }
+      {
+        name: 's',
+        desc: '180 km'
+      },
+      {
+        name: 'v_1',
+        desc: '70 km/h'
+      },
+      {
+        name: 'v_2',
+        desc: '90 km/h'
+      }
     ],
-    example: { eredmény: '?' }
+    example: {
+      'eredmény': '?'
+    }
   },
   options: ['55', '60', '67,5', '72'],
   answer: '67,5',
@@ -6658,9 +7501,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-24',
+  slotId: 'H-K-24',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Medence feltöltése',
   difficulty: 6,
@@ -6670,10 +7515,18 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     type: 'formula',
     formula: '1/t = 1/t_1 + 1/t_2',
     variables: [
-      { name: 't_1', desc: '6 óra' },
-      { name: 't_2', desc: '4 óra' }
+      {
+        name: 't_1',
+        desc: '6 óra'
+      },
+      {
+        name: 't_2',
+        desc: '4 óra'
+      }
     ],
-    example: { eredmény: '?' }
+    example: {
+      'eredmény': '?'
+    }
   },
   options: ['2', '2,2', '2,4', '3'],
   answer: '2,4',
@@ -6682,9 +7535,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-25',
+  slotId: 'H-K-25',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Keveréktan — gyümölcslé',
   difficulty: 6,
@@ -6693,9 +7548,21 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Sűrítmény : Víz', formula: '2 : 5', result: '' },
-      { label: 'Össz. rész', formula: '7', result: '' },
-      { label: 'Teljes ital', formula: '3,5 L', result: '?' }
+      {
+        label: 'Sűrítmény : Víz',
+        formula: '2 : 5',
+        result: ''
+      },
+      {
+        label: 'Össz. rész',
+        formula: '7',
+        result: ''
+      },
+      {
+        label: 'Teljes ital',
+        formula: '3,5 L',
+        result: '?'
+      }
     ]
   },
   options: ['0,5 L', '0,8 L', '1 L', '1,4 L'],
@@ -6705,9 +7572,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-26',
+  slotId: 'H-K-26',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Páros számok összege — 1-100',
   difficulty: 6,
@@ -6724,9 +7593,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-27',
+  slotId: 'H-K-27',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Színházszékek összesen',
   difficulty: 6,
@@ -6747,9 +7618,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-28',
+  slotId: 'H-K-28',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Lépcsőfokok összesen',
   difficulty: 6,
@@ -6766,9 +7639,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-29',
+  slotId: 'H-K-29',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Mérföldkövek — menetidő',
   difficulty: 6,
@@ -6789,9 +7664,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-30',
+  slotId: 'H-K-30',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Életkor × Cipőméret',
   difficulty: 6,
@@ -6806,13 +7683,34 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 20,
     yMax: 44,
     points: [
-      { x: 3, y: 22 },
-      { x: 5, y: 27 },
-      { x: 7, y: 30 },
-      { x: 9, y: 33 },
-      { x: 11, y: 36 },
-      { x: 13, y: 38 },
-      { x: 15, y: 40 }
+      {
+        x: 3,
+        y: 22
+      },
+      {
+        x: 5,
+        y: 27
+      },
+      {
+        x: 7,
+        y: 30
+      },
+      {
+        x: 9,
+        y: 33
+      },
+      {
+        x: 11,
+        y: 36
+      },
+      {
+        x: 13,
+        y: 38
+      },
+      {
+        x: 15,
+        y: 40
+      }
     ]
   },
   options: ['Idősebb → nagyobb cipő', 'Életkor nő → Méret csökken', 'Nincs kapcsolat', 'Fordított arány'],
@@ -6822,9 +7720,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-31',
+  slotId: 'H-K-31',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Képernyőidő × Alvásminőség',
   difficulty: 6,
@@ -6839,13 +7739,34 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 1,
     yMax: 10,
     points: [
-      { x: 0.5, y: 9 },
-      { x: 1, y: 8.5 },
-      { x: 2, y: 7 },
-      { x: 3, y: 5.5 },
-      { x: 4, y: 4 },
-      { x: 5, y: 3 },
-      { x: 5.5, y: 2.5 }
+      {
+        x: 0.5,
+        y: 9
+      },
+      {
+        x: 1,
+        y: 8.5
+      },
+      {
+        x: 2,
+        y: 7
+      },
+      {
+        x: 3,
+        y: 5.5
+      },
+      {
+        x: 4,
+        y: 4
+      },
+      {
+        x: 5,
+        y: 3
+      },
+      {
+        x: 5.5,
+        y: 2.5
+      }
     ]
   },
   options: ['Több képernyőidő → rosszabb alvás', 'Nő → nő', 'Nincs kapcsolat', 'Egyenes arány'],
@@ -6855,9 +7776,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-32',
+  slotId: 'H-K-32',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Cipőméret × Versenyidő',
   difficulty: 6,
@@ -6872,26 +7795,57 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 60,
     yMax: 90,
     points: [
-      { x: 35, y: 78 },
-      { x: 36, y: 72 },
-      { x: 38, y: 82 },
-      { x: 39, y: 68 },
-      { x: 40, y: 75 },
-      { x: 41, y: 65 },
-      { x: 42, y: 85 },
-      { x: 43, y: 70 }
+      {
+        x: 35,
+        y: 78
+      },
+      {
+        x: 36,
+        y: 72
+      },
+      {
+        x: 38,
+        y: 82
+      },
+      {
+        x: 39,
+        y: 68
+      },
+      {
+        x: 40,
+        y: 75
+      },
+      {
+        x: 41,
+        y: 65
+      },
+      {
+        x: 42,
+        y: 85
+      },
+      {
+        x: 43,
+        y: 70
+      }
     ]
   },
-  options: ['Nincs egyértelmű kapcsolat', 'Nagyobb méret → gyorsabb', 'Nagyobb méret → lassabb', 'Egyenes arány'],
+  options: [
+    'Nincs egyértelmű kapcsolat',
+    'Nagyobb méret → gyorsabb',
+    'Nagyobb méret → lassabb',
+    'Egyenes arány'
+  ],
   answer: 'Nincs egyértelmű kapcsolat',
   keywords: ['pontdiagram', 'szórás'],
   solution: 'A pontok **szórtan** helyezkednek el, nincs egyértelmű trend: **nincs egyértelmű kapcsolat**.'
 },
 {
   id: 'H-K-33',
+  slotId: 'H-K-33',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Egymást követő áremelések',
   difficulty: 6,
@@ -6900,9 +7854,21 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Eredeti', formula: '8000', result: '' },
-      { label: '+20%', formula: '9600', result: '' },
-      { label: '+25%', formula: '?', result: '' }
+      {
+        label: 'Eredeti',
+        formula: '8000',
+        result: ''
+      },
+      {
+        label: '+20%',
+        formula: '9600',
+        result: ''
+      },
+      {
+        label: '+25%',
+        formula: '?',
+        result: ''
+      }
     ]
   },
   options: ['11 000 Ft', '11 600 Ft', '12 000 Ft', '12 600 Ft'],
@@ -6912,9 +7878,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-34',
+  slotId: 'H-K-34',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Családfa — apa és fia',
   difficulty: 6,
@@ -6923,8 +7891,16 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Most', formula: 'A = F + 36', result: '' },
-      { label: '4 év múlva', formula: 'A + 4 = 3(F + 4)', result: '' }
+      {
+        label: 'Most',
+        formula: 'A = F + 36',
+        result: ''
+      },
+      {
+        label: '4 év múlva',
+        formula: 'A + 4 = 3(F + 4)',
+        result: ''
+      }
     ]
   },
   options: ['F=10, A=46', 'F=12, A=48', 'F=14, A=50', 'F=16, A=52'],
@@ -6934,9 +7910,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-35',
+  slotId: 'H-K-35',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Kerítés — oszlopok',
   difficulty: 5,
@@ -6946,10 +7924,18 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     type: 'formula',
     formula: 'oszlop = hossz / távolság + 1',
     variables: [
-      { name: 'hossz', desc: '120 m' },
-      { name: 'távolság', desc: '3 m' }
+      {
+        name: 'hossz',
+        desc: '120 m'
+      },
+      {
+        name: 'távolság',
+        desc: '3 m'
+      }
     ],
-    example: { eredmény: '?' }
+    example: {
+      'eredmény': '?'
+    }
   },
   options: ['39', '40', '41', '42'],
   answer: '41',
@@ -6958,9 +7944,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-36',
+  slotId: 'H-K-36',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Edzésterv — futás',
   difficulty: 6,
@@ -6977,9 +7965,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-37',
+  slotId: 'H-K-37',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Új osztály — barátkozás',
   difficulty: 7,
@@ -6989,9 +7979,14 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     type: 'formula',
     formula: 'K = n · (n−1) / 2',
     variables: [
-      { name: 'n', desc: '25' }
+      {
+        name: 'n',
+        desc: '25'
+      }
     ],
-    example: { eredmény: '?' }
+    example: {
+      'eredmény': '?'
+    }
   },
   options: ['250', '275', '300', '325'],
   answer: '300',
@@ -7000,9 +7995,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-38',
+  slotId: 'H-K-38',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Gyakorlás — napi szavak',
   difficulty: 6,
@@ -7019,9 +8016,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-39',
+  slotId: 'H-K-39',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Mértani sorozat — duplázódás',
   difficulty: 7,
@@ -7038,9 +8037,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-40',
+  slotId: 'H-K-40',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Hőmérséklet × Jégteafogyás',
   difficulty: 6,
@@ -7055,13 +8056,34 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 0,
     yMax: 180,
     points: [
-      { x: 17, y: 25 },
-      { x: 20, y: 45 },
-      { x: 23, y: 70 },
-      { x: 26, y: 95 },
-      { x: 28, y: 120 },
-      { x: 31, y: 140 },
-      { x: 34, y: 170 }
+      {
+        x: 17,
+        y: 25
+      },
+      {
+        x: 20,
+        y: 45
+      },
+      {
+        x: 23,
+        y: 70
+      },
+      {
+        x: 26,
+        y: 95
+      },
+      {
+        x: 28,
+        y: 120
+      },
+      {
+        x: 31,
+        y: 140
+      },
+      {
+        x: 34,
+        y: 170
+      }
     ]
   },
   options: ['Melegebb → több jégtea', 'Hőmérséklet nő → eladás csökken', 'Nincs kapcsolat', 'U-alakú'],
@@ -7071,9 +8093,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-41',
+  slotId: 'H-K-41',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Magasság × Tüdőkapacitás',
   difficulty: 6,
@@ -7088,13 +8112,34 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 3,
     yMax: 7,
     points: [
-      { x: 158, y: 3.6 },
-      { x: 162, y: 3.9 },
-      { x: 168, y: 4.4 },
-      { x: 172, y: 4.8 },
-      { x: 178, y: 5.2 },
-      { x: 184, y: 5.8 },
-      { x: 190, y: 6.4 }
+      {
+        x: 158,
+        y: 3.6
+      },
+      {
+        x: 162,
+        y: 3.9
+      },
+      {
+        x: 168,
+        y: 4.4
+      },
+      {
+        x: 172,
+        y: 4.8
+      },
+      {
+        x: 178,
+        y: 5.2
+      },
+      {
+        x: 184,
+        y: 5.8
+      },
+      {
+        x: 190,
+        y: 6.4
+      }
     ]
   },
   options: ['Magasabb → nagyobb tüdő', 'Magasság nő → Tüdő csökken', 'Nincs kapcsolat', 'Fordított arány'],
@@ -7104,9 +8149,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-42',
+  slotId: 'H-K-42',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Eső × Kerékpárosok',
   difficulty: 6,
@@ -7121,13 +8168,34 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 0,
     yMax: 12,
     points: [
-      { x: 0, y: 10.5 },
-      { x: 1, y: 9.5 },
-      { x: 3, y: 7.8 },
-      { x: 5, y: 6 },
-      { x: 8, y: 4.2 },
-      { x: 12, y: 2.5 },
-      { x: 16, y: 1 }
+      {
+        x: 0,
+        y: 10.5
+      },
+      {
+        x: 1,
+        y: 9.5
+      },
+      {
+        x: 3,
+        y: 7.8
+      },
+      {
+        x: 5,
+        y: 6
+      },
+      {
+        x: 8,
+        y: 4.2
+      },
+      {
+        x: 12,
+        y: 2.5
+      },
+      {
+        x: 16,
+        y: 1
+      }
     ]
   },
   options: ['Több eső → kevesebb kerékpáros', 'Eső nő → Forgalom nő', 'Nincs kapcsolat', 'Egyenes arány'],
@@ -7137,9 +8205,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-43',
+  slotId: 'H-K-43',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Kerékpártúra — átlagsebesség',
   difficulty: 6,
@@ -7148,9 +8218,21 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
   visual: {
     type: 'comparison',
     items: [
-      { label: '1. szakasz', formula: '18 km/h · 2 h = 36 km', result: '' },
-      { label: '2. szakasz', formula: '22 km/h · 3 h = 66 km', result: '' },
-      { label: 'Átlag', formula: '102 km / 5 h', result: '?' }
+      {
+        label: '1. szakasz',
+        formula: '18 km/h · 2 h = 36 km',
+        result: ''
+      },
+      {
+        label: '2. szakasz',
+        formula: '22 km/h · 3 h = 66 km',
+        result: ''
+      },
+      {
+        label: 'Átlag',
+        formula: '102 km / 5 h',
+        result: '?'
+      }
     ]
   },
   options: ['19,4', '20', '20,4', '21'],
@@ -7160,9 +8242,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-44',
+  slotId: 'H-K-44',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Mozijegy — diák és felnőtt',
   difficulty: 6,
@@ -7171,8 +8255,16 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
   visual: {
     type: 'comparison',
     items: [
-      { label: '3F + 5D', formula: '= 10 600', result: '' },
-      { label: 'F', formula: '= D + 600', result: '' }
+      {
+        label: '3F + 5D',
+        formula: '= 10 600',
+        result: ''
+      },
+      {
+        label: 'F',
+        formula: '= D + 600',
+        result: ''
+      }
     ]
   },
   options: ['1000 Ft', '1050 Ft', '1100 Ft', '1200 Ft'],
@@ -7182,9 +8274,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-45',
+  slotId: 'H-K-45',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.2',
   thinkingLevel: 'K',
+  contentSub: '2.3.2',
   thinkingSub: '3.2',
   title: 'Kamatos kamat — 3 év',
   difficulty: 7,
@@ -7194,11 +8288,22 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     type: 'formula',
     formula: 'T_n = T_0 · (1 + p)^n',
     variables: [
-      { name: 'T_3', desc: '23 152 Ft' },
-      { name: 'p', desc: '0,05' },
-      { name: 'n', desc: '3' }
+      {
+        name: 'T_3',
+        desc: '23 152 Ft'
+      },
+      {
+        name: 'p',
+        desc: '0,05'
+      },
+      {
+        name: 'n',
+        desc: '3'
+      }
     ],
-    example: { eredmény: '?' }
+    example: {
+      'eredmény': '?'
+    }
   },
   options: ['18 000', '19 000', '20 000', '21 000'],
   answer: '20 000',
@@ -7207,9 +8312,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-46',
+  slotId: 'H-K-46',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Építkezés — kőrakás',
   difficulty: 6,
@@ -7218,10 +8325,22 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
   visual: {
     type: 'tileRows',
     rows: [
-      { count: 28, label: '1. sor' },
-      { count: 26, label: '2. sor' },
-      { count: 24, label: '3. sor' },
-      { count: 22, label: '...' }
+      {
+        count: 28,
+        label: '1. sor'
+      },
+      {
+        count: 26,
+        label: '2. sor'
+      },
+      {
+        count: 24,
+        label: '3. sor'
+      },
+      {
+        count: 22,
+        label: '...'
+      }
     ]
   },
   options: ['192', '198', '204', '210'],
@@ -7231,9 +8350,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-47',
+  slotId: 'H-K-47',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Koncertjegyek — sorozat',
   difficulty: 6,
@@ -7250,9 +8371,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-48',
+  slotId: 'H-K-48',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Zsugorítás — csomagbontás',
   difficulty: 7,
@@ -7269,9 +8392,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-49',
+  slotId: 'H-K-49',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.3',
   thinkingLevel: 'K',
+  contentSub: '2.4.3',
   thinkingSub: '3.2',
   title: 'Gyűjtés — páratlan számok',
   difficulty: 6,
@@ -7288,9 +8413,11 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
 },
 {
   id: 'H-K-50',
+  slotId: 'H-K-50',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'K',
+  contentSub: '2.1.4',
   thinkingSub: '3.1',
   title: 'Összefüggés — Alkalmazottak × Termelés',
   difficulty: 7,
@@ -7305,25 +8432,53 @@ $S = \\dfrac{(1000+4500) \\cdot 8}{2} = 22000$.
     yMin: 0,
     yMax: 200,
     points: [
-      { x: 2, y: 40 },
-      { x: 4, y: 75 },
-      { x: 6, y: 110 },
-      { x: 8, y: 135 },
-      { x: 10, y: 155 },
-      { x: 14, y: 180 },
-      { x: 18, y: 190 }
+      {
+        x: 2,
+        y: 40
+      },
+      {
+        x: 4,
+        y: 75
+      },
+      {
+        x: 6,
+        y: 110
+      },
+      {
+        x: 8,
+        y: 135
+      },
+      {
+        x: 10,
+        y: 155
+      },
+      {
+        x: 14,
+        y: 180
+      },
+      {
+        x: 18,
+        y: 190
+      }
     ]
   },
-  options: ['Több alkalmazott → több termék (csökkenő ütemben)', 'Egyenesen arányos', 'Fordított arány', 'Nincs kapcsolat'],
+  options: [
+    'Több alkalmazott → több termék (csökkenő ütemben)',
+    'Egyenesen arányos',
+    'Fordított arány',
+    'Nincs kapcsolat'
+  ],
   answer: 'Több alkalmazott → több termék (csökkenő ütemben)',
   keywords: ['pontdiagram', 'telítés'],
   solution: 'A termelés nő, de egyre **kisebb mértékben** — telítéshez közeledve: **több alkalmazott → több termék (csökkenő ütemben)**.'
 },
 {
   id: 'H-T-01',
+  slotId: 'H-T-01',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Hőmérsékleti görbe',
   difficulty: 3,
@@ -7383,9 +8538,11 @@ A görbe **csütörtökön** éri el a legnagyobb értékét: **18 °C**. Ennél
 },
 {
   id: 'H-T-02',
+  slotId: 'H-T-02',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Dobozok súlya',
   difficulty: 2,
@@ -7416,9 +8573,11 @@ A legnagyobb: **C (8,7 kg)**.`
 },
 {
   id: 'H-T-03',
+  slotId: 'H-T-03',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat szabálya',
   difficulty: 2,
@@ -7440,9 +8599,11 @@ Minden elem **3-mal több** az előzőnél (számtani sorozat, különbség = 3)
 },
 {
   id: 'H-T-04',
+  slotId: 'H-T-04',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.4',
   thinkingLevel: 'T',
+  contentSub: '2.1.4',
   thinkingSub: '1.6',
   title: 'Csoportosított oszlopdiagram',
   difficulty: 3,
@@ -7482,9 +8643,11 @@ Anna 82, **Béla 94**, Cili 70, Dani 88.
 },
 {
   id: 'H-T-05',
+  slotId: 'H-T-05',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Kerékpáros túra távolsága',
   difficulty: 2,
@@ -7540,9 +8703,11 @@ Az $x = 3$ óra helyen a grafikon értéke **45 km**.
 },
 {
   id: 'H-T-06',
+  slotId: 'H-T-06',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Páros számok sorozata',
   difficulty: 1,
@@ -7561,9 +8726,11 @@ $18 + 4 = \\mathbf{22}$.`
 },
 {
   id: 'H-T-07',
+  slotId: 'H-T-07',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Kedvenc sportágak',
   difficulty: 2,
@@ -7605,9 +8772,11 @@ A **futball** szelete 40%-ot foglal el.
 },
 {
   id: 'H-T-08',
+  slotId: 'H-T-08',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.3.1',
   thinkingLevel: 'T',
+  contentSub: '2.3.1',
   thinkingSub: '1.4',
   title: 'Négyzet kerülete',
   difficulty: 2,
@@ -7635,9 +8804,11 @@ $K = 4 \\cdot a = 4 \\cdot 7 = \\mathbf{28}$ cm.`
 },
 {
   id: 'H-T-09',
+  slotId: 'H-T-09',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.2',
   thinkingLevel: 'T',
+  contentSub: '2.1.2',
   thinkingSub: '1.6',
   title: 'Pont a koordináta-rendszerben',
   difficulty: 2,
@@ -7669,9 +8840,11 @@ Az $x$ tengelyen: **5**, az $y$ tengelyen: **3**.
 },
 {
   id: 'H-T-10',
+  slotId: 'H-T-10',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Virágárus pultja',
   difficulty: 2,
@@ -7711,9 +8884,11 @@ $8 \\cdot 5 = \\mathbf{40}$ szál.`
 },
 {
   id: 'H-T-11',
+  slotId: 'H-T-11',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.2',
   thinkingLevel: 'T',
+  contentSub: '2.4.2',
   thinkingSub: '1.2',
   title: 'Négyzetszámok',
   difficulty: 3,
@@ -7732,9 +8907,11 @@ $a_n = n^2$, tehát $a_8 = 8^2 = \\mathbf{64}$.`
 },
 {
   id: 'H-T-12',
+  slotId: 'H-T-12',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Vonat menetrend',
   difficulty: 2,
@@ -7762,9 +8939,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-13',
+  slotId: 'H-T-13',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Hőmérséklet — hét',
   difficulty: 2,
@@ -7820,9 +8999,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-14',
+  slotId: 'H-T-14',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Hőmérséklet — tavasz',
   difficulty: 2,
@@ -7878,9 +9059,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-15',
+  slotId: 'H-T-15',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Vízállás — Duna',
   difficulty: 2,
@@ -7897,13 +9080,34 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
         name: 'Vízállás',
         color: '#2563eb',
         points: [
-          { x: 'Hé', y: 240 },
-          { x: 'Ke', y: 260 },
-          { x: 'Sze', y: 280 },
-          { x: 'Csü', y: 305 },
-          { x: 'Pé', y: 320 },
-          { x: 'Szo', y: 295 },
-          { x: 'Vas', y: 270 }
+          {
+            x: 'Hé',
+            y: 240
+          },
+          {
+            x: 'Ke',
+            y: 260
+          },
+          {
+            x: 'Sze',
+            y: 280
+          },
+          {
+            x: 'Csü',
+            y: 305
+          },
+          {
+            x: 'Pé',
+            y: 320
+          },
+          {
+            x: 'Szo',
+            y: 295
+          },
+          {
+            x: 'Vas',
+            y: 270
+          }
         ]
       }
     ]
@@ -7915,9 +9119,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-16',
+  slotId: 'H-T-16',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Iskolai verseny — pontszámok',
   difficulty: 2,
@@ -7928,11 +9134,26 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     xLabel: 'Tanuló',
     yLabel: 'Pont',
     bars: [
-      { label: 'Anna', value: 62 },
-      { label: 'Béla', value: 78 },
-      { label: 'Csaba', value: 55 },
-      { label: 'Dóra', value: 91 },
-      { label: 'Eszter', value: 73 }
+      {
+        label: 'Anna',
+        value: 62
+      },
+      {
+        label: 'Béla',
+        value: 78
+      },
+      {
+        label: 'Csaba',
+        value: 55
+      },
+      {
+        label: 'Dóra',
+        value: 91
+      },
+      {
+        label: 'Eszter',
+        value: 73
+      }
     ]
   },
   options: ['78', '82', '91', '95'],
@@ -7942,9 +9163,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-17',
+  slotId: 'H-T-17',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Gyűjtés — osztályalap',
   difficulty: 2,
@@ -7955,10 +9178,22 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     xLabel: 'Hét',
     yLabel: 'Ft',
     bars: [
-      { label: '1. hét', value: 1800 },
-      { label: '2. hét', value: 2400 },
-      { label: '3. hét', value: 3200 },
-      { label: '4. hét', value: 2100 }
+      {
+        label: '1. hét',
+        value: 1800
+      },
+      {
+        label: '2. hét',
+        value: 2400
+      },
+      {
+        label: '3. hét',
+        value: 3200
+      },
+      {
+        label: '4. hét',
+        value: 2100
+      }
     ]
   },
   options: ['1. hét', '2. hét', '3. hét', '4. hét'],
@@ -7968,9 +9203,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-18',
+  slotId: 'H-T-18',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Vonat — GYSEV menetrend',
   difficulty: 2,
@@ -7995,9 +9232,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-19',
+  slotId: 'H-T-19',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Kassza-blokk',
   difficulty: 2,
@@ -8006,10 +9245,22 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
   visual: {
     type: 'priceTag',
     items: [
-      { name: 'Kenyér', price: '480 Ft' },
-      { name: 'Tej (1 l)', price: '379 Ft' },
-      { name: 'Sajt (20 dkg)', price: '1240 Ft' },
-      { name: 'Joghurt', price: '249 Ft' }
+      {
+        name: 'Kenyér',
+        price: '480 Ft'
+      },
+      {
+        name: 'Tej (1 l)',
+        price: '379 Ft'
+      },
+      {
+        name: 'Sajt (20 dkg)',
+        price: '1240 Ft'
+      },
+      {
+        name: 'Joghurt',
+        price: '249 Ft'
+      }
     ]
   },
   options: ['Kenyér', 'Tej', 'Sajt', 'Joghurt'],
@@ -8019,9 +9270,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-20',
+  slotId: 'H-T-20',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Legnagyobb érték keresése',
   difficulty: 2,
@@ -8045,9 +9298,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-21',
+  slotId: 'H-T-21',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Legnagyobb érték keresése',
   difficulty: 2,
@@ -8071,9 +9326,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-22',
+  slotId: 'H-T-22',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Legnagyobb érték keresése',
   difficulty: 2,
@@ -8097,9 +9354,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-23',
+  slotId: 'H-T-23',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Legnagyobb érték keresése',
   difficulty: 2,
@@ -8123,9 +9382,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-24',
+  slotId: 'H-T-24',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat 1',
   difficulty: 2,
@@ -8142,9 +9403,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-25',
+  slotId: 'H-T-25',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat 2',
   difficulty: 2,
@@ -8161,9 +9424,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-26',
+  slotId: 'H-T-26',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat 3',
   difficulty: 2,
@@ -8180,9 +9445,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-27',
+  slotId: 'H-T-27',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat 4',
   difficulty: 2,
@@ -8199,9 +9466,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-28',
+  slotId: 'H-T-28',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat 5',
   difficulty: 2,
@@ -8218,9 +9487,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-29',
+  slotId: 'H-T-29',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat 6',
   difficulty: 2,
@@ -8237,9 +9508,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-30',
+  slotId: 'H-T-30',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat 7',
   difficulty: 2,
@@ -8256,9 +9529,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-31',
+  slotId: 'H-T-31',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sorozat 8',
   difficulty: 2,
@@ -8275,9 +9550,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-32',
+  slotId: 'H-T-32',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Diagram — matek dolgozat',
   difficulty: 2,
@@ -8324,9 +9601,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-33',
+  slotId: 'H-T-33',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Diagram — szavazatok',
   difficulty: 2,
@@ -8368,9 +9647,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-34',
+  slotId: 'H-T-34',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Diagram — eladások',
   difficulty: 2,
@@ -8417,9 +9698,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-35',
+  slotId: 'H-T-35',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Energiafogyasztás',
   difficulty: 3,
@@ -8436,13 +9719,34 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
         name: 'Fogyasztás',
         color: '#f59e0b',
         points: [
-          { x: 'Hé', y: 12 },
-          { x: 'Ke', y: 14 },
-          { x: 'Sze', y: 9 },
-          { x: 'Csü', y: 11 },
-          { x: 'Pé', y: 15 },
-          { x: 'Szo', y: 18 },
-          { x: 'Vas', y: 16 }
+          {
+            x: 'Hé',
+            y: 12
+          },
+          {
+            x: 'Ke',
+            y: 14
+          },
+          {
+            x: 'Sze',
+            y: 9
+          },
+          {
+            x: 'Csü',
+            y: 11
+          },
+          {
+            x: 'Pé',
+            y: 15
+          },
+          {
+            x: 'Szo',
+            y: 18
+          },
+          {
+            x: 'Vas',
+            y: 16
+          }
         ]
       }
     ]
@@ -8454,9 +9758,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-36',
+  slotId: 'H-T-36',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Sportesemény — ranglista',
   difficulty: 2,
@@ -8480,9 +9786,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-37',
+  slotId: 'H-T-37',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Osztálykirándulás — buszok',
   difficulty: 2,
@@ -8493,9 +9801,18 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     unit: 5,
     unitLabel: 'fő',
     rows: [
-      { label: 'A busz', count: 6 },
-      { label: 'B busz', count: 9 },
-      { label: 'C busz', count: 7 }
+      {
+        label: 'A busz',
+        count: 6
+      },
+      {
+        label: 'B busz',
+        count: 9
+      },
+      {
+        label: 'C busz',
+        count: 7
+      }
     ]
   },
   options: ['35', '40', '45', '50'],
@@ -8505,9 +9822,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-38',
+  slotId: 'H-T-38',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Zenei ritmus — ütemek',
   difficulty: 2,
@@ -8518,10 +9837,22 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     xLabel: 'Szakasz',
     yLabel: 'Ütem',
     bars: [
-      { label: 'Bevezető', value: 8 },
-      { label: 'Versszak', value: 16 },
-      { label: 'Refrén', value: 12 },
-      { label: 'Híd', value: 6 }
+      {
+        label: 'Bevezető',
+        value: 8
+      },
+      {
+        label: 'Versszak',
+        value: 16
+      },
+      {
+        label: 'Refrén',
+        value: 12
+      },
+      {
+        label: 'Híd',
+        value: 6
+      }
     ]
   },
   options: ['Bevezető', 'Versszak', 'Refrén', 'Híd'],
@@ -8531,9 +9862,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-39',
+  slotId: 'H-T-39',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Időjárás — csapadék',
   difficulty: 2,
@@ -8544,11 +9877,26 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     unit: 2,
     unitLabel: 'mm',
     rows: [
-      { label: 'Hétfő', count: 3 },
-      { label: 'Kedd', count: 1 },
-      { label: 'Szerda', count: 0 },
-      { label: 'Csütörtök', count: 5 },
-      { label: 'Péntek', count: 2 }
+      {
+        label: 'Hétfő',
+        count: 3
+      },
+      {
+        label: 'Kedd',
+        count: 1
+      },
+      {
+        label: 'Szerda',
+        count: 0
+      },
+      {
+        label: 'Csütörtök',
+        count: 5
+      },
+      {
+        label: 'Péntek',
+        count: 2
+      }
     ]
   },
   options: ['6 mm', '8 mm', '10 mm', '12 mm'],
@@ -8558,9 +9906,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-40',
+  slotId: 'H-T-40',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Taxidíj — összehasonlítás',
   difficulty: 3,
@@ -8571,10 +9921,22 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     xLabel: 'Társaság',
     yLabel: 'Ft',
     bars: [
-      { label: 'A', value: 2400 },
-      { label: 'B', value: 2100 },
-      { label: 'C', value: 2800 },
-      { label: 'D', value: 1950 }
+      {
+        label: 'A',
+        value: 2400
+      },
+      {
+        label: 'B',
+        value: 2100
+      },
+      {
+        label: 'C',
+        value: 2800
+      },
+      {
+        label: 'D',
+        value: 1950
+      }
     ]
   },
   options: ['A', 'B', 'C', 'D'],
@@ -8584,9 +9946,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-41',
+  slotId: 'H-T-41',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Számegyenes — hőmérő',
   difficulty: 2,
@@ -8598,7 +9962,10 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     max: 10,
     step: 1,
     markers: [
-      { value: -4, label: '' }
+      {
+        value: -4,
+        label: ''
+      }
     ]
   },
   options: ['-6', '-4', '-2', '4'],
@@ -8608,9 +9975,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-42',
+  slotId: 'H-T-42',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Internetcsomagok — díjak',
   difficulty: 3,
@@ -8619,10 +9988,22 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
   visual: {
     type: 'priceTag',
     items: [
-      { name: 'Start', price: '4990 Ft' },
-      { name: 'Family', price: '6490 Ft' },
-      { name: 'Basic', price: '3990 Ft' },
-      { name: 'Pro', price: '7990 Ft' }
+      {
+        name: 'Start',
+        price: '4990 Ft'
+      },
+      {
+        name: 'Family',
+        price: '6490 Ft'
+      },
+      {
+        name: 'Basic',
+        price: '3990 Ft'
+      },
+      {
+        name: 'Pro',
+        price: '7990 Ft'
+      }
     ]
   },
   options: ['Start', 'Family', 'Basic', 'Pro'],
@@ -8632,9 +10013,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-43',
+  slotId: 'H-T-43',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Kördiagram — kedvenc gyümölcs',
   difficulty: 2,
@@ -8643,10 +10026,26 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
   visual: {
     type: 'pieChart',
     slices: [
-      { label: 'Alma', value: 35, color: '#ef4444' },
-      { label: 'Banán', value: 25, color: '#f59e0b' },
-      { label: 'Szőlő', value: 20, color: '#a855f7' },
-      { label: 'Körte', value: 20, color: '#22c55e' }
+      {
+        label: 'Alma',
+        value: 35,
+        color: '#ef4444'
+      },
+      {
+        label: 'Banán',
+        value: 25,
+        color: '#f59e0b'
+      },
+      {
+        label: 'Szőlő',
+        value: 20,
+        color: '#a855f7'
+      },
+      {
+        label: 'Körte',
+        value: 20,
+        color: '#22c55e'
+      }
     ]
   },
   options: ['Alma', 'Banán', 'Szőlő', 'Körte'],
@@ -8656,9 +10055,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-44',
+  slotId: 'H-T-44',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Vitaminadagolás — recept',
   difficulty: 2,
@@ -8668,8 +10069,14 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     type: 'recipe',
     title: 'Napi adag',
     ingredients: [
-      { name: 'Tabletta', amount: '3 db / nap' },
-      { name: 'Kezelés időtartama', amount: '4 nap' }
+      {
+        name: 'Tabletta',
+        amount: '3 db / nap'
+      },
+      {
+        name: 'Kezelés időtartama',
+        amount: '4 nap'
+      }
     ]
   },
   options: ['7', '9', '10', '12'],
@@ -8679,9 +10086,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-45',
+  slotId: 'H-T-45',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.1.1',
   thinkingLevel: 'T',
+  contentSub: '2.1.1',
   thinkingSub: '1.6',
   title: 'Óraeltolódás — Budapest-London',
   difficulty: 3,
@@ -8690,8 +10099,16 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'London', formula: '14:20', result: '' },
-      { label: 'Budapest', formula: 'London + 1 óra', result: '?' }
+      {
+        label: 'London',
+        formula: '14:20',
+        result: ''
+      },
+      {
+        label: 'Budapest',
+        formula: 'London + 1 óra',
+        result: '?'
+      }
     ]
   },
   options: ['13:20', '14:20', '15:20', '16:20'],
@@ -8701,9 +10118,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-46',
+  slotId: 'H-T-46',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Babapelenka — csomag',
   difficulty: 2,
@@ -8713,9 +10132,14 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     type: 'formula',
     formula: 'napok = 72 ÷ 6',
     variables: [
-      { name: 'db/nap', desc: '6' }
+      {
+        name: 'db/nap',
+        desc: '6'
+      }
     ],
-    example: { '': '' }
+    example: {
+      '': ''
+    }
   },
   options: ['10', '11', '12', '14'],
   answer: '12',
@@ -8724,9 +10148,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-47',
+  slotId: 'H-T-47',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Lépcsőfokok',
   difficulty: 2,
@@ -8743,9 +10169,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-48',
+  slotId: 'H-T-48',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Sportrajt — számlálás',
   difficulty: 2,
@@ -8757,8 +10185,14 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
     max: 400,
     step: 50,
     markers: [
-      { value: 150, label: '3.' },
-      { value: 400, label: 'cél' }
+      {
+        value: 150,
+        label: '3.'
+      },
+      {
+        value: 400,
+        label: 'cél'
+      }
     ]
   },
   options: ['4', '5', '6', '7'],
@@ -8768,9 +10202,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-49',
+  slotId: 'H-T-49',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Kávézó — bögreszám',
   difficulty: 2,
@@ -8779,11 +10215,26 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
   visual: {
     type: 'tileRows',
     rows: [
-      { count: 4, label: '1. asztal' },
-      { count: 4, label: '2. asztal' },
-      { count: 4, label: '3. asztal' },
-      { count: 4, label: '...' },
-      { count: 4, label: '7. asztal' }
+      {
+        count: 4,
+        label: '1. asztal'
+      },
+      {
+        count: 4,
+        label: '2. asztal'
+      },
+      {
+        count: 4,
+        label: '3. asztal'
+      },
+      {
+        count: 4,
+        label: '...'
+      },
+      {
+        count: 4,
+        label: '7. asztal'
+      }
     ]
   },
   options: ['24', '26', '28', '32'],
@@ -8793,9 +10244,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'H-T-50',
+  slotId: 'H-T-50',
+  grade: 6,
   contentArea: 'H',
-  contentSub: '2.4.1',
   thinkingLevel: 'T',
+  contentSub: '2.4.1',
   thinkingSub: '1.2',
   title: 'Családfa — nagymama kora',
   difficulty: 3,
@@ -8804,9 +10257,21 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Pali', formula: '11', result: '' },
-      { label: 'Anya', formula: '11 + 27', result: '38' },
-      { label: 'Nagymama', formula: '38 + 29', result: '?' }
+      {
+        label: 'Pali',
+        formula: '11',
+        result: ''
+      },
+      {
+        label: 'Anya',
+        formula: '11 + 27',
+        result: '38'
+      },
+      {
+        label: 'Nagymama',
+        formula: '38 + 29',
+        result: '?'
+      }
     ]
   },
   options: ['65', '66', '67', '70'],
@@ -8816,9 +10281,11 @@ $10{:}40 - 08{:}10 = \\mathbf{2}$ óra $\\mathbf{30}$ perc.`
 },
 {
   id: 'M-A-01',
+  slotId: 'M-A-01',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: 'Kedvezményes ár',
   difficulty: 4,
@@ -8844,9 +10311,11 @@ Ellenőrzés: a fizetendő a teljes ár 80%-a, $12\\,500 \\cdot 0{,}8 = 10\\,000
 },
 {
   id: 'M-A-02',
+  slotId: 'M-A-02',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'A',
+  contentSub: '1.3.4',
   thinkingSub: '2.4',
   title: 'Repülőjárat – időzóna',
   difficulty: 5,
@@ -8885,9 +10354,11 @@ Ellenőrzés: a fizetendő a teljes ár 80%-a, $12\\,500 \\cdot 0{,}8 = 10\\,000
 },
 {
   id: 'M-A-03',
+  slotId: 'M-A-03',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'A',
+  contentSub: '1.3.3',
   thinkingSub: '2.4',
   title: 'Medence feltöltése',
   difficulty: 4,
@@ -8911,9 +10382,11 @@ Ellenőrzés: a fizetendő a teljes ár 80%-a, $12\\,500 \\cdot 0{,}8 = 10\\,000
 },
 {
   id: 'M-A-04',
+  slotId: 'M-A-04',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.5',
   thinkingLevel: 'A',
+  contentSub: '1.2.5',
   thinkingSub: '2.3',
   title: 'Szoba festése',
   difficulty: 4,
@@ -8938,9 +10411,11 @@ Ellenőrzés: a fizetendő a teljes ár 80%-a, $12\\,500 \\cdot 0{,}8 = 10\\,000
 },
 {
   id: 'M-A-05',
+  slotId: 'M-A-05',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'A',
+  contentSub: '1.4.1',
   thinkingSub: '2.3',
   title: 'Zsákok pakolása',
   difficulty: 5,
@@ -8978,9 +10453,11 @@ Tehát 36-ot $36/12=3$, 48-at $48/12=4$ zsákra lehet felosztani.
 },
 {
   id: 'M-A-06',
+  slotId: 'M-A-06',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'A',
+  contentSub: '1.2.3',
   thinkingSub: '2.3',
   title: 'Gyümölcssaláta arány',
   difficulty: 4,
@@ -9021,9 +10498,11 @@ Tehát 36-ot $36/12=3$, 48-at $48/12=4$ zsákra lehet felosztani.
 },
 {
   id: 'M-A-07',
+  slotId: 'M-A-07',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'A',
+  contentSub: '1.2.4',
   thinkingSub: '2.3',
   title: 'Térkép méretaránya',
   difficulty: 4,
@@ -9058,9 +10537,11 @@ Tehát 36-ot $36/12=3$, 48-at $48/12=4$ zsákra lehet felosztani.
 },
 {
   id: 'M-A-08',
+  slotId: 'M-A-08',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.5',
   thinkingLevel: 'A',
+  contentSub: '1.2.5',
   thinkingSub: '2.3',
   title: 'L-alakú kert',
   difficulty: 5,
@@ -9089,9 +10570,11 @@ Tehát 36-ot $36/12=3$, 48-at $48/12=4$ zsákra lehet felosztani.
 },
 {
   id: 'M-A-09',
+  slotId: 'M-A-09',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.1',
   thinkingLevel: 'A',
+  contentSub: '1.3.1',
   thinkingSub: '2.1',
   title: 'Főző-hőmérő',
   difficulty: 3,
@@ -9118,9 +10601,11 @@ Tehát 36-ot $36/12=3$, 48-at $48/12=4$ zsákra lehet felosztani.
 },
 {
   id: 'M-A-10',
+  slotId: 'M-A-10',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'A',
+  contentSub: '1.1.4',
   thinkingSub: '2.3',
   title: 'Tört számegyenesen',
   difficulty: 4,
@@ -9161,9 +10646,11 @@ Tehát 36-ot $36/12=3$, 48-at $48/12=4$ zsákra lehet felosztani.
 },
 {
   id: 'M-A-11',
+  slotId: 'M-A-11',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.6',
   thinkingLevel: 'A',
+  contentSub: '1.2.6',
   thinkingSub: '2.2',
   title: 'Taxi viteldíj',
   difficulty: 4,
@@ -9201,9 +10688,11 @@ $$D = 700 + 320 \\cdot 8 = 700 + 2560 = 3260\\ \\text{Ft}.$$
 },
 {
   id: 'M-A-12',
+  slotId: 'M-A-12',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.2',
   thinkingLevel: 'A',
+  contentSub: '1.4.2',
   thinkingSub: '2.3',
   title: 'Könyvtári polc',
   difficulty: 4,
@@ -9230,7 +10719,12 @@ $$D = 700 + 320 \\cdot 8 = 700 + 2560 = 3260\\ \\text{Ft}.$$
       }
     ]
   },
-  options: ['6 teljes polc, 13 marad', '7 teljes polc, 1 marad', '7 teljes polc, 11 marad', '8 teljes polc, 0 marad'],
+  options: [
+    '6 teljes polc, 13 marad',
+    '7 teljes polc, 1 marad',
+    '7 teljes polc, 11 marad',
+    '8 teljes polc, 0 marad'
+  ],
   answer: '7 teljes polc, 1 marad',
   keywords: ['osztás maradékkal', 'oszthatóság'],
   solution: `**Osztás maradékkal:**
@@ -9241,9 +10735,11 @@ Tehát **7 teljes** polc és **1 könyv** marad a 8. polcra.`
 },
 {
   id: 'M-A-13',
+  slotId: 'M-A-13',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: 'Osztály kirándulása',
   difficulty: 4,
@@ -9276,9 +10772,11 @@ $$25 \\cdot \\dfrac{60}{100} = 25 \\cdot 0{,}6 = 15\\ \\text{fő}.$$
 },
 {
   id: 'M-A-14',
+  slotId: 'M-A-14',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.3',
   thinkingLevel: 'A',
+  contentSub: '1.1.3',
   thinkingSub: '2.3',
   title: 'Legnagyobb szám',
   difficulty: 4,
@@ -9301,9 +10799,11 @@ A 0 az egyeseknél van, így nem „pazaroljuk" magasabb helyre.`
 },
 {
   id: 'M-A-15',
+  slotId: 'M-A-15',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'A',
+  contentSub: '1.3.3',
   thinkingSub: '2.4',
   title: 'Üdítő átöntése',
   difficulty: 4,
@@ -9336,9 +10836,11 @@ A 0 az egyeseknél van, így nem „pazaroljuk" magasabb helyre.`
 },
 {
   id: 'M-A-16',
+  slotId: 'M-A-16',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: '20% kedvezmény — 8500 Ft',
   difficulty: 4,
@@ -9361,9 +10863,11 @@ Fizetendő: $8500 - 1700 = 6800$ Ft.
 },
 {
   id: 'M-A-17',
+  slotId: 'M-A-17',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: '25% kedvezmény — 12 000 Ft',
   difficulty: 4,
@@ -9386,9 +10890,11 @@ Fizetendő: $12000 - 3000 = 9000$ Ft.
 },
 {
   id: 'M-A-18',
+  slotId: 'M-A-18',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: '10% kedvezmény — 15 000 Ft',
   difficulty: 4,
@@ -9411,9 +10917,11 @@ Fizetendő: $15000 - 1500 = 13500$ Ft.
 },
 {
   id: 'M-A-19',
+  slotId: 'M-A-19',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.5',
   thinkingLevel: 'A',
+  contentSub: '1.2.5',
   thinkingSub: '2.3',
   title: 'Fesztivál — sátor alapterülete',
   difficulty: 4,
@@ -9433,9 +10941,11 @@ Fizetendő: $15000 - 1500 = 13500$ Ft.
 },
 {
   id: 'M-A-20',
+  slotId: 'M-A-20',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: 'Bank — kamat 1 évre',
   difficulty: 4,
@@ -9455,9 +10965,11 @@ Fizetendő: $15000 - 1500 = 13500$ Ft.
 },
 {
   id: 'M-A-21',
+  slotId: 'M-A-21',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'A',
+  contentSub: '1.1.4',
   thinkingSub: '2.2',
   title: 'Átlag — osztály dolgozatjegyei',
   difficulty: 4,
@@ -9481,9 +10993,11 @@ Darab: $1+3+8+6+2 = 20$.
 },
 {
   id: 'M-A-22',
+  slotId: 'M-A-22',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'A',
+  contentSub: '1.2.4',
   thinkingSub: '2.3',
   title: 'Edzés — futás tempó',
   difficulty: 4,
@@ -9493,8 +11007,14 @@ Darab: $1+3+8+6+2 = 20$.
     type: 'timeline',
     label: 'Futás ideje',
     events: [
-      { t: '0 km', label: 'Start' },
-      { t: '8 km', label: 'Cél (40 perc)' }
+      {
+        t: '0 km',
+        label: 'Start'
+      },
+      {
+        t: '8 km',
+        label: 'Cél (40 perc)'
+      }
     ]
   },
   options: ['4 perc', '5 perc', '6 perc', '8 perc'],
@@ -9504,9 +11024,11 @@ Darab: $1+3+8+6+2 = 20$.
 },
 {
   id: 'M-A-23',
+  slotId: 'M-A-23',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: 'ÁFA számítás — webshop',
   difficulty: 4,
@@ -9526,9 +11048,11 @@ Darab: $1+3+8+6+2 = 20$.
 },
 {
   id: 'M-A-24',
+  slotId: 'M-A-24',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'A',
+  contentSub: '1.2.3',
   thinkingSub: '2.3',
   title: 'Recept — arány bővítése',
   difficulty: 4,
@@ -9538,9 +11062,19 @@ Darab: $1+3+8+6+2 = 20$.
     type: 'recipe',
     caption: 'Palacsinta recept (4 → 10 fő)',
     rows: [
-      { name: 'Liszt', amount: '200 g', scaled: '? g' },
-      { name: 'Tej', amount: '400 ml' },
-      { name: 'Tojás', amount: '2 db' }
+      {
+        name: 'Liszt',
+        amount: '200 g',
+        scaled: '? g'
+      },
+      {
+        name: 'Tej',
+        amount: '400 ml'
+      },
+      {
+        name: 'Tojás',
+        amount: '2 db'
+      }
     ]
   },
   options: ['400 g', '450 g', '500 g', '600 g'],
@@ -9550,9 +11084,11 @@ Darab: $1+3+8+6+2 = 20$.
 },
 {
   id: 'M-A-25',
+  slotId: 'M-A-25',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'A',
+  contentSub: '1.3.4',
   thinkingSub: '2.4',
   title: 'Átlagsebesség — 120 km, 2 óra',
   difficulty: 4,
@@ -9580,9 +11116,11 @@ Darab: $1+3+8+6+2 = 20$.
 },
 {
   id: 'M-A-26',
+  slotId: 'M-A-26',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'A',
+  contentSub: '1.3.4',
   thinkingSub: '2.4',
   title: 'Átlagsebesség — 75 km, 1.5 óra',
   difficulty: 4,
@@ -9610,9 +11148,11 @@ Darab: $1+3+8+6+2 = 20$.
 },
 {
   id: 'M-A-27',
+  slotId: 'M-A-27',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.2',
   thinkingLevel: 'A',
+  contentSub: '1.3.2',
   thinkingSub: '2.4',
   title: 'L-alakú udvar kerülete',
   difficulty: 4,
@@ -9620,8 +11160,14 @@ Darab: $1+3+8+6+2 = 20$.
   question: 'Mekkora a **kerülete**?',
   visual: {
     type: 'polygonL',
-    outer: { w: 12, h: 8 },
-    cut: { w: 5, h: 3 },
+    outer: {
+      w: 12,
+      h: 8
+    },
+    cut: {
+      w: 5,
+      h: 3
+    },
     unit: 'm',
     label: 'Iskolaudvar'
   },
@@ -9632,9 +11178,11 @@ Darab: $1+3+8+6+2 = 20$.
 },
 {
   id: 'M-A-28',
+  slotId: 'M-A-28',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'A',
+  contentSub: '1.2.3',
   thinkingSub: '2.3',
   title: 'Állatkert — belépőjegy',
   difficulty: 4,
@@ -9656,9 +11204,11 @@ Darab: $1+3+8+6+2 = 20$.
 },
 {
   id: 'M-A-29',
+  slotId: 'M-A-29',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'A',
+  contentSub: '1.2.4',
   thinkingSub: '2.3',
   title: 'Mozi — jegybevétel',
   difficulty: 4,
@@ -9682,9 +11232,11 @@ Bevétel: $108 \\cdot 1800 + 72 \\cdot 900 = 194400 + 64800 = \\mathbf{259\\,200
 },
 {
   id: 'M-A-30',
+  slotId: 'M-A-30',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'A',
+  contentSub: '1.3.4',
   thinkingSub: '2.4',
   title: 'Kirándulás — várható érkezés',
   difficulty: 4,
@@ -9694,8 +11246,14 @@ Bevétel: $108 \\cdot 1800 + 72 \\cdot 900 = 194400 + 64800 = \\mathbf{259\\,200
     type: 'timeline',
     label: 'Kirándulás időrend',
     events: [
-      { t: '08:30', label: 'Indulás' },
-      { t: '?', label: 'Érkezés' }
+      {
+        t: '08:30',
+        label: 'Indulás'
+      },
+      {
+        t: '?',
+        label: 'Érkezés'
+      }
     ]
   },
   options: ['10:55', '11:25', '11:30', '11:55'],
@@ -9709,9 +11267,11 @@ $08:30 + 2:55 = \\mathbf{11:25}$.`
 },
 {
   id: 'M-A-31',
+  slotId: 'M-A-31',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'A',
+  contentSub: '1.3.3',
   thinkingSub: '2.4',
   title: 'Medence feltöltése — 3.6 m³',
   difficulty: 4,
@@ -9729,9 +11289,11 @@ $08:30 + 2:55 = \\mathbf{11:25}$.`
 },
 {
   id: 'M-A-32',
+  slotId: 'M-A-32',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'A',
+  contentSub: '1.3.3',
   thinkingSub: '2.4',
   title: 'Kávéfogyasztás — iroda',
   difficulty: 4,
@@ -9751,9 +11313,11 @@ $750 / 216 \\approx 3{,}47$. **3 teljes napra elég.**`
 },
 {
   id: 'M-A-33',
+  slotId: 'M-A-33',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.2',
   thinkingLevel: 'A',
+  contentSub: '1.3.2',
   thinkingSub: '2.4',
   title: 'Strand — homokozó térfogata',
   difficulty: 4,
@@ -9773,9 +11337,11 @@ $750 / 216 \\approx 3{,}47$. **3 teljes napra elég.**`
 },
 {
   id: 'M-A-34',
+  slotId: 'M-A-34',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'A',
+  contentSub: '1.2.4',
   thinkingSub: '2.3',
   title: 'Piknik — szendvicsek elosztása',
   difficulty: 4,
@@ -9784,8 +11350,16 @@ $750 / 216 \\approx 3{,}47$. **3 teljes napra elég.**`
   visual: {
     type: 'comparison',
     items: [
-      { label: '8 főre', formula: '48 / 8', result: '6 db/fő' },
-      { label: '12 főre', formula: '48 / 12', result: '4 db/fő' }
+      {
+        label: '8 főre',
+        formula: '48 / 8',
+        result: '6 db/fő'
+      },
+      {
+        label: '12 főre',
+        formula: '48 / 12',
+        result: '4 db/fő'
+      }
     ]
   },
   options: ['1 db', '2 db', '3 db', '4 db'],
@@ -9795,9 +11369,11 @@ $750 / 216 \\approx 3{,}47$. **3 teljes napra elég.**`
 },
 {
   id: 'M-A-35',
+  slotId: 'M-A-35',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: 'Nyaralás — szállás foglalás',
   difficulty: 4,
@@ -9821,9 +11397,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-36',
+  slotId: 'M-A-36',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.5',
   thinkingLevel: 'A',
+  contentSub: '1.2.5',
   thinkingSub: '2.3',
   title: 'Szoba festése — 4×3 m',
   difficulty: 4,
@@ -9844,9 +11422,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-37',
+  slotId: 'M-A-37',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'A',
+  contentSub: '1.1.4',
   thinkingSub: '2.2',
   title: 'Heti zsebpénz — oszlopdiagram',
   difficulty: 4,
@@ -9868,9 +11448,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-38',
+  slotId: 'M-A-38',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: 'Városnézés — jegyár emelés',
   difficulty: 4,
@@ -9890,9 +11472,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-39',
+  slotId: 'M-A-39',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'A',
+  contentSub: '1.2.3',
   thinkingSub: '2.3',
   title: 'Térkép méretaránya',
   difficulty: 4,
@@ -9906,13 +11490,15 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
   options: ['0,3 km', '3 km', '30 km', '300 km'],
   answer: '3 km',
   keywords: ['arány', 'térkép', 'mértékegység'],
-  solution: `Valós: $6 \\cdot 50000 = 300000$ cm = $3000$ m = $\\mathbf{3}$ km.`
+  solution: 'Valós: $6 \\cdot 50000 = 300000$ cm = $3000$ m = $\\mathbf{3}$ km.'
 },
 {
   id: 'M-A-40',
+  slotId: 'M-A-40',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.2',
   thinkingLevel: 'A',
+  contentSub: '1.3.2',
   thinkingSub: '2.4',
   title: 'Kerékpárút — aszfaltozás',
   difficulty: 4,
@@ -9932,9 +11518,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-41',
+  slotId: 'M-A-41',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'A',
+  contentSub: '1.4.1',
   thinkingSub: '2.3',
   title: 'Legnagyobb közös osztó — 24 és 36',
   difficulty: 5,
@@ -9964,9 +11552,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-42',
+  slotId: 'M-A-42',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'A',
+  contentSub: '1.4.1',
   thinkingSub: '2.3',
   title: 'Legnagyobb közös osztó — 18 és 30',
   difficulty: 5,
@@ -9996,9 +11586,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-43',
+  slotId: 'M-A-43',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'A',
+  contentSub: '1.4.1',
   thinkingSub: '2.3',
   title: 'Legkisebb közös többszörös — játékóra',
   difficulty: 5,
@@ -10007,8 +11599,16 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Csengő A', formula: '6 perc', result: '' },
-      { label: 'Csengő B', formula: '10 perc', result: '' }
+      {
+        label: 'Csengő A',
+        formula: '6 perc',
+        result: ''
+      },
+      {
+        label: 'Csengő B',
+        formula: '10 perc',
+        result: ''
+      }
     ]
   },
   options: ['16', '20', '30', '60'],
@@ -10018,9 +11618,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-44',
+  slotId: 'M-A-44',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.2',
   thinkingLevel: 'A',
+  contentSub: '1.4.2',
   thinkingSub: '2.3',
   title: 'Prímtényezős felbontás',
   difficulty: 5,
@@ -10038,9 +11640,11 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
 },
 {
   id: 'M-A-45',
+  slotId: 'M-A-45',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'A',
+  contentSub: '1.2.1',
   thinkingSub: '2.2',
   title: 'Tört műveletek — süti osztás',
   difficulty: 4,
@@ -10050,9 +11654,18 @@ Fizetendő: $154000 - 15400 = \\mathbf{138\\,600}$ Ft.`
     type: 'pieChart',
     caption: 'Torta részei',
     slices: [
-      { label: 'Bence 1/4', value: 25 },
-      { label: 'Réka 1/3', value: 33.33 },
-      { label: 'Maradt', value: 41.67 }
+      {
+        label: 'Bence 1/4',
+        value: 25
+      },
+      {
+        label: 'Réka 1/3',
+        value: 33.33
+      },
+      {
+        label: 'Maradt',
+        value: 41.67
+      }
     ]
   },
   options: ['1/6', '5/12', '7/12', '2/3'],
@@ -10064,9 +11677,11 @@ Maradt: $1 - \\tfrac{7}{12} = \\mathbf{\\tfrac{5}{12}}$.`
 },
 {
   id: 'M-A-46',
+  slotId: 'M-A-46',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'A',
+  contentSub: '1.2.2',
   thinkingSub: '2.3',
   title: 'Százalékos növekedés — olvasók száma',
   difficulty: 4,
@@ -10088,9 +11703,11 @@ Arány: $72/240 = 0{,}30 = \\mathbf{30\\%}$.`
 },
 {
   id: 'M-A-47',
+  slotId: 'M-A-47',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'A',
+  contentSub: '1.2.3',
   thinkingSub: '2.3',
   title: 'Arányosság — 4 → 7 db',
   difficulty: 4,
@@ -10118,9 +11735,11 @@ Arány: $72/240 = 0{,}30 = \\mathbf{30\\%}$.`
 },
 {
   id: 'M-A-48',
+  slotId: 'M-A-48',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'A',
+  contentSub: '1.2.3',
   thinkingSub: '2.3',
   title: 'Arányosság — 3 → 8 db',
   difficulty: 4,
@@ -10148,9 +11767,11 @@ Arány: $72/240 = 0{,}30 = \\mathbf{30\\%}$.`
 },
 {
   id: 'M-A-49',
+  slotId: 'M-A-49',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.5',
   thinkingLevel: 'A',
+  contentSub: '1.2.5',
   thinkingSub: '2.3',
   title: 'Koordináta — pont elhelyezése',
   difficulty: 4,
@@ -10160,10 +11781,26 @@ Arány: $72/240 = 0{,}30 = \\mathbf{30\\%}$.`
     type: 'coordinateGrid',
     caption: 'Koordináta-rendszer',
     points: [
-      { x: 2, y: 3, label: 'A' },
-      { x: -1, y: 4, label: 'B' },
-      { x: 3, y: -2, label: 'C' },
-      { x: 0, y: 0, label: 'D' }
+      {
+        x: 2,
+        y: 3,
+        label: 'A'
+      },
+      {
+        x: -1,
+        y: 4,
+        label: 'B'
+      },
+      {
+        x: 3,
+        y: -2,
+        label: 'C'
+      },
+      {
+        x: 0,
+        y: 0,
+        label: 'D'
+      }
     ],
     xRange: [-5, 5],
     yRange: [-5, 5]
@@ -10175,9 +11812,11 @@ Arány: $72/240 = 0{,}30 = \\mathbf{30\\%}$.`
 },
 {
   id: 'M-A-50',
+  slotId: 'M-A-50',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'A',
+  contentSub: '1.3.4',
   thinkingSub: '2.4',
   title: 'Repülőút — időzóna',
   difficulty: 4,
@@ -10187,8 +11826,14 @@ Arány: $72/240 = 0{,}30 = \\mathbf{30\\%}$.`
     type: 'timeline',
     label: 'Repülőút időzónákkal',
     events: [
-      { t: '10:20 BUD', label: 'Indulás' },
-      { t: '12:05 LON', label: 'Érkezés' }
+      {
+        t: '10:20 BUD',
+        label: 'Indulás'
+      },
+      {
+        t: '12:05 LON',
+        label: 'Érkezés'
+      }
     ]
   },
   options: ['1 óra 45 perc', '2 óra 45 perc', '2 óra 15 perc', '3 óra 45 perc'],
@@ -10200,9 +11845,11 @@ Repülés: $13:05 - 10:20 = \\mathbf{2}$ óra $\\mathbf{45}$ perc.`
 },
 {
   id: 'M-K-01',
+  slotId: 'M-K-01',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.2',
   title: 'Családi kirándulás',
   difficulty: 6,
@@ -10239,9 +11886,11 @@ Repülés: $13:05 - 10:20 = \\mathbf{2}$ óra $\\mathbf{45}$ perc.`
 },
 {
   id: 'M-K-02',
+  slotId: 'M-K-02',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.5',
   title: 'Árengedmény – két bolt',
   difficulty: 7,
@@ -10284,9 +11933,11 @@ $80\\,000 \\cdot 0{,}8 = 64\\,000$ Ft.
 },
 {
   id: 'M-K-03',
+  slotId: 'M-K-03',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.2',
   thinkingLevel: 'K',
+  contentSub: '1.4.2',
   thinkingSub: '3.2',
   title: 'Évfordulós körtáncok',
   difficulty: 6,
@@ -10327,9 +11978,11 @@ Tehát 12 évente találkoznak. Legközelebb: $2024 + 12 = \\mathbf{2036}$.`
 },
 {
   id: 'M-K-04',
+  slotId: 'M-K-04',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.5',
   thinkingLevel: 'K',
+  contentSub: '1.2.5',
   thinkingSub: '3.2',
   title: 'Kerékpárút burkolása',
   difficulty: 6,
@@ -10357,9 +12010,11 @@ A vágási többletet mindig **felfelé egész**-re kell kerekíteni; itt pontos
 },
 {
   id: 'M-K-05',
+  slotId: 'M-K-05',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'K',
+  contentSub: '1.3.3',
   thinkingSub: '3.5',
   title: 'Medence feltöltése két csapból',
   difficulty: 6,
@@ -10382,9 +12037,11 @@ A vágási többletet mindig **felfelé egész**-re kell kerekíteni; itt pontos
 },
 {
   id: 'M-K-06',
+  slotId: 'M-K-06',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'K',
+  contentSub: '1.4.1',
   thinkingSub: '3.2',
   title: 'Háromféle villamos',
   difficulty: 7,
@@ -10423,9 +12080,11 @@ Tehát legközelebb **6:00 + 2 óra = 8:00**-kor indul egyszerre mindhárom.`
 },
 {
   id: 'M-K-07',
+  slotId: 'M-K-07',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.2',
   title: 'Áremelés és kedvezmény',
   difficulty: 6,
@@ -10461,9 +12120,11 @@ Tehát legközelebb **6:00 + 2 óra = 8:00**-kor indul egyszerre mindhárom.`
 },
 {
   id: 'M-K-08',
+  slotId: 'M-K-08',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'K',
+  contentSub: '1.1.4',
   thinkingSub: '3.2',
   title: 'Zsebpénz részei',
   difficulty: 5,
@@ -10504,9 +12165,11 @@ Tehát legközelebb **6:00 + 2 óra = 8:00**-kor indul egyszerre mindhárom.`
 },
 {
   id: 'M-K-09',
+  slotId: 'M-K-09',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'K',
+  contentSub: '1.3.4',
   thinkingSub: '3.2',
   title: 'Vonat, átszállással',
   difficulty: 6,
@@ -10550,9 +12213,11 @@ Tehát legközelebb **6:00 + 2 óra = 8:00**-kor indul egyszerre mindhárom.`
 },
 {
   id: 'M-K-10',
+  slotId: 'M-K-10',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.2',
   title: 'Kirándulás — 4 fő költsége',
   difficulty: 6,
@@ -10569,16 +12234,23 @@ Tehát legközelebb **6:00 + 2 óra = 8:00**-kor indul egyszerre mindhárom.`
       ['Uzsonna', '1200 Ft', '4800 Ft']
     ]
   },
-  options: ['37 600 Ft, egy fő: 9400 Ft', '37 700 Ft, egy fő: 9500 Ft', '37 500 Ft, egy fő: 9300 Ft', '75 200 Ft, egy fő: 18 800 Ft'],
+  options: [
+    '37 600 Ft, egy fő: 9400 Ft',
+    '37 700 Ft, egy fő: 9500 Ft',
+    '37 500 Ft, egy fő: 9300 Ft',
+    '75 200 Ft, egy fő: 18 800 Ft'
+  ],
   answer: '37 600 Ft, egy fő: 9400 Ft',
   keywords: ['műveletsor', 'szöveges feladat'],
   solution: 'Összesen: **37 600 Ft**. Egy főre: $37600 / 4 = $ **9400 Ft**.'
 },
 {
   id: 'M-K-11',
+  slotId: 'M-K-11',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.2',
   title: 'Kirándulás — 3 fő költsége',
   difficulty: 6,
@@ -10595,16 +12267,23 @@ Tehát legközelebb **6:00 + 2 óra = 8:00**-kor indul egyszerre mindhárom.`
       ['Uzsonna', '890 Ft', '2670 Ft']
     ]
   },
-  options: ['16 770 Ft, egy fő: 5590 Ft', '16 870 Ft, egy fő: 5690 Ft', '16 670 Ft, egy fő: 5490 Ft', '33 540 Ft, egy fő: 11 180 Ft'],
+  options: [
+    '16 770 Ft, egy fő: 5590 Ft',
+    '16 870 Ft, egy fő: 5690 Ft',
+    '16 670 Ft, egy fő: 5490 Ft',
+    '33 540 Ft, egy fő: 11 180 Ft'
+  ],
   answer: '16 770 Ft, egy fő: 5590 Ft',
   keywords: ['műveletsor', 'szöveges feladat'],
   solution: 'Összesen: **16 770 Ft**. Egy főre: $16770 / 3 = $ **5590 Ft**.'
 },
 {
   id: 'M-K-12',
+  slotId: 'M-K-12',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'K',
+  contentSub: '1.2.4',
   thinkingSub: '3.2',
   title: 'Webshop — házhozszállítás',
   difficulty: 6,
@@ -10630,9 +12309,11 @@ $14400 < 15000$, így kell szállítás: $+ 1200 = \\mathbf{15\\,600}$ Ft.`
 },
 {
   id: 'M-K-13',
+  slotId: 'M-K-13',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.2',
   title: 'Családi költségvetés — havi mérleg',
   difficulty: 6,
@@ -10642,11 +12323,26 @@ $14400 < 15000$, így kell szállítás: $+ 1200 = \\mathbf{15\\,600}$ Ft.`
     type: 'pieChart',
     caption: 'Havi kiadások arányai',
     slices: [
-      { label: 'Lakbér', value: 180000 },
-      { label: 'Rezsi', value: 45000 },
-      { label: 'Élelmiszer', value: 120000 },
-      { label: 'Egyéb', value: 90000 },
-      { label: 'Megtakarítás', value: 145000 }
+      {
+        label: 'Lakbér',
+        value: 180000
+      },
+      {
+        label: 'Rezsi',
+        value: 45000
+      },
+      {
+        label: 'Élelmiszer',
+        value: 120000
+      },
+      {
+        label: 'Egyéb',
+        value: 90000
+      },
+      {
+        label: 'Megtakarítás',
+        value: 145000
+      }
     ]
   },
   options: ['125 000 Ft', '145 000 Ft', '155 000 Ft', '175 000 Ft'],
@@ -10658,9 +12354,11 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
 },
 {
   id: 'M-K-14',
+  slotId: 'M-K-14',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.5',
   title: 'Két bolt — melyik olcsóbb?',
   difficulty: 7,
@@ -10688,9 +12386,11 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
 },
 {
   id: 'M-K-15',
+  slotId: 'M-K-15',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.5',
   title: 'Két bolt — melyik olcsóbb?',
   difficulty: 7,
@@ -10718,9 +12418,11 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
 },
 {
   id: 'M-K-16',
+  slotId: 'M-K-16',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.5',
   title: 'Bank — kamatos kamat 2 évre',
   difficulty: 7,
@@ -10729,8 +12431,16 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: '1. év vége', formula: '200000 × 1.05', result: '210 000 Ft' },
-      { label: '2. év vége', formula: '210000 × 1.05', result: '220 500 Ft' }
+      {
+        label: '1. év vége',
+        formula: '200000 × 1.05',
+        result: '210 000 Ft'
+      },
+      {
+        label: '2. év vége',
+        formula: '210000 × 1.05',
+        result: '220 500 Ft'
+      }
     ]
   },
   options: ['220 000 Ft', '220 500 Ft', '221 000 Ft', '230 000 Ft'],
@@ -10742,9 +12452,11 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
 },
 {
   id: 'M-K-17',
+  slotId: 'M-K-17',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'K',
+  contentSub: '1.4.1',
   thinkingSub: '3.2',
   title: 'LKKT — 3, 4, 6 évente',
   difficulty: 6,
@@ -10779,9 +12491,11 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
 },
 {
   id: 'M-K-18',
+  slotId: 'M-K-18',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'K',
+  contentSub: '1.4.1',
   thinkingSub: '3.2',
   title: 'LKKT — 2, 5, 10 évente',
   difficulty: 6,
@@ -10816,9 +12530,11 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
 },
 {
   id: 'M-K-19',
+  slotId: 'M-K-19',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'K',
+  contentSub: '1.4.1',
   thinkingSub: '3.2',
   title: 'Edzésterv — három sportág',
   difficulty: 6,
@@ -10827,9 +12543,21 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Futás', formula: '3 naponta', result: '' },
-      { label: 'Úszás', formula: '4 naponta', result: '' },
-      { label: 'Kerékpár', formula: '6 naponta', result: '' }
+      {
+        label: 'Futás',
+        formula: '3 naponta',
+        result: ''
+      },
+      {
+        label: 'Úszás',
+        formula: '4 naponta',
+        result: ''
+      },
+      {
+        label: 'Kerékpár',
+        formula: '6 naponta',
+        result: ''
+      }
     ]
   },
   options: ['6', '12', '18', '24'],
@@ -10839,9 +12567,11 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
 },
 {
   id: 'M-K-20',
+  slotId: 'M-K-20',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.2',
   title: 'Egyenlet — testvérek kora',
   difficulty: 6,
@@ -10850,7 +12580,12 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
   visual: {
     type: 'formula',
     formula: '8 + x = 1.5 · (4 + x)',
-    variables: [{ name: 'x', desc: 'eltelt évek' }]
+    variables: [
+      {
+        name: 'x',
+        desc: 'eltelt évek'
+      }
+    ]
   },
   options: ['2', '4', '6', '8'],
   answer: '4',
@@ -10863,9 +12598,11 @@ $2 = 0{,}5x \\Rightarrow x = \\mathbf{4}$ év.`
 },
 {
   id: 'M-K-21',
+  slotId: 'M-K-21',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'K',
+  contentSub: '1.2.4',
   thinkingSub: '3.2',
   title: 'Munkaidő — közös munka',
   difficulty: 6,
@@ -10885,9 +12622,11 @@ Teljes munka: $1 / (5/12) = 12/5 = 2{,}4$ óra = **2 óra 24 perc**.`
 },
 {
   id: 'M-K-22',
+  slotId: 'M-K-22',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'K',
+  contentSub: '1.3.4',
   thinkingSub: '3.2',
   title: 'Időzóna — 14:30 → ?',
   difficulty: 6,
@@ -10916,9 +12655,11 @@ Teljes munka: $1 / (5/12) = 12/5 = 2{,}4$ óra = **2 óra 24 perc**.`
 },
 {
   id: 'M-K-23',
+  slotId: 'M-K-23',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'K',
+  contentSub: '1.3.4',
   thinkingSub: '3.2',
   title: 'Időzóna — 09:00 → ?',
   difficulty: 6,
@@ -10947,9 +12688,11 @@ Teljes munka: $1 / (5/12) = 12/5 = 2{,}4$ óra = **2 óra 24 perc**.`
 },
 {
   id: 'M-K-24',
+  slotId: 'M-K-24',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.2',
   title: 'Születésnap — meghívók',
   difficulty: 6,
@@ -10959,8 +12702,14 @@ Teljes munka: $1 / (5/12) = 12/5 = 2{,}4$ óra = **2 óra 24 perc**.`
     type: 'formula',
     formula: 'f + l = 30, f = l + 3',
     variables: [
-      { name: 'f', desc: 'fiúk száma' },
-      { name: 'l', desc: 'lányok száma' }
+      {
+        name: 'f',
+        desc: 'fiúk száma'
+      },
+      {
+        name: 'l',
+        desc: 'lányok száma'
+      }
     ]
   },
   options: ['13,5', '15', '16', '16,5'],
@@ -10976,9 +12725,11 @@ $f = 13{,}5 + 3 = \\mathbf{16{,}5}$.
 },
 {
   id: 'M-K-25',
+  slotId: 'M-K-25',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.2',
   thinkingLevel: 'K',
+  contentSub: '1.3.2',
   thinkingSub: '3.2',
   title: 'Medence — vízszint változás',
   difficulty: 6,
@@ -10999,9 +12750,11 @@ Perc: $36000 / 6 = 6000$. Óra: $6000 / 60 = \\mathbf{100}$.`
 },
 {
   id: 'M-K-26',
+  slotId: 'M-K-26',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'K',
+  contentSub: '1.2.3',
   thinkingSub: '3.2',
   title: 'Keverékfeladat — ezüst ötvözet',
   difficulty: 6,
@@ -11010,7 +12763,12 @@ Perc: $36000 / 6 = 6000$. Óra: $6000 / 60 = \\mathbf{100}$.`
   visual: {
     type: 'formula',
     formula: '999x + 700(80-x) = 925 · 80',
-    variables: [{ name: 'x', desc: 'tiszta ezüst (g)' }]
+    variables: [
+      {
+        name: 'x',
+        desc: 'tiszta ezüst (g)'
+      }
+    ]
   },
   options: ['40 g', '52 g', '60 g', '75 g'],
   answer: '60 g',
@@ -11023,9 +12781,11 @@ $299x = 18\\,000 \\Rightarrow x \\approx 60{,}2$ g → **kb. 60 g**.`
 },
 {
   id: 'M-K-27',
+  slotId: 'M-K-27',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.2',
   title: 'Áremelés-csökkentés',
   difficulty: 7,
@@ -11046,7 +12806,7 @@ $299x = 18\\,000 \\Rightarrow x \\approx 60{,}2$ g → **kb. 60 g**.`
       }
     ]
   },
-  options: ['60 Ft', '70 Ft', '80 Ft', '80 Ft'],
+  options: ['60 Ft', '70 Ft', '76 Ft', '80 Ft'],
   answer: '70 Ft',
   keywords: ['százalékszámítás', 'több lépés'],
   solution: `1. lépés: 80 × 1.25 = 100.
@@ -11054,9 +12814,11 @@ $299x = 18\\,000 \\Rightarrow x \\approx 60{,}2$ g → **kb. 60 g**.`
 },
 {
   id: 'M-K-28',
+  slotId: 'M-K-28',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.2',
   title: 'Áremelés-csökkentés',
   difficulty: 7,
@@ -11085,9 +12847,11 @@ $299x = 18\\,000 \\Rightarrow x \\approx 60{,}2$ g → **kb. 60 g**.`
 },
 {
   id: 'M-K-29',
+  slotId: 'M-K-29',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'K',
+  contentSub: '1.2.4',
   thinkingSub: '3.2',
   title: 'Strand — bérlet vagy napijegy',
   difficulty: 7,
@@ -11096,8 +12860,16 @@ $299x = 18\\,000 \\Rightarrow x \\approx 60{,}2$ g → **kb. 60 g**.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Napijegy', formula: '2800 · x', result: '' },
-      { label: 'Bérlet', formula: '28 000', result: '' }
+      {
+        label: 'Napijegy',
+        formula: '2800 · x',
+        result: ''
+      },
+      {
+        label: 'Bérlet',
+        formula: '28 000',
+        result: ''
+      }
     ]
   },
   options: ['9 alkalom', '10 alkalom', '11 alkalom', '14 alkalom'],
@@ -11109,9 +12881,11 @@ Legkisebb **egész** $x = \\mathbf{11}$ alkalom.`
 },
 {
   id: 'M-K-30',
+  slotId: 'M-K-30',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.2',
   thinkingLevel: 'K',
+  contentSub: '1.1.2',
   thinkingSub: '3.1',
   title: 'Ismétlődő események — 5. alkalom',
   difficulty: 6,
@@ -11140,9 +12914,11 @@ Legkisebb **egész** $x = \\mathbf{11}$ alkalom.`
 },
 {
   id: 'M-K-31',
+  slotId: 'M-K-31',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.2',
   thinkingLevel: 'K',
+  contentSub: '1.1.2',
   thinkingSub: '3.1',
   title: 'Ismétlődő események — 7. alkalom',
   difficulty: 6,
@@ -11171,9 +12947,11 @@ Legkisebb **egész** $x = \\mathbf{11}$ alkalom.`
 },
 {
   id: 'M-K-32',
+  slotId: 'M-K-32',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'K',
+  contentSub: '1.4.1',
   thinkingSub: '3.1',
   title: 'Sorozat — mértani képzés',
   difficulty: 6,
@@ -11193,9 +12971,11 @@ $a_7 = 3 \\cdot 2^6 = 3 \\cdot 64 = \\mathbf{192}$.`
 },
 {
   id: 'M-K-33',
+  slotId: 'M-K-33',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.2',
   title: 'Érvelés — 3 egymás utáni szám',
   difficulty: 6,
@@ -11204,7 +12984,12 @@ $a_7 = 3 \\cdot 2^6 = 3 \\cdot 64 = \\mathbf{192}$.`
   visual: {
     type: 'formula',
     formula: '(n-1) + n + (n+1) = 48',
-    variables: [{ name: 'n', desc: 'középső szám' }]
+    variables: [
+      {
+        name: 'n',
+        desc: 'középső szám'
+      }
+    ]
   },
   options: ['14', '15', '16', '17'],
   answer: '15',
@@ -11215,9 +13000,11 @@ Számok: $15, 16, 17$. A legkisebb: **15**.`
 },
 {
   id: 'M-K-34',
+  slotId: 'M-K-34',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'K',
+  contentSub: '1.2.4',
   thinkingSub: '3.2',
   title: 'Vonat — két mozgó közeledik',
   difficulty: 6,
@@ -11227,8 +13014,14 @@ Számok: $15, 16, 17$. A legkisebb: **15**.`
     type: 'timeline',
     label: 'Két vonat közeledése',
     events: [
-      { t: '0 h', label: 'Indulás (A, B)' },
-      { t: '? h', label: 'Találkozás' }
+      {
+        t: '0 h',
+        label: 'Indulás (A, B)'
+      },
+      {
+        t: '? h',
+        label: 'Találkozás'
+      }
     ]
   },
   options: ['1,5 óra', '2 óra', '2,4 óra', '4 óra'],
@@ -11240,9 +13033,11 @@ $t = 360 / 150 = \\mathbf{2{,}4}$ óra.`
 },
 {
   id: 'M-K-35',
+  slotId: 'M-K-35',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.5',
   title: 'Befektetés — veszteség és nyereség',
   difficulty: 7,
@@ -11251,8 +13046,16 @@ $t = 360 / 150 = \\mathbf{2{,}4}$ óra.`
   visual: {
     type: 'comparison',
     items: [
-      { label: '1. év vége', formula: '100000 × 0.80', result: '80 000 Ft' },
-      { label: '2. év vége', formula: '80000 × 1.25', result: '100 000 Ft' }
+      {
+        label: '1. év vége',
+        formula: '100000 × 0.80',
+        result: '80 000 Ft'
+      },
+      {
+        label: '2. év vége',
+        formula: '80000 × 1.25',
+        result: '100 000 Ft'
+      }
     ]
   },
   options: ['95 000 Ft', '100 000 Ft', '105 000 Ft', '125 000 Ft'],
@@ -11266,9 +13069,11 @@ $t = 360 / 150 = \\mathbf{2{,}4}$ óra.`
 },
 {
   id: 'M-K-36',
+  slotId: 'M-K-36',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.2',
   thinkingLevel: 'K',
+  contentSub: '1.3.2',
   thinkingSub: '3.2',
   title: 'Kert — kerítés és kapu',
   difficulty: 6,
@@ -11296,9 +13101,11 @@ Kapu: $45\\,000$ Ft.
 },
 {
   id: 'M-K-37',
+  slotId: 'M-K-37',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'K',
+  contentSub: '1.1.4',
   thinkingSub: '3.3',
   title: 'Kombinatorika — kódlakat',
   difficulty: 7,
@@ -11316,9 +13123,11 @@ Kapu: $45\\,000$ Ft.
 },
 {
   id: 'M-K-38',
+  slotId: 'M-K-38',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.5',
   title: 'Fizetésemelés — két ajánlat',
   difficulty: 7,
@@ -11327,8 +13136,16 @@ Kapu: $45\\,000$ Ft.
   visual: {
     type: 'comparison',
     items: [
-      { label: 'A cég', formula: '300000 × 1.08 × 1.07', result: '346 680 Ft' },
-      { label: 'B cég', formula: '300000 × 1.16', result: '348 000 Ft' }
+      {
+        label: 'A cég',
+        formula: '300000 × 1.08 × 1.07',
+        result: '346 680 Ft'
+      },
+      {
+        label: 'B cég',
+        formula: '300000 × 1.16',
+        result: '348 000 Ft'
+      }
     ]
   },
   options: ['A, 1320 Ft', 'B, 1320 Ft', 'Ugyanannyi', 'B, 2640 Ft'],
@@ -11342,9 +13159,11 @@ B: $300000 \\cdot 1{,}16 = 348\\,000$ Ft.
 },
 {
   id: 'M-K-39',
+  slotId: 'M-K-39',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'K',
+  contentSub: '1.2.3',
   thinkingSub: '3.2',
   title: 'Keverési feladat — gyümölcslé',
   difficulty: 7,
@@ -11353,9 +13172,21 @@ B: $300000 \\cdot 1{,}16 = 348\\,000$ Ft.
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Eredeti narancs', formula: '6 × 0.30', result: '1.8 L' },
-      { label: 'Hozzáadott', formula: '4 L', result: '4.0 L' },
-      { label: 'Összes térfogat', formula: '6 + 4', result: '10 L' }
+      {
+        label: 'Eredeti narancs',
+        formula: '6 × 0.30',
+        result: '1.8 L'
+      },
+      {
+        label: 'Hozzáadott',
+        formula: '4 L',
+        result: '4.0 L'
+      },
+      {
+        label: 'Összes térfogat',
+        formula: '6 + 4',
+        result: '10 L'
+      }
     ]
   },
   options: ['38%', '50%', '58%', '70%'],
@@ -11369,9 +13200,11 @@ $5{,}8 / 10 = \\mathbf{58\\%}$.`
 },
 {
   id: 'M-K-40',
+  slotId: 'M-K-40',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'K',
+  contentSub: '1.2.4',
   thinkingSub: '3.5',
   title: 'Benzinár — két kút összehasonlítása',
   difficulty: 7,
@@ -11380,8 +13213,16 @@ $5{,}8 / 10 = \\mathbf{58\\%}$.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'A kút', formula: '50 × 612 × 0.96', result: '29 376 Ft' },
-      { label: 'B kút', formula: '50 × 599 + 500', result: '30 450 Ft' }
+      {
+        label: 'A kút',
+        formula: '50 × 612 × 0.96',
+        result: '29 376 Ft'
+      },
+      {
+        label: 'B kút',
+        formula: '50 × 599 + 500',
+        result: '30 450 Ft'
+      }
     ]
   },
   options: ['A, 1074 Ft', 'B, 1074 Ft', 'Ugyanannyi', 'A, 574 Ft'],
@@ -11395,9 +13236,11 @@ B: $50 \\cdot 599 + 500 = 30\\,450$ Ft.
 },
 {
   id: 'M-K-41',
+  slotId: 'M-K-41',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.2',
   title: 'Egyenlet — őszi gyűjtés',
   difficulty: 6,
@@ -11406,18 +13249,25 @@ B: $50 \\cdot 599 + 500 = 30\\,450$ Ft.
   visual: {
     type: 'formula',
     formula: 'x + (x + 3) = 21',
-    variables: [{ name: 'x', desc: 'lányok (kg)' }]
+    variables: [
+      {
+        name: 'x',
+        desc: 'lányok (kg)'
+      }
+    ]
   },
   options: ['8 kg', '9 kg', '10 kg', '12 kg'],
   answer: '9 kg',
   keywords: ['egyenlet', 'szöveges'],
-  solution: `$x + (x+3) = 21 \\Rightarrow 2x = 18 \\Rightarrow x = \\mathbf{9}$ kg a lányok.`
+  solution: '$x + (x+3) = 21 \\Rightarrow 2x = 18 \\Rightarrow x = \\mathbf{9}$ kg a lányok.'
 },
 {
   id: 'M-K-42',
+  slotId: 'M-K-42',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.5',
   thinkingLevel: 'K',
+  contentSub: '1.2.5',
   thinkingSub: '3.2',
   title: 'Pitagorasz — létra a fal mellett',
   difficulty: 6,
@@ -11427,9 +13277,18 @@ B: $50 \\cdot 599 + 500 = 30\\,450$ Ft.
     type: 'formula',
     formula: 'a² + b² = c²',
     variables: [
-      { name: 'a', desc: 'fal felőli szár' },
-      { name: 'b', desc: '3 m talaj' },
-      { name: 'c', desc: '5 m létra' }
+      {
+        name: 'a',
+        desc: 'fal felőli szár'
+      },
+      {
+        name: 'b',
+        desc: '3 m talaj'
+      },
+      {
+        name: 'c',
+        desc: '5 m létra'
+      }
     ]
   },
   options: ['3 m', '4 m', '4,5 m', '5 m'],
@@ -11441,9 +13300,11 @@ $a^2 = 25 - 9 = 16 \\Rightarrow a = \\mathbf{4}$ m.`
 },
 {
   id: 'M-K-43',
+  slotId: 'M-K-43',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'K',
+  contentSub: '1.1.4',
   thinkingSub: '3.3',
   title: 'Valószínűség — dobókocka',
   difficulty: 6,
@@ -11454,7 +13315,12 @@ $a^2 = 25 - 9 = 16 \\Rightarrow a = \\mathbf{4}$ m.`
     caption: 'Kedvező esetek (7 összeg)',
     headers: ['1. kocka', '2. kocka'],
     rows: [
-      ['1', '6'], ['2', '5'], ['3', '4'], ['4', '3'], ['5', '2'], ['6', '1']
+      ['1', '6'],
+      ['2', '5'],
+      ['3', '4'],
+      ['4', '3'],
+      ['5', '2'],
+      ['6', '1']
     ]
   },
   options: ['1/12', '1/6', '1/4', '1/2'],
@@ -11466,9 +13332,11 @@ $P = 6/36 = \\mathbf{1/6}$.`
 },
 {
   id: 'M-K-44',
+  slotId: 'M-K-44',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.4',
   thinkingLevel: 'K',
+  contentSub: '1.2.4',
   thinkingSub: '3.2',
   title: 'Vegyes munka — autómosás',
   difficulty: 6,
@@ -11477,8 +13345,16 @@ $P = 6/36 = \\mathbf{1/6}$.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'Apa', formula: '120 / 8', result: '15 db' },
-      { label: 'Fia', formula: '120 / 12', result: '10 db' }
+      {
+        label: 'Apa',
+        formula: '120 / 8',
+        result: '15 db'
+      },
+      {
+        label: 'Fia',
+        formula: '120 / 12',
+        result: '10 db'
+      }
     ]
   },
   options: ['20 db', '22 db', '25 db', '30 db'],
@@ -11490,9 +13366,11 @@ Együtt: $15 + 10 = \\mathbf{25}$ db.`
 },
 {
   id: 'M-K-45',
+  slotId: 'M-K-45',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'K',
+  contentSub: '1.2.1',
   thinkingSub: '3.5',
   title: 'Hányadosok ellenőrzése — bizonyítás',
   difficulty: 6,
@@ -11501,9 +13379,21 @@ Együtt: $15 + 10 = \\mathbf{25}$ db.`
   visual: {
     type: 'comparison',
     items: [
-      { label: 'I', formula: '6|n ⇒ 3|n', result: '?' },
-      { label: 'II', formula: '3|n ⇒ 6|n', result: '?' },
-      { label: 'III', formula: '2|n ∧ 3|n ⇒ 6|n', result: '?' }
+      {
+        label: 'I',
+        formula: '6|n ⇒ 3|n',
+        result: '?'
+      },
+      {
+        label: 'II',
+        formula: '3|n ⇒ 6|n',
+        result: '?'
+      },
+      {
+        label: 'III',
+        formula: '2|n ∧ 3|n ⇒ 6|n',
+        result: '?'
+      }
     ]
   },
   options: ['Csak I', 'I és III', 'II és III', 'Mind a három'],
@@ -11519,9 +13409,11 @@ Helyes: **I és III**.`
 },
 {
   id: 'M-K-46',
+  slotId: 'M-K-46',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'K',
+  contentSub: '1.2.2',
   thinkingSub: '3.5',
   title: 'Adó — nettó-bruttó számítás',
   difficulty: 7,
@@ -11548,9 +13440,11 @@ Nettó: $420000 - 63000 - 77700 = \\mathbf{279\\,300}$ Ft.`
 },
 {
   id: 'M-K-47',
+  slotId: 'M-K-47',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.5',
   thinkingLevel: 'K',
+  contentSub: '1.2.5',
   thinkingSub: '3.2',
   title: 'Koordináta — háromszög területe',
   difficulty: 6,
@@ -11560,9 +13454,21 @@ Nettó: $420000 - 63000 - 77700 = \\mathbf{279\\,300}$ Ft.`
     type: 'coordinateGrid',
     caption: 'Háromszög csúcsai',
     points: [
-      { x: 0, y: 0, label: 'A' },
-      { x: 6, y: 0, label: 'B' },
-      { x: 0, y: 4, label: 'C' }
+      {
+        x: 0,
+        y: 0,
+        label: 'A'
+      },
+      {
+        x: 6,
+        y: 0,
+        label: 'B'
+      },
+      {
+        x: 0,
+        y: 4,
+        label: 'C'
+      }
     ],
     xRange: [-1, 8],
     yRange: [-1, 6]
@@ -11576,9 +13482,11 @@ $T = \\tfrac{1}{2} \\cdot 6 \\cdot 4 = \\mathbf{12}$ területegység.`
 },
 {
   id: 'M-K-48',
+  slotId: 'M-K-48',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'K',
+  contentSub: '1.1.4',
   thinkingSub: '3.3',
   title: 'Valószínűség — golyók a zsákban',
   difficulty: 6,
@@ -11588,9 +13496,21 @@ $T = \\tfrac{1}{2} \\cdot 6 \\cdot 4 = \\mathbf{12}$ területegység.`
     type: 'pictogram',
     caption: 'Golyók a zsákban',
     items: [
-      { label: 'Piros', count: 5, color: '#ef4444' },
-      { label: 'Kék', count: 3, color: '#2563eb' },
-      { label: 'Zöld', count: 2, color: '#16a34a' }
+      {
+        label: 'Piros',
+        count: 5,
+        color: '#ef4444'
+      },
+      {
+        label: 'Kék',
+        count: 3,
+        color: '#2563eb'
+      },
+      {
+        label: 'Zöld',
+        count: 2,
+        color: '#16a34a'
+      }
     ]
   },
   options: ['0,5', '0,7', '0,8', '1,0'],
@@ -11602,9 +13522,11 @@ $P = 8/10 = \\mathbf{0{,}8}$.`
 },
 {
   id: 'M-K-49',
+  slotId: 'M-K-49',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'K',
+  contentSub: '1.2.3',
   thinkingSub: '3.2',
   title: 'Fordított arány — munkások',
   difficulty: 6,
@@ -11613,7 +13535,12 @@ $P = 8/10 = \\mathbf{0{,}8}$.`
   visual: {
     type: 'formula',
     formula: '6 · 10 = 15 · x',
-    variables: [{ name: 'x', desc: 'napok száma' }]
+    variables: [
+      {
+        name: 'x',
+        desc: 'napok száma'
+      }
+    ]
   },
   options: ['2 nap', '4 nap', '5 nap', '6 nap'],
   answer: '4 nap',
@@ -11624,9 +13551,11 @@ $60 / 15 = \\mathbf{4}$ nap.`
 },
 {
   id: 'M-K-50',
+  slotId: 'M-K-50',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'K',
+  contentSub: '1.1.4',
   thinkingSub: '3.3',
   title: 'Statisztika — medián és átlag',
   difficulty: 7,
@@ -11647,9 +13576,11 @@ $60 / 15 = \\mathbf{4}$ nap.`
 },
 {
   id: 'M-T-01',
+  slotId: 'M-T-01',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.1',
   thinkingLevel: 'T',
+  contentSub: '1.3.1',
   thinkingSub: '1.5',
   title: 'Konyhai mérleg',
   difficulty: 2,
@@ -11675,9 +13606,11 @@ $60 / 15 = \\mathbf{4}$ nap.`
 },
 {
   id: 'M-T-02',
+  slotId: 'M-T-02',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.1',
   thinkingLevel: 'T',
+  contentSub: '1.1.1',
   thinkingSub: '1.2',
   title: 'Számegyenes — tört elhelyezése',
   difficulty: 2,
@@ -11718,9 +13651,11 @@ $60 / 15 = \\mathbf{4}$ nap.`
 },
 {
   id: 'M-T-03',
+  slotId: 'M-T-03',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'T',
+  contentSub: '1.2.1',
   thinkingSub: '1.4',
   title: 'Vásárlás a boltban',
   difficulty: 2,
@@ -11750,9 +13685,11 @@ Részlépések: $798+520=1318$, majd $1318+1950=3268$, végül $3268+732=4000$.
 },
 {
   id: 'M-T-04',
+  slotId: 'M-T-04',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'T',
+  contentSub: '1.3.3',
   thinkingSub: '1.5',
   title: 'Mértékegység-átváltás',
   difficulty: 2,
@@ -11783,9 +13720,11 @@ Tehát **C = 500 kg igaz**, a többi állítás hamis.`
 },
 {
   id: 'M-T-05',
+  slotId: 'M-T-05',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'T',
+  contentSub: '1.3.4',
   thinkingSub: '1.4',
   title: 'Menetidő',
   difficulty: 2,
@@ -11819,9 +13758,11 @@ Tehát **C = 500 kg igaz**, a többi állítás hamis.`
 },
 {
   id: 'M-T-06',
+  slotId: 'M-T-06',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.1',
   thinkingLevel: 'T',
+  contentSub: '1.1.1',
   thinkingSub: '1.6',
   title: 'Hőmérő leolvasása',
   difficulty: 2,
@@ -11850,9 +13791,11 @@ Tehát **C = 500 kg igaz**, a többi állítás hamis.`
 },
 {
   id: 'M-T-07',
+  slotId: 'M-T-07',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.3',
   thinkingLevel: 'T',
+  contentSub: '1.1.3',
   thinkingSub: '1.1',
   title: 'Helyiértékek',
   difficulty: 1,
@@ -11877,9 +13820,11 @@ A **százasok** helyén **0** áll, tehát a számban **0 darab száz** van.`
 },
 {
   id: 'M-T-08',
+  slotId: 'M-T-08',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'T',
+  contentSub: '1.1.4',
   thinkingSub: '1.2',
   title: 'Tort felosztása',
   difficulty: 2,
@@ -11909,9 +13854,11 @@ A **százasok** helyén **0** áll, tehát a számban **0 darab száz** van.`
 },
 {
   id: 'M-T-09',
+  slotId: 'M-T-09',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.6',
   thinkingLevel: 'T',
+  contentSub: '1.2.6',
   thinkingSub: '1.4',
   title: 'Kerület képlete',
   difficulty: 2,
@@ -11946,9 +13893,11 @@ $$K = 2 \\cdot (a + b) = 2 \\cdot (6 + 4) = 2 \\cdot 10 = 20\\ \\text{m}.$$
 },
 {
   id: 'M-T-10',
+  slotId: 'M-T-10',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.2',
   thinkingLevel: 'T',
+  contentSub: '1.3.2',
   thinkingSub: '1.2',
   title: 'Melyik a nehezebb?',
   difficulty: 2,
@@ -11994,9 +13943,11 @@ A **zebra** a legnehezebb, $380$ kg-mal.`
 },
 {
   id: 'M-T-11',
+  slotId: 'M-T-11',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'T',
+  contentSub: '1.3.3',
   thinkingSub: '1.5',
   title: 'Mértékegység-átváltás — hossz',
   difficulty: 2,
@@ -12030,9 +13981,11 @@ $$3{,}5\\ \\text{km} = 3{,}5 \\cdot 1000 = 3500\\ \\text{m}.$$
 },
 {
   id: 'M-T-12',
+  slotId: 'M-T-12',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'T',
+  contentSub: '1.4.1',
   thinkingSub: '1.1',
   title: 'Közös osztó',
   difficulty: 2,
@@ -12066,9 +14019,11 @@ A megadott válaszok közül a **6** közös osztó.`
 },
 {
   id: 'M-T-13',
+  slotId: 'M-T-13',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.2',
   thinkingLevel: 'T',
+  contentSub: '1.1.2',
   thinkingSub: '1.2',
   title: 'Intervallumba eső szám',
   difficulty: 2,
@@ -12110,9 +14065,11 @@ A $[2;\\,5]$ zárt intervallum azt jelenti, hogy $2 \\le x \\le 5$.
 },
 {
   id: 'M-T-14',
+  slotId: 'M-T-14',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'T',
+  contentSub: '1.3.4',
   thinkingSub: '1.4',
   title: 'Mozi kezdete',
   difficulty: 2,
@@ -12146,9 +14103,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-15',
+  slotId: 'M-T-15',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'T',
+  contentSub: '1.2.1',
   thinkingSub: '1.4',
   title: 'Műveletsor',
   difficulty: 3,
@@ -12181,9 +14140,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-16',
+  slotId: 'M-T-16',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.1',
   thinkingLevel: 'T',
+  contentSub: '1.3.1',
   thinkingSub: '1.5',
   title: 'Skála-leolvasás — cukor',
   difficulty: 2,
@@ -12207,9 +14168,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-17',
+  slotId: 'M-T-17',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.1',
   thinkingLevel: 'T',
+  contentSub: '1.3.1',
   thinkingSub: '1.5',
   title: 'Skála-leolvasás — liszt',
   difficulty: 2,
@@ -12233,9 +14196,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-18',
+  slotId: 'M-T-18',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.1',
   thinkingLevel: 'T',
+  contentSub: '1.3.1',
   thinkingSub: '1.5',
   title: 'Skála-leolvasás — sebesség',
   difficulty: 2,
@@ -12259,9 +14224,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-19',
+  slotId: 'M-T-19',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.1',
   thinkingLevel: 'T',
+  contentSub: '1.3.1',
   thinkingSub: '1.5',
   title: 'Skála-leolvasás — hőmérséklet',
   difficulty: 2,
@@ -12285,9 +14252,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-20',
+  slotId: 'M-T-20',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.1',
   thinkingLevel: 'T',
+  contentSub: '1.1.1',
   thinkingSub: '1.2',
   title: 'Számegyenes — 2/5',
   difficulty: 2,
@@ -12322,9 +14291,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-21',
+  slotId: 'M-T-21',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.1',
   thinkingLevel: 'T',
+  contentSub: '1.1.1',
   thinkingSub: '1.2',
   title: 'Számegyenes — 4/6',
   difficulty: 2,
@@ -12359,9 +14330,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-22',
+  slotId: 'M-T-22',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'T',
+  contentSub: '1.1.4',
   thinkingSub: '1.2',
   title: 'Oszlopdiagram — könyvtári kölcsönzések',
   difficulty: 2,
@@ -12381,9 +14354,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-23',
+  slotId: 'M-T-23',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'T',
+  contentSub: '1.1.4',
   thinkingSub: '1.2',
   title: 'Vonaldiagram — nyaralás hőmérséklete',
   difficulty: 2,
@@ -12403,9 +14378,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-24',
+  slotId: 'M-T-24',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'T',
+  contentSub: '1.2.1',
   thinkingSub: '1.4',
   title: 'Blokk összegzése',
   difficulty: 2,
@@ -12434,9 +14411,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-25',
+  slotId: 'M-T-25',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.1',
   thinkingLevel: 'T',
+  contentSub: '1.2.1',
   thinkingSub: '1.4',
   title: 'Blokk összegzése',
   difficulty: 2,
@@ -12463,9 +14442,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-26',
+  slotId: 'M-T-26',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.4',
   thinkingLevel: 'T',
+  contentSub: '1.1.4',
   thinkingSub: '1.2',
   title: 'Pontdiagram — kedvenc sportág',
   difficulty: 2,
@@ -12484,9 +14465,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-27',
+  slotId: 'M-T-27',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.2',
   thinkingLevel: 'T',
+  contentSub: '1.2.2',
   thinkingSub: '1.2',
   title: 'Kördiagram — zsebpénz felhasználása',
   difficulty: 2,
@@ -12496,10 +14479,22 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
     type: 'pieChart',
     caption: 'Zsebpénz elosztása',
     slices: [
-      { label: 'Édesség', value: 40 },
-      { label: 'Könyv', value: 25 },
-      { label: 'Mozi', value: 20 },
-      { label: 'Megtakarítás', value: 15 }
+      {
+        label: 'Édesség',
+        value: 40
+      },
+      {
+        label: 'Könyv',
+        value: 25
+      },
+      {
+        label: 'Mozi',
+        value: 20
+      },
+      {
+        label: 'Megtakarítás',
+        value: 15
+      }
     ]
   },
   options: ['1200 Ft', '1500 Ft', '1800 Ft', '2000 Ft'],
@@ -12509,9 +14504,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-28',
+  slotId: 'M-T-28',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'T',
+  contentSub: '1.3.3',
   thinkingSub: '1.5',
   title: 'Mértékegység: 3,5 kg = ?',
   difficulty: 2,
@@ -12530,9 +14527,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-29',
+  slotId: 'M-T-29',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.3',
   thinkingLevel: 'T',
+  contentSub: '1.3.3',
   thinkingSub: '1.5',
   title: 'Mértékegység: 2,4 L = ?',
   difficulty: 2,
@@ -12551,9 +14550,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-30',
+  slotId: 'M-T-30',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'T',
+  contentSub: '1.4.1',
   thinkingSub: '1.3',
   title: 'Sorozat — következő tag',
   difficulty: 2,
@@ -12571,9 +14572,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-31',
+  slotId: 'M-T-31',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'T',
+  contentSub: '1.4.1',
   thinkingSub: '1.3',
   title: 'Csempesor — téglalap területe',
   difficulty: 2,
@@ -12592,9 +14595,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-32',
+  slotId: 'M-T-32',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.2',
   thinkingLevel: 'T',
+  contentSub: '1.3.2',
   thinkingSub: '1.3',
   title: 'Téglalap kerülete — kert',
   difficulty: 2,
@@ -12614,9 +14619,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-33',
+  slotId: 'M-T-33',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.2',
   thinkingLevel: 'T',
+  contentSub: '1.3.2',
   thinkingSub: '1.3',
   title: 'Téglalap területe — szoba',
   difficulty: 2,
@@ -12636,9 +14643,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-34',
+  slotId: 'M-T-34',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'T',
+  contentSub: '1.3.4',
   thinkingSub: '1.4',
   title: 'Időtartam — 08:30 → ?',
   difficulty: 2,
@@ -12666,9 +14675,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-35',
+  slotId: 'M-T-35',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'T',
+  contentSub: '1.3.4',
   thinkingSub: '1.4',
   title: 'Időtartam — 14:10 → ?',
   difficulty: 2,
@@ -12696,9 +14707,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-36',
+  slotId: 'M-T-36',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.2',
   thinkingLevel: 'T',
+  contentSub: '1.1.2',
   thinkingSub: '1.1',
   title: 'Negatív számok — fagypont alatt',
   difficulty: 2,
@@ -12710,8 +14723,14 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
     max: 10,
     divisions: 20,
     points: [
-      { x: -3, label: 'reggel' },
-      { x: 5, label: 'dél' }
+      {
+        x: -3,
+        label: 'reggel'
+      },
+      {
+        x: 5,
+        label: 'dél'
+      }
     ]
   },
   options: ['2 °C', '5 °C', '7 °C', '8 °C'],
@@ -12721,9 +14740,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-37',
+  slotId: 'M-T-37',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.2',
   thinkingLevel: 'T',
+  contentSub: '1.1.2',
   thinkingSub: '1.1',
   title: 'Tizedestört összehasonlítás',
   difficulty: 2,
@@ -12746,9 +14767,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-38',
+  slotId: 'M-T-38',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.2.3',
   thinkingLevel: 'T',
+  contentSub: '1.2.3',
   thinkingSub: '1.4',
   title: 'Születésnap — torta szelet',
   difficulty: 2,
@@ -12768,9 +14791,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-39',
+  slotId: 'M-T-39',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'T',
+  contentSub: '1.3.4',
   thinkingSub: '1.4',
   title: 'Vasúti menetrend — időtartam',
   difficulty: 2,
@@ -12779,8 +14804,16 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
   visual: {
     type: 'clockPair',
     times: [
-      { label: 'Indulás', h: 8, m: 40 },
-      { label: 'Érkezés', h: 11, m: 5 }
+      {
+        label: 'Indulás',
+        h: 8,
+        m: 40
+      },
+      {
+        label: 'Érkezés',
+        h: 11,
+        m: 5
+      }
     ]
   },
   options: ['2 óra 15 perc', '2 óra 25 perc', '2 óra 35 perc', '3 óra 25 perc'],
@@ -12790,9 +14823,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-40',
+  slotId: 'M-T-40',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'T',
+  contentSub: '1.3.4',
   thinkingSub: '1.4',
   title: 'Évszámok — évforduló',
   difficulty: 2,
@@ -12811,9 +14846,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-41',
+  slotId: 'M-T-41',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.3.4',
   thinkingLevel: 'T',
+  contentSub: '1.3.4',
   thinkingSub: '1.4',
   title: 'Repülőút — időszámítás',
   difficulty: 2,
@@ -12823,8 +14860,14 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
     type: 'timeline',
     label: 'Repülőút',
     events: [
-      { t: '13:15', label: 'Felszállás' },
-      { t: '?', label: 'Landolás' }
+      {
+        t: '13:15',
+        label: 'Felszállás'
+      },
+      {
+        t: '?',
+        label: 'Landolás'
+      }
     ]
   },
   options: ['15:05', '15:55', '16:05', '16:55'],
@@ -12834,9 +14877,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-42',
+  slotId: 'M-T-42',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.2',
   thinkingLevel: 'T',
+  contentSub: '1.4.2',
   thinkingSub: '1.2',
   title: 'Oszthatóság: 126 / 3?',
   difficulty: 2,
@@ -12864,9 +14909,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-43',
+  slotId: 'M-T-43',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.2',
   thinkingLevel: 'T',
+  contentSub: '1.4.2',
   thinkingSub: '1.2',
   title: 'Oszthatóság: 205 / 5?',
   difficulty: 2,
@@ -12894,9 +14941,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-44',
+  slotId: 'M-T-44',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.2',
   thinkingLevel: 'T',
+  contentSub: '1.4.2',
   thinkingSub: '1.2',
   title: 'Prímszám felismerése',
   difficulty: 2,
@@ -12905,10 +14954,26 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
   visual: {
     type: 'comparison',
     items: [
-      { label: 'A', formula: '21', result: '' },
-      { label: 'B', formula: '27', result: '' },
-      { label: 'C', formula: '29', result: '' },
-      { label: 'D', formula: '33', result: '' }
+      {
+        label: 'A',
+        formula: '21',
+        result: ''
+      },
+      {
+        label: 'B',
+        formula: '27',
+        result: ''
+      },
+      {
+        label: 'C',
+        formula: '29',
+        result: ''
+      },
+      {
+        label: 'D',
+        formula: '33',
+        result: ''
+      }
     ]
   },
   options: ['21', '27', '29', '33'],
@@ -12918,9 +14983,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-45',
+  slotId: 'M-T-45',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.2',
   thinkingLevel: 'T',
+  contentSub: '1.4.2',
   thinkingSub: '1.2',
   title: 'Maradékos osztás — cukorkák',
   difficulty: 2,
@@ -12940,9 +15007,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-46',
+  slotId: 'M-T-46',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.4.1',
   thinkingLevel: 'T',
+  contentSub: '1.4.1',
   thinkingSub: '1.3',
   title: 'Páros-páratlan felismerés',
   difficulty: 2,
@@ -12960,9 +15029,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-47',
+  slotId: 'M-T-47',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.3',
   thinkingLevel: 'T',
+  contentSub: '1.1.3',
   thinkingSub: '1.1',
   title: 'Helyi érték — 3482',
   difficulty: 2,
@@ -12983,9 +15054,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-48',
+  slotId: 'M-T-48',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.3',
   thinkingLevel: 'T',
+  contentSub: '1.1.3',
   thinkingSub: '1.1',
   title: 'Helyi érték — 25701',
   difficulty: 2,
@@ -13006,9 +15079,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-49',
+  slotId: 'M-T-49',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.1',
   thinkingLevel: 'T',
+  contentSub: '1.1.1',
   thinkingSub: '1.1',
   title: 'Kerekítés — százasokra',
   difficulty: 2,
@@ -13027,9 +15102,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'M-T-50',
+  slotId: 'M-T-50',
+  grade: 6,
   contentArea: 'M',
-  contentSub: '1.1.1',
   thinkingLevel: 'T',
+  contentSub: '1.1.1',
   thinkingSub: '1.1',
   title: 'Római számok',
   difficulty: 2,
@@ -13048,9 +15125,11 @@ Részlépések: $19{:}20 + 1$ óra $= 20{:}20$, majd $20{:}20 + 35$ perc $= 20{:
 },
 {
   id: 'S-A-01',
+  slotId: 'S-A-01',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Dolgozatok átlaga',
   difficulty: 4,
@@ -13089,9 +15168,11 @@ $$\\bar{x} = \\dfrac{3+4+4+5+5}{5} = \\dfrac{21}{5} = \\mathbf{4{,}2}$$
 },
 {
   id: 'S-A-02',
+  slotId: 'S-A-02',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Medián és terjedelem',
   difficulty: 5,
@@ -13105,7 +15186,12 @@ $$\\bar{x} = \\dfrac{3+4+4+5+5}{5} = \\dfrac{21}{5} = \\mathbf{4{,}2}$$
       ['Magasság', '142', '146', '148', '150', '153', '156', '162']
     ]
   },
-  options: ['medián = 148, terjedelem = 14', 'medián = 150, terjedelem = 20', 'medián = 150, terjedelem = 14', 'medián = 153, terjedelem = 20'],
+  options: [
+    'medián = 148, terjedelem = 14',
+    'medián = 150, terjedelem = 20',
+    'medián = 150, terjedelem = 14',
+    'medián = 153, terjedelem = 20'
+  ],
   answer: 'medián = 150, terjedelem = 20',
   keywords: ['medián', 'terjedelem', 'rendezett minta'],
   solution: `**Medián (középső érték):**
@@ -13120,9 +15206,11 @@ $$R = x_{\\max} - x_{\\min} = 162 - 142 = \\mathbf{20}$$
 },
 {
   id: 'S-A-03',
+  slotId: 'S-A-03',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Ruhakombinációk',
   difficulty: 4,
@@ -13157,9 +15245,11 @@ $$3 \\cdot 2 = \\mathbf{6}$$
 },
 {
   id: 'S-A-04',
+  slotId: 'S-A-04',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.3',
   title: 'Valószínűség — színes golyók',
   difficulty: 5,
@@ -13203,9 +15293,11 @@ Megjegyzés: $\\tfrac{3}{12}$ és $\\tfrac{1}{4}$ ugyanaz a szám, de **egyszer�
 },
 {
   id: 'S-A-05',
+  slotId: 'S-A-05',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Havi zsebpénz — átlag',
   difficulty: 3,
@@ -13256,9 +15348,11 @@ $$\\bar{x} = \\dfrac{3000+2000+4000+2500+3500}{5} = \\dfrac{15000}{5} = \\mathbf
 },
 {
   id: 'S-A-06',
+  slotId: 'S-A-06',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.3',
   title: 'Dobókocka — páros szám valószínűsége',
   difficulty: 3,
@@ -13290,9 +15384,11 @@ $$P(\\text{páros}) = \\dfrac{3}{6} = \\dfrac{1}{2}$$
 },
 {
   id: 'S-A-07',
+  slotId: 'S-A-07',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Háromjegyű számok kirakása',
   difficulty: 4,
@@ -13331,9 +15427,11 @@ $$4 \\cdot 3 \\cdot 2 = \\mathbf{24}$$
 },
 {
   id: 'S-A-08',
+  slotId: 'S-A-08',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'A',
+  contentSub: '4.8',
   thinkingSub: '2.4',
   title: 'Halmazok — nyelvtanulók',
   difficulty: 4,
@@ -13373,9 +15471,11 @@ $$4 \\cdot 3 \\cdot 2 = \\mathbf{24}$$
 },
 {
   id: 'S-A-09',
+  slotId: 'S-A-09',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'A',
+  contentSub: '4.7',
   thinkingSub: '2.4',
   title: 'Úthálózat — lehetséges útvonalak',
   difficulty: 4,
@@ -13408,9 +15508,11 @@ $$3 \\cdot 4 = \\mathbf{12}$$
 },
 {
   id: 'S-A-10',
+  slotId: 'S-A-10',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Születésnapi torta — módusz és terjedelem',
   difficulty: 4,
@@ -13444,7 +15546,12 @@ $$3 \\cdot 4 = \\mathbf{12}$$
       }
     ]
   },
-  options: ['módusz = 2, terjedelem = 5', 'módusz = 2, terjedelem = 4', 'módusz = 3, terjedelem = 5', 'módusz = 4, terjedelem = 5'],
+  options: [
+    'módusz = 2, terjedelem = 5',
+    'módusz = 2, terjedelem = 4',
+    'módusz = 3, terjedelem = 5',
+    'módusz = 4, terjedelem = 5'
+  ],
   answer: 'módusz = 2, terjedelem = 5',
   keywords: ['módusz', 'terjedelem', 'pontdiagram'],
   solution: `**Módusz (leggyakoribb érték):**
@@ -13459,9 +15566,11 @@ $$R = x_{\\max} - x_{\\min} = 5 - 0 = \\mathbf{5}$$
 },
 {
   id: 'S-A-11',
+  slotId: 'S-A-11',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.3',
   title: 'Lottósorsolás — nyerőszám valószínűsége',
   difficulty: 4,
@@ -13489,9 +15598,11 @@ $$P = \\dfrac{4}{20} = \\dfrac{1}{5}$$
 },
 {
   id: 'S-A-12',
+  slotId: 'S-A-12',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'A',
+  contentSub: '4.9',
   thinkingSub: '2.4',
   title: 'Logika — ÉS/VAGY műveletek',
   difficulty: 3,
@@ -13525,9 +15636,11 @@ Mivel $p =$ **igaz**, $q =$ **hamis**:
 },
 {
   id: 'S-A-13',
+  slotId: 'S-A-13',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'A',
+  contentSub: '4.7',
   thinkingSub: '2.3',
   title: 'Úthálózat — város-gráf',
   difficulty: 3,
@@ -13550,9 +15663,11 @@ Mivel $p =$ **igaz**, $q =$ **hamis**:
 },
 {
   id: 'S-A-14',
+  slotId: 'S-A-14',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Medián — páratlan elemszám',
   difficulty: 4,
@@ -13569,9 +15684,11 @@ A **középső** (3.) érték: $\\mathbf{150}$.
 },
 {
   id: 'S-A-15',
+  slotId: 'S-A-15',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Medián — páros elemszám',
   difficulty: 4,
@@ -13588,9 +15705,11 @@ $$\\text{medián} = \\dfrac{13 + 14}{2} = \\mathbf{13{,}5}$$
 },
 {
   id: 'S-A-16',
+  slotId: 'S-A-16',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Úszóverseny — időeredmények terjedelme',
   difficulty: 4,
@@ -13609,9 +15728,11 @@ $$\\text{medián} = \\dfrac{13 + 14}{2} = \\mathbf{13{,}5}$$
 },
 {
   id: 'S-A-17',
+  slotId: 'S-A-17',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Dobókocka — nagyobb, mint 4',
   difficulty: 3,
@@ -13628,9 +15749,11 @@ $$P = \\dfrac{2}{6} = \\dfrac{1}{3}$$
 },
 {
   id: 'S-A-18',
+  slotId: 'S-A-18',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Dobozból golyóhúzás',
   difficulty: 3,
@@ -13647,9 +15770,11 @@ $$P = \\dfrac{4}{10} = \\dfrac{2}{5}$$
 },
 {
   id: 'S-A-19',
+  slotId: 'S-A-19',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Ruhakombinációk — fadiagram',
   difficulty: 3,
@@ -13682,9 +15807,11 @@ $$P = \\dfrac{4}{10} = \\dfrac{2}{5}$$
 },
 {
   id: 'S-A-20',
+  slotId: 'S-A-20',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'A',
+  contentSub: '4.8',
   thinkingSub: '2.4',
   title: 'Venn — zenei klub és sportkör',
   difficulty: 4,
@@ -13721,9 +15848,11 @@ $$|Z \\cup S| = 14 + 16 - 6 = \\mathbf{24}$$
 },
 {
   id: 'S-A-21',
+  slotId: 'S-A-21',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Hiányzó jegy meghatározása',
   difficulty: 5,
@@ -13738,9 +15867,11 @@ $$|Z \\cup S| = 14 + 16 - 6 = \\mathbf{24}$$
 },
 {
   id: 'S-A-22',
+  slotId: 'S-A-22',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Medián pontdiagramról',
   difficulty: 4,
@@ -13787,9 +15918,11 @@ $$\\text{medián} = \\dfrac{6+7}{2} = \\mathbf{6{,}5}$$
 },
 {
   id: 'S-A-23',
+  slotId: 'S-A-23',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Gólok száma — módusz',
   difficulty: 3,
@@ -13806,9 +15939,11 @@ $$\\text{medián} = \\dfrac{6+7}{2} = \\mathbf{6{,}5}$$
 },
 {
   id: 'S-A-24',
+  slotId: 'S-A-24',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Hőmérséklet — terjedelem',
   difficulty: 3,
@@ -13823,9 +15958,11 @@ $$\\text{medián} = \\dfrac{6+7}{2} = \\mathbf{6{,}5}$$
 },
 {
   id: 'S-A-25',
+  slotId: 'S-A-25',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Kártyahúzás — szín',
   difficulty: 3,
@@ -13842,9 +15979,11 @@ $$P = \\dfrac{8}{32} = \\dfrac{1}{4}$$
 },
 {
   id: 'S-A-26',
+  slotId: 'S-A-26',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Számkártya — páros szám',
   difficulty: 3,
@@ -13861,9 +16000,11 @@ $$P = \\dfrac{5}{10} = \\dfrac{1}{2}$$
 },
 {
   id: 'S-A-27',
+  slotId: 'S-A-27',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Jelszó — 3 számjegy',
   difficulty: 4,
@@ -13880,9 +16021,11 @@ $$10 \\cdot 10 \\cdot 10 = \\mathbf{1000}$$
 },
 {
   id: 'S-A-28',
+  slotId: 'S-A-28',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Kártyák sorrendje',
   difficulty: 4,
@@ -13899,9 +16042,11 @@ Sorrendek: 123, 132, 213, 231, 312, 321.
 },
 {
   id: 'S-A-29',
+  slotId: 'S-A-29',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'A',
+  contentSub: '4.8',
   thinkingSub: '2.4',
   title: 'Venn — csak olvas',
   difficulty: 4,
@@ -13936,9 +16081,11 @@ Sorrendek: 123, 132, 213, 231, 312, 321.
 },
 {
   id: 'S-A-30',
+  slotId: 'S-A-30',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Bajnokság — mérkőzések átlagos nézőszáma',
   difficulty: 4,
@@ -13969,9 +16116,11 @@ $$\\bar{x} = \\dfrac{2000}{5} = \\mathbf{400}$$
 },
 {
   id: 'S-A-31',
+  slotId: 'S-A-31',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Osztály átlagjegy',
   difficulty: 4,
@@ -14015,9 +16164,11 @@ $$\\bar{x} = \\dfrac{2000}{5} = \\mathbf{400}$$
 },
 {
   id: 'S-A-32',
+  slotId: 'S-A-32',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Sakkversenyen páros játék',
   difficulty: 5,
@@ -14032,9 +16183,11 @@ $$\\bar{x} = \\dfrac{2000}{5} = \\mathbf{400}$$
 },
 {
   id: 'S-A-33',
+  slotId: 'S-A-33',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Két kocka — összeg',
   difficulty: 5,
@@ -14053,9 +16206,11 @@ $$P = \\dfrac{6}{36} = \\dfrac{1}{6}$$
 },
 {
   id: 'S-A-34',
+  slotId: 'S-A-34',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Menüválasztás — fesztiválon',
   difficulty: 4,
@@ -14072,9 +16227,11 @@ $$3 \\cdot 4 \\cdot 2 = \\mathbf{24}$$
 },
 {
   id: 'S-A-35',
+  slotId: 'S-A-35',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Komplementer esemény',
   difficulty: 4,
@@ -14091,9 +16248,11 @@ Vagy komplementerrel: $1 - \\dfrac{3}{10} = \\dfrac{7}{10}$.
 },
 {
   id: 'S-A-36',
+  slotId: 'S-A-36',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Összehasonlítás — átlag vs. medián',
   difficulty: 5,
@@ -14112,9 +16271,11 @@ Különbség: $4000 - 2000 = \\mathbf{2000}$ Ft.
 },
 {
   id: 'S-A-37',
+  slotId: 'S-A-37',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'A',
+  contentSub: '4.8',
   thinkingSub: '2.4',
   title: 'Hobbi — metszet számítás',
   difficulty: 4,
@@ -14151,9 +16312,11 @@ $22 = 15 + 12 - x \\Rightarrow x = 27 - 22 = \\mathbf{5}$.
 },
 {
   id: 'S-A-38',
+  slotId: 'S-A-38',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Kétbetűs „szavak"',
   difficulty: 3,
@@ -14170,9 +16333,11 @@ $$4 \\cdot 3 = \\mathbf{12}$$
 },
 {
   id: 'S-A-39',
+  slotId: 'S-A-39',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Pizzafeltét kombinációk',
   difficulty: 4,
@@ -14187,9 +16352,11 @@ $$4 \\cdot 3 = \\mathbf{12}$$
 },
 {
   id: 'S-A-40',
+  slotId: 'S-A-40',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Kórházi ágyfoglaltság',
   difficulty: 5,
@@ -14206,9 +16373,11 @@ A leggyakoribb a **10**.
 },
 {
   id: 'S-A-41',
+  slotId: 'S-A-41',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Olvasott könyvek — átlag',
   difficulty: 4,
@@ -14252,9 +16421,11 @@ A leggyakoribb a **10**.
 },
 {
   id: 'S-A-42',
+  slotId: 'S-A-42',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Kisorsolt szám',
   difficulty: 4,
@@ -14271,9 +16442,11 @@ $$P = \\dfrac{6}{20} = \\dfrac{3}{10}$$
 },
 {
   id: 'S-A-43',
+  slotId: 'S-A-43',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Kétszeres érmefeldobás — két fej',
   difficulty: 4,
@@ -14304,9 +16477,11 @@ $$P = \\dfrac{1}{4}$$
 },
 {
   id: 'S-A-44',
+  slotId: 'S-A-44',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Kéthúzásos kockadobás — összeg páros',
   difficulty: 5,
@@ -14330,9 +16505,11 @@ $$P = \\dfrac{18}{36} = \\dfrac{1}{2}$$
 },
 {
   id: 'S-A-45',
+  slotId: 'S-A-45',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Dobogósok',
   difficulty: 4,
@@ -14349,9 +16526,11 @@ $$5 \\cdot 4 \\cdot 3 = \\mathbf{60}$$
 },
 {
   id: 'S-A-46',
+  slotId: 'S-A-46',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'A',
+  contentSub: '4.3',
   thinkingSub: '2.3',
   title: 'Napi rekordhőmérséklet — módusz',
   difficulty: 4,
@@ -14373,9 +16552,11 @@ A **módusz** a leggyakrabban előforduló érték: $\\mathbf{24}$ °C.
 },
 {
   id: 'S-A-47',
+  slotId: 'S-A-47',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'A',
+  contentSub: '4.8',
   thinkingSub: '2.4',
   title: 'Gyümölcsfák — Venn',
   difficulty: 4,
@@ -14410,9 +16591,11 @@ A **módusz** a leggyakrabban előforduló érték: $\\mathbf{24}$ °C.
 },
 {
   id: 'S-A-48',
+  slotId: 'S-A-48',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Könyvek a polcon',
   difficulty: 4,
@@ -14427,9 +16610,11 @@ A **módusz** a leggyakrabban előforduló érték: $\\mathbf{24}$ °C.
 },
 {
   id: 'S-A-49',
+  slotId: 'S-A-49',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'A',
+  contentSub: '4.5',
   thinkingSub: '2.4',
   title: 'Sorsolásos tombola',
   difficulty: 4,
@@ -14480,9 +16665,11 @@ $$P = \\dfrac{1}{50}$$
 },
 {
   id: 'S-A-50',
+  slotId: 'S-A-50',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'A',
+  contentSub: '4.6',
   thinkingSub: '2.4',
   title: 'Osztálykirándulás — buszülésrend',
   difficulty: 5,
@@ -14499,9 +16686,11 @@ $$4! = 4 \\cdot 3 \\cdot 2 \\cdot 1 = \\mathbf{24}$$
 },
 {
   id: 'S-K-01',
+  slotId: 'S-K-01',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'K',
+  contentSub: '4.3',
   thinkingSub: '3.2',
   title: 'Osztály átlagának kiegészítése',
   difficulty: 6,
@@ -14564,9 +16753,11 @@ A kerekített átlag kb. **74 pont**.
 },
 {
   id: 'S-K-02',
+  slotId: 'S-K-02',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'K',
+  contentSub: '4.8',
   thinkingSub: '3.1',
   title: 'Halmazok — sportágak',
   difficulty: 6,
@@ -14615,9 +16806,11 @@ Ellenőrzés szitaformulával: $|A \\cup B| = 18 + 12 - 7 = 23$ ✓
 },
 {
   id: 'S-K-03',
+  slotId: 'S-K-03',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'K',
+  contentSub: '4.9',
   thinkingSub: '3.5',
   title: 'Igaz állítások a diagramról',
   difficulty: 7,
@@ -14641,7 +16834,12 @@ Ellenőrzés szitaformulával: $|A \\cup B| = 18 + 12 - 7 = 23$ ✓
       }
     ]
   },
-  options: ['A 6.a-ban a testnevelést választották a legtöbben.', 'A 6.b-ben senki sem választotta a rajzot.', 'Mindkét osztályban többen választották a magyart, mint a történelmet.', 'A két osztályban összesen ugyanannyian választották a matekot, mint a magyart.'],
+  options: [
+    'A 6.a-ban a testnevelést választották a legtöbben.',
+    'A 6.b-ben senki sem választotta a rajzot.',
+    'Mindkét osztályban többen választották a magyart, mint a történelmet.',
+    'A két osztályban összesen ugyanannyian választották a matekot, mint a magyart.'
+  ],
   answer: 'Mindkét osztályban többen választották a magyart, mint a történelmet.',
   keywords: ['logika', 'igaz-hamis', 'diagram-értelmezés'],
   solution: `**Állítások sorra vétele:**
@@ -14658,9 +16856,11 @@ Ellenőrzés szitaformulával: $|A \\cup B| = 18 + 12 - 7 = 23$ ✓
 },
 {
   id: 'S-K-04',
+  slotId: 'S-K-04',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'K',
+  contentSub: '4.3',
   thinkingSub: '3.2',
   title: 'Hiányzó adat az átlaghoz',
   difficulty: 6,
@@ -14691,9 +16891,11 @@ A 6. meccs: $18 - 15 = \\mathbf{3}$ gól.
 },
 {
   id: 'S-K-05',
+  slotId: 'S-K-05',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Két golyóhúzás — kombinált valószínűség',
   difficulty: 6,
@@ -14734,9 +16936,11 @@ $$P(\\text{piros, piros}) = \\dfrac{2}{5} \\cdot \\dfrac{1}{4} = \\dfrac{2}{20} 
 },
 {
   id: 'S-K-06',
+  slotId: 'S-K-06',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Menü összeállítása',
   difficulty: 6,
@@ -14773,9 +16977,11 @@ A fa **3 ágra**, majd minden ág **4-4 ágra**, végül minden ág **2-2 ágra*
 },
 {
   id: 'S-K-07',
+  slotId: 'S-K-07',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'K',
+  contentSub: '4.8',
   thinkingSub: '3.2',
   title: 'Állatkerti felmérés — két halmaz',
   difficulty: 7,
@@ -14830,9 +17036,11 @@ $$|E \\cap Z| = 50 - 35 = \\mathbf{15}$$
 },
 {
   id: 'S-K-08',
+  slotId: 'S-K-08',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.4',
   thinkingLevel: 'K',
+  contentSub: '4.4',
   thinkingSub: '3.5',
   title: 'Két osztály átlagmagassága',
   difficulty: 6,
@@ -14873,9 +17081,11 @@ Megjegyzés: **NEM** helyes az egyszerű átlagolás ($\\tfrac{150+156}{2}=153$)
 },
 {
   id: 'S-K-09',
+  slotId: 'S-K-09',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'K',
+  contentSub: '4.9',
   thinkingSub: '3.5',
   title: 'Igaz állítások a szavazásról',
   difficulty: 7,
@@ -14906,7 +17116,12 @@ Megjegyzés: **NEM** helyes az egyszerű átlagolás ($\\tfrac{150+156}{2}=153$)
       }
     ]
   },
-  options: ['A Halloweent a tanulók több mint fele választotta.', 'A Sportra 10 tanuló szavazott.', 'A Disco és a Retro együtt több szavazatot kapott, mint a Halloween.', 'A Retro és a Sport együtt a tanulók felét tette ki.'],
+  options: [
+    'A Halloweent a tanulók több mint fele választotta.',
+    'A Sportra 10 tanuló szavazott.',
+    'A Disco és a Retro együtt több szavazatot kapott, mint a Halloween.',
+    'A Retro és a Sport együtt a tanulók felét tette ki.'
+  ],
   answer: 'A Disco és a Retro együtt több szavazatot kapott, mint a Halloween.',
   keywords: ['logika', 'kördiagram', 'százalékszámítás', 'igaz-hamis'],
   solution: `**Százalékok tanulószámra váltása (60 fő):**
@@ -14927,9 +17142,11 @@ Megjegyzés: **NEM** helyes az egyszerű átlagolás ($\\tfrac{150+156}{2}=153$)
 },
 {
   id: 'S-K-10',
+  slotId: 'S-K-10',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'K',
+  contentSub: '4.3',
   thinkingSub: '3.2',
   title: 'Havi kereset — súlyozott átlag',
   difficulty: 6,
@@ -14940,11 +17157,31 @@ Megjegyzés: **NEM** helyes az egyszerű átlagolás ($\\tfrac{150+156}{2}=153$)
     xLabel: 'Fizetés (e Ft)',
     yLabel: 'Dolgozók',
     bins: [
-      { range: '200–249', mid: 225, count: 5 },
-      { range: '250–299', mid: 275, count: 8 },
-      { range: '300–349', mid: 325, count: 10 },
-      { range: '350–399', mid: 375, count: 4 },
-      { range: '400–449', mid: 425, count: 3 }
+      {
+        range: '200–249',
+        mid: 225,
+        count: 5
+      },
+      {
+        range: '250–299',
+        mid: 275,
+        count: 8
+      },
+      {
+        range: '300–349',
+        mid: 325,
+        count: 10
+      },
+      {
+        range: '350–399',
+        mid: 375,
+        count: 4
+      },
+      {
+        range: '400–449',
+        mid: 425,
+        count: 3
+      }
     ]
   },
   options: ['295 e Ft', '305 e Ft', '312 e Ft', '325 e Ft'],
@@ -14964,9 +17201,11 @@ Kerekítve **312 e Ft**.
 },
 {
   id: 'S-K-11',
+  slotId: 'S-K-11',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'K',
+  contentSub: '4.8',
   thinkingSub: '3.1',
   title: 'Három tantárgy kedvelői',
   difficulty: 7,
@@ -14993,9 +17232,11 @@ $$|M \\cup MA \\cup T| = 22+20+18-10-8-7+4 = \\mathbf{39}$$
 },
 {
   id: 'S-K-12',
+  slotId: 'S-K-12',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Háromjegyű páros számok',
   difficulty: 6,
@@ -15014,9 +17255,11 @@ $$5 \\cdot 5 \\cdot 2 = \\mathbf{50}$$
 },
 {
   id: 'S-K-13',
+  slotId: 'S-K-13',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'K',
+  contentSub: '4.9',
   thinkingSub: '3.5',
   title: 'Logikai állítások — kombinált',
   difficulty: 6,
@@ -15026,7 +17269,12 @@ $$5 \\cdot 5 \\cdot 2 = \\mathbf{50}$$
 - **15** tanuló zenél (összesen), **8** táncol.
 - **4** tanuló **zenél ÉS táncol**.`,
   question: 'Melyik állítás biztosan **IGAZ**?',
-  options: ['Mindegyik lány zenél.', 'A zenélők között van fiú és lány is.', 'Legalább 6 tanuló nem zenél és nem táncol.', 'A táncolók többsége fiú.'],
+  options: [
+    'Mindegyik lány zenél.',
+    'A zenélők között van fiú és lány is.',
+    'Legalább 6 tanuló nem zenél és nem táncol.',
+    'A táncolók többsége fiú.'
+  ],
   answer: 'Legalább 6 tanuló nem zenél és nem táncol.',
   keywords: ['logika', 'halmaz', 'igaz-hamis'],
   solution: `**Zenél vagy táncol:** $15 + 8 - 4 = 19$.
@@ -15039,9 +17287,11 @@ A többi nem dönthető el a megadott adatokból, vagy közvetlen cáfolható.
 },
 {
   id: 'S-K-14',
+  slotId: 'S-K-14',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'K',
+  contentSub: '4.7',
   thinkingSub: '3.2',
   title: 'Útválasztás gráfon',
   difficulty: 6,
@@ -15074,9 +17324,11 @@ A többi nem dönthető el a megadott adatokból, vagy közvetlen cáfolható.
 },
 {
   id: 'S-K-15',
+  slotId: 'S-K-15',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Angolt vagy németet tanul — valószínűség',
   difficulty: 6,
@@ -15113,9 +17365,11 @@ $$P = \\dfrac{33}{40}$$
 },
 {
   id: 'S-K-16',
+  slotId: 'S-K-16',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'K',
+  contentSub: '4.3',
   thinkingSub: '3.2',
   title: 'Év végi átlag súlyokkal',
   difficulty: 6,
@@ -15134,9 +17388,11 @@ $$\\bar{x} = \\dfrac{76}{20} = \\mathbf{3{,}80}$$
 },
 {
   id: 'S-K-17',
+  slotId: 'S-K-17',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'K',
+  contentSub: '4.8',
   thinkingSub: '3.1',
   title: 'Három sportág — hány csak egyet űz?',
   difficulty: 7,
@@ -15165,15 +17421,22 @@ $$\\bar{x} = \\dfrac{76}{20} = \\mathbf{3{,}80}$$
 },
 {
   id: 'S-K-18',
+  slotId: 'S-K-18',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Rendszám kombinációk',
   difficulty: 6,
   scenario: 'Egy rendszám **3 különböző betűből** (26 betűs ábécéből) és **3 különböző számjegyből** (0–9) áll.',
   question: 'Nagyságrendileg mennyi ilyen rendszám lehetséges?',
-  options: ['$26 \\cdot 10$', '$26^3 \\cdot 10^3$', '$26 \\cdot 25 \\cdot 24 \\cdot 10 \\cdot 9 \\cdot 8$', '$26! \\cdot 10!$'],
+  options: [
+    '$26 \\cdot 10$',
+    '$26^3 \\cdot 10^3$',
+    '$26 \\cdot 25 \\cdot 24 \\cdot 10 \\cdot 9 \\cdot 8$',
+    '$26! \\cdot 10!$'
+  ],
   answer: '$26 \\cdot 25 \\cdot 24 \\cdot 10 \\cdot 9 \\cdot 8$',
   keywords: ['variáció', 'szorzási elv'],
   solution: `Betűk: 26 · 25 · 24 (különbözők). Számjegyek: 10 · 9 · 8.
@@ -15184,9 +17447,11 @@ $$N = 26 \\cdot 25 \\cdot 24 \\cdot 10 \\cdot 9 \\cdot 8 = 11\\,232\\,000$$
 },
 {
   id: 'S-K-19',
+  slotId: 'S-K-19',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Két kártya — összeg páros',
   difficulty: 6,
@@ -15210,9 +17475,11 @@ $$P = \\dfrac{4}{10} = \\dfrac{2}{5}$$
 },
 {
   id: 'S-K-20',
+  slotId: 'S-K-20',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'K',
+  contentSub: '4.7',
   thinkingSub: '3.2',
   title: 'Városháló — utak száma',
   difficulty: 6,
@@ -15229,9 +17496,11 @@ $\${5 \\choose 2} = \\dfrac{5 \\cdot 4}{2} = \\mathbf{10}$$
 },
 {
   id: 'S-K-21',
+  slotId: 'S-K-21',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'K',
+  contentSub: '4.3',
   thinkingSub: '3.2',
   title: 'Két osztály közös átlaga',
   difficulty: 6,
@@ -15268,9 +17537,11 @@ $$\\bar{x} = \\dfrac{185}{50} = \\mathbf{3{,}70}$$
 },
 {
   id: 'S-K-22',
+  slotId: 'S-K-22',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'K',
+  contentSub: '4.9',
   thinkingSub: '3.5',
   title: 'Ösztöndíj feltételek',
   difficulty: 6,
@@ -15282,7 +17553,12 @@ $$\\bar{x} = \\dfrac{185}{50} = \\mathbf{3{,}70}$$
 
 **Dani adatai:** átlag 4,6; hiányzás 12 nap; 2 versenyen indult.`,
   question: 'Megkapja-e Dani az ösztöndíjat?',
-  options: ['Igen, mert átlaga 4,5 fölött van.', 'Igen, mert versenyen is indult.', 'Nem, mert túl sokat hiányzott.', 'Nem, mert az átlaga túl alacsony.'],
+  options: [
+    'Igen, mert átlaga 4,5 fölött van.',
+    'Igen, mert versenyen is indult.',
+    'Nem, mert túl sokat hiányzott.',
+    'Nem, mert az átlaga túl alacsony.'
+  ],
   answer: 'Nem, mert túl sokat hiányzott.',
   keywords: ['logika', 'ÉS', 'feltétel'],
   solution: `Az **ÉS** kapcsolat miatt **mindhárom** feltételnek teljesülnie kell.
@@ -15297,9 +17573,11 @@ A 2. feltétel nem teljesül → **nem kapja meg** az ösztöndíjat.
 },
 {
   id: 'S-K-23',
+  slotId: 'S-K-23',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Sütemény kombinációk',
   difficulty: 6,
@@ -15316,9 +17594,11 @@ $\${6 \\choose 3} = \\dfrac{6 \\cdot 5 \\cdot 4}{3 \\cdot 2 \\cdot 1} = \\dfrac{
 },
 {
   id: 'S-K-24',
+  slotId: 'S-K-24',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Három húzás visszatevéssel',
   difficulty: 6,
@@ -15353,9 +17633,11 @@ $$P = \\left(\\dfrac{2}{5}\\right)^3 = \\dfrac{8}{125}$$
 },
 {
   id: 'S-K-25',
+  slotId: 'S-K-25',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'K',
+  contentSub: '4.3',
   thinkingSub: '3.2',
   title: 'Medián gyakoriságból',
   difficulty: 6,
@@ -15386,9 +17668,11 @@ A 13. elem a **155 cm** sávba esik.
 },
 {
   id: 'S-K-26',
+  slotId: 'S-K-26',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'K',
+  contentSub: '4.7',
   thinkingSub: '3.2',
   title: 'Teljes gráf élei',
   difficulty: 6,
@@ -15405,9 +17689,11 @@ $\${6 \\choose 2} = \\dfrac{6 \\cdot 5}{2} = \\mathbf{15}$$
 },
 {
   id: 'S-K-27',
+  slotId: 'S-K-27',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'K',
+  contentSub: '4.9',
   thinkingSub: '3.5',
   title: 'Feltételek és halmazok',
   difficulty: 7,
@@ -15438,9 +17724,11 @@ $\${6 \\choose 2} = \\dfrac{6 \\cdot 5}{2} = \\mathbf{15}$$
 },
 {
   id: 'S-K-28',
+  slotId: 'S-K-28',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'K',
+  contentSub: '4.7',
   thinkingSub: '3.1',
   title: 'Internet-használat kor szerint',
   difficulty: 6,
@@ -15452,9 +17740,21 @@ $\${6 \\choose 2} = \\dfrac{6 \\cdot 5}{2} = \\mathbf{15}$$
     yMax: 30,
     yLabel: 'Fő',
     series: [
-      { name: '<1 óra', color: '#22c55e', values: [20, 5, 10] },
-      { name: '1–3 óra', color: '#f59e0b', values: [15, 15, 20] },
-      { name: '>3 óra', color: '#ef4444', values: [5, 20, 10] }
+      {
+        name: '<1 óra',
+        color: '#22c55e',
+        values: [20, 5, 10]
+      },
+      {
+        name: '1–3 óra',
+        color: '#f59e0b',
+        values: [15, 15, 20]
+      },
+      {
+        name: '>3 óra',
+        color: '#ef4444',
+        values: [5, 20, 10]
+      }
     ]
   },
   options: ['25%', '40%', '50%', '60%'],
@@ -15470,9 +17770,11 @@ $$\\dfrac{20}{40} = \\dfrac{1}{2} = \\mathbf{50\\%}$$
 },
 {
   id: 'S-K-29',
+  slotId: 'S-K-29',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Fekete-fehér golyó — feltétel',
   difficulty: 7,
@@ -15495,9 +17797,11 @@ $$P = \\dfrac{3}{8} \\cdot \\dfrac{5}{7} = \\dfrac{15}{56}$$
 },
 {
   id: 'S-K-30',
+  slotId: 'S-K-30',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Kvízverseny — csapatösszeállítás',
   difficulty: 6,
@@ -15514,9 +17818,11 @@ $$\\binom{12}{4} = \\dfrac{12 \\cdot 11 \\cdot 10 \\cdot 9}{4 \\cdot 3 \\cdot 2 
 },
 {
   id: 'S-K-31',
+  slotId: 'S-K-31',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Háromjegyű páratlan számok',
   difficulty: 6,
@@ -15537,9 +17843,11 @@ $$5 \\cdot 4 \\cdot 3 = \\mathbf{60}$$
 },
 {
   id: 'S-K-32',
+  slotId: 'S-K-32',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Osztály — véletlen tanuló',
   difficulty: 6,
@@ -15556,9 +17864,11 @@ $$P = \\dfrac{4}{25}$$
 },
 {
   id: 'S-K-33',
+  slotId: 'S-K-33',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'K',
+  contentSub: '4.7',
   thinkingSub: '3.2',
   title: 'Városi közlekedés — utak',
   difficulty: 7,
@@ -15573,9 +17883,11 @@ $$P = \\dfrac{4}{25}$$
 },
 {
   id: 'S-K-34',
+  slotId: 'S-K-34',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'K',
+  contentSub: '4.3',
   thinkingSub: '3.2',
   title: 'Hiányzások — medián és módusz',
   difficulty: 6,
@@ -15592,9 +17904,11 @@ $$P = \\dfrac{4}{25}$$
 },
 {
   id: 'S-K-35',
+  slotId: 'S-K-35',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'K',
+  contentSub: '4.9',
   thinkingSub: '3.5',
   title: 'Ki a tettes? (logika)',
   difficulty: 7,
@@ -15617,9 +17931,11 @@ Ha **Cili** hazudik: „Béla hazudik" → hamis → Béla igazat mond → **Cil
 },
 {
   id: 'S-K-36',
+  slotId: 'S-K-36',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Azonos betűk — „MADÁR"',
   difficulty: 6,
@@ -15634,9 +17950,11 @@ Ha **Cili** hazudik: „Béla hazudik" → hamis → Béla igazat mond → **Cil
 },
 {
   id: 'S-K-37',
+  slotId: 'S-K-37',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Bajnokság kiválasztás',
   difficulty: 7,
@@ -15653,9 +17971,11 @@ $$10 \\cdot 9 \\cdot 8 = \\mathbf{720}$$
 },
 {
   id: 'S-K-38',
+  slotId: 'S-K-38',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Legalább egy fej — 3 feldobás',
   difficulty: 6,
@@ -15672,9 +17992,11 @@ $$P(\\text{legalább 1 fej}) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8}$$
 },
 {
   id: 'S-K-39',
+  slotId: 'S-K-39',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.4',
   thinkingLevel: 'K',
+  contentSub: '4.4',
   thinkingSub: '3.2',
   title: 'Fesztivál-látogatók nemek szerint — elemzés',
   difficulty: 7,
@@ -15686,8 +18008,16 @@ $$P(\\text{legalább 1 fej}) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8}$$
     yMax: 1600,
     yLabel: 'Látogatók',
     series: [
-      { name: 'Fiúk', color: '#2563eb', values: [1200, 1500, 900] },
-      { name: 'Lányok', color: '#ec4899', values: [800, 1300, 1100] }
+      {
+        name: 'Fiúk',
+        color: '#2563eb',
+        values: [1200, 1500, 900]
+      },
+      {
+        name: 'Lányok',
+        color: '#ec4899',
+        values: [800, 1300, 1100]
+      }
     ]
   },
   options: [
@@ -15712,9 +18042,11 @@ $$P(\\text{legalább 1 fej}) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8}$$
 },
 {
   id: 'S-K-40',
+  slotId: 'S-K-40',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Két kocka — legalább egy hatos',
   difficulty: 6,
@@ -15737,9 +18069,11 @@ $$P = 1 - \\dfrac{25}{36} = \\dfrac{11}{36}$$
 },
 {
   id: 'S-K-41',
+  slotId: 'S-K-41',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Színes virágok csokra',
   difficulty: 7,
@@ -15756,15 +18090,22 @@ $$5 \\cdot 3 \\cdot 2 = \\mathbf{30}$$
 },
 {
   id: 'S-K-42',
+  slotId: 'S-K-42',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Kis lottó — egy eltalálás',
   difficulty: 7,
   scenario: 'Az öttalálatos lottón az 1–90 közül **5 számot** sorsolnak. Egy szelvényen **5 szám** van.',
   question: 'Mennyi a valószínűsége, hogy **mind az 5** számot eltaláljuk?',
-  options: ['$\\tfrac{1}{90}$', '$\\tfrac{1}{{90 \\choose 5}}$', '$\\tfrac{5}{90}$', '$\\tfrac{5}{{90 \\choose 5}}$'],
+  options: [
+    '$\\tfrac{1}{90}$',
+    '$\\tfrac{1}{{90 \\choose 5}}$',
+    '$\\tfrac{5}{90}$',
+    '$\\tfrac{5}{{90 \\choose 5}}$'
+  ],
   answer: '$\\tfrac{1}{{90 \\choose 5}}$',
   keywords: ['valószínűség', 'kombinatorika', 'lottó'],
   solution: `Az összes lehetséges sorsolás száma $\\binom{90}{5}$; a kedvező pontosan 1.
@@ -15775,9 +18116,11 @@ $$P = \\dfrac{1}{\\binom{90}{5}}$$
 },
 {
   id: 'S-K-43',
+  slotId: 'S-K-43',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'K',
+  contentSub: '4.9',
   thinkingSub: '3.2',
   title: 'Ki a tettes? — több állítás',
   difficulty: 6,
@@ -15808,9 +18151,11 @@ Mivel összesen két igaz állítás van, a másik igaz állítás **Bea** vagy 
 },
 {
   id: 'S-K-44',
+  slotId: 'S-K-44',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'K',
+  contentSub: '4.8',
   thinkingSub: '3.1',
   title: 'Könyv-film-zene — csak egyben',
   difficulty: 6,
@@ -15827,9 +18172,11 @@ $= 40 - 20 - 15 + 8 = \\mathbf{13}$.
 },
 {
   id: 'S-K-45',
+  slotId: 'S-K-45',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Kétfázisú sorsolás — jegy',
   difficulty: 7,
@@ -15846,9 +18193,11 @@ $$P(\\text{piros}) = \\dfrac{1}{2} \\cdot \\dfrac{2}{5} + \\dfrac{1}{2} \\cdot \
 },
 {
   id: 'S-K-46',
+  slotId: 'S-K-46',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'K',
+  contentSub: '4.9',
   thinkingSub: '3.5',
   title: 'Diagram elemzés — igaz állítás',
   difficulty: 6,
@@ -15872,7 +18221,12 @@ $$P(\\text{piros}) = \\dfrac{1}{2} \\cdot \\dfrac{2}{5} + \\dfrac{1}{2} \\cdot \
       }
     ]
   },
-  options: ['A 6.b minden tárgyban jobb.', 'A 6.a matekból jobb, a 6.b magyarból jobb.', 'A két osztály minden tárgyban egyforma.', 'A 6.b matekból jobb, mint a 6.a.'],
+  options: [
+    'A 6.b minden tárgyban jobb.',
+    'A 6.a matekból jobb, a 6.b magyarból jobb.',
+    'A két osztály minden tárgyban egyforma.',
+    'A 6.b matekból jobb, mint a 6.a.'
+  ],
   answer: 'A 6.a matekból jobb, a 6.b magyarból jobb.',
   keywords: ['diagram', 'logika', 'összehasonlítás'],
   solution: `**Matek:** 6.a = 4,2 > 6.b = 3,9 → 6.a jobb ✓
@@ -15887,9 +18241,11 @@ A „6.a matekból jobb, 6.b magyarból jobb" **IGAZ**.
 },
 {
   id: 'S-K-47',
+  slotId: 'S-K-47',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'K',
+  contentSub: '4.6',
   thinkingSub: '3.2',
   title: 'Négyjegyű szám — szomszédos jegyek',
   difficulty: 7,
@@ -15904,9 +18260,11 @@ A „6.a matekból jobb, 6.b magyarból jobb" **IGAZ**.
 },
 {
   id: 'S-K-48',
+  slotId: 'S-K-48',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.4',
   thinkingLevel: 'K',
+  contentSub: '4.4',
   thinkingSub: '3.2',
   title: 'Csoportosított diagram — elemzés',
   difficulty: 6,
@@ -15941,9 +18299,11 @@ A többinél jelentős eltérés van.
 },
 {
   id: 'S-K-49',
+  slotId: 'S-K-49',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'K',
+  contentSub: '4.7',
   thinkingSub: '3.2',
   title: 'Kirándulás útvonalterv',
   difficulty: 6,
@@ -15958,9 +18318,11 @@ A többinél jelentős eltérés van.
 },
 {
   id: 'S-K-50',
+  slotId: 'S-K-50',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'K',
+  contentSub: '4.5',
   thinkingSub: '3.2',
   title: 'Tombola — legalább egy nyeremény',
   difficulty: 7,
@@ -15985,9 +18347,11 @@ $$P = 1 - 0{,}5081 \\approx \\mathbf{0{,}488}$$
 },
 {
   id: 'S-T-01',
+  slotId: 'S-T-01',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Kedvenc gyümölcsök — oszlopdiagram',
   difficulty: 2,
@@ -16038,9 +18402,11 @@ Az **alma** oszlopa a **8**-as értékig ér fel.
 },
 {
   id: 'S-T-02',
+  slotId: 'S-T-02',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Gyakorisági táblázat',
   difficulty: 2,
@@ -16072,9 +18438,11 @@ Ellenőrzés — az összes dobás: $4+6+3+8+5+4 = 30$ ✓
 },
 {
   id: 'S-T-03',
+  slotId: 'S-T-03',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Időjárás — kördiagram',
   difficulty: 3,
@@ -16113,9 +18481,11 @@ $$30 \\cdot \\tfrac{50}{100} = 15$$
 },
 {
   id: 'S-T-04',
+  slotId: 'S-T-04',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'T',
+  contentSub: '4.5',
   thinkingSub: '1.2',
   title: 'Biztos, lehetetlen, lehetséges',
   difficulty: 2,
@@ -16138,7 +18508,12 @@ $$30 \\cdot \\tfrac{50}{100} = 15$$
       }
     ]
   },
-  options: ['Biztos, hogy piros golyót húzunk.', 'Lehetetlen kék golyót húzni.', 'Lehetséges, hogy piros vagy kék golyót húzunk.', 'Biztos, hogy zöld golyót húzunk.'],
+  options: [
+    'Biztos, hogy piros golyót húzunk.',
+    'Lehetetlen kék golyót húzni.',
+    'Lehetséges, hogy piros vagy kék golyót húzunk.',
+    'Biztos, hogy zöld golyót húzunk.'
+  ],
   answer: 'Lehetséges, hogy piros vagy kék golyót húzunk.',
   keywords: ['biztos', 'lehetetlen', 'lehetséges', 'valószínűség'],
   solution: `**Események vizsgálata:**
@@ -16150,9 +18525,11 @@ $$30 \\cdot \\tfrac{50}{100} = 15$$
 },
 {
   id: 'S-T-05',
+  slotId: 'S-T-05',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Osztálykirándulás — vonaldiagram',
   difficulty: 2,
@@ -16198,9 +18575,11 @@ A pontok közül a legmagasabb **27 °C**, ami a **csütörtökhöz** tartozik.
 },
 {
   id: 'S-T-06',
+  slotId: 'S-T-06',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.3',
   thinkingLevel: 'T',
+  contentSub: '4.3',
   thinkingSub: '1.4',
   title: 'Dobókocka — páros/páratlan gyakoriság',
   difficulty: 1,
@@ -16228,9 +18607,11 @@ Ellenőrzés: $10 + 14 = 24$ ✓
 },
 {
   id: 'S-T-07',
+  slotId: 'S-T-07',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'T',
+  contentSub: '4.5',
   thinkingSub: '1.2',
   title: 'Érmefeldobás — biztos esemény',
   difficulty: 1,
@@ -16253,7 +18634,12 @@ Ellenőrzés: $10 + 14 = 24$ ✓
       }
     ]
   },
-  options: ['Biztos, hogy fej lesz.', 'Lehetetlen írást dobni.', 'Biztos, hogy fej vagy írás lesz.', 'Biztos, hogy a 6-os oldala jön ki.'],
+  options: [
+    'Biztos, hogy fej lesz.',
+    'Lehetetlen írást dobni.',
+    'Biztos, hogy fej vagy írás lesz.',
+    'Biztos, hogy a 6-os oldala jön ki.'
+  ],
   answer: 'Biztos, hogy fej vagy írás lesz.',
   keywords: ['biztos esemény', 'valószínűség'],
   solution: `**Események vizsgálata:**
@@ -16268,9 +18654,11 @@ Egy érmének **csak két** kimenetele van: fej vagy írás, így mindenképp eg
 },
 {
   id: 'S-T-08',
+  slotId: 'S-T-08',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'T',
+  contentSub: '4.6',
   thinkingSub: '1.4',
   title: 'Fagylaltgombócok — egyszerű összeszámlálás',
   difficulty: 2,
@@ -16303,9 +18691,11 @@ A fa mindegyik 4 ágánál 2-2 alsó ág van, összesen **8 levél**.
 },
 {
   id: 'S-T-09',
+  slotId: 'S-T-09',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'T',
+  contentSub: '4.8',
   thinkingSub: '1.2',
   title: 'Halmazok — kedvenc háziállatok',
   difficulty: 2,
@@ -16342,9 +18732,11 @@ A **csak kutya** régió (Kutya halmaz, de nem Macska) értéke **9**.
 },
 {
   id: 'S-T-10',
+  slotId: 'S-T-10',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'T',
+  contentSub: '4.9',
   thinkingSub: '1.1',
   title: 'Logikai értékek — állítás igazságtartalma',
   difficulty: 2,
@@ -16375,9 +18767,11 @@ A **csak kutya** régió (Kutya halmaz, de nem Macska) értéke **9**.
 },
 {
   id: 'S-T-11',
+  slotId: 'S-T-11',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'T',
+  contentSub: '4.7',
   thinkingSub: '1.4',
   title: 'Eseménygráf — barátok kézfogása',
   difficulty: 2,
@@ -16412,9 +18806,11 @@ A párok: 1-2, 1-3, 1-4, 2-3, 2-4, 3-4 — összesen **6 kézfogás**.
 },
 {
   id: 'S-T-12',
+  slotId: 'S-T-12',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.2',
   thinkingLevel: 'T',
+  contentSub: '4.2',
   thinkingSub: '1.6',
   title: 'Piktogram — kedvenc sportok',
   difficulty: 1,
@@ -16460,9 +18856,11 @@ A **Foci** soránál **9 jel** van, minden jel 1 diákot jelent.
 },
 {
   id: 'S-T-13',
+  slotId: 'S-T-13',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Kedvenc italok — oszlopdiagram',
   difficulty: 2,
@@ -16475,10 +18873,26 @@ A **Foci** soránál **9 jel** van, minden jel 1 diákot jelent.
     yMin: 0,
     yMax: 20,
     bars: [
-      { label: 'Víz', value: 14, color: '#0ea5e9' },
-      { label: 'Tea', value: 9, color: '#84cc16' },
-      { label: 'Lé', value: 11, color: '#f59e0b' },
-      { label: 'Tej', value: 6, color: '#e2e8f0' }
+      {
+        label: 'Víz',
+        value: 14,
+        color: '#0ea5e9'
+      },
+      {
+        label: 'Tea',
+        value: 9,
+        color: '#84cc16'
+      },
+      {
+        label: 'Lé',
+        value: 11,
+        color: '#f59e0b'
+      },
+      {
+        label: 'Tej',
+        value: 6,
+        color: '#e2e8f0'
+      }
     ]
   },
   options: ['9', '11', '14', '20'],
@@ -16492,9 +18906,11 @@ A **Víz** oszlopa **14**-ig ér fel.
 },
 {
   id: 'S-T-14',
+  slotId: 'S-T-14',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Érme feldobás — gyakorisági tábla',
   difficulty: 1,
@@ -16522,9 +18938,11 @@ Ellenőrzés: $23 + 17 = 40$ ✓
 },
 {
   id: 'S-T-15',
+  slotId: 'S-T-15',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Kedvenc évszak — kördiagram',
   difficulty: 2,
@@ -16533,10 +18951,26 @@ Ellenőrzés: $23 + 17 = 40$ ✓
   visual: {
     type: 'pieChart',
     slices: [
-      { label: 'Tavasz (25%)', value: 25, color: '#84cc16' },
-      { label: 'Nyár (40%)', value: 40, color: '#f59e0b' },
-      { label: 'Ősz (20%)', value: 20, color: '#ef4444' },
-      { label: 'Tél (15%)', value: 15, color: '#0ea5e9' }
+      {
+        label: 'Tavasz (25%)',
+        value: 25,
+        color: '#84cc16'
+      },
+      {
+        label: 'Nyár (40%)',
+        value: 40,
+        color: '#f59e0b'
+      },
+      {
+        label: 'Ősz (20%)',
+        value: 20,
+        color: '#ef4444'
+      },
+      {
+        label: 'Tél (15%)',
+        value: 15,
+        color: '#0ea5e9'
+      }
     ]
   },
   options: ['Tavasz', 'Nyár', 'Ősz', 'Tél'],
@@ -16548,9 +18982,11 @@ Ellenőrzés: $23 + 17 = 40$ ✓
 },
 {
   id: 'S-T-16',
+  slotId: 'S-T-16',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Heti csapadék — vonaldiagram',
   difficulty: 2,
@@ -16563,13 +18999,34 @@ Ellenőrzés: $23 + 17 = 40$ ✓
     yMin: 0,
     yMax: 20,
     points: [
-      { x: 'Hétfő', y: 5 },
-      { x: 'Kedd', y: 12 },
-      { x: 'Szerda', y: 8 },
-      { x: 'Csütörtök', y: 15 },
-      { x: 'Péntek', y: 3 },
-      { x: 'Szombat', y: 0 },
-      { x: 'Vasárnap', y: 7 }
+      {
+        x: 'Hétfő',
+        y: 5
+      },
+      {
+        x: 'Kedd',
+        y: 12
+      },
+      {
+        x: 'Szerda',
+        y: 8
+      },
+      {
+        x: 'Csütörtök',
+        y: 15
+      },
+      {
+        x: 'Péntek',
+        y: 3
+      },
+      {
+        x: 'Szombat',
+        y: 0
+      },
+      {
+        x: 'Vasárnap',
+        y: 7
+      }
     ]
   },
   options: ['Kedd', 'Szerda', 'Csütörtök', 'Vasárnap'],
@@ -16583,9 +19040,11 @@ A legmagasabb pont **15 mm**, ez a **csütörtökhöz** tartozik.
 },
 {
   id: 'S-T-17',
+  slotId: 'S-T-17',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.2',
   thinkingLevel: 'T',
+  contentSub: '4.2',
   thinkingSub: '1.6',
   title: 'Kedvenc állat — piktogram',
   difficulty: 1,
@@ -16594,10 +19053,30 @@ A legmagasabb pont **15 mm**, ez a **csütörtökhöz** tartozik.
   visual: {
     type: 'pictogram',
     items: [
-      { label: 'Kutya', count: 10, unit: 'fő', color: '#a16207' },
-      { label: 'Macska', count: 7, unit: 'fő', color: '#6b7280' },
-      { label: 'Nyúl', count: 4, unit: 'fő', color: '#f9a8d4' },
-      { label: 'Papagáj', count: 3, unit: 'fő', color: '#10b981' }
+      {
+        label: 'Kutya',
+        count: 10,
+        unit: 'fő',
+        color: '#a16207'
+      },
+      {
+        label: 'Macska',
+        count: 7,
+        unit: 'fő',
+        color: '#6b7280'
+      },
+      {
+        label: 'Nyúl',
+        count: 4,
+        unit: 'fő',
+        color: '#f9a8d4'
+      },
+      {
+        label: 'Papagáj',
+        count: 3,
+        unit: 'fő',
+        color: '#10b981'
+      }
     ]
   },
   options: ['3', '4', '7', '10'],
@@ -16609,9 +19088,11 @@ A legmagasabb pont **15 mm**, ez a **csütörtökhöz** tartozik.
 },
 {
   id: 'S-T-18',
+  slotId: 'S-T-18',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Félévi jegyek eloszlása',
   difficulty: 2,
@@ -16624,11 +19105,31 @@ A legmagasabb pont **15 mm**, ez a **csütörtökhöz** tartozik.
     yMin: 0,
     yMax: 10,
     bars: [
-      { label: '1', value: 1, color: '#ef4444' },
-      { label: '2', value: 2, color: '#f97316' },
-      { label: '3', value: 6, color: '#eab308' },
-      { label: '4', value: 8, color: '#84cc16' },
-      { label: '5', value: 5, color: '#22c55e' }
+      {
+        label: '1',
+        value: 1,
+        color: '#ef4444'
+      },
+      {
+        label: '2',
+        value: 2,
+        color: '#f97316'
+      },
+      {
+        label: '3',
+        value: 6,
+        color: '#eab308'
+      },
+      {
+        label: '4',
+        value: 8,
+        color: '#84cc16'
+      },
+      {
+        label: '5',
+        value: 5,
+        color: '#22c55e'
+      }
     ]
   },
   options: ['3', '5', '6', '8'],
@@ -16640,9 +19141,11 @@ A legmagasabb pont **15 mm**, ez a **csütörtökhöz** tartozik.
 },
 {
   id: 'S-T-19',
+  slotId: 'S-T-19',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Napi internethasználat',
   difficulty: 2,
@@ -16671,9 +19174,11 @@ Ellenőrzés: $1+4+7+5+3 = 20$ ✓
 },
 {
   id: 'S-T-20',
+  slotId: 'S-T-20',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Felhőkarcolók magassága',
   difficulty: 2,
@@ -16686,11 +19191,31 @@ Ellenőrzés: $1+4+7+5+3 = 20$ ✓
     yMin: 0,
     yMax: 250,
     bars: [
-      { label: 'Alfa', value: 120, color: '#2563eb' },
-      { label: 'Béta', value: 180, color: '#22c55e' },
-      { label: 'Gamma', value: 95, color: '#f59e0b' },
-      { label: 'Delta', value: 210, color: '#ef4444' },
-      { label: 'Epszilon', value: 155, color: '#a855f7' }
+      {
+        label: 'Alfa',
+        value: 120,
+        color: '#2563eb'
+      },
+      {
+        label: 'Béta',
+        value: 180,
+        color: '#22c55e'
+      },
+      {
+        label: 'Gamma',
+        value: 95,
+        color: '#f59e0b'
+      },
+      {
+        label: 'Delta',
+        value: 210,
+        color: '#ef4444'
+      },
+      {
+        label: 'Epszilon',
+        value: 155,
+        color: '#a855f7'
+      }
     ]
   },
   options: ['Alfa', 'Béta', 'Delta', 'Epszilon'],
@@ -16704,9 +19229,11 @@ Ellenőrzés: $1+4+7+5+3 = 20$ ✓
 },
 {
   id: 'S-T-21',
+  slotId: 'S-T-21',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Bélyeggyűjtemény — pontdiagram',
   difficulty: 2,
@@ -16718,12 +19245,30 @@ Ellenőrzés: $1+4+7+5+3 = 20$ ✓
     xMin: 1,
     xMax: 7,
     dots: [
-      { x: 1, count: 1 },
-      { x: 2, count: 1 },
-      { x: 3, count: 2 },
-      { x: 4, count: 3 },
-      { x: 5, count: 0 },
-      { x: 6, count: 1 }
+      {
+        x: 1,
+        count: 1
+      },
+      {
+        x: 2,
+        count: 1
+      },
+      {
+        x: 3,
+        count: 2
+      },
+      {
+        x: 4,
+        count: 3
+      },
+      {
+        x: 5,
+        count: 0
+      },
+      {
+        x: 6,
+        count: 1
+      }
     ]
   },
   options: ['1', '2', '3', '4'],
@@ -16735,9 +19280,11 @@ Ellenőrzés: $1+4+7+5+3 = 20$ ✓
 },
 {
   id: 'S-T-22',
+  slotId: 'S-T-22',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Rendelés — kórházi felmérés',
   difficulty: 2,
@@ -16763,9 +19310,11 @@ Ellenőrzés: $1+4+7+5+3 = 20$ ✓
 },
 {
   id: 'S-T-23',
+  slotId: 'S-T-23',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Fagylalt ízek eladása',
   difficulty: 2,
@@ -16778,10 +19327,26 @@ Ellenőrzés: $1+4+7+5+3 = 20$ ✓
     yMin: 0,
     yMax: 50,
     bars: [
-      { label: 'Vanília', value: 40, color: '#fef3c7' },
-      { label: 'Csoki', value: 28, color: '#78350f' },
-      { label: 'Eper', value: 32, color: '#ec4899' },
-      { label: 'Pisztácia', value: 15, color: '#65a30d' }
+      {
+        label: 'Vanília',
+        value: 40,
+        color: '#fef3c7'
+      },
+      {
+        label: 'Csoki',
+        value: 28,
+        color: '#78350f'
+      },
+      {
+        label: 'Eper',
+        value: 32,
+        color: '#ec4899'
+      },
+      {
+        label: 'Pisztácia',
+        value: 15,
+        color: '#65a30d'
+      }
     ]
   },
   options: ['8', '12', '15', '20'],
@@ -16795,9 +19360,11 @@ $40 - 28 = \\mathbf{12}$ gombóc.
 },
 {
   id: 'S-T-24',
+  slotId: 'S-T-24',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'T',
+  contentSub: '4.5',
   thinkingSub: '1.6',
   title: 'Biztos vagy lehetetlen?',
   difficulty: 1,
@@ -16812,9 +19379,11 @@ $40 - 28 = \\mathbf{12}$ gombóc.
 },
 {
   id: 'S-T-25',
+  slotId: 'S-T-25',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'T',
+  contentSub: '4.5',
   thinkingSub: '1.6',
   title: 'Dobókocka — lehetetlen esemény',
   difficulty: 1,
@@ -16829,15 +19398,22 @@ $40 - 28 = \\mathbf{12}$ gombóc.
 },
 {
   id: 'S-T-26',
+  slotId: 'S-T-26',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'T',
+  contentSub: '4.9',
   thinkingSub: '1.6',
   title: 'Kvízverseny — igaz állítás',
   difficulty: 2,
   scenario: 'Az osztálybeli kvízversenyen Anna $8$, Béla $12$, Cili $10$ és Dani $6$ pontot ért el.',
   question: 'Melyik állítás **IGAZ**?',
-  options: ['Mindenki legalább 10 pontot kapott.', 'Béla érte el a legtöbb pontot.', 'Cili kevesebb pontot szerzett, mint Anna.', 'Dani többet ért el Bélánál.'],
+  options: [
+    'Mindenki legalább 10 pontot kapott.',
+    'Béla érte el a legtöbb pontot.',
+    'Cili kevesebb pontot szerzett, mint Anna.',
+    'Dani többet ért el Bélánál.'
+  ],
   answer: 'Béla érte el a legtöbb pontot.',
   keywords: ['logika', 'igaz állítás', 'összehasonlítás'],
   solution: `Pontok rendezve: $6 < 8 < 10 < 12$ → **Béla** a maximum.
@@ -16851,9 +19427,11 @@ $40 - 28 = \\mathbf{12}$ gombóc.
 },
 {
   id: 'S-T-27',
+  slotId: 'S-T-27',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.2',
   thinkingLevel: 'T',
+  contentSub: '4.2',
   thinkingSub: '1.6',
   title: 'Szabadidős tevékenységek',
   difficulty: 2,
@@ -16862,10 +19440,30 @@ $40 - 28 = \\mathbf{12}$ gombóc.
   visual: {
     type: 'pictogram',
     items: [
-      { label: 'Olvasás', count: 5, unit: 'jel', color: '#7c3aed' },
-      { label: 'Sport', count: 8, unit: 'jel', color: '#16a34a' },
-      { label: 'Játék', count: 7, unit: 'jel', color: '#f97316' },
-      { label: 'Zene', count: 3, unit: 'jel', color: '#0ea5e9' }
+      {
+        label: 'Olvasás',
+        count: 5,
+        unit: 'jel',
+        color: '#7c3aed'
+      },
+      {
+        label: 'Sport',
+        count: 8,
+        unit: 'jel',
+        color: '#16a34a'
+      },
+      {
+        label: 'Játék',
+        count: 7,
+        unit: 'jel',
+        color: '#f97316'
+      },
+      {
+        label: 'Zene',
+        count: 3,
+        unit: 'jel',
+        color: '#0ea5e9'
+      }
     ]
   },
   options: ['5', '8', '10', '12'],
@@ -16879,9 +19477,11 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
 },
 {
   id: 'S-T-28',
+  slotId: 'S-T-28',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Osztálykirándulás — helyszín szavazás',
   difficulty: 2,
@@ -16907,9 +19507,11 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
 },
 {
   id: 'S-T-29',
+  slotId: 'S-T-29',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Sportbajnokság — csapatok pontjai',
   difficulty: 2,
@@ -16922,10 +19524,26 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
     yMin: 0,
     yMax: 30,
     bars: [
-      { label: 'Sasok', value: 22, color: '#a16207' },
-      { label: 'Tigrisek', value: 18, color: '#f97316' },
-      { label: 'Farkasok', value: 25, color: '#64748b' },
-      { label: 'Medvék', value: 15, color: '#92400e' }
+      {
+        label: 'Sasok',
+        value: 22,
+        color: '#a16207'
+      },
+      {
+        label: 'Tigrisek',
+        value: 18,
+        color: '#f97316'
+      },
+      {
+        label: 'Farkasok',
+        value: 25,
+        color: '#64748b'
+      },
+      {
+        label: 'Medvék',
+        value: 15,
+        color: '#92400e'
+      }
     ]
   },
   options: ['15', '18', '22', '25'],
@@ -16937,9 +19555,11 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
 },
 {
   id: 'S-T-30',
+  slotId: 'S-T-30',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Mit reggelizel? — kördiagram',
   difficulty: 2,
@@ -16948,10 +19568,26 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
   visual: {
     type: 'pieChart',
     slices: [
-      { label: 'Kenyér (50%)', value: 50, color: '#a16207' },
-      { label: 'Müzli (25%)', value: 25, color: '#f59e0b' },
-      { label: 'Tojás (15%)', value: 15, color: '#fde68a' },
-      { label: 'Semmit (10%)', value: 10, color: '#e2e8f0' }
+      {
+        label: 'Kenyér (50%)',
+        value: 50,
+        color: '#a16207'
+      },
+      {
+        label: 'Müzli (25%)',
+        value: 25,
+        color: '#f59e0b'
+      },
+      {
+        label: 'Tojás (15%)',
+        value: 15,
+        color: '#fde68a'
+      },
+      {
+        label: 'Semmit (10%)',
+        value: 10,
+        color: '#e2e8f0'
+      }
     ]
   },
   options: ['10', '15', '25', '50'],
@@ -16963,9 +19599,11 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
 },
 {
   id: 'S-T-31',
+  slotId: 'S-T-31',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Havi születésnapok',
   difficulty: 2,
@@ -16978,12 +19616,36 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
     yMin: 0,
     yMax: 6,
     bars: [
-      { label: 'Jan', value: 2, color: '#2563eb' },
-      { label: 'Feb', value: 1, color: '#0ea5e9' },
-      { label: 'Már', value: 3, color: '#84cc16' },
-      { label: 'Ápr', value: 5, color: '#22c55e' },
-      { label: 'Máj', value: 4, color: '#f59e0b' },
-      { label: 'Jún', value: 2, color: '#f97316' }
+      {
+        label: 'Jan',
+        value: 2,
+        color: '#2563eb'
+      },
+      {
+        label: 'Feb',
+        value: 1,
+        color: '#0ea5e9'
+      },
+      {
+        label: 'Már',
+        value: 3,
+        color: '#84cc16'
+      },
+      {
+        label: 'Ápr',
+        value: 5,
+        color: '#22c55e'
+      },
+      {
+        label: 'Máj',
+        value: 4,
+        color: '#f59e0b'
+      },
+      {
+        label: 'Jún',
+        value: 2,
+        color: '#f97316'
+      }
     ]
   },
   options: ['Január', 'Március', 'Április', 'Június'],
@@ -16995,9 +19657,11 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
 },
 {
   id: 'S-T-32',
+  slotId: 'S-T-32',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'T',
+  contentSub: '4.7',
   thinkingSub: '1.6',
   title: 'Robotprogram — útvonalak',
   difficulty: 3,
@@ -17010,16 +19674,31 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
       {
         label: '1. elágazás',
         branches: [
-          { from: 'R', to: 'A' },
-          { from: 'R', to: 'B' }
+          {
+            from: 'R',
+            to: 'A'
+          },
+          {
+            from: 'R',
+            to: 'B'
+          }
         ]
       },
       {
         label: '2. elágazás',
         branches: [
-          { from: 'A', to: 'C' },
-          { from: 'B', to: 'C' },
-          { from: 'B', to: 'D' }
+          {
+            from: 'A',
+            to: 'C'
+          },
+          {
+            from: 'B',
+            to: 'C'
+          },
+          {
+            from: 'B',
+            to: 'D'
+          }
         ]
       }
     ]
@@ -17039,9 +19718,11 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
 },
 {
   id: 'S-T-33',
+  slotId: 'S-T-33',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Kerti növények magassága',
   difficulty: 2,
@@ -17070,9 +19751,11 @@ A táblázat szerint ez a **Napraforgó** (30 cm).
 },
 {
   id: 'S-T-34',
+  slotId: 'S-T-34',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'T',
+  contentSub: '4.8',
   thinkingSub: '1.6',
   title: 'Halmaz elemei',
   difficulty: 2,
@@ -17089,9 +19772,11 @@ A többi hamis: 3 nem eleme; 12 nem eleme; 5 eleme van, nem 4.
 },
 {
   id: 'S-T-35',
+  slotId: 'S-T-35',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'T',
+  contentSub: '4.9',
   thinkingSub: '1.6',
   title: 'Logika — VAGY kapcsolat',
   difficulty: 2,
@@ -17108,9 +19793,11 @@ Peti visel úszósapkát → **az első feltétel teljesül** → **bemehet**.
 },
 {
   id: 'S-T-36',
+  slotId: 'S-T-36',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'T',
+  contentSub: '4.9',
   thinkingSub: '1.6',
   title: 'Logika — ÉS kapcsolat',
   difficulty: 2,
@@ -17127,9 +19814,11 @@ Kata 12-nél idősebb ✓, de **nincs szülővel** ✗ → **nem mehet be**.
 },
 {
   id: 'S-T-37',
+  slotId: 'S-T-37',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'T',
+  contentSub: '4.6',
   thinkingSub: '1.6',
   title: 'Öltözködés — szorzási elv',
   difficulty: 2,
@@ -17146,9 +19835,11 @@ $$2 \\cdot 3 = \\mathbf{6}$$
 },
 {
   id: 'S-T-38',
+  slotId: 'S-T-38',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'T',
+  contentSub: '4.6',
   thinkingSub: '1.6',
   title: 'Menüválasztás',
   difficulty: 2,
@@ -17165,9 +19856,11 @@ $$3 \\cdot 4 \\cdot 2 = \\mathbf{24}$$
 },
 {
   id: 'S-T-39',
+  slotId: 'S-T-39',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'T',
+  contentSub: '4.5',
   thinkingSub: '1.6',
   title: 'Úszóverseny — sorsolt pálya',
   difficulty: 2,
@@ -17186,9 +19879,11 @@ $$P = \\dfrac{2}{8} = \\dfrac{1}{4}$$
 },
 {
   id: 'S-T-40',
+  slotId: 'S-T-40',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'T',
+  contentSub: '4.5',
   thinkingSub: '1.6',
   title: 'Énekkari próba — részvétel',
   difficulty: 2,
@@ -17207,9 +19902,11 @@ $$P = \\dfrac{15}{20} = \\dfrac{3}{4}$$
 },
 {
   id: 'S-T-41',
+  slotId: 'S-T-41',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Autók színe — táblázat',
   difficulty: 2,
@@ -17236,9 +19933,11 @@ $$P = \\dfrac{15}{20} = \\dfrac{3}{4}$$
 },
 {
   id: 'S-T-42',
+  slotId: 'S-T-42',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Napi alvásidő',
   difficulty: 2,
@@ -17297,9 +19996,11 @@ $$P = \\dfrac{15}{20} = \\dfrac{3}{4}$$
 },
 {
   id: 'S-T-43',
+  slotId: 'S-T-43',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.8',
   thinkingLevel: 'T',
+  contentSub: '4.8',
   thinkingSub: '1.6',
   title: 'Venn-diagram — leolvasás',
   difficulty: 2,
@@ -17334,9 +20035,11 @@ $$P = \\dfrac{15}{20} = \\dfrac{3}{4}$$
 },
 {
   id: 'S-T-44',
+  slotId: 'S-T-44',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.6',
   thinkingLevel: 'T',
+  contentSub: '4.6',
   thinkingSub: '1.6',
   title: 'Kétjegyű számok képzése',
   difficulty: 2,
@@ -17353,9 +20056,11 @@ $$3 \\cdot 3 = \\mathbf{9}$$
 },
 {
   id: 'S-T-45',
+  slotId: 'S-T-45',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.9',
   thinkingLevel: 'T',
+  contentSub: '4.9',
   thinkingSub: '1.6',
   title: 'Igazságérték — egyszerű állítás',
   difficulty: 1,
@@ -17372,9 +20077,11 @@ A többi hamis.
 },
 {
   id: 'S-T-46',
+  slotId: 'S-T-46',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.7',
   thinkingLevel: 'T',
+  contentSub: '4.7',
   thinkingSub: '1.6',
   title: 'Reggeli sorrend — fadiagram',
   difficulty: 2,
@@ -17405,9 +20112,11 @@ A fadiagramon is 4 ág vezet a végpontig.
 },
 {
   id: 'S-T-47',
+  slotId: 'S-T-47',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Kedvenc sorozatok',
   difficulty: 2,
@@ -17447,9 +20156,11 @@ A fadiagramon is 4 ág vezet a végpontig.
 },
 {
   id: 'S-T-48',
+  slotId: 'S-T-48',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Fesztivál — étkezési fogyasztás',
   difficulty: 2,
@@ -17475,9 +20186,11 @@ A fadiagramon is 4 ág vezet a végpontig.
 },
 {
   id: 'S-T-49',
+  slotId: 'S-T-49',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.5',
   thinkingLevel: 'T',
+  contentSub: '4.5',
   thinkingSub: '1.6',
   title: 'Labdahúzás — biztos esemény',
   difficulty: 2,
@@ -17494,9 +20207,11 @@ $$P = \\dfrac{5}{5} = 1$$
 },
 {
   id: 'S-T-50',
+  slotId: 'S-T-50',
+  grade: 6,
   contentArea: 'S',
-  contentSub: '4.1',
   thinkingLevel: 'T',
+  contentSub: '4.1',
   thinkingSub: '1.6',
   title: 'Éves átlaghőmérséklet',
   difficulty: 2,

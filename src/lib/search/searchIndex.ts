@@ -171,18 +171,30 @@ export function getBaseIndex(): IndexedEntry[] {
   return baseCache;
 }
 
-/** Lassabb rész: a ~600 kompetencia-feladat (külön csomagban töltődik). */
+/** Lassabb rész: a kompetencia-feladatok mindhárom évfolyamon (külön csomagokban töltődnek). */
 export function loadTaskIndex(): Promise<IndexedEntry[]> {
   if (!taskPromise) {
-    taskPromise = import('@/components/math/competency-matrix/consolidated_tasks')
-      .then(({ COMPETENCY_TASKS }) => {
+    taskPromise = Promise.all([
+      import('@/components/math/competency-matrix/consolidated_tasks_g4'),
+      import('@/components/math/competency-matrix/consolidated_tasks_g6'),
+      import('@/components/math/competency-matrix/consolidated_tasks_g8'),
+    ])
+      .then((mods) => {
         const areaName = new Map(CONTENT_AREAS.map((a) => [a.id, a.name]));
-        return (COMPETENCY_TASKS as { id: string; title: string; contentArea: string; keywords?: string[] }[]).map((t) =>
+        const tasks = mods.flatMap((m) => m.COMPETENCY_TASKS) as {
+          id: string;
+          title: string;
+          contentArea: string;
+          grade?: number;
+          keywords?: string[];
+        }[];
+        return tasks.map((t) =>
           indexEntry({
             id: `task:${t.id}`,
             kind: 'task',
             title: t.title,
-            subtitle: `Kompetencia › ${areaName.get(t.contentArea) ?? t.contentArea} · ${t.id}`,
+            subtitle: `Kompetencia ${t.grade ?? 6}. o. › ${areaName.get(t.contentArea) ?? t.contentArea} · ${t.id}`,
+            // A G4-/G8- előtagból a kompetencia-oldal maga választja ki az évfolyamot.
             path: `/kompetencia?${COMPETENCY_TASK_PARAM}=${encodeURIComponent(t.id)}`,
             keywords: (t.keywords || []).join(' '),
           })

@@ -3,6 +3,7 @@ import { toPng } from 'html-to-image';
 import { toast } from 'sonner';
 import { CompetencyTestSubmission } from '@/services/competencySubmissionService';
 import { renderMathHtml } from '@/components/math/competency-matrix/MathView';
+import { gradeOfSubmission } from '@/components/math/competency-matrix/grades';
 
 export function formatAnswer(val: any): string {
   if (val === null || val === undefined) return 'Nem adott meg választ';
@@ -105,7 +106,7 @@ export async function exportCompetencySubmissionToPDF(submission: CompetencyTest
             ${submission.testTitle || submission.testId}
           </h1>
           <div style="font-size: 13px; color: #64748b;">
-            SkillUp Academy — Matematika 6. évfolyam
+            SkillUp Academy — Matematika ${gradeOfSubmission(submission)}. évfolyam
           </div>
         </div>
         <div style="text-align: right; background: ${submission.status === 'in_progress' ? '#fffbeb' : submission.percentage >= 70 ? '#f0fdf4' : submission.percentage >= 50 ? '#fffbeb' : '#fef2f2'}; border: 1px solid ${submission.status === 'in_progress' ? '#fde68a' : submission.percentage >= 70 ? '#bbf7d0' : submission.percentage >= 50 ? '#fde68a' : '#fecaca'}; border-radius: 12px; padding: 10px 18px;">

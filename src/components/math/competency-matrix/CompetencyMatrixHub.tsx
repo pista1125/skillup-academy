@@ -6,10 +6,22 @@ import StudentTestResultsView from './StudentTestResultsView';
 import { useAuth } from '@/contexts/AuthContext';
 import { subscribeStudentCompetencySubmissions } from '@/services/competencySubmissionService';
 import { CONTENT_AREAS, THINKING_LEVELS } from './taxonomy';
-import { ALL_TASKS } from './loader';
+import { loadCompetencyGrade, type CompetencyGradeData } from './loader';
+import {
+  COMPETENCY_GRADES,
+  DEFAULT_COMPETENCY_GRADE,
+  gradeOfSubmission,
+  gradeOfTaskId,
+  gradeOfTestId,
+  loadStoredGrade,
+  parseCompetencyGrade,
+  storeGrade,
+  type CompetencyGrade,
+} from './grades';
 import { useSearchParams } from 'react-router-dom';
 import {
   COMPETENCY_AREA_PARAM,
+  COMPETENCY_GRADE_PARAM,
   COMPETENCY_TASK_PARAM,
   COMPETENCY_TEST_PARAM,
   COMPETENCY_VIEW_PARAM,
@@ -18,11 +30,46 @@ import {
 import '@/styles/competency-matrix.css';
 import 'katex/dist/katex.min.css';
 
+const NO_TASKS: any[] = [];
+
+/** Kezdő évfolyam: URL (?evf=, ?feladat=G4-…, ?meres=PM8-…), majd a legutóbbi választás, végül 6. */
+function initialGrade(): CompetencyGrade {
+  const p = new URLSearchParams(window.location.search);
+  const taskId = p.get(COMPETENCY_TASK_PARAM);
+  const testId = p.get(COMPETENCY_TEST_PARAM);
+  return (
+    parseCompetencyGrade(p.get(COMPETENCY_GRADE_PARAM)) ??
+    (taskId ? gradeOfTaskId(taskId) : null) ??
+    (testId ? gradeOfTestId(testId) : null) ??
+    loadStoredGrade() ??
+    DEFAULT_COMPETENCY_GRADE
+  );
+}
+
 export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) {
   const { user, profile } = useAuth();
   const isTeacher = profile?.role === 'teacher' || user?.email?.toLowerCase() === 'pista1125@gmail.com';
 
-  const [tasks] = useState(ALL_TASKS);
+  // Évfolyamszint és a hozzá tartozó (külön csomagban betöltött) feladatbank
+  const [grade, setGrade] = useState<CompetencyGrade>(initialGrade);
+  const [gradeData, setGradeData] = useState<CompetencyGradeData | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const ready = gradeData?.grade === grade;
+  const tasks = ready ? gradeData.tasks : NO_TASKS;
+  const practiceTests = ready ? gradeData.practiceTests : [];
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoadError(false);
+    loadCompetencyGrade(grade)
+      .then((d) => { if (!cancelled) setGradeData(d); })
+      .catch((err) => {
+        console.error('Kompetencia-feladatok betöltése sikertelen:', err);
+        if (!cancelled) setLoadError(true);
+      });
+    return () => { cancelled = true; };
+  }, [grade]);
+
   const taxonomy = { contentAreas: CONTENT_AREAS, thinkingLevels: THINKING_LEVELS };
   const [view, setView] = useState('browse'); // 'browse' | 'practice' | 'results' | 'my-results'
   const [selectedPracticeTestId, setSelectedPracticeTestId] = useState<string | null>(null);
@@ -35,15 +82,36 @@ export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) 
   // Egy konkrét feladatra ugrás (a keresőből): a szűrők törlése után a feladat indexére állunk.
   const [pendingTaskId, setPendingTaskId] = useState<string | null>(null);
 
+  // Évfolyamváltás: a szűrők és a kiválasztott mérés az új feladatbankra nem érvényesek.
+  const changeGrade = (g: CompetencyGrade) => {
+    storeGrade(g);
+    if (g === grade) return;
+    setGrade(g);
+    setContentFilter(null);
+    setThinkingFilter(null);
+    setSearch('');
+    setSelectedPracticeTestId(null);
+  };
+
   // Mélylinkek a fejléc menüjéből és keresőjéből:
-  // ?terulet=M, ?nezet=probameresek[&meres=PM-01]|eredmenyeim, ?feladat=A-A-01.
+  // ?evf=4|6|8, ?terulet=M, ?nezet=probameresek[&meres=PM-01]|eredmenyeim, ?feladat=A-A-01 (G4-…, G8-…).
   // Alkalmazás után levesszük a paramétereket, hogy ugyanaz a link újra is működjön.
   useEffect(() => {
+    const evf = parseCompetencyGrade(searchParams.get(COMPETENCY_GRADE_PARAM));
     const area = searchParams.get(COMPETENCY_AREA_PARAM);
     const nezet = searchParams.get(COMPETENCY_VIEW_PARAM);
     const taskId = searchParams.get(COMPETENCY_TASK_PARAM);
     const testId = searchParams.get(COMPETENCY_TEST_PARAM);
-    if (!area && !nezet && !taskId) return;
+    if (!evf && !area && !nezet && !taskId) return;
+    // Előbb a link évfolyamára váltunk; a hatás az új évfolyammal újra lefut.
+    const wanted = evf ?? (taskId ? gradeOfTaskId(taskId) : testId ? gradeOfTestId(testId) : null);
+    if (wanted && wanted !== grade) {
+      changeGrade(wanted);
+      return;
+    }
+    // A feladatra ugráshoz és a méréshez meg kell várni az évfolyam feladatbankját.
+    if ((taskId || testId) && !ready) return;
+    if (wanted) storeGrade(wanted);
     const task = taskId ? tasks.find((t) => t.id === taskId) : undefined;
     if (taskId && task) {
       // Egyedi feladat csak aktív szűrővel jelenik meg: a feladat saját tartalmi területére szűrünk.
@@ -64,21 +132,22 @@ export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) 
       setView('my-results');
     }
     const next = new URLSearchParams(searchParams);
-    [COMPETENCY_AREA_PARAM, COMPETENCY_VIEW_PARAM, COMPETENCY_TASK_PARAM, COMPETENCY_TEST_PARAM].forEach((p) => next.delete(p));
+    [COMPETENCY_GRADE_PARAM, COMPETENCY_AREA_PARAM, COMPETENCY_VIEW_PARAM, COMPETENCY_TASK_PARAM, COMPETENCY_TEST_PARAM].forEach((p) => next.delete(p));
     setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams, tasks]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams, setSearchParams, tasks, grade, ready]);
 
-  // Subscribe to student's own submissions count in real time
+  // Subscribe to student's own submissions count in real time (a választott évfolyamon)
   useEffect(() => {
     if (!user) {
       setMySubmissionsCount(0);
       return;
     }
     const unsubscribe = subscribeStudentCompetencySubmissions(user.uid, (data) => {
-      setMySubmissionsCount(data.length);
+      setMySubmissionsCount(data.filter((s) => gradeOfSubmission(s) === grade).length);
     });
     return () => unsubscribe();
-  }, [user]);
+  }, [user, grade]);
   
   // Sidebar state
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -181,8 +250,21 @@ export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) 
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
         </div>
-        <h1>Kompetencia 6.</h1>
+        <h1>Kompetencia {grade}.</h1>
         <div className="subtitle">Matematika feladatok — OKM 2021 tartalmi keret alapján</div>
+        <div className="grade-switch" role="radiogroup" aria-label="Évfolyam">
+          {COMPETENCY_GRADES.map((g) => (
+            <button
+              key={g}
+              role="radio"
+              aria-checked={g === grade}
+              className={`grade-switch-btn ${g === grade ? 'active' : ''}`}
+              onClick={() => changeGrade(g)}
+            >
+              {g}. osztály
+            </button>
+          ))}
+        </div>
 
         <div className="filter-group">
           <h3>Nézet</h3>
@@ -201,7 +283,7 @@ export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) 
             }}
           >
             <span>📝 Próbamérések</span>
-            <span className="count">10</span>
+            <span className="count">{ready ? practiceTests.length : '…'}</span>
           </button>
           {isTeacher && (
             <button
@@ -311,7 +393,7 @@ export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) 
         <div className="filter-group">
           <h3>Matematikai ismeretek</h3>
           <div style={{ fontSize: 12, color: '#64748b', lineHeight: 1.5 }}>
-            A feladatok az Országos Kompetenciamérés <strong>6. évfolyamos</strong>
+            A feladatok az Országos Kompetenciamérés <strong>{grade}. évfolyamos</strong>
             {' '}matematika tartalmi keretére épülnek. A mátrix {contentAreas.length} tartalmi területet
             {' '}és {thinkingLevels.length} gondolkodási szintet fed le.
           </div>
@@ -331,24 +413,40 @@ export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) 
           </button>
         )}
 
-        {view === 'results' ? (
-          <TeacherTestResultsView onBackToBrowse={() => setView('browse')} />
+        {loadError ? (
+          <FullMessage>
+            Nem sikerült betölteni a {grade}. évfolyamos feladatokat. Ellenőrizd az internetkapcsolatot, majd töltsd újra az oldalt.
+          </FullMessage>
+        ) : !ready ? (
+          <FullMessage>Feladatok betöltése…</FullMessage>
+        ) : view === 'results' ? (
+          <TeacherTestResultsView
+            key={grade}
+            grade={grade}
+            practiceTestCount={practiceTests.length}
+            onBackToBrowse={() => setView('browse')}
+          />
         ) : view === 'my-results' ? (
-          <StudentTestResultsView 
+          <StudentTestResultsView
+            key={grade}
+            grade={grade}
+            practiceTestCount={practiceTests.length}
             onBackToBrowse={() => setView('browse')}
             onSelectPractice={(testId) => {
-              setSelectedPracticeTestId(testId || 'PM-01');
+              setSelectedPracticeTestId(testId || practiceTests[0]?.id || null);
               setView('practice');
             }}
           />
         ) : view === 'practice' ? (
           <PracticeTests
-            key={selectedPracticeTestId ?? 'list'}
+            key={`${grade}:${selectedPracticeTestId ?? 'list'}`}
             contentAreas={contentAreas}
-            thinkingLevels={thinkingLevels} 
+            thinkingLevels={thinkingLevels}
             isFullscreen={isFullscreen}
             toggleFullscreen={toggleFullscreen}
             initialTestId={selectedPracticeTestId}
+            tests={practiceTests}
+            grade={grade}
           />
         ) : (<>
         <header className="main-header" style={{ paddingLeft: !isSidebarOpen ? 80 : 0 }}>
@@ -393,6 +491,13 @@ export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) 
             </button>
           )}
         </header>
+
+        {tasks.length === 0 && (
+          <div className="grade-notice">
+            A <strong>{grade}. évfolyamos</strong> feladatbank fejlesztés alatt áll — hamarosan itt lesznek a feladatok.
+            {' '}Addig a többi évfolyam feladatai között gyakorolhatsz (fent, az évfolyamválasztóban).
+          </div>
+        )}
 
         {/* Show matrix OR Task list (not both at once) */}
         {(!contentFilter && !thinkingFilter && !search) ? (

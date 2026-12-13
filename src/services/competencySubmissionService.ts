@@ -45,7 +45,9 @@ export interface CompetencyTestSubmission {
   studentName: string;
   studentEmail: string;
   avatarUrl?: string;
-  testId: string; // 'PM-01' .. 'PM-10'
+  testId: string; // 6. évf.: 'PM-01' .. 'PM-10'; 4./8. évf.: 'PM4-01', 'PM8-01' …
+  /** Évfolyamszint (4 | 6 | 8). A régi beküldésekből hiányzik: ott 6 (lásd grades.gradeOfSubmission). */
+  grade?: number;
   testTitle: string; // '1. Országos Kompetenciamérés Próbateszt'
   startedAt: string; // ISO string
   completedAt?: string; // ISO string (if completed)

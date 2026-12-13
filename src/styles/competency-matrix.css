@@ -139,7 +139,50 @@
 .competency-matrix-shell .sidebar .subtitle {
   font-size: 13px;
   color: var(--text-muted);
-  margin-bottom: 24px;
+  margin-bottom: 14px;
+}
+
+/* Évfolyamválasztó (4. | 6. | 8. osztály) */
+.competency-matrix-shell .grade-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-sm);
+  background: #eef2f7;
+  border: 1px solid var(--border);
+}
+.competency-matrix-shell .grade-switch-btn {
+  padding: 7px 4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.competency-matrix-shell .grade-switch-btn:hover { color: var(--text); }
+.competency-matrix-shell .grade-switch-btn.active {
+  background: var(--bg-elev);
+  color: var(--primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+.competency-matrix-shell .grade-switch-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.competency-matrix-shell .grade-notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .competency-matrix-shell .filter-group { margin-bottom: 22px; }
