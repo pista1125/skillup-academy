@@ -525,7 +525,7 @@ export default function MathPage() {
   );
 
   // Bal menüs, teljes képernyős elrendezés: évfolyamok témakörválasztója és az Eszköztár.
-  const isSidebarLayout = (isUpperGradeLayout && view === 'topic-select') || view === 'tools-select';
+  const isSidebarLayout = (isUpperGradeLayout && view === 'topic-select') || view === 'tools-select' || view === 'competency-select';
 
   const getGradeLabel = (grade: GradeLevel | null): string => {
     if (!grade) return '';
