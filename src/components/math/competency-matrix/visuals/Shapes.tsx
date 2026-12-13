@@ -1,18 +1,22 @@
 import React from 'react';
 
+/** Magyar tizedesvessző a méretfeliratokban (2.6 → 2,6). */
+const fmtNum = (n) => String(n).replace('.', ',');
+
 // ============ Rectangle ============
 export function Rectangle({ widthM, heightM, label = '', fill = '#dbeafe', unit = 'm' }) {
-  const s = 24;
   const w = Number.isFinite(widthM) && widthM > 0 ? widthM : 4;
   const h = Number.isFinite(heightM) && heightM > 0 ? heightM : 3;
+  // Méretarányos skála: a hosszabb oldal kb. 260 px (legfeljebb 40 px/egység).
+  const s = Math.min(40, 260 / Math.max(w, h));
   const W = w * s + 80, H = h * s + 80;
   widthM = w;
   heightM = h;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: Math.min(400, W) }} role="img">
       <rect x={40} y={40} width={widthM*s} height={heightM*s} fill={fill} stroke="#334155" strokeWidth="2"/>
-      <text x={40 + widthM*s/2} y={30} fontSize="12" textAnchor="middle" fill="#0f172a" fontWeight="600">{widthM} {unit}</text>
-      <text x={22} y={40 + heightM*s/2} fontSize="12" textAnchor="middle" fill="#0f172a" fontWeight="600" transform={`rotate(-90, 22, ${40 + heightM*s/2})`}>{heightM} {unit}</text>
+      <text x={40 + widthM*s/2} y={30} fontSize="12" textAnchor="middle" fill="#0f172a" fontWeight="600">{fmtNum(widthM)} {unit}</text>
+      <text x={22} y={40 + heightM*s/2} fontSize="12" textAnchor="middle" fill="#0f172a" fontWeight="600" transform={`rotate(-90, 22, ${40 + heightM*s/2})`}>{fmtNum(heightM)} {unit}</text>
       {label && <text x={40 + widthM*s/2} y={40 + heightM*s + 22} fontSize="12" textAnchor="middle" fill="#475569">{label}</text>}
     </svg>
   );
@@ -242,10 +246,11 @@ export function Box3D({ box, cubeEdge = 1, unit = 'cm' }) {
   if (!box || !Number.isFinite(box.l) || !Number.isFinite(box.w) || !Number.isFinite(box.h)) {
     return <div style={{ padding: 8, color: '#94a3b8', fontSize: 12 }}>[Box3D — hiányzó méret]</div>;
   }
-  const s = 12;
-  const pad = 30;
-  const W = box.l * s + 80, H = box.h * s + 50;
-  const ox = pad, oy = pad + 10;
+  // Méretarányos skála: a doboz elülső lapja kb. 220 px, bármekkorák a valódi méretek.
+  const s = 220 / Math.max(box.l, box.h * 1.4, 1);
+  const pad = 52;
+  const W = box.l * s + 104, H = box.h * s + 50;
+  const ox = pad, oy = 40;
   const off = Math.min(30, box.w * s * 0.7);
   return (
     <svg viewBox={`0 0 ${W + off} ${H + off}`} width="100%" style={{ maxWidth: 420 }} role="img">
@@ -257,10 +262,11 @@ export function Box3D({ box, cubeEdge = 1, unit = 'cm' }) {
       {/* Side */}
       <polygon points={`${ox+box.l*s},${oy} ${ox+box.l*s+off},${oy-off} ${ox+box.l*s+off},${oy-off+box.h*s} ${ox+box.l*s},${oy+box.h*s}`}
                fill="#bfdbfe" stroke="#1e40af" strokeWidth="1.8"/>
-      <text x={ox + box.l*s/2} y={oy + box.h*s + 18} fontSize="11" fontWeight="600" textAnchor="middle" fill="#0f172a">{box.l} {unit}</text>
-      <text x={ox - 8} y={oy + box.h*s/2} fontSize="11" fontWeight="600" textAnchor="end" fill="#0f172a">{box.h} {unit}</text>
-      <text x={ox + box.l*s + off + 4} y={oy - off/2 - 2} fontSize="11" fontWeight="600" fill="#0f172a">{box.w} {unit}</text>
-      <text x={12} y={H + off - 4} fontSize="11" fill="#64748b">1 kis kocka éle: {cubeEdge} {unit}</text>
+      <text x={ox + box.l*s/2} y={oy + box.h*s + 18} fontSize="11" fontWeight="600" textAnchor="middle" fill="#0f172a">{fmtNum(box.l)} {unit}</text>
+      <text x={ox - 8} y={oy + box.h*s/2} fontSize="11" fontWeight="600" textAnchor="end" fill="#0f172a">{fmtNum(box.h)} {unit}</text>
+      <text x={ox + box.l*s + off + 4} y={oy - off/2 - 2} fontSize="11" fontWeight="600" fill="#0f172a">{fmtNum(box.w)} {unit}</text>
+      {/* cubeEdge: null → valós tárgy (szoba, akvárium), nincs egységkocka-felirat */}
+      {cubeEdge != null && <text x={12} y={H + off - 4} fontSize="11" fill="#64748b">1 kis kocka éle: {fmtNum(cubeEdge)} {unit}</text>}
     </svg>
   );
 }

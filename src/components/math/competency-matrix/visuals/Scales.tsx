@@ -42,7 +42,7 @@ export function CoordGrid({ xMin = -5, xMax = 5, yMin = -5, yMax = 5, points = [
 }
 
 // ============ Number line ============
-export function NumberLine({ min = 0, max = 10, divisions = 10, points = [] }) {
+export function NumberLine({ min = 0, max = 10, divisions = 10, points = [], labelEvery = 0 }) {
   if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) { min = 0; max = 10; }
   if (!Number.isFinite(divisions) || divisions <= 0) divisions = 10;
   const W = 520, H = 90, padL = 30, padR = 30;
@@ -62,7 +62,7 @@ export function NumberLine({ min = 0, max = 10, divisions = 10, points = [] }) {
       {ticks.map((v, i) => (
         <g key={i}>
           <line x1={xToPx(v)} x2={xToPx(v)} y1={34} y2={46} stroke="#334155" strokeWidth={i===0||i===divisions?'2':'1'}/>
-          {(i === 0 || i === divisions) && (
+          {(i === 0 || i === divisions || (labelEvery > 0 && i % labelEvery === 0)) && (
             <text x={xToPx(v)} y={62} fontSize="12" textAnchor="middle" fill="#475569">{v}</text>
           )}
         </g>

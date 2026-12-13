@@ -13,6 +13,7 @@ import {
   TableViz, FrequencyTable, Sequence, Pictogram, PriceTag, Pool, Recipe,
   Formula, Comparison, TileRows, TreeDiagram, Venn,
 } from './Misc';
+import { Figure, Cylinder, TriPrism, CubeStack } from './Figures';
 
 const REGISTRY = {
   // Charts
@@ -58,6 +59,12 @@ const REGISTRY = {
   tileRows: TileRows,
   treeDiagram: TreeDiagram,
   venn: Venn,
+
+  // Általános síkábra és testek (4./8. évfolyam)
+  figure: Figure,
+  cylinder: Cylinder,
+  triPrism: TriPrism,
+  cubeStack: CubeStack,
 };
 
 export default function Visual({ spec }: { spec: any }) {
