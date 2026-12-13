@@ -23,7 +23,7 @@ export function AppHeader({ onHome }: AppHeaderProps) {
   return (
     <div className="sticky top-0 z-50 w-full">
       <header className="bg-gradient-math text-white shadow-lg shadow-indigo-900/20">
-        <div className="w-full px-3 sm:px-4 lg:px-12 py-2 md:py-2.5 flex items-center justify-between gap-1.5 sm:gap-3">
+        <div className="w-full px-3 sm:px-4 lg:px-12 py-2 flex items-center justify-between gap-1.5 sm:gap-3">
           <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
             <SidebarMenu />
             <button
@@ -33,9 +33,9 @@ export function AppHeader({ onHome }: AppHeaderProps) {
               aria-label="DiákZóna kezdőlap"
             >
               <span className="flex items-center bg-white rounded-lg sm:rounded-xl px-1.5 py-0.5 sm:px-2 sm:py-1 shadow-sm shrink-0">
-                <img src="/logo_header.png" alt="" className="h-7 sm:h-9 md:h-10 w-auto object-contain" />
+                <img src="/logo_header.png" alt="" className="h-7 sm:h-8 w-auto object-contain" />
               </span>
-              <BrandName className="hidden min-[400px]:inline text-base sm:text-xl md:text-2xl" />
+              <BrandName className="hidden min-[400px]:inline text-base sm:text-lg md:text-xl" />
             </button>
             <div className="ml-1 lg:ml-3">
               <HeaderSearch />
