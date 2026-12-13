@@ -46,7 +46,8 @@ function initialGrade(): CompetencyGrade {
   );
 }
 
-export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) {
+// onBack: a fejléc logója visz vissza a főoldalra; a prop a hívók miatt marad.
+export default function CompetencyMatrixHub(_props: { onBack: () => void }) {
   const { user, profile } = useAuth();
   const isTeacher = profile?.role === 'teacher' || user?.email?.toLowerCase() === 'pista1125@gmail.com';
 
@@ -239,9 +240,9 @@ export default function CompetencyMatrixHub({ onBack }: { onBack: () => void }) 
     <div className={`competency-matrix-shell ${isSidebarOpen ? '' : 'sidebar-collapsed'}`}>
       <aside className="sidebar">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <button className="btn-back" onClick={onBack} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 14, fontWeight: 500 }}>
-            ← Vissza a főoldalra
-          </button>
+          <h1 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 }}>
+            Kompetencia felkészítés
+          </h1>
           <button 
             className="sidebar-toggle"
             onClick={() => setIsSidebarOpen(false)}
