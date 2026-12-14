@@ -61,12 +61,12 @@ Tehát legkésőbb **15:40-kor** kell elindulniuk.
         events: [
           {
             t: '14:30',
-            label: 'Indulás (helyi)',
+            label: 'Indulás (indulási hely ideje)',
             color: '#2563eb'
           },
           {
-            t: '15:45',
-            label: 'Landolás (cél-helyi)',
+            t: '?',
+            label: 'Landolás (célváros helyi ideje)',
             color: '#ef4444',
             highlight: true
           }

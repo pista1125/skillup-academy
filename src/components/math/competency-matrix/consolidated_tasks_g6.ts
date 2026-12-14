@@ -10326,17 +10326,17 @@ Ellenőrzés: a fizetendő a teljes ár 80%-a, $12\\,500 \\cdot 0{,}8 = 10\\,000
     events: [
       {
         t: '14:30',
-        label: 'Indulás (BP idő)',
+        label: 'Indulás Budapestről (budapesti idő)',
         color: '#2563eb'
       },
       {
-        t: '21:45',
-        label: 'Landolás (BP idő)',
-        color: '#16a34a'
+        t: '7 ó 15 p',
+        label: 'repülési idő',
+        color: '#94a3b8'
       },
       {
-        t: '15:45',
-        label: 'Landolás (NY idő)',
+        t: '?',
+        label: 'Landolás New Yorkban (New York-i idő)',
         color: '#ef4444',
         highlight: true
       }
@@ -10974,22 +10974,24 @@ Fizetendő: $15000 - 1500 = 13500$ Ft.
   title: 'Átlag — osztály dolgozatjegyei',
   difficulty: 4,
   scenario: 'Az osztályban a matekdolgozat jegyei így oszlanak meg.',
-  question: 'Mennyi az **átlagos érdemjegy**?',
+  question: 'Mennyi az **átlagos érdemjegy** egy tizedesjegyre kerekítve?',
   visual: {
     type: 'barChart',
-    caption: 'Jegyek eloszlása',
+    xLabel: 'Érdemjegy',
     categories: ['1', '2', '3', '4', '5'],
     values: [1, 3, 8, 6, 2],
-    yLabel: 'db'
+    yLabel: 'Tanulók száma (fő)'
   },
-  options: ['3.0', '3.3', '3.5', '4.0'],
-  answer: '3.3',
+  options: ['3,0', '3,3', '3,5', '4,0'],
+  answer: '3,3',
   keywords: ['átlag', 'oszlopdiagram'],
   solution: `Összesen: $1\\cdot1 + 3\\cdot2 + 8\\cdot3 + 6\\cdot4 + 2\\cdot5 = 1+6+24+24+10 = 65$.
 
 Darab: $1+3+8+6+2 = 20$.
 
-Átlag: $65/20 = \\mathbf{3.25}$, ami $\\approx 3.3$.`
+Átlag: $65 : 20 = 3{,}25$, ami egy tizedesjegyre kerekítve **3,3**.
+
+*Vigyázz: nem a jegyek (1, 2, 3, 4, 5) egyszerű átlaga (3,0) a válasz, hanem minden jegyet annyiszor kell számolni, ahány tanuló kapta.*`
 },
 {
   id: 'M-A-22',
@@ -11122,9 +11124,9 @@ Darab: $1+3+8+6+2 = 20$.
   thinkingLevel: 'A',
   contentSub: '1.3.4',
   thinkingSub: '2.4',
-  title: 'Átlagsebesség — 75 km, 1.5 óra',
+  title: 'Átlagsebesség — 75 km, 1,5 óra',
   difficulty: 4,
-  scenario: 'Egy autó **75 km**-t tett meg **1.5 óra** alatt.',
+  scenario: 'Egy autó **75 km**-t tett meg **1,5 óra** alatt.',
   question: 'Mekkora volt az **átlagsebessége**?',
   visual: {
     type: 'comparison',
@@ -11136,7 +11138,7 @@ Darab: $1+3+8+6+2 = 20$.
       },
       {
         label: 'Idő',
-        formula: '1.5 óra',
+        formula: '1,5 óra',
         result: ''
       }
     ]
@@ -11144,7 +11146,7 @@ Darab: $1+3+8+6+2 = 20$.
   options: ['40 km/h', '50 km/h', '60 km/h', '70 km/h'],
   answer: '50 km/h',
   keywords: ['átlagsebesség', 'arányszámítás'],
-  solution: '$v = \\dfrac{s}{t} = \\dfrac{75}{1.5} = 50$ km/h.'
+  solution: '$v = \\dfrac{s}{t} = \\dfrac{75}{1{,}5} = 50$ km/h.'
 },
 {
   id: 'M-A-27',
@@ -12432,14 +12434,16 @@ Megtakarítás: $580000 - 435000 = \\mathbf{145\\,000}$ Ft.`
     type: 'comparison',
     items: [
       {
-        label: '1. év vége',
-        formula: '200000 × 1.05',
-        result: '210 000 Ft'
+        label: 'Betét',
+        formula: '200 000 Ft'
       },
       {
-        label: '2. év vége',
-        formula: '210000 × 1.05',
-        result: '220 500 Ft'
+        label: 'Kamat',
+        formula: 'évi 5%, kamatos kamat'
+      },
+      {
+        label: 'Időtartam',
+        formula: '2 év'
       }
     ]
   },
@@ -12637,12 +12641,12 @@ Teljes munka: $1 / (5/12) = 12/5 = 2{,}4$ óra = **2 óra 24 perc**.`
     events: [
       {
         t: '14:30',
-        label: 'Indulás (helyi)',
+        label: 'Indulás (indulási hely ideje)',
         color: '#2563eb'
       },
       {
-        t: '15:45',
-        label: 'Landolás (cél-helyi)',
+        t: '?',
+        label: 'Landolás (célváros helyi ideje)',
         color: '#ef4444',
         highlight: true
       }
@@ -12670,12 +12674,12 @@ Teljes munka: $1 / (5/12) = 12/5 = 2{,}4$ óra = **2 óra 24 perc**.`
     events: [
       {
         t: '09:00',
-        label: 'Indulás (helyi)',
+        label: 'Indulás (indulási hely ideje)',
         color: '#2563eb'
       },
       {
-        t: '11:30',
-        label: 'Landolás (cél-helyi)',
+        t: '?',
+        label: 'Landolás (célváros helyi ideje)',
         color: '#ef4444',
         highlight: true
       }
@@ -12832,22 +12836,26 @@ $299x = 18\\,000 \\Rightarrow x \\approx 60{,}2$ g → **kb. 60 g**.`
     type: 'comparison',
     items: [
       {
-        label: 'Lépés 1',
-        formula: '100 × 1.10',
-        result: '110 Ft'
+        label: 'Kiinduló ár',
+        formula: '100 Ft'
       },
       {
-        label: 'Lépés 2',
-        formula: '110 × 0.80',
-        result: '88 Ft'
+        label: '1. lépés',
+        formula: 'emelés: + 10%'
+      },
+      {
+        label: '2. lépés',
+        formula: 'az új árból: − 20%'
       }
     ]
   },
   options: ['78 Ft', '88 Ft', '98 Ft', '100 Ft'],
   answer: '88 Ft',
   keywords: ['százalékszámítás', 'több lépés'],
-  solution: `1. lépés: 100 × 1.10 = 110.
-2. lépés: 110 × 0.80 = **88**.`
+  solution: `1. lépés: a 10%-os emelés után az ár $100 \\cdot 1{,}10 = 110$ Ft.
+2. lépés: a 20%-os csökkentés után $110 \\cdot 0{,}80 =$ **88 Ft**.
+
+*Vigyázz: a két változás nem vonható össze egyetlen −10%-os csökkentéssé, mert a 20% már az új, 110 Ft-os árra vonatkozik, nem az eredeti 100 Ft-ra.*`
 },
 {
   id: 'M-K-29',
@@ -12904,17 +12912,29 @@ Legkisebb **egész** $x = \\mathbf{11}$ alkalom.`
         color: '#2563eb'
       },
       {
-        t: '18:32',
+        t: '18:08',
+        label: '2. busz',
+        color: '#2563eb'
+      },
+      {
+        t: '…',
+        label: '',
+        color: '#cbd5e1'
+      },
+      {
+        t: '?',
         label: '5. busz',
         color: '#ef4444',
         highlight: true
       }
     ]
   },
-  options: ['18:32'],
+  options: ['18:24', '18:32', '18:40', '18:48'],
   answer: '18:32',
   keywords: ['időintervallum', 'sorozat'],
-  solution: '(5 - 1) × 8 perc = 32 perc. Végső idő: **18:32**.'
+  solution: `Az 1. busz után még 4 busz indul, mindegyik 8 perccel később: $4 \\cdot 8 = 32$ perc. Az 5. busz tehát **18:32**-kor indul.
+
+*Vigyázz: nem $5 \\cdot 8 = 40$ percet kell hozzáadni, mert az 1. busz már 18:00-kor elindult.*`
 },
 {
   id: 'M-K-31',
@@ -12937,17 +12957,29 @@ Legkisebb **egész** $x = \\mathbf{11}$ alkalom.`
         color: '#2563eb'
       },
       {
-        t: '13:30',
+        t: '12:40',
+        label: '2. busz',
+        color: '#2563eb'
+      },
+      {
+        t: '…',
+        label: '',
+        color: '#cbd5e1'
+      },
+      {
+        t: '?',
         label: '7. busz',
         color: '#ef4444',
         highlight: true
       }
     ]
   },
-  options: ['13:30'],
+  options: ['13:20', '13:30', '13:40', '13:50'],
   answer: '13:30',
   keywords: ['időintervallum', 'sorozat'],
-  solution: '(7 - 1) × 10 perc = 60 perc. Végső idő: **13:30**.'
+  solution: `Az 1. busz után még 6 busz indul, mindegyik 10 perccel később: $6 \\cdot 10 = 60$ perc. A 7. busz tehát **13:30**-kor indul.
+
+*Vigyázz: nem $7 \\cdot 10 = 70$ percet kell hozzáadni, mert az 1. busz már 12:30-kor elindult.*`
 },
 {
   id: 'M-K-32',
@@ -15454,10 +15486,8 @@ $$4 \\cdot 3 \\cdot 2 = \\mathbf{24}$$
       }
     ],
     regions: {
-      onlyA: 11,
-      onlyB: 6,
-      both: 4,
-      neither: 4
+      onlyA: '?',
+      both: 4
     },
     universe: 25
   },
@@ -16069,10 +16099,8 @@ Sorrendek: 123, 132, 213, 231, 312, 321.
       }
     ],
     regions: {
-      onlyA: 12,
-      onlyB: 8,
-      both: 10,
-      neither: 10
+      onlyA: '?',
+      both: 10
     },
     universe: 40
   },
@@ -16579,12 +16607,10 @@ A **módusz** a leggyakrabban előforduló érték: $\\mathbf{24}$ °C.
       }
     ],
     regions: {
-      onlyA: 8,
-      onlyB: 3,
-      both: 12,
-      neither: 0
-    },
-    universe: 23
+      onlyA: '?',
+      onlyB: '?',
+      both: 12
+    }
   },
   options: ['20', '23', '27', '35'],
   answer: '23',
@@ -17008,9 +17034,7 @@ A fa **3 ágra**, majd minden ág **4-4 ágra**, végül minden ág **2-2 ágra*
       }
     ],
     regions: {
-      onlyA: 13,
-      onlyB: 7,
-      both: 15,
+      both: '?',
       neither: 5
     },
     universe: 40
@@ -19672,38 +19696,140 @@ $5 \\cdot 2 = \\mathbf{10}$ tanuló.
   scenario: 'Egy robot az **R** pontból indulva csak a gráf élei mentén haladhat. Az **R → A**, **R → B** élek vezetnek ki, majd **A → C**, **B → C**, **B → D** folytatás létezik. Végállomás: **C** vagy **D**.',
   question: 'Hány **különböző útvonalon** érhet célba a robot?',
   visual: {
-    type: 'treeDiagram',
-    root: 'R',
-    levels: [
+    type: 'figure',
+    width: 8,
+    height: 6,
+    shapes: [
       {
-        label: '1. elágazás',
-        branches: [
-          {
-            from: 'R',
-            to: 'A'
-          },
-          {
-            from: 'R',
-            to: 'B'
-          }
-        ]
+        kind: 'line',
+        from: [1.44, 3.24],
+        to: [3.56, 4.36],
+        color: '#334155',
+        width: 2,
+        arrow: true
       },
       {
-        label: '2. elágazás',
-        branches: [
-          {
-            from: 'A',
-            to: 'C'
-          },
-          {
-            from: 'B',
-            to: 'C'
-          },
-          {
-            from: 'B',
-            to: 'D'
-          }
-        ]
+        kind: 'line',
+        from: [1.44, 2.76],
+        to: [3.56, 1.64],
+        color: '#334155',
+        width: 2,
+        arrow: true
+      },
+      {
+        kind: 'line',
+        from: [4.5, 4.6],
+        to: [6.5, 4.6],
+        color: '#334155',
+        width: 2,
+        arrow: true
+      },
+      {
+        kind: 'line',
+        from: [4.34, 1.76],
+        to: [6.66, 4.24],
+        color: '#334155',
+        width: 2,
+        arrow: true
+      },
+      {
+        kind: 'line',
+        from: [4.5, 1.4],
+        to: [6.5, 1.4],
+        color: '#334155',
+        width: 2,
+        arrow: true
+      },
+      {
+        kind: 'circle',
+        c: [1, 3],
+        r: 0.45,
+        fill: '#dbeafe',
+        stroke: '#1d4ed8'
+      },
+      {
+        kind: 'text',
+        at: [1, 3],
+        text: 'R',
+        size: 16,
+        bold: true
+      },
+      {
+        kind: 'circle',
+        c: [4, 4.6],
+        r: 0.45,
+        fill: '#dbeafe',
+        stroke: '#1d4ed8'
+      },
+      {
+        kind: 'text',
+        at: [4, 4.6],
+        text: 'A',
+        size: 16,
+        bold: true
+      },
+      {
+        kind: 'circle',
+        c: [4, 1.4],
+        r: 0.45,
+        fill: '#dbeafe',
+        stroke: '#1d4ed8'
+      },
+      {
+        kind: 'text',
+        at: [4, 1.4],
+        text: 'B',
+        size: 16,
+        bold: true
+      },
+      {
+        kind: 'circle',
+        c: [7, 4.6],
+        r: 0.45,
+        fill: '#dbeafe',
+        stroke: '#1d4ed8'
+      },
+      {
+        kind: 'text',
+        at: [7, 4.6],
+        text: 'C',
+        size: 16,
+        bold: true
+      },
+      {
+        kind: 'circle',
+        c: [7, 1.4],
+        r: 0.45,
+        fill: '#dbeafe',
+        stroke: '#1d4ed8'
+      },
+      {
+        kind: 'text',
+        at: [7, 1.4],
+        text: 'D',
+        size: 16,
+        bold: true
+      },
+      {
+        kind: 'text',
+        at: [7, 5.55],
+        text: 'cél',
+        size: 12,
+        color: '#16a34a'
+      },
+      {
+        kind: 'text',
+        at: [7, 0.45],
+        text: 'cél',
+        size: 12,
+        color: '#16a34a'
+      },
+      {
+        kind: 'text',
+        at: [1, 2.05],
+        text: 'start',
+        size: 12,
+        color: '#1d4ed8'
       }
     ]
   },

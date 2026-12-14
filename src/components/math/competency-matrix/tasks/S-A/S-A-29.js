@@ -61,10 +61,8 @@ Az osztályban összesen 28 tanuló van, ezért a hiányzó részbe:
           }
         ],
         regions: {
-          onlyA: 12,
-          onlyB: 8,
-          both: 10,
-          neither: 10
+          onlyA: '?',
+          both: 10
         },
         universe: 40
       },

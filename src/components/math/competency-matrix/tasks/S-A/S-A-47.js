@@ -62,12 +62,10 @@ export default {
           }
         ],
         regions: {
-          onlyA: 8,
-          onlyB: 3,
-          both: 12,
-          neither: 0
-        },
-        universe: 23
+          onlyA: '?',
+          onlyB: '?',
+          both: 12
+        }
       },
       options: ['20', '23', '27', '35'],
       answer: '23',

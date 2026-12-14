@@ -46,22 +46,26 @@ A két összeg különbsége:
         type: 'comparison',
         items: [
           {
-            label: 'Lépés 1',
-            formula: '100 × 1.10',
-            result: '110 Ft'
+            label: 'Kiinduló ár',
+            formula: '100 Ft'
           },
           {
-            label: 'Lépés 2',
-            formula: '110 × 0.80',
-            result: '88 Ft'
+            label: '1. lépés',
+            formula: 'emelés: + 10%'
+          },
+          {
+            label: '2. lépés',
+            formula: 'az új árból: − 20%'
           }
         ]
       },
       options: ['78 Ft', '88 Ft', '98 Ft', '100 Ft'],
       answer: '88 Ft',
       keywords: ['százalékszámítás', 'több lépés'],
-      solution: `1. lépés: 100 × 1.10 = 110.
-2. lépés: 110 × 0.80 = **88**.`
+      solution: `1. lépés: a 10%-os emelés után az ár $100 \\cdot 1{,}10 = 110$ Ft.
+2. lépés: a 20%-os csökkentés után $110 \\cdot 0{,}80 =$ **88 Ft**.
+
+*Vigyázz: a két változás nem vonható össze egyetlen −10%-os csökkentéssé, mert a 20% már az új, 110 Ft-os árra vonatkozik, nem az eredeti 100 Ft-ra.*`
     },
     8: {
       contentSub: '1.2.2',

@@ -64,10 +64,8 @@ export default {
           }
         ],
         regions: {
-          onlyA: 11,
-          onlyB: 6,
-          both: 4,
-          neither: 4
+          onlyA: '?',
+          both: 4
         },
         universe: 25
       },

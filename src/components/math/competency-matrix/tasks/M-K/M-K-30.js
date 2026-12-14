@@ -61,17 +61,27 @@ Tehát minden **60 percben** (1 óránként) egyszerre indulnak:
             color: '#2563eb'
           },
           {
-            t: '18:32',
+            t: '18:08',
+            label: '2. busz',
+            color: '#2563eb'
+          },
+          {
+            t: '…',
+            label: '',
+            color: '#cbd5e1'
+          },
+          {
+            t: '?',
             label: '5. busz',
             color: '#ef4444',
             highlight: true
           }
         ]
       },
-      options: ['18:32'],
+      options: ['18:24', '18:32', '18:40', '18:48'],
       answer: '18:32',
       keywords: ['időintervallum', 'sorozat'],
-      solution: '(5 - 1) × 8 perc = 32 perc. Végső idő: **18:32**.'
+      solution: 'Az 1. busz után még 4 busz indul, mindegyik 8 perccel később: $4 \\cdot 8 = 32$ perc. Az 5. busz tehát **18:32**-kor indul.\n\n*Vigyázz: nem $5 \\cdot 8 = 40$ percet kell hozzáadni, mert az 1. busz már 18:00-kor elindult.*'
     },
     8: {
       contentSub: '1.3.1',

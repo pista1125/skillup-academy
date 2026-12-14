@@ -70,9 +70,7 @@ Aki egyiket sem nézte meg:
           }
         ],
         regions: {
-          onlyA: 13,
-          onlyB: 7,
-          both: 15,
+          both: '?',
           neither: 5
         },
         universe: 40

@@ -58,17 +58,17 @@ export default {
         events: [
           {
             t: '14:30',
-            label: 'Indulás (BP idő)',
+            label: 'Indulás Budapestről (budapesti idő)',
             color: '#2563eb'
           },
           {
-            t: '21:45',
-            label: 'Landolás (BP idő)',
-            color: '#16a34a'
+            t: '7 ó 15 p',
+            label: 'repülési idő',
+            color: '#94a3b8'
           },
           {
-            t: '15:45',
-            label: 'Landolás (NY idő)',
+            t: '?',
+            label: 'Landolás New Yorkban (New York-i idő)',
             color: '#ef4444',
             highlight: true
           }

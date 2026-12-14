@@ -49,12 +49,12 @@ Ebből levonjuk a 15 perces szünetet: 95 − 15 = **80 perc**.
         events: [
           {
             t: '09:00',
-            label: 'Indulás (helyi)',
+            label: 'Indulás (indulási hely ideje)',
             color: '#2563eb'
           },
           {
-            t: '11:30',
-            label: 'Landolás (cél-helyi)',
+            t: '?',
+            label: 'Landolás (célváros helyi ideje)',
             color: '#ef4444',
             highlight: true
           }

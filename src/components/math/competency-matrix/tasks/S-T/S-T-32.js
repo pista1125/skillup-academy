@@ -39,38 +39,140 @@ export default {
       scenario: 'Egy robot az **R** pontból indulva csak a gráf élei mentén haladhat. Az **R → A**, **R → B** élek vezetnek ki, majd **A → C**, **B → C**, **B → D** folytatás létezik. Végállomás: **C** vagy **D**.',
       question: 'Hány **különböző útvonalon** érhet célba a robot?',
       visual: {
-        type: 'treeDiagram',
-        root: 'R',
-        levels: [
+        type: 'figure',
+        width: 8,
+        height: 6,
+        shapes: [
           {
-            label: '1. elágazás',
-            branches: [
-              {
-                from: 'R',
-                to: 'A'
-              },
-              {
-                from: 'R',
-                to: 'B'
-              }
-            ]
+            kind: 'line',
+            from: [1.44, 3.24],
+            to: [3.56, 4.36],
+            color: '#334155',
+            width: 2,
+            arrow: true
           },
           {
-            label: '2. elágazás',
-            branches: [
-              {
-                from: 'A',
-                to: 'C'
-              },
-              {
-                from: 'B',
-                to: 'C'
-              },
-              {
-                from: 'B',
-                to: 'D'
-              }
-            ]
+            kind: 'line',
+            from: [1.44, 2.76],
+            to: [3.56, 1.64],
+            color: '#334155',
+            width: 2,
+            arrow: true
+          },
+          {
+            kind: 'line',
+            from: [4.5, 4.6],
+            to: [6.5, 4.6],
+            color: '#334155',
+            width: 2,
+            arrow: true
+          },
+          {
+            kind: 'line',
+            from: [4.34, 1.76],
+            to: [6.66, 4.24],
+            color: '#334155',
+            width: 2,
+            arrow: true
+          },
+          {
+            kind: 'line',
+            from: [4.5, 1.4],
+            to: [6.5, 1.4],
+            color: '#334155',
+            width: 2,
+            arrow: true
+          },
+          {
+            kind: 'circle',
+            c: [1, 3],
+            r: 0.45,
+            fill: '#dbeafe',
+            stroke: '#1d4ed8'
+          },
+          {
+            kind: 'text',
+            at: [1, 3],
+            text: 'R',
+            size: 16,
+            bold: true
+          },
+          {
+            kind: 'circle',
+            c: [4, 4.6],
+            r: 0.45,
+            fill: '#dbeafe',
+            stroke: '#1d4ed8'
+          },
+          {
+            kind: 'text',
+            at: [4, 4.6],
+            text: 'A',
+            size: 16,
+            bold: true
+          },
+          {
+            kind: 'circle',
+            c: [4, 1.4],
+            r: 0.45,
+            fill: '#dbeafe',
+            stroke: '#1d4ed8'
+          },
+          {
+            kind: 'text',
+            at: [4, 1.4],
+            text: 'B',
+            size: 16,
+            bold: true
+          },
+          {
+            kind: 'circle',
+            c: [7, 4.6],
+            r: 0.45,
+            fill: '#dbeafe',
+            stroke: '#1d4ed8'
+          },
+          {
+            kind: 'text',
+            at: [7, 4.6],
+            text: 'C',
+            size: 16,
+            bold: true
+          },
+          {
+            kind: 'circle',
+            c: [7, 1.4],
+            r: 0.45,
+            fill: '#dbeafe',
+            stroke: '#1d4ed8'
+          },
+          {
+            kind: 'text',
+            at: [7, 1.4],
+            text: 'D',
+            size: 16,
+            bold: true
+          },
+          {
+            kind: 'text',
+            at: [7, 5.55],
+            text: 'cél',
+            size: 12,
+            color: '#16a34a'
+          },
+          {
+            kind: 'text',
+            at: [7, 0.45],
+            text: 'cél',
+            size: 12,
+            color: '#16a34a'
+          },
+          {
+            kind: 'text',
+            at: [1, 2.05],
+            text: 'start',
+            size: 12,
+            color: '#1d4ed8'
           }
         ]
       },

@@ -59,14 +59,16 @@ export default {
         type: 'comparison',
         items: [
           {
-            label: '1. év vége',
-            formula: '200000 × 1.05',
-            result: '210 000 Ft'
+            label: 'Betét',
+            formula: '200 000 Ft'
           },
           {
-            label: '2. év vége',
-            formula: '210000 × 1.05',
-            result: '220 500 Ft'
+            label: 'Kamat',
+            formula: 'évi 5%, kamatos kamat'
+          },
+          {
+            label: 'Időtartam',
+            formula: '2 év'
           }
         ]
       },

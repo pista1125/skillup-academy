@@ -233,9 +233,15 @@ export function Comparison({ items = [] }) {
 }
 
 // ============ Tile rows ============
-export function TileRows({ rows }) {
+// Adatformátum: rows:[{label,count}], vagy egyforma sorokhoz rows: sorok száma + perRow (cols): soronkénti darab.
+export function TileRows({ rows, perRow = undefined as number | undefined, cols = undefined as number | undefined }) {
   const s = 22;
-  const list = Array.isArray(rows) ? rows : [];
+  const each = perRow ?? cols;
+  const list = Array.isArray(rows)
+    ? rows
+    : Number.isFinite(rows) && Number.isFinite(each)
+      ? Array.from({ length: Math.min(rows, 30) }, () => ({ count: each }))
+      : [];
   if (list.length === 0) {
     return <div style={{ padding: 8, color: '#94a3b8', fontSize: 12 }}>[TileRows — nincs adat]</div>;
   }
@@ -360,7 +366,7 @@ export function Venn({ sets = [], regions, labels, universe }) {
       {universeLabel && (
         <g>
           <rect x="14" y="14" width="352" height="224" rx="10" fill="none" stroke="#94a3b8" strokeDasharray="4 4"/>
-          <text x="24" y="30" fontSize="11" fill="#64748b">{universeLabel}</text>
+          <text x="24" y="230" fontSize="12" fill="#64748b">{universeLabel}</text>
         </g>
       )}
       {s.map((set, i) => (

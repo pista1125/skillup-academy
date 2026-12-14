@@ -53,17 +53,27 @@ A következő a 37. nap lenne, az már túl van 30-án. Összesen tehát **3 nap
             color: '#2563eb'
           },
           {
-            t: '13:30',
+            t: '12:40',
+            label: '2. busz',
+            color: '#2563eb'
+          },
+          {
+            t: '…',
+            label: '',
+            color: '#cbd5e1'
+          },
+          {
+            t: '?',
             label: '7. busz',
             color: '#ef4444',
             highlight: true
           }
         ]
       },
-      options: ['13:30'],
+      options: ['13:20', '13:30', '13:40', '13:50'],
       answer: '13:30',
       keywords: ['időintervallum', 'sorozat'],
-      solution: '(7 - 1) × 10 perc = 60 perc. Végső idő: **13:30**.'
+      solution: 'Az 1. busz után még 6 busz indul, mindegyik 10 perccel később: $6 \\cdot 10 = 60$ perc. A 7. busz tehát **13:30**-kor indul.\n\n*Vigyázz: nem $7 \\cdot 10 = 70$ percet kell hozzáadni, mert az 1. busz már 12:30-kor elindult.*'
     },
     8: {
       contentSub: '1.4.1',

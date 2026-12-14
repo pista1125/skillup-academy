@@ -1,7 +1,11 @@
 import React from 'react';
 
 // ============ Bar chart ============
-export function BarChart({ bars = [], xLabel = '', yLabel = '', yMax, yMin = 0 }) {
+// Adatformátum: bars:[{label,value}], vagy (régebbi feladatokban) categories:[…] + values:[…].
+export function BarChart({ bars = [], xLabel = '', yLabel = '', yMax, yMin = 0, categories = undefined as any[] | undefined, values = undefined as any[] | undefined }) {
+  if ((!Array.isArray(bars) || bars.length === 0) && Array.isArray(categories) && Array.isArray(values)) {
+    bars = categories.map((c, i) => ({ label: String(c), value: values[i] }));
+  }
   const safeBars = (Array.isArray(bars) ? bars : []).filter((b) => b && Number.isFinite(Number(b.value)));
   if (safeBars.length === 0) {
     return <div style={{ padding: 8, color: '#94a3b8', fontSize: 12 }}>[BarChart — nincs adat]</div>;
@@ -48,7 +52,12 @@ export function BarChart({ bars = [], xLabel = '', yLabel = '', yMax, yMin = 0 }
 }
 
 // ============ Line chart ============
-export function LineChart({ series = [], xLabel = '', yLabel = '', yMin = 0, yMax }) {
+// Adatformátum: series:[{name,points:[{x,y}]}]; egyetlen adatsorhoz points:[{x,y}], vagy xLabels:[…] + values:[…] is jó.
+export function LineChart({ series = [], xLabel = '', yLabel = '', yMin = 0, yMax, points = undefined as any[] | undefined, xLabels: xLabelsIn = undefined as any[] | undefined, values = undefined as any[] | undefined }) {
+  if (!Array.isArray(series) || series.length === 0) {
+    if (Array.isArray(points)) series = [{ points }];
+    else if (Array.isArray(xLabelsIn) && Array.isArray(values)) series = [{ points: xLabelsIn.map((x, i) => ({ x: String(x), y: values[i] })) }];
+  }
   const safeSeries = (Array.isArray(series) ? series : []).filter((s) => s && Array.isArray(s.points) && s.points.length > 0);
   if (safeSeries.length === 0) {
     return <div style={{ padding: 8, color: '#94a3b8', fontSize: 12 }}>[LineChart — nincs adat]</div>;
