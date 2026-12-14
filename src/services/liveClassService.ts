@@ -1,5 +1,7 @@
 import {
   Timestamp,
+  arrayRemove,
+  arrayUnion,
   collection,
   deleteDoc,
   doc,
@@ -374,4 +376,34 @@ export function buildLiveIcs(sessions: Pick<LiveSession, 'id' | 'title' | 'start
   }
   lines.push('END:VCALENDAR');
   return lines.map(fold).join('\r\n') + '\r\n';
+}
+
+/** Admin: átjelentkezés – a regisztráció áttétele egy másik órára (a díj nem változik). */
+export async function moveRegistration(reg: LiveRegistration, targetSessionId: string): Promise<void> {
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'live_registrations', `${reg.uid}__${targetSessionId}`), {
+    uid: reg.uid,
+    sessionId: targetSessionId,
+    name: reg.name,
+    email: reg.email,
+    source: `áthelyezve: ${reg.sessionId}`,
+    createdAt: serverTimestamp(),
+  });
+  batch.delete(doc(db, 'live_registrations', reg.id));
+  const part = doc(db, 'live_participants', reg.uid);
+  batch.set(part, { sessionIds: arrayUnion(targetSessionId), updatedAt: serverTimestamp() }, { merge: true });
+  batch.update(part, { sessionIds: arrayRemove(reg.sessionId) });
+  await batch.commit();
+}
+
+/** Admin: regisztráció törlése (pl. visszatérítés után – a pénzt a Stripe felületén kell visszautalni). */
+export async function removeRegistration(reg: LiveRegistration): Promise<void> {
+  const part = doc(db, 'live_participants', reg.uid);
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'live_registrations', reg.id));
+  batch.set(part, { sessionIds: arrayRemove(reg.sessionId), updatedAt: serverTimestamp() }, { merge: true });
+  await batch.commit();
+  // Ha nem maradt órája, a Meet-link olvasási joga is megszűnik.
+  const left = await getDoc(part);
+  if (left.exists() && (left.get('sessionIds') || []).length === 0) await deleteDoc(part);
 }

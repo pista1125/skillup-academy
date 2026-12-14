@@ -14,7 +14,8 @@ import {
   CreditCard,
   RotateCcw,
   GraduationCap,
-  Building2
+  Building2,
+  Video
 } from 'lucide-react';
 import { BrandName } from '@/components/BrandName';
 
@@ -228,11 +229,33 @@ export default function TermsPage() {
                 </ul>
               </AccordionContent>
             </AccordionItem>
+            <AccordionItem value="item-live" id="elo-orak" className="border-none bg-slate-50 dark:bg-slate-950/40 rounded-2xl px-6">
+              <AccordionTrigger className="hover:no-underline py-5 text-left font-black tracking-tight text-slate-800 dark:text-white flex items-center gap-3">
+                <div className="flex items-center gap-3">
+                  <Video className="w-5 h-5 text-emerald-500" />
+                  <span>10. Élő online órák (érettségi felkészítő)</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 font-medium">
+                <p>Az élő érettségi felkészítő órák csoportos, online órák a Google Meet szolgáltatásán. Az órarendet, az órák időtartamát és díját az „Élő felkészítő órák” oldal tartalmazza.</p>
+                <ul className="list-disc list-inside space-y-1 text-sm ml-2">
+                  <li><b>Díjak:</b> az órák egyenként, heti párként (az adott hét keddi és csütörtöki órája) vagy teljes csomagként vásárolhatók meg, az oldalon a vásárláskor feltüntetett áron. A szolgáltató alanyi adómentes, így a feltüntetett ár a fizetendő teljes összeg. A fizetést a Stripe, Inc. kezeli; minden fizetésről elektronikus számlát küldünk.</li>
+                  <li><b>A szerződés létrejötte:</b> a jelentkezés bejelentkezett fiókkal történik, a szerződés a sikeres fizetéssel jön létre. A visszaigazolást, a Google Meet-linket és az órák anyagát e-mailben, valamint a Profil → „Élő órák” fülön kapod meg. Kiskorú felhasználó esetén a jelentkezést szülő vagy gondviselő köti meg, illetve hagyja jóvá.</li>
+                  <li><b>A Meet-link személyes:</b> nem adható tovább. Az órára a regisztrációkor megadott névvel kell csatlakozni; az oktató csak a jelentkezett résztvevőket engedi be. Az órát zavaró résztvevőt az oktató eltávolíthatja.</li>
+                  <li><b>Ha nem tudsz részt venni:</b> ha legalább 24 órával az óra kezdete előtt jelzed a kapcsolat@diakzona.hu címen, választásod szerint visszakapod az órára eső díjat, vagy átteheted egy másik órára. Későbbi jelzés vagy távolmaradás esetén a díj nem jár vissza.</li>
+                  <li><b>Ha az óra elmarad:</b> ha az oktató nem tudja megtartani az órát (pl. betegség vagy technikai hiba miatt), e-mailben értesítünk, és pótló időpontot ajánlunk. Ha a pótlás nem megfelelő számodra, visszakapod az órára eső díjat.</li>
+                  <li><b>Az órára eső díj</b> heti párnál és teljes csomagnál a kifizetett összeg és a benne foglalt órák számának hányadosa.</li>
+                  <li><b>Elállási jog:</b> a vásárlástól számított 14 napon belül indoklás nélkül elállhatsz a még meg nem tartott órák tekintetében. Mivel a jelentkezéssel kifejezetten kéred, hogy a szolgáltatás a 14 napon belül is megkezdődhessen, a már megtartott órák díja nem jár vissza.</li>
+                  <li><b>Felvétel:</b> az órákról nem készül felvétel, és a résztvevők sem rögzíthetik azokat.</li>
+                  <li><b>Az órák anyagai</b> (PDF-ek) kizárólag személyes felkészülésre használhatók, nem terjeszthetők tovább.</li>
+                </ul>
+              </AccordionContent>
+            </AccordionItem>
             <AccordionItem value="item-10" className="border-none bg-slate-50 dark:bg-slate-950/40 rounded-2xl px-6">
               <AccordionTrigger className="hover:no-underline py-5 text-left font-black tracking-tight text-slate-800 dark:text-white flex items-center gap-3">
                 <div className="flex items-center gap-3">
                   <Building2 className="w-5 h-5 text-amber-500" />
-                  <span>10. A szolgáltató adatai</span>
+                  <span>11. A szolgáltató adatai</span>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 font-medium">

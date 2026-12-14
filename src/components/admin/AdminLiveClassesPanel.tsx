@@ -16,6 +16,8 @@ import {
   liveMaterialUrl,
   saveLiveSettings,
   saveMeetLink,
+  moveRegistration,
+  removeRegistration,
   seedMissingSessions,
   sendLiveNotice,
   subscribeAllRegistrations,
@@ -235,7 +237,7 @@ export function AdminLiveClassesPanel() {
           weeks.map(([week, list]) => (
             <div key={week} className="space-y-2">
               <div className="text-xs font-black uppercase tracking-wide text-slate-400">{week}. hét</div>
-              {list.map((s) => <SessionRow key={s.id} session={s} regs={regsBySession.get(s.id) || []} />)}
+              {list.map((s) => <SessionRow key={s.id} session={s} regs={regsBySession.get(s.id) || []} allSessions={sessions || []} regsBySession={regsBySession} />)}
             </div>
           ))
         )}
@@ -279,7 +281,27 @@ function BroadcastCard({ participantCount }: { participantCount: number }) {
   );
 }
 
-function SessionRow({ session, regs }: { session: LiveSession; regs: LiveRegistration[] }) {
+function SessionRow({
+  session,
+  regs,
+  allSessions,
+  regsBySession,
+}: {
+  session: LiveSession;
+  regs: LiveRegistration[];
+  allSessions: LiveSession[];
+  regsBySession: Map<string, LiveRegistration[]>;
+}) {
+  const moveTargets = (r: LiveRegistration) => {
+    const now = Date.now();
+    return allSessions.filter(
+      (t) =>
+        t.id !== session.id &&
+        t.status === 'scheduled' &&
+        t.startsAt.getTime() > now &&
+        !(regsBySession.get(t.id) || []).some((x) => x.uid === r.uid),
+    );
+  };
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState(session.title);
   const [desc, setDesc] = useState(session.description);
@@ -439,7 +461,34 @@ function SessionRow({ session, regs }: { session: LiveSession; regs: LiveRegistr
                   .slice()
                   .sort((a, b) => a.name.localeCompare(b.name, 'hu'))
                   .map((r) => (
-                    <li key={r.id}>{r.name || '(név nélkül)'} – {r.email}{r.source ? ` · ${r.source}` : ''}</li>
+                    <li key={r.id} className="flex flex-wrap items-center gap-2 py-0.5">
+                      <span className="flex-1 min-w-[12rem]">{r.name || '(név nélkül)'} – {r.email}{r.source ? ` · ${r.source}` : ''}</span>
+                      <select
+                        className="text-[11px] rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-1 py-0.5"
+                        value=""
+                        disabled={busy}
+                        onChange={(e) => {
+                          const target = allSessions.find((t) => t.id === e.target.value);
+                          if (!target || !window.confirm(`${r.name || r.email} áthelyezése: ${target.title} (${formatSessionDate(target.startsAt)})?`)) return;
+                          void run(() => moveRegistration(r, target.id), 'Áthelyezve.');
+                        }}
+                      >
+                        <option value="">Áthelyezés…</option>
+                        {moveTargets(r).map((t) => (
+                          <option key={t.id} value={t.id}>{t.id} – {t.title}</option>
+                        ))}
+                      </select>
+                      <button
+                        className="text-[11px] text-rose-600 hover:underline"
+                        disabled={busy}
+                        onClick={() => {
+                          if (!window.confirm(`Törlöd ${r.name || r.email} regisztrációját erről az óráról? A pénzt a Stripe felületén külön kell visszautalni.`)) return;
+                          void run(() => removeRegistration(r), 'Regisztráció törölve.');
+                        }}
+                      >
+                        Törlés
+                      </button>
+                    </li>
                   ))}
               </ul>
             )}

@@ -50,6 +50,7 @@ function fallbackSessions(): LiveSession[] {
 export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
   const { user, isAdmin } = useAuth();
   const [paying, setPaying] = useState(false);
+  const [agree, setAgree] = useState(false);
 
   // Visszatérés a Stripe fizetőoldaláról (?live=success|cancelled).
   useEffect(() => {
@@ -136,7 +137,7 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
       setAuthOpen(true);
       return;
     }
-    if (!canBuy || paying) return;
+    if (!canBuy || paying || !agree) return;
     setPaying(true);
     try {
       await startLiveCheckout(chosen.map((s) => s.id));
@@ -295,6 +296,9 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
           ['Kell kamera vagy mikrofon?', 'Nem kötelező. Kérdezni a csetben is lehet.'],
           ['Kell előre készülni?', 'Nem kell, de ha a hét témakörének tananyagát átnézed a DiákZónán, többet profitálsz az órából.'],
           ['Kapok számlát?', 'Igen, minden fizetésről e-számlát kapsz e-mailben.'],
+          ['Mi van, ha nem tudok ott lenni?', 'Ha legalább 24 órával az óra előtt jelzed a kapcsolat@diakzona.hu címen, visszakapod az óra díját, vagy átteheted egy másik órára.'],
+          ['Mi van, ha az óra elmarad?', 'E-mailben értesítelek, és pótló időpontot ajánlok. Ha az neked nem jó, visszakapod az óra díját.'],
+          ['Lesz felvétel az óráról?', 'Nem, az órákról nem készül felvétel – így bátrabban lehet kérdezni. Az óra anyagát (PDF) viszont megkapod.'],
         ].map(([q, a]) => (
           <details key={q} className="group rounded-xl border border-slate-100 px-4 py-2.5">
             <summary className="cursor-pointer font-semibold text-sm text-slate-800 list-none flex items-center justify-between">
@@ -323,9 +327,19 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
               </div>
             </div>
             <button onClick={() => setSelected(new Set())} className="text-xs text-slate-400 hover:text-white">Törlés</button>
+            {user && canBuy && (
+              <label className="basis-full order-last flex items-start gap-2 text-[11px] leading-snug text-slate-300 cursor-pointer">
+                <input type="checkbox" className="mt-0.5 w-4 h-4 accent-emerald-500 shrink-0" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+                <span>
+                  Elfogadom a{' '}
+                  <Link to="/felhasznalasi-feltetelek" target="_blank" className="underline hover:text-white">Felhasználási feltételeket</Link>{' '}
+                  (10. pont: élő órák), és kérem, hogy a szolgáltatás a 14 napos elállási időn belül is megkezdődjön. Tudomásul veszem, hogy a már megtartott órák díja nem jár vissza.
+                </span>
+              </label>
+            )}
             <button
               onClick={checkout}
-              disabled={!!user && (!canBuy || paying)}
+              disabled={!!user && (!canBuy || paying || !agree)}
               className="rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-400 text-white font-bold text-sm px-4 py-2.5 flex items-center gap-2"
             >
               {!user ? (

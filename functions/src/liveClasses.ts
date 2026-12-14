@@ -176,6 +176,7 @@ export function buildConfirmationHtml(p: {
     <p style="font-size: 14px; line-height: 1.6;">A csatolt <b>naptárfájlt (orak.ics)</b> megnyitva az órák bekerülnek a naptáradba. Az órák előtt emlékeztetőt is küldök.
     Mindent megtalálsz a <a href="https://diakzona.hu/profil?tab=orak" style="color: #4f46e5;">profilod „Élő órák” fülén</a> is.</p>
     <p style="font-size: 14px; line-height: 1.6;">Az elektronikus számlát külön e-mailben kapod.</p>
+    <p style="font-size: 13px; line-height: 1.6; color: #475569;">Ha nem tudsz részt venni egy órán, legalább 24 órával előtte írj a kapcsolat@diakzona.hu címre: visszakapod az óra díját, vagy átteheted egy másik órára. Az órákról nem készül felvétel. Részletek: <a href="https://diakzona.hu/felhasznalasi-feltetelek" style="color: #4f46e5;">Felhasználási feltételek, 10. pont</a>.</p>
     <p style="font-size: 15px;">Jó felkészülést, találkozunk az órán!<br/><b>Orsós István</b></p>
     <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
     <p style="font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 0;">DiákZóna © 2026 | kapcsolat@diakzona.hu<br/>Kérdés esetén válaszolj erre a levélre.</p>
