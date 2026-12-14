@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { format } from 'date-fns';
 import { hu } from 'date-fns/locale';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { BookingCalendar } from '@/components/tutoring/BookingCalendar';
@@ -433,7 +434,16 @@ export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath }: T
                 </p>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
+                {user && (
+                  <Link
+                    to="/profil?tab=maganorak"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 text-emerald-700 hover:bg-emerald-50 font-bold text-xs px-4 py-2"
+                  >
+                    <User className="w-3.5 h-3.5" />
+                    Megnézem a profilomban
+                  </Link>
+                )}
                 <Button
                   onClick={resetBooking}
                   size="sm"

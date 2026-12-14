@@ -135,8 +135,14 @@ service cloud.firestore {
 
     // ---------- Korrepetálás ----------
     // A foglalásokat a stripeWebhook írja; a naptár a getBookedSlots function-ön át kapja az idősávokat.
+    // A diák a sajátját olvashatja (Profil → Magánóráim): a bejelentkezve foglaltat (studentId),
+    // vagy az ellenőrzött fiók-e-mailjére szólót (bejelentkezés nélkül foglalt).
     match /tutoring_bookings/{bookingId} {
-      allow read: if isAdmin();
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.get('studentId', null) == request.auth.uid)
+        || (signedIn()
+            && request.auth.token.get('email_verified', false) == true
+            && resource.data.get('studentEmail', '') == request.auth.token.get('email', '-'));
       allow write: if false;
     }
 
