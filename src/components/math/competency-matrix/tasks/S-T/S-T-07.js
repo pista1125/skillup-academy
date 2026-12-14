@@ -3,6 +3,40 @@ export default {
   contentArea: 'S',
   thinkingLevel: 'T',
   levels: {
+    4: {
+      contentSub: '4.5',
+      thinkingSub: '1.2',
+      title: 'Gombok a dobozban',
+      difficulty: 1,
+      scenario: 'Egy dobozban csak **6 kék** és **4 sárga** gomb van. Csukott szemmel kiveszünk belőle egyet.',
+      question: 'Melyik esemény **biztos**?',
+      visual: {
+        type: 'pictogram',
+        items: [
+          {
+            label: 'Kék gomb',
+            count: '🔵🔵🔵🔵🔵🔵',
+            unit: '6 db',
+            color: '#dbeafe'
+          },
+          {
+            label: 'Sárga gomb',
+            count: '🟡🟡🟡🟡',
+            unit: '4 db',
+            color: '#fef9c3'
+          }
+        ]
+      },
+      options: [
+        'Kék gombot húzunk.',
+        'Sárga gombot húzunk.',
+        'Kék vagy sárga gombot húzunk.',
+        'Zöld gombot húzunk.'
+      ],
+      answer: 'Kék vagy sárga gombot húzunk.',
+      keywords: ['valószínűség', 'biztos esemény'],
+      solution: 'Mivel a dobozban kizárólag kék és sárga gombok vannak, bármelyiket húzzuk is ki, **biztosan** kék vagy sárga lesz.'
+    },
     6: {
       contentSub: '4.5',
       thinkingSub: '1.2',
@@ -44,6 +78,38 @@ Egy érmének **csak két** kimenetele van: fej vagy írás, így mindenképp eg
 - „6-os oldala jön ki" → **HAMIS**, érmének nincs 6-os oldala.
 
 **A helyes válasz:** *Biztos, hogy fej vagy írás lesz.*`
+    },
+    8: {
+      contentSub: '4.5',
+      thinkingSub: '1.4',
+      title: 'Két pénzérme feldobása',
+      difficulty: 2,
+      scenario: 'Két szabályos pénzérmét egyszerre dobunk fel. Az összes lehetséges kimenetelt a fadiagram szemlélteti (F = fej, Í = írás).',
+      question: 'Mennyi a valószínűsége annak, hogy **legalább egy fej** lesz a két dobás között?',
+      visual: {
+        type: 'treeDiagram',
+        root: 'Dobás',
+        levels: [
+          {
+            label: '1. érme',
+            branches: ['F', 'Í']
+          },
+          {
+            label: '2. érme',
+            branches: ['F', 'Í']
+          }
+        ]
+      },
+      options: ['0,25', '0,5', '0,75', '1'],
+      answer: '0,75',
+      keywords: ['valószínűség', 'fadiagram', 'legalább egy'],
+      solution: `A 4 egyenlő esélyű kimenetel: $\\text{FF},\\ \\text{FÍ},\\ \\text{ÍF},\\ \\text{ÍÍ}$.
+
+Legalább egy fej szerepel $3$ esetben ($\\text{FF},\\ \\text{FÍ},\\ \\text{ÍF}$).
+
+$$P = \\frac{3}{4} = \\mathbf{0{,}75}.$$
+
+*A 0,5 a „pontosan egy fej” esemény valószínűsége lenne, a 0,25 pedig a „két fej” eseté.*`
     }
   }
 };

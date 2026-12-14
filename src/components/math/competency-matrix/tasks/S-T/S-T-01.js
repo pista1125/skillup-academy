@@ -3,6 +3,49 @@ export default {
   contentArea: 'S',
   thinkingLevel: 'T',
   levels: {
+    4: {
+      contentSub: '4.1',
+      thinkingSub: '1.6',
+      title: 'Kedvenc gyümölcsök a 4.a-ban',
+      difficulty: 1,
+      scenario: 'A 4.a osztály tanulói megszavazták a kedvenc gyümölcsüket. Az eredményt az oszlopdiagram mutatja.',
+      question: 'Mennyivel többen választották az **epret**, mint a **körtét**?',
+      visual: {
+        type: 'barChart',
+        yLabel: 'Tanulók (fő)',
+        yMax: 14,
+        bars: [
+          {
+            label: 'Alma',
+            value: 9,
+            color: '#ef4444'
+          },
+          {
+            label: 'Eper',
+            value: 12,
+            color: '#ec4899'
+          },
+          {
+            label: 'Banán',
+            value: 7,
+            color: '#eab308'
+          },
+          {
+            label: 'Körte',
+            value: 6,
+            color: '#22c55e'
+          }
+        ]
+      },
+      options: ['4 fővel', '5 fővel', '6 fővel', '7 fővel'],
+      answer: '6 fővel',
+      keywords: ['oszlopdiagram', 'leolvasás', 'különbség'],
+      solution: `Leolvassuk a két oszlop értékét:
+- Eper: **12 fő**
+- Körte: **6 fő**
+
+A különbség: 12 − 6 = **6 fővel** többen választották az epret.`
+    },
     6: {
       contentSub: '4.1',
       thinkingSub: '1.6',
@@ -52,6 +95,57 @@ export default {
 Az **alma** oszlopa a **8**-as értékig ér fel.
 
 **A helyes válasz: 8 tanuló.**`
+    },
+    8: {
+      contentSub: '4.1',
+      thinkingSub: '1.6',
+      title: 'Ügyfélszolgálati várakozás — oszlopdiagram',
+      difficulty: 3,
+      scenario: 'Egy városi ügyfélszolgálaton felmérték, átlagosan hány percet kell várni a sorra kerülésre az egyes kétórás idősávokban. Nóra olyan időpontban szeretne érkezni, amikor a várható várakozási idő **legfeljebb 15 perc**.',
+      question: 'Az alábbi időpontok közül melyik felel meg Nóra feltételének?',
+      visual: {
+        type: 'barChart',
+        bars: [
+          {
+            label: '8–10',
+            value: 18,
+            color: '#2563eb'
+          },
+          {
+            label: '10–12',
+            value: 32,
+            color: '#2563eb'
+          },
+          {
+            label: '12–14',
+            value: 24,
+            color: '#2563eb'
+          },
+          {
+            label: '14–16',
+            value: 12,
+            color: '#2563eb'
+          },
+          {
+            label: '16–18',
+            value: 20,
+            color: '#2563eb'
+          }
+        ],
+        xLabel: 'Idősáv (óra)',
+        yLabel: 'Várakozási idő (perc)',
+        yMax: 35
+      },
+      options: ['9:20', '11:10', '14:40', '16:30'],
+      answer: '14:40',
+      keywords: ['oszlopdiagram', 'adatleolvasás', 'időintervallum', 'legfeljebb'],
+      solution: `A „legfeljebb 15 perc” azt jelenti, hogy a várakozási idő $\\le 15$ perc.
+
+A diagramról leolvasható, hogy csak a **14–16 órás** idősávban teljesül ez ($12 \\le 15$ perc).
+
+A megadott időpontok közül a **14:40** esik ebbe az idősávba.
+
+*A 9:20 a 8–10 órás sávba esik (18 perc), ami már meghaladja a 15 percet.*`
     }
   }
 };

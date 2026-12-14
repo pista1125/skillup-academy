@@ -3,6 +3,33 @@ export default {
   contentArea: 'M',
   thinkingLevel: 'T',
   levels: {
+    4: {
+      contentSub: '1.1.2',
+      thinkingSub: '1.2',
+      title: 'Pontszámok 300 és 400 között',
+      difficulty: 2,
+      scenario: 'Egy társasjátékban **300 és 400 pont közötti** eredményért jár ezüstérem.',
+      question: 'Melyik pontszám ér ezüstérmet?',
+      visual: {
+        type: 'numberLine',
+        min: 200,
+        max: 500,
+        divisions: 3,
+        labelEvery: 1,
+        points: [
+          {
+            x: 350,
+            label: 'Ezüst'
+          }
+        ]
+      },
+      options: ['298 pont', '345 pont', '402 pont', '435 pont'],
+      answer: '345 pont',
+      keywords: ['intervallum', 'számegyenes', 'összehasonlítás'],
+      solution: `A 300-nál nagyobb és 400-nál kisebb számot keressük.
+
+300 < **345** < 400, tehát a **345 pont** ér ezüstérmet.`
+    },
     6: {
       contentSub: '1.1.2',
       thinkingSub: '1.2',
@@ -43,6 +70,31 @@ A $[2;\\,5]$ zárt intervallum azt jelenti, hogy $2 \\le x \\le 5$.
 - $6{,}0 > 5$ → nem benne.
 
 **A helyes válasz: 3,5.**`
+    },
+    8: {
+      contentSub: '1.1.2',
+      thinkingSub: '1.2',
+      title: 'Intervallumba eső racionális szám',
+      difficulty: 2,
+      scenario: 'A −1,5 és a −0,8 közötti nyílt intervallumba eső számokat vizsgáljuk a számegyenesen.',
+      question: 'Az alábbiak közül melyik szám esik a **−1,5** és **−0,8** közé?',
+      visual: {
+        type: 'numberLine',
+        min: -2,
+        max: 0,
+        divisions: 10,
+        labelEvery: 5,
+        points: []
+      },
+      options: ['−1,25', '−1,6', '−0,75', '−0,5'],
+      answer: '−1,25',
+      keywords: ['intervallum', 'negatív számok', 'összehasonlítás'],
+      solution: `A keresett számra igaznak kell lennie, hogy $-1{,}5 < x < -0{,}8$.
+
+Negatív számoknál a nagyobb abszolút értékű szám a kisebb:
+- $-1{,}6 < -1{,}5$ (balra esik),
+- $-0{,}75 > -0{,}8$ és $-0{,}5 > -0{,}8$ (jobbra esnek),
+- $-1{,}5 < \\mathbf{-1{,}25} < -0{,}8$ (az intervallumba esik).`
     }
   }
 };

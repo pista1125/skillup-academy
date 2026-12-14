@@ -3,6 +3,47 @@ export default {
   contentArea: 'M',
   thinkingLevel: 'A',
   levels: {
+    4: {
+      contentSub: '1.2.3',
+      thinkingSub: '2.3',
+      title: 'Palacsinta több főre',
+      difficulty: 3,
+      scenario: 'A palacsintarecept **2 főre** szól, de Anya vasárnap **6 főre** süt palacsintát.',
+      question: 'Hány gramm lisztre lesz szüksége?',
+      visual: {
+        type: 'recipe',
+        servingsOriginal: 2,
+        servingsTarget: 6,
+        highlight: 'Liszt',
+        ingredients: [
+          {
+            name: 'Liszt',
+            amount: 150,
+            unit: 'g'
+          },
+          {
+            name: 'Tej',
+            amount: 2,
+            unit: 'dl'
+          },
+          {
+            name: 'Tojás',
+            amount: 1,
+            unit: 'db'
+          }
+        ]
+      },
+      options: ['300 g', '450 g', '600 g', '900 g'],
+      answer: '450 g',
+      keywords: ['arányosítás', 'recept', 'szorzás'],
+      solution: `Nézzük meg, hányszor annyi emberre süt Anya:
+6 : 2 = **3-szor** annyira.
+
+Ezért a liszt mennyiségét is 3-mal kell megszorozni:
+150 · 3 = **450 g**.
+
+*Vigyázz: ne 6-tal szorozz (900 g), mert a recept már 2 főre szól, nem 1 főre!*`
+    },
     6: {
       contentSub: '1.2.3',
       thinkingSub: '2.3',
@@ -42,6 +83,38 @@ export default {
 2. Banán 3 rész: $3 \\cdot 1{,}5 = 4{,}5$ kg.
 
 **A helyes válasz: 4,5 kg.**`
+    },
+    8: {
+      contentSub: '1.2.3',
+      thinkingSub: '2.3',
+      title: 'Szörphígítási arányok',
+      difficulty: 5,
+      scenario: 'Egy málnaszörp flakonján az ajánlott hígítási arány **1 : 6** (1 rész szörphöz 6 rész víz). Bence négy különböző kancsóban próbálta ki a keverést a táblázat szerint.',
+      question: 'Melyik kancsóban lett az ital **édesebb** (töményebb), mint az ajánlott 1 : 6 arányú keverék?',
+      visual: {
+        type: 'table',
+        caption: 'Keverési próbák (szörp és víz)',
+        headers: ['Kancsó', 'Szörp', 'Víz'],
+        rows: [
+          ['A', '2 dl', '14 dl'],
+          ['B', '3 dl', '18 dl'],
+          ['C', '2,5 dl', '14 dl'],
+          ['D', '1,5 dl', '10 dl']
+        ]
+      },
+      options: ['A kancsó', 'B kancsó', 'C kancsó', 'D kancsó'],
+      answer: 'C kancsó',
+      keywords: ['arányszámítás', '1-hez viszonyított arány', 'hígítás'],
+      solution: `Számítsuk ki minden kancsónál, hogy **1 dl szörpre** hány dl víz jut (minél kevesebb víz, annál édesebb):
+
+- **A:** $14 : 2 = 7$ dl víz ($1 : 7$, hígabb)
+- **B:** $18 : 3 = 6$ dl víz ($1 : 6$, pontosan olyan)
+- **C:** $14 : 2{,}5 = 5{,}6$ dl víz ($1 : 5{,}6$, **édesebb**)
+- **D:** $10 : 1{,}5 \\approx 6{,}67$ dl víz (hígabb)
+
+A helyes válasz a **C kancsó**.
+
+*Sokan tévesen a legnagyobb szörpmennyiséget (B: 3 dl) választják, de az arány a szörp és a víz hányadosától függ.*`
     }
   }
 };
