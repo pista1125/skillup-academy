@@ -50,6 +50,7 @@ import { MathActivityRouter } from '@/components/math/activities';
 const CompetencyMatrixHub = lazy(() => import("@/components/math/competency-matrix/CompetencyMatrixHub")) as any;
 const GraduationPrep = lazy(() => import("@/components/math/graduation/GraduationPrep")) as any;
 const AdmissionPrep = lazy(() => import("@/components/math/admission/AdmissionPrep")) as any;
+const TutoringPanel = lazy(() => import("@/components/tutoring/TutoringPanel").then(m => ({ default: m.TutoringPanel })));
 const MaterialGallery = lazy(() => import("@/components/math/shared/MaterialGallery").then(m => ({ default: m.MaterialGallery }))) as any;
 const LessonViewer = lazy(() => import("@/components/math/shared/LessonViewer").then(m => ({ default: m.LessonViewer }))) as any;
 
@@ -125,7 +126,8 @@ import {
   Pizza,
   Thermometer,
   Blocks,
-  Lock
+  Lock,
+  Video
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { AppHeader } from '@/components/layout/AppHeader';
@@ -415,6 +417,19 @@ type ActivityType =
   | 'smart-whiteboard' | 'algebra' | 'g7-rational-numbers' | 'g7-expression-usage' | 'geometry'
   | (string & {});
 
+/** A korrepetálás-űrlap kezdőértékei az évfolyamból (BookingForm GRADE_OPTIONS / TOPIC_SUGGESTIONS szerint). */
+const tutoringDefaults = (grade: GradeLevel | null): { gradeLevel?: string; topic: string } => {
+  const general = 'Általános matematika korrepetálás';
+  if (typeof grade === 'number') {
+    if (grade <= 4) return { gradeLevel: '1-4. Osztály (Alsó tagozat)', topic: general };
+    if (grade === 8) return { gradeLevel: '8. Osztály (Nyolcévfolyamos / Felvételi)', topic: 'Középiskolai felvételi felkészítő' };
+    return { gradeLevel: `${grade}. Osztály`, topic: general };
+  }
+  if (grade === 'high-1' || grade === 'high-2') return { gradeLevel: '9-10. Osztály (Középiskola)', topic: general };
+  if (grade === 'high-3' || grade === 'high-4') return { gradeLevel: '11-12. Osztály (Érettségi felkészítés)', topic: 'Érettségi felkészítő (Közép / Emelt)' };
+  return { topic: general };
+};
+
 const gradeToSlug = (grade: GradeLevel): string => {
   if (grade === 'graduation') return 'erettsegi';
   if (grade === 'admission') return 'felveteli';
@@ -514,6 +529,27 @@ export default function MathPage() {
   }, [view, selectedGrade, activeGrade5TopicId, activeGrade5SubSectionId]);
   const [isGrade5MobileMenuOpen, setIsGrade5MobileMenuOpen] = useState(false);
   const [isTutoringModalOpen, setIsTutoringModalOpen] = useState(false);
+  /** Online korrepetálás az 1–12. évfolyam jobb oldali tartalomrészében (?ful=korrepetalas). */
+  const [isTutoringOpen, setIsTutoringOpen] = useState(false);
+
+  // A ?ful=korrepetalas paramétert history.replaceState-tel írjuk, hogy a router-effekt ne fusson újra (és ne állítsa vissza a témakört).
+  const setTutoringParam = (on: boolean) => {
+    const params = new URLSearchParams(window.location.search);
+    if (on) params.set('ful', 'korrepetalas'); else params.delete('ful');
+    const qs = params.toString();
+    window.history.replaceState(window.history.state, document.title, window.location.pathname + (qs ? `?${qs}` : ''));
+  };
+  const openTutoring = () => {
+    setIsTutoringOpen(true);
+    setTutoringParam(true);
+    setIsGrade5MobileMenuOpen(false);
+  };
+  /** Témakör/alszekció kattintásakor: vissza a tananyaghoz. */
+  const closeTutoring = () => {
+    if (!isTutoringOpen) return;
+    setIsTutoringOpen(false);
+    setTutoringParam(false);
+  };
 
   const isUpperGradeLayout = selectedGrade !== null && (
     typeof selectedGrade === 'number' ||
@@ -604,6 +640,7 @@ export default function MathPage() {
     const grade = slugToGrade(gradeParam || '');
     if (grade) {
       setSelectedGrade(grade);
+      setIsTutoringOpen(new URLSearchParams(location.search).get('ful') === 'korrepetalas');
       const defaultTopic = grade === 'high-4' ? 'g12-tergeometria' : grade === 'high-3' ? 'g11-trigonometria' : grade === 'high-2' ? 'g10-logika' : grade === 'high-1' ? 'g9-kombinatorika-halmazok' : grade === 8 ? 'g8-numbers-letters' : grade === 7 ? 'g7-logic' : grade === 6 ? 'g6-integers-divisibility' : grade === 5 ? 'g5-integers' : 'materials';
       if (topicParam) {
         setSelectedTopic(topicParam);
@@ -1298,8 +1335,29 @@ export default function MathPage() {
 
                   {/* Sidebar Nav */}
                   <nav className="flex-1 overflow-y-auto p-3 space-y-2.5 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
+                    {/* Online korrepetálás – kiemelt gomb a menü elején (a jobb oldalon nyílik meg) */}
+                    <button
+                      onClick={openTutoring}
+                      title="Online korrepetálás"
+                      className={cn(
+                        "w-full text-left rounded-xl transition-all flex items-center gap-2.5 border",
+                        isSidebarCollapsed ? "p-2.5 justify-center" : "p-3",
+                        isTutoringOpen
+                          ? "bg-gradient-to-r from-emerald-500 to-teal-500 border-emerald-400 text-white shadow-md shadow-emerald-100"
+                          : "bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200 text-emerald-900 hover:from-emerald-100 hover:to-teal-100"
+                      )}
+                    >
+                      <Video className="w-5 h-5 shrink-0" />
+                      {!isSidebarCollapsed && (
+                        <span className="min-w-0">
+                          <span className="block font-black text-xs">Online korrepetálás</span>
+                          <span className="block text-[10px] opacity-80">Egyéni óra · Google Meet</span>
+                        </span>
+                      )}
+                    </button>
+
                     {currentGradeTopics.map((topic) => {
-                      const isTopicActive = activeGrade5TopicId === topic.id;
+                      const isTopicActive = !isTutoringOpen && activeGrade5TopicId === topic.id;
                       const hasSubsections = topic.subsections && topic.subsections.length > 0;
                       const isExpanded = expandedTopicId === topic.id;
 
@@ -1307,7 +1365,9 @@ export default function MathPage() {
                         <div key={topic.id} className="space-y-1">
                           <button
                             onClick={() => {
-                              if (isExpanded) {
+                              const wasTutoring = isTutoringOpen;
+                              closeTutoring();
+                              if (isExpanded && !wasTutoring) {
                                 setExpandedTopicId(null);
                               } else {
                                 setActiveGrade5TopicId(topic.id);
@@ -1348,11 +1408,11 @@ export default function MathPage() {
                           {isExpanded && !isSidebarCollapsed && hasSubsections && (
                             <div className="pl-2 pr-1 py-1 border-l-2 border-purple-300 space-y-1 ml-3 mt-1 animate-in fade-in-50 slide-in-from-top-1 duration-150">
                               {topic.subsections.map((sub: any) => {
-                                const isSubActive = activeGrade5SubSectionId === sub.id;
+                                const isSubActive = !isTutoringOpen && activeGrade5SubSectionId === sub.id;
                                 return (
                                   <button
                                     key={sub.id}
-                                    onClick={() => setActiveGrade5SubSectionId(sub.id)}
+                                    onClick={() => { closeTutoring(); setActiveGrade5SubSectionId(sub.id); }}
                                     className={cn(
                                       "w-full text-left py-2 pr-3 rounded-lg text-xs font-bold transition-all flex items-center justify-between",
                                       isSubActive
@@ -1421,7 +1481,7 @@ export default function MathPage() {
                         Témakörök
                       </span>
                       <span className="bg-purple-100 text-purple-900 text-[10px] font-black px-2.5 py-0.5 rounded-full truncate">
-                        {activeTopic.title}
+                        {isTutoringOpen ? 'Online korrepetálás' : activeTopic.title}
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 text-slate-800 flex-shrink-0">
@@ -1446,8 +1506,26 @@ export default function MathPage() {
                     </div>
 
                     <nav className="space-y-2.5">
+                      {/* Online korrepetálás – kiemelt gomb a menü elején (a jobb oldalon nyílik meg) */}
+                      <button
+                        onClick={openTutoring}
+                        title="Online korrepetálás"
+                        className={cn(
+                          "w-full text-left p-3 rounded-2xl transition-all flex items-center gap-2.5 border",
+                          isTutoringOpen
+                            ? "bg-gradient-to-r from-emerald-500 to-teal-500 border-emerald-400 text-white shadow-md shadow-emerald-100"
+                            : "bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200 text-emerald-900 hover:from-emerald-100 hover:to-teal-100"
+                        )}
+                      >
+                        <Video className="w-5 h-5 shrink-0" />
+                        <span className="min-w-0">
+                          <span className="block font-black text-xs">Online korrepetálás</span>
+                          <span className="block text-[10px] opacity-80">Egyéni óra · Google Meet</span>
+                        </span>
+                      </button>
+
                       {currentGradeTopics.map((topic) => {
-                        const isTopicActive = activeGrade5TopicId === topic.id;
+                        const isTopicActive = !isTutoringOpen && activeGrade5TopicId === topic.id;
                         const hasSubsections = topic.subsections && topic.subsections.length > 0;
                         const isExpanded = expandedTopicId === topic.id;
 
@@ -1455,7 +1533,9 @@ export default function MathPage() {
                           <div key={topic.id} className="space-y-1">
                             <button
                               onClick={() => {
-                                if (isExpanded) {
+                                const wasTutoring = isTutoringOpen;
+                                closeTutoring();
+                                if (isExpanded && !wasTutoring) {
                                   setExpandedTopicId(null);
                                 } else {
                                   setActiveGrade5TopicId(topic.id);
@@ -1487,11 +1567,12 @@ export default function MathPage() {
                             {isExpanded && hasSubsections && (
                               <div className="pl-3 pr-1 py-1 border-l-2 border-purple-300 space-y-1.5 ml-4 mt-1.5 animate-in fade-in-50 slide-in-from-top-1 duration-150">
                                 {topic.subsections.map((sub: any) => {
-                                  const isSubActive = activeGrade5SubSectionId === sub.id;
+                                  const isSubActive = !isTutoringOpen && activeGrade5SubSectionId === sub.id;
                                   return (
                                     <button
                                       key={sub.id}
                                       onClick={() => {
+                                        closeTutoring();
                                         setActiveGrade5SubSectionId(sub.id);
                                         setIsGrade5MobileMenuOpen(false);
                                       }}
@@ -1518,6 +1599,18 @@ export default function MathPage() {
 
                 {/* Right Content Area */}
                 <main className="flex-1 bg-slate-50/30 p-6 md:p-8 pb-16 lg:pb-8 overflow-y-auto h-full scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
+                  {isTutoringOpen ? (
+                    <div className="max-w-6xl mx-auto">
+                      <Suspense fallback={<div className="py-24 text-center text-slate-400 text-sm font-bold animate-pulse">Betöltés…</div>}>
+                        <TutoringPanel
+                          key={String(selectedGrade)}
+                          initialGradeLevel={tutoringDefaults(selectedGrade).gradeLevel}
+                          initialTopic={tutoringDefaults(selectedGrade).topic}
+                          returnPath={`/${gradeToSlug(selectedGrade)}`}
+                        />
+                      </Suspense>
+                    </div>
+                  ) : (
                   <div className="max-w-6xl mx-auto space-y-8">
                     {/* Header Card */}
                     <div className="bg-white border border-slate-200/80 rounded-3xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm">
@@ -1553,6 +1646,7 @@ export default function MathPage() {
                       )}
                     </div>
                   </div>
+                  )}
                 </main>
               </div>
             );

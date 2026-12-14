@@ -608,7 +608,16 @@ export const createStripeCheckoutSession = onRequest({ cors: true }, async (req,
       date,
       timeSlot,
       amount = 5000,
+      returnPath = '',
     } = req.body || {};
+
+    // Visszatérés a foglalást indító évfolyam-oldalra (?ful=korrepetalas). Csak egyszerű, saját útvonal
+    // fogadható el (betűk, számok, kötőjel, perjel) – különben a régi /korrepetalas oldal.
+    const safeReturnPath =
+      typeof returnPath === 'string' && returnPath.length <= 120 && /^\/[a-z0-9-]+(\/[a-z0-9-]+)*$/i.test(returnPath)
+        ? returnPath
+        : null;
+    const returnBase = safeReturnPath ? `${safeReturnPath}?ful=korrepetalas&` : '/korrepetalas?';
 
     if (!studentEmail || !studentName || !date || !timeSlot) {
       res.status(400).json({ error: 'Missing required booking fields (studentEmail, studentName, date, timeSlot)' });
@@ -636,8 +645,8 @@ export const createStripeCheckoutSession = onRequest({ cors: true }, async (req,
         },
       ],
       mode: 'payment',
-      success_url: `${origin}/korrepetalas?payment=success&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/korrepetalas?payment=cancelled`,
+      success_url: `${origin}${returnBase}payment=success&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}${returnBase}payment=cancelled`,
       metadata: {
         studentId: studentId || '',
         studentName,

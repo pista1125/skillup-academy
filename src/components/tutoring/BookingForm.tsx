@@ -18,6 +18,7 @@ interface BookingFormProps {
 }
 
 const GRADE_OPTIONS = [
+  '1-4. Osztály (Alsó tagozat)',
   '5. Osztály',
   '6. Osztály',
   '7. Osztály',

@@ -83,7 +83,7 @@ export async function createTutoringBooking(booking: Omit<BookingData, 'id' | 'c
  * Initiate Stripe Checkout session for tutoring payment (5000 HUF).
  */
 export async function createStripeBookingSession(
-  booking: Omit<BookingData, 'id' | 'createdAt' | 'status'>,
+  booking: Omit<BookingData, 'id' | 'createdAt' | 'status'> & { returnPath?: string },
   amount = 5000
 ): Promise<{ url: string; sessionId?: string }> {
   const functionUrl = 'https://createstripecheckoutsession-ljp5sa765q-uc.a.run.app';
@@ -103,6 +103,7 @@ export async function createStripeBookingSession(
       notes: booking.notes || '',
       date: booking.date,
       timeSlot: booking.timeSlot,
+      returnPath: booking.returnPath || '',
       amount,
     }),
   });

@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import { Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SidebarMenu } from '@/components/SidebarMenu';
 import { UserMenu } from '@/components/auth/UserMenu';
@@ -13,7 +12,7 @@ interface AppHeaderProps {
 }
 
 /**
- * Közös, ragadós fejléc (főoldal, profil, korrepetálás).
+ * Közös, ragadós fejléc (főoldal, profil, korrepetálás-oldal).
  * Bal oldalt menü + logó + keresés, jobb oldalt szöveges linkek, egyetlen kiemelt gomb (Online kvíz) és a profil.
  */
 export function AppHeader({ onHome }: AppHeaderProps) {
@@ -44,15 +43,6 @@ export function AppHeader({ onHome }: AppHeaderProps) {
 
           <nav className="flex items-center gap-1 sm:gap-1.5 lg:gap-2 shrink-0" aria-label="Fő navigáció">
             <ExploreMenu />
-            <Button
-              variant="ghost"
-              onClick={() => navigate('/korrepetalas')}
-              className="text-white/90 hover:text-white hover:bg-white/10 font-bold h-8 sm:h-9 px-2 md:px-3 rounded-lg flex items-center gap-1.5 border border-white/20 md:border-transparent"
-              title="Online korrepetálás"
-            >
-              <Video className="w-4 h-4 shrink-0 md:hidden" />
-              <span className="hidden md:inline text-sm">Online korrepetálás</span>
-            </Button>
             <Button
               variant="secondary"
               onClick={() => { window.location.assign('https://kviz.diakzona.hu/'); }}

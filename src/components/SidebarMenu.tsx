@@ -9,7 +9,7 @@ import {
     SheetTrigger,
     SheetClose,
 } from "@/components/ui/sheet";
-import { Menu, Info, Mail, ShieldCheck, FileText, ChevronRight, LogOut, UserCircle, LogIn, Video, Shield } from "lucide-react";
+import { Menu, Info, Mail, ShieldCheck, FileText, ChevronRight, LogOut, UserCircle, LogIn, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from './auth/AuthModal';
@@ -45,7 +45,6 @@ export function SidebarMenu() {
     }, [user, isAdmin]);
 
     const menuItems = [
-        { label: 'Online Korrepetálás', icon: <Video className="w-5 h-5 text-purple-500" />, href: '/korrepetalas' },
         {
             label: 'Online Kvíz',
             icon: (
