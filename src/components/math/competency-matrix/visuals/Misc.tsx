@@ -282,8 +282,9 @@ export function TreeDiagram({ root = '', levels = [] }) {
   const padL = levelLabelsShown ? 110 : 20;
   const H = 80 + L.length * 80;
 
-  const rootNode = { label: root, x: padL + (W - padL) / 2, y: 32, level: -1, children: [] };
-  const allNodes = [rootNode];
+  type TreeNode = { label: string; x: number; y: number; level: number; parent?: TreeNode; children: TreeNode[] };
+  const rootNode: TreeNode = { label: root, x: padL + (W - padL) / 2, y: 32, level: -1, children: [] };
+  const allNodes: TreeNode[] = [rootNode];
 
   function build(parents, level) {
     if (level >= L.length) return;
@@ -314,7 +315,7 @@ export function TreeDiagram({ root = '', levels = [] }) {
         </text>
       ))}
       {allNodes.slice(1).map((n, i) => (
-        <line key={'l'+i} x1={n.parent.x} y1={n.parent.y+12} x2={n.x} y2={n.y-12} stroke="#94a3b8" strokeWidth="1.5"/>
+        <line key={'l'+i} x1={n.parent!.x} y1={n.parent!.y+12} x2={n.x} y2={n.y-12} stroke="#94a3b8" strokeWidth="1.5"/>
       ))}
       {allNodes.map((n, i) => (
         <g key={'n'+i}>

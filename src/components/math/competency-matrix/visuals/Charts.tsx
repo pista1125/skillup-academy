@@ -263,13 +263,13 @@ export function ScatterPlot({ points = [], xMin = 0, xMax = 10, yMin = 0, yMax =
 export function Histogram({ bins = [], bars, xLabel = '', yLabel = '' }) {
   // Accept either bins:[{range,mid,count}] or bars:[{label,value}]
   const source = bars && bars.length ? bars : bins.map((b) => ({ label: b.range ?? String(b.mid ?? b.label ?? ''), value: b.count ?? b.value ?? 0, color: b.color || '#2563eb' }));
-  return <BarChart bars={source} xLabel={xLabel} yLabel={yLabel} yMin={0} />;
+  return <BarChart bars={source} xLabel={xLabel} yLabel={yLabel} yMax={undefined} yMin={0} />;
 }
 
 // ============ Dot plot ============
 export function DotPlot({ values, dots, xMin, xMax, min, max, label = '', xLabel }) {
   // Normalize: if `dots:[{x,count}]` is given, convert; else use `values`
-  const freq = {};
+  const freq: Record<number, number> = {};
   if (dots && dots.length) {
     dots.forEach((d) => { freq[d.x] = (freq[d.x] || 0) + d.count; });
   } else if (values && values.length) {

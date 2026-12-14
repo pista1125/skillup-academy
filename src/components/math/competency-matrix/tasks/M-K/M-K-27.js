@@ -50,22 +50,26 @@ Zsombor 5 000 Ft-ból fizet, így marad:
         type: 'comparison',
         items: [
           {
-            label: 'Lépés 1',
-            formula: '80 × 1.25',
-            result: '100 Ft'
+            label: 'Kiinduló ár',
+            formula: '80 Ft'
           },
           {
-            label: 'Lépés 2',
-            formula: '100 × 0.70',
-            result: '70 Ft'
+            label: '1. lépés',
+            formula: 'emelés: + 25%'
+          },
+          {
+            label: '2. lépés',
+            formula: 'az új árból: − 30%'
           }
         ]
       },
       options: ['60 Ft', '70 Ft', '76 Ft', '80 Ft'],
       answer: '70 Ft',
       keywords: ['százalékszámítás', 'több lépés'],
-      solution: `1. lépés: 80 × 1.25 = 100.
-2. lépés: 100 × 0.70 = **70**.`
+      solution: `1. lépés: a 25%-os emelés után az ár $80 \\cdot 1{,}25 = 100$ Ft.
+2. lépés: a 30%-os csökkentés után $100 \\cdot 0{,}70 =$ **70 Ft**.
+
+*Vigyázz: a két változás nem „oltja ki” egymást (+25% − 30% nem −5%), mert a második százalék már az új, 100 Ft-os árra vonatkozik. Ezért nem 76 Ft a válasz.*`
     },
     8: {
       contentSub: '1.2.1',
