@@ -166,6 +166,21 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Az óra PDF-je base64-darabokban: csak admin és az adott alkalomra regisztrált diák.
+    // (Nem a Storage-ban, mert ott a globális szabály mindent nyilvánossá tesz.)
+    function registeredFor(sessionId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/live_registrations/$(request.auth.uid + '__' + sessionId));
+    }
+    match /live_materials/{sessionId} {
+      allow read: if isAdmin() || registeredFor(sessionId);
+      allow write: if isAdmin();
+      match /chunks/{chunkId} {
+        allow read: if isAdmin() || registeredFor(sessionId);
+        allow write: if isAdmin();
+      }
+    }
+
     // Megrendelések naplója: csak a function írja.
     match /live_orders/{orderId} {
       allow read: if isAdmin();

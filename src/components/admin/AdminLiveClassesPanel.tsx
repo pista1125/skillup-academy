@@ -226,7 +226,7 @@ function SessionRow({ session, regs }: { session: LiveSession; regs: LiveRegistr
 
   const openPdf = () => {
     if (!session.materialPath) return;
-    void liveMaterialUrl(session.materialPath).then((u) => window.open(u, '_blank', 'noopener')).catch((e) => toast.error(e.message));
+    void liveMaterialUrl(session.id).then((u) => window.open(u, '_blank', 'noopener')).catch((e) => toast.error(e.message));
   };
 
   return (

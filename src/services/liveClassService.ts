@@ -1,7 +1,9 @@
 import {
   Timestamp,
   collection,
+  deleteDoc,
   doc,
+  getDoc,
   getDocs,
   onSnapshot,
   orderBy,
@@ -11,8 +13,7 @@ import {
   updateDoc,
   writeBatch,
 } from 'firebase/firestore';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { db, storage } from '@/lib/firebase';
+import { db } from '@/lib/firebase';
 import {
   DEFAULT_LIVE_SETTINGS,
   buildLiveSchedule,
@@ -29,7 +30,7 @@ import {
  *  - live_registrations/{uid}__{sessionId}  egy diák egy alkalomra (a webhook írja; a diák a sajátját olvassa)
  *  - live_participants/{uid}       { sessionIds[] } – a Meet-link olvasási jogához és a profilhoz
  *  - live_orders/{stripeSessionId} megrendelések naplója (admin olvas, csak a function ír)
- * Az óra PDF-je a Storage live_classes/{sessionId}.pdf útvonalán van, nem nyilvános.
+ *  - live_materials/{sessionId}(+chunks) az óra PDF-je – admin és az alkalomra regisztrált diák olvassa
  */
 
 export type LiveSessionStatus = 'scheduled' | 'cancelled';
@@ -135,17 +136,52 @@ export async function updateLiveSession(
   await updateDoc(doc(db, 'live_sessions', id), data);
 }
 
+/**
+ * Az óra PDF-je a Firestore-ban van, base64-darabokban (a dokumentumméret-korlát 1 MiB):
+ *   live_materials/{sessionId}            { chunks, size, fileName, updatedAt }
+ *   live_materials/{sessionId}/chunks/{i} { data }
+ * Szándékosan nem a Storage-ban: ott a globális szabály mindent nyilvánossá tesz, és a kivétel
+ * élesben kipróbálva letiltotta a többi fájlt is (2026-12-14).
+ */
+const CHUNK_CHARS = 700_000;
+export const MAX_MATERIAL_BYTES = 8 * 1024 * 1024;
+
+function toBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
 export async function uploadLiveMaterial(sessionId: string, file: File): Promise<void> {
-  const path = `live_classes/${sessionId}.pdf`;
-  await uploadBytes(ref(storage, path), file, { contentType: 'application/pdf' });
+  if (file.size > MAX_MATERIAL_BYTES) throw new Error('A PDF legfeljebb 8 MB lehet.');
+  const b64 = toBase64(await file.arrayBuffer());
+  const parts: string[] = [];
+  for (let i = 0; i < b64.length; i += CHUNK_CHARS) parts.push(b64.slice(i, i + CHUNK_CHARS));
+
+  const base = doc(db, 'live_materials', sessionId);
+  const old = await getDocs(collection(base, 'chunks'));
+  // Darabonként külön írás: egy batch legfeljebb 10 MiB lehet.
+  for (const d of old.docs) if (Number(d.id) >= parts.length) await deleteDoc(d.ref);
+  for (let i = 0; i < parts.length; i++) await setDoc(doc(base, 'chunks', String(i)), { data: parts[i] });
+  await setDoc(base, { chunks: parts.length, size: file.size, fileName: file.name, updatedAt: serverTimestamp() });
   await updateDoc(doc(db, 'live_sessions', sessionId), {
-    materialPath: path,
+    materialPath: `live_materials/${sessionId}`,
     materialUpdatedAt: serverTimestamp(),
   });
 }
 
-export async function liveMaterialUrl(path: string): Promise<string> {
-  return getDownloadURL(ref(storage, path));
+/** A PDF letöltése (admin, illetve az adott alkalomra regisztrált diák) → blob URL. */
+export async function liveMaterialUrl(sessionId: string): Promise<string> {
+  const base = doc(db, 'live_materials', sessionId);
+  const meta = await getDoc(base);
+  if (!meta.exists()) throw new Error('Ehhez az órához még nincs PDF.');
+  const n = Number(meta.get('chunks')) || 0;
+  const parts = await Promise.all(Array.from({ length: n }, (_, i) => getDoc(doc(base, 'chunks', String(i)))));
+  const bin = atob(parts.map((p) => String(p.get('data') || '')).join(''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
 }
 
 export function subscribeMeetLink(cb: (url: string | null) => void): () => void {
