@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GraduationCap, Home, LayoutGrid } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GraduationCap, Home, LayoutGrid, Video } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 import { graduationBlocks, graduationTopics, subtopicNumber, visibleSubtopics, findSubtopic } from './registry';
@@ -16,13 +16,14 @@ import { GradErrorLog } from './errorLog/GradErrorLog';
 import { useErrorLogSync } from './errorLog/errorLog';
 import { GradFixIt } from './fixit/GradFixIt';
 import { ProofPuzzlePage } from './oral/ProofPuzzle';
+import { LiveClassesPage } from './live/LiveClassesPage';
 
 interface GraduationPrepProps {
   onBack: () => void;
 }
 
 /** Fő nézetek: áttekintés, altéma, illetve az önálló menüpontok. */
-type View = 'overview' | 'subtopic' | 'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools' | 'formulas';
+type View = 'overview' | 'subtopic' | 'live' | 'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools' | 'formulas';
 
 type SectionGroup = 'exam' | 'practice';
 
@@ -220,6 +221,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
       if (isEmeltOnly(found.subtopic.levels) || isEmeltOnly(found.topic.levels)) setLevel('emelt');
     }
     const ful = p.get('ful');
+    if (ful === 'elo') setView('live');
     if (ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'fixit' || ful === 'mock' || ful === 'oral' || ful === 'tools' || ful === 'formulas') setView(ful);
     if (ful === 'fixit' && found) setFixitSubtopic(found.subtopic.id);
     if (found && (ful === 'quiz' || ful === 'examples' || ful === 'videos' || ful === 'ai-assistant')) setInitialTab(ful);
@@ -266,7 +268,15 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
       ? 'Matematika érettségi felkészítő'
       : view === 'subtopic'
         ? activeSubtopic?.title ?? ''
-        : SECTION_INFO[view].title;
+        : view === 'live'
+          ? 'Élő felkészítő órák'
+          : SECTION_INFO[view].title;
+
+  const openLive = () => {
+    setView('live');
+    setIsMobileMenuOpen(false);
+    if (isSidebarCollapsed) setIsSidebarCollapsed(false);
+  };
 
   const visibleSections = SECTIONS.filter((s) => s.view !== 'oral' || level === 'emelt');
   const activeSection = visibleSections.find((s) => s.view === view);
@@ -282,6 +292,30 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
   const renderSidebarContent = (showFull: boolean) => (
     <>
       <nav className="flex-1 overflow-y-auto p-3 space-y-4">
+        {/* Élő órák – kiemelt gomb a menü elején */}
+        <button
+          onClick={openLive}
+          title="Élő felkészítő órák"
+          className={cn(
+            'w-full text-left rounded-xl transition-all flex items-center gap-2.5 border',
+            showFull ? 'p-3' : 'p-2.5 justify-center',
+            view === 'live'
+              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 border-emerald-300 text-white shadow-md shadow-emerald-900/40'
+              : 'bg-gradient-to-r from-emerald-600/25 to-teal-600/20 border-emerald-400/40 text-emerald-100 hover:from-emerald-600/40 hover:to-teal-600/30',
+          )}
+        >
+          <span className="relative shrink-0">
+            <Video className="w-5 h-5" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
+          </span>
+          {showFull && (
+            <span className="min-w-0">
+              <span className="block font-black text-xs">Élő felkészítő órák</span>
+              <span className="block text-[10px] opacity-80">Google Meet · kedd és csütörtök · januártól</span>
+            </span>
+          )}
+        </button>
+
         <button
           onClick={() => {
             setView('overview');
@@ -545,6 +579,22 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
           </div>
         </header>
 
+        {view === 'overview' && (
+          <div className="px-4 sm:px-6 pt-4 max-w-5xl mx-auto w-full">
+            <button
+              onClick={openLive}
+              className="w-full text-left rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white p-4 shadow-md flex items-center gap-3 transition-colors"
+            >
+              <Video className="w-7 h-7 shrink-0" />
+              <span className="flex-1 min-w-0">
+                <span className="block font-black text-sm sm:text-base">Élő érettségi felkészítő órák januártól</span>
+                <span className="block text-xs text-emerald-50">16 hét · kedd elmélet, csütörtök érettségi feladatok · Google Meet · egy óra 3000 Ft, heti pár 5000 Ft</span>
+              </span>
+              <ChevronRight className="w-5 h-5 shrink-0" />
+            </button>
+          </div>
+        )}
+        {view === 'live' && <LiveClassesPage onOpenTopic={openTopic} />}
         {view === 'overview' && <GraduationOverview level={level} onOpenTopic={openTopic} onOpenSection={setView} />}
         {view === 'subtopic' && activeSubtopic && hasContent(activeSubtopic) && (
           <GraduationSubtopicView

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { budapestOffset, buildLiveSchedule, LIVE_WEEKS } from '@/components/math/graduation/live/schedule';
+import { budapestOffset, buildLiveSchedule, LIVE_WEEKS, priceSelection } from '@/components/math/graduation/live/schedule';
 import { graduationTopics } from '@/components/math/graduation/registry';
 import { MATH_WRITTEN_EXAMS } from '@/components/math/graduation/tools/examDates';
 
@@ -37,5 +37,28 @@ describe('élő érettségi órarend', () => {
     const known = new Set(graduationTopics.map((t) => t.id));
     ids.forEach((id) => expect(known.has(id!)).toBe(true));
     expect(ids).not.toContain('e-t10-analizis');
+  });
+});
+
+describe('élő órák árszámítása', () => {
+  const p = { priceSingle: 3000, priceWeek: 5000, priceFull: 69000 };
+  const all = buildLiveSchedule().map((s) => ({ id: s.id, week: s.week }));
+
+  it('egy alkalom 3000, egy heti pár 5000', () => {
+    expect(priceSelection([all[0]], all, p).total).toBe(3000);
+    expect(priceSelection([all[0], all[1]], all, p)).toMatchObject({ total: 5000, pairWeeks: 1, singles: 0 });
+  });
+
+  it('két különböző hét egy-egy alkalma nem heti pár', () => {
+    expect(priceSelection([all[0], all[2]], all, p)).toMatchObject({ total: 6000, pairWeeks: 0, singles: 2 });
+  });
+
+  it('az összes alkalom a teljes csomag ára', () => {
+    expect(priceSelection(all, all, p)).toMatchObject({ total: 69000, fullPackage: true, saving: 96000 - 69000 });
+  });
+
+  it('félúton a maradék alkalmak heti áron, ha az olcsóbb a csomagnál', () => {
+    const rest = all.slice(20); // 6 hét
+    expect(priceSelection(rest, rest, p)).toMatchObject({ total: 30000, fullPackage: false });
   });
 });

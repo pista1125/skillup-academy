@@ -11,6 +11,7 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
   writeBatch,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
@@ -219,3 +220,12 @@ export function toLocalInputValue(d: Date): string {
 
 export const formatSessionDate = (d: Date) =>
   d.toLocaleString('hu-HU', { month: 'long', day: 'numeric', weekday: 'long', hour: '2-digit', minute: '2-digit' });
+
+/** A bejelentkezett diák saját regisztrációi (alkalom-azonosítók). */
+export function subscribeMyRegistrations(uid: string, cb: (sessionIds: Set<string>) => void): () => void {
+  return onSnapshot(
+    query(collection(db, 'live_registrations'), where('uid', '==', uid)),
+    (snap) => cb(new Set(snap.docs.map((d) => String(d.get('sessionId') || '')))),
+    () => cb(new Set()),
+  );
+}

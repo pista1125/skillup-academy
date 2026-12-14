@@ -124,7 +124,7 @@ export function buildLiveSchedule(settings: Pick<LiveClassSettings, 'tueTime' | 
       title: last ? 'Próbaérettségi – közös megoldás' : `${w.topicTitle} – elmélet`,
       description: last
         ? 'Egy teljes középszintű feladatsor közös, időre menő megoldása és a pontozás megbeszélése.'
-        : `A ${w.week}. hét elméleti órája: a legfontosabb fogalmak, tételek és képletek, 1–2 megértető feladattal.`,
+        : `Elméleti óra: a legfontosabb fogalmak, tételek és képletek, 1–2 megértető feladattal.`,
       startsAtIso: localIso(tue, settings.tueTime),
       durationMin: settings.durationMin,
     });
@@ -147,3 +147,45 @@ export function buildLiveSchedule(settings: Pick<LiveClassSettings, 'tueTime' | 
 
 /** Forint formázás: 69 000 Ft */
 export const formatFt = (n: number) => `${n.toLocaleString('hu-HU').replace(/ /g, ' ')} Ft`;
+
+export interface PricedSession {
+  id: string;
+  week: number;
+}
+
+export interface LivePrice {
+  total: number;
+  /** a heti párként (kedd + csütörtök) számolt hetek */
+  pairWeeks: number;
+  singles: number;
+  /** a teljes csomag ára érvényesült-e */
+  fullPackage: boolean;
+  /** megtakarítás az egyenkénti árhoz képest */
+  saving: number;
+}
+
+/**
+ * Ár a kiválasztott alkalmakra. Egy héten belül a két alkalom együtt heti pár ára; a többi egyenként.
+ * Ha a diák az összes még megvásárolható alkalmat kiválasztja, legfeljebb a teljes csomag árát fizeti.
+ * FONTOS: a Cloud Function (L3) ugyanezt számolja – a kettőt együtt kell módosítani.
+ */
+export function priceSelection(
+  selected: PricedSession[],
+  purchasable: PricedSession[],
+  prices: Pick<LiveClassSettings, 'priceSingle' | 'priceWeek' | 'priceFull'>,
+): LivePrice {
+  const perWeek = new Map<number, number>();
+  selected.forEach((s) => perWeek.set(s.week, (perWeek.get(s.week) || 0) + 1));
+  let pairWeeks = 0;
+  let singles = 0;
+  perWeek.forEach((n) => {
+    pairWeeks += Math.floor(n / 2);
+    singles += n % 2;
+  });
+  const sum = pairWeeks * prices.priceWeek + singles * prices.priceSingle;
+  const ids = new Set(selected.map((s) => s.id));
+  const all = purchasable.length > 0 && purchasable.every((s) => ids.has(s.id));
+  const fullPackage = all && prices.priceFull < sum;
+  const total = fullPackage ? prices.priceFull : sum;
+  return { total, pairWeeks, singles, fullPackage, saving: selected.length * prices.priceSingle - total };
+}
