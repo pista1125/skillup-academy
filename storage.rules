@@ -2,9 +2,23 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.get('email', '') == 'pista1125@gmail.com'
+        && request.auth.token.get('email_verified', false) == true;
+    }
+
+    // Élő érettségi órák PDF-jei: nem nyilvánosak. Az admin tölti fel; a fizetett diák
+    // a Cloud Functionön át kapja meg (e-mail csatolmány / profil letöltés).
+    match /live_classes/{file=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // Minden más a korábbi szabály szerint. (A Storage-szabályok VAGY-kapcsolatban állnak,
+    // ezért a live_classes/ mappát itt ki kell zárni.)
     match /{allPaths=**} {
-      allow read: if true;
-      allow write: if request.auth != null;
+      allow read: if !allPaths.matches('live_classes/.*');
+      allow write: if request.auth != null && !allPaths.matches('live_classes/.*');
     }
   }
 }

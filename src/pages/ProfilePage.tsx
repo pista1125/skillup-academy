@@ -54,7 +54,8 @@ import {
   UserCheck,
   UserX,
   Search,
-  ChevronRight
+  ChevronRight,
+  Video
 } from 'lucide-react';
 import {
   Dialog,
@@ -106,6 +107,7 @@ const StudentAssignments = lazy(() => import('@/components/assignments/StudentAs
 const ClassAssignmentsView = lazy(() => import('@/components/assignments/ClassAssignmentsView'));
 import { AdminPaywallPanel } from '@/components/paywall/AdminPaywallPanel';
 import { AdminPasswordPanel } from '@/components/admin/AdminPasswordPanel';
+import { AdminLiveClassesPanel } from '@/components/admin/AdminLiveClassesPanel';
 import { TeacherGrantsProvider, TeacherLicenseBar, StudentGrantControl, gradeFromClassName } from '@/components/paywall/TeacherLicense';
 import { CreditCard as CreditCardIcon } from 'lucide-react';
 import { useFriends } from '@/services/friendsService';
@@ -127,7 +129,7 @@ export default function ProfilePage() {
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || '');
   const [role, setRole] = useState<'teacher' | 'student'>(profile?.role || 'student');
-  const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'friends' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall' | 'admin-passwords'>('personal');
+  const [activeTab, setActiveTab] = useState<'personal' | 'classes' | 'friends' | 'activity' | 'subscriptions' | 'settings' | 'admin-requests' | 'admin-paywall' | 'admin-passwords' | 'admin-live'>('personal');
   const friendsState = useFriends();
   /** Az Aktivitásaim fül alfülei: évfolyamos eredmények, felvételi, kiosztott feladatok. */
   const [activitySub, setActivitySub] = useState<'grades' | 'admission' | 'graduation' | 'tasks' | 'tournaments'>('grades');
@@ -156,7 +158,7 @@ export default function ProfilePage() {
     if (tab === 'felveteli' || tab === 'erettsegi' || tab === 'feladatok' || tab === 'bajnoksagok') {
       setActiveTab('activity');
       setActivitySub(tab === 'felveteli' ? 'admission' : tab === 'erettsegi' ? 'graduation' : tab === 'bajnoksagok' ? 'tournaments' : 'tasks');
-    } else if (tab && ['personal', 'classes', 'friends', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall', 'admin-passwords'].includes(tab)) {
+    } else if (tab && ['personal', 'classes', 'friends', 'activity', 'subscriptions', 'settings', 'admin-requests', 'admin-paywall', 'admin-passwords', 'admin-live'].includes(tab)) {
       setActiveTab(tab as any);
     }
   }, [location.search]);
@@ -817,6 +819,22 @@ export default function ProfilePage() {
                   >
                     <Lock className="w-4 h-4 mr-3 text-indigo-500" />
                     <span>Fizetőfal</span>
+                  </Button>
+                )}
+
+                {isAdmin && (
+                  <Button
+                    variant="ghost"
+                    onClick={() => setActiveTab('admin-live')}
+                    className={cn(
+                      "w-full justify-start rounded-2xl py-3 px-4 font-bold text-sm transition-all",
+                      activeTab === 'admin-live'
+                        ? "bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 shadow-2xs border border-teal-100 dark:border-teal-900"
+                        : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    )}
+                  >
+                    <Video className="w-4 h-4 mr-3 text-teal-500" />
+                    <span>Élő órák</span>
                   </Button>
                 )}
 
@@ -2363,6 +2381,13 @@ export default function ProfilePage() {
               {activeTab === 'admin-paywall' && isAdmin && (
                 <div className="space-y-8 animate-in fade-in duration-300">
                   <AdminPaywallPanel />
+                </div>
+              )}
+
+              {/* ADMIN: ÉLŐ ÉRETTSÉGI ÓRÁK */}
+              {activeTab === 'admin-live' && isAdmin && (
+                <div className="space-y-8 animate-in fade-in duration-300">
+                  <AdminLiveClassesPanel />
                 </div>
               )}
 

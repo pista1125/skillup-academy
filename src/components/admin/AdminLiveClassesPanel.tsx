@@ -1,0 +1,305 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { CalendarPlus, ChevronDown, ChevronUp, FileText, Loader2, Save, Upload, Users, Video } from 'lucide-react';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import {
+  DEFAULT_LIVE_SETTINGS,
+  LIVE_KIND_LABEL,
+  formatFt,
+  type LiveClassSettings,
+} from '@/components/math/graduation/live/schedule';
+import {
+  formatSessionDate,
+  liveMaterialUrl,
+  saveLiveSettings,
+  saveMeetLink,
+  seedMissingSessions,
+  subscribeAllRegistrations,
+  subscribeLiveSessions,
+  subscribeLiveSettings,
+  subscribeMeetLink,
+  toLocalInputValue,
+  updateLiveSession,
+  uploadLiveMaterial,
+  type LiveRegistration,
+  type LiveSession,
+} from '@/services/liveClassService';
+
+const card = 'rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6';
+
+/** Admin: élő érettségi órák – árak, Meet-link, órarend, PDF-ek, résztvevők. */
+export function AdminLiveClassesPanel() {
+  const [settings, setSettings] = useState<LiveClassSettings>(DEFAULT_LIVE_SETTINGS);
+  const [meet, setMeet] = useState('');
+  const [sessions, setSessions] = useState<LiveSession[] | null>(null);
+  const [regs, setRegs] = useState<LiveRegistration[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [seeding, setSeeding] = useState(false);
+
+  useEffect(() => {
+    const u1 = subscribeLiveSettings(setSettings);
+    const u2 = subscribeMeetLink((u) => setMeet(u || ''));
+    const u3 = subscribeLiveSessions(setSessions, (e) => {
+      toast.error(e.message);
+      setSessions([]);
+    });
+    const u4 = subscribeAllRegistrations(setRegs);
+    return () => { u1(); u2(); u3(); u4(); };
+  }, []);
+
+  const regsBySession = useMemo(() => {
+    const m = new Map<string, LiveRegistration[]>();
+    regs.forEach((r) => m.set(r.sessionId, [...(m.get(r.sessionId) || []), r]));
+    return m;
+  }, [regs]);
+  const uniqueStudents = useMemo(() => new Set(regs.map((r) => r.uid)).size, [regs]);
+
+  const save = async () => {
+    if (meet && !/^https:\/\/meet\.google\.com\//.test(meet.trim())) {
+      toast.error('A Meet-link https://meet.google.com/… formájú legyen.');
+      return;
+    }
+    setSaving(true);
+    try {
+      await saveLiveSettings(settings);
+      await saveMeetLink(meet);
+      toast.success('Beállítások mentve.');
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const seed = async () => {
+    setSeeding(true);
+    try {
+      const n = await seedMissingSessions(settings);
+      toast.success(n ? `${n} alkalom létrehozva.` : 'Minden alkalom megvan már.');
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setSeeding(false);
+    }
+  };
+
+  const num = (k: keyof LiveClassSettings) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setSettings((s) => ({ ...s, [k]: Number(e.target.value) || 0 }));
+
+  const weeks = useMemo(() => {
+    const m = new Map<number, LiveSession[]>();
+    (sessions || []).forEach((s) => m.set(s.week, [...(m.get(s.week) || []), s]));
+    return [...m.entries()].sort((a, b) => a[0] - b[0]);
+  }, [sessions]);
+
+  return (
+    <div className="space-y-6">
+      <div className={`${card} space-y-5`}>
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center"><Video className="w-5 h-5" /></div>
+          <div className="flex-1">
+            <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Élő érettségi órák – beállítások</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {sessions?.length ?? 0} alkalom · {regs.length} regisztráció · {uniqueStudents} diák
+            </p>
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-3">
+          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
+            <span>Egy alkalom (Ft)</span>
+            <Input type="number" value={settings.priceSingle} onChange={num('priceSingle')} />
+          </label>
+          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
+            <span>Heti pár: kedd + csütörtök (Ft)</span>
+            <Input type="number" value={settings.priceWeek} onChange={num('priceWeek')} />
+          </label>
+          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
+            <span>Teljes csomag, 32 alkalom (Ft)</span>
+            <Input type="number" value={settings.priceFull} onChange={num('priceFull')} />
+          </label>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Összehasonlítás: 32 × {formatFt(settings.priceSingle)} = {formatFt(32 * settings.priceSingle)}, 16 × {formatFt(settings.priceWeek)} = {formatFt(16 * settings.priceWeek)}.
+        </p>
+
+        <div className="grid sm:grid-cols-3 gap-3">
+          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
+            <span>Kedd, kezdés</span>
+            <Input type="time" value={settings.tueTime} onChange={(e) => setSettings((s) => ({ ...s, tueTime: e.target.value }))} />
+          </label>
+          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
+            <span>Csütörtök, kezdés</span>
+            <Input type="time" value={settings.thuTime} onChange={(e) => setSettings((s) => ({ ...s, thuTime: e.target.value }))} />
+          </label>
+          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
+            <span>Óra hossza (perc)</span>
+            <Input type="number" value={settings.durationMin} onChange={num('durationMin')} />
+          </label>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          A kezdési idő csak az órarend létrehozásakor számít; a már létrehozott alkalmak időpontját lent, egyenként lehet módosítani.
+        </p>
+
+        <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1 block">
+          <span>Google Meet-link (csak a fizetett diákok látják)</span>
+          <Input placeholder="https://meet.google.com/abc-defg-hij" value={meet} onChange={(e) => setMeet(e.target.value)} />
+        </label>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Switch checked={settings.registrationOpen} onCheckedChange={(v) => setSettings((s) => ({ ...s, registrationOpen: v }))} />
+          <span className="text-sm font-bold text-slate-700 dark:text-slate-200">
+            Regisztráció {settings.registrationOpen ? 'NYITVA' : 'zárva („Hamarosan”)'}
+          </span>
+          <div className="flex-1" />
+          <Button onClick={seed} variant="outline" disabled={seeding} className="rounded-xl">
+            {seeding ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <CalendarPlus className="w-4 h-4 mr-2" />}
+            Órarend létrehozása (hiányzók)
+          </Button>
+          <Button onClick={save} disabled={saving} className="rounded-xl bg-teal-600 hover:bg-teal-700 text-white">
+            {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
+            Mentés
+          </Button>
+        </div>
+      </div>
+
+      <div className={`${card} space-y-4`}>
+        <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Órarend</h4>
+        {sessions === null ? (
+          <Loader2 className="w-5 h-5 animate-spin text-slate-400" />
+        ) : weeks.length === 0 ? (
+          <p className="text-sm text-slate-500">Még nincs alkalom. Mentsd el a kezdési időket, majd kattints az „Órarend létrehozása” gombra.</p>
+        ) : (
+          weeks.map(([week, list]) => (
+            <div key={week} className="space-y-2">
+              <div className="text-xs font-black uppercase tracking-wide text-slate-400">{week}. hét</div>
+              {list.map((s) => <SessionRow key={s.id} session={s} regs={regsBySession.get(s.id) || []} />)}
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SessionRow({ session, regs }: { session: LiveSession; regs: LiveRegistration[] }) {
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState(session.title);
+  const [desc, setDesc] = useState(session.description);
+  const [when, setWhen] = useState(toLocalInputValue(session.startsAt));
+  const [busy, setBusy] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setTitle(session.title);
+    setDesc(session.description);
+    setWhen(toLocalInputValue(session.startsAt));
+  }, [session.title, session.description, session.startsAt]);
+
+  const cancelled = session.status === 'cancelled';
+
+  const run = async (fn: () => Promise<void>, ok: string) => {
+    setBusy(true);
+    try {
+      await fn();
+      toast.success(ok);
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) return;
+    if (f.type !== 'application/pdf') {
+      toast.error('Csak PDF tölthető fel.');
+      return;
+    }
+    void run(() => uploadLiveMaterial(session.id, f), 'PDF feltöltve.');
+  };
+
+  const openPdf = () => {
+    if (!session.materialPath) return;
+    void liveMaterialUrl(session.materialPath).then((u) => window.open(u, '_blank', 'noopener')).catch((e) => toast.error(e.message));
+  };
+
+  return (
+    <div className={`rounded-2xl border p-3 ${cancelled ? 'border-rose-300/60 bg-rose-50/50 dark:bg-rose-950/20' : 'border-slate-200 dark:border-slate-800'}`}>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${session.day === 'tue' ? 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'}`}>
+          {LIVE_KIND_LABEL[session.kind]}
+        </span>
+        <span className="text-sm font-bold text-slate-800 dark:text-slate-100">{session.title}</span>
+        {cancelled && <span className="text-[10px] font-black text-rose-600">ELMARAD</span>}
+        <span className="text-xs text-slate-500">{formatSessionDate(session.startsAt)}</span>
+        <div className="flex-1" />
+        <span className="text-xs text-slate-500 flex items-center gap-1"><Users className="w-3.5 h-3.5" />{regs.length}</span>
+        {session.materialPath ? (
+          <Button size="sm" variant="ghost" onClick={openPdf} className="h-7 text-xs"><FileText className="w-3.5 h-3.5 mr-1 text-emerald-600" />PDF</Button>
+        ) : (
+          <span className="text-[10px] text-slate-400">nincs PDF</span>
+        )}
+        <Button size="sm" variant="ghost" onClick={() => setOpen((o) => !o)} className="h-7">
+          {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </Button>
+      </div>
+
+      {open && (
+        <div className="mt-3 space-y-3">
+          <div className="grid sm:grid-cols-[1fr_auto] gap-2">
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+            <Input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
+          </div>
+          <Textarea rows={2} value={desc} onChange={(e) => setDesc(e.target.value)} />
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              disabled={busy}
+              onClick={() => run(() => updateLiveSession(session.id, { title, description: desc, startsAt: new Date(when) }), 'Alkalom mentve.')}
+              className="rounded-xl bg-teal-600 hover:bg-teal-700 text-white"
+            >
+              <Save className="w-4 h-4 mr-1" />Mentés
+            </Button>
+            <input ref={fileRef} type="file" accept="application/pdf" className="hidden" onChange={onFile} />
+            <Button size="sm" variant="outline" disabled={busy} onClick={() => fileRef.current?.click()} className="rounded-xl">
+              <Upload className="w-4 h-4 mr-1" />{session.materialPath ? 'PDF cseréje' : 'PDF feltöltése'}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={busy}
+              onClick={() => {
+                if (!cancelled && !window.confirm('Biztosan elmarad ez az óra? (A diákok értesítése a későbbi fázisban jön.)')) return;
+                void run(() => updateLiveSession(session.id, { status: cancelled ? 'scheduled' : 'cancelled' }), cancelled ? 'Újra meghirdetve.' : 'Elmaradónak jelölve.');
+              }}
+              className="rounded-xl"
+            >
+              {cancelled ? 'Mégis megtartom' : 'Elmarad'}
+            </Button>
+          </div>
+          <div>
+            <div className="text-xs font-bold text-slate-500 mb-1">Résztvevők ({regs.length})</div>
+            {regs.length === 0 ? (
+              <p className="text-xs text-slate-400">Még senki.</p>
+            ) : (
+              <ul className="text-xs text-slate-700 dark:text-slate-300 space-y-0.5">
+                {regs
+                  .slice()
+                  .sort((a, b) => a.name.localeCompare(b.name, 'hu'))
+                  .map((r) => (
+                    <li key={r.id}>{r.name || '(név nélkül)'} – {r.email}{r.source ? ` · ${r.source}` : ''}</li>
+                  ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
