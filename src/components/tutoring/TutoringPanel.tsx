@@ -90,6 +90,8 @@ export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath, gra
     notes: '',
   });
   const [submitting, setSubmitting] = useState(false);
+  /** ÁSZF 11. pont elfogadása + kérés, hogy az óra a 14 napos elállási időn belül is megtartható legyen */
+  const [agree, setAgree] = useState(false);
   const [myBookings, setMyBookings] = useState<TutoringBooking[]>([]);
   const [now, setNow] = useState(() => Date.now());
 
@@ -149,6 +151,7 @@ export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath, gra
     if (!formData.studentEmail.trim()) return void toast.error('Add meg az e-mail-címet!');
     if (!formData.studentPhone.trim()) return void toast.error('Add meg a telefonszámot!');
     if (!selectedDate || !selectedTimeSlot) return void toast.error('Hiányzik a dátum vagy az időpont!');
+    if (!agree) return void toast.error('A fizetéshez fogadd el a Felhasználási feltételeket!');
 
     setSubmitting(true);
     try {
@@ -283,11 +286,24 @@ export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath, gra
                   </button>
                 ) : (
                   <div className="space-y-2">
+                    <label className="flex items-start gap-2 text-[11px] leading-snug text-slate-600 dark:text-slate-400 cursor-pointer pb-1">
+                      <input
+                        type="checkbox"
+                        className="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0"
+                        checked={agree}
+                        onChange={(e) => setAgree(e.target.checked)}
+                      />
+                      <span>
+                        Elfogadom a{' '}
+                        <Link to="/felhasznalasi-feltetelek" target="_blank" className="underline font-bold text-emerald-700">Felhasználási feltételeket</Link>{' '}
+                        (11. pont: magánórák), és kérem, hogy az óra a 14 napos elállási időn belül is megtartható legyen. Tudomásul veszem, hogy a megtartott óra díja nem jár vissza.
+                      </span>
+                    </label>
                     <button
                       type="submit"
                       form="tutoring-form"
-                      disabled={submitting}
-                      className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-70 text-white font-bold text-sm py-3 flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20"
+                      disabled={submitting || !agree}
+                      className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm py-3 flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20"
                     >
                       {submitting ? (
                         <><Loader2 className="w-4 h-4 animate-spin" /> Átirányítás…</>

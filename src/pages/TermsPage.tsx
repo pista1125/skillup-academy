@@ -251,11 +251,32 @@ export default function TermsPage() {
                 </ul>
               </AccordionContent>
             </AccordionItem>
+            <AccordionItem value="item-private" id="maganorak" className="border-none bg-slate-50 dark:bg-slate-950/40 rounded-2xl px-6">
+              <AccordionTrigger className="hover:no-underline py-5 text-left font-black tracking-tight text-slate-800 dark:text-white flex items-center gap-3">
+                <div className="flex items-center gap-3">
+                  <Video className="w-5 h-5 text-teal-500" />
+                  <span>11. Online magánórák (egyéni korrepetálás)</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 font-medium">
+                <p>Az online magánóra egy diák és az oktató egyéni, 45 perces matematikaórája a Google Meet szolgáltatásán. Időpontot az évfolyamok oldalán, az „Online korrepetálás” menüpontban lehet foglalni.</p>
+                <ul className="list-disc list-inside space-y-1 text-sm ml-2">
+                  <li><b>Díj:</b> alkalmanként a foglaláskor feltüntetett összeg. A szolgáltató alanyi adómentes, így a feltüntetett ár a fizetendő teljes összeg. A fizetést a Stripe, Inc. kezeli; minden fizetésről elektronikus számlát küldünk.</li>
+                  <li><b>A szerződés létrejötte:</b> a foglalás bejelentkezés nélkül is lehetséges; a szerződés a sikeres fizetéssel jön létre, és a választott időpont ekkor lesz lefoglalva. A visszaigazolást, a Google Meet-linket és a számlát e-mailben küldjük el. Bejelentkezett fiókkal, illetve a fiók e-mail-címével történt foglalásnál ezek a Profil → „Magánóráim” fülön is megtalálhatók. Kiskorú diák esetén a foglalást szülő vagy gondviselő köti meg, illetve hagyja jóvá.</li>
+                  <li><b>Lemondás, áthelyezés:</b> ha legalább 24 órával az óra kezdete előtt jelzed a kapcsolat@diakzona.hu címen, választásod szerint visszakapod az óra díját, vagy egyeztetett új időpontra tesszük át. Későbbi jelzés vagy távolmaradás esetén a díj nem jár vissza.</li>
+                  <li><b>Késés:</b> késés esetén az óra a lefoglalt idősáv végéig tart; a kimaradt idő nem pótolható és nem jár érte visszatérítés.</li>
+                  <li><b>Ha az óra elmarad:</b> ha az oktató nem tudja megtartani az órát (pl. betegség vagy technikai hiba miatt), e-mailben értesítünk, és új időpontot ajánlunk. Ha az új időpont nem megfelelő számodra, visszakapod az óra díját.</li>
+                  <li><b>Elállási jog:</b> a foglalástól számított 14 napon belül indoklás nélkül elállhatsz, amíg az óra nem került megtartásra; ilyenkor a teljes díjat visszatérítjük. Mivel a foglalással kifejezetten kéred, hogy az óra a 14 napos határidőn belül is megtartható legyen, a már megtartott óra díja nem jár vissza.</li>
+                  <li><b>Felvétel:</b> az órákról nem készül felvétel, és a résztvevők sem rögzíthetik azokat.</li>
+                  <li><b>A Meet-link</b> csak az adott óra résztvevőinek szól, nem adható tovább.</li>
+                </ul>
+              </AccordionContent>
+            </AccordionItem>
             <AccordionItem value="item-10" className="border-none bg-slate-50 dark:bg-slate-950/40 rounded-2xl px-6">
               <AccordionTrigger className="hover:no-underline py-5 text-left font-black tracking-tight text-slate-800 dark:text-white flex items-center gap-3">
                 <div className="flex items-center gap-3">
                   <Building2 className="w-5 h-5 text-amber-500" />
-                  <span>11. A szolgáltató adatai</span>
+                  <span>12. A szolgáltató adatai</span>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 font-medium">
