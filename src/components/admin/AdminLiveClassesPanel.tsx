@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarPlus, ChevronDown, ChevronUp, FileText, Loader2, Mail, Save, Upload, Users, Video } from 'lucide-react';
+import { CalendarPlus, ChevronDown, ChevronUp, FileText, KeyRound, Loader2, Mail, Save, Trash2, Upload, Users, Video } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,7 @@ import {
   type LiveClassSettings,
 } from '@/components/math/graduation/live/schedule';
 import {
+  deleteTeacherMaterial,
   formatSessionDate,
   liveMaterialUrl,
   saveLiveSettings,
@@ -25,12 +26,16 @@ import {
   subscribeLiveSessions,
   subscribeLiveSettings,
   subscribeMeetLink,
+  subscribeTeacherMaterials,
+  teacherMaterialUrl,
   toLocalInputValue,
   updateLiveSession,
   uploadLiveMaterial,
+  uploadTeacherMaterial,
   type LiveOrder,
   type LiveRegistration,
   type LiveSession,
+  type TeacherMaterialMeta,
 } from '@/services/liveClassService';
 
 const card = 'rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6';
@@ -44,6 +49,7 @@ export function AdminLiveClassesPanel() {
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
   const [orders, setOrders] = useState<LiveOrder[]>([]);
+  const [teacher, setTeacher] = useState<Map<string, TeacherMaterialMeta>>(new Map());
   const paidTotal = useMemo(() => orders.filter((o) => o.status === 'paid').reduce((s, o) => s + o.amount, 0), [orders]);
 
   useEffect(() => {
@@ -55,7 +61,8 @@ export function AdminLiveClassesPanel() {
     });
     const u4 = subscribeAllRegistrations(setRegs);
     const u5 = subscribeLiveOrders(setOrders);
-    return () => { u1(); u2(); u3(); u4(); u5(); };
+    const u6 = subscribeTeacherMaterials(setTeacher);
+    return () => { u1(); u2(); u3(); u4(); u5(); u6(); };
   }, []);
 
   const regsBySession = useMemo(() => {
@@ -237,7 +244,7 @@ export function AdminLiveClassesPanel() {
           weeks.map(([week, list]) => (
             <div key={week} className="space-y-2">
               <div className="text-xs font-black uppercase tracking-wide text-slate-400">{week}. hét</div>
-              {list.map((s) => <SessionRow key={s.id} session={s} regs={regsBySession.get(s.id) || []} allSessions={sessions || []} regsBySession={regsBySession} />)}
+              {list.map((s) => <SessionRow key={s.id} session={s} regs={regsBySession.get(s.id) || []} allSessions={sessions || []} regsBySession={regsBySession} teacherFile={teacher.get(s.id) || null} />)}
             </div>
           ))
         )}
@@ -286,11 +293,13 @@ function SessionRow({
   regs,
   allSessions,
   regsBySession,
+  teacherFile,
 }: {
   session: LiveSession;
   regs: LiveRegistration[];
   allSessions: LiveSession[];
   regsBySession: Map<string, LiveRegistration[]>;
+  teacherFile: TeacherMaterialMeta | null;
 }) {
   const moveTargets = (r: LiveRegistration) => {
     const now = Date.now();
@@ -308,6 +317,7 @@ function SessionRow({
   const [when, setWhen] = useState(toLocalInputValue(session.startsAt));
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const teacherRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setTitle(session.title);
@@ -340,6 +350,21 @@ function SessionRow({
     void run(() => uploadLiveMaterial(session.id, f), 'PDF feltöltve.');
   };
 
+  const onTeacherFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) return;
+    if (f.type !== 'application/pdf') {
+      toast.error('Csak PDF tölthető fel.');
+      return;
+    }
+    void run(() => uploadTeacherMaterial(session.id, f), 'Tanári anyag feltöltve (csak te látod).');
+  };
+
+  const openTeacher = () => {
+    void teacherMaterialUrl(session.id).then((u) => window.open(u, '_blank', 'noopener')).catch((e) => toast.error(e.message));
+  };
+
   const openPdf = () => {
     if (!session.materialPath) return;
     void liveMaterialUrl(session.id).then((u) => window.open(u, '_blank', 'noopener')).catch((e) => toast.error(e.message));
@@ -360,6 +385,11 @@ function SessionRow({
           <Button size="sm" variant="ghost" onClick={openPdf} className="h-7 text-xs"><FileText className="w-3.5 h-3.5 mr-1 text-emerald-600" />PDF</Button>
         ) : (
           <span className="text-[10px] text-slate-400">nincs PDF</span>
+        )}
+        {teacherFile && (
+          <Button size="sm" variant="ghost" onClick={openTeacher} className="h-7 text-xs" title={'Tanári anyag (csak admin): ' + teacherFile.fileName}>
+            <KeyRound className="w-3.5 h-3.5 mr-1 text-violet-600" />Kulcs
+          </Button>
         )}
         <Button size="sm" variant="ghost" onClick={() => setOpen((o) => !o)} className="h-7">
           {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -451,6 +481,39 @@ function SessionRow({
           <p className="text-[11px] text-slate-400">
             Automatikus emlékeztető: 24 órával előtte (a PDF-fel, ha addig feltöltöd) és 1 órával előtte.
           </p>
+          <div className="rounded-xl border border-violet-200 dark:border-violet-900/60 bg-violet-50/60 dark:bg-violet-950/20 p-2.5 flex flex-wrap items-center gap-2">
+            <KeyRound className="w-4 h-4 text-violet-600" />
+            <div className="text-xs">
+              <div className="font-bold text-violet-800 dark:text-violet-300">Tanári anyag (csak admin)</div>
+              <div className="text-slate-500">
+                {teacherFile ? `${teacherFile.fileName} · ${Math.round(teacherFile.size / 1024)} KB` : 'pl. megoldókulcs – a diákok nem látják, és levélben sem megy ki'}
+              </div>
+            </div>
+            <div className="flex-1" />
+            <input ref={teacherRef} type="file" accept="application/pdf" className="hidden" onChange={onTeacherFile} />
+            {teacherFile && (
+              <Button size="sm" variant="outline" disabled={busy} onClick={openTeacher} className="rounded-xl h-8">
+                <FileText className="w-4 h-4 mr-1" />Megnyitás
+              </Button>
+            )}
+            <Button size="sm" variant="outline" disabled={busy} onClick={() => teacherRef.current?.click()} className="rounded-xl h-8">
+              <Upload className="w-4 h-4 mr-1" />{teacherFile ? 'Csere' : 'Feltöltés'}
+            </Button>
+            {teacherFile && (
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={busy}
+                onClick={() => {
+                  if (!window.confirm('Törlöd a tanári anyagot ennél az óránál?')) return;
+                  void run(() => deleteTeacherMaterial(session.id), 'Tanári anyag törölve.');
+                }}
+                className="rounded-xl h-8 text-rose-600"
+              >
+                <Trash2 className="w-4 h-4" />
+              </Button>
+            )}
+          </div>
           <div>
             <div className="text-xs font-bold text-slate-500 mb-1">Résztvevők ({regs.length})</div>
             {regs.length === 0 ? (

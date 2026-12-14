@@ -156,18 +156,35 @@ function toBase64(buf: ArrayBuffer): string {
   return btoa(bin);
 }
 
-export async function uploadLiveMaterial(sessionId: string, file: File): Promise<void> {
+/** PDF mentése darabolva: {coll}/{sessionId} (meta) + {coll}/{sessionId}/chunks/{i}. */
+async function saveChunkedPdf(coll: string, sessionId: string, file: File): Promise<void> {
   if (file.size > MAX_MATERIAL_BYTES) throw new Error('A PDF legfeljebb 8 MB lehet.');
   const b64 = toBase64(await file.arrayBuffer());
   const parts: string[] = [];
   for (let i = 0; i < b64.length; i += CHUNK_CHARS) parts.push(b64.slice(i, i + CHUNK_CHARS));
 
-  const base = doc(db, 'live_materials', sessionId);
+  const base = doc(db, coll, sessionId);
   const old = await getDocs(collection(base, 'chunks'));
   // Darabonként külön írás: egy batch legfeljebb 10 MiB lehet.
   for (const d of old.docs) if (Number(d.id) >= parts.length) await deleteDoc(d.ref);
   for (let i = 0; i < parts.length; i++) await setDoc(doc(base, 'chunks', String(i)), { data: parts[i] });
   await setDoc(base, { chunks: parts.length, size: file.size, fileName: file.name, updatedAt: serverTimestamp() });
+}
+
+async function loadChunkedPdfUrl(coll: string, sessionId: string, missing: string): Promise<string> {
+  const base = doc(db, coll, sessionId);
+  const meta = await getDoc(base);
+  if (!meta.exists()) throw new Error(missing);
+  const n = Number(meta.get('chunks')) || 0;
+  const parts = await Promise.all(Array.from({ length: n }, (_, i) => getDoc(doc(base, 'chunks', String(i)))));
+  const bin = atob(parts.map((p) => String(p.get('data') || '')).join(''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+}
+
+export async function uploadLiveMaterial(sessionId: string, file: File): Promise<void> {
+  await saveChunkedPdf('live_materials', sessionId, file);
   await updateDoc(doc(db, 'live_sessions', sessionId), {
     materialPath: `live_materials/${sessionId}`,
     materialUpdatedAt: serverTimestamp(),
@@ -175,16 +192,41 @@ export async function uploadLiveMaterial(sessionId: string, file: File): Promise
 }
 
 /** A PDF letöltése (admin, illetve az adott alkalomra regisztrált diák) → blob URL. */
-export async function liveMaterialUrl(sessionId: string): Promise<string> {
-  const base = doc(db, 'live_materials', sessionId);
-  const meta = await getDoc(base);
-  if (!meta.exists()) throw new Error('Ehhez az órához még nincs PDF.');
-  const n = Number(meta.get('chunks')) || 0;
-  const parts = await Promise.all(Array.from({ length: n }, (_, i) => getDoc(doc(base, 'chunks', String(i)))));
-  const bin = atob(parts.map((p) => String(p.get('data') || '')).join(''));
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+export function liveMaterialUrl(sessionId: string): Promise<string> {
+  return loadChunkedPdfUrl('live_materials', sessionId, 'Ehhez az órához még nincs PDF.');
+}
+
+/**
+ * Tanári anyag (pl. megoldókulcs): CSAK admin olvashatja (live_teacher), a diákoknak semmilyen
+ * úton nem megy ki – az emlékeztetők és a „PDF kiküldése” csak a live_materials-t látják.
+ * A nyilvános live_sessions dokumentumba szándékosan nem írunk róla semmit.
+ */
+export interface TeacherMaterialMeta {
+  fileName: string;
+  size: number;
+}
+
+export function subscribeTeacherMaterials(cb: (m: Map<string, TeacherMaterialMeta>) => void): () => void {
+  return onSnapshot(
+    collection(db, 'live_teacher'),
+    (snap) => cb(new Map(snap.docs.map((d) => [d.id, { fileName: String(d.get('fileName') || ''), size: Number(d.get('size')) || 0 }]))),
+    () => cb(new Map()),
+  );
+}
+
+export function uploadTeacherMaterial(sessionId: string, file: File): Promise<void> {
+  return saveChunkedPdf('live_teacher', sessionId, file);
+}
+
+export function teacherMaterialUrl(sessionId: string): Promise<string> {
+  return loadChunkedPdfUrl('live_teacher', sessionId, 'Ehhez az órához nincs tanári anyag.');
+}
+
+export async function deleteTeacherMaterial(sessionId: string): Promise<void> {
+  const base = doc(db, 'live_teacher', sessionId);
+  const old = await getDocs(collection(base, 'chunks'));
+  for (const d of old.docs) await deleteDoc(d.ref);
+  await deleteDoc(base);
 }
 
 export function subscribeMeetLink(cb: (url: string | null) => void): () => void {

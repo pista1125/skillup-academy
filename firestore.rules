@@ -181,6 +181,14 @@ service cloud.firestore {
       }
     }
 
+    // Tanári anyag (megoldókulcs): kizárólag admin.
+    match /live_teacher/{sessionId} {
+      allow read, write: if isAdmin();
+      match /chunks/{chunkId} {
+        allow read, write: if isAdmin();
+      }
+    }
+
     // Megrendelések naplója: csak a function írja.
     match /live_orders/{orderId} {
       allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
