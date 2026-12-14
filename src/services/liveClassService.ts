@@ -229,3 +229,64 @@ export function subscribeMyRegistrations(uid: string, cb: (sessionIds: Set<strin
     () => cb(new Set()),
   );
 }
+
+const LIVE_ERRORS: Record<string, string> = {
+  'functions/unauthenticated': 'A jelentkezéshez előbb jelentkezz be!',
+  'functions/invalid-argument': 'Érvénytelen órakiválasztás.',
+};
+
+/** Stripe fizetőoldal a kiválasztott órákra; a böngésző átirányul. */
+export async function startLiveCheckout(sessionIds: string[]): Promise<void> {
+  const { getFunctions, httpsCallable } = await import('firebase/functions');
+  const { default: app } = await import('@/lib/firebase');
+  try {
+    const call = httpsCallable<{ sessionIds: string[] }, { url: string; total: number }>(
+      getFunctions(app, 'us-central1'),
+      'createLiveClassCheckout',
+    );
+    const { data } = await call({ sessionIds });
+    window.location.assign(data.url);
+  } catch (err) {
+    const e = err as { code?: string; message?: string };
+    throw new Error((e?.code && LIVE_ERRORS[e.code]) || e?.message || 'Nem sikerült elindítani a fizetést. Próbáld újra később!');
+  }
+}
+
+export interface LiveOrder {
+  id: string;
+  email: string;
+  name: string;
+  amount: number;
+  sessionCount: number;
+  status: string;
+  invoiceId: string | null;
+  invoiceError: string | null;
+  confirmationSent: boolean;
+  createdAt: Date | null;
+}
+
+/** Admin: a megrendelések (legújabb elöl). */
+export function subscribeLiveOrders(cb: (rows: LiveOrder[]) => void): () => void {
+  return onSnapshot(
+    query(collection(db, 'live_orders'), orderBy('createdAt', 'desc')),
+    (snap) =>
+      cb(
+        snap.docs.map((d) => {
+          const x = d.data();
+          return {
+            id: d.id,
+            email: String(x.email || ''),
+            name: String(x.name || ''),
+            amount: Number(x.amount) || 0,
+            sessionCount: Array.isArray(x.sessionIds) ? x.sessionIds.length : 0,
+            status: String(x.status || ''),
+            invoiceId: (x.invoiceId as string) || null,
+            invoiceError: (x.invoiceError as string) || null,
+            confirmationSent: !!x.confirmationSentAt,
+            createdAt: x.createdAt instanceof Timestamp ? x.createdAt.toDate() : null,
+          };
+        }),
+      ),
+    () => cb([]),
+  );
+}

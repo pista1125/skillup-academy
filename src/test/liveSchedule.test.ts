@@ -62,3 +62,22 @@ describe('élő órák árszámítása', () => {
     expect(priceSelection(rest, rest, p)).toMatchObject({ total: 30000, fullPackage: false });
   });
 });
+
+describe('élő órák: a kliens és a Cloud Function ugyanazt az árat számolja', () => {
+  it('véletlen kiválasztásokon egyezik', async () => {
+    const server = await import('../../functions/src/liveClasses');
+    const all = buildLiveSchedule().map((s) => ({ id: s.id, week: s.week }));
+    const prices = [
+      { priceSingle: 3000, priceWeek: 5000, priceFull: 69000 },
+      { priceSingle: 3000, priceWeek: 5000, priceFull: 99000 },
+    ];
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    for (let i = 0; i < 300; i++) {
+      const purchasable = all.filter(() => rnd() < 0.8);
+      const selected = purchasable.filter(() => rnd() < (i % 3 === 0 ? 1 : 0.5));
+      const p = prices[i % 2];
+      expect(server.priceSelection(selected, purchasable, p)).toEqual(priceSelection(selected, purchasable, p));
+    }
+  });
+});

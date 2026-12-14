@@ -17,6 +17,7 @@ import {
   subscribeLiveSessions,
   subscribeLiveSettings,
   subscribeMyRegistrations,
+  startLiveCheckout,
   type LiveSession,
 } from '@/services/liveClassService';
 
@@ -46,7 +47,20 @@ function fallbackSessions(): LiveSession[] {
 }
 
 export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
+  const [paying, setPaying] = useState(false);
+
+  // Visszatérés a Stripe fizetőoldaláról (?live=success|cancelled).
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const r = p.get('live');
+    if (!r) return;
+    if (r === 'success') toast.success('Sikeres fizetés! A visszaigazolást a Meet-linkkel e-mailben küldöm, a megvett órák pár másodpercen belül megjelennek itt.', { duration: 10000 });
+    if (r === 'cancelled') toast.info('A fizetés megszakadt, nem terheltünk semmit.');
+    p.delete('live');
+    const qs = p.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+  }, []);
   const [settings, setSettings] = useState<LiveClassSettings>(DEFAULT_LIVE_SETTINGS);
   const [dbSessions, setDbSessions] = useState<LiveSession[] | null>(null);
   const [mine, setMine] = useState<Set<string>>(new Set());
@@ -113,13 +127,22 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
 
   const selectAll = () => setSelected(new Set(purchasable.map((s) => s.id)));
 
-  const checkout = () => {
+  // Zárt regisztrációnál az admin akkor is fizethet (próbavásárlás a Stripe sandboxban).
+  const canBuy = settings.registrationOpen || isAdmin;
+
+  const checkout = async () => {
     if (!user) {
       setAuthOpen(true);
       return;
     }
-    // A fizetés (Stripe) az L3 fázisban kerül be; addig a regisztráció zárva van.
-    toast.info('A fizetés hamarosan indul – addig a jelentkezés nincs megnyitva.');
+    if (!canBuy || paying) return;
+    setPaying(true);
+    try {
+      await startLiveCheckout(chosen.map((s) => s.id));
+    } catch (e) {
+      toast.error((e as Error).message);
+      setPaying(false);
+    }
   };
 
   const pairSaving = 2 * settings.priceSingle - settings.priceWeek;
@@ -288,16 +311,17 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
             <button onClick={() => setSelected(new Set())} className="text-xs text-slate-400 hover:text-white">Törlés</button>
             <button
               onClick={checkout}
-              disabled={!!user && !settings.registrationOpen}
+              disabled={!!user && (!canBuy || paying)}
               className="rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-400 text-white font-bold text-sm px-4 py-2.5 flex items-center gap-2"
             >
               {!user ? (
                 <>
                   <LogIn className="w-4 h-4" /> Bejelentkezés a jelentkezéshez
                 </>
-              ) : settings.registrationOpen ? (
+              ) : canBuy ? (
                 <>
-                  <CreditCard className="w-4 h-4" /> Tovább a fizetéshez
+                  {paying ? <Loader2 className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
+                  {settings.registrationOpen ? 'Tovább a fizetéshez' : 'Próbavásárlás (admin)'}
                 </>
               ) : (
                 'A jelentkezés hamarosan nyílik'

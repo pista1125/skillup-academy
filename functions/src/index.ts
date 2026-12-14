@@ -28,6 +28,16 @@ import {
   subscriptionInvoiceLabel,
 } from "./billing";
 import { buildMathTutorPrompt } from "./mathTutorPrompt";
+import {
+  priceSelection as livePriceSelection,
+  readPrices as readLivePrices,
+  parseSessionIds,
+  registrationId as liveRegistrationId,
+  invoiceItemLabel as liveInvoiceItemLabel,
+  buildIcs,
+  buildConfirmationHtml,
+  type MailSession,
+} from "./liveClasses";
 
 if (!admin.apps.length) {
   admin.initializeApp();
@@ -351,6 +361,8 @@ async function sendInvoiceEmailInternal(data: {
   billingAddressString?: string;
   /** Ha meg van adva, ez jelenik meg szolgáltatásként (pl. előfizetésnél) a korrepetálás helyett. */
   productLabel?: string;
+  /** A levél tárgyában a szolgáltatás neve (alapból előfizetés / korrepetálás). */
+  subjectLabel?: string;
 }) {
   const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -437,7 +449,7 @@ async function sendInvoiceEmailInternal(data: {
   await transporter.sendMail({
     from: '"DiákZóna Számlázás" <kapcsolat@diakzona.hu>',
     to: [data.toEmail, 'kapcsolat@diakzona.hu', 'pista1125@gmail.com'],
-    subject: `🧾 Elektronikus Számla: ${data.productLabel ? 'DiákZóna előfizetés' : 'DiákZóna Online Korrepetálás'} (Számlaszám: ${data.invoiceId})`,
+    subject: `🧾 Elektronikus Számla: ${data.subjectLabel || (data.productLabel ? 'DiákZóna előfizetés' : 'DiákZóna Online Korrepetálás')} (Számlaszám: ${data.invoiceId})`,
     html: htmlContent,
   });
 }
@@ -674,6 +686,18 @@ export const stripeWebhook = onRequest({ cors: true }, async (req, res) => {
   } catch (subErr: any) {
     logger.error('Subscription webhook handling failed:', event.type, event.id, subErr);
     res.status(500).send('Subscription handling failed');
+    return;
+  }
+
+  // Élő érettségi órák. Hiba esetén 500 → a Stripe újraküldi (a feldolgozás idempotens).
+  if (event.type === 'checkout.session.completed' && (event.data.object as Stripe.Checkout.Session).metadata?.kind === 'live_class') {
+    try {
+      await handleLiveClassPaid(event.data.object as Stripe.Checkout.Session);
+      res.json({ received: true });
+    } catch (liveErr: any) {
+      logger.error('Live class webhook handling failed:', event.id, liveErr);
+      res.status(500).send('Live class handling failed');
+    }
     return;
   }
 
@@ -1462,3 +1486,288 @@ export const adminSetUserPassword = onCall({ cors: ALLOWED_ORIGINS }, async (req
   });
   return { ok: true, email: user.email || '' };
 });
+
+// ===========================================================================
+// 14. Élő érettségi felkészítő órák (live_*)
+// ===========================================================================
+// Adatmodell: src/services/liveClassService.ts. A fizetés Stripe Checkout (egyszeri, payment mód),
+// a webhook írja a regisztrációkat, állít ki számlát és küldi a visszaigazolást (.ics + PDF-ek).
+
+interface LiveSessionDoc {
+  id: string;
+  week: number;
+  title: string;
+  startsAtMs: number;
+  durationMin: number;
+  status: string;
+  hasMaterial: boolean;
+}
+
+async function loadLiveSessions(): Promise<LiveSessionDoc[]> {
+  const snap = await getDb().collection('live_sessions').get();
+  return snap.docs
+    .map((d) => ({
+      id: d.id,
+      week: Number(d.get('week')) || 0,
+      title: String(d.get('title') || ''),
+      startsAtMs: d.get('startsAt')?.toMillis?.() ?? 0,
+      durationMin: Number(d.get('durationMin')) || 60,
+      status: String(d.get('status') || 'scheduled'),
+      hasMaterial: !!d.get('materialPath'),
+    }))
+    .sort((a, b) => a.startsAtMs - b.startsAtMs);
+}
+
+async function loadOwnedLiveSessionIds(uid: string): Promise<Set<string>> {
+  const snap = await getDb().collection('live_registrations').where('uid', '==', uid).get();
+  return new Set(snap.docs.map((d) => String(d.get('sessionId') || '')));
+}
+
+async function loadLiveMeetLink(): Promise<string | null> {
+  const url = (await getDb().doc('live_private/meet').get()).get('url');
+  return typeof url === 'string' && url.startsWith('https://') ? url : null;
+}
+
+/** Az óra PDF-je a Firestore-ból (base64-darabok), vagy null. */
+async function loadLiveMaterial(sessionId: string): Promise<Buffer | null> {
+  const base = getDb().doc(`live_materials/${sessionId}`);
+  const meta = await base.get();
+  if (!meta.exists) return null;
+  const n = Number(meta.get('chunks')) || 0;
+  const parts = await Promise.all(Array.from({ length: n }, (_, i) => base.collection('chunks').doc(String(i)).get()));
+  return Buffer.from(parts.map((p) => String(p.get('data') || '')).join(''), 'base64');
+}
+
+function liveMailer() {
+  return nodemailer.createTransport({
+    service: 'gmail',
+    auth: { user: process.env.GMAIL_USER || 'kapcsolat@diakzona.hu', pass: process.env.GMAIL_APP_PASSWORD || '' },
+  });
+}
+
+// 14/a. createLiveClassCheckout — Stripe fizetőoldal a kiválasztott órákra.
+export const createLiveClassCheckout = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
+  if (!request.auth) {
+    throw new HttpsError('unauthenticated', 'A jelentkezéshez előbb jelentkezz be!');
+  }
+  const uid = request.auth.uid;
+  const ids = parseSessionIds(request.data?.sessionIds);
+  if (!ids) {
+    throw new HttpsError('invalid-argument', 'Érvénytelen órakiválasztás.');
+  }
+  const db = getDb();
+  const config = (await db.doc('config/live_classes').get()).data();
+  // Zárt regisztrációnál csak az admin tud fizetni (sandbox-próbához).
+  if (config?.registrationOpen !== true && !isAdminToken(request.auth.token)) {
+    throw new HttpsError('failed-precondition', 'A jelentkezés még nem nyílt meg.');
+  }
+  const email = typeof request.auth.token.email === 'string' ? request.auth.token.email : '';
+  if (!email) {
+    throw new HttpsError('failed-precondition', 'A fiókodhoz nem tartozik e-mail-cím, ezért nem tudjuk elküldeni a Meet-linket.');
+  }
+  const name = typeof request.auth.token.name === 'string' ? request.auth.token.name : '';
+
+  const now = Date.now();
+  const [sessions, owned] = await Promise.all([loadLiveSessions(), loadOwnedLiveSessionIds(uid)]);
+  const purchasable = sessions.filter((s) => s.status === 'scheduled' && s.startsAtMs > now && !owned.has(s.id));
+  const byId = new Map(purchasable.map((s) => [s.id, s]));
+  const chosen = ids.map((id) => byId.get(id)).filter((s): s is LiveSessionDoc => !!s);
+  if (chosen.length !== ids.length) {
+    throw new HttpsError(
+      'failed-precondition',
+      'A kiválasztott órák közül valamelyik már nem vásárolható meg (elmúlt, elmarad, vagy már a tiéd). Frissítsd az oldalt!',
+    );
+  }
+
+  const price = livePriceSelection(chosen, purchasable, readLivePrices(config));
+  if (price.total < 100) {
+    throw new HttpsError('internal', 'Hibás ár.');
+  }
+  const label = liveInvoiceItemLabel(chosen.length, price.fullPackage);
+  const first = chosen[0];
+  const last = chosen[chosen.length - 1];
+  const dateRange = (ms: number) => new Date(ms).toLocaleDateString('hu-HU', { timeZone: 'Europe/Budapest', month: 'long', day: 'numeric' });
+  const origin = pickOrigin(request.rawRequest?.headers?.origin, ALLOWED_ORIGINS);
+  const metadata = {
+    kind: 'live_class',
+    uid,
+    name: name.slice(0, 200),
+    sessionIds: ids.join(','),
+    amount: String(price.total),
+    fullPackage: price.fullPackage ? '1' : '0',
+  };
+
+  const session = await getStripe().checkout.sessions.create({
+    mode: 'payment',
+    payment_method_types: ['card'],
+    customer_email: email,
+    client_reference_id: uid,
+    billing_address_collection: 'required',
+    locale: 'hu',
+    line_items: [
+      {
+        quantity: 1,
+        price_data: {
+          currency: 'huf',
+          unit_amount: price.total * 100, // a Stripe fillérben várja
+          product_data: {
+            name: label,
+            description:
+              chosen.length === 1
+                ? `${first.title} – ${dateRange(first.startsAtMs)}, Google Meet, ${first.durationMin} perc`
+                : `${dateRange(first.startsAtMs)} – ${dateRange(last.startsAtMs)}, Google Meet, ${price.pairWeeks ? `${price.pairWeeks} heti pár` : ''}${price.pairWeeks && price.singles ? ' + ' : ''}${price.singles ? `${price.singles} egyedi óra` : ''}`,
+          },
+        },
+      },
+    ],
+    payment_intent_data: { description: label, metadata },
+    metadata,
+    success_url: `${origin}/erettsegi?ful=elo&live=success`,
+    cancel_url: `${origin}/erettsegi?ful=elo&live=cancelled`,
+  });
+  if (!session.url) {
+    throw new HttpsError('internal', 'Nem sikerült elindítani a fizetést.');
+  }
+
+  await db.doc(`live_orders/${session.id}`).set({
+    uid,
+    email,
+    name,
+    sessionIds: ids,
+    amount: price.total,
+    fullPackage: price.fullPackage,
+    status: 'pending',
+    createdAt: admin.firestore.FieldValue.serverTimestamp(),
+  });
+  return { url: session.url, total: price.total };
+});
+
+/**
+ * 14/b. Sikeres fizetés feldolgozása (stripeWebhook hívja). Idempotens:
+ * a regisztrációk tranzakcióban jönnek létre, a számla és a levelek jelzőkkel (invoiceId, …SentAt) védve,
+ * így ha valami elhasal és a Stripe újraküldi, csak a hiányzó lépés fut le újra.
+ */
+async function handleLiveClassPaid(session: Stripe.Checkout.Session): Promise<void> {
+  if (session.payment_status !== 'paid') {
+    logger.warn('Live class checkout not paid yet:', session.id, session.payment_status);
+    return;
+  }
+  const md = session.metadata || {};
+  const uid = md.uid;
+  const ids = parseSessionIds(String(md.sessionIds || '').split(','));
+  if (!uid || !ids) {
+    throw new Error(`Live class checkout missing metadata: ${session.id}`);
+  }
+  const db = getDb();
+  const FieldValue = admin.firestore.FieldValue;
+  const orderRef = db.doc(`live_orders/${session.id}`);
+  const email = session.customer_details?.email || session.customer_email || '';
+  const name = session.customer_details?.name || md.name || '';
+  const amount = Math.round((session.amount_total ?? 0) / 100) || Number(md.amount) || 0;
+  const fullPackage = md.fullPackage === '1';
+
+  await db.runTransaction(async (tx) => {
+    const order = await tx.get(orderRef);
+    if (order.exists && order.get('status') === 'paid') return;
+    for (const id of ids) {
+      tx.set(
+        db.doc(`live_registrations/${liveRegistrationId(uid, id)}`),
+        { uid, sessionId: id, name, email, source: 'stripe', orderId: session.id, createdAt: FieldValue.serverTimestamp() },
+        { merge: true },
+      );
+    }
+    tx.set(
+      db.doc(`live_participants/${uid}`),
+      { uid, name, email, sessionIds: FieldValue.arrayUnion(...ids), updatedAt: FieldValue.serverTimestamp() },
+      { merge: true },
+    );
+    tx.set(
+      orderRef,
+      {
+        uid,
+        email,
+        name,
+        sessionIds: ids,
+        amount,
+        fullPackage,
+        status: 'paid',
+        paidAt: FieldValue.serverTimestamp(),
+        stripePaymentIntentId: typeof session.payment_intent === 'string' ? session.payment_intent : '',
+      },
+      { merge: true },
+    );
+  });
+
+  const order = (await orderRef.get()).data() || {};
+  const label = liveInvoiceItemLabel(ids.length, fullPackage);
+  const address = session.customer_details?.address || undefined;
+
+  // 1. Számla (Számlázz.hu, AAM). Ha nincs token / hibát ad, feljegyezzük, és nem próbálkozunk újra.
+  if (!order.invoiceId && !order.invoiceError) {
+    const inv = await createSzamlazzInvoice({
+      studentName: name || 'Diák',
+      studentEmail: email,
+      topic: 'Élő érettségi felkészítő',
+      amount,
+      itemLabel: label,
+      unit: 'db',
+      address,
+    });
+    if (inv.success && inv.invoiceId) {
+      order.invoiceId = inv.invoiceId;
+      order.invoiceUrl = inv.invoiceUrl || null;
+      await orderRef.set({ invoiceId: inv.invoiceId, invoiceUrl: inv.invoiceUrl || null }, { merge: true });
+    } else {
+      logger.error('Live class invoice failed:', session.id, inv.error);
+      await orderRef.set({ invoiceError: inv.error || 'ismeretlen hiba' }, { merge: true });
+    }
+  }
+
+  // 2. Visszaigazolás: órák listája, Meet-link, naptárfájl, a már feltöltött PDF-ek.
+  if (!order.confirmationSentAt && email) {
+    const all = await loadLiveSessions();
+    const mine = all.filter((s) => ids.includes(s.id));
+    const mailSessions: MailSession[] = mine.map((s) => ({ id: s.id, title: s.title, startsAtMs: s.startsAtMs, durationMin: s.durationMin }));
+    const meetLink = await loadLiveMeetLink();
+    const attachments: { filename: string; content: Buffer | string; contentType: string }[] = [
+      { filename: 'orak.ics', content: buildIcs(mailSessions, meetLink), contentType: 'text/calendar; charset=utf-8; method=PUBLISH' },
+    ];
+    const attachedPdfIds: string[] = [];
+    let bytes = 0;
+    for (const s of mine.filter((x) => x.hasMaterial)) {
+      const pdf = await loadLiveMaterial(s.id);
+      if (!pdf || bytes + pdf.length > 18 * 1024 * 1024) continue; // a Gmail 25 MB-os korlátja alatt
+      bytes += pdf.length;
+      attachedPdfIds.push(s.id);
+      attachments.push({ filename: `erettsegi-ora-${s.id}.pdf`, content: pdf, contentType: 'application/pdf' });
+    }
+    await liveMailer().sendMail({
+      from: '"DiákZóna – Orsós István" <kapcsolat@diakzona.hu>',
+      replyTo: 'kapcsolat@diakzona.hu',
+      to: email,
+      bcc: ['kapcsolat@diakzona.hu'],
+      subject: `✅ Sikeres jelentkezés – élő érettségi felkészítő (${ids.length} óra)`,
+      html: buildConfirmationHtml({ name, sessions: mailSessions, total: amount, meetLink, attachedPdfIds }),
+      attachments,
+    });
+    await orderRef.set({ confirmationSentAt: FieldValue.serverTimestamp(), attachedPdfIds }, { merge: true });
+  }
+
+  // 3. Számla-e-mail.
+  if (order.invoiceId && !order.invoiceEmailSentAt && email) {
+    const billingAddressString = address
+      ? [address.postal_code, address.city, address.line1, address.line2, address.country || 'HU'].filter(Boolean).join(', ')
+      : undefined;
+    await sendInvoiceEmailInternal({
+      toEmail: email,
+      studentName: name || 'Diák',
+      invoiceId: order.invoiceId,
+      invoiceUrl: order.invoiceUrl || undefined,
+      amount,
+      productLabel: label,
+      subjectLabel: 'DiákZóna élő érettségi felkészítő',
+      billingAddressString,
+    });
+    await orderRef.set({ invoiceEmailSentAt: FieldValue.serverTimestamp() }, { merge: true });
+  }
+}

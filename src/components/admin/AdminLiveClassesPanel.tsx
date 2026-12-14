@@ -18,12 +18,14 @@ import {
   saveMeetLink,
   seedMissingSessions,
   subscribeAllRegistrations,
+  subscribeLiveOrders,
   subscribeLiveSessions,
   subscribeLiveSettings,
   subscribeMeetLink,
   toLocalInputValue,
   updateLiveSession,
   uploadLiveMaterial,
+  type LiveOrder,
   type LiveRegistration,
   type LiveSession,
 } from '@/services/liveClassService';
@@ -38,6 +40,8 @@ export function AdminLiveClassesPanel() {
   const [regs, setRegs] = useState<LiveRegistration[]>([]);
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
+  const [orders, setOrders] = useState<LiveOrder[]>([]);
+  const paidTotal = useMemo(() => orders.filter((o) => o.status === 'paid').reduce((s, o) => s + o.amount, 0), [orders]);
 
   useEffect(() => {
     const u1 = subscribeLiveSettings(setSettings);
@@ -47,7 +51,8 @@ export function AdminLiveClassesPanel() {
       setSessions([]);
     });
     const u4 = subscribeAllRegistrations(setRegs);
-    return () => { u1(); u2(); u3(); u4(); };
+    const u5 = subscribeLiveOrders(setOrders);
+    return () => { u1(); u2(); u3(); u4(); u5(); };
   }, []);
 
   const regsBySession = useMemo(() => {
@@ -164,6 +169,57 @@ export function AdminLiveClassesPanel() {
             Mentés
           </Button>
         </div>
+      </div>
+
+      <div className={`${card} space-y-3`}>
+        <div className="flex flex-wrap items-baseline gap-3">
+          <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Megrendelések</h4>
+          <span className="text-xs text-slate-500">
+            {orders.filter((o) => o.status === 'paid').length} fizetett · összesen {formatFt(paidTotal)}
+          </span>
+        </div>
+        {orders.length === 0 ? (
+          <p className="text-sm text-slate-500">Még nincs megrendelés.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead className="text-left text-slate-400">
+                <tr>
+                  <th className="py-1 pr-3">Idő</th>
+                  <th className="py-1 pr-3">Diák</th>
+                  <th className="py-1 pr-3">Óra</th>
+                  <th className="py-1 pr-3">Összeg</th>
+                  <th className="py-1 pr-3">Állapot</th>
+                  <th className="py-1">Számla / e-mail</th>
+                </tr>
+              </thead>
+              <tbody className="text-slate-700 dark:text-slate-300">
+                {orders.slice(0, 100).map((o) => (
+                  <tr key={o.id} className="border-t border-slate-100 dark:border-slate-800">
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{o.createdAt?.toLocaleString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) ?? '–'}</td>
+                    <td className="py-1.5 pr-3">{o.name || '–'}<div className="text-slate-400">{o.email}</div></td>
+                    <td className="py-1.5 pr-3">{o.sessionCount}</td>
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{formatFt(o.amount)}</td>
+                    <td className="py-1.5 pr-3">
+                      <span className={o.status === 'paid' ? 'text-emerald-600 font-bold' : 'text-slate-400'}>
+                        {o.status === 'paid' ? 'fizetve' : 'félbehagyott / folyamatban'}
+                      </span>
+                    </td>
+                    <td className="py-1.5">
+                      {o.status !== 'paid' ? '–' : (
+                        <>
+                          {o.invoiceId ? `🧾 ${o.invoiceId}` : <span className="text-rose-600">számla: {o.invoiceError || 'még nincs'}</span>}
+                          {' · '}
+                          {o.confirmationSent ? '✉️ elküldve' : <span className="text-amber-600">✉️ még nem</span>}
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       <div className={`${card} space-y-4`}>
