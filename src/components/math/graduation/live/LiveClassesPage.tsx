@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, CalendarDays, Check, CheckCircle2, Clock, CreditCard, FileText, Loader2, LogIn, Mail, Video } from 'lucide-react';
 import { toast } from 'sonner';
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { AuthModal } from '@/components/auth/AuthModal';
@@ -180,6 +181,19 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
           </div>
         </div>
       </section>
+
+      {mine.size > 0 && (
+        <Link
+          to="/profil?tab=orak"
+          className="flex items-center gap-3 rounded-2xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 p-4 transition-colors"
+        >
+          <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+          <span className="flex-1 text-sm text-emerald-900">
+            <b>{mine.size} órád van.</b> A Meet-linket, az órák anyagát és a naptárfájlt a profilod „Élő órák” fülén találod.
+          </span>
+          <span className="text-sm font-bold text-emerald-700">Megnyitom →</span>
+        </Link>
+      )}
 
       {/* ── Hogyan működik ── */}
       <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">

@@ -45,3 +45,25 @@ test('buildConfirmationHtml: magyar idő, Meet-gomb, HTML-escape', () => {
   assert.ok(html.includes('https://meet.google.com/x'));
   assert.ok(html.includes('3 000 Ft') || html.includes('3000 Ft'));
 });
+
+test('reminderDue: 24 órás, 1 órás, és semmi', () => {
+  const start = Date.parse('2027-01-12T17:00:00+01:00');
+  const H = 3600_000;
+  const none = { r24: false, r1: false };
+  assert.equal(l.reminderDue(start, start - 30 * H, none), null);
+  assert.equal(l.reminderDue(start, start - 23 * H, none), '24h');
+  assert.equal(l.reminderDue(start, start - 23 * H, { r24: true, r1: false }), null);
+  assert.equal(l.reminderDue(start, start - 70 * 60_000, { r24: true, r1: false }), '1h');
+  assert.equal(l.reminderDue(start, start - 30 * 60_000, { r24: false, r1: false }), '1h');
+  assert.equal(l.reminderDue(start, start - 30 * 60_000, { r24: true, r1: true }), null);
+  assert.equal(l.reminderDue(start, start + 10 * 60_000, none), null);
+});
+
+test('admin-levelek: tárgy és escape', () => {
+  const s = { id: '2027-01-12', title: 'Halmazok', startsAtMs: Date.parse('2027-01-12T17:00:00+01:00'), durationMin: 60 };
+  assert.match(l.noticeSubject('material', s, ''), /anyaga: Halmazok/);
+  assert.equal(l.noticeSubject('custom', null, '  Szia  '), 'Szia');
+  const html = l.buildNoticeHtml({ kind: 'custom', session: null, message: '<script>\nx', meetLink: null });
+  assert.ok(html.includes('&lt;script&gt;<br/>x'));
+  assert.deepEqual(l.chunk([1, 2, 3], 2), [[1, 2], [3]]);
+});

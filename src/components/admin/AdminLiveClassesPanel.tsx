@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarPlus, ChevronDown, ChevronUp, FileText, Loader2, Save, Upload, Users, Video } from 'lucide-react';
+import { CalendarPlus, ChevronDown, ChevronUp, FileText, Loader2, Mail, Save, Upload, Users, Video } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +17,7 @@ import {
   saveLiveSettings,
   saveMeetLink,
   seedMissingSessions,
+  sendLiveNotice,
   subscribeAllRegistrations,
   subscribeLiveOrders,
   subscribeLiveSessions,
@@ -171,6 +172,8 @@ export function AdminLiveClassesPanel() {
         </div>
       </div>
 
+      <BroadcastCard participantCount={uniqueStudents} />
+
       <div className={`${card} space-y-3`}>
         <div className="flex flex-wrap items-baseline gap-3">
           <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Megrendelések</h4>
@@ -237,6 +240,41 @@ export function AdminLiveClassesPanel() {
           ))
         )}
       </div>
+    </div>
+  );
+}
+
+/** Körlevél minden résztvevőnek (aki legalább egy órát megvett). */
+function BroadcastCard({ participantCount }: { participantCount: number }) {
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const send = async () => {
+    if (!message.trim()) return;
+    if (!window.confirm(`Elküldöd a levelet mind a ${participantCount} résztvevőnek?`)) return;
+    setBusy(true);
+    try {
+      const n = await sendLiveNotice({ kind: 'custom', subject, message });
+      toast.success(`Elküldve ${n} diáknak.`);
+      setSubject('');
+      setMessage('');
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className={`${card} space-y-3`}>
+      <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Körlevél minden résztvevőnek ({participantCount})</h4>
+      <Input placeholder="Tárgy (nem kötelező)" value={subject} onChange={(e) => setSubject(e.target.value)} />
+      <Textarea rows={4} placeholder="Üzenet…" value={message} onChange={(e) => setMessage(e.target.value)} />
+      <Button onClick={send} disabled={busy || !message.trim() || participantCount === 0} className="rounded-xl bg-teal-600 hover:bg-teal-700 text-white">
+        {busy ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Mail className="w-4 h-4 mr-2" />}
+        Küldés
+      </Button>
     </div>
   );
 }
@@ -331,14 +369,66 @@ function SessionRow({ session, regs }: { session: LiveSession; regs: LiveRegistr
               variant="outline"
               disabled={busy}
               onClick={() => {
-                if (!cancelled && !window.confirm('Biztosan elmarad ez az óra? (A diákok értesítése a későbbi fázisban jön.)')) return;
-                void run(() => updateLiveSession(session.id, { status: cancelled ? 'scheduled' : 'cancelled' }), cancelled ? 'Újra meghirdetve.' : 'Elmaradónak jelölve.');
+                if (cancelled) {
+                  void run(() => updateLiveSession(session.id, { status: 'scheduled' }), 'Újra meghirdetve.');
+                  return;
+                }
+                if (!window.confirm('Biztosan elmarad ez az óra?')) return;
+                void run(async () => {
+                  await updateLiveSession(session.id, { status: 'cancelled' });
+                  if (regs.length === 0) return;
+                  const msg = window.prompt(
+                    `Értesítsük a ${regs.length} regisztrált diákot e-mailben? Írd be az üzenetet (pl. a pótlás időpontját), vagy hagyd üresen az alapszöveghez. Mégse = nincs levél.`,
+                    '',
+                  );
+                  if (msg === null) return;
+                  const n = await sendLiveNotice({ kind: 'cancelled', sessionId: session.id, message: msg });
+                  toast.success(`Értesítés elküldve ${n} diáknak.`);
+                }, 'Elmaradónak jelölve.');
               }}
               className="rounded-xl"
             >
               {cancelled ? 'Mégis megtartom' : 'Elmarad'}
             </Button>
+            {session.materialPath && regs.length > 0 && (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={busy}
+                onClick={() => {
+                  if (!window.confirm(`Elküldjük a PDF-et e-mailben a ${regs.length} regisztrált diáknak?`)) return;
+                  void run(async () => {
+                    const n = await sendLiveNotice({ kind: 'material', sessionId: session.id });
+                    toast.success(`PDF elküldve ${n} diáknak.`);
+                  }, 'Kész.');
+                }}
+                className="rounded-xl"
+              >
+                <Mail className="w-4 h-4 mr-1" />PDF kiküldése
+              </Button>
+            )}
+            {regs.length > 0 && (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={busy}
+                onClick={() => {
+                  const msg = window.prompt(`Üzenet az óra ${regs.length} regisztrált diákjának:`, '');
+                  if (!msg?.trim()) return;
+                  void run(async () => {
+                    const n = await sendLiveNotice({ kind: 'custom', sessionId: session.id, subject: `Üzenet: ${session.title}`, message: msg });
+                    toast.success(`Elküldve ${n} diáknak.`);
+                  }, 'Kész.');
+                }}
+                className="rounded-xl"
+              >
+                <Mail className="w-4 h-4 mr-1" />Üzenet
+              </Button>
+            )}
           </div>
+          <p className="text-[11px] text-slate-400">
+            Automatikus emlékeztető: 24 órával előtte (a PDF-fel, ha addig feltöltöd) és 1 órával előtte.
+          </p>
           <div>
             <div className="text-xs font-bold text-slate-500 mb-1">Résztvevők ({regs.length})</div>
             {regs.length === 0 ? (

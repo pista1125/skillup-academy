@@ -1,5 +1,6 @@
 import { onRequest, onCall, HttpsError } from "firebase-functions/v2/https";
 import { onDocumentUpdated, onDocumentWritten } from "firebase-functions/v2/firestore";
+import { onSchedule } from "firebase-functions/v2/scheduler";
 import * as logger from "firebase-functions/logger";
 import OpenAI from "openai";
 import cors from "cors";
@@ -36,6 +37,13 @@ import {
   invoiceItemLabel as liveInvoiceItemLabel,
   buildIcs,
   buildConfirmationHtml,
+  reminderDue,
+  reminderSubject as liveReminderSubject,
+  buildReminderHtml,
+  buildNoticeHtml,
+  noticeSubject as liveNoticeSubject,
+  chunk as liveChunk,
+  type NoticeKind as LiveNoticeKind,
   type MailSession,
 } from "./liveClasses";
 
@@ -1771,3 +1779,119 @@ async function handleLiveClassPaid(session: Stripe.Checkout.Session): Promise<vo
     await orderRef.set({ invoiceEmailSentAt: FieldValue.serverTimestamp() }, { merge: true });
   }
 }
+
+/** Az adott alkalomra regisztráltak e-mail-címei (egyedi). */
+async function liveRecipients(sessionId: string | null): Promise<string[]> {
+  const db = getDb();
+  const snap = sessionId
+    ? await db.collection('live_registrations').where('sessionId', '==', sessionId).get()
+    : await db.collection('live_participants').get();
+  return [...new Set(snap.docs.map((d) => String(d.get('email') || '').trim().toLowerCase()).filter((e) => e.includes('@')))];
+}
+
+/** Körlevél BCC-ben, 50-es csomagokban (a diákok nem látják egymás címét). */
+async function sendLiveBcc(
+  emails: string[],
+  subject: string,
+  html: string,
+  attachments: { filename: string; content: Buffer | string; contentType: string }[] = [],
+): Promise<void> {
+  const mailer = liveMailer();
+  for (const part of liveChunk(emails, 50)) {
+    await mailer.sendMail({
+      from: '"DiákZóna – Orsós István" <kapcsolat@diakzona.hu>',
+      replyTo: 'kapcsolat@diakzona.hu',
+      to: 'kapcsolat@diakzona.hu',
+      bcc: part,
+      subject,
+      html,
+      attachments,
+    });
+  }
+}
+
+const toMailSession = (s: LiveSessionDoc): MailSession => ({ id: s.id, title: s.title, startsAtMs: s.startsAtMs, durationMin: s.durationMin });
+
+// 14/c. liveClassReminders — 15 percenként: 24 órás (PDF-fel) és 1 órás emlékeztető a regisztráltaknak.
+export const liveClassReminders = onSchedule({ schedule: 'every 15 minutes', timeZone: 'Europe/Budapest' }, async () => {
+  const db = getDb();
+  const now = Date.now();
+  const sessions = (await loadLiveSessions()).filter(
+    (s) => s.status === 'scheduled' && s.startsAtMs > now - 5 * 60_000 && s.startsAtMs < now + 25 * 3600_000,
+  );
+  if (sessions.length === 0) return;
+  const meetLink = await loadLiveMeetLink();
+  const FieldValue = admin.firestore.FieldValue;
+
+  for (const s of sessions) {
+    const ref = db.doc(`live_sessions/${s.id}`);
+    const snap = await ref.get();
+    const kind = reminderDue(s.startsAtMs, now, { r24: !!snap.get('reminder24SentAt'), r1: !!snap.get('reminder1hSentAt') });
+    if (!kind) continue;
+    const flag = kind === '1h' ? 'reminder1hSentAt' : 'reminder24SentAt';
+    // Előbb lefoglaljuk (átfedő futásnál se menjen ki kétszer); hiba esetén visszavesszük.
+    await ref.update({ [flag]: FieldValue.serverTimestamp() });
+    try {
+      const emails = await liveRecipients(s.id);
+      if (emails.length === 0) continue;
+      const pdf = kind === '24h' && s.hasMaterial ? await loadLiveMaterial(s.id) : null;
+      await sendLiveBcc(
+        emails,
+        liveReminderSubject(kind, toMailSession(s)),
+        buildReminderHtml({ kind, session: toMailSession(s), meetLink, pdfAttached: !!pdf }),
+        pdf ? [{ filename: `erettsegi-ora-${s.id}.pdf`, content: pdf, contentType: 'application/pdf' }] : [],
+      );
+      await ref.update({ [`${flag}Count`]: emails.length });
+      logger.info(`Live reminder ${kind} sent: ${s.id} → ${emails.length}`);
+    } catch (err) {
+      logger.error(`Live reminder ${kind} failed: ${s.id}`, err);
+      await ref.update({ [flag]: FieldValue.delete() }).catch(() => undefined);
+    }
+  }
+});
+
+// 14/d. adminSendLiveEmail — PDF kiküldése / elmaradás / szabad üzenet a regisztráltaknak (csak admin).
+export const adminSendLiveEmail = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
+  requireAdmin(request);
+  const kind = request.data?.kind as LiveNoticeKind;
+  if (!['material', 'cancelled', 'custom'].includes(kind)) {
+    throw new HttpsError('invalid-argument', 'Ismeretlen levéltípus.');
+  }
+  const rawId = request.data?.sessionId;
+  const sessionId = typeof rawId === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawId) ? rawId : null;
+  if (kind !== 'custom' && !sessionId) {
+    throw new HttpsError('invalid-argument', 'Ehhez a levélhez meg kell adni az órát.');
+  }
+  const subject = String(request.data?.subject || '').slice(0, 150);
+  const message = String(request.data?.message || '').slice(0, 5000);
+  if (kind === 'custom' && !message.trim()) {
+    throw new HttpsError('invalid-argument', 'Az üzenet nem lehet üres.');
+  }
+
+  const session = sessionId ? (await loadLiveSessions()).find((s) => s.id === sessionId) : undefined;
+  if (sessionId && !session) {
+    throw new HttpsError('not-found', 'Nincs ilyen óra.');
+  }
+  const attachments: { filename: string; content: Buffer; contentType: string }[] = [];
+  if (kind === 'material') {
+    const pdf = await loadLiveMaterial(sessionId!);
+    if (!pdf) throw new HttpsError('failed-precondition', 'Ehhez az órához még nincs PDF feltöltve.');
+    attachments.push({ filename: `erettsegi-ora-${sessionId}.pdf`, content: pdf, contentType: 'application/pdf' });
+  }
+
+  const emails = await liveRecipients(sessionId);
+  if (emails.length === 0) return { sent: 0 };
+  const ms = session ? toMailSession(session) : null;
+  await sendLiveBcc(
+    emails,
+    liveNoticeSubject(kind, ms, subject),
+    buildNoticeHtml({ kind, session: ms, message, meetLink: await loadLiveMeetLink() }),
+    attachments,
+  );
+  if (sessionId) {
+    await getDb()
+      .doc(`live_sessions/${sessionId}`)
+      .set({ lastNotice: { kind, count: emails.length, at: admin.firestore.FieldValue.serverTimestamp() } }, { merge: true });
+  }
+  return { sent: emails.length };
+});

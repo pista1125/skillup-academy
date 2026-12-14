@@ -290,3 +290,88 @@ export function subscribeLiveOrders(cb: (rows: LiveOrder[]) => void): () => void
     () => cb([]),
   );
 }
+
+export interface MyLiveOrder {
+  id: string;
+  amount: number;
+  sessionCount: number;
+  invoiceId: string | null;
+  invoiceUrl: string | null;
+  paidAt: Date | null;
+}
+
+/** A diák saját, kifizetett megrendelései (számlalinkkel). */
+export function subscribeMyOrders(uid: string, cb: (rows: MyLiveOrder[]) => void): () => void {
+  return onSnapshot(
+    query(collection(db, 'live_orders'), where('uid', '==', uid)),
+    (snap) =>
+      cb(
+        snap.docs
+          .filter((d) => d.get('status') === 'paid')
+          .map((d) => {
+            const x = d.data();
+            return {
+              id: d.id,
+              amount: Number(x.amount) || 0,
+              sessionCount: Array.isArray(x.sessionIds) ? x.sessionIds.length : 0,
+              invoiceId: (x.invoiceId as string) || null,
+              invoiceUrl: (x.invoiceUrl as string) || null,
+              paidAt: x.paidAt instanceof Timestamp ? x.paidAt.toDate() : null,
+            };
+          })
+          .sort((a, b) => (b.paidAt?.getTime() ?? 0) - (a.paidAt?.getTime() ?? 0)),
+      ),
+    () => cb([]),
+  );
+}
+
+export type LiveNoticeKind = 'material' | 'cancelled' | 'custom';
+
+/** Admin: levél a regisztráltaknak (sessionId nélkül: minden résztvevőnek). */
+export async function sendLiveNotice(p: { kind: LiveNoticeKind; sessionId?: string; subject?: string; message?: string }): Promise<number> {
+  const { getFunctions, httpsCallable } = await import('firebase/functions');
+  const { default: app } = await import('@/lib/firebase');
+  const call = httpsCallable<typeof p, { sent: number }>(getFunctions(app, 'us-central1'), 'adminSendLiveEmail');
+  const { data } = await call(p);
+  return data.sent;
+}
+
+/** Naptárfájl (.ics) a megadott órákról – a profilból letölthető. */
+export function buildLiveIcs(sessions: Pick<LiveSession, 'id' | 'title' | 'startsAt' | 'durationMin'>[], meetLink: string | null): string {
+  const d = (t: Date) => t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const enc = new TextEncoder();
+  const fold = (line: string) => {
+    const out: string[] = [];
+    let cur = '';
+    for (const ch of line) {
+      if (enc.encode(cur + ch).length > 73) {
+        out.push(cur);
+        cur = ' ' + ch;
+      } else cur += ch;
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  };
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DiakZona//Elo erettsegi orak//HU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  for (const s of sessions) {
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:live-${s.id}@diakzona.hu`,
+      `DTSTAMP:${d(new Date())}`,
+      `DTSTART:${d(s.startsAt)}`,
+      `DTEND:${d(new Date(s.startsAt.getTime() + s.durationMin * 60_000))}`,
+      `SUMMARY:${esc(`Érettségi felkészítő: ${s.title}`)}`,
+      `DESCRIPTION:${esc(`DiákZóna élő érettségi felkészítő óra.${meetLink ? `\nCsatlakozás: ${meetLink}` : ''}`)}`,
+      ...(meetLink ? [`LOCATION:${esc(meetLink)}`, `URL:${meetLink}`] : []),
+      'BEGIN:VALARM',
+      'TRIGGER:-PT30M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Érettségi felkészítő óra 30 perc múlva',
+      'END:VALARM',
+      'END:VEVENT',
+    );
+  }
+  lines.push('END:VCALENDAR');
+  return lines.map(fold).join('\r\n') + '\r\n';
+}

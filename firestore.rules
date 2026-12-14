@@ -183,7 +183,7 @@ service cloud.firestore {
 
     // Megrendelések naplója: csak a function írja.
     match /live_orders/{orderId} {
-      allow read: if isAdmin();
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       allow write: if false;
     }
 

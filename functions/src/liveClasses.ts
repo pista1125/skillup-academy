@@ -181,3 +181,98 @@ export function buildConfirmationHtml(p: {
     <p style="font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 0;">DiákZóna © 2026 | kapcsolat@diakzona.hu<br/>Kérdés esetén válaszolj erre a levélre.</p>
   </div>`;
 }
+
+// ---------- Emlékeztetők és admin-levelek ----------
+
+export type ReminderKind = '24h' | '1h';
+
+/**
+ * Melyik emlékeztető esedékes (a 15 percenként futó ütemező hívja).
+ * 1 órás: a kezdés előtt legfeljebb 75 perccel (és legfeljebb 5 perccel utána) – ilyenkor a 24 órást már nem küldjük.
+ * 24 órás: a kezdés előtt legfeljebb 24 órával, de még 75 percnél korábban.
+ */
+export function reminderDue(startsAtMs: number, nowMs: number, sent: { r24: boolean; r1: boolean }): ReminderKind | null {
+  const left = startsAtMs - nowMs;
+  if (left < -5 * 60_000) return null;
+  if (left <= 75 * 60_000) return sent.r1 ? null : '1h';
+  if (left <= 24 * 3600_000) return sent.r24 ? null : '24h';
+  return null;
+}
+
+const frame = (inner: string) => `
+  <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff; color: #1e293b;">
+    ${inner}
+    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
+    <p style="font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 0;">DiákZóna © 2026 | kapcsolat@diakzona.hu<br/>
+    Ezt a levelet azért kaptad, mert jelentkeztél az élő érettségi felkészítő órára. Mindent megtalálsz a
+    <a href="https://diakzona.hu/profil?tab=orak" style="color: #4f46e5;">profilod „Élő órák” fülén</a>.</p>
+  </div>`;
+
+const meetButton = (meetLink: string | null) =>
+  meetLink
+    ? `<div style="text-align: center; margin: 22px 0;">
+        <a href="${escapeHtml(meetLink)}" style="background-color: #00832d; color: #ffffff; padding: 14px 28px; font-weight: bold; text-decoration: none; border-radius: 10px; display: inline-block; font-size: 16px;">🎥 Csatlakozás a Google Meet órához</a>
+      </div>`
+    : '';
+
+const sessionBox = (s: MailSession) => `
+  <div style="background-color: #f0fdfa; border-left: 4px solid #0d9488; padding: 14px 16px; margin: 16px 0; border-radius: 6px;">
+    <p style="margin: 0; font-size: 16px; font-weight: bold; color: #0f172a;">${escapeHtml(s.title)}</p>
+    <p style="margin: 6px 0 0 0; font-size: 14px; color: #334155;">${escapeHtml(huDay(s.startsAtMs))}, <b>${huTime(s.startsAtMs)}</b> · ${s.durationMin} perc</p>
+  </div>`;
+
+export function reminderSubject(kind: ReminderKind, s: MailSession): string {
+  return kind === '1h'
+    ? `⏰ 1 óra múlva kezdünk: ${s.title} (${huTime(s.startsAtMs)})`
+    : `📅 Holnap ${huTime(s.startsAtMs)}-kor: ${s.title}`;
+}
+
+export function buildReminderHtml(p: { kind: ReminderKind; session: MailSession; meetLink: string | null; pdfAttached: boolean }): string {
+  const intro =
+    p.kind === '1h'
+      ? 'Egy óra múlva kezdődik az élő érettségi felkészítő óra. Kérlek, pár perccel előtte csatlakozz, a teljes neveddel!'
+      : 'Emlékeztetőül: holnap élő érettségi felkészítő óra lesz.';
+  const pdf = p.pdfAttached
+    ? '<p style="font-size: 14px; line-height: 1.6;">📎 Csatoltam az óra anyagát (PDF). Érdemes előre átnézni, és ha tudod, kinyomtatni.</p>'
+    : '';
+  return frame(`
+    <h2 style="color: #0f766e; margin-top: 0; font-size: 20px;">${p.kind === '1h' ? '⏰ Hamarosan kezdünk!' : '📅 Holnapi óra'}</h2>
+    <p style="font-size: 15px; line-height: 1.6;">${intro}</p>
+    ${sessionBox(p.session)}
+    ${meetButton(p.meetLink)}
+    ${pdf}
+    <p style="font-size: 14px;">Készíts elő füzetet, tollat, számológépet és függvénytáblát.</p>`);
+}
+
+export type NoticeKind = 'material' | 'cancelled' | 'custom';
+
+export function buildNoticeHtml(p: { kind: NoticeKind; session: MailSession | null; message: string; meetLink: string | null }): string {
+  const msg = escapeHtml(p.message).replace(/\r?\n/g, '<br/>');
+  const heading = p.kind === 'material' ? '📎 Megérkezett az óra anyaga' : p.kind === 'cancelled' ? '⚠️ Az óra elmarad' : '📣 Üzenet az élő órákról';
+  const fallback =
+    p.kind === 'material'
+      ? 'Csatoltam a következő órád anyagát (PDF). Érdemes előre átnézni.'
+      : p.kind === 'cancelled'
+        ? 'Sajnos az alábbi óra elmarad. A pótlásról hamarosan külön levélben írok.'
+        : '';
+  return frame(`
+    <h2 style="color: ${p.kind === 'cancelled' ? '#b91c1c' : '#0f766e'}; margin-top: 0; font-size: 20px;">${heading}</h2>
+    ${p.session ? sessionBox(p.session) : ''}
+    <p style="font-size: 15px; line-height: 1.6;">${msg || fallback}</p>
+    ${p.kind === 'material' ? meetButton(p.meetLink) : ''}
+    <p style="font-size: 15px;">Üdvözlettel:<br/><b>Orsós István</b></p>`);
+}
+
+export function noticeSubject(kind: NoticeKind, s: MailSession | null, custom: string): string {
+  if (custom.trim()) return custom.trim().slice(0, 150);
+  if (kind === 'material' && s) return `📎 Az óra anyaga: ${s.title}`;
+  if (kind === 'cancelled' && s) return `⚠️ Elmarad: ${s.title} (${huDay(s.startsAtMs)})`;
+  return '📣 Élő érettségi felkészítő – üzenet';
+}
+
+/** Címzettlista darabolása (BCC-ben küldjük, hogy a diákok ne lássák egymás címét). */
+export function chunk<T>(arr: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}

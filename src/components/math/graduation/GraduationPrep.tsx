@@ -17,6 +17,7 @@ import { useErrorLogSync } from './errorLog/errorLog';
 import { GradFixIt } from './fixit/GradFixIt';
 import { ProofPuzzlePage } from './oral/ProofPuzzle';
 import { LiveClassesPage } from './live/LiveClassesPage';
+import { LiveClassesBanner } from './live/LiveClassesBanner';
 
 interface GraduationPrepProps {
   onBack: () => void;
@@ -579,21 +580,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
           </div>
         </header>
 
-        {view === 'overview' && (
-          <div className="px-4 sm:px-6 pt-4 max-w-5xl mx-auto w-full">
-            <button
-              onClick={openLive}
-              className="w-full text-left rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white p-4 shadow-md flex items-center gap-3 transition-colors"
-            >
-              <Video className="w-7 h-7 shrink-0" />
-              <span className="flex-1 min-w-0">
-                <span className="block font-black text-sm sm:text-base">Élő érettségi felkészítő órák januártól</span>
-                <span className="block text-xs text-emerald-50">16 hét · kedd elmélet, csütörtök érettségi feladatok · Google Meet · egy óra 3000 Ft, heti pár 5000 Ft</span>
-              </span>
-              <ChevronRight className="w-5 h-5 shrink-0" />
-            </button>
-          </div>
-        )}
+        {view === 'overview' && <LiveClassesBanner onOpen={openLive} />}
         {view === 'live' && <LiveClassesPage onOpenTopic={openTopic} />}
         {view === 'overview' && <GraduationOverview level={level} onOpenTopic={openTopic} onOpenSection={setView} />}
         {view === 'subtopic' && activeSubtopic && hasContent(activeSubtopic) && (
