@@ -1607,6 +1607,8 @@ export default function MathPage() {
                           initialGradeLevel={tutoringDefaults(selectedGrade).gradeLevel}
                           initialTopic={tutoringDefaults(selectedGrade).topic}
                           returnPath={`/${gradeToSlug(selectedGrade)}`}
+                          gradeName={getGradeLabel(selectedGrade)}
+                          stage={typeof selectedGrade === 'number' ? (selectedGrade <= 4 ? 'lower' : 'upper') : 'high'}
                         />
                       </Suspense>
                     </div>

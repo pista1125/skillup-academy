@@ -1,31 +1,30 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type FormEvent, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
 import { hu } from 'date-fns/locale';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/contexts/AuthContext';
-import { BookingCalendar } from '@/components/tutoring/BookingCalendar';
-import { BookingForm, BookingFormData } from '@/components/tutoring/BookingForm';
-import { createTutoringBooking, createStripeBookingSession } from '@/services/bookingService';
-import { sendBookingConfirmationEmail } from '@/services/emailService';
 import { toast } from 'sonner';
 import {
-  Video,
-  GraduationCap,
-  Target,
-  Calendar as CalendarIcon,
-  CheckCircle,
-  User,
-  ArrowRight,
   ArrowLeft,
-  Loader2,
-  BookOpen,
-  HelpCircle,
+  ArrowRight,
+  CalendarCheck,
+  CalendarPlus,
+  CheckCircle2,
+  ChevronDown,
+  Clock,
   CreditCard,
-  ShieldCheck,
+  Loader2,
   Lock,
-  Sparkles
+  Video,
 } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { cn } from '@/lib/utils';
+import { BookingCalendar } from '@/components/tutoring/BookingCalendar';
+import { BookingForm, type BookingFormData } from '@/components/tutoring/BookingForm';
+import { createStripeBookingSession, PERMANENT_MEET_LINK } from '@/services/bookingService';
+import { buildTutoringIcs, subscribeMyTutoringBookings, type TutoringBooking } from '@/services/tutoringBookingsService';
+
+/** Melyik iskolaszakasznak szól a bemutatkozó szöveg. */
+export type TutoringStage = 'lower' | 'upper' | 'high';
 
 interface TutoringPanelProps {
   /** az űrlap „Évfolyam” mezőjének kezdőértéke (BookingForm GRADE_OPTIONS egyike) */
@@ -34,20 +33,54 @@ interface TutoringPanelProps {
   initialTopic?: string;
   /** ide tér vissza a Stripe a fizetés után (csak útvonal, pl. /7-osztaly); üresen a régi /korrepetalas */
   returnPath?: string;
+  /** a fejléc évfolyam-címkéje, pl. „7. osztály” */
+  gradeName?: string;
+  /** a bemutatkozó szöveg szakasza */
+  stage?: TutoringStage;
 }
 
+const PRICE_FT = 5000;
+const PRICE_LABEL = '5 000 Ft';
+
+const STAGE_TEXT: Record<TutoringStage | 'general', string> = {
+  lower:
+    'Türelmes, játékos gyakorlás egy az egyben: számolás, szöveges feladatok, a házi feladat és a dolgozatra készülés. A szülő is ott ülhet az óra mellett.',
+  upper:
+    'Egyéni tempóban pótoljuk a lemaradást, és felkészülünk a témazárókra. 8. osztályban a központi felvételi feladattípusait is gyakoroljuk.',
+  high:
+    'Dolgozatok és témazárók előtt, vagy hosszabb távon a közép- és emelt szintű érettségire: a te anyagodból, a te kérdéseidre.',
+  general:
+    'Egyéni matekóra alsó tagozattól az érettségiig: lemaradás pótlása, dolgozatra készülés, felvételi és érettségi felkészítés.',
+};
+
+const FAQ: [string, string][] = [
+  ['Hogyan zajlik az óra?', 'Google Meeten, élő videóhívásban, online táblával. Hozhatod a saját feladataidat, a házi feladatot vagy a dolgozat témáit, de a DiákZóna leckéiből is dolgozhatunk.'],
+  ['Mire van szükség a csatlakozáshoz?', 'Számítógép, tablet vagy telefon és internetkapcsolat. Telepíteni nem kell semmit: a Meet-linkre kattintva a böngészőben indul az óra.'],
+  ['Hol találom a csatlakozási linket?', 'A fizetés után e-mailben elküldjük. Ha bejelentkezve foglaltál, vagy a fiókod e-mail-címét adtad meg, a Profil → Magánóráim fülön is megtalálod, naptárfájllal együtt.'],
+  ['Mikor kapom a számlát?', 'A sikeres fizetés után automatikusan, e-mailben (e-számla). A Profil → Magánóráim fülön is elérhető.'],
+  ['Lemondhatom vagy áthelyezhetem az órát?', 'Igen: ha legalább 24 órával az óra előtt jelzed a kapcsolat@diakzona.hu címen, visszakapod az óra díját, vagy áttesszük egy másik időpontra.'],
+];
+
+/** Ma, vagy ha a mai utolsó idősáv (18:00) már elkezdődött, holnap. */
+function firstBookableDay(): Date {
+  const d = new Date();
+  if (d.getHours() >= 18) d.setDate(d.getDate() + 1);
+  return d;
+}
+
+const slotLabel = (slot: string) => slot.replace(' - ', '–');
+
 /**
- * Online korrepetálás: bemutató, időpontfoglalás (naptár → adatok → Stripe), GYIK.
+ * Online korrepetálás: következő óra sáv, bemutatkozás, „így működik”, időpontfoglalás (naptár → adatok → Stripe), GYIK.
  * Fejléc és lábléc nélkül – az évfolyam-oldalak jobb oldali tartalomrészébe és a /korrepetalas oldalba is beágyazható.
  */
-export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath }: TutoringPanelProps) {
+export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath, gradeName, stage }: TutoringPanelProps) {
   const { user, profile } = useAuth();
-  const bookingSectionRef = useRef<HTMLDivElement>(null);
+  const bookingRef = useRef<HTMLElement>(null);
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | null>(firstBookableDay);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
-
   const [formData, setFormData] = useState<BookingFormData>({
     studentName: '',
     studentEmail: '',
@@ -56,27 +89,24 @@ export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath }: T
     topic: initialTopic || 'Középiskolai felvételi felkészítő',
     notes: '',
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [myBookings, setMyBookings] = useState<TutoringBooking[]>([]);
+  const [now, setNow] = useState(() => Date.now());
 
-  const [submitting, setSubmitting] = useState<boolean>(false);
-  const [confirmedBookingId, setConfirmedBookingId] = useState<string | null>(null);
-  const [confirmedMeetLink, setConfirmedMeetLink] = useState<string | null>(null);
-
-  // Check URL search parameters for Stripe redirect
+  // Visszatérés a Stripe-ról
   useEffect(() => {
-    const searchParams = new URLSearchParams(window.location.search);
-    const payment = searchParams.get('payment');
+    const payment = new URLSearchParams(window.location.search).get('payment');
     if (payment === 'success') {
       setStep(3);
-      setConfirmedMeetLink('https://meet.google.com/gqy-sazd-yuz');
-      toast.success('Sikeres bankkártyás fizetés (5 000 Ft)! A foglalásodat és számládat rögzítettük.', { duration: 6000 });
+      toast.success(`Sikeres fizetés (${PRICE_LABEL})! A foglalásodat rögzítettük, a visszaigazolást e-mailben is elküldtük.`, { duration: 6000 });
       clearPaymentParams();
     } else if (payment === 'cancelled') {
-      toast.error('A bankkártyás fizetés megszakadt. A foglaláshoz kérjük próbáld újra!');
+      toast.error('A bankkártyás fizetés megszakadt. A foglaláshoz próbáld újra!');
       clearPaymentParams();
     }
   }, []);
 
-  // Pre-fill profile info if user is logged in
+  // Bejelentkezett diák adatai az űrlapba
   useEffect(() => {
     if (user || profile) {
       setFormData((prev) => ({
@@ -87,55 +117,42 @@ export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath }: T
     }
   }, [user, profile]);
 
-  const scrollToBooking = () => {
-    bookingSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+  // A diák magánórái (a felső sávhoz és a sikeres foglalás képernyőhöz)
+  useEffect(() => {
+    if (!user) return;
+    return subscribeMyTutoringBookings(user.uid, user.emailVerified ? user.email : null, setMyBookings);
+  }, [user]);
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  const endOf = (b: TutoringBooking) => (b.end ?? b.start)?.getTime() ?? 0;
+  const nextBooking = myBookings.find((b) => b.status !== 'cancelled' && endOf(b) > now);
+  // Az épp most kifizetett foglalás: az utolsó fél órában létrehozott (a webhook pár másodperc alatt írja be).
+  const justBooked = [...myBookings]
+    .filter((b) => b.createdAt && now - b.createdAt.getTime() < 30 * 60_000)
+    .sort((a, b) => (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0))[0];
+
+  const scrollToBooking = () => bookingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const goToDetails = () => {
+    if (!selectedDate) return void toast.error('Válassz egy napot!');
+    if (!selectedTimeSlot) return void toast.error('Válassz egy szabad idősávot!');
+    setStep(2);
+    scrollToBooking();
   };
 
-  const handleNextStep = () => {
-    if (step === 1) {
-      if (!selectedDate) {
-        toast.error('Kérjük, válassz egy dátumot!');
-        return;
-      }
-      if (!selectedTimeSlot) {
-        toast.error('Kérjük, válassz egy szabad idősávot!');
-        return;
-      }
-      setStep(2);
-    }
-  };
-
-  const handleBackStep = () => {
-    if (step === 2) {
-      setStep(1);
-    }
-  };
-
-  const handleSubmitBooking = async (e: React.FormEvent) => {
+  const handleSubmitBooking = async (e: FormEvent) => {
     e.preventDefault();
-    if (!formData.studentName.trim()) {
-      toast.error('Kérjük, add meg a diák nevét!');
-      return;
-    }
-    if (!formData.studentEmail.trim()) {
-      toast.error('Kérjük, add meg az e-mail címedet!');
-      return;
-    }
-    if (!formData.studentPhone.trim()) {
-      toast.error('Kérjük, add meg a telefonszámodat!');
-      return;
-    }
-    if (!selectedDate || !selectedTimeSlot) {
-      toast.error('Hiányzó dátum vagy időpont!');
-      return;
-    }
+    if (!formData.studentName.trim()) return void toast.error('Add meg a diák nevét!');
+    if (!formData.studentEmail.trim()) return void toast.error('Add meg az e-mail-címet!');
+    if (!formData.studentPhone.trim()) return void toast.error('Add meg a telefonszámot!');
+    if (!selectedDate || !selectedTimeSlot) return void toast.error('Hiányzik a dátum vagy az időpont!');
 
     setSubmitting(true);
-    const dateStr = format(selectedDate, 'yyyy-MM-dd');
-
     try {
-      toast.loading('Stripe fizetési felület előkészítése...', { id: 'stripe-loading' });
-
+      toast.loading('A fizetési felület előkészítése…', { id: 'stripe-loading' });
       const { url } = await createStripeBookingSession({
         studentId: user?.uid || null,
         studentName: formData.studentName,
@@ -144,22 +161,17 @@ export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath }: T
         gradeLevel: formData.gradeLevel,
         topic: formData.topic,
         notes: formData.notes,
-        date: dateStr,
+        date: format(selectedDate, 'yyyy-MM-dd'),
         timeSlot: selectedTimeSlot,
         returnPath,
-      }, 5000);
-
+      }, PRICE_FT);
       toast.dismiss('stripe-loading');
-
-      if (url) {
-        window.location.href = url;
-      } else {
-        throw new Error('Nem érkezett érvényes fizetési link.');
-      }
+      if (!url) throw new Error('Nem érkezett érvényes fizetési link.');
+      window.location.href = url;
     } catch (err: any) {
       toast.dismiss('stripe-loading');
       console.error('Failed to initiate Stripe checkout:', err);
-      toast.error(err.message || 'Hiba történt a fizetési felület megnyitása során!');
+      toast.error(err.message || 'Hiba történt a fizetési felület megnyitásakor!');
       setSubmitting(false);
     }
   };
@@ -167,323 +179,294 @@ export function TutoringPanel({ initialGradeLevel, initialTopic, returnPath }: T
   const resetBooking = () => {
     setStep(1);
     setSelectedTimeSlot(null);
-    setConfirmedBookingId(null);
-    setConfirmedMeetLink(null);
   };
 
+  const dayLabel = selectedDate ? format(selectedDate, 'MMM d., EEEE', { locale: hu }) : null;
+
   return (
-    <div className="space-y-10 text-left">
-      {/* Simple & Clean Header Banner */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
-        <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-          <Video className="w-4 h-4" />
-          Online Korrepetálás & Magánóra
-        </div>
+    <div className="space-y-6 text-left">
+      {/* 1. Következő órád */}
+      {nextBooking?.start && step !== 3 && <NextLessonStrip b={nextBooking} now={now} />}
 
-        <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-          Matematika felkészítés Orsós István szaktanárral
-        </h1>
-
-        <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 font-normal leading-relaxed max-w-2xl">
-          Egyéni matematika felkészítés 8. osztályos felvételire, közép- és emelt szintű érettségire vagy általános korrepetálásra Google Meet online tanteremben.
-        </p>
-
-        <div className="pt-1 flex items-center gap-3">
-          <Button
-            onClick={scrollToBooking}
-            size="sm"
-            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2 rounded-xl text-xs shadow-sm"
-          >
-            <CalendarIcon className="w-3.5 h-3.5 mr-1.5" />
-            Időpont foglalása
-          </Button>
-
-          <span className="text-[11px] text-slate-500 font-medium flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            Élő Google Meet csatlakozással
-          </span>
-        </div>
-      </section>
-
-      {/* 3 Offer Cards (Compact) */}
-      <section className="space-y-4">
-        <h2 className="text-base font-bold text-slate-800 dark:text-slate-200">Miben tudunk segíteni?</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
-            <div className="w-8 h-8 bg-emerald-500/10 text-emerald-600 rounded-lg flex items-center justify-center">
-              <Target className="w-4 h-4" />
+      {/* 2. Bemutatkozás */}
+      <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 md:p-8 shadow-sm">
+        <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-emerald-600">
+              <Video className="w-4 h-4" /> Online korrepetálás
             </div>
-            <h3 className="text-sm font-bold">8. Osztályos Felvételi</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Felvételi feladatsorok átbeszélése, típusfeladatok, egyenletek és síkgeometria felkészítő.
-            </p>
+            <h1 className="font-display text-2xl md:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+              Egyéni matekóra{gradeName ? <span className="text-emerald-600"> – {gradeName}</span> : null}
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">{STAGE_TEXT[stage ?? 'general']}</p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Chip icon={<Clock className="w-3.5 h-3.5" />}>45 perc</Chip>
+              <Chip icon={<Video className="w-3.5 h-3.5" />}>Google Meet</Chip>
+              <Chip icon={<CreditCard className="w-3.5 h-3.5" />}>{PRICE_LABEL} / alkalom</Chip>
+            </div>
+            <button
+              onClick={scrollToBooking}
+              className="mt-2 inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 shadow-sm"
+            >
+              <CalendarCheck className="w-4 h-4" /> Időpontot foglalok
+            </button>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
-            <div className="w-8 h-8 bg-purple-500/10 text-purple-600 rounded-lg flex items-center justify-center">
-              <GraduationCap className="w-4 h-4" />
+          <div className="rounded-2xl border border-emerald-100 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/30 p-4 flex items-center gap-3 md:w-64">
+            <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-black flex items-center justify-center">
+              OI
             </div>
-            <h3 className="text-sm font-bold">Érettségi Felkészítés</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Közép- és emelt szintű érettségi feladatsorok, felkészülés a pontszerző stratégiákkal.
-            </p>
-          </div>
-
-          <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
-            <div className="w-8 h-8 bg-indigo-500/10 text-indigo-600 rounded-lg flex items-center justify-center">
-              <BookOpen className="w-4 h-4" />
+            <div className="min-w-0">
+              <div className="font-black text-sm text-slate-800 dark:text-slate-100">Orsós István</div>
+              <div className="text-xs text-slate-500">matematikatanár</div>
+              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">a DiákZóna tananyagainak szerzője</div>
             </div>
-            <h3 className="text-sm font-bold">Általános Korrepetálás</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              5-12. osztályos tananyag elmagyarázása, hiányosságok pótlása és témazáró felkészítés.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* Embedded Booking Section (Compact) */}
-      <section ref={bookingSectionRef} className="scroll-mt-20 space-y-4">
-        <div className="space-y-1">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Időpont foglalása</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Válaszd ki a megfelelő dátumot és szabad idősávot!
-          </p>
+      {/* 3. Így működik */}
+      <section className="grid gap-3 sm:grid-cols-3">
+        <HowStep n={1} title="Válassz időpontot" text="Nézd meg a naptárban a szabad idősávokat." />
+        <HowStep n={2} title="Fizess bankkártyával" text="Biztonságos Stripe-fizetés, a számlát e-mailben kapod." />
+        <HowStep n={3} title="Csatlakozz Meeten" text="A link e-mailben és a profilodban is megvan." />
+      </section>
+
+      {/* 4. Foglalás */}
+      <section ref={bookingRef} className="scroll-mt-4 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 md:px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+          <h2 className="font-black text-lg text-slate-900 dark:text-slate-100">Időpontfoglalás</h2>
+          <Stepper step={step} />
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 md:p-6 shadow-sm">
-          {/* Stepper Header */}
-          <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold">
-            <div className={`flex items-center gap-1.5 ${step >= 1 ? 'text-primary' : 'text-slate-400'}`}>
-              <span className="w-5 h-5 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold">
-                1
-              </span>
-              <span>Időpont választás</span>
+        {step === 3 ? (
+          <SuccessView loggedIn={!!user} onReset={resetBooking} booking={justBooked} />
+        ) : (
+          <div className="grid lg:grid-cols-[1fr_280px]">
+            <div className="p-5 md:p-6">
+              {step === 1 ? (
+                <BookingCalendar
+                  selectedDate={selectedDate}
+                  onSelectDate={setSelectedDate}
+                  selectedTimeSlot={selectedTimeSlot}
+                  onSelectTimeSlot={setSelectedTimeSlot}
+                />
+              ) : (
+                <form id="tutoring-form" onSubmit={handleSubmitBooking}>
+                  <BookingForm formData={formData} onChange={(u) => setFormData((prev) => ({ ...prev, ...u }))} />
+                </form>
+              )}
             </div>
-            <div className="w-8 h-[1px] bg-slate-200 dark:bg-slate-800"></div>
-            <div className={`flex items-center gap-1.5 ${step >= 2 ? 'text-primary' : 'text-slate-400'}`}>
-              <span className="w-5 h-5 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-bold">
-                2
-              </span>
-              <span>Diák adatai</span>
-            </div>
-            <div className="w-8 h-[1px] bg-slate-200 dark:bg-slate-800"></div>
-            <div className={`flex items-center gap-1.5 ${step === 3 ? 'text-emerald-600' : 'text-slate-400'}`}>
-              <span className="w-5 h-5 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-[10px] font-bold">
-                3
-              </span>
-              <span>Visszaigazolás</span>
-            </div>
-          </div>
 
-          {/* Step 1: Calendar & Slot Picker */}
-          {step === 1 && (
-            <div className="space-y-4">
-              <BookingCalendar
-                selectedDate={selectedDate}
-                onSelectDate={setSelectedDate}
-                selectedTimeSlot={selectedTimeSlot}
-                onSelectTimeSlot={setSelectedTimeSlot}
-              />
-
-              <div className="flex justify-end pt-3 border-t border-slate-100 dark:border-slate-800">
-                <Button
-                  type="button"
-                  onClick={handleNextStep}
-                  disabled={!selectedDate || !selectedTimeSlot}
-                  size="sm"
-                  className="font-bold bg-primary text-white px-5 py-2 rounded-xl text-xs shadow-sm"
-                >
-                  Tovább az adatokhoz
-                  <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                </Button>
-              </div>
-            </div>
-          )}
-
-          {/* Step 2: Student Details Form */}
-          {step === 2 && (
-            <form onSubmit={handleSubmitBooking} className="space-y-4">
-              <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase">Kiválasztott időpont:</p>
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                    {selectedDate ? format(selectedDate, 'yyyy. MMMM d. (EEEE)', { locale: hu }) : ''} — {selectedTimeSlot}
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleBackStep}
-                  className="text-[11px] font-bold text-primary h-7 px-2"
-                >
-                  Módosítás
-                </Button>
-              </div>
-
-              <BookingForm
-                formData={formData}
-                onChange={(updated) => setFormData((prev) => ({ ...prev, ...updated }))}
-              />
-
-              {/* Payment summary alert */}
-              <div className="p-3 bg-indigo-50/80 dark:bg-indigo-950/40 rounded-xl border border-indigo-200 dark:border-indigo-900/60 flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2">
-                  <CreditCard className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <div>
-                    <p className="font-bold text-slate-800 dark:text-slate-200">Online Óradíj: 5 000 Ft / alkalom</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Biztonságos Stripe bankkártyás fizetéssel & azonnali e-számlával</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>SSL 256-bit</span>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={handleBackStep}
-                  className="font-bold border-slate-200 dark:border-slate-800 px-4 text-xs h-9"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
-                  Vissza
-                </Button>
-
-                <Button
-                  type="submit"
-                  disabled={submitting}
-                  size="sm"
-                  className="font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-6 text-xs h-9 shadow-md shadow-emerald-500/20"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
-                      Átirányítás a Stripe-ra...
-                    </>
-                  ) : (
-                    <>
-                      <CreditCard className="w-3.5 h-3.5 mr-1.5" />
-                      Fizetés és Véglegesítés (5 000 Ft)
-                      <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                    </>
-                  )}
-                </Button>
-              </div>
-            </form>
-          )}
-
-          {/* Step 3: Success Confirmation */}
-          {step === 3 && (
-            <div className="text-center py-4 space-y-4 max-w-md mx-auto">
-              <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-950/60 rounded-full flex items-center justify-center mx-auto text-emerald-600">
-                <CheckCircle className="w-7 h-7" />
-              </div>
-
-              <div>
-                <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
-                  Sikeres Fizetés & Időpont Foglalás! 🎉
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  A foglalási díj (<strong>5 000 Ft</strong>) kiegyenlítve. A visszaigazoló e-mailt és az e-számlát elküldtük a megadott e-mail címre.
-                </p>
-              </div>
-
-              <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-left space-y-2 text-xs">
-                <div className="flex items-center gap-2">
-                  <CalendarIcon className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span className="text-slate-500">Időpont:</span>
-                  <strong className="text-slate-800 dark:text-slate-200">
-                    {selectedDate ? format(selectedDate, 'yyyy. MMMM d.', { locale: hu }) : ''} ({selectedTimeSlot || 'Kiválasztott sáv'})
-                  </strong>
+            {/* Összegző */}
+            <aside className="border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-5 md:p-6">
+              <div className="lg:sticky lg:top-4 space-y-4">
+                <div className="text-[11px] font-black uppercase tracking-widest text-slate-400">Összegzés</div>
+                <dl className="space-y-2.5 text-sm">
+                  <SummaryRow label="Nap" value={dayLabel} placeholder="válassz napot" />
+                  <SummaryRow label="Idősáv" value={selectedTimeSlot ? slotLabel(selectedTimeSlot) : null} placeholder="válassz idősávot" />
+                  <SummaryRow label="Helyszín" value="Google Meet" />
+                </dl>
+                <div className="flex items-baseline justify-between border-t border-slate-200 dark:border-slate-800 pt-3">
+                  <span className="text-sm font-bold text-slate-600 dark:text-slate-300">Fizetendő</span>
+                  <span className="text-xl font-black text-slate-900 dark:text-slate-100 tabular-nums">{PRICE_LABEL}</span>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <CreditCard className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span className="text-slate-500">Fizetve:</span>
-                  <strong className="text-emerald-700 dark:text-emerald-400 font-bold">5 000 Ft (Stripe Teszt)</strong>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <GraduationCap className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span className="text-slate-500">Témakör:</span>
-                  <strong className="text-slate-800 dark:text-slate-200">{formData.topic || 'Online Korrepetálás'}</strong>
-                </div>
-              </div>
-
-              {/* Google Meet Room Card */}
-              <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-xl text-center space-y-2">
-                <p className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
-                  🎥 Online Google Meet szoba belépési link:
-                </p>
-                <a
-                  href="https://meet.google.com/gqy-sazd-yuz"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-sm"
-                >
-                  <Video className="w-4 h-4" />
-                  Csatlakozás a Google Meet Órához
-                </a>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  A linket a megadott e-mail címre is elküldtük.
-                </p>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
-                {user && (
-                  <Link
-                    to="/profil?tab=maganorak"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 text-emerald-700 hover:bg-emerald-50 font-bold text-xs px-4 py-2"
+                {step === 1 ? (
+                  <button
+                    type="button"
+                    onClick={goToDetails}
+                    disabled={!selectedDate || !selectedTimeSlot}
+                    className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:cursor-not-allowed text-white font-bold text-sm py-3 flex items-center justify-center gap-2"
                   >
-                    <User className="w-3.5 h-3.5" />
-                    Megnézem a profilomban
-                  </Link>
+                    Tovább az adatokhoz <ArrowRight className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <div className="space-y-2">
+                    <button
+                      type="submit"
+                      form="tutoring-form"
+                      disabled={submitting}
+                      className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-70 text-white font-bold text-sm py-3 flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20"
+                    >
+                      {submitting ? (
+                        <><Loader2 className="w-4 h-4 animate-spin" /> Átirányítás…</>
+                      ) : (
+                        <><CreditCard className="w-4 h-4" /> Fizetés ({PRICE_LABEL})</>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      className="w-full rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300 font-bold text-xs py-2.5 flex items-center justify-center gap-1.5"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" /> Másik időpont
+                    </button>
+                  </div>
                 )}
-                <Button
-                  onClick={resetBooking}
-                  size="sm"
-                  className="font-bold bg-primary px-6 py-2 text-xs rounded-xl"
-                >
-                  Újabb Időpont Foglalása
-                </Button>
+
+                <p className="text-[11px] text-slate-500 leading-snug flex gap-1.5">
+                  <Lock className="w-3.5 h-3.5 shrink-0 text-emerald-600" />
+                  Biztonságos Stripe-fizetés. Lemondás vagy áthelyezés legalább 24 órával az óra előtt.
+                </p>
               </div>
-            </div>
-          )}
-        </div>
+            </aside>
+          </div>
+        )}
       </section>
 
-      {/* Gyakori Kérdések (FAQ - Compact) */}
-      <section className="space-y-3 max-w-2xl mx-auto pt-2">
-        <h2 className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-          <HelpCircle className="w-4 h-4 text-primary" />
-          Gyakori Kérdések
-        </h2>
-
-        <div className="space-y-2 text-xs">
-          <div className="p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1">
-            <h3 className="font-bold text-slate-800 dark:text-slate-100">
-              Hogyan zajlik az online korrepetálás?
-            </h3>
-            <p className="text-slate-500 dark:text-slate-400 leading-normal">
-              Az órák a Google Meet rendszerén keresztül zajlanak élő videóhívásban és online táblával.
-            </p>
-          </div>
-
-          <div className="p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1">
-            <h3 className="font-bold text-slate-800 dark:text-slate-100">
-              Mire van szükség a csatlakozáshoz?
-            </h3>
-            <p className="text-slate-500 dark:text-slate-400 leading-normal">
-              Számítógépre, tabletre vagy telefonra és internetkapcsolatra. A Google Meet gombra kattintva azonnal beléphetsz.
-            </p>
-          </div>
-        </div>
+      {/* 5. GYIK */}
+      <section className="space-y-2">
+        <h2 className="font-black text-base text-slate-800 dark:text-slate-200 px-1">Gyakori kérdések</h2>
+        {FAQ.map(([q, a]) => (
+          <details key={q} className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+            <summary className="cursor-pointer list-none flex items-center justify-between gap-3 font-bold text-sm text-slate-800 dark:text-slate-100">
+              {q}
+              <ChevronDown className="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180 shrink-0" />
+            </summary>
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mt-2">{a}</p>
+          </details>
+        ))}
       </section>
+    </div>
+  );
+}
+
+function Chip({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold px-3 py-1">
+      <span className="text-emerald-600">{icon}</span>
+      {children}
+    </span>
+  );
+}
+
+function HowStep({ n, title, text }: { n: number; title: string; text: string }) {
+  return (
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex gap-3">
+      <span className="w-8 h-8 shrink-0 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-black text-sm flex items-center justify-center">{n}</span>
+      <div>
+        <div className="font-black text-sm text-slate-800 dark:text-slate-100">{title}</div>
+        <div className="text-xs text-slate-500 leading-snug mt-0.5">{text}</div>
+      </div>
+    </div>
+  );
+}
+
+function Stepper({ step }: { step: 1 | 2 | 3 }) {
+  const items = ['Időpont', 'Adatok', 'Kész'];
+  return (
+    <ol className="flex items-center gap-1.5 text-[11px] font-bold">
+      {items.map((label, i) => {
+        const n = i + 1;
+        const done = step > n;
+        const active = step === n;
+        return (
+          <li key={label} className="flex items-center gap-1.5">
+            {i > 0 && <span className="w-4 h-px bg-slate-200 dark:bg-slate-700" />}
+            <span
+              className={cn(
+                'flex items-center gap-1 rounded-full px-2.5 py-1',
+                active ? 'bg-emerald-600 text-white' : done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 dark:bg-slate-800 text-slate-400',
+              )}
+            >
+              {done ? <CheckCircle2 className="w-3 h-3" /> : <span>{n}.</span>}
+              {label}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function SummaryRow({ label, value, placeholder }: { label: string; value: string | null; placeholder?: string }) {
+  return (
+    <div className="flex justify-between gap-3">
+      <dt className="text-slate-500">{label}</dt>
+      <dd className={cn('text-right', value ? 'font-bold text-slate-800 dark:text-slate-100' : 'text-slate-400 italic')}>
+        {value ?? placeholder}
+      </dd>
+    </div>
+  );
+}
+
+function downloadIcs(b: TutoringBooking) {
+  const ics = buildTutoringIcs(b);
+  if (!ics) return;
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `maganora-${b.date}.ics`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function NextLessonStrip({ b, now }: { b: TutoringBooking; now: number }) {
+  const soon = b.start!.getTime() - now <= 30 * 60_000;
+  return (
+    <div className="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 shadow-md">
+      <CalendarCheck className="w-5 h-5 shrink-0" />
+      <div className="flex-1 min-w-[12rem]">
+        <div className="text-[10px] font-black uppercase tracking-widest text-emerald-100">{soon ? 'Most kezdődik' : 'Következő magánórád'}</div>
+        <div className="text-sm font-bold">
+          {format(b.start!, 'MMMM d., EEEE', { locale: hu })} · {slotLabel(b.timeSlot)}
+        </div>
+      </div>
+      <a
+        href={b.meetLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn('rounded-xl font-bold text-xs px-4 py-2 flex items-center gap-1.5', soon ? 'bg-white text-emerald-700 animate-pulse' : 'bg-white/15 hover:bg-white/25 border border-white/30')}
+      >
+        <Video className="w-4 h-4" /> Csatlakozás
+      </a>
+      <Link to="/profil?tab=maganorak" className="text-xs font-bold text-emerald-50 hover:underline">Összes órám →</Link>
+    </div>
+  );
+}
+
+function SuccessView({ loggedIn, onReset, booking }: { loggedIn: boolean; onReset: () => void; booking?: TutoringBooking }) {
+  return (
+    <div className="p-6 md:p-10 text-center space-y-5 max-w-lg mx-auto">
+      <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+        <CheckCircle2 className="w-8 h-8" />
+      </div>
+      <div className="space-y-1">
+        <h3 className="text-xl font-black text-slate-900 dark:text-slate-100">Sikeres foglalás!</h3>
+        <p className="text-sm text-slate-500">
+          A visszaigazolást, a Meet-linket és a számlát e-mailben elküldtük.
+          {loggedIn && ' Az órádat a profilodban, a Magánóráim fülön is megtalálod.'}
+        </p>
+      </div>
+      {booking?.start && (
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-sm font-bold text-slate-800 dark:text-slate-100">
+          {format(booking.start, 'yyyy. MMMM d., EEEE', { locale: hu })} · {slotLabel(booking.timeSlot)}
+        </div>
+      )}
+      <div className="flex flex-wrap justify-center gap-2">
+        <a
+          href={booking?.meetLink || PERMANENT_MEET_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 flex items-center gap-2"
+        >
+          <Video className="w-4 h-4" /> Google Meet link
+        </a>
+        {booking && (
+          <button onClick={() => downloadIcs(booking)} className="rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm px-4 py-2.5 flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800">
+            <CalendarPlus className="w-4 h-4" /> Naptárba
+          </button>
+        )}
+        {loggedIn && (
+          <Link to="/profil?tab=maganorak" className="rounded-xl border border-emerald-300 text-emerald-700 hover:bg-emerald-50 font-bold text-sm px-4 py-2.5">
+            Megnézem a profilomban
+          </Link>
+        )}
+      </div>
+      <button onClick={onReset} className="text-xs font-bold text-slate-500 hover:text-slate-800 hover:underline">
+        Újabb időpontot foglalok
+      </button>
     </div>
   );
 }
