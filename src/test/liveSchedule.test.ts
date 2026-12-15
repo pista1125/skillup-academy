@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { budapestOffset, buildLiveSchedule, LIVE_WEEKS, priceSelection } from '@/components/math/graduation/live/schedule';
+import { budapestOffset, buildLiveSchedule, DEFAULT_LIVE_SETTINGS, LIVE_WEEKS, planReschedule, priceSelection, scheduleError } from '@/components/math/graduation/live/schedule';
 import { graduationTopics } from '@/components/math/graduation/registry';
 import { MATH_WRITTEN_EXAMS } from '@/components/math/graduation/tools/examDates';
 
@@ -37,6 +37,44 @@ describe('élő érettségi órarend', () => {
     const known = new Set(graduationTopics.map((t) => t.id));
     ids.forEach((id) => expect(known.has(id!)).toBe(true));
     expect(ids).not.toContain('e-t10-analizis');
+  });
+});
+
+describe('élő órarend átütemezése', () => {
+  const base = DEFAULT_LIVE_SETTINGS;
+  const now = new Date('2026-12-15T12:00:00Z').getTime();
+  const rows = buildLiveSchedule(base).map((s) => ({ id: s.id, title: s.title, startsAt: new Date(s.startsAtIso), durationMin: s.durationMin }));
+
+  it('változatlan beállításnál nincs teendő', () => {
+    expect(planReschedule(base, base, rows, now)).toEqual([]);
+  });
+
+  it('a már elmentett, de az órákra nem érvényesített csütörtöki időt is észreveszi', () => {
+    const s = { ...base, thuTime: '17:30' };
+    const c = planReschedule(s, s, rows, now);
+    expect(c).toHaveLength(16);
+    expect(c[0]).toMatchObject({ id: '2027-01-14', to: new Date('2027-01-14T17:30:00+01:00'), individual: false });
+  });
+
+  it('az első kedd eltolása minden órát áttesz, az azonosító marad, a nyári idő helyes', () => {
+    const c = planReschedule({ ...base, firstTuesday: '2027-01-19' }, base, rows, now);
+    expect(c).toHaveLength(32);
+    expect(c.map((x) => x.id)).toEqual(rows.map((r) => r.id));
+    expect(c.find((x) => x.id === '2027-03-23')!.to).toEqual(new Date('2027-03-30T17:00:00+02:00'));
+    expect(c.some((x) => x.individual)).toBe(false);
+  });
+
+  it('az egyenként áthelyezett órát megjelöli, a megkezdettet kihagyja', () => {
+    const moved = rows.map((r) => (r.id === '2027-01-19' ? { ...r, startsAt: new Date('2027-01-20T17:00:00+01:00') } : r));
+    const c = planReschedule({ ...base, tueTime: '18:00' }, base, moved, new Date('2027-01-13T12:00:00Z').getTime());
+    expect(c).toHaveLength(15);
+    expect(c.filter((x) => x.individual).map((x) => x.id)).toEqual(['2027-01-19']);
+  });
+
+  it('nem keddi vagy üres kezdőnapot nem fogad el', () => {
+    expect(scheduleError(base)).toBeNull();
+    expect(scheduleError({ ...base, firstTuesday: '2027-01-13' })).toContain('kedd');
+    expect(planReschedule({ ...base, firstTuesday: '' }, base, rows, now)).toEqual([]);
   });
 });
 

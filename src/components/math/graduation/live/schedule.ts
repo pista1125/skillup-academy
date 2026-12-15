@@ -18,7 +18,10 @@ export interface LiveWeekPlan {
 }
 
 export interface LiveSessionSeed {
-  /** Dokumentumazonosító = a dátum, pl. 2027-01-12. */
+  /**
+   * Állandó azonosító: az EREDETI alapórarend dátuma, pl. 2027-01-12. Átütemezéskor nem változik
+   * (a regisztrációk és a PDF-ek erre hivatkoznak), ezért a tényleges időpont mindig a startsAt.
+   */
   id: string;
   week: number;
   day: LiveDay;
@@ -37,7 +40,9 @@ export interface LiveClassSettings {
   priceFull: number;
   /** Ha hamis, a diákoldalon a regisztráció gomb „Hamarosan” feliratú. */
   registrationOpen: boolean;
-  /** Alapértelmezett kezdési idő (HH:MM) kedden és csütörtökön – az órarend létrehozásakor használjuk. */
+  /** Az első hét keddje (YYYY-MM-DD); ebből számoljuk a 16 hét dátumait. */
+  firstTuesday: string;
+  /** Kezdési idő (HH:MM) kedden és csütörtökön. */
   tueTime: string;
   thuTime: string;
   durationMin: number;
@@ -48,12 +53,13 @@ export const DEFAULT_LIVE_SETTINGS: LiveClassSettings = {
   priceWeek: 5000,
   priceFull: 69000,
   registrationOpen: false,
+  firstTuesday: '2027-01-12',
   tueTime: '17:00',
   thuTime: '17:00',
   durationMin: 60,
 };
 
-/** Az első hét keddje (helyi dátum). */
+/** Az eredeti első kedd: csak az állandó azonosítók alapja, a dátumokat a beállítás adja. */
 export const FIRST_TUESDAY = { y: 2027, m: 1, d: 12 };
 
 export const LIVE_WEEKS: LiveWeekPlan[] = [
@@ -108,15 +114,34 @@ export function localIso(date: { y: number; m: number; d: number }, time: string
   return `${date.y}-${pad(date.m)}-${pad(date.d)}T${time}:00${budapestOffset(date.y, date.m, date.d)}`;
 }
 
+export type LiveScheduleSettings = Pick<LiveClassSettings, 'firstTuesday' | 'tueTime' | 'thuTime' | 'durationMin'>;
+
+const parseDay = (s: string) => {
+  const [y, m, d] = s.split('-').map(Number);
+  return { y, m, d };
+};
+const dayId = (x: { y: number; m: number; d: number }) => `${x.y}-${pad(x.m)}-${pad(x.d)}`;
+
+/** Hibaüzenet, ha az ütemezés nem használható; egyébként null. */
+export function scheduleError(s: LiveScheduleSettings): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.firstTuesday)) return 'Add meg az első óra dátumát!';
+  if (new Date(`${s.firstTuesday}T12:00:00Z`).getUTCDay() !== 2) return 'Az első óra napja kedd legyen!';
+  if (!/^\d{2}:\d{2}$/.test(s.tueTime) || !/^\d{2}:\d{2}$/.test(s.thuTime)) return 'Add meg mindkét kezdési időt!';
+  if (!(s.durationMin > 0)) return 'Az óra hossza legyen pozitív!';
+  return null;
+}
+
 /** A teljes alapórarend (32 alkalom) a megadott beállításokkal. */
-export function buildLiveSchedule(settings: Pick<LiveClassSettings, 'tueTime' | 'thuTime' | 'durationMin'> = DEFAULT_LIVE_SETTINGS): LiveSessionSeed[] {
+export function buildLiveSchedule(settings: LiveScheduleSettings = DEFAULT_LIVE_SETTINGS): LiveSessionSeed[] {
   const out: LiveSessionSeed[] = [];
+  const start = parseDay(settings.firstTuesday);
   for (const w of LIVE_WEEKS) {
-    const tue = addDays(FIRST_TUESDAY, (w.week - 1) * 7);
+    const tue = addDays(start, (w.week - 1) * 7);
+    const idTue = addDays(FIRST_TUESDAY, (w.week - 1) * 7);
     const thu = addDays(tue, 2);
     const last = w.topicId === null;
     out.push({
-      id: `${tue.y}-${pad(tue.m)}-${pad(tue.d)}`,
+      id: dayId(idTue),
       week: w.week,
       day: 'tue',
       kind: last ? 'proba' : 'elmelet',
@@ -129,7 +154,7 @@ export function buildLiveSchedule(settings: Pick<LiveClassSettings, 'tueTime' | 
       durationMin: settings.durationMin,
     });
     out.push({
-      id: `${thu.y}-${pad(thu.m)}-${pad(thu.d)}`,
+      id: dayId(addDays(idTue, 2)),
       week: w.week,
       day: 'thu',
       kind: last ? 'ismetles' : 'feladat',
@@ -143,6 +168,39 @@ export function buildLiveSchedule(settings: Pick<LiveClassSettings, 'tueTime' | 
     });
   }
   return out;
+}
+
+export interface ScheduleChange {
+  id: string;
+  title: string;
+  from: Date;
+  to: Date;
+  durationMin: number;
+  /** Az óra napját korábban egyenként áthelyezték (nem a mentett órarend szerinti napon van). */
+  individual: boolean;
+}
+
+/**
+ * Mely meglévő, még el nem kezdődött órák térnek el az új ütemezéstől?
+ * `saved` a jelenleg mentett ütemezés: ebből látszik, melyik órát helyezték át egyenként.
+ */
+export function planReschedule(
+  next: LiveScheduleSettings,
+  saved: LiveScheduleSettings,
+  sessions: { id: string; title: string; startsAt: Date; durationMin: number }[],
+  now: number,
+): ScheduleChange[] {
+  if (scheduleError(next)) return [];
+  const target = new Map(buildLiveSchedule(next).map((s) => [s.id, s]));
+  const savedDay = new Map(buildLiveSchedule(saved).map((s) => [s.id, s.startsAtIso.slice(0, 10)]));
+  const budapestDay = (d: Date) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Budapest' });
+  return sessions.flatMap((s) => {
+    const t = target.get(s.id);
+    if (!t || s.startsAt.getTime() <= now) return [];
+    const to = new Date(t.startsAtIso);
+    if (to.getTime() === s.startsAt.getTime() && t.durationMin === s.durationMin) return [];
+    return [{ id: s.id, title: s.title, from: s.startsAt, to, durationMin: t.durationMin, individual: budapestDay(s.startsAt) !== savedDay.get(s.id) }];
+  });
 }
 
 /** Forint formázás: 69 000 Ft */

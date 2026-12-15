@@ -4,6 +4,7 @@ import {
   arrayUnion,
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,
@@ -23,12 +24,14 @@ import {
   type LiveClassSettings,
   type LiveDay,
   type LiveKind,
+  type LiveScheduleSettings,
+  type ScheduleChange,
 } from '@/components/math/graduation/live/schedule';
 
 /**
  * Élő érettségi órák – Firestore-adatmodell
  *  - config/live_classes           árak, regisztráció nyitva, alapidőpontok (nyilvános olvasás, admin írás)
- *  - live_sessions/{YYYY-MM-DD}    az alkalmak (nyilvános olvasás, admin írás) – a Meet-link NINCS benne
+ *  - live_sessions/{YYYY-MM-DD}    (állandó azonosító, NEM a tényleges dátum: az a startsAt) az alkalmak (nyilvános olvasás, admin írás) – a Meet-link NINCS benne
  *  - live_private/meet             { url } – csak fizetett résztvevő (live_participants/{uid} létezik) és admin
  *  - live_registrations/{uid}__{sessionId}  egy diák egy alkalomra (a webhook írja; a diák a sajátját olvassa)
  *  - live_participants/{uid}       { sessionIds[] } – a Meet-link olvasási jogához és a profilhoz
@@ -74,7 +77,7 @@ export function subscribeLiveSettings(cb: (s: LiveClassSettings) => void): () =>
   );
 }
 
-export async function saveLiveSettings(s: LiveClassSettings): Promise<void> {
+export async function saveLiveSettings(s: Partial<LiveClassSettings>): Promise<void> {
   await setDoc(settingsRef, { ...s, updatedAt: serverTimestamp() }, { merge: true });
 }
 
@@ -130,12 +133,32 @@ export async function seedMissingSessions(settings: LiveClassSettings): Promise<
   return n;
 }
 
+/** Új időpontnál az emlékeztetők újra kimennek, ezért a korábbi „elküldve” jelzőket töröljük. */
+const resetReminders = () => ({ reminder24SentAt: deleteField(), reminder1hSentAt: deleteField() });
+
+/** Az ütemezés mentése, és vele együtt a kiválasztott meglévő órák áthelyezése (egyszerre, vagy sehogy). */
+export async function applyLiveSchedule(s: LiveScheduleSettings, changes: ScheduleChange[]): Promise<void> {
+  const batch = writeBatch(db);
+  batch.set(settingsRef, { ...s, updatedAt: serverTimestamp() }, { merge: true });
+  for (const c of changes) {
+    const moved = c.to.getTime() !== c.from.getTime();
+    batch.update(doc(db, 'live_sessions', c.id), {
+      startsAt: Timestamp.fromDate(c.to),
+      durationMin: c.durationMin,
+      updatedAt: serverTimestamp(),
+      ...(moved ? resetReminders() : {}),
+    });
+  }
+  await batch.commit();
+}
+
+/** A startsAt-ot csak akkor add meg, ha tényleg változott (az emlékeztetők ilyenkor újraindulnak). */
 export async function updateLiveSession(
   id: string,
   patch: Partial<Pick<LiveSession, 'title' | 'description' | 'startsAt' | 'durationMin' | 'status'>>,
 ): Promise<void> {
   const data: Record<string, unknown> = { ...patch, updatedAt: serverTimestamp() };
-  if (patch.startsAt) data.startsAt = Timestamp.fromDate(patch.startsAt);
+  if (patch.startsAt) Object.assign(data, { startsAt: Timestamp.fromDate(patch.startsAt) }, resetReminders());
   await updateDoc(doc(db, 'live_sessions', id), data);
 }
 

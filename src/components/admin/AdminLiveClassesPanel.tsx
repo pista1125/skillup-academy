@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarPlus, ChevronDown, ChevronUp, FileText, KeyRound, Loader2, Mail, Save, Trash2, Upload, Users, Video } from 'lucide-react';
+import { ChevronDown, ChevronUp, FileText, KeyRound, Loader2, Mail, Pencil, Save, Trash2, Upload, Users, Video } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { AdminLiveScheduleCard } from '@/components/admin/AdminLiveScheduleCard';
 import {
   DEFAULT_LIVE_SETTINGS,
   LIVE_KIND_LABEL,
@@ -19,7 +20,6 @@ import {
   saveMeetLink,
   moveRegistration,
   removeRegistration,
-  seedMissingSessions,
   sendLiveNotice,
   subscribeAllRegistrations,
   subscribeLiveOrders,
@@ -40,14 +40,13 @@ import {
 
 const card = 'rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6';
 
-/** Admin: élő érettségi órák – árak, Meet-link, órarend, PDF-ek, résztvevők. */
+/** Admin: élő érettségi órák – árak, Meet-link, időpontok, órarend, PDF-ek, résztvevők. */
 export function AdminLiveClassesPanel() {
   const [settings, setSettings] = useState<LiveClassSettings>(DEFAULT_LIVE_SETTINGS);
   const [meet, setMeet] = useState('');
   const [sessions, setSessions] = useState<LiveSession[] | null>(null);
   const [regs, setRegs] = useState<LiveRegistration[]>([]);
   const [saving, setSaving] = useState(false);
-  const [seeding, setSeeding] = useState(false);
   const [orders, setOrders] = useState<LiveOrder[]>([]);
   const [teacher, setTeacher] = useState<Map<string, TeacherMaterialMeta>>(new Map());
   const paidTotal = useMemo(() => orders.filter((o) => o.status === 'paid').reduce((s, o) => s + o.amount, 0), [orders]);
@@ -79,25 +78,15 @@ export function AdminLiveClassesPanel() {
     }
     setSaving(true);
     try {
-      await saveLiveSettings(settings);
+      // Az időpontokat az órarend-kártya menti, az órákkal együtt.
+      const { priceSingle, priceWeek, priceFull, registrationOpen } = settings;
+      await saveLiveSettings({ priceSingle, priceWeek, priceFull, registrationOpen });
       await saveMeetLink(meet);
       toast.success('Beállítások mentve.');
     } catch (e) {
       toast.error((e as Error).message);
     } finally {
       setSaving(false);
-    }
-  };
-
-  const seed = async () => {
-    setSeeding(true);
-    try {
-      const n = await seedMissingSessions(settings);
-      toast.success(n ? `${n} alkalom létrehozva.` : 'Minden alkalom megvan már.');
-    } catch (e) {
-      toast.error((e as Error).message);
-    } finally {
-      setSeeding(false);
     }
   };
 
@@ -141,24 +130,6 @@ export function AdminLiveClassesPanel() {
           Összehasonlítás: 32 × {formatFt(settings.priceSingle)} = {formatFt(32 * settings.priceSingle)}, 16 × {formatFt(settings.priceWeek)} = {formatFt(16 * settings.priceWeek)}.
         </p>
 
-        <div className="grid sm:grid-cols-3 gap-3">
-          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
-            <span>Kedd, kezdés</span>
-            <Input type="time" value={settings.tueTime} onChange={(e) => setSettings((s) => ({ ...s, tueTime: e.target.value }))} />
-          </label>
-          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
-            <span>Csütörtök, kezdés</span>
-            <Input type="time" value={settings.thuTime} onChange={(e) => setSettings((s) => ({ ...s, thuTime: e.target.value }))} />
-          </label>
-          <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
-            <span>Óra hossza (perc)</span>
-            <Input type="number" value={settings.durationMin} onChange={num('durationMin')} />
-          </label>
-        </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
-          A kezdési idő csak az órarend létrehozásakor számít; a már létrehozott alkalmak időpontját lent, egyenként lehet módosítani.
-        </p>
-
         <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1 block">
           <span>Google Meet-link (csak a fizetett diákok látják)</span>
           <Input placeholder="https://meet.google.com/abc-defg-hij" value={meet} onChange={(e) => setMeet(e.target.value)} />
@@ -170,16 +141,14 @@ export function AdminLiveClassesPanel() {
             Regisztráció {settings.registrationOpen ? 'NYITVA' : 'zárva („Hamarosan”)'}
           </span>
           <div className="flex-1" />
-          <Button onClick={seed} variant="outline" disabled={seeding} className="rounded-xl">
-            {seeding ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <CalendarPlus className="w-4 h-4 mr-2" />}
-            Órarend létrehozása (hiányzók)
-          </Button>
           <Button onClick={save} disabled={saving} className="rounded-xl bg-teal-600 hover:bg-teal-700 text-white">
             {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
             Mentés
           </Button>
         </div>
       </div>
+
+      <AdminLiveScheduleCard saved={settings} sessions={sessions} regsBySession={regsBySession} />
 
       <BroadcastCard participantCount={uniqueStudents} />
 
@@ -235,11 +204,14 @@ export function AdminLiveClassesPanel() {
       </div>
 
       <div className={`${card} space-y-4`}>
-        <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Órarend</h4>
+        <h4 className="font-black text-lg text-slate-800 dark:text-slate-100">Órarend – óránként</h4>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Egyetlen óra áthelyezéséhez kattints a dátumára, állítsd be az új időpontot, majd Mentés.
+        </p>
         {sessions === null ? (
           <Loader2 className="w-5 h-5 animate-spin text-slate-400" />
         ) : weeks.length === 0 ? (
-          <p className="text-sm text-slate-500">Még nincs alkalom. Mentsd el a kezdési időket, majd kattints az „Órarend létrehozása” gombra.</p>
+          <p className="text-sm text-slate-500">Még nincs alkalom. Fent, az „Időpontok” kártyán hozhatod létre az órarendet.</p>
         ) : (
           weeks.map(([week, list]) => (
             <div key={week} className="space-y-2">
@@ -312,6 +284,7 @@ function SessionRow({
     );
   };
   const [open, setOpen] = useState(false);
+  const startMs = session.startsAt.getTime();
   const [title, setTitle] = useState(session.title);
   const [desc, setDesc] = useState(session.description);
   const [when, setWhen] = useState(toLocalInputValue(session.startsAt));
@@ -323,7 +296,8 @@ function SessionRow({
     setTitle(session.title);
     setDesc(session.description);
     setWhen(toLocalInputValue(session.startsAt));
-  }, [session.title, session.description, session.startsAt]);
+    // Időbélyeg a Date helyett: minden frissítés új Date-et ad, és az eldobná a még nem mentett módosítást.
+  }, [session.title, session.description, startMs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cancelled = session.status === 'cancelled';
 
@@ -337,6 +311,28 @@ function SessionRow({
     } finally {
       setBusy(false);
     }
+  };
+
+  const saveSession = () => {
+    const next = new Date(when);
+    if (Number.isNaN(next.getTime())) {
+      toast.error('Adj meg érvényes dátumot és kezdési időt!');
+      return;
+    }
+    const moved = when !== toLocalInputValue(session.startsAt);
+    const before = formatSessionDate(session.startsAt);
+    void run(async () => {
+      await updateLiveSession(session.id, { title, description: desc, ...(moved ? { startsAt: next } : {}) });
+      if (!moved || regs.length === 0) return;
+      if (!window.confirm(`Az óra áthelyezve. Értesítsük e-mailben a ${regs.length} regisztrált diákot az új időpontról?`)) return;
+      const n = await sendLiveNotice({
+        kind: 'custom',
+        sessionId: session.id,
+        subject: `Új időpont: ${title}`,
+        message: `Az óra időpontja megváltozott.\nEredeti időpont: ${before}\nÚj időpont: ${formatSessionDate(next)}`,
+      });
+      toast.success(`Értesítés elküldve ${n} diáknak.`);
+    }, moved ? `Áthelyezve: ${formatSessionDate(next)}` : 'Alkalom mentve.');
   };
 
   const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -378,7 +374,14 @@ function SessionRow({
         </span>
         <span className="text-sm font-bold text-slate-800 dark:text-slate-100">{session.title}</span>
         {cancelled && <span className="text-[10px] font-black text-rose-600">ELMARAD</span>}
-        <span className="text-xs text-slate-500">{formatSessionDate(session.startsAt)}</span>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          title="Időpont módosítása"
+          className="text-xs text-slate-500 hover:text-teal-700 dark:hover:text-teal-300 hover:underline flex items-center gap-1"
+        >
+          {formatSessionDate(session.startsAt)} <Pencil className="w-3 h-3" />
+        </button>
         <div className="flex-1" />
         <span className="text-xs text-slate-500 flex items-center gap-1"><Users className="w-3.5 h-3.5" />{regs.length}</span>
         {session.materialPath ? (
@@ -399,15 +402,21 @@ function SessionRow({
       {open && (
         <div className="mt-3 space-y-3">
           <div className="grid sm:grid-cols-[1fr_auto] gap-2">
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} />
-            <Input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
+            <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
+              <span>Cím</span>
+              <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+            </label>
+            <label className="text-xs font-bold text-slate-600 dark:text-slate-300 space-y-1">
+              <span>Dátum és kezdés</span>
+              <Input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
+            </label>
           </div>
           <Textarea rows={2} value={desc} onChange={(e) => setDesc(e.target.value)} />
           <div className="flex flex-wrap gap-2">
             <Button
               size="sm"
               disabled={busy}
-              onClick={() => run(() => updateLiveSession(session.id, { title, description: desc, startsAt: new Date(when) }), 'Alkalom mentve.')}
+              onClick={saveSession}
               className="rounded-xl bg-teal-600 hover:bg-teal-700 text-white"
             >
               <Save className="w-4 h-4 mr-1" />Mentés
@@ -538,7 +547,7 @@ function SessionRow({
                       >
                         <option value="">Áthelyezés…</option>
                         {moveTargets(r).map((t) => (
-                          <option key={t.id} value={t.id}>{t.id} – {t.title}</option>
+                          <option key={t.id} value={t.id}>{formatSessionDate(t.startsAt)} – {t.title}</option>
                         ))}
                       </select>
                       <button

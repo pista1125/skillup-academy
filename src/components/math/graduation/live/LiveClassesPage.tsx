@@ -31,8 +31,8 @@ const dayFmt = (d: Date) => d.toLocaleDateString('hu-HU', { month: 'long', day: 
 const timeFmt = (d: Date) => d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
 
 /** Az órarend az adatbázisból; amíg az admin nem hozta létre, az alapórarend látszik (csak megtekintésre). */
-function fallbackSessions(): LiveSession[] {
-  return buildLiveSchedule().map((s) => ({
+function fallbackSessions(settings: LiveClassSettings): LiveSession[] {
+  return buildLiveSchedule(settings).map((s) => ({
     id: s.id,
     week: s.week,
     day: s.day,
@@ -81,7 +81,7 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
   }, [user]);
 
   const seeded = (dbSessions?.length ?? 0) > 0;
-  const sessions = useMemo(() => (seeded ? dbSessions! : fallbackSessions()), [seeded, dbSessions]);
+  const sessions = useMemo(() => (seeded ? dbSessions! : fallbackSessions(settings)), [seeded, dbSessions, settings]);
 
   const isPurchasable = (s: LiveSession) =>
     seeded && s.status === 'scheduled' && s.startsAt.getTime() > now && !mine.has(s.id);
