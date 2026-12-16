@@ -16,6 +16,7 @@ import { GradErrorLog } from './errorLog/GradErrorLog';
 import { useErrorLogSync } from './errorLog/errorLog';
 import { GradFixIt } from './fixit/GradFixIt';
 import { ProofPuzzlePage } from './oral/ProofPuzzle';
+import { PrepToolsMenu, type PrepSection } from '../shared/prep/PrepToolsMenu';
 import { LiveClassesPage } from './live/LiveClassesPage';
 import { LiveClassesBanner } from './live/LiveClassesBanner';
 
@@ -26,23 +27,7 @@ interface GraduationPrepProps {
 /** Fő nézetek: áttekintés, altéma, illetve az önálló menüpontok. */
 type View = 'overview' | 'subtopic' | 'live' | 'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mock' | 'oral' | 'tools' | 'formulas';
 
-type SectionGroup = 'exam' | 'practice';
-
-const SECTION_GROUPS: { id: SectionGroup; title: string }[] = [
-  { id: 'exam', title: 'Vizsgasorok' },
-  { id: 'practice', title: 'Gyakorló eszközök' },
-];
-
-const SECTIONS: {
-  view: Exclude<View, 'overview' | 'subtopic'>;
-  group: SectionGroup;
-  icon: string;
-  label: string;
-  /** rövid felirat a 2 oszlopos csempére */
-  short: string;
-  tone: string;
-  active: string;
-}[] = [
+const SECTIONS: PrepSection<Exclude<View, 'overview' | 'subtopic'>>[] = [
   {
     view: 'papers',
     group: 'exam',
@@ -185,8 +170,6 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
   const [initialTab, setInitialTab] = useState<SubtopicTab>('lesson');
   /** a „Javítsd ki!” szűrése egy altémára (az altéma oldaláról nyitva) */
   const [fixitSubtopic, setFixitSubtopic] = useState<string | undefined>();
-  /** a „Gyakorlás és vizsga” blokk nyitva van-e; altémánál magától becsukódik, hogy a tananyag kerüljön előre */
-  const [isToolsOpen, setIsToolsOpen] = useState(true);
 
   const activeTopic = useMemo(
     () => graduationTopics.find((t) => t.id === selectedTopicId) ?? graduationTopics[0],
@@ -234,11 +217,6 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
     mainRef.current?.scrollTo({ top: 0 });
   }, [view, activeSubtopic?.id]);
 
-  // Nézetváltáskor a blokk igazodik: altémánál csukva, áttekintésen és az eszközök nézeteiben nyitva (kézzel bármikor átállítható).
-  useEffect(() => {
-    setIsToolsOpen(view !== 'subtopic');
-  }, [view]);
-
   const openTopic = (topicId: string) => {
     const topic = graduationTopics.find((t) => t.id === topicId);
     if (!topic) return;
@@ -280,7 +258,6 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
   };
 
   const visibleSections = SECTIONS.filter((s) => s.view !== 'oral' || level === 'emelt');
-  const activeSection = visibleSections.find((s) => s.view === view);
 
   const openSection = (target: (typeof SECTIONS)[number]['view']) => {
     setView(target);
@@ -331,68 +308,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
           {showFull && <span>Áttekintés</span>}
         </button>
 
-        {showFull ? (
-          <div className="space-y-1.5">
-            <button
-              onClick={() => setIsToolsOpen((o) => !o)}
-              aria-expanded={isToolsOpen}
-              className="w-full flex items-center gap-2 px-2 pt-2 pb-1 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-200 border-t border-slate-800 transition-colors"
-            >
-              <ChevronDown className={cn('w-3.5 h-3.5 transition-transform', !isToolsOpen && '-rotate-90')} />
-              <span className="flex-1 text-left">Gyakorlás és vizsga</span>
-              {!isToolsOpen && activeSection && (
-                <span className="normal-case tracking-normal font-bold text-[10px] text-slate-200 bg-slate-800 border border-slate-700 rounded-full px-2 py-0.5 truncate max-w-[9rem]">
-                  {activeSection.icon} {activeSection.short}
-                </span>
-              )}
-              {(isToolsOpen || !activeSection) && (
-                <span className="tracking-normal font-bold text-slate-500 tabular-nums">{visibleSections.length}</span>
-              )}
-            </button>
-
-            {isToolsOpen &&
-              SECTION_GROUPS.map((g) => {
-                const items = visibleSections.filter((s) => s.group === g.id);
-                return (
-                  <div key={g.id} className="space-y-1">
-                    <div className="px-2 text-[9px] font-bold uppercase tracking-wider text-slate-500">{g.title}</div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {items.map((s) => (
-                        <button
-                          key={s.view}
-                          onClick={() => openSection(s.view)}
-                          title={s.label}
-                          className={cn(
-                            'min-w-0 text-left px-2 py-1.5 rounded-lg transition-all font-semibold text-[11px] flex items-center gap-1.5 border',
-                            view === s.view ? s.active : s.tone,
-                          )}
-                        >
-                          <span className="text-sm shrink-0">{s.icon}</span>
-                          <span className="truncate">{s.short}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-          </div>
-        ) : (
-          <div className="space-y-1.5">
-            {visibleSections.map((s) => (
-              <button
-                key={s.view}
-                onClick={() => openSection(s.view)}
-                title={s.label}
-                className={cn(
-                  'w-full text-left p-2.5 rounded-xl transition-all font-semibold text-xs flex items-center gap-2.5 border',
-                  view === s.view ? s.active : s.tone,
-                )}
-              >
-                <span className="text-base">{s.icon}</span>
-              </button>
-            ))}
-          </div>
-        )}
+        <PrepToolsMenu sections={visibleSections} activeView={view} inSubtopic={view === 'subtopic'} showFull={showFull} onOpen={openSection} />
 
         {graduationBlocks.map((block) => {
           const topics = graduationTopics.filter((t) => t.block === block.id && visibleSubtopics(t, level).length > 0);

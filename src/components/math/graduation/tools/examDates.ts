@@ -12,8 +12,8 @@ export interface ExamDate {
 
 export const MATH_WRITTEN_EXAMS: ExamDate[] = [
   { iso: '2026-05-05T09:00:00+02:00', label: '2026. május 5., kedd, 9:00', confirmed: true },
-  // A 2026/2027-es tanév rendje szerint (officina.hu, 2026); hivatalos forrásból még ellenőrizendő.
-  { iso: '2027-05-04T09:00:00+02:00', label: '2027. május 4., kedd, 9:00', confirmed: false },
+  // 1/2026. (VII. 31.) OGYM rendelet a 2026/2027. tanév rendjéről, 2. melléklet.
+  { iso: '2027-05-04T09:00:00+02:00', label: '2027. május 4., kedd, 9:00', confirmed: true },
 ];
 
 /** A következő (még el nem kezdődött) matematika-írásbeli, vagy null, ha nincs felvéve újabb. */

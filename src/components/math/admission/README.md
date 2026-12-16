@@ -3,6 +3,9 @@
 ```
 admission/
   AdmissionPrep.tsx            – a felület (menü, fülek, kvíz, feladatsorok)
+  AdmissionOverview.tsx        – kezdőoldal: visszaszámláló, a vizsga szerkezete, témakörök pontsúllyal
+  examFormat.ts                – a vizsga szerkezete szintenként; pontsúlyok a próbafelvételikből
+  tools/examDates.ts           – az írásbeli időpontjai (ÉVENTE frissítendő)
   types.ts                     – ExamType, LessonBlock, AdmissionSubtopicContent, AdmissionQuizQuestion …
   registry.ts                  – admissionTopics: a témakörök menüsorrendben
   archive/                     – „Felvételi feladatsorok” menüpont (2020–2026): ExamArchive (lista + eredmények),

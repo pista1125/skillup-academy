@@ -21,6 +21,7 @@ import {
   ChevronUp,
   Clock,
   Home,
+  LayoutGrid,
   Download,
   Sparkles,
   Lightbulb,
@@ -39,6 +40,8 @@ import { admissionTopics } from './registry';
 import { ComingSoonPanel } from './ComingSoonPanel';
 import { ExamArchive } from './archive/ExamArchive';
 import { MockExams } from './mock/MockExams';
+import { AdmissionOverview } from './AdmissionOverview';
+import { PrepToolsMenu, type PrepSection } from '../shared/prep/PrepToolsMenu';
 import { completedLevels, computeAdmissionXp, quizKey, useAdmissionProgress } from './progress/admissionProgress';
 import { useExamAttempts } from './archive/examResults';
 import { AdmissionLessonRenderer } from './lesson/AdmissionLessonRenderer';
@@ -58,9 +61,32 @@ interface AdmissionPrepProps {
   onBack: () => void;
 }
 
-type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'papers' | 'mock';
-/** Önálló menüpontok (nem altémához tartoznak). */
-const STANDALONE: TabType[] = ['papers', 'mock'];
+type SectionView = 'papers' | 'mock';
+type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'overview' | SectionView;
+/** Önálló nézetek (nem altémához tartoznak). */
+const STANDALONE: TabType[] = ['overview', 'papers', 'mock'];
+
+/** A „Gyakorlás és vizsga” menüblokk csempéi. */
+const SECTIONS: PrepSection<SectionView>[] = [
+  {
+    view: 'papers',
+    group: 'exam',
+    icon: '📝',
+    label: 'Felvételi feladatsorok (OH, 2020–2026)',
+    short: 'OH-feladatsorok',
+    tone: 'border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200',
+    active: 'bg-amber-500 text-white border-amber-400 shadow-md shadow-amber-900/30',
+  },
+  {
+    view: 'mock',
+    group: 'exam',
+    icon: '🎯',
+    label: 'Próbafelvételi (a gép javítja)',
+    short: 'Próbafelvételi',
+    tone: 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200',
+    active: 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-900/30',
+  },
+];
 
 export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   // Sidebar states
@@ -68,7 +94,6 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   // Set default topic/subtopic
-  // Kezdőoldal: az 1. témakör első altémája (1.1)
   const [selectedTopicId, setSelectedTopicId] = useState<string>(admissionTopics[0].id);
   const [selectedSubtopicId, setSelectedSubtopicId] = useState<string>(admissionTopics[0].subtopics[0].id);
 
@@ -76,7 +101,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   const [examType, setExamType] = useState<ExamType>('9-osztaly');
 
   // Active view tab inside the subtopic
-  const [activeTab, setActiveTab] = useState<TabType>('lesson');
+  const [activeTab, setActiveTab] = useState<TabType>('overview');
 
   // Quiz states
   const [quizQuestions, setQuizQuestions] = useState<AdmissionQuizQuestion[]>([]);
@@ -158,11 +183,37 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       if (topic) {
         setSelectedTopicId(topic.id);
         setSelectedSubtopicId(altema);
+        setActiveTab('lesson');
       }
     }
     const ful = p.get('ful');
     if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** Témakör megnyitása (menüből, áttekintésről): az első látható altémával. */
+  const openTopic = (topicId: string) => {
+    const topic = admissionTopics.find((t) => t.id === topicId);
+    if (!topic) return;
+    setSelectedTopicId(topic.id);
+    if (STANDALONE.includes(activeTab)) setActiveTab('lesson');
+    const firstVisible = visibleSubtopics(topic)[0];
+    if (firstVisible) setSelectedSubtopicId(firstVisible.id);
+  };
+
+  const openSection = (target: SectionView | 'overview') => {
+    setActiveTab(target);
+    setIsMobileMenuOpen(false);
+    if (isSidebarCollapsed) setIsSidebarCollapsed(false);
+  };
+
+  const headerTitle =
+    activeTab === 'overview'
+      ? 'Matematika felvételi felkészítő'
+      : activeTab === 'papers'
+        ? 'Felvételi feladatsorok'
+        : activeTab === 'mock'
+          ? 'Próbafelvételi'
+          : activeSubtopic.title;
 
   /** A próbafelvételi eredményéből: ugrás a témakör (altéma) tananyagára / gyakorló kvízére. */
   const openTopicFromMock = (topicNumber: number, subtopicId: string | undefined, tab: 'lesson' | 'quiz') => {
@@ -252,11 +303,11 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     }
   };
 
-  // Altémaváltáskor a tartalom a tetejéről induljon (a bal oldali menü görgetése marad).
+  // Altéma- és menüpontváltáskor a tartalom a tetejéről induljon (a bal oldali menü görgetése marad).
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
-  }, [activeSubtopic.id]);
+  }, [activeSubtopic.id, STANDALONE.includes(activeTab) ? activeTab : 'subtopic']); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Shared sidebar nav content – sima függvényként hívjuk (nem <Komponens />-ként),
   // különben minden rendereléskor újraépülne a <nav>, és a menü görgetése a tetejére ugrana.
@@ -264,37 +315,23 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     <>
       <nav className="flex-1 overflow-y-auto p-3 space-y-4">
         <button
-          onClick={() => {
-            setActiveTab('papers');
-            setIsMobileMenuOpen(false);
-            if (isSidebarCollapsed) setIsSidebarCollapsed(false);
-          }}
+          onClick={() => openSection('overview')}
+          title="Áttekintés"
           className={cn(
-            "w-full text-left p-2.5 rounded-xl transition-all font-semibold text-xs flex items-center gap-2.5 border",
-            activeTab === 'papers'
-              ? "bg-amber-500 text-white font-bold border-amber-400 shadow-md shadow-amber-900/30"
-              : "border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200"
+            'w-full text-left p-2.5 rounded-xl transition-all font-semibold text-xs flex items-center gap-2.5',
+            activeTab === 'overview' ? 'bg-purple-600 text-white font-bold shadow-md shadow-purple-900/35' : 'hover:bg-slate-800 text-slate-300',
           )}
         >
-          <span className="text-base">📝</span>
-          {showFull && <span className="line-clamp-2">Felvételi feladatsorok (OH archívum)</span>}
+          <LayoutGrid className="w-4 h-4" />
+          {showFull && <span>Áttekintés</span>}
         </button>
-        <button
-          onClick={() => {
-            setActiveTab('mock');
-            setIsMobileMenuOpen(false);
-            if (isSidebarCollapsed) setIsSidebarCollapsed(false);
-          }}
-          className={cn(
-            "w-full text-left p-2.5 rounded-xl transition-all font-semibold text-xs flex items-center gap-2.5 border",
-            activeTab === 'mock'
-              ? "bg-emerald-500 text-white font-bold border-emerald-400 shadow-md shadow-emerald-900/30"
-              : "border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200"
-          )}
-        >
-          <span className="text-base">🎯</span>
-          {showFull && <span className="line-clamp-2">Próbafelvételi (a gép javítja)</span>}
-        </button>
+        <PrepToolsMenu
+          sections={SECTIONS}
+          activeView={activeTab}
+          inSubtopic={!STANDALONE.includes(activeTab)}
+          showFull={showFull}
+          onOpen={openSection}
+        />
         <div className="border-t border-slate-800" />
         {admissionTopics.map((topic) => {
           // Ha az adott szinten egyetlen altéma sem látszik (pl. 4. osztályosoknak a 9. témakör), a témakör sem jelenik meg.
@@ -304,12 +341,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
             <div key={topic.id} className="space-y-1">
               <button
                 onClick={() => {
-                  setSelectedTopicId(topic.id);
-                  if (STANDALONE.includes(activeTab)) setActiveTab('lesson');
-                  const firstVisible = visibleSubtopics(topic)[0];
-                  if (firstVisible) {
-                    setSelectedSubtopicId(firstVisible.id);
-                  }
+                  openTopic(topic.id);
                   if (isSidebarCollapsed) {
                     setIsSidebarCollapsed(false);
                   }
@@ -448,7 +480,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               Témakörök
             </span>
             <span className="bg-purple-700/50 text-purple-300 text-[10px] font-bold px-2 py-0.5 rounded-full truncate">
-              {activeSubtopic.title}
+              {headerTitle}
             </span>
           </div>
           <div className="flex items-center gap-2 text-slate-400 flex-shrink-0">
@@ -484,10 +516,10 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                   </span>
                 </div>
                 <h1 className="text-xl md:text-2xl font-black font-display tracking-tight text-white leading-tight">
-                  {activeTab === 'papers' ? 'Felvételi feladatsorok' : activeTab === 'mock' ? 'Próbafelvételi' : activeSubtopic.title}
+                  {headerTitle}
                 </h1>
                 <p className="text-xs text-purple-200 mt-1 line-clamp-1">
-                  Megfelel a 2020-as NAT 5–8. osztályos kerettantervének követelményeinek.
+                  Megfelel a 2020-as NAT {examType === '8-osztaly' ? '1–4.' : examType === '6-osztaly' ? '1–6.' : '5–8.'} osztályos kerettantervének követelményeinek.
                 </p>
               </div>
             </div>
@@ -619,6 +651,10 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         </div>
         )}
 
+        {activeTab === 'overview' && (
+          <AdmissionOverview examType={examType} quizzes={quizProgress} onOpenTopic={openTopic} onOpenSection={openSection} />
+        )}
+
         {showComingSoon && (
           <ComingSoonPanel
             subtopic={activeSubtopic}
@@ -632,7 +668,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         )}
 
         {/* Tab Contents */}
-        {!showComingSoon && (
+        {!showComingSoon && activeTab !== 'overview' && (
         <div className={cn("p-6 max-w-5xl mx-auto w-full", activeTab === 'ai-assistant' && "p-3 sm:p-4")}>
           {/* Worked Examples Tab */}
           {activeTab === 'examples' && (
