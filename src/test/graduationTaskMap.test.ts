@@ -3,7 +3,7 @@ import { graduationTopics } from '@/components/math/graduation/registry';
 import { taskMaxima } from '@/components/math/graduation/archive/ohExams';
 import { parseExamKey } from '@/components/math/graduation/taskMap/ohTaskMap';
 import data from '@/components/math/graduation/taskMap/ohTaskMap.json';
-import { isCorrect, parseNumber, type QuickItem } from '@/components/math/graduation/quick/QuickTest';
+import { isCorrect, parseNumber, type QuickItem } from '@/components/math/shared/prep/QuickTest';
 
 type Raw = { exams: Record<string, { n: number; p: { pt: number; st: string[] }[] }[]>; quick: { id: string; subtopic: string; kind: string; answer: string; choices?: string[] }[] };
 const D = data as unknown as Raw;

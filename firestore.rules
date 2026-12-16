@@ -293,6 +293,13 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Felvételi hibanapló: a diák elrontott kérdései (entries térkép). Csak a diák maga (és az admin) látja.
+    match /admission_error_log/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow create, update: if isSelf(uid) && request.resource.data.userId == uid && request.resource.data.entries is map;
+      allow delete: if isSelf(uid) || isAdmin();
+    }
+
     // Felvételi feladatsorok próbaírásai. Azonosító: "<userId>__<próbálkozás-id>".
     // Olvasás: a diák a sajátját, jóváhagyott tanár és admin.
     match /admission_exam_attempts/{docId} {

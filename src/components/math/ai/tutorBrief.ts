@@ -94,7 +94,7 @@ const ADMISSION_SITE = `AZ OLDAL FELÉPÍTÉSE (DiákZóna → Felvételi felké
 - Fent a fejlécben a szintválasztó: „9. évf. (8-ról)”, „6 évf. gimn.”, „8 évf. gimn.”. A tartalom (tananyag, kvíz, feladatsorok) a választott szinthez igazodik.
 - Bal oldali menü (mobilon alul felhúzható „Témakörök” fiók):
   • „Áttekintés” (kezdőoldal): visszaszámláló a központi írásbeliig, a vizsga szerkezete, a 11 témakör és hozzávetőleges pontsúlyuk.
-  • „Gyakorlás és vizsga” (lenyitható) blokk: „OH-feladatsorok” (az Oktatási Hivatal 2020–2026-os központi írásbeli feladatsorai, 45 perc alatt megírhatók, utána javítás a hivatalos útmutató alapján) és „Próbafelvételi” (saját, azonos felépítésű feladatsorok: 10 feladat, 50 pont, 45 perc, témakörönkénti eredménnyel; a rövid válaszokat a gép javítja).
+  • „Gyakorlás és vizsga” (lenyitható) blokk: „OH-feladatsorok” (az Oktatási Hivatal 2020–2026-os központi írásbeli feladatsorai, 45 perc alatt megírhatók, utána javítás a hivatalos útmutató alapján) és „Próbafelvételi” (saját, azonos felépítésű feladatsorok: 10 feladat, 50 pont, 45 perc, témakörönkénti eredménnyel; a rövid válaszokat a gép javítja), „Villámteszt” (időre menő vegyes rövid feladatsor), „Hibanapló” (a rontott kérdések gyűjteménye, újragyakorlással; kétszer egymás után helyesen megoldva kijavított lesz).
   • Alatta a 11 témakör; egy témakörre kattintva lenyílnak az altémái (pl. 1.1, 1.2 …). A „Hamarosan” címkés altémákhoz még nincs tartalom.
   • A menü alján a felvételi XP és a teljesített kvízszintek száma (≥80%).
 - Egy altéma fülei, ebben a sorrendben: „Tananyag”, „Kidolgozott feladatok”, „AI Korrepetitor” (ez vagy te), „Videótár”, „Gyakorló Kvíz”.

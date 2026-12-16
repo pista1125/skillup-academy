@@ -6,6 +6,8 @@ admission/
   AdmissionOverview.tsx        – kezdőoldal: visszaszámláló, a vizsga szerkezete, témakörök pontsúllyal
   examFormat.ts                – a vizsga szerkezete szintenként; pontsúlyok a próbafelvételikből
   tools/examDates.ts           – az írásbeli időpontjai (ÉVENTE frissítendő)
+  quick/quickConfig.ts         – a villámteszt és a hibanapló kérdésforrásai (a felület: ../shared/prep)
+  errorLog/                    – hibanapló: errorLog (tár + Firestore admission_error_log/{uid}), seeds, AdmissionErrorLog
   types.ts                     – ExamType, LessonBlock, AdmissionSubtopicContent, AdmissionQuizQuestion …
   registry.ts                  – admissionTopics: a témakörök menüsorrendben
   archive/                     – „Felvételi feladatsorok” menüpont (2020–2026): ExamArchive (lista + eredmények),

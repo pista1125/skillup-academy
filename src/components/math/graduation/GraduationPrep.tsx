@@ -11,7 +11,8 @@ import { GradExamArchive } from './archive/GradExamArchive';
 import { GraduationTools } from './tools/GraduationTools';
 import { FormulaFinder } from './tools/FormulaFinder';
 import { GradTaskMap } from './taskMap/GradTaskMap';
-import { QuickTest } from './quick/QuickTest';
+import { QuickTest } from '../shared/prep/QuickTest';
+import { gradQuickConfig } from './quick/quickConfig';
 import { GradErrorLog } from './errorLog/GradErrorLog';
 import { useErrorLogSync } from './errorLog/errorLog';
 import { GradFixIt } from './fixit/GradFixIt';
@@ -527,7 +528,7 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
           </div>
         )}
         {view === 'map' && <GradTaskMap key={level} level={level} onOpenSubtopic={openSubtopic} />}
-        {view === 'quick' && <QuickTest key={level} level={level} onOpenSubtopic={openSubtopic} />}
+        {view === 'quick' && <QuickTest key={level} config={gradQuickConfig} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'errors' && <GradErrorLog key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'fixit' && <GradFixIt key={`${level}-${fixitSubtopic}`} level={level} initialSubtopic={fixitSubtopic} onOpenSubtopic={openSubtopic} />}
         {view === 'oral' && <ProofPuzzlePage onOpenSubtopic={openSubtopic} />}

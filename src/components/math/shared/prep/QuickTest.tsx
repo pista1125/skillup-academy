@@ -3,45 +3,81 @@ import { CheckCircle2, Clock, RotateCcw, XCircle, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { InlineMarkdown } from '../../admission/lesson/LessonMarkdown';
 import type { PracticeQuestion } from '../../admission/types';
-import { findSubtopic, graduationTopics, subtopicNumber, visibleSubtopics } from '../registry';
-import type { GradLevel } from '../types';
-import { pdfUrl } from '../archive/ohExams';
-import { logAnswers } from '../errorLog/errorLog';
-import { OH_QUICK, examShortTitle, parseExamKey, taskRef, type OhQuickItem } from '../taskMap/ohTaskMap';
+import type { ErrorLogStore } from './errorLogStore';
+
+/** Egy OH-feladat rövid válaszos kérdése. */
+export interface OhQuickItem {
+  id: string;
+  exam: string;
+  n: number;
+  label: string;
+  prompt: string;
+  kind: 'number' | 'choice';
+  answer: string;
+  unit?: string;
+  tolerance?: number;
+  choices?: string[];
+  points: number;
+  subtopic: string;
+}
 
 /**
  * Villámteszt: időre menő, vegyes rövid feladatsor.
- * Források: a középszintű OH-feladatsorok I. részének gépileg ellenőrizhető kérdései, valamint
- * a kész altémák gyakorló kvízeinek könnyű és közepes kérdései. Az eredmény a végén derül ki (vizsgaszerűen).
+ * A kérdésforrásokat (OH rövid kérdések, gyakorló kvízek) a felkészítő adja a QuickTestConfig-ban.
+ * Az eredmény a végén derül ki (vizsgaszerűen).
  */
 export type QuickItem =
   | { kind: 'oh'; id: string; subtopic: string; seconds: number; item: OhQuickItem }
   | { kind: 'mc'; id: string; subtopic: string; seconds: number; q: PracticeQuestion; order: number[] };
 
-type Source = 'oh' | 'quiz' | 'mixed';
 type Answer = string | number | null;
+
+export interface QuickSource {
+  id: string;
+  label: string;
+  desc: string;
+  items: QuickItem[];
+}
+
+/** Egy felkészítő (érettségi, felvételi) beállításai a villámteszthez és a hibanaplóhoz. */
+export interface QuickTestConfig<L extends string> {
+  historyKey: string;
+  intro: string;
+  /** a szint kérdésforrásai; az első legalább 10 kérdéses az alapértelmezett */
+  sources: (level: L) => QuickSource[];
+  /** egy kérdés visszakeresése az azonosítójából (hibanapló) */
+  resolve: (id: string, level: L) => QuickItem | null;
+  /** „6.2 Másodfokú egyenletek”, vagy null, ha nincs ilyen altéma */
+  subtopicLabel: (id: string) => string | null;
+  /** az altémák azonosítói témakör-sorrendben */
+  subtopicOrder: () => string[];
+  ohLink?: (item: OhQuickItem) => { href: string; label: string };
+  note?: (level: L) => string | undefined;
+  /** nagyobb betűk és gombok (4. osztályosok) */
+  large?: (level: L) => boolean;
+  log: ErrorLogStore<L>;
+}
 
 export interface QuickTestResult {
   at: string;
-  level: GradLevel;
-  source: Source;
+  level: string;
+  source: string;
   score: number;
   total: number;
   /** elrontott vagy kihagyott kérdések azonosítói */
   missed: string[];
 }
 
-const HISTORY_KEY = 'diakzona_grad_quicktest_history';
-const readHistory = (): QuickTestResult[] => {
+const readHistory = (key: string): QuickTestResult[] => {
   try {
-    return JSON.parse(localStorage.getItem(HISTORY_KEY) ?? '[]');
+    return JSON.parse(localStorage.getItem(key) ?? '[]');
   } catch {
     return [];
   }
 };
-const pushHistory = (r: QuickTestResult) => {
+const pushHistory = (key: string, r: QuickTestResult) => {
   try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify([...readHistory(), r].slice(-20)));
+    localStorage.setItem(key, JSON.stringify([...readHistory(key), r].slice(-20)));
   } catch {
     /* privát mód */
   }
@@ -75,87 +111,61 @@ export function isCorrect(it: QuickItem, a: Answer): boolean {
 }
 
 /** Szám magyar alakban: tizedesvessző, 10 000 fölött ezres tagolás. */
-const huNum = (v: string) => {
+export const huNum = (v: string) => {
   const [i, d] = v.split('.');
-  const int = i.replace('-', '').length > 4 ? i.replace(/B(?=(d{3})+(?!d))/g, ' ') : i;
+  const int = i.replace('-', '').length > 4 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : i;
   return d ? `${int},${d}` : int;
 };
 
 const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 
-function buildPools(level: GradLevel) {
-  const oh: QuickItem[] =
-    level === 'kozep'
-      ? OH_QUICK.map((item) => ({ kind: 'oh' as const, id: `oh:${item.id}`, subtopic: item.subtopic, seconds: Math.max(60, item.points * 75), item }))
-      : [];
-  const quiz: QuickItem[] = graduationTopics.flatMap((t) =>
-    visibleSubtopics(t, level).flatMap((s) => {
-      const set = s.practiceQuiz?.[level];
-      if (!set) return [];
-      return [...set.easy, ...set.medium].map((q) => ({
-        kind: 'mc' as const,
-        id: `quiz:${s.id}:${q.id}`,
-        subtopic: s.id,
-        seconds: 60,
-        q,
-        order: shuffle(q.options.map((_, i) => i)),
-      }));
-    }),
-  );
-  return { oh, quiz };
-}
+/** Feleletválasztós kvízkérdésből villámteszt-kérdés. */
+export const mcItem = (subtopic: string, q: PracticeQuestion, seconds = 60): QuickItem => ({
+  kind: 'mc',
+  id: `quiz:${subtopic}:${q.id}`,
+  subtopic,
+  seconds,
+  q,
+  order: shuffle(q.options.map((_, i) => i)),
+});
 
-/** Egy kérdés visszakeresése az azonosítójából (hibanapló): „oh:…” vagy „quiz:{altéma}:{kérdés}”. */
-export function resolveQuickItem(id: string, level: GradLevel): QuickItem | null {
-  if (id.startsWith('oh:')) {
-    const item = OH_QUICK.find((q) => `oh:${q.id}` === id);
-    return item ? { kind: 'oh', id, subtopic: item.subtopic, seconds: Math.max(60, item.points * 75), item } : null;
-  }
-  if (id.startsWith('quiz:')) {
-    const [, subId, qId] = id.split(':');
-    const set = findSubtopic(subId)?.subtopic.practiceQuiz?.[level];
-    const q = set && [...set.easy, ...set.medium, ...set.hard].find((x) => x.id === qId);
-    return q ? { kind: 'mc', id, subtopic: subId, seconds: 60, q, order: shuffle(q.options.map((_, i) => i)) } : null;
-  }
-  return null;
-}
-
-function SubtopicLabel({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
-  const f = findSubtopic(id);
-  if (!f) return null;
+function SubtopicLabel({ id, label, onOpen }: { id: string; label: string | null; onOpen: (id: string) => void }) {
+  if (!label) return null;
   return (
     <button onClick={() => onOpen(id)} className="text-xs font-bold text-purple-700 hover:underline text-left">
-      {subtopicNumber(f.topic, f.subtopic)} {f.subtopic.shortTitle ?? f.subtopic.title}
+      {label}
     </button>
   );
 }
 
-export function QuickTest({
+export function QuickTest<L extends string>({
+  config,
   level,
   onOpenSubtopic,
   onFinish,
   fixedItems,
   onClose,
 }: {
-  level: GradLevel;
+  config: QuickTestConfig<L>;
+  level: L;
   onOpenSubtopic: (subtopicId: string) => void;
   onFinish?: (r: QuickTestResult, items: QuickItem[], answers: Answer[]) => void;
   /** Rögzített kérdéssor (pl. „Hibáim gyakorlása”): beállítás nélkül indul, és nem kerül az előzmények közé. */
   fixedItems?: QuickItem[];
   onClose?: () => void;
 }) {
-  const pools = useMemo(() => buildPools(level), [level]);
-  const defaultSource: Source = pools.oh.length >= 10 ? 'oh' : 'quiz';
-  const [source, setSource] = useState<Source>(defaultSource);
+  const sources = useMemo(() => config.sources(level), [config, level]);
+  const [source, setSource] = useState<string>(() => (sources.find((s) => s.items.length >= 10) ?? sources[0]).id);
   const [count, setCount] = useState(10);
   const [phase, setPhase] = useState<'setup' | 'run' | 'done'>('setup');
   const [items, setItems] = useState<QuickItem[]>([]);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [idx, setIdx] = useState(0);
   const [left, setLeft] = useState(0);
-  const [history, setHistory] = useState<QuickTestResult[]>(readHistory);
+  const [history, setHistory] = useState<QuickTestResult[]>(() => readHistory(config.historyKey));
 
-  const pool = source === 'oh' ? pools.oh : source === 'quiz' ? pools.quiz : [...pools.oh, ...pools.quiz];
+  const pool = sources.find((s) => s.id === source)?.items ?? [];
+  const large = config.large?.(level) ?? false;
 
   const run = (picked: QuickItem[]) => {
     setItems(picked);
@@ -192,10 +202,10 @@ export function QuickTest({
     const missed = items.filter((it, i) => !isCorrect(it, answers[i])).map((it) => it.id);
     const r: QuickTestResult = { at: new Date().toISOString(), level, source, score: items.length - missed.length, total: items.length, missed };
     if (!fixedItems) {
-      pushHistory(r);
-      setHistory(readHistory());
+      pushHistory(config.historyKey, r);
+      setHistory(readHistory(config.historyKey));
     }
-    logAnswers(level, items.map((it, i) => ({ id: it.id, subtopic: it.subtopic, correct: isCorrect(it, answers[i]) })));
+    config.log.logAnswers(level, items.map((it, i) => ({ id: it.id, subtopic: it.subtopic, correct: isCorrect(it, answers[i]) })));
     onFinish?.(r, items, answers);
     setPhase('done');
   };
@@ -215,11 +225,6 @@ export function QuickTest({
   // ── Beállítás ──
   if (phase === 'setup' && fixedItems) return null;
   if (phase === 'setup') {
-    const sources: { id: Source; label: string; desc: string; n: number }[] = [
-      { id: 'oh', label: 'Érettségi I. rész', desc: 'Valódi OH-feladatok 2020–2026-ból, számmal felelsz.', n: pools.oh.length },
-      { id: 'quiz', label: 'Gyakorló kvízek', desc: 'Feleletválasztós kérdések a kész altémákból.', n: pools.quiz.length },
-      { id: 'mixed', label: 'Vegyes', desc: 'A kettő együtt.', n: pools.oh.length + pools.quiz.length },
-    ];
     const last = history.filter((h) => h.level === level).slice(-5).reverse();
     return (
       <div className="p-6 max-w-3xl mx-auto w-full space-y-5 text-left">
@@ -228,17 +233,13 @@ export function QuickTest({
             <Zap className="w-5 h-5 text-amber-500" /> Villámteszt
           </h2>
           <p className="text-sm text-slate-600 mb-5">
-            Rövid, időre menő vegyes feladatsor, mint az írásbeli első része. A feladatok vegyesen jönnek a témakörökből, és csak a végén
-            derül ki, melyik lett jó.
+            {config.intro}
           </p>
           <div className="grid gap-2 sm:grid-cols-3 mb-4">
-            {sources
-              .filter((s) => s.id !== 'oh' || level === 'kozep')
-              .filter((s) => s.id !== 'mixed' || level === 'kozep')
-              .map((s) => (
+            {sources.map((s) => (
                 <button
                   key={s.id}
-                  disabled={s.n === 0}
+                  disabled={s.items.length === 0}
                   onClick={() => setSource(s.id)}
                   className={cn(
                     'rounded-xl border p-3 text-left transition-colors disabled:opacity-40',
@@ -247,7 +248,7 @@ export function QuickTest({
                 >
                   <div className="text-sm font-black text-slate-800">{s.label}</div>
                   <div className="text-xs text-slate-600">{s.desc}</div>
-                  <div className="text-[11px] font-bold text-slate-400 mt-1">{s.n} kérdés</div>
+                  <div className="text-[11px] font-bold text-slate-400 mt-1">{s.items.length} kérdés</div>
                 </button>
               ))}
           </div>
@@ -274,9 +275,7 @@ export function QuickTest({
           >
             Indulhat! ⚡
           </button>
-          {level === 'emelt' && (
-            <p className="text-xs text-slate-500 mt-3">Emelt szinten nincs rövid válaszos rész, ezért itt a gyakorló kvízek kérdései jönnek.</p>
-          )}
+          {config.note?.(level) && <p className="text-xs text-slate-500 mt-3">{config.note(level)}</p>}
           {pool.length < 20 && (
             <p className="text-xs text-slate-500 mt-2">A kérdésbank folyamatosan bővül, ahogy újabb altémák készülnek el.</p>
           )}
@@ -336,6 +335,7 @@ export function QuickTest({
                   </div>
                 </div>
                 <div className="pl-7 text-sm space-y-1">
+                  {it.kind === 'mc' && !ok && it.q.figure && <div className="py-2 flex justify-center">{it.q.figure}</div>}
                   {!ok && (
                     <div className="text-rose-700 flex flex-wrap items-baseline gap-1">
                       Válaszod: <InlineMarkdown>{given}</InlineMarkdown>
@@ -353,15 +353,15 @@ export function QuickTest({
                     </div>
                   )}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
-                    <SubtopicLabel id={it.subtopic} onOpen={onOpenSubtopic} />
-                    {it.kind === 'oh' && (
+                    <SubtopicLabel id={it.subtopic} label={config.subtopicLabel(it.subtopic)} onOpen={onOpenSubtopic} />
+                    {it.kind === 'oh' && config.ohLink && (
                       <a
-                        href={pdfUrl(parseExamKey(it.item.exam), 'ut')}
+                        href={config.ohLink(it.item).href}
                         target="_blank"
                         rel="noreferrer"
                         className="text-xs text-slate-500 hover:text-amber-700 hover:underline"
                       >
-                        OH {examShortTitle(it.item.exam)}, {taskRef(it.item.n, '')} feladat – útmutató
+                        {config.ohLink(it.item).label}
                       </a>
                     )}
                   </div>
@@ -403,7 +403,7 @@ export function QuickTest({
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5 md:p-6">
-        <div className="text-base text-slate-800 mb-4 leading-relaxed">
+        <div className={cn('text-slate-800 mb-4 leading-relaxed', large ? 'text-lg' : 'text-base')}>
           <InlineMarkdown>{it.kind === 'mc' ? it.q.question : it.item.prompt}</InlineMarkdown>
         </div>
         {it.kind === 'mc' && it.q.figure && <div className="mb-4 flex justify-center">{it.q.figure}</div>}
@@ -417,7 +417,8 @@ export function QuickTest({
                   key={i}
                   onClick={() => setAnswer(val)}
                   className={cn(
-                    'rounded-xl border px-4 py-2.5 text-left text-sm transition-colors',
+                    'rounded-xl border px-4 text-left transition-colors',
+                    large ? 'py-4 text-base' : 'py-2.5 text-sm',
                     a === val ? 'border-amber-400 bg-amber-50 font-bold' : 'border-slate-200 hover:border-amber-300',
                   )}
                 >

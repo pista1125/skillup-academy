@@ -41,6 +41,10 @@ import { ComingSoonPanel } from './ComingSoonPanel';
 import { ExamArchive } from './archive/ExamArchive';
 import { MockExams } from './mock/MockExams';
 import { AdmissionOverview } from './AdmissionOverview';
+import { QuickTest } from '../shared/prep/QuickTest';
+import { admissionQuickConfig } from './quick/quickConfig';
+import { admissionErrorLog } from './errorLog/errorLog';
+import { AdmissionErrorLog } from './errorLog/AdmissionErrorLog';
 import { PrepToolsMenu, type PrepSection } from '../shared/prep/PrepToolsMenu';
 import { completedLevels, computeAdmissionXp, quizKey, useAdmissionProgress } from './progress/admissionProgress';
 import { useExamAttempts } from './archive/examResults';
@@ -61,10 +65,10 @@ interface AdmissionPrepProps {
   onBack: () => void;
 }
 
-type SectionView = 'papers' | 'mock';
+type SectionView = 'papers' | 'mock' | 'quick' | 'errors';
 type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'overview' | SectionView;
 /** Önálló nézetek (nem altémához tartoznak). */
-const STANDALONE: TabType[] = ['overview', 'papers', 'mock'];
+const STANDALONE: TabType[] = ['overview', 'papers', 'mock', 'quick', 'errors'];
 
 /** A „Gyakorlás és vizsga” menüblokk csempéi. */
 const SECTIONS: PrepSection<SectionView>[] = [
@@ -86,9 +90,28 @@ const SECTIONS: PrepSection<SectionView>[] = [
     tone: 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200',
     active: 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-900/30',
   },
+  {
+    view: 'quick',
+    group: 'practice',
+    icon: '⚡',
+    label: 'Villámteszt',
+    short: 'Villámteszt',
+    tone: 'border-yellow-500/30 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-200',
+    active: 'bg-yellow-500 text-white border-yellow-400 shadow-md shadow-yellow-900/30',
+  },
+  {
+    view: 'errors',
+    group: 'practice',
+    icon: '📕',
+    label: 'Hibanapló',
+    short: 'Hibanapló',
+    tone: 'border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200',
+    active: 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-900/30',
+  },
 ];
 
 export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
+  admissionErrorLog.useErrorLogSync(); // a hibanapló felhős szinkronja (belépett diáknál)
   // Sidebar states
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -187,7 +210,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       }
     }
     const ful = p.get('ful');
-    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
+    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'quick' || ful === 'errors' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
   }, []);
 
   /** Témakör megnyitása (menüből, áttekintésről): az első látható altémával. */
@@ -200,20 +223,29 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     if (firstVisible) setSelectedSubtopicId(firstVisible.id);
   };
 
+  /** Altéma tananyagának megnyitása azonosító alapján (villámteszt-eredményből, hibanaplóból). */
+  const openSubtopic = (subtopicId: string) => {
+    const topic = admissionTopics.find((t) => t.subtopics.some((s) => s.id === subtopicId));
+    if (!topic) return;
+    setSelectedTopicId(topic.id);
+    setSelectedSubtopicId(subtopicId);
+    setActiveTab('lesson');
+  };
+
   const openSection = (target: SectionView | 'overview') => {
     setActiveTab(target);
     setIsMobileMenuOpen(false);
     if (isSidebarCollapsed) setIsSidebarCollapsed(false);
   };
 
-  const headerTitle =
-    activeTab === 'overview'
-      ? 'Matematika felvételi felkészítő'
-      : activeTab === 'papers'
-        ? 'Felvételi feladatsorok'
-        : activeTab === 'mock'
-          ? 'Próbafelvételi'
-          : activeSubtopic.title;
+  const VIEW_TITLES: Partial<Record<TabType, string>> = {
+    overview: 'Matematika felvételi felkészítő',
+    papers: 'Felvételi feladatsorok',
+    mock: 'Próbafelvételi',
+    quick: 'Villámteszt',
+    errors: 'Hibanapló',
+  };
+  const headerTitle = VIEW_TITLES[activeTab] ?? activeSubtopic.title;
 
   /** A próbafelvételi eredményéből: ugrás a témakör (altéma) tananyagára / gyakorló kvízére. */
   const openTopicFromMock = (topicNumber: number, subtopicId: string | undefined, tab: 'lesson' | 'quiz') => {
@@ -655,6 +687,18 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
           <AdmissionOverview examType={examType} quizzes={quizProgress} onOpenTopic={openTopic} onOpenSection={openSection} />
         )}
 
+        {activeTab === 'quick' && <QuickTest key={examType} config={admissionQuickConfig} level={examType} onOpenSubtopic={openSubtopic} />}
+        {activeTab === 'errors' && (
+          <AdmissionErrorLog
+            key={examType}
+            level={examType}
+            quizzes={quizProgress}
+            attempts={examAttempts}
+            onOpenSubtopic={openSubtopic}
+            onOpenMock={() => openSection('mock')}
+          />
+        )}
+
         {showComingSoon && (
           <ComingSoonPanel
             subtopic={activeSubtopic}
@@ -668,7 +712,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         )}
 
         {/* Tab Contents */}
-        {!showComingSoon && activeTab !== 'overview' && (
+        {!showComingSoon && !['overview', 'quick', 'errors'].includes(activeTab) && (
         <div className={cn("p-6 max-w-5xl mx-auto w-full", activeTab === 'ai-assistant' && "p-3 sm:p-4")}>
           {/* Worked Examples Tab */}
           {activeTab === 'examples' && (
@@ -821,6 +865,14 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                   onOpenTheory={() => setActiveTab('lesson')}
                   onComplete={({ score, total, percentage, level, missed }) => {
                     const earned = recordQuiz(activeSubtopic.id, examType, level, score, total, missed);
+                    admissionErrorLog.logAnswers(
+                      examType,
+                      set[(['easy', 'medium', 'hard'] as const)[level - 1]].map((q) => ({
+                        id: `quiz:${activeSubtopic.id}:${q.id}`,
+                        subtopic: activeSubtopic.id,
+                        correct: !missed.includes(q.id),
+                      })),
+                    );
                     toast.success(`${level}. szint kész: ${percentage}%${earned > 0 ? ` • +${earned} XP` : ' • a legjobb eredményed nem változott'}`);
                   }}
                 />

@@ -1,4 +1,5 @@
 import type { GradLevel } from '../types';
+import type { OhQuickItem } from '../../shared/prep/QuickTest';
 import { examTitle, type GradExam, type Session } from '../archive/ohExams';
 // Generálja: scratch/erettsegi/map/build-map.mjs (az OH-feladatsorok altémák szerinti besorolása, ágensek + check.mjs).
 import DATA from './ohTaskMap.json';
@@ -18,21 +19,7 @@ interface RawTask {
   p: RawPart[];
 }
 
-/** Egy OH-feladat rövid válaszos (I. részbeli) kérdése a villámteszthez. */
-export interface OhQuickItem {
-  id: string;
-  exam: string;
-  n: number;
-  label: string;
-  prompt: string;
-  kind: 'number' | 'choice';
-  answer: string;
-  unit?: string;
-  tolerance?: number;
-  choices?: string[];
-  points: number;
-  subtopic: string;
-}
+export type { OhQuickItem };
 
 const EXAMS = (DATA as { exams: Record<string, RawTask[]> }).exams;
 export const OH_QUICK = (DATA as unknown as { quick: OhQuickItem[] }).quick;
