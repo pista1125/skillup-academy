@@ -7,6 +7,7 @@ admission/
   examFormat.ts                – a vizsga szerkezete szintenként; pontsúlyok a próbafelvételikből
   tools/examDates.ts           – az írásbeli időpontjai (ÉVENTE frissítendő)
   quick/quickConfig.ts         – a villámteszt és a hibanapló kérdésforrásai (a felület: ../shared/prep)
+  taskMap/                     – feladattérkép: ohTaskMap.json (480 OH-feladat altémák szerint + villámteszt-kérdések), nézetek
   errorLog/                    – hibanapló: errorLog (tár + Firestore admission_error_log/{uid}), seeds, AdmissionErrorLog
   types.ts                     – ExamType, LessonBlock, AdmissionSubtopicContent, AdmissionQuizQuestion …
   registry.ts                  – admissionTopics: a témakörök menüsorrendben

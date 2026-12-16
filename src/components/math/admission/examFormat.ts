@@ -1,6 +1,6 @@
 import { admissionTopics } from './registry';
-import { mockExamsFor } from './mock/registry';
-import { examMax } from './mock/types';
+import { subtopicInfo } from './subtopicIndex';
+import { mappedExams, subtopicExamMatrix } from './taskMap/ohTaskMap';
 import { isForLevel, type ExamType } from './types';
 
 /**
@@ -62,13 +62,14 @@ export const ADMISSION_NOTES: string[] = [
   'Ahol a számolás menetét is kérik, a részeredményekért is jár pont.',
 ];
 
-/** Témakörszám → egy feladatsor 50 pontjából átlagosan mennyi jut rá, a szint próbafelvételijei alapján. */
+/** Témakörszám → egy feladatsor 50 pontjából átlagosan mennyi jut rá, a szint 2020–2026-os OH-feladatsorai alapján (fő téma szerint). */
 export function topicPoints(examType: ExamType): Map<number, number> {
-  const exams = mockExamsFor(examType);
   const m = new Map<number, number>();
-  for (const e of exams)
-    for (const t of e.tasks) m.set(t.topic, (m.get(t.topic) ?? 0) + (t.items.reduce((a, i) => a + i.points, 0) / examMax(e)) * 50);
-  for (const [k, v] of m) m.set(k, v / exams.length);
+  const exams = mappedExams(examType).length;
+  for (const [subtopic, row] of subtopicExamMatrix(examType)) {
+    const no = subtopicInfo(subtopic)!.topicNo;
+    for (const c of row.values()) if (c.primaryPoints > 0) m.set(no, (m.get(no) ?? 0) + c.primaryPoints / exams);
+  }
   return m;
 }
 

@@ -40,7 +40,7 @@ export function AdmissionOverview({
   examType: ExamType;
   quizzes: ReturnType<typeof useAdmissionProgress>['quizzes'];
   onOpenTopic: (topicId: string) => void;
-  onOpenSection: (section: 'papers' | 'mock') => void;
+  onOpenSection: (section: 'papers' | 'mock' | 'map') => void;
 }) {
   const format = ADMISSION_FORMAT[examType];
   const topics = useMemo(() => topicsForLevel(examType), [examType]);
@@ -97,6 +97,12 @@ export function AdmissionOverview({
           >
             🎯 Próbafelvételi
           </button>
+          <button
+            onClick={() => onOpenSection('map')}
+            className="text-sm font-bold px-4 py-2.5 rounded-xl border border-orange-300 bg-orange-50 text-orange-800 hover:bg-orange-100"
+          >
+            🗺️ Feladattérkép
+          </button>
         </div>
       </section>
 
@@ -106,8 +112,8 @@ export function AdmissionOverview({
           Témakörök
         </h2>
         <p className="text-xs text-slate-500 mb-4">
-          A sáv azt mutatja, hogy az 50 pontból körülbelül mennyi jut egy-egy témakörre. A próbafelvételik alapján számoljuk, ezek a valódi feladatsorok
-          felépítését követik. Ahol nincs pontszám, azt a tudást főleg más feladatok részeként kérik (például törtekkel kell számolni).
+          A sáv azt mutatja, hogy az 50 pontból átlagosan mennyi jutott egy-egy témakörre a 2020–2026-os központi írásbeliken. A kevés pontot érő
+          témákra is szükséged lesz, mert sokszor más feladatok részeként kerülnek elő.
         </p>
         <div className="grid gap-3 md:grid-cols-2">
           {topics.map(({ topic, no, subs }) => {
@@ -123,7 +129,7 @@ export function AdmissionOverview({
                   <span className="text-xl w-7 text-center shrink-0">{topic.icon}</span>
                   <span className="flex-1 min-w-0 font-black text-slate-800 text-sm leading-snug pt-0.5">{topic.title}</span>
                   <span className="text-xs font-black text-purple-700 tabular-nums shrink-0 pt-1">
-                    {Math.round(p) > 0 ? `~${Math.round(p)} pont` : ''}
+                    {Math.round(p) > 0 ? `~${Math.round(p)} pont` : p > 0 ? '1 pont alatt' : ''}
                   </span>
                 </span>
                 <span className="block h-1.5 rounded-full bg-slate-100 my-2.5 overflow-hidden">

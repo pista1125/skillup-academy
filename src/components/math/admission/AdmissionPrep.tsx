@@ -41,6 +41,8 @@ import { ComingSoonPanel } from './ComingSoonPanel';
 import { ExamArchive } from './archive/ExamArchive';
 import { MockExams } from './mock/MockExams';
 import { AdmissionOverview } from './AdmissionOverview';
+import { AdmissionTaskMap } from './taskMap/AdmissionTaskMap';
+import { AdmissionOccurrences } from './taskMap/AdmissionOccurrences';
 import { QuickTest } from '../shared/prep/QuickTest';
 import { admissionQuickConfig } from './quick/quickConfig';
 import { admissionErrorLog } from './errorLog/errorLog';
@@ -65,10 +67,10 @@ interface AdmissionPrepProps {
   onBack: () => void;
 }
 
-type SectionView = 'papers' | 'mock' | 'quick' | 'errors';
+type SectionView = 'papers' | 'mock' | 'map' | 'quick' | 'errors';
 type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'overview' | SectionView;
 /** Önálló nézetek (nem altémához tartoznak). */
-const STANDALONE: TabType[] = ['overview', 'papers', 'mock', 'quick', 'errors'];
+const STANDALONE: TabType[] = ['overview', 'papers', 'mock', 'map', 'quick', 'errors'];
 
 /** A „Gyakorlás és vizsga” menüblokk csempéi. */
 const SECTIONS: PrepSection<SectionView>[] = [
@@ -89,6 +91,15 @@ const SECTIONS: PrepSection<SectionView>[] = [
     short: 'Próbafelvételi',
     tone: 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200',
     active: 'bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-900/30',
+  },
+  {
+    view: 'map',
+    group: 'practice',
+    icon: '🗺️',
+    label: 'Feladattérkép',
+    short: 'Feladattérkép',
+    tone: 'border-orange-500/30 bg-orange-500/10 hover:bg-orange-500/20 text-orange-200',
+    active: 'bg-orange-500 text-white border-orange-400 shadow-md shadow-orange-900/30',
   },
   {
     view: 'quick',
@@ -210,7 +221,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       }
     }
     const ful = p.get('ful');
-    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'quick' || ful === 'errors' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
+    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
   }, []);
 
   /** Témakör megnyitása (menüből, áttekintésről): az első látható altémával. */
@@ -242,6 +253,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     overview: 'Matematika felvételi felkészítő',
     papers: 'Felvételi feladatsorok',
     mock: 'Próbafelvételi',
+    map: 'Feladattérkép',
     quick: 'Villámteszt',
     errors: 'Hibanapló',
   };
@@ -687,6 +699,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
           <AdmissionOverview examType={examType} quizzes={quizProgress} onOpenTopic={openTopic} onOpenSection={openSection} />
         )}
 
+        {activeTab === 'map' && <AdmissionTaskMap key={examType} level={examType} onOpenSubtopic={openSubtopic} />}
         {activeTab === 'quick' && <QuickTest key={examType} config={admissionQuickConfig} level={examType} onOpenSubtopic={openSubtopic} />}
         {activeTab === 'errors' && (
           <AdmissionErrorLog
@@ -712,7 +725,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         )}
 
         {/* Tab Contents */}
-        {!showComingSoon && !['overview', 'quick', 'errors'].includes(activeTab) && (
+        {!showComingSoon && !['overview', 'map', 'quick', 'errors'].includes(activeTab) && (
         <div className={cn("p-6 max-w-5xl mx-auto w-full", activeTab === 'ai-assistant' && "p-3 sm:p-4")}>
           {/* Worked Examples Tab */}
           {activeTab === 'examples' && (
@@ -824,6 +837,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               )}
             </div>
           )}
+          {activeTab === 'lesson' && <AdmissionOccurrences subtopicId={activeSubtopic.id} level={examType} />}
 
           {/* 2. AI Assistant Tab */}
           {activeTab === 'ai-assistant' && (
@@ -847,8 +861,6 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
           {/* 4. Quiz Tab */}
           {activeTab === 'quiz' && activeSubtopic.practiceQuiz?.[examType] && (() => {
             const set = activeSubtopic.practiceQuiz![examType]!;
-            const topicNo = activeTopic.title.match(/^(\d+)\./)?.[1];
-            const subNo = activeTopic.subtopics.filter((s) => isForLevel(s.levels, examType)).findIndex((s) => s.id === activeSubtopic.id) + 1;
             return (
               <div className="animate-slide-up">
                 <PracticeQuiz
@@ -858,7 +870,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
                     2: quizProgress[quizKey(activeSubtopic.id, examType, 2)]?.best,
                     3: quizProgress[quizKey(activeSubtopic.id, examType, 3)]?.best,
                   }}
-                  title={`${topicNo ? `${topicNo}.${subNo} ` : ''}${activeSubtopic.shortTitle ?? activeSubtopic.title} – Gyakorló kvíz`}
+                  title={`${subtopicNo ? `${subtopicNo} ` : ''}${activeSubtopic.shortTitle ?? activeSubtopic.title} – Gyakorló kvíz`}
                   subtitle={`${set.easy.length + set.medium.length + set.hard.length} feladat 3 nehézségi szinten, ${EXAM_TYPE_LABEL[examType]}.`}
                   badge={`Felvételi • ${EXAM_TYPE_LABEL[examType]}`}
                   set={set}

@@ -92,9 +92,11 @@ const shuffle = <T,>(a: T[]): T[] => {
   return b;
 };
 
-/** Számválasz értelmezése: tizedesvessző, szóköz, mértékegység és p/q tört megengedett. */
+/** Számválasz értelmezése: tizedesvessző, szóköz, mértékegység, p/q tört és vegyes szám („2 1/2”) megengedett. */
 export function parseNumber(raw: string): number | null {
-  const s = raw.trim().replace(/\s+/g, '').replace(',', '.').replace(/[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ°%²³]+$/u, '');
+  const mixed = raw.trim().match(/^([-−]?)(\d+)\s+(\d+)\s*\/\s*(\d+)(?!\d)/);
+  if (mixed && Number(mixed[4]) !== 0) return (mixed[1] ? -1 : 1) * (Number(mixed[2]) + Number(mixed[3]) / Number(mixed[4]));
+  const s = raw.trim().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(',', '.').replace(/[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ°%²³]+$/u, '');
   const frac = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
   if (frac) return Number(frac[2]) === 0 ? null : Number(frac[1]) / Number(frac[2]);
   return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;

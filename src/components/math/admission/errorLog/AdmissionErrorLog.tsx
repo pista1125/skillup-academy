@@ -6,9 +6,10 @@ import { mockKey } from '../mock/types';
 import type { QuizRecord } from '../progress/admissionProgress';
 import { admissionQuickConfig } from '../quick/quickConfig';
 import type { ExamType } from '../types';
-import { admissionErrorSeeds, latestMockAttempts } from './seeds';
+import { ohLongTitle, ohPdf, taskInfo } from '../taskMap/ohTaskMap';
+import { admissionErrorSeeds, latestMockAttempts, latestOhAttempts } from './seeds';
 
-/** A felvételi hibanaplója: kvíz- és villámteszthibák, valamint a próbafelvételik pontvesztéses feladatai. */
+/** A felvételi hibanaplója: kvíz- és villámteszthibák, valamint a próbafelvételik és az OH-feladatsorok pontvesztéses feladatai. */
 export function AdmissionErrorLog({
   level,
   quizzes,
@@ -25,8 +26,23 @@ export function AdmissionErrorLog({
   const seeds = useMemo(() => admissionErrorSeeds(quizzes, attempts, level), [quizzes, attempts, level]);
   const latest = useMemo(() => latestMockAttempts(attempts, level), [attempts, level]);
 
+  const latestOh = useMemo(() => latestOhAttempts(attempts, level), [attempts, level]);
+
   const describe = (key: string): TaskInfo | null => {
     const [examKey, n] = key.split('#');
+    const oh = taskInfo(examKey, Number(n));
+    if (oh) {
+      const a = latestOh.find((l) => l.key === examKey)?.attempt;
+      return {
+        title: `${ohLongTitle(examKey)}, ${n}. feladat`,
+        summary: oh.summary,
+        lost: a ? { got: a.taskPoints![Number(n) - 1] ?? 0, max: a.taskMax![Number(n) - 1] } : undefined,
+        links: [
+          { label: 'feladatlap', href: ohPdf(examKey, 'fl') },
+          { label: 'útmutató', href: ohPdf(examKey, 'ut') },
+        ],
+      };
+    }
     const exam = mockExamsFor(level).find((e) => mockKey(e) === examKey);
     const i = Number(n) - 1;
     if (!exam?.tasks[i]) return null;
