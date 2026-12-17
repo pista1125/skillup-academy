@@ -13,28 +13,32 @@ export interface GameConfig {
   desc: string;
   icon: React.ReactNode;
   color: string;
+  /** A játékok oldalán: szekció, a kártya színe és a korosztály (üresen: mindenkinek). */
+  group: 'szamolas' | 'logika' | 'memoria';
+  cardColor: string;
+  grades?: string;
 }
 
 export const GAMES: GameConfig[] = [
-  { id: 'villamszamolas', title: 'Villámszámolás', desc: 'Pörgős fejszámolás 1–8. osztály – egyedül vagy az egész osztállyal!', icon: <span className="text-3xl">⚡</span>, color: 'bg-amber-100 border-amber-200 text-amber-700' },
-  { id: 'szamkirako', title: 'Számkirakó', desc: 'Rakd ki a célszámot a kártyákból és a műveletekből! 2–8. osztály', icon: <span className="text-3xl">🧩</span>, color: 'bg-teal-100 border-teal-200 text-teal-700' },
-  { id: 'szamegyenes-futam', title: 'Számegyenes-futam', desc: 'Találd el, hol van a szám a számegyenesen! 2–8. osztály', icon: <span className="text-3xl">📏</span>, color: 'bg-sky-100 border-sky-200 text-sky-700' },
-  { id: 'kincsvadaszat', title: 'Kincsvadászat', desc: 'Keresd meg a kincset a koordináta-rendszerben a nyomok alapján! 5–9. osztály', icon: <span className="text-3xl">🗺️</span>, color: 'bg-amber-100 border-amber-200 text-amber-800' },
-  { id: 'sudoku', title: 'Sudoku Mester', desc: 'Klasszikus és extrém Sudoku feladványok', icon: <Calculator className="w-8 h-8" />, color: 'bg-blue-100 border-blue-200 text-blue-600' },
+  { id: 'villamszamolas', group: 'szamolas', cardColor: 'amber', grades: '1–8.', title: 'Villámszámolás', desc: 'Pörgős fejszámolás egyedül vagy az egész osztállyal!', icon: <span className="text-3xl">⚡</span>, color: 'bg-amber-100 border-amber-200 text-amber-700' },
+  { id: 'szamkirako', group: 'szamolas', cardColor: 'teal', grades: '2–8.', title: 'Számkirakó', desc: 'Rakd ki a célszámot a kártyákból és a műveletekből!', icon: <span className="text-3xl">🧩</span>, color: 'bg-teal-100 border-teal-200 text-teal-700' },
+  { id: 'szamegyenes-futam', group: 'szamolas', cardColor: 'sky', grades: '1–8.', title: 'Számegyenes-futam', desc: 'Találd el, hol van a szám a számegyenesen!', icon: <span className="text-3xl">📏</span>, color: 'bg-sky-100 border-sky-200 text-sky-700' },
+  { id: 'kincsvadaszat', group: 'logika', cardColor: 'orange', grades: '5–9.', title: 'Kincsvadászat', desc: 'Keresd meg a kincset a koordináta-rendszerben a nyomok alapján!', icon: <span className="text-3xl">🗺️</span>, color: 'bg-amber-100 border-amber-200 text-amber-800' },
+  { id: 'sudoku', group: 'logika', cardColor: 'blue', title: 'Sudoku Mester', desc: 'Klasszikus és extrém Sudoku feladványok', icon: <Calculator className="w-8 h-8" />, color: 'bg-blue-100 border-blue-200 text-blue-600' },
   {
-    id: 'hanoi-tower',
+    id: 'hanoi-tower', group: 'logika', cardColor: 'purple',
     title: 'Hanoi tornyai',
     desc: 'Logikai és stratégiai játék a korongokkal.',
     icon: <Trophy className="w-8 h-8 text-amber-500" />,
     color: 'bg-amber-50 dark:bg-amber-900/20'
   },
-  { id: 'snake-game', title: 'Matek Kígyó', desc: 'Gyűjtsd össze a helyes válaszokat a kígyóval!', icon: <span className="text-3xl">🐍</span>, color: 'bg-emerald-100 border-emerald-200' },
-  { id: 'tower-builder', title: 'Toronyépítő', desc: 'Építs tornyokat Dienes-tömbökből és számolj!', icon: <span className="text-3xl">🏗️</span>, color: 'bg-blue-100 border-blue-200 text-blue-700' },
-  { id: 'coloring', title: 'Számolj és Színezz!', desc: 'Számold ki az eredményt és színezd ki a képeket!', icon: <span className="text-3xl">🎨</span>, color: 'bg-pink-100 border-pink-200 text-pink-700' },
-  { id: 'memory-game', title: 'Memóriajáték', desc: 'Jegyezd meg az ábrákat és teszteld a memóriád!', icon: <Brain className="w-8 h-8" />, color: 'bg-indigo-100 border-indigo-200 text-indigo-600' },
-  { id: 'color-sequence-game', title: 'Szín-sorrend emlékezet', desc: 'Ismételd meg a villogó színes gombok sorrendjét!', icon: <Brain className="w-8 h-8 text-pink-500 animate-pulse" />, color: 'bg-pink-50 dark:bg-pink-900/20 text-pink-600 border-pink-200' },
-  { id: 'chess-game', title: 'Sakk Mester', desc: 'Játssz a gép ellen vagy hívd ki barátaidat!', icon: <span className="text-3xl">♟️</span>, color: 'bg-slate-100 border-slate-200 text-slate-700' },
-  { id: 'torpedo-game', title: 'Torpedó Matek', desc: 'Süllyeszd el az ellenfél hajóit koordinátákkal!', icon: <span className="text-3xl">⚓</span>, color: 'bg-indigo-100 border-indigo-200 text-indigo-700' },
+  { id: 'snake-game', group: 'szamolas', cardColor: 'emerald', grades: '1–12.', title: 'Matek Kígyó', desc: 'Gyűjtsd össze a helyes válaszokat a kígyóval!', icon: <span className="text-3xl">🐍</span>, color: 'bg-emerald-100 border-emerald-200' },
+  { id: 'tower-builder', group: 'szamolas', cardColor: 'blue', grades: '1–4.', title: 'Toronyépítő', desc: 'Építs tornyokat Dienes-tömbökből és számolj!', icon: <span className="text-3xl">🏗️</span>, color: 'bg-blue-100 border-blue-200 text-blue-700' },
+  { id: 'coloring', group: 'szamolas', cardColor: 'pink', grades: '1–2.', title: 'Számolj és Színezz!', desc: 'Számold ki az eredményt és színezd ki a képeket!', icon: <span className="text-3xl">🎨</span>, color: 'bg-pink-100 border-pink-200 text-pink-700' },
+  { id: 'memory-game', group: 'memoria', cardColor: 'indigo', title: 'Memóriajáték', desc: 'Jegyezd meg az ábrákat és teszteld a memóriád!', icon: <Brain className="w-8 h-8" />, color: 'bg-indigo-100 border-indigo-200 text-indigo-600' },
+  { id: 'color-sequence-game', group: 'memoria', cardColor: 'rose', title: 'Szín-sorrend emlékezet', desc: 'Ismételd meg a villogó színes gombok sorrendjét!', icon: <Brain className="w-8 h-8 text-pink-500 animate-pulse" />, color: 'bg-pink-50 dark:bg-pink-900/20 text-pink-600 border-pink-200' },
+  { id: 'chess-game', group: 'logika', cardColor: 'slate', title: 'Sakk Mester', desc: 'Játssz a gép ellen vagy hívd ki barátaidat!', icon: <span className="text-3xl">♟️</span>, color: 'bg-slate-100 border-slate-200 text-slate-700' },
+  { id: 'torpedo-game', group: 'logika', cardColor: 'cyan', title: 'Torpedó Matek', desc: 'Süllyeszd el az ellenfél hajóit koordinátákkal!', icon: <span className="text-3xl">⚓</span>, color: 'bg-indigo-100 border-indigo-200 text-indigo-700' },
 ];
 
 export interface GradeLink {

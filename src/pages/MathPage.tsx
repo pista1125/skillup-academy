@@ -12,6 +12,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { SiteFooter } from '@/components/SiteFooter';
 import { OnlineTutoringModal } from '@/components/tutoring/OnlineTutoringModal';
 import { ToolsCatalog } from '@/components/math/tools';
+import { GamesHub } from '@/components/math/games/GamesHub';
 import { GAMES, SEARCH_PATH, SECTION_PARAM } from '@/data/navCatalog';
 import { setCurrentLesson } from '@/lib/currentLesson';
 import { SearchResultsView } from '@/components/search/SearchResultsView';
@@ -1688,29 +1689,7 @@ export default function MathPage() {
         )}
 
         {view === 'games-select' && (
-          <div className="animate-slide-up w-full">
-            <div className="text-center mb-8">
-              <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-800 flex items-center justify-center gap-3 mb-2">
-                <Sparkles className="w-8 h-8 text-pink-500 animate-pulse" />
-                Matematikai Játékok
-              </h2>
-              <p className="text-sm text-slate-500 font-medium max-w-xl mx-auto">
-                Fejleszd a logikád, gyakorold a számolást és játssz önállóan vagy barátaiddal!
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 sm:gap-5 w-full">
-              {GAMES.map(game => (
-                <ToolCard
-                  key={game.id}
-                  title={game.title}
-                  desc={game.desc}
-                  icon={game.icon}
-                  color={game.color}
-                  onClick={() => handleActivitySelect(game.id as ActivityType)}
-                />
-              ))}
-            </div>
-          </div>
+          <GamesHub onSelectGame={(id) => handleActivitySelect(id as ActivityType)} />
         )}
 
         {view === 'competency-select' && (
@@ -1760,38 +1739,12 @@ export default function MathPage() {
             </Suspense>
           </div>
         )}
-        {activityType !== 'chess-game' && !(['villamszamolas', 'szamkirako', 'szamegyenes-futam', 'kincsvadaszat'].includes(activityType) && view === 'activity') && activityType !== 'snake-game' && activityType !== 'algebra-cloud' && activityType !== 'debt-asset-model' && activityType !== 'adossag-vagyon' && activityType !== 'tower-builder' && activityType !== 'toto-maker' && activityType !== 'manipulative-division' && activityType !== 'manipulative-addition' && !isUpperGradeLayout && view !== 'competency-select' && ((activityType !== 'symmetry-construction' && activityType !== 'perimeter-area' && activityType !== 'volume-surface' && activityType !== 'student-feedback' && activityType !== 'volume-quiz' && activityType !== 'surface-area-quiz' && activityType !== 'unit-converter' && activityType !== 'capacity-converter' && activityType !== 'analog-clock' && activityType !== 'g7-mapping-quiz' && activityType !== 'g7-function-table-quiz') || view !== 'activity') && <SiteFooter />}
+        {activityType !== 'chess-game' && !(['villamszamolas', 'szamkirako', 'szamegyenes-futam', 'kincsvadaszat'].includes(activityType) && view === 'activity') && activityType !== 'snake-game' && activityType !== 'algebra-cloud' && activityType !== 'debt-asset-model' && activityType !== 'adossag-vagyon' && activityType !== 'tower-builder' && activityType !== 'toto-maker' && activityType !== 'manipulative-division' && activityType !== 'manipulative-addition' && !isUpperGradeLayout && view !== 'competency-select' && view !== 'games-select' && ((activityType !== 'symmetry-construction' && activityType !== 'perimeter-area' && activityType !== 'volume-surface' && activityType !== 'student-feedback' && activityType !== 'volume-quiz' && activityType !== 'surface-area-quiz' && activityType !== 'unit-converter' && activityType !== 'capacity-converter' && activityType !== 'analog-clock' && activityType !== 'g7-mapping-quiz' && activityType !== 'g7-function-table-quiz') || view !== 'activity') && <SiteFooter />}
         {activeMaterial && (
           <LessonViewer material={activeMaterial} onClose={() => handleMaterialSelect(null)} />
         )}
         <OnlineTutoringModal isOpen={isTutoringModalOpen} onClose={() => setIsTutoringModalOpen(false)} />
       </div>
     </div>
-  );
-}
-
-interface ToolCardProps {
-  title: string;
-  desc: string;
-  icon: React.ReactNode;
-  color: string;
-  onClick: () => void;
-}
-
-
-function ToolCard({ title, desc, icon, color, onClick }: ToolCardProps) {
-  return (
-    <button
-      onClick={onClick}
-      className="flex items-center gap-4 sm:gap-5 p-5 sm:p-6 bg-white rounded-3xl border-2 border-slate-100 hover:border-primary/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-200 text-left shadow-sm group w-full"
-    >
-      <div className={cn("p-3.5 sm:p-4 rounded-2xl transition-transform group-hover:scale-110 flex-shrink-0 shadow-sm flex items-center justify-center", color)}>
-        {icon}
-      </div>
-      <div className="min-w-0 flex-1">
-        <h3 className="font-display font-bold text-base sm:text-lg text-slate-800 group-hover:text-primary transition-colors">{title}</h3>
-        <p className="text-xs sm:text-sm text-slate-500 leading-snug line-clamp-2 mt-0.5">{desc}</p>
-      </div>
-    </button>
   );
 }

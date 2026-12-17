@@ -100,7 +100,7 @@ function buildBaseEntries(): SearchEntry[] {
       title: g.title,
       subtitle: 'Matek játék',
       path: `/jatekok/${g.id}`,
-      keywords: `${g.desc} játék`,
+      keywords: `${g.desc} játék ${g.grades ? `${g.grades} osztály` : ''}`,
     });
   }
 
