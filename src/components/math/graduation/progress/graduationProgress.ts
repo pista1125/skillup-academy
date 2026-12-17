@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
-import { emitResultSaved } from '@/lib/resultEvents';
+import { emitResultSaved, RESULT_SAVED_EVENT } from '@/lib/resultEvents';
 import { mergeRecord, sameRecord, xpGain, type QuizRecord } from '../../admission/progress/admissionProgress';
 import type { GradLevel } from '../types';
 import type { GradExamAttempt } from '../archive/examResults';
@@ -77,7 +77,7 @@ function writeLocal(data: Record<string, QuizRecord>) {
 /**
  * Érettségi XP (csak javulásért jár, ismételgetéssel nem gyűjthető):
  *  - gyakorló kvíz: a legjobb próbálkozás minden helyes válasza 10 XP, és +20 XP, ha a nehézségi szint legalább 80%-os;
- *  - OH-próbaírás: feladatsoronként (és módonként) a legjobb pontszám × 1 XP.
+ *  - OH-próbaírás és próbaérettségi: feladatsoronként (és módonként) a legjobb pontszám × 1 XP.
  */
 export function computeGraduationXp(quizzes: Record<string, QuizRecord>, attempts: GradExamAttempt[] = []): number {
   let xp = 0;
@@ -102,6 +102,13 @@ export function useGraduationProgress() {
   const { user, profile } = useAuth();
   const [quizzes, setQuizzes] = useState<Record<string, QuizRecord>>(readLocal);
   const name = profile?.full_name ?? user?.displayName ?? '';
+
+  // Máshol (pl. a kvízben vagy a próbaérettségin) mentett eredmény: a többi nézet is azonnal frissüljön.
+  useEffect(() => {
+    const refresh = () => setQuizzes(readLocal());
+    window.addEventListener(RESULT_SAVED_EVENT, refresh);
+    return () => window.removeEventListener(RESULT_SAVED_EVENT, refresh);
+  }, []);
 
   // Belépéskor: a felhős és a helyi adatok egyesítése, a jobbak feltöltése; utána élő követés.
   useEffect(() => {

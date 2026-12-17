@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GraduationCap, Home, LayoutGrid, Video } from 'lucide-react';
+import { Award, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GraduationCap, Home, LayoutGrid, Video } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 import { graduationBlocks, graduationTopics, subtopicNumber, visibleSubtopics, findSubtopic } from './registry';
@@ -16,6 +16,8 @@ import { QuickTest } from '../shared/prep/QuickTest';
 import { gradQuickConfig } from './quick/quickConfig';
 import { GradErrorLog } from './errorLog/GradErrorLog';
 import { useErrorLogSync } from './errorLog/errorLog';
+import { useGradExamAttempts } from './archive/examResults';
+import { completedGradLevels, computeGraduationXp, useGraduationProgress } from './progress/graduationProgress';
 import { GradFixIt } from './fixit/GradFixIt';
 import { ProofPuzzlePage } from './oral/ProofPuzzle';
 import { PrepToolsMenu, type PrepSection } from '../shared/prep/PrepToolsMenu';
@@ -230,10 +232,11 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
     setView('subtopic');
   };
 
-  const totals = useMemo(() => {
-    const subs = graduationTopics.flatMap((t) => visibleSubtopics(t, level));
-    return { all: subs.length, done: subs.filter(hasContent).length };
-  }, [level]);
+  // A menü alján látható XP: a kvízekből és a próbaírásokból számolódik, mindkét szinten együtt.
+  const { quizzes } = useGraduationProgress();
+  const { attempts } = useGradExamAttempts();
+  const userXp = useMemo(() => computeGraduationXp(quizzes, attempts), [quizzes, attempts]);
+  const completedCount = useMemo(() => completedGradLevels(quizzes), [quizzes]);
 
   const headerTitle =
     view === 'overview'
@@ -377,11 +380,18 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
       </nav>
 
       {showFull && (
-        <div className="p-4 border-t border-slate-800 bg-slate-950 text-xs text-slate-400 flex items-center justify-between">
-          <span>Elkészült altémák ({GRAD_LEVEL_LABEL[level].toLowerCase()}):</span>
-          <span className="font-bold text-slate-200 tabular-nums">
-            {totals.done} / {totals.all}
-          </span>
+        <div className="p-4 border-t border-slate-800 bg-slate-950">
+          <div className="flex items-center gap-3 justify-between text-xs text-slate-400">
+            <span className="font-semibold text-slate-300 flex items-center gap-1">
+              <Award className="w-4 h-4 text-amber-500" />
+              Érettségi XP:
+            </span>
+            <span className="font-black text-amber-400 text-sm">{userXp} XP</span>
+          </div>
+          <div className="mt-2 text-[10px] text-slate-500 flex items-center justify-between">
+            <span>Teljesített szintek (≥80%):</span>
+            <span className="font-bold text-slate-300">{completedCount} szint</span>
+          </div>
         </div>
       )}
     </>

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { collection, doc, getDocs, query, setDoc, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
-import { emitResultSaved } from '@/lib/resultEvents';
+import { emitResultSaved, RESULT_SAVED_EVENT } from '@/lib/resultEvents';
 
 /**
  * Az érettségi feladatsorok próbaírásainak eredményei.
@@ -82,6 +82,13 @@ export function useGradExamAttempts() {
   const { user, profile } = useAuth();
   const [attempts, setAttempts] = useState<GradExamAttempt[]>(readLocal);
   const name = profile?.full_name ?? user?.displayName ?? '';
+
+  // Máshol (pl. a kvízben vagy a próbaérettségin) mentett eredmény: a többi nézet is azonnal frissüljön.
+  useEffect(() => {
+    const refresh = () => setAttempts(readLocal());
+    window.addEventListener(RESULT_SAVED_EVENT, refresh);
+    return () => window.removeEventListener(RESULT_SAVED_EVENT, refresh);
+  }, []);
 
   // Belépéskor: a felhőben lévők és a helyiek egyesítése; ami csak helyben van, feltöltjük.
   useEffect(() => {
