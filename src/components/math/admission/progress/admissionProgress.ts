@@ -4,7 +4,7 @@ import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import type { ExamType } from '../types';
 import type { ExamAttempt } from '../archive/examResults';
-import { emitResultSaved } from '@/lib/resultEvents';
+import { emitResultSaved, RESULT_SAVED_EVENT } from '@/lib/resultEvents';
 
 /**
  * A felvételi felkészítő gyakorló kvízeinek eredményei.
@@ -142,6 +142,13 @@ export function useAdmissionProgress() {
   const { user, profile } = useAuth();
   const [quizzes, setQuizzes] = useState<Record<string, QuizRecord>>(readLocal);
   const name = profile?.full_name ?? user?.displayName ?? '';
+
+  // Máshol (pl. a próbafelvételin vagy a kvízben) mentett eredmény: a többi nézet, így a menü XP-je is azonnal frissüljön.
+  useEffect(() => {
+    const refresh = () => setQuizzes(readLocal());
+    window.addEventListener(RESULT_SAVED_EVENT, refresh);
+    return () => window.removeEventListener(RESULT_SAVED_EVENT, refresh);
+  }, []);
 
   // Belépéskor: a felhős és a helyi adatok egyesítése, a jobbak feltöltése; utána élő követés.
   useEffect(() => {

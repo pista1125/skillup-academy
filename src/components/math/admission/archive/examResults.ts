@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { collection, doc, getDocs, query, setDoc, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
-import { emitResultSaved } from '@/lib/resultEvents';
+import { emitResultSaved, RESULT_SAVED_EVENT } from '@/lib/resultEvents';
 
 /**
  * A felvételi feladatsorok próbaírásainak eredményei.
@@ -70,6 +70,13 @@ export function useExamAttempts() {
   const { user, profile } = useAuth();
   const [attempts, setAttempts] = useState<ExamAttempt[]>(() => readLocal().sort(byTime));
   const [synced, setSynced] = useState(false);
+
+  // Máshol (pl. a próbafelvételin vagy a kvízben) mentett eredmény: a többi nézet, így a menü XP-je is azonnal frissüljön.
+  useEffect(() => {
+    const refresh = () => setAttempts(readLocal().sort(byTime));
+    window.addEventListener(RESULT_SAVED_EVENT, refresh);
+    return () => window.removeEventListener(RESULT_SAVED_EVENT, refresh);
+  }, []);
 
   // Belépéskor: a felhőben lévők és a helyiek egyesítése; ami csak helyben van, feltöltjük.
   useEffect(() => {
