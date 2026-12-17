@@ -15,6 +15,7 @@ import {
   type ExamPart,
   type GradExam,
 } from './ohExams';
+import type { GradLevel } from '../types';
 import { newAttemptId, readGradSession, writeGradSession, type ActiveGradSession, type AttemptMode, type GradExamAttempt } from './examResults';
 
 type Phase = 'intro' | 'writing' | 'grading' | 'result';
@@ -320,7 +321,7 @@ export function GradExamSession({ exam, onExit, onSave }: { exam: GradExam; onEx
         </div>
       )}
 
-      {phase === 'result' && saved && <GradAttemptResult attempt={saved} exam={exam} title={title} onBack={onExit} />}
+      {phase === 'result' && saved && <GradAttemptResult attempt={saved} level={exam.level} parts={allParts} title={title} onBack={onExit} />}
     </div>
   );
 }
@@ -360,10 +361,22 @@ function PdfFrame({ url, label }: { url: string; label: string }) {
 }
 
 /** Egy kész próbaírás eredménye: összpontszám, százalék, tájékoztató jegy, részenként és feladatonként. */
-export function GradAttemptResult({ attempt, exam, title, onBack }: { attempt: GradExamAttempt; exam: GradExam; title: string; onBack?: () => void }) {
+export function GradAttemptResult({
+  attempt,
+  level,
+  parts: allParts,
+  title,
+  onBack,
+}: {
+  attempt: GradExamAttempt;
+  level: GradLevel;
+  parts: ExamPart[];
+  title: string;
+  onBack?: () => void;
+}) {
   const pct = Math.round((attempt.total / attempt.max) * 100);
-  const grade = estimatedGrade(exam.level, pct);
-  const parts = (examParts(exam) ?? []).filter((p) => attempt.mode === 'full' || p.id === 'I');
+  const grade = estimatedGrade(level, pct);
+  const parts = allParts.filter((p) => attempt.mode === 'full' || p.id === 'I');
   const lost = attempt.taskMax
     .map((m, i) => ({ n: i + 1, got: attempt.taskPoints[i], max: m }))
     .filter((x) => x.got !== null && x.got < x.max)

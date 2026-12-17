@@ -32,22 +32,6 @@ export function SubtopicComingSoon({ subtopic, number, level }: { subtopic: Grad
   );
 }
 
-/** Önálló menüpont (Feladatsorok, Próbaérettségi, …) előzetese. */
-export function SectionComingSoon({ title, intro, items }: { title: string; intro: string; items: string[] }) {
-  return (
-    <ComingSoonCard title={title} intro={intro}>
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
-        <div className="text-[11px] font-black uppercase tracking-widest text-slate-500 mb-2">Mi lesz itt?</div>
-        <ul className="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
-          {items.map((it) => (
-            <li key={it}>{it}</li>
-          ))}
-        </ul>
-      </div>
-    </ComingSoonCard>
-  );
-}
-
 export function EmeltBadge({ className = '' }: { className?: string }) {
   return (
     <span

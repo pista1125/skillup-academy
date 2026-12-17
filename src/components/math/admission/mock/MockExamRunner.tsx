@@ -293,10 +293,10 @@ function TaskCard({ task, n, score, children }: { task: MockTask; n: number; sco
   );
 }
 
-function ItemHead({ item }: { item: MockItem }) {
+export function ItemHead({ item }: { item: MockItem }) {
   return (
     <div className="flex gap-2 text-[15px] text-slate-700">
-      <span className="font-black text-purple-700 shrink-0">{item.id})</span>
+      {item.id && <span className="font-black text-purple-700 shrink-0">{item.id})</span>}
       {item.prompt && (
         <div className="min-w-0">
           <InlineMarkdown>{item.prompt}</InlineMarkdown>
@@ -307,7 +307,7 @@ function ItemHead({ item }: { item: MockItem }) {
   );
 }
 
-function ItemInput({ item, value, onChange }: { item: MockItem; value: string; onChange: (v: string) => void }) {
+export function ItemInput({ item, value, onChange }: { item: MockItem; value: string; onChange: (v: string) => void }) {
   const a = item.answer;
   return (
     <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-3 space-y-2">
@@ -352,7 +352,7 @@ function ItemInput({ item, value, onChange }: { item: MockItem; value: string; o
   );
 }
 
-function ItemReview({
+export function ItemReview({
   item,
   value,
   ticks,

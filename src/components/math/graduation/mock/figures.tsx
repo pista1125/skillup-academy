@@ -1,0 +1,376 @@
+import { useId } from 'react';
+
+/**
+ * A próbaérettségik ábrái (SVG, legfeljebb 480 px szélesek).
+ * A feladathoz tartozó ábra nem árulhatja el a választ; a megoldásábrák csak a javításkor látszanak.
+ */
+const INK = '#334155';
+const GRID = '#e2e8f0';
+const ACCENT = '#7c3aed';
+const FILL = 'rgba(167,139,250,0.25)';
+
+/** Koordináta-rendszer függvénygörbékkel, satírozott tartománnyal, körökkel, szakaszokkal és pontokkal. */
+export function Plot({
+  x: [x0, x1],
+  y: [y0, y1],
+  unit = 34,
+  curves = [],
+  shade,
+  circles = [],
+  segments = [],
+  points = [],
+  unitDx = 0,
+  label = 'koordináta-rendszer',
+}: {
+  x: [number, number];
+  y: [number, number];
+  unit?: number;
+  curves?: { f: (x: number) => number; from?: number; to?: number; color?: string; dashed?: boolean }[];
+  /** az x tengely és a görbe közötti satírozott terület */
+  shade?: { f: (x: number) => number; from: number; to: number };
+  circles?: { x: number; y: number; r: number }[];
+  segments?: { a: [number, number]; b: [number, number]; dashed?: boolean; color?: string }[];
+  points?: { x: number; y: number; name?: string; dx?: number; dy?: number }[];
+  /** az x tengely „1” feliratának eltolása, ha görbe menne át rajta */
+  unitDx?: number;
+  label?: string;
+}) {
+  const id = useId().replace(/:/g, '');
+  const pad = 16;
+  const W = (x1 - x0) * unit + 2 * pad;
+  const H = (y1 - y0) * unit + 2 * pad;
+  const X = (v: number) => pad + (v - x0) * unit;
+  const Y = (v: number) => pad + (y1 - v) * unit;
+  const sample = (f: (x: number) => number, a: number, b: number) =>
+    Array.from({ length: 241 }, (_, i) => a + ((b - a) * i) / 240).map((t) => `${X(t).toFixed(2)},${Y(f(t)).toFixed(2)}`);
+  const ints = (a: number, b: number) => Array.from({ length: Math.floor(b) - Math.ceil(a) + 1 }, (_, i) => Math.ceil(a) + i);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={label}>
+      <defs>
+        <clipPath id={`c${id}`}>
+          <rect x={pad} y={pad} width={W - 2 * pad} height={H - 2 * pad} />
+        </clipPath>
+      </defs>
+      {ints(x0, x1).map((v) => (
+        <line key={`v${v}`} x1={X(v)} x2={X(v)} y1={pad} y2={H - pad} stroke={GRID} />
+      ))}
+      {ints(y0, y1).map((v) => (
+        <line key={`h${v}`} x1={pad} x2={W - pad} y1={Y(v)} y2={Y(v)} stroke={GRID} />
+      ))}
+      {shade && (
+        <polygon points={[`${X(shade.from)},${Y(0)}`, ...sample(shade.f, shade.from, shade.to), `${X(shade.to)},${Y(0)}`].join(' ')} fill={FILL} />
+      )}
+      <line x1={pad - 6} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke={INK} strokeWidth="1.5" />
+      <polygon points={`${W - 2},${Y(0)} ${W - 10},${Y(0) - 4} ${W - 10},${Y(0) + 4}`} fill={INK} />
+      <line x1={X(0)} x2={X(0)} y1={H - pad + 6} y2={8} stroke={INK} strokeWidth="1.5" />
+      <polygon points={`${X(0)},2 ${X(0) - 4},10 ${X(0) + 4},10`} fill={INK} />
+      <text x={W - 10} y={Y(0) - 8} fontSize="13" fontStyle="italic" fill={INK} textAnchor="middle">
+        x
+      </text>
+      <text x={X(0) + 12} y={13} fontSize="13" fontStyle="italic" fill={INK} textAnchor="middle">
+        y
+      </text>
+      <text x={X(1) + unitDx} y={Y(0) + 15} fontSize="12" fill={INK} textAnchor="middle">
+        1
+      </text>
+      <text x={X(0) - 8} y={Y(1) + 4} fontSize="12" fill={INK} textAnchor="middle">
+        1
+      </text>
+      <g clipPath={`url(#c${id})`} fill="none" strokeWidth="2.4">
+        {curves.map((c, i) => (
+          <polyline key={i} points={sample(c.f, c.from ?? x0, c.to ?? x1).join(' ')} stroke={c.color ?? ACCENT} strokeDasharray={c.dashed ? '6 4' : undefined} />
+        ))}
+        {circles.map((c, i) => (
+          <circle key={i} cx={X(c.x)} cy={Y(c.y)} r={c.r * unit} stroke="#0284c7" strokeWidth="2" />
+        ))}
+        {segments.map((s, i) => (
+          <line
+            key={i}
+            x1={X(s.a[0])}
+            y1={Y(s.a[1])}
+            x2={X(s.b[0])}
+            y2={Y(s.b[1])}
+            stroke={s.color ?? ACCENT}
+            strokeWidth="2"
+            strokeDasharray={s.dashed ? '6 4' : undefined}
+          />
+        ))}
+      </g>
+      {points.map((p, i) => (
+        <g key={i}>
+          <circle cx={X(p.x)} cy={Y(p.y)} r="3.6" fill={INK} />
+          {p.name && (
+            <text x={X(p.x) + (p.dx ?? 8)} y={Y(p.y) + (p.dy ?? -8)} fontSize="14" fontWeight="bold" fill={INK} textAnchor="middle">
+              {p.name}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export interface VennCounts {
+  a: number;
+  b: number;
+  c: number;
+  ab: number;
+  ac: number;
+  bc: number;
+  abc: number;
+  none: number;
+}
+
+/** Háromhalmazos Venn-diagram feliratokkal; a `values` (ha van) a nyolc tartomány elemszáma. */
+export function VennThree({ names, values }: { names: [string, string, string]; values?: VennCounts }) {
+  const spots: [keyof VennCounts, number, number][] = [
+    ['a', 104, 118],
+    ['b', 276, 118],
+    ['c', 190, 258],
+    ['ab', 190, 98],
+    ['ac', 137, 190],
+    ['bc', 243, 190],
+    ['abc', 190, 162],
+    ['none', 344, 296],
+  ];
+  return (
+    <svg viewBox="0 0 380 320" className="w-full h-auto" role="img" aria-label="háromhalmazos Venn-diagram">
+      <rect x="4" y="4" width="372" height="312" rx="10" fill="none" stroke={INK} strokeWidth="1.5" />
+      <g fillOpacity="0.16" strokeWidth="2">
+        <circle cx="142" cy="126" r="78" fill="#7c3aed" stroke="#7c3aed" />
+        <circle cx="238" cy="126" r="78" fill="#0284c7" stroke="#0284c7" />
+        <circle cx="190" cy="212" r="78" fill="#059669" stroke="#059669" />
+      </g>
+      <g fontSize="14" fontWeight="bold" textAnchor="middle">
+        <text x="80" y="36" fill="#6d28d9">
+          {names[0]}
+        </text>
+        <text x="300" y="36" fill="#0369a1">
+          {names[1]}
+        </text>
+        <text x="190" y="308" fill="#047857">
+          {names[2]}
+        </text>
+      </g>
+      {values &&
+        spots.map(([k, x, y]) => (
+          <text key={k} x={x} y={y} fontSize="18" fontWeight="bold" textAnchor="middle" fill={INK}>
+            {values[k]}
+          </text>
+        ))}
+    </svg>
+  );
+}
+
+/** Dobozdiagram egész beosztású számegyenes fölött. */
+export function BoxPlot({ min, q1, med, q3, max, to }: { min: number; q1: number; med: number; q3: number; max: number; to: number }) {
+  const X = (v: number) => 30 + (v * 340) / to;
+  return (
+    <svg viewBox="0 0 400 130" className="w-full h-auto" role="img" aria-label="dobozdiagram">
+      <g stroke={INK} strokeWidth="2">
+        <line x1={X(min)} x2={X(q1)} y1="45" y2="45" />
+        <line x1={X(q3)} x2={X(max)} y1="45" y2="45" />
+        <line x1={X(min)} x2={X(min)} y1="32" y2="58" />
+        <line x1={X(max)} x2={X(max)} y1="32" y2="58" />
+        <rect x={X(q1)} y="22" width={X(q3) - X(q1)} height="46" fill={FILL} />
+        <line x1={X(med)} x2={X(med)} y1="22" y2="68" stroke={ACCENT} strokeWidth="3" />
+        <line x1="18" x2="386" y1="92" y2="92" strokeWidth="1.5" />
+      </g>
+      {Array.from({ length: to + 1 }, (_, i) => (
+        <g key={i}>
+          <line x1={X(i)} x2={X(i)} y1="87" y2="97" stroke={INK} strokeWidth="1.5" />
+          <text x={X(i)} y="114" fontSize="13" textAnchor="middle" fill={INK}>
+            {i}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Csonka kúp alakú pohár a belső méreteivel. */
+export function CupFigure() {
+  return (
+    <svg viewBox="0 0 310 290" className="w-full h-auto" role="img" aria-label="csonka kúp alakú pohár">
+      <path d="M 50 60 L 72 250 A 66 15 0 0 0 204 250 L 226 60" fill="rgba(167,139,250,0.18)" stroke={INK} strokeWidth="2" />
+      <path d="M 72 250 A 66 15 0 0 1 204 250" fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" />
+      <ellipse cx="138" cy="60" rx="88" ry="20" fill="#ede9fe" stroke={INK} strokeWidth="2" />
+      <line x1="50" x2="226" y1="60" y2="60" stroke={ACCENT} strokeWidth="1.8" />
+      <text x="138" y="55" fontSize="15" fontWeight="bold" textAnchor="middle" fill={INK}>
+        8 cm
+      </text>
+      <line x1="72" x2="204" y1="250" y2="250" stroke={ACCENT} strokeWidth="1.8" />
+      <text x="138" y="229" fontSize="15" fontWeight="bold" textAnchor="middle" fill={INK}>
+        6 cm
+      </text>
+      <g stroke="#94a3b8" strokeWidth="1.2">
+        <line x1="230" x2="256" y1="60" y2="60" />
+        <line x1="208" x2="256" y1="250" y2="250" />
+        <line x1="248" x2="248" y1="66" y2="244" />
+      </g>
+      <polygon points="248,60 244,69 252,69" fill="#94a3b8" />
+      <polygon points="248,250 244,241 252,241" fill="#94a3b8" />
+      <text x="256" y="160" fontSize="15" fontWeight="bold" fill={INK}>
+        10 cm
+      </text>
+    </svg>
+  );
+}
+
+/** ABCD húrnégyszög a körülírt körrel (vázlat; AB = 7, BC = 8, CD = 15, a kör sugara 13/√3). */
+export function CyclicQuadFigure() {
+  type P = [number, number];
+  const R = 125;
+  const c = 155;
+  const arc = (chord: number) => 2 * Math.asin(Math.min(1, chord / ((2 * 13) / Math.sqrt(3))));
+  // A-ból az óramutató járásával megegyezően: B, C, a másik irányban D
+  const tA = Math.PI * 0.98;
+  const dirs = { A: tA, B: tA - arc(7), C: tA - arc(7) - arc(8), D: tA + arc(7) };
+  const at = (t: number, rr = R): P => [c + rr * Math.cos(t), c - rr * Math.sin(t)];
+  const [A, B, C, D] = [at(dirs.A), at(dirs.B), at(dirs.C), at(dirs.D)];
+  const unit = (p: P, q: P): P => {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    return [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+  };
+  const u = unit(B, A);
+  const v = unit(B, C);
+  const bl = Math.hypot(u[0] + v[0], u[1] + v[1]);
+  const sides: [P, P, string][] = [
+    [A, B, '7'],
+    [B, C, '8'],
+    [C, D, '15'],
+  ];
+  return (
+    <svg viewBox="0 0 310 310" className="w-full h-auto" role="img" aria-label="ABCD húrnégyszög">
+      <circle cx={c} cy={c} r={R} fill="none" stroke="#94a3b8" strokeWidth="1.5" />
+      <polygon points={[A, B, C, D].map((p) => p.join(',')).join(' ')} fill="rgba(167,139,250,0.18)" stroke={INK} strokeWidth="2" />
+      <path
+        d={`M ${B[0] + u[0] * 26} ${B[1] + u[1] * 26} A 26 26 0 0 0 ${B[0] + v[0] * 26} ${B[1] + v[1] * 26}`}
+        fill="none"
+        stroke={ACCENT}
+        strokeWidth="1.8"
+      />
+      <text x={B[0] + ((u[0] + v[0]) / bl) * 44} y={B[1] + ((u[1] + v[1]) / bl) * 44 + 5} fontSize="14" fontWeight="bold" textAnchor="middle" fill={ACCENT}>
+        120°
+      </text>
+      {sides.map(([p, q, s]) => {
+        // a felirat az oldal belső (a négyszög felőli) oldalára kerül
+        const m: P = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+        const w = unit([c, c], m);
+        return (
+          <text key={s} x={m[0] - w[0] * 14} y={m[1] - w[1] * 14 + 5} fontSize="16" fontWeight="bold" textAnchor="middle" fill={INK}>
+            {s}
+          </text>
+        );
+      })}
+      {(['A', 'B', 'C', 'D'] as const).map((k) => {
+        const [x, y] = at(dirs[k], R + 15);
+        return (
+          <text key={k} x={x} y={y + 5} fontSize="16" fontWeight="bold" textAnchor="middle" fill={INK}>
+            {k}
+          </text>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** Egymásba írt szabályos háromszögek (mindig az oldalfelező pontok adják a következőt). */
+export function NestedTriangles() {
+  type P = [number, number];
+  const m = (p: P, q: P): P => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const list: P[][] = [
+    [
+      [20, 262],
+      [300, 262],
+      [160, 262 - 140 * Math.sqrt(3)],
+    ],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const [a, b, d] = list[i];
+    list.push([m(a, b), m(b, d), m(d, a)]);
+  }
+  return (
+    <svg viewBox="0 0 320 290" className="w-full h-auto" role="img" aria-label="egymásba írt szabályos háromszögek">
+      {list.map((t, i) => (
+        <polygon key={i} points={t.map((p) => p.join(',')).join(' ')} fill={i % 2 ? '#ffffff' : '#c4b5fd'} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+      ))}
+      <text x="160" y="282" fontSize="15" fontWeight="bold" textAnchor="middle" fill={INK}>
+        8 cm
+      </text>
+    </svg>
+  );
+}
+
+/** Egyenes körkúp tengelymetszete a beleírt hengerrel; r és m jelöli a henger ismeretlen adatait. */
+export function ConeCylinderFigure() {
+  // 1 cm = 20 px; a vázlaton a henger sugara 3 cm, magassága 6 cm (nem a szélsőérték)
+  return (
+    <svg viewBox="0 0 330 290" className="w-full h-auto" role="img" aria-label="a kúp és a beleírt henger tengelymetszete">
+      <polygon points="20,256 260,256 140,16" fill="rgba(167,139,250,0.15)" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <rect x="80" y="136" width="120" height="120" fill="rgba(2,132,199,0.18)" stroke="#0284c7" strokeWidth="2" />
+      <line x1="140" x2="140" y1="16" y2="256" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="6 4" />
+      <text x="168" y="152" fontSize="16" fontStyle="italic" fontWeight="bold" textAnchor="middle" fill="#0369a1">
+        r
+      </text>
+      <text x="188" y="204" fontSize="16" fontStyle="italic" fontWeight="bold" textAnchor="middle" fill="#0369a1">
+        m
+      </text>
+      <text x="80" y="277" fontSize="15" fontWeight="bold" textAnchor="middle" fill={INK}>
+        6 cm
+      </text>
+      <g stroke="#94a3b8" strokeWidth="1.2">
+        <line x1="20" x2="20" y1="258" y2="284" />
+        <line x1="140" x2="140" y1="258" y2="284" />
+        <line x1="26" x2="56" y1="272" y2="272" />
+        <line x1="104" x2="134" y1="272" y2="272" />
+        <line x1="146" x2="284" y1="16" y2="16" />
+        <line x1="264" x2="284" y1="256" y2="256" />
+        <line x1="276" x2="276" y1="22" y2="250" />
+      </g>
+      <g fill="#94a3b8">
+        <polygon points="20,272 29,268 29,276" />
+        <polygon points="140,272 131,268 131,276" />
+        <polygon points="276,16 272,25 280,25" />
+        <polygon points="276,256 272,247 280,247" />
+      </g>
+      <text x="284" y="142" fontSize="15" fontWeight="bold" fill={INK}>
+        12 cm
+      </text>
+    </svg>
+  );
+}
+
+/** Oszlopdiagram: hány tag hány könyvet olvasott. */
+export function BookChart({ counts }: { counts: number[] }) {
+  const yMax = Math.max(...counts) + 1;
+  const Y = (v: number) => 220 - (v * 180) / yMax;
+  return (
+    <svg viewBox="0 0 400 270" className="w-full h-auto" role="img" aria-label="oszlopdiagram: a tagok száma az elolvasott könyvek száma szerint">
+      {Array.from({ length: yMax + 1 }, (_, i) => (
+        <g key={i}>
+          <line x1="46" x2="390" y1={Y(i)} y2={Y(i)} stroke={GRID} />
+          <text x="38" y={Y(i) + 4} fontSize="13" textAnchor="end" fill={INK}>
+            {i}
+          </text>
+        </g>
+      ))}
+      {counts.map((c, i) => (
+        <g key={i}>
+          <rect x={60 + i * 55} y={Y(c)} width="34" height={Y(0) - Y(c)} fill="#a78bfa" stroke={ACCENT} />
+          <text x={77 + i * 55} y="238" fontSize="13" textAnchor="middle" fill={INK}>
+            {i}
+          </text>
+        </g>
+      ))}
+      <line x1="46" x2="46" y1="30" y2="220" stroke={INK} strokeWidth="1.5" />
+      <line x1="46" x2="390" y1="220" y2="220" stroke={INK} strokeWidth="1.5" />
+      <text x="14" y="18" fontSize="13" fontWeight="bold" fill={INK}>
+        tagok száma
+      </text>
+      <text x="218" y="262" fontSize="13" fontWeight="bold" textAnchor="middle" fill={INK}>
+        elolvasott könyvek száma
+      </text>
+    </svg>
+  );
+}

@@ -11,7 +11,7 @@ import { GraduationProgressPanel, gradExamLevel, gradLevelCounts } from './Gradu
 import type { AssignmentDraft, AssignmentItem } from '@/components/assignments/assignmentService';
 
 /**
- * Tanári osztálynézet: a diákok érettségis eredményei (gyakorló kvízek témakörönként, OH-próbaírások).
+ * Tanári osztálynézet: a diákok érettségis eredményei (gyakorló kvízek témakörönként, próbaírások).
  * Egy diák sorára kattintva lenyílik ugyanaz a részletes kép, amit ő a profilja „Érettségi” alfülén lát.
  */
 const cellTone = (p: number | undefined) =>
@@ -205,10 +205,10 @@ export function ClassGraduationView({ currentClass, onAssign }: { currentClass: 
                   {i + 1}.
                 </th>
               ))}
-              <th className="px-2 py-2 font-black" title="Teljes OH-feladatsorok próbaírásai: legjobb eredmény és tájékoztató jegy">
-                OH legjobb
+              <th className="px-2 py-2 font-black" title="Teljes OH-feladatsorok és próbaérettségik: legjobb eredmény és tájékoztató jegy">
+                Próba legjobb
               </th>
-              <th className="px-2 py-2 font-black" title="Teljes OH-feladatsorok próbaírásainak átlaga">OH átl.</th>
+              <th className="px-2 py-2 font-black" title="Teljes OH-feladatsorok és próbaérettségik átlaga">Próba átl.</th>
               <th className="px-2 py-2 font-black text-left">Utoljára</th>
             </tr>
           </thead>
@@ -269,7 +269,7 @@ export function ClassGraduationView({ currentClass, onAssign }: { currentClass: 
       </div>
       <p className="text-[11px] text-slate-500">
         A számok témakörönként a gyakorló kvízek kitöltött nehézségi szintjeinek legjobb eredményei (átlag, %). Zöld: legalább 80%, sárga: 50–79%, piros: 50%
-        alatt. Az „OH legjobb” oszlopban zárójelben a tájékoztató jegy. Egy diák nevére kattintva megnyílik a részletes kép.
+        alatt. Az „Próba legjobb” oszlopban (OH-feladatsorok és próbaérettségik) zárójelben a tájékoztató jegy. Egy diák nevére kattintva megnyílik a részletes kép.
       </p>
     </div>
   );

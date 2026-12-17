@@ -76,13 +76,10 @@ export interface ExamPart {
   required: number;
 }
 
-/** A feladatsor szerkezete a feladatonkénti pontokból: középszint I. / II. A / II. B (3-ból 2), emelt I. / II. (5-ből 4). */
-export function examParts(e: GradExam): ExamPart[] | null {
-  const t = mirrorOf(e).tasks;
-  if (!t) return null;
-  const n = t.length;
+/** Egy n feladatból álló sor részei: középszint I. / II. A / II. B (3-ból 2), emelt I. / II. (5-ből 4). */
+export function partsFor(level: GradLevel, n: number): ExamPart[] {
   const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  if (e.level === 'kozep') {
+  if (level === 'kozep') {
     return [
       { id: 'I', label: 'I. rész', tasks: range(1, n - 6), required: n - 6 },
       { id: 'IIA', label: 'II. A rész', tasks: range(n - 5, n - 3), required: 3 },
@@ -93,6 +90,12 @@ export function examParts(e: GradExam): ExamPart[] | null {
     { id: 'I', label: 'I. rész', tasks: range(1, 4), required: 4 },
     { id: 'II', label: 'II. rész (5-ből 4)', tasks: range(5, 9), required: 4 },
   ];
+}
+
+/** A hivatalos feladatsor részei (null, ha a feladatonkénti pontok nem ismertek). */
+export function examParts(e: GradExam): ExamPart[] | null {
+  const t = mirrorOf(e).tasks;
+  return t ? partsFor(e.level, t.length) : null;
 }
 
 export const taskMaxima = (e: GradExam): number[] | null => mirrorOf(e).tasks ?? null;

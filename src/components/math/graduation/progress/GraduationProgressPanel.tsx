@@ -24,7 +24,7 @@ export const gradExamLevel = (examKey: string): GradLevel | null => {
 
 export function gradAttemptLabel(a: Pick<GradExamAttempt, 'examKey' | 'mode'>): string {
   const [y, s] = a.examKey.split('_');
-  const base = `OH ${y}. ${SESSION_LABEL[s as Session] ?? s}`;
+  const base = y === 'proba' ? `${s}. próbaérettségi` : `OH ${y}. ${SESSION_LABEL[s as Session] ?? s}`;
   return a.mode === 'part1' ? `${base} (I. rész)` : base;
 }
 
@@ -102,7 +102,7 @@ export function GraduationProgressPanel({
 
       {empty ? (
         <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
-          Még nincs érettségis eredmény. Az Érettségi felkészítőben a gyakorló kvízek és az OH-feladatsorok próbaírásainak eredménye ide kerül.
+          Még nincs érettségis eredmény. Az Érettségi felkészítőben a gyakorló kvízek, az OH-feladatsorok és a próbaérettségik eredménye ide kerül.
         </div>
       ) : (
         <>

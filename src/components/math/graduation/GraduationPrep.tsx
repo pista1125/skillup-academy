@@ -5,9 +5,10 @@ import { cn } from '@/lib/utils';
 import { graduationBlocks, graduationTopics, subtopicNumber, visibleSubtopics, findSubtopic } from './registry';
 import { GRAD_LEVEL_LABEL, hasContent, isEmeltOnly, type GradLevel } from './types';
 import { GraduationOverview } from './GraduationOverview';
-import { EmeltBadge, SectionComingSoon, SubtopicComingSoon } from './GraduationComingSoon';
+import { EmeltBadge, SubtopicComingSoon } from './GraduationComingSoon';
 import { GraduationSubtopicView, type SubtopicTab } from './GraduationSubtopicView';
 import { GradExamArchive } from './archive/GradExamArchive';
+import { GradMocks } from './mock/GradMocks';
 import { GraduationTools } from './tools/GraduationTools';
 import { FormulaFinder } from './tools/FormulaFinder';
 import { GradTaskMap } from './taskMap/GradTaskMap';
@@ -127,16 +128,7 @@ const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mo
   quick: { title: 'Villámteszt', intro: '', items: [] },
   errors: { title: 'Hibanapló', intro: '', items: [] },
   fixit: { title: 'Javítsd ki!', intro: '', items: [] },
-  mock: {
-    title: 'Próbaérettségi',
-    intro: 'Saját, a valódi vizsga szerkezetét követő feladatsorok, saját feladatokkal.',
-    items: [
-      'Középszinten 4, emelt szinten 3 teljes feladatsor',
-      'A rövid válaszokat a gép javítja, a hosszú megoldásokat te pontozod részpontos javítókulccsal',
-      'Eredmény témakörönként, gyenge pontoknál link a megfelelő altémára',
-      'Nyomtatható változat',
-    ],
-  },
+  mock: { title: 'Próbaérettségi', intro: '', items: [] },
   oral: {
     title: 'Szóbeli tételek',
     intro: 'Felkészítő az emelt szintű szóbelire: definíciók, tételek és bizonyítások.',
@@ -532,7 +524,11 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
         {view === 'errors' && <GradErrorLog key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'fixit' && <GradFixIt key={`${level}-${fixitSubtopic}`} level={level} initialSubtopic={fixitSubtopic} onOpenSubtopic={openSubtopic} />}
         {view === 'oral' && <ProofPuzzlePage onOpenSubtopic={openSubtopic} />}
-        {view === 'mock' && <SectionComingSoon {...SECTION_INFO[view]} />}
+        {view === 'mock' && (
+          <div className="p-6 max-w-5xl mx-auto w-full">
+            <GradMocks key={level} level={level} onOpenSubtopic={openSubtopic} />
+          </div>
+        )}
       </main>
     </div>
   );

@@ -9,6 +9,11 @@
 - `topics/NN-slug/index.ts`: témakörönként az altémák. Ha egy altéma tartalmat kap, a felvételihez hasonlóan saját `NN-slug/` mappába kerül (`theory.tsx`, `examples.tsx`, `quiz/kozep|emelt.tsx`, `figures.tsx`).
 - `examFormat.ts`: az írásbeli szerkezete szintenként (az Áttekintés oldal használja).
 - `GraduationPrep.tsx`: a főnézet. Elemei: Áttekintés, altéma, és négy önálló menüpont (Feladatsorok, Próbaérettségi, Szóbeli tételek – csak emelt szinten, Eszköztár).
+- `mock/`: saját próbaérettségik a hivatalos szerkezetben.
+  - `sets/kozep-NN.tsx`, `sets/emelt-NN.tsx`: a feladatsorok. Új sor: új fájl + felvétel a `registry.ts`-be; a szerkezetet, a pontösszegeket és az altémákat a `src/test/graduationMock.test.ts` ellenőrzi.
+  - `GradMocks` (lista), `GradMockRunner` (írás, szünet, javítás), `GradMockResult` (eredmény, témakörönkénti kép), `GradPrintable` (nyomtatás), `session.ts` (félbehagyott írás a localStorage-ban).
+  - Az eredmény a `graduation_exam_attempts` gyűjteménybe megy, `proba_{sorszám}_{szint}` kulccsal.
+  - A kiemelt képletnél a `$$` jelek külön sorban álljanak, különben a képlet soron belüli méretben jelenik meg.
 - `legacy/`: a régi tartalom (`graduationContent.ts` és az öt régi témakörmappa). Csak forrásanyag, a menü nem használja.
 
 **Szintek:**
@@ -100,7 +105,7 @@ Az altémák listája a `topics/*/index.ts` fájlokban van. Csak emelt szintű:
 | E2 | OH-archívum 2020–2026: 52 PDF a Storage-ban (`erettsegi/oh/`), feladatonkénti pontok, vizsgamód, önjavítás, helyi eredmények | ✅ (a 2025. októberi 4 PDF hiányzik; felhős eredmények később) |
 | E3 | Pilot altéma (9.2 Számtani sorozat) | ✅ jóváhagyásra vár |
 | E4 | Tartalomgyártás | |
-| E5 | Próbaérettségi | |
+| E5 | Próbaérettségi (`mock/`) | 1 közép + 1 emelt kész (terv: 4 + 3) |
 | E6 | Szóbeli és extrák | |
 
 **E2 részletei:**

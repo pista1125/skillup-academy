@@ -35,7 +35,7 @@ export interface SelfGraded {
 }
 
 export interface MockItem {
-  /** „a”, „b”, „c-d” … */
+  /** „a”, „b”, „c-d” …; üres, ha a feladat egyetlen kérdésből áll (ilyenkor nincs betűjel) */
   id: string;
   /** A kérdés szövege (a tétel előtt). */
   prompt?: Md;

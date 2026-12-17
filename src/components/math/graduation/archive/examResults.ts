@@ -13,7 +13,7 @@ export type AttemptMode = 'full' | 'part1';
 
 export interface GradExamAttempt {
   id: string;
-  /** pl. „2024_maj_kozep” */
+  /** pl. „2024_maj_kozep”; saját próbaérettséginél „proba_1_kozep” */
   examKey: string;
   /** teljes feladatsor vagy csak a középszintű I. rész */
   mode: AttemptMode;
@@ -26,6 +26,8 @@ export interface GradExamAttempt {
   finishedAt: string;
   durationSec: number | null;
   overtime: boolean;
+  /** Próbaérettséginél tételenként is (pl. „13.a”: 5), a témakörönkénti elemzéshez. */
+  itemPoints?: Record<string, number>;
 }
 
 /** A folyamatban lévő próbaírás (újratöltés után folytatható). */
