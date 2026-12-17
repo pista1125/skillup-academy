@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { BookOpen, Brain, Calculator, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { InlineMarkdown } from '../../admission/lesson/LessonMarkdown';
+import { normalizeSearch } from '../../shared/prep/normalizeSearch';
 import { findSubtopic, graduationTopics, subtopicNumber } from '../registry';
 import type { GradLevel } from '../types';
 // Generálja: scratch/erettsegi/formulas (ágens + check.mjs), másolat ide.
@@ -29,13 +30,6 @@ const TABLE_INFO: Record<FormulaItem['inTable'], { label: string; cls: string }>
   partly: { label: 'Benne van, de…', cls: 'bg-amber-100 text-amber-800' },
   no: { label: 'Fejben kell tudni', cls: 'bg-rose-100 text-rose-800' },
 };
-
-/** Ékezet- és kisbetű-független keresőkulcs. */
-export const normalizeSearch = (s: string): string =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
 
 /** Szavanként keres (minden szónak szerepelnie kell) a névben, kulcsszavakban, tippben és az altéma címében. */
 export const searchFormulas = (items: FormulaItem[], query: string): FormulaItem[] => {

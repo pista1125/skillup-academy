@@ -1,0 +1,2660 @@
+{
+ "a-logic-halmazok": [
+  {
+   "grade": 3,
+   "topicId": "g3-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g3-group-sec-1",
+   "title": "Válogatás tulajdonságok szerint"
+  },
+  {
+   "grade": 3,
+   "topicId": "g3-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g3-group-sec-2",
+   "title": "Venn-diagramok és halmazok"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g4-group-sec-1",
+   "title": "Válogatások halmazokba"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g4-group-sec-2",
+   "title": "Válogatások táblázatokba"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-grouping",
+   "title": "Csoportosítások"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-sets",
+   "title": "Halmazok"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-halmazok-alap",
+   "title": "Mit tudunk a halmazokról?"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-halmaz-muveletek",
+   "title": "Műveletek halmazokkal"
+  }
+ ],
+ "a-logic-allitasok": [
+  {
+   "grade": 4,
+   "topicId": "g4-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g4-group-sec-4",
+   "title": "Igaz vagy hamis?"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-logic",
+   "topicTitle": "Gondolkodjunk!",
+   "sectionId": "g7-sec-igazold-cafold",
+   "title": "Igazold! Cáfold!"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-logika",
+   "title": "Egy kis logika"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-logika",
+   "title": "Logika feladatok"
+  }
+ ],
+ "a-comb-elemi": [
+  {
+   "grade": 3,
+   "topicId": "g3-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g3-group-sec-3",
+   "title": "Sorba rendezés és lehetőségek"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g4-group-sec-3",
+   "title": "Hányféle lehetőség van?"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-hany-eset",
+   "title": "Hány eset van? Számoljuk össze!"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-logic",
+   "topicTitle": "Gondolkodjunk!",
+   "sectionId": "g7-sec-szamold-ossze",
+   "title": "Számold össze!"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-logic",
+   "topicTitle": "Gondolkodjunk!",
+   "sectionId": "g7-sec-hany-eset-van",
+   "title": "Hány eset van?"
+  }
+ ],
+ "a-comb-sorrend": [
+  {
+   "grade": 3,
+   "topicId": "g3-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g3-group-sec-3",
+   "title": "Sorba rendezés és lehetőségek"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g4-group-sec-3",
+   "title": "Hányféle lehetőség van?"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-hany-eset",
+   "title": "Hány eset van? Számoljuk össze!"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-logic",
+   "topicTitle": "Gondolkodjunk!",
+   "sectionId": "g7-sec-rendezd-sorba",
+   "title": "Rendezd sorba!"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-logic",
+   "topicTitle": "Gondolkodjunk!",
+   "sectionId": "g7-sec-grafok",
+   "title": "Gráfok"
+  }
+ ],
+ "a-logic-sorozatok": [
+  {
+   "grade": 3,
+   "topicId": "g3-written-mult",
+   "topicTitle": "Írásbeli szorzás",
+   "sectionId": "g3-wr-mult-sec-4",
+   "title": "Összefüggések, következtetések"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-written-ops",
+   "topicTitle": "Írásbeli műveletek 0-tól 10 000-ig",
+   "sectionId": "g4-wops-sec-5",
+   "title": "Összefüggések, következtetések"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-7",
+   "title": "Keressünk összefüggéseket!"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-8",
+   "title": "Sorozatok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-9",
+   "title": "Nevezetes, érdekes sorozatok"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-5",
+   "title": "Szabályok, megfeleltetések"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-mintazat",
+   "title": "Keressünk összefüggéseket!"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-sorozatok",
+   "title": "Sorozatok"
+  }
+ ],
+ "a-logic-szoveges": [
+  {
+   "grade": 3,
+   "topicId": "g3-count-100",
+   "topicTitle": "Számolás 0-tól 100-ig",
+   "sectionId": "g3-count-sec-5",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 3,
+   "topicId": "g3-written-ops-1000",
+   "topicTitle": "Írásbeli összeadás és kivonás 0-tól 1000-ig",
+   "sectionId": "g3-wrops-sec-4",
+   "title": "Vegyes műveletek és szöveges feladatok"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-count-10k",
+   "topicTitle": "Számolás 0-tól 10 000-ig",
+   "sectionId": "g4-count-sec-6",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-8",
+   "title": "Keressük a megoldásokat!"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-9",
+   "title": "Egyszerű szöveges feladatok"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-10",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-11",
+   "title": "Több megoldás is lehet"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-szoveges",
+   "title": "Szöveges feladatok"
+  }
+ ],
+ "a-frac-ertelmezes": [
+  {
+   "grade": 3,
+   "topicId": "g3-fractions-intro",
+   "topicTitle": "Ismerkedés a törtekkel",
+   "sectionId": "g3-frac-sec-1",
+   "title": "Egyenlő részekre osztás"
+  },
+  {
+   "grade": 3,
+   "topicId": "g3-fractions-intro",
+   "topicTitle": "Ismerkedés a törtekkel",
+   "sectionId": "g3-frac-sec-2",
+   "title": "Törtrészek: fele, harmada, negyede"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-fractions",
+   "topicTitle": "A törtszámok",
+   "sectionId": "g4-frac-sec-1",
+   "title": "A törtrész és a törtek értelmezése"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-fractions",
+   "topicTitle": "A törtszámok",
+   "sectionId": "g4-frac-sec-2",
+   "title": "Egynél kisebb törtek"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-fractions",
+   "topicTitle": "A törtszámok",
+   "sectionId": "g4-frac-sec-3",
+   "title": "Az 1 egész és az egynél nagyobb törtek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-1",
+   "title": "Ismerkedés a törtekkel"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-3",
+   "title": "Törtek ábrázolása számegyenesen, vegyes törtek"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-1",
+   "title": "Mit tanultunk a törtekről? Ismétlés"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-tortek-tizedes",
+   "title": "Törtek, tizedes törtek"
+  }
+ ],
+ "a-frac-bovites": [
+  {
+   "grade": 4,
+   "topicId": "g4-fractions",
+   "topicTitle": "A törtszámok",
+   "sectionId": "g4-frac-sec-4",
+   "title": "Törtek összehasonlítása"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-2",
+   "title": "Törtek bővítése, egyszerűsítése, összehasonlítása"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-1",
+   "title": "Mit tanultunk a törtekről? Ismétlés"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-tortek-tizedes",
+   "title": "Törtek, tizedes törtek"
+  }
+ ],
+ "a-frac-osszehasonlitas": [
+  {
+   "grade": 4,
+   "topicId": "g4-fractions",
+   "topicTitle": "A törtszámok",
+   "sectionId": "g4-frac-sec-4",
+   "title": "Törtek összehasonlítása"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-2",
+   "title": "Törtek bővítése, egyszerűsítése, összehasonlítása"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-3",
+   "title": "Törtek ábrázolása számegyenesen, vegyes törtek"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-1",
+   "title": "Mit tanultunk a törtekről? Ismétlés"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-tortek-tizedes",
+   "title": "Törtek, tizedes törtek"
+  }
+ ],
+ "a-num-tortek": [
+  {
+   "grade": 4,
+   "topicId": "g4-fractions",
+   "topicTitle": "A törtszámok",
+   "sectionId": "g4-frac-sec-3",
+   "title": "Az 1 egész és az egynél nagyobb törtek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-4",
+   "title": "Egyenlő nevezőjű törtek összeadása és kivonása"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-5",
+   "title": "Különböző nevezőjű törtek összeadása és kivonása"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-1",
+   "title": "Mit tanultunk a törtekről? Ismétlés"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-muveletek",
+   "title": "Műveletek racionális számokkal"
+  }
+ ],
+ "a-frac-szorzas": [
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-6",
+   "title": "Tört szorzása természetes számmal"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-7",
+   "title": "Tört osztása pozitív egész számmal"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-2",
+   "title": "Szorzás törttel, a reciprok"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-3",
+   "title": "Osztás törttel"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-muveletek",
+   "title": "Műveletek racionális számokkal"
+  }
+ ],
+ "a-frac-tortresz": [
+  {
+   "grade": 3,
+   "topicId": "g3-fractions-intro",
+   "topicTitle": "Ismerkedés a törtekkel",
+   "sectionId": "g3-frac-sec-3",
+   "title": "Törtrész mennyiségekből"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-fractions",
+   "topicTitle": "A törtszámok",
+   "sectionId": "g4-frac-sec-5",
+   "title": "Törtrész kiszámítása, szöveges feladatok"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-6",
+   "title": "Törtrész"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-szoveges",
+   "title": "Szöveges feladatok"
+  }
+ ],
+ "a-frac-tizedes": [
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-10",
+   "title": "Tizedes törtek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-11",
+   "title": "Tizedes törtek ábrázolása, kerekítése és összehasonlítása"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-12",
+   "title": "Tizedes törtek összeadása és kivonása"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-13",
+   "title": "Tizedes törtek szorzása természetes számmal"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-14",
+   "title": "Tizedes törtek osztása pozitív egész számmal"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-4",
+   "title": "Mit tanultunk a tizedes törtekről? Ismétlés"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-5",
+   "title": "Szorzás tizedes törttel"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-6",
+   "title": "Osztás tizedes törttel"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-tortek-tizedes",
+   "title": "Törtek, tizedes törtek"
+  }
+ ],
+ "a-frac-atvaltas": [
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-15",
+   "title": "Közönséges törtek tizedes tört alakja"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-4",
+   "title": "Mit tanultunk a tizedes törtekről? Ismétlés"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-tortek-tizedes",
+   "title": "Törtek, tizedes törtek"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-racionalis-halmaz",
+   "title": "A racionális számok halmaza"
+  }
+ ],
+ "a-frac-osszetett": [
+  {
+   "grade": 6,
+   "topicId": "g6-fractions",
+   "topicTitle": "Törtek",
+   "sectionId": "g6-frac-sec-7",
+   "title": "Összetett műveletek, zárójelfelbontás"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-muveletek",
+   "title": "Műveletek racionális számokkal"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-osszetett-zarojel",
+   "title": "Összetett műveletek, zárójel"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-racionalis-muvelet",
+   "title": "Mit tudunk a racionális számokról?"
+  }
+ ],
+ "a-num-helyiertek": [
+  {
+   "grade": 3,
+   "topicId": "g3-count-1000",
+   "topicTitle": "Számolás 0-tól 1000-ig",
+   "sectionId": "g3-count1000-sec-1",
+   "title": "Számok 1000-ig"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-count-10k",
+   "topicTitle": "Számolás 0-tól 10 000-ig",
+   "sectionId": "g4-count-sec-1",
+   "title": "Számok 0-tól 1000-ig"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-count-10k",
+   "topicTitle": "Számolás 0-tól 10 000-ig",
+   "sectionId": "g4-count-sec-9",
+   "title": "Csoportosítások, számok 10 000-ig"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-2",
+   "title": "A helyiértékes írás"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-3",
+   "title": "A számjegyek hármas csoportosítása és a számok kiolvasása"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-4",
+   "title": "A természetes számok helyesírása"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-10",
+   "title": "Tizedes törtek"
+  }
+ ],
+ "a-num-kerekites": [
+  {
+   "grade": 3,
+   "topicId": "g3-count-1000",
+   "topicTitle": "Számolás 0-tól 1000-ig",
+   "sectionId": "g3-count1000-sec-2",
+   "title": "Számszomszédok, kerekítés"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-count-10k",
+   "topicTitle": "Számolás 0-tól 10 000-ig",
+   "sectionId": "g4-count-sec-10",
+   "title": "Számszomszédok, kerekítés"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-7",
+   "title": "Becslés, kerekítés"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-fractions-decimals",
+   "topicTitle": "Törtek, tizedes törtek",
+   "sectionId": "g5-frac-sec-11",
+   "title": "Tizedes törtek ábrázolása, kerekítése és összehasonlítása"
+  }
+ ],
+ "a-num-muveletek": [
+  {
+   "grade": 3,
+   "topicId": "g3-written-ops-1000",
+   "topicTitle": "Írásbeli összeadás és kivonás 0-tól 1000-ig",
+   "sectionId": "g3-wrops-sec-3",
+   "title": "A műveletek sorrendje és a zárójelek"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-written-ops",
+   "topicTitle": "Írásbeli műveletek 0-tól 10 000-ig",
+   "sectionId": "g4-wops-sec-1",
+   "title": "Írásbeli összeadás és kivonás"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-written-ops",
+   "topicTitle": "Írásbeli műveletek 0-tól 10 000-ig",
+   "sectionId": "g4-wops-sec-6",
+   "title": "A műveletek közötti kapcsolatok"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-written-ops",
+   "topicTitle": "Írásbeli műveletek 0-tól 10 000-ig",
+   "sectionId": "g4-wops-sec-7",
+   "title": "A műveletek sorrendje"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-12",
+   "title": "Műveletek tulajdonságai, műveleti sorrend, zárójelek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-13",
+   "title": "Negatív számok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-14",
+   "title": "A számok ellentettje és abszolút értéke"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-15",
+   "title": "Egész számok összeadása és kivonása"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-muveletek",
+   "title": "Műveletek az egész számok körében"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-szorzas",
+   "title": "Az egész számok szorzása"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-osztas",
+   "title": "Az egész számok osztása"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-egesz-attekintes",
+   "title": "Egész számok áttekintése"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-osszetett-zarojel",
+   "title": "Összetett műveletek, zárójel"
+  }
+ ],
+ "a-num-oszthatosag": [
+  {
+   "grade": 4,
+   "topicId": "g4-written-ops",
+   "topicTitle": "Írásbeli műveletek 0-tól 10 000-ig",
+   "sectionId": "g4-wops-sec-4",
+   "title": "A számok tulajdonságai"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-oszthatosag-2-5-10",
+   "title": "Oszthatóság 2-vel, 5-tel, 10-zel"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-oszthatosag-3-9",
+   "title": "Oszthatóság 3-mal és 9-cel"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-oszthatosag-4-100",
+   "title": "Oszthatóság 4-gyel és 100-zal"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-osszetett-oszthatosag",
+   "title": "Összetett oszthatósági szabályok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-mit-tanultunk-ismetles",
+   "title": "Mit tanultunk az oszthatóságról?"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-szabaly-keszites",
+   "title": "Oszthatósági szabályok"
+  }
+ ],
+ "a-num-oszto": [
+  {
+   "grade": 3,
+   "topicId": "g3-count-100",
+   "topicTitle": "Számolás 0-tól 100-ig",
+   "sectionId": "g3-count-sec-4",
+   "title": "Maradékos osztás"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-written-ops",
+   "topicTitle": "Írásbeli műveletek 0-tól 10 000-ig",
+   "sectionId": "g4-wops-sec-4",
+   "title": "A számok tulajdonságai"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-oszto-tobbszoros",
+   "title": "Osztó, többszörös"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-maradekok",
+   "title": "Számolás maradékokkal"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-hany-osztoja-van",
+   "title": "Hány osztója van?"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-osztok-tobbszorosok",
+   "title": "Osztókról, többszörösökről"
+  }
+ ],
+ "a-num-prim": [
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-hany-osztoja-van",
+   "title": "Hány osztója van?"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-prim-felbontas",
+   "title": "Prímszámok, felbontás"
+  }
+ ],
+ "a-num-felbontas": [
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-hany-osztoja-van",
+   "title": "Hány osztója van?"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-prim-felbontas",
+   "title": "Prímszámok, felbontás"
+  }
+ ],
+ "a-num-lnko-lkkt": [
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-tobbszoros-kozos",
+   "title": "Többszörös, közös többszörös"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-integers-divisibility",
+   "topicTitle": "Egész számok, oszthatóság",
+   "sectionId": "g6-sec-oszto-kozos",
+   "title": "Osztó, közös osztó"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-lnko",
+   "title": "Legnagyobb közös osztó"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-lkkt",
+   "title": "Legkisebb közös többszörös"
+  }
+ ],
+ "a-num-hatvanyok": [
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-nagy-szamok",
+   "title": "Nagy számok és hatványalak"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-powers-divisibility",
+   "topicTitle": "Hatványozás, oszthatóság",
+   "sectionId": "g7-sec-pow-alkalmazas",
+   "title": "Hatványok alkalmazása"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-hatvanyozas",
+   "title": "Hatványozás"
+  }
+ ],
+ "a-num-rendszerek": [
+  {
+   "grade": 5,
+   "topicId": "g5-integers",
+   "topicTitle": "Az egész számok",
+   "sectionId": "g5-int-sec-5",
+   "title": "Számrendszerek"
+  }
+ ],
+ "a-alg-hianyzo-szam": [
+  {
+   "grade": 3,
+   "topicId": "g3-count-100",
+   "topicTitle": "Számolás 0-tól 100-ig",
+   "sectionId": "g3-count-sec-7",
+   "title": "A zárójel használata"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-count-10k",
+   "topicTitle": "Számolás 0-tól 10 000-ig",
+   "sectionId": "g4-count-sec-5",
+   "title": "Nyitott mondatok"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-written-ops",
+   "topicTitle": "Írásbeli műveletek 0-tól 10 000-ig",
+   "sectionId": "g4-wops-sec-6",
+   "title": "A műveletek közötti kapcsolatok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-7",
+   "title": "Nyitott mondatok"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-9",
+   "title": "Nyitott mondatok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g7-sec-eq-modszerek",
+   "title": "Próbálgatás, lebontogatás"
+  }
+ ],
+ "a-alg-kifejezesek": [
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-5",
+   "title": "Szabályok, megfeleltetések"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-szamok-betuk",
+   "title": "Számok és betűk használata"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-osszevonas-ertek",
+   "title": "Összevonás, helyettesítési érték"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-betus-ismetles",
+   "title": "Betűs kifejezések (ismétlés)"
+  }
+ ],
+ "a-alg-zarojel": [
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-zarojel-kiemeles",
+   "title": "Zárójelfelbontás, kiemelés"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-betus-szorzas",
+   "title": "Betűs kifejezések szorzása és a kiemelés"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-numbers-letters",
+   "topicTitle": "Számok és betűk",
+   "sectionId": "g8-sec-tobbtagu-szorzat",
+   "title": "Többtagú kifejezések szorzata"
+  }
+ ],
+ "a-alg-egyenletek": [
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-9",
+   "title": "Nyitott mondatok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g7-sec-eq-modszerek",
+   "title": "Próbálgatás, lebontogatás"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g7-sec-eq-merlegelv",
+   "title": "A mérlegelv"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g7-sec-eq-megoldas",
+   "title": "Egyenletek mérlegelvvel"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-alap",
+   "title": "Egyenletek"
+  }
+ ],
+ "a-alg-egyenlotlensegek": [
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-9",
+   "title": "Nyitott mondatok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g7-sec-eq-merlegelv",
+   "title": "A mérlegelv"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-alap",
+   "title": "Egyenletek"
+  }
+ ],
+ "a-alg-kovetkeztetes": [
+  {
+   "grade": 3,
+   "topicId": "g3-written-ops-1000",
+   "topicTitle": "Írásbeli összeadás és kivonás 0-tól 1000-ig",
+   "sectionId": "g3-wrops-sec-4",
+   "title": "Vegyes műveletek és szöveges feladatok"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-count-10k",
+   "topicTitle": "Számolás 0-tól 10 000-ig",
+   "sectionId": "g4-count-sec-6",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-9",
+   "title": "Egyszerű szöveges feladatok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-10",
+   "title": "Szöveges feladatok a hétköznapjainkban"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-10",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-rational-algebra",
+   "topicTitle": "Racionális számok, betűs kifejezések",
+   "sectionId": "g7-sec-rat-szoveges",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-penzugy",
+   "title": "Pénzügyi feladatok"
+  }
+ ],
+ "a-alg-szoveges": [
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-10",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g7-sec-eq-szoveges",
+   "title": "Szöveges feladatok egyenlettel"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-szamok-kor",
+   "title": "Szöveges feladatok számokról, életkorokról"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-geometria",
+   "title": "Szöveges geometriai feladatok"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-vegyes",
+   "title": "Vegyes feladatok"
+  }
+ ],
+ "a-alg-mozgas": [
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-6",
+   "title": "Egyenes arányosság"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-4",
+   "title": "Egyenes arányosság grafikonja"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-mozgas-munka",
+   "title": "Szöveges feladatok mozgásról, munkáról"
+  }
+ ],
+ "a-szaz-aranyossag": [
+  {
+   "grade": 4,
+   "topicId": "g4-written-mult",
+   "topicTitle": "Írásbeli szorzás kétjegyű szorzóval",
+   "sectionId": "g4-wmult-sec-3",
+   "title": "Összefüggések, következtetések"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-5",
+   "title": "Arányosságok, változó mennyiségek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-6",
+   "title": "Egyenes arányosság"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-3",
+   "title": "Egyenes arányosság"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-4",
+   "title": "Egyenes arányosság grafikonja"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-aranyossag",
+   "title": "Arányosság"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-egyenes",
+   "title": "Egyenes arányosság"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-forditott",
+   "title": "Fordított arányosság"
+  }
+ ],
+ "a-szaz-arany": [
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-1",
+   "title": "Az arány fogalma"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-2",
+   "title": "Arányos osztás"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-aranyossag",
+   "title": "Arányosság"
+  }
+ ],
+ "a-szaz-meretarany": [
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-5",
+   "title": "Nagyítás, kicsinyítés"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-1",
+   "title": "Az arány fogalma"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g8-sec-geom-hasonlosag",
+   "title": "Hasonlóság"
+  }
+ ],
+ "a-szaz-alapok": [
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-7",
+   "title": "Százalékszámítás"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-8",
+   "title": "A százalékszámítás gyakorlása"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-mit-tanultunk",
+   "title": "Százalékszámítás alapjai"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-100-szazalek",
+   "title": "A 100% kiszámítása"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-hany-szazalek",
+   "title": "Hány százalék?"
+  }
+ ],
+ "a-szaz-valtozas": [
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-8",
+   "title": "A százalékszámítás gyakorlása"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-gyakorlas",
+   "title": "Százalékszámítás gyakorlása"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-osszetett",
+   "title": "Összetett feladatok"
+  }
+ ],
+ "a-szaz-tobblepeses": [
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-osszetett",
+   "title": "Összetett feladatok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-percent-equations",
+   "topicTitle": "Százalékszámítás",
+   "sectionId": "g7-sec-pct-szoveges",
+   "title": "Szöveges feladatok"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-keveres",
+   "title": "Szöveges feladatok összekeverésről"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-equations",
+   "topicTitle": "Egyenletek",
+   "sectionId": "g8-sec-eq-penzugy",
+   "title": "Pénzügyi feladatok"
+  }
+ ],
+ "a-fug-negyzetalo": [
+  {
+   "grade": 3,
+   "topicId": "g3-shapes-solids",
+   "topicTitle": "Testek, síkidomok",
+   "sectionId": "g3-geom-sec-4",
+   "title": "Tükrözések, szimmetria"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-8",
+   "title": "Tájékozódás"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-1",
+   "title": "A helymeghatározás szerepe környezetünkben"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-2",
+   "title": "Helymeghatározás"
+  }
+ ],
+ "a-fug-derékszogust": [
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-3",
+   "title": "A derékszögű koordináta-rendszer"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-4",
+   "title": "Pontok ábrázolása"
+  }
+ ],
+ "a-fug-alakzatok": [
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-4",
+   "title": "Pontok ábrázolása"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-4",
+   "title": "A sokszögek területe"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-haromszog-negyszog",
+   "title": "Háromszögek és négyszögek"
+  }
+ ],
+ "a-fug-grafikonok": [
+  {
+   "grade": 5,
+   "topicId": "g5-stats",
+   "topicTitle": "Adatgyűjtés, statisztika",
+   "sectionId": "g5-stats-sec-2",
+   "title": "Táblázatok, grafikonok"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-ratio-percent-word",
+   "topicTitle": "Arány, százalék, szöveges feladatok",
+   "sectionId": "g6-ratio-sec-4",
+   "title": "Egyenes arányosság grafikonja"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-statistics",
+   "topicTitle": "Statisztika",
+   "sectionId": "g6-stat-sec-2",
+   "title": "Grafikonok, diagramok, összefüggések"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-stats",
+   "topicTitle": "Hozzárendelések, statisztika",
+   "sectionId": "g7-sec-stats-megadasi-modok",
+   "title": "Megadási módok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-stats",
+   "topicTitle": "Hozzárendelések, statisztika",
+   "sectionId": "g7-sec-stats-olvassunk-grafikonrol",
+   "title": "Olvassunk a grafikonról!"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-grafikonok",
+   "title": "Hozzárendelések és grafikonjaik"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-olvasas",
+   "title": "Olvassunk a grafikonról!"
+  }
+ ],
+ "a-fug-linearis": [
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-egyenes",
+   "title": "Egyenes arányosság"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-grafikonok",
+   "title": "Hozzárendelések és grafikonjaik"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-rajzolas",
+   "title": "Készítsünk grafikont!"
+  }
+ ],
+ "a-geo-alapfogalmak": [
+  {
+   "grade": 2,
+   "topicId": "g2-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g2-geo-sec-1",
+   "title": "Tájékozódás, vonalak, logikai lapok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-bodies",
+   "title": "Test, felület, vonal, pont"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-lines",
+   "title": "Egyenesek síkban, térben"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-1",
+   "title": "Síkbeli alakzatok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-fogalmak",
+   "title": "Geometriai fogalmak"
+  }
+ ],
+ "a-geo-szogek": [
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-1",
+   "title": "Síkidomok, sokszögek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-angles",
+   "title": "A szög"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-szogparok",
+   "title": "Szögpárok"
+  }
+ ],
+ "a-geo-haromszogek": [
+  {
+   "grade": 3,
+   "topicId": "g3-shapes-solids",
+   "topicTitle": "Testek, síkidomok",
+   "sectionId": "g3-geom-sec-3",
+   "title": "Síkidomok, sokszögek"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-1",
+   "title": "Síkidomok, sokszögek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-triangles",
+   "title": "Síkidomok, sokszögek"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-9",
+   "title": "Tengelyesen szimmetrikus háromszögek, négyszögek, sokszögek"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-haromszog-negyszog",
+   "title": "Háromszögek és négyszögek"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-oldalak-szogek",
+   "title": "Háromszög oldalai, szögei"
+  }
+ ],
+ "a-geo-sikidomok": [
+  {
+   "grade": 3,
+   "topicId": "g3-shapes-solids",
+   "topicTitle": "Testek, síkidomok",
+   "sectionId": "g3-geom-sec-3",
+   "title": "Síkidomok, sokszögek"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-1",
+   "title": "Síkidomok, sokszögek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-triangles",
+   "title": "Síkidomok, sokszögek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-quads",
+   "title": "Téglalap, négyzet"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-9",
+   "title": "Tengelyesen szimmetrikus háromszögek, négyszögek, sokszögek"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-paralelogramma-deltoid",
+   "title": "Paralelogramma és deltoid"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-szabalyos-sokszogek",
+   "title": "Szabályos sokszögek"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-sokszogek-szogei-atloi",
+   "title": "Sokszögek szögei, átlói"
+  }
+ ],
+ "a-geo-kor": [
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-2",
+   "title": "A kör"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-3",
+   "title": "A kör"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-kor",
+   "title": "A kör"
+  }
+ ],
+ "a-geo-szogszamitas": [
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-szogparok",
+   "title": "Szögpárok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-oldalak-szogek",
+   "title": "Háromszög oldalai, szögei"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-sokszogek-szogei-atloi",
+   "title": "Sokszögek szögei, átlói"
+  }
+ ],
+ "a-geo-pitagorasz": [
+  {
+   "grade": 8,
+   "topicId": "g8-pythagoras",
+   "topicTitle": "A pitagorasz-tétel",
+   "sectionId": "g8-sec-pyth-tetel",
+   "title": "A Pitagorasz-tétel"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-pythagoras",
+   "topicTitle": "A pitagorasz-tétel",
+   "sectionId": "g8-sec-pyth-megforditas",
+   "title": "A Pitagorasz-tétel megfordítása"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-pythagoras",
+   "topicTitle": "A pitagorasz-tétel",
+   "sectionId": "g8-sec-pyth-alkalmazas",
+   "title": "A Pitagorasz-tétel alkalmazása"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-pythagoras",
+   "topicTitle": "A pitagorasz-tétel",
+   "sectionId": "g8-sec-pyth-nevezetes",
+   "title": "Nevezetes derékszögű háromszögek"
+  }
+ ],
+ "a-trans-tengelyes": [
+  {
+   "grade": 3,
+   "topicId": "g3-shapes-solids",
+   "topicTitle": "Testek, síkidomok",
+   "sectionId": "g3-geom-sec-4",
+   "title": "Tükrözések, szimmetria"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-4",
+   "title": "A tükrözés"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-6",
+   "title": "Tengelyes tükrözés"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-7",
+   "title": "A tengelyes tükrözés tulajdonságai"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-8",
+   "title": "Tengelyes szimmetria"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-9",
+   "title": "Tengelyesen szimmetrikus háromszögek, négyszögek, sokszögek"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-szimmetria",
+   "title": "Középpontos és tengelyes szimmetria"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g8-sec-geom-egybevagosag",
+   "title": "Egybevágósági transzformációk"
+  }
+ ],
+ "a-trans-eltolas": [
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-6",
+   "title": "Eltolás"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-transzformaciok",
+   "title": "Geometriai transzformációk"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g8-sec-geom-egybevagosag",
+   "title": "Egybevágósági transzformációk"
+  }
+ ],
+ "a-trans-kozeppontos": [
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-kozeppontos-tukrozes",
+   "title": "Középpontos tükrözés"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-kozeppontos-alkalmazas",
+   "title": "A középpontos tükrözés alkalmazása"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-kozeppontosan-szimmetrikus",
+   "title": "Középpontosan szimmetrikus alakzatok"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g8-sec-geom-egybevagosag",
+   "title": "Egybevágósági transzformációk"
+  }
+ ],
+ "a-trans-forgatas": [
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-7",
+   "title": "Elforgatás"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-transzformaciok",
+   "title": "Geometriai transzformációk"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g8-sec-geom-egybevagosag",
+   "title": "Egybevágósági transzformációk"
+  }
+ ],
+ "a-trans-egybevagóság": [
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-5",
+   "title": "Nagyítás, kicsinyítés"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-2",
+   "title": "Egybevágóság"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-egybevagosag",
+   "title": "Egybevágó háromszögek"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g8-sec-geom-hasonlosag",
+   "title": "Hasonlóság"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g8-sec-geom-kozeppontos",
+   "title": "A középpontos hasonlóság"
+  }
+ ],
+ "a-trans-koordinata": [
+  {
+   "grade": 5,
+   "topicId": "g5-location-sequences",
+   "topicTitle": "Helymeghatározás, sorozatok",
+   "sectionId": "g5-loc-sec-4",
+   "title": "Pontok ábrázolása"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-transzformaciok",
+   "title": "Geometriai transzformációk"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g8-sec-geom-transzformaciok",
+   "title": "Transzformációk"
+  }
+ ],
+ "a-hvon-felezo-meroleges": [
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-4",
+   "title": "A szakasz felezőmerőlegese"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-5",
+   "title": "Szerkesztések"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-haromszog-vonalak",
+   "title": "Háromszögek nevezetes vonalai"
+  }
+ ],
+ "a-hvon-szogfelezo": [
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-5",
+   "title": "Szerkesztések"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-haromszog-vonalak",
+   "title": "Háromszögek nevezetes vonalai"
+  }
+ ],
+ "a-hvon-nevezetes": [
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-5",
+   "title": "Szerkesztések"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-haromszog-vonalak",
+   "title": "Háromszögek nevezetes vonalai"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-haromszog-terulet",
+   "title": "Háromszög területe"
+  }
+ ],
+ "a-hvon-sulyvonal": [
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-haromszog-vonalak",
+   "title": "Háromszögek nevezetes vonalai"
+  }
+ ],
+ "a-hvon-kozepvonal": [
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-haromszog-vonalak",
+   "title": "Háromszögek nevezetes vonalai"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-kozeppontos-alkalmazas",
+   "title": "A középpontos tükrözés alkalmazása"
+  }
+ ],
+ "a-hvon-kulonleges": [
+  {
+   "grade": 6,
+   "topicId": "g6-geometry-symmetry",
+   "topicTitle": "Geometria, tengelyes tükrözés",
+   "sectionId": "g6-geom-sec-9",
+   "title": "Tengelyesen szimmetrikus háromszögek, négyszögek, sokszögek"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-haromszog-vonalak",
+   "title": "Háromszögek nevezetes vonalai"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-pythagoras",
+   "topicTitle": "A pitagorasz-tétel",
+   "sectionId": "g8-sec-pyth-nevezetes",
+   "title": "Nevezetes derékszögű háromszögek"
+  }
+ ],
+ "a-mer-mertkegységek": [
+  {
+   "grade": 3,
+   "topicId": "g3-measurements-1",
+   "topicTitle": "Mérések",
+   "sectionId": "g3-meas-sec-2",
+   "title": "A tömeg mérése"
+  },
+  {
+   "grade": 3,
+   "topicId": "g3-measurements-1",
+   "topicTitle": "Mérések",
+   "sectionId": "g3-meas-sec-3",
+   "title": "Az űrtartalom mérése"
+  },
+  {
+   "grade": 3,
+   "topicId": "g3-measurements-1",
+   "topicTitle": "Mérések",
+   "sectionId": "g3-meas-sec-4",
+   "title": "A hosszúság mérése"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-measurements",
+   "topicTitle": "Mérések",
+   "sectionId": "g4-meas-sec-1",
+   "title": "A hosszúság mérése"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-measurements",
+   "topicTitle": "Mérések",
+   "sectionId": "g4-meas-sec-4",
+   "title": "A tömeg mérése"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-measurements",
+   "topicTitle": "Mérések",
+   "sectionId": "g4-meas-sec-5",
+   "title": "Az űrtartalom mérése"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-1",
+   "title": "A tömeg mérése, mértékegységei"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-2",
+   "title": "Az űrtartalom mérése, mértékegységei"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-4",
+   "title": "Mértékegység-átváltások"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-1",
+   "title": "Hosszúság, tömeg, idő"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-mertekegysegek",
+   "title": "Mértékegységek"
+  }
+ ],
+ "a-mer-ido": [
+  {
+   "grade": 3,
+   "topicId": "g3-measurements-1",
+   "topicTitle": "Mérések",
+   "sectionId": "g3-meas-sec-9",
+   "title": "Az idő mérése"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-measurements",
+   "topicTitle": "Mérések",
+   "sectionId": "g4-meas-sec-6",
+   "title": "Az idő mérése"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-proportion-problems",
+   "topicTitle": "Mérés, arányosság, szöveges feladatok",
+   "sectionId": "g5-prop-sec-3",
+   "title": "Az idő mérése, mértékegységei"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-1",
+   "title": "Hosszúság, tömeg, idő"
+  }
+ ],
+ "a-mer-terulet-terfogat-egysegek": [
+  {
+   "grade": 5,
+   "topicId": "g5-measurements",
+   "topicTitle": "Hosszúság, terület, térfogat",
+   "sectionId": "g5-meas-sec-3",
+   "title": "A terület mérése"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-measurements",
+   "topicTitle": "Hosszúság, terület, térfogat",
+   "sectionId": "g5-meas-sec-7",
+   "title": "A térfogat mérése"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-3",
+   "title": "A terület és a térfogat mérése"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-mertekegysegek",
+   "title": "Mértékegységek"
+  }
+ ],
+ "a-mer-kerulet-terulet": [
+  {
+   "grade": 3,
+   "topicId": "g3-measurements-1",
+   "topicTitle": "Mérések",
+   "sectionId": "g3-meas-sec-6",
+   "title": "A téglalap és a négyzet kerülete"
+  },
+  {
+   "grade": 3,
+   "topicId": "g3-measurements-1",
+   "topicTitle": "Mérések",
+   "sectionId": "g3-meas-sec-8",
+   "title": "A téglalap és a négyzet területe"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-measurements",
+   "topicTitle": "Mérések",
+   "sectionId": "g4-meas-sec-2",
+   "title": "A kerület mérése"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-measurements",
+   "topicTitle": "Mérések",
+   "sectionId": "g4-meas-sec-3",
+   "title": "A terület mérése"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-measurements",
+   "topicTitle": "Hosszúság, terület, térfogat",
+   "sectionId": "g5-meas-sec-2",
+   "title": "Téglalap, négyzet kerülete"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-measurements",
+   "topicTitle": "Hosszúság, terület, térfogat",
+   "sectionId": "g5-meas-sec-4",
+   "title": "Téglalap, négyzet területe"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-2",
+   "title": "A sokszögek kerülete"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-4",
+   "title": "A sokszögek területe"
+  }
+ ],
+ "a-mer-sikidomok": [
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-paralelogramma-terulet",
+   "title": "Paralelogramma területe"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-haromszog-terulet",
+   "title": "Háromszög területe"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-trapez-terulet",
+   "title": "Trapéz területe"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-deltoid-terulet",
+   "title": "Deltoid területe"
+  }
+ ],
+ "a-mer-kor": [
+  {
+   "grade": 7,
+   "topicId": "g7-geom-trans",
+   "topicTitle": "Geometriai transzformációk",
+   "sectionId": "g7-sec-trans-kor",
+   "title": "A kör"
+  }
+ ],
+ "a-mer-testek": [
+  {
+   "grade": 3,
+   "topicId": "g3-shapes-solids",
+   "topicTitle": "Testek, síkidomok",
+   "sectionId": "g3-geom-sec-1",
+   "title": "A testek"
+  },
+  {
+   "grade": 3,
+   "topicId": "g3-shapes-solids",
+   "topicTitle": "Testek, síkidomok",
+   "sectionId": "g3-geom-sec-2",
+   "title": "A téglatest és a kocka"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-3",
+   "title": "A testek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-geometry-intro",
+   "topicTitle": "Bevezetés a geometriába",
+   "sectionId": "g5-geom-building",
+   "title": "Testek építése, szemléltetése"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-measurements",
+   "topicTitle": "Hosszúság, terület, térfogat",
+   "sectionId": "g5-meas-sec-5",
+   "title": "Téglatest, kocka"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-5",
+   "title": "Alakzatok a térben"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-testek-terben-sikban",
+   "title": "Testek térben és síkban"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-solids",
+   "topicTitle": "Testek",
+   "sectionId": "g8-sec-solids-ismetles",
+   "title": "Mit tanultunk eddig? (ismétlés)"
+  }
+ ],
+ "a-mer-teglatest": [
+  {
+   "grade": 3,
+   "topicId": "g3-shapes-solids",
+   "topicTitle": "Testek, síkidomok",
+   "sectionId": "g3-geom-sec-2",
+   "title": "A téglatest és a kocka"
+  },
+  {
+   "grade": 4,
+   "topicId": "g4-shapes-solids",
+   "topicTitle": "Síkidomok és testek",
+   "sectionId": "g4-geom-sec-3",
+   "title": "A testek"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-measurements",
+   "topicTitle": "Hosszúság, terület, térfogat",
+   "sectionId": "g5-meas-sec-6",
+   "title": "Téglatest, kocka felszíne"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-measurements",
+   "topicTitle": "Hosszúság, terület, térfogat",
+   "sectionId": "g5-meas-sec-8",
+   "title": "Téglatest, kocka térfogata"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-6",
+   "title": "Testek felszíne"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-measurements",
+   "topicTitle": "Kerület, terület, felszín, térfogat",
+   "sectionId": "g6-meas-sec-8",
+   "title": "Testek térfogata"
+  }
+ ],
+ "a-mer-hasab-henger": [
+  {
+   "grade": 7,
+   "topicId": "g7-geometry",
+   "topicTitle": "Geometria",
+   "sectionId": "g7-sec-geom-hasab-felszin-terfogat",
+   "title": "Hasáb felszíne, térfogata"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-solids",
+   "topicTitle": "Testek",
+   "sectionId": "g8-sec-solids-ismetles",
+   "title": "Mit tanultunk eddig? (ismétlés)"
+  }
+ ],
+ "a-stat-adatok": [
+  {
+   "grade": 4,
+   "topicId": "g4-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g4-group-sec-2",
+   "title": "Válogatások táblázatokba"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-stats",
+   "topicTitle": "Adatgyűjtés, statisztika",
+   "sectionId": "g5-stats-sec-2",
+   "title": "Táblázatok, grafikonok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-stats",
+   "topicTitle": "Adatgyűjtés, statisztika",
+   "sectionId": "g5-stats-sec-3",
+   "title": "Adatgyűjtés, az adatok ábrázolása"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-statistics",
+   "topicTitle": "Statisztika",
+   "sectionId": "g6-stat-sec-4",
+   "title": "Adatok ábrázolása, átlag"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-stats",
+   "topicTitle": "Hozzárendelések, statisztika",
+   "sectionId": "g7-sec-stats-gyakorisag-relativ",
+   "title": "Gyakoriság, relatív gyakoriság"
+  }
+ ],
+ "a-stat-diagramok": [
+  {
+   "grade": 4,
+   "topicId": "g4-grouping",
+   "topicTitle": "Válogatások, csoportosítások",
+   "sectionId": "g4-group-sec-2",
+   "title": "Válogatások táblázatokba"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-stats",
+   "topicTitle": "Adatgyűjtés, statisztika",
+   "sectionId": "g5-stats-sec-2",
+   "title": "Táblázatok, grafikonok"
+  },
+  {
+   "grade": 5,
+   "topicId": "g5-stats",
+   "topicTitle": "Adatgyűjtés, statisztika",
+   "sectionId": "g5-stats-sec-3",
+   "title": "Adatgyűjtés, az adatok ábrázolása"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-statistics",
+   "topicTitle": "Statisztika",
+   "sectionId": "g6-stat-sec-2",
+   "title": "Grafikonok, diagramok, összefüggések"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-statistics",
+   "topicTitle": "Statisztika",
+   "sectionId": "g6-stat-sec-3",
+   "title": "Kördiagram"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-stats",
+   "topicTitle": "Hozzárendelések, statisztika",
+   "sectionId": "g7-sec-stats-olvassunk-grafikonrol",
+   "title": "Olvassunk a grafikonról!"
+  }
+ ],
+ "a-stat-jellemzok": [
+  {
+   "grade": 5,
+   "topicId": "g5-stats",
+   "topicTitle": "Adatgyűjtés, statisztika",
+   "sectionId": "g5-stats-sec-4",
+   "title": "Átlag és tulajdonságai"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-statistics",
+   "topicTitle": "Statisztika",
+   "sectionId": "g6-stat-sec-4",
+   "title": "Adatok ábrázolása, átlag"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-stats",
+   "topicTitle": "Hozzárendelések, statisztika",
+   "sectionId": "g7-sec-stats-atlag-modusz-median",
+   "title": "Átlag, módusz, medián"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-gyakorisag",
+   "title": "Gyakoriság, relatív gyakoriság, átlag"
+  }
+ ],
+ "a-stat-valoszinuseg": [
+  {
+   "grade": 5,
+   "topicId": "g5-stats",
+   "topicTitle": "Adatgyűjtés, statisztika",
+   "sectionId": "g5-stats-sec-5",
+   "title": "Lehetetlen, lehetséges, biztos"
+  },
+  {
+   "grade": 6,
+   "topicId": "g6-statistics",
+   "topicTitle": "Statisztika",
+   "sectionId": "g6-stat-sec-1",
+   "title": "Játékok"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-stats",
+   "topicTitle": "Hozzárendelések, statisztika",
+   "sectionId": "g7-sec-stats-valoszinuseg",
+   "title": "Valószínűség"
+  },
+  {
+   "grade": 7,
+   "topicId": "g7-stats",
+   "topicTitle": "Hozzárendelések, statisztika",
+   "sectionId": "g7-sec-stats-tippelj-kiserletezz",
+   "title": "Tippelj, kísérletezz!"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-valoszinuseg",
+   "title": "Valószínűség"
+  },
+  {
+   "grade": 8,
+   "topicId": "g8-functions-probability-sequences",
+   "topicTitle": "Hozzárendelések, valószínűségek, sorozatok",
+   "sectionId": "g8-sec-func-feladatok",
+   "title": "Valószínűségszámítási feladatok"
+  }
+ ]
+}

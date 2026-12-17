@@ -10,6 +10,9 @@ admission/
   taskMap/                     – feladattérkép: ohTaskMap.json (480 OH-feladat altémák szerint + villámteszt-kérdések), nézetek
   errorLog/                    – hibanapló: errorLog (tár + Firestore admission_error_log/{uid}), seeds, AdmissionErrorLog
   fixit/                       – „Javítsd ki!”: items/*.tsx (altémánként 2 hibakereső feladat), AdmissionFixIt (a felület: ../shared/prep/FixIt)
+  tools/formulas.ts            – képlettár (szintenként; a vizsgán nincs képletgyűjtemény), nézet: AdmissionFormulas
+  tools/points.ts              – felvételi pontszám számítása állítható súlyokkal, nézet: PointsCalculator
+  gradeLinks.json/.ts          – „Hol tanultad?”: altéma → 1–8. osztályos leckék (generálja: scratch/felv-map/build-links.mjs)
   types.ts                     – ExamType, LessonBlock, AdmissionSubtopicContent, AdmissionQuizQuestion …
   registry.ts                  – admissionTopics: a témakörök menüsorrendben
   archive/                     – „Felvételi feladatsorok” menüpont (2020–2026): ExamArchive (lista + eredmények),

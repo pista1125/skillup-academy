@@ -64,15 +64,19 @@ import { getLessonVideos } from '@/lib/lessonVideos';
 import { Bot } from 'lucide-react';
 import { FixItBanner } from '../shared/prep/FixIt';
 import { AdmissionFixIt, admissionFixItCount } from './fixit/AdmissionFixIt';
+import { AdmissionFormulas } from './tools/AdmissionFormulas';
+import { PointsCalculator } from './tools/PointsCalculator';
+import { GradeLinksPanel } from '../shared/prep/GradeLinks';
+import { admissionGradeLinks } from './gradeLinks';
 
 interface AdmissionPrepProps {
   onBack: () => void;
 }
 
-type SectionView = 'papers' | 'mock' | 'map' | 'quick' | 'errors' | 'fixit';
+type SectionView = 'papers' | 'mock' | 'map' | 'quick' | 'errors' | 'fixit' | 'formulas' | 'tools';
 type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'overview' | SectionView;
 /** Önálló nézetek (nem altémához tartoznak). */
-const STANDALONE: TabType[] = ['overview', 'papers', 'mock', 'map', 'quick', 'errors', 'fixit'];
+const STANDALONE: TabType[] = ['overview', 'papers', 'mock', 'map', 'quick', 'errors', 'fixit', 'formulas', 'tools'];
 
 /** A „Gyakorlás és vizsga” menüblokk csempéi. */
 const SECTIONS: PrepSection<SectionView>[] = [
@@ -129,6 +133,24 @@ const SECTIONS: PrepSection<SectionView>[] = [
     short: 'Javítsd ki!',
     tone: 'border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200',
     active: 'bg-sky-500 text-white border-sky-400 shadow-md shadow-sky-900/30',
+  },
+  {
+    view: 'formulas',
+    group: 'practice',
+    icon: '📐',
+    label: 'Képlettár (képletek és szabályok)',
+    short: 'Képlettár',
+    tone: 'border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 text-teal-200',
+    active: 'bg-teal-500 text-white border-teal-400 shadow-md shadow-teal-900/30',
+  },
+  {
+    view: 'tools',
+    group: 'practice',
+    icon: '🧮',
+    label: 'Felvételipont-kalkulátor',
+    short: 'Pontkalkulátor',
+    tone: 'border-violet-500/30 bg-violet-500/10 hover:bg-violet-500/20 text-violet-200',
+    active: 'bg-violet-500 text-white border-violet-400 shadow-md shadow-violet-900/30',
   },
 ];
 
@@ -235,7 +257,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       }
     }
     const ful = p.get('ful');
-    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'fixit' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
+    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'fixit' || ful === 'formulas' || ful === 'tools' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
     if (ful === 'fixit' && altema) setFixitSubtopic(altema);
   }, []);
 
@@ -273,6 +295,8 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     quick: 'Villámteszt',
     errors: 'Hibanapló',
     fixit: 'Javítsd ki!',
+    formulas: 'Képlettár',
+    tools: 'Felvételipont-kalkulátor',
   };
   const headerTitle = VIEW_TITLES[activeTab] ?? activeSubtopic.title;
 
@@ -721,6 +745,8 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         {activeTab === 'fixit' && (
           <AdmissionFixIt key={`${examType}-${fixitSubtopic}`} level={examType} initialSubtopic={fixitSubtopic} onOpenSubtopic={openSubtopic} />
         )}
+        {activeTab === 'formulas' && <AdmissionFormulas key={examType} level={examType} onOpenSubtopic={openSubtopic} />}
+        {activeTab === 'tools' && <PointsCalculator key={examType} level={examType} attempts={examAttempts} />}
         {activeTab === 'errors' && (
           <AdmissionErrorLog
             key={examType}
@@ -745,7 +771,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         )}
 
         {/* Tab Contents */}
-        {!showComingSoon && !['overview', 'map', 'quick', 'errors', 'fixit'].includes(activeTab) && (
+        {!showComingSoon && !['overview', 'map', 'quick', 'errors', 'fixit', 'formulas', 'tools'].includes(activeTab) && (
         <div className={cn("p-6 max-w-5xl mx-auto w-full", activeTab === 'ai-assistant' && "p-3 sm:p-4")}>
           {/* Worked Examples Tab */}
           {activeTab === 'examples' && (
@@ -867,6 +893,12 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
             />
           )}
           {activeTab === 'lesson' && <AdmissionOccurrences subtopicId={activeSubtopic.id} level={examType} />}
+          {activeTab === 'lesson' && (
+            <GradeLinksPanel
+              links={admissionGradeLinks(activeSubtopic.id, examType)}
+              intro="Ha valami nem világos, nézd meg az évfolyamos leckéket, ahol ezt részletesen vettük."
+            />
+          )}
 
           {/* 2. AI Assistant Tab */}
           {activeTab === 'ai-assistant' && (

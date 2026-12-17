@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PROOFS } from '@/components/math/graduation/oral/ProofPuzzle';
-import { FORMULAS, normalizeSearch, searchFormulas } from '@/components/math/graduation/tools/FormulaFinder';
+import { FORMULAS, searchFormulas } from '@/components/math/graduation/tools/FormulaFinder';
+import { normalizeSearch } from '@/components/math/shared/prep/normalizeSearch';
 import { findSubtopic } from '@/components/math/graduation/registry';
 
 const dollarsBalanced = (s: string) => (s.replace(/\\\$/g, '').match(/\$/g) ?? []).length % 2 === 0;
