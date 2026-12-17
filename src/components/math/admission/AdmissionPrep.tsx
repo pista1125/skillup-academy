@@ -62,15 +62,17 @@ import { ADMISSION_LEVEL_TEXT, admissionTutorBrief } from '../ai/tutorBrief';
 import { ExamVideosPanel } from '@/components/video/ExamVideosPanel';
 import { getLessonVideos } from '@/lib/lessonVideos';
 import { Bot } from 'lucide-react';
+import { FixItBanner } from '../shared/prep/FixIt';
+import { AdmissionFixIt, admissionFixItCount } from './fixit/AdmissionFixIt';
 
 interface AdmissionPrepProps {
   onBack: () => void;
 }
 
-type SectionView = 'papers' | 'mock' | 'map' | 'quick' | 'errors';
+type SectionView = 'papers' | 'mock' | 'map' | 'quick' | 'errors' | 'fixit';
 type TabType = 'lesson' | 'examples' | 'ai-assistant' | 'videos' | 'quiz' | 'overview' | SectionView;
 /** Önálló nézetek (nem altémához tartoznak). */
-const STANDALONE: TabType[] = ['overview', 'papers', 'mock', 'map', 'quick', 'errors'];
+const STANDALONE: TabType[] = ['overview', 'papers', 'mock', 'map', 'quick', 'errors', 'fixit'];
 
 /** A „Gyakorlás és vizsga” menüblokk csempéi. */
 const SECTIONS: PrepSection<SectionView>[] = [
@@ -118,6 +120,15 @@ const SECTIONS: PrepSection<SectionView>[] = [
     short: 'Hibanapló',
     tone: 'border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200',
     active: 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-900/30',
+  },
+  {
+    view: 'fixit',
+    group: 'practice',
+    icon: '🔍',
+    label: 'Javítsd ki! (hibakereső feladatok)',
+    short: 'Javítsd ki!',
+    tone: 'border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200',
+    active: 'bg-sky-500 text-white border-sky-400 shadow-md shadow-sky-900/30',
   },
 ];
 
@@ -178,6 +189,9 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     }
   }, [examType, activeTopic]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /** A „Javítsd ki!” altémaszűrője (a Tananyag alatti gombból vagy mélylinkből). */
+  const [fixitSubtopic, setFixitSubtopic] = useState<string | undefined>();
+
   /** Az altéma sorszáma a témakörön belül (pl. „1.1”). */
   const subtopicNo = useMemo(() => {
     const topicNo = activeTopic.title.match(/^(\d+)\./)?.[1];
@@ -221,7 +235,8 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
       }
     }
     const ful = p.get('ful');
-    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
+    if (ful === 'quiz' || ful === 'mock' || ful === 'papers' || ful === 'map' || ful === 'quick' || ful === 'errors' || ful === 'fixit' || ful === 'lesson' || ful === 'examples') setActiveTab(ful);
+    if (ful === 'fixit' && altema) setFixitSubtopic(altema);
   }, []);
 
   /** Témakör megnyitása (menüből, áttekintésről): az első látható altémával. */
@@ -244,6 +259,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
   };
 
   const openSection = (target: SectionView | 'overview') => {
+    if (target === 'fixit') setFixitSubtopic(undefined);
     setActiveTab(target);
     setIsMobileMenuOpen(false);
     if (isSidebarCollapsed) setIsSidebarCollapsed(false);
@@ -256,6 +272,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
     map: 'Feladattérkép',
     quick: 'Villámteszt',
     errors: 'Hibanapló',
+    fixit: 'Javítsd ki!',
   };
   const headerTitle = VIEW_TITLES[activeTab] ?? activeSubtopic.title;
 
@@ -701,6 +718,9 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
 
         {activeTab === 'map' && <AdmissionTaskMap key={examType} level={examType} onOpenSubtopic={openSubtopic} />}
         {activeTab === 'quick' && <QuickTest key={examType} config={admissionQuickConfig} level={examType} onOpenSubtopic={openSubtopic} />}
+        {activeTab === 'fixit' && (
+          <AdmissionFixIt key={`${examType}-${fixitSubtopic}`} level={examType} initialSubtopic={fixitSubtopic} onOpenSubtopic={openSubtopic} />
+        )}
         {activeTab === 'errors' && (
           <AdmissionErrorLog
             key={examType}
@@ -725,7 +745,7 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
         )}
 
         {/* Tab Contents */}
-        {!showComingSoon && !['overview', 'map', 'quick', 'errors'].includes(activeTab) && (
+        {!showComingSoon && !['overview', 'map', 'quick', 'errors', 'fixit'].includes(activeTab) && (
         <div className={cn("p-6 max-w-5xl mx-auto w-full", activeTab === 'ai-assistant' && "p-3 sm:p-4")}>
           {/* Worked Examples Tab */}
           {activeTab === 'examples' && (
@@ -836,6 +856,15 @@ export default function AdmissionPrep({ onBack }: AdmissionPrepProps) {
               </ReactMarkdown>
               )}
             </div>
+          )}
+          {activeTab === 'lesson' && (
+            <FixItBanner
+              count={admissionFixItCount(activeSubtopic.id, examType)}
+              onOpen={() => {
+                setFixitSubtopic(activeSubtopic.id);
+                setActiveTab('fixit');
+              }}
+            />
           )}
           {activeTab === 'lesson' && <AdmissionOccurrences subtopicId={activeSubtopic.id} level={examType} />}
 

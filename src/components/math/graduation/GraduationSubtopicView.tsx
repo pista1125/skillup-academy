@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Bot, ListChecks, PenLine, SearchCheck, Video } from 'lucide-react';
+import { BookOpen, Bot, ListChecks, PenLine, Video } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { AdmissionLessonRenderer } from '../admission/lesson/AdmissionLessonRenderer';
@@ -11,6 +11,7 @@ import { GradeLinks } from './GradeLinks';
 import { ExamOccurrences } from './taskMap/ExamOccurrences';
 import { logAnswers } from './errorLog/errorLog';
 import { fixItCount } from './fixit/GradFixIt';
+import { FixItBanner } from '../shared/prep/FixIt';
 import { MathAiChatbot } from '../ai/MathAiChatbot';
 import { graduationTutorBrief } from '../ai/tutorBrief';
 import { ExamVideosPanel } from '@/components/video/ExamVideosPanel';
@@ -113,18 +114,7 @@ export function GraduationSubtopicView({
               examType={level}
               onOpenTheory={() => setTab('lesson')}
             />
-            {onOpenFixIt && fixItCount(subtopic.id, level) > 0 && (
-              <button
-                onClick={onOpenFixIt}
-                className="mt-8 w-full flex items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50 hover:bg-sky-100 p-4 text-left transition-colors"
-              >
-                <SearchCheck className="w-6 h-6 text-sky-600 shrink-0" />
-                <span className="flex-1">
-                  <span className="block font-black text-slate-800">Javítsd ki! – {fixItCount(subtopic.id, level)} hibakereső feladat</span>
-                  <span className="block text-sm text-slate-600">Egy diák megoldásában egy lépés hibás. Megtalálod?</span>
-                </span>
-              </button>
-            )}
+            {onOpenFixIt && <FixItBanner count={fixItCount(subtopic.id, level)} onOpen={onOpenFixIt} />}
           </>
         )}
         {tab === 'ai-assistant' && (
