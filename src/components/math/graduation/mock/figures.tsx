@@ -26,8 +26,8 @@ export function Plot({
   y: [number, number];
   unit?: number;
   curves?: { f: (x: number) => number; from?: number; to?: number; color?: string; dashed?: boolean }[];
-  /** az x tengely és a görbe közötti satírozott terület */
-  shade?: { f: (x: number) => number; from: number; to: number };
+  /** a görbe és az x tengely (vagy a `g` görbe) közötti satírozott terület */
+  shade?: { f: (x: number) => number; g?: (x: number) => number; from: number; to: number };
   circles?: { x: number; y: number; r: number }[];
   segments?: { a: [number, number]; b: [number, number]; dashed?: boolean; color?: string }[];
   points?: { x: number; y: number; name?: string; dx?: number; dy?: number }[];
@@ -58,7 +58,7 @@ export function Plot({
         <line key={`h${v}`} x1={pad} x2={W - pad} y1={Y(v)} y2={Y(v)} stroke={GRID} />
       ))}
       {shade && (
-        <polygon points={[`${X(shade.from)},${Y(0)}`, ...sample(shade.f, shade.from, shade.to), `${X(shade.to)},${Y(0)}`].join(' ')} fill={FILL} />
+        <polygon points={[...sample(shade.f, shade.from, shade.to), ...sample(shade.g ?? (() => 0), shade.from, shade.to).reverse()].join(' ')} fill={FILL} />
       )}
       <line x1={pad - 6} x2={W - 8} y1={Y(0)} y2={Y(0)} stroke={INK} strokeWidth="1.5" />
       <polygon points={`${W - 2},${Y(0)} ${W - 10},${Y(0) - 4} ${W - 10},${Y(0) + 4}`} fill={INK} />
@@ -371,6 +371,172 @@ export function BookChart({ counts }: { counts: number[] }) {
       <text x="218" y="262" fontSize="13" fontWeight="bold" textAnchor="middle" fill={INK}>
         elolvasott könyvek száma
       </text>
+    </svg>
+  );
+}
+
+type Pt = [number, number];
+const poly = (...ps: Pt[]) => ps.map((p) => p.join(',')).join(' ');
+const Label = ({ x, y, children, color = INK }: { x: number; y: number; children: string; color?: string }) => (
+  <text x={x} y={y} fontSize="15" fontWeight="bold" textAnchor="middle" fill={color}>
+    {children}
+  </text>
+);
+
+/** Falnak támasztott létra (hossza 6,5 m, az alja 2,5 m-re van a faltól). */
+export function LadderFigure() {
+  return (
+    <svg viewBox="0 0 250 270" className="w-full h-auto" role="img" aria-label="falnak támasztott létra">
+      <rect x="180" y="10" width="16" height="230" fill="#cbd5e1" />
+      <line x1="20" x2="230" y1="240" y2="240" stroke={INK} strokeWidth="2" />
+      <line x1="180" x2="180" y1="10" y2="240" stroke={INK} strokeWidth="2" />
+      <line x1="95" x2="180" y1="240" y2="36" stroke={ACCENT} strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M 180 222 A 18 18 0 0 0 162 240" fill="none" stroke={INK} strokeWidth="1.5" />
+      <circle cx="173" cy="233" r="1.8" fill={INK} />
+      <Label x={108} y={134}>6,5 m</Label>
+      <Label x={138} y={260}>2,5 m</Label>
+    </svg>
+  );
+}
+
+/** Szimmetrikus trapéz: AB = 50 m, CD = 26 m, a szárak 20 m-esek (arányos rajz). */
+export function TrapezoidFigure() {
+  return (
+    <svg viewBox="0 0 360 160" className="w-full h-auto" role="img" aria-label="ABCD szimmetrikus trapéz">
+      <polygon points={poly([30, 126], [330, 126], [258, 30], [102, 30])} fill={FILL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <Label x={180} y={146}>50 m</Label>
+      <Label x={180} y={22}>26 m</Label>
+      <Label x={40} y={76}>20 m</Label>
+      <Label x={320} y={76}>20 m</Label>
+      <Label x={18} y={134}>A</Label>
+      <Label x={343} y={134}>B</Label>
+      <Label x={268} y={24}>C</Label>
+      <Label x={92} y={24}>D</Label>
+    </svg>
+  );
+}
+
+/** Kördiagram: a cikkek középponti szöge fokban, felirattal. */
+export function PieChart({ parts }: { parts: { label: string; deg: number; color: string }[] }) {
+  const at = (deg: number, rr: number): Pt => [190 + rr * Math.sin((deg * Math.PI) / 180), 130 - rr * Math.cos((deg * Math.PI) / 180)];
+  let start = 0;
+  return (
+    <svg viewBox="0 0 380 275" className="w-full h-auto" role="img" aria-label="kördiagram">
+      {parts.map((p) => {
+        const [a, b] = [start, start + p.deg];
+        start = b;
+        const [m, t] = [at((a + b) / 2, 62), at((a + b) / 2, 128)];
+        return (
+          <g key={p.label}>
+            <path d={`M 190 130 L ${at(a, 100).join(' ')} A 100 100 0 ${p.deg > 180 ? 1 : 0} 1 ${at(b, 100).join(' ')} Z`} fill={p.color} stroke="#ffffff" strokeWidth="2" />
+            <Label x={m[0]} y={m[1] + 5}>{`${p.deg}°`}</Label>
+            <text x={t[0]} y={t[1] + 5} fontSize="14" fontWeight="bold" textAnchor={t[0] > 200 ? 'start' : t[0] < 180 ? 'end' : 'middle'} fill={INK} dx={t[0] > 200 ? -16 : t[0] < 180 ? 16 : 0}>
+              {p.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** Négyzet alapú szabályos gúla (tető): alapél 8 m, magasság 3 m. */
+export function PyramidFigure() {
+  const [A, B, C, D, S]: Pt[] = [[30, 210], [230, 210], [320, 150], [120, 150], [175, 50]];
+  return (
+    <svg viewBox="0 0 350 240" className="w-full h-auto" role="img" aria-label="négyzet alapú szabályos gúla">
+      <polygon points={poly(A, B, C, S)} fill={FILL} />
+      <g stroke={INK} strokeWidth="1.5" strokeDasharray="6 4" fill="none">
+        <polyline points={poly(A, D, C)} />
+        <polyline points={poly(D, S)} />
+      </g>
+      <g stroke={INK} strokeWidth="2" strokeLinejoin="round" fill="none">
+        <polyline points={poly(A, B, C, S, A)} />
+        <polyline points={poly(B, S)} />
+      </g>
+      <line x1="175" x2="175" y1="50" y2="180" stroke={ACCENT} strokeWidth="2" strokeDasharray="6 4" />
+      <circle cx="175" cy="180" r="3" fill={ACCENT} />
+      <Label x={152} y={172} color={ACCENT}>3 m</Label>
+      <Label x={130} y={230}>8 m</Label>
+      <Label x={292} y={192}>8 m</Label>
+    </svg>
+  );
+}
+
+/** Az ABC háromszög a tornyos feladathoz: AB = 400 m, a szögek 70° és 50° (arányos rajz). */
+export function SurveyFigure() {
+  const A: Pt = [40, 290];
+  const B: Pt = [340, 290];
+  const len = (300 * Math.sin((50 * Math.PI) / 180)) / Math.sin((60 * Math.PI) / 180);
+  const C: Pt = [A[0] + len * Math.cos((70 * Math.PI) / 180), A[1] - len * Math.sin((70 * Math.PI) / 180)];
+  const dir = (p: Pt, deg: number, l: number): Pt => [p[0] + l * Math.cos((deg * Math.PI) / 180), p[1] - l * Math.sin((deg * Math.PI) / 180)];
+  return (
+    <svg viewBox="0 0 380 325" className="w-full h-auto" role="img" aria-label="az A és a B megfigyelőpont és a C torony">
+      <polygon points={poly(A, B, C)} fill={FILL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <g fill="none" stroke={ACCENT} strokeWidth="1.8">
+        <path d={`M ${A[0] + 34} ${A[1]} A 34 34 0 0 0 ${dir(A, 70, 34).join(' ')}`} />
+        <path d={`M ${B[0] - 40} ${B[1]} A 40 40 0 0 1 ${dir(B, 130, 40).join(' ')}`} />
+      </g>
+      <Label x={A[0] + 47} y={A[1] - 26} color={ACCENT}>70°</Label>
+      <Label x={B[0] - 56} y={B[1] - 18} color={ACCENT}>50°</Label>
+      <Label x={190} y={312}>400 m</Label>
+      <Label x={25} y={296}>A</Label>
+      <Label x={355} y={296}>B</Label>
+      <Label x={C[0]} y={C[1] - 10}>C</Label>
+    </svg>
+  );
+}
+
+/** Utcahálózat 5 × 4 háztömbbel; P az A-tól 2 tömbre keletre és 2-re északra van. */
+export function StreetGrid() {
+  const X = (i: number) => 40 + 52 * i;
+  const Y = (j: number) => 250 - 52 * j;
+  return (
+    <svg viewBox="0 0 345 285" className="w-full h-auto" role="img" aria-label="utcahálózat az A, B és P kereszteződéssel">
+      {Array.from({ length: 20 }, (_, k) => (
+        <rect key={k} x={X(k % 5) + 5} y={Y(Math.floor(k / 5) + 1) + 5} width="42" height="42" rx="3" fill={FILL} />
+      ))}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <line key={`v${i}`} x1={X(i)} x2={X(i)} y1={Y(0)} y2={Y(4)} stroke={INK} strokeWidth="2" strokeLinecap="round" />
+      ))}
+      {[0, 1, 2, 3, 4].map((j) => (
+        <line key={`h${j}`} x1={X(0)} x2={X(5)} y1={Y(j)} y2={Y(j)} stroke={INK} strokeWidth="2" strokeLinecap="round" />
+      ))}
+      {([[0, 0, 'A', -16, 18], [5, 4, 'B', 16, -8], [2, 2, 'P', 13, -10]] as [number, number, string, number, number][]).map(([i, j, n, dx, dy]) => (
+        <g key={n}>
+          <circle cx={X(i)} cy={Y(j)} r="6" fill={ACCENT} />
+          {n === 'P' && <rect x={X(i) + dx - 9} y={Y(j) + dy - 14} width="18" height="18" rx="4" fill="#ffffff" />}
+          <Label x={X(i) + dx} y={Y(j) + dy}>{n}</Label>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Négyzet alapú szabályos csonkagúla: alapélek 12 dm és 4 dm, magasság 3 dm. */
+export function FrustumFigure() {
+  const base: Pt[] = [[20, 210], [260, 210], [350, 130], [110, 130]];
+  const O: Pt = [185, 170];
+  const top = base.map(([x, y]): Pt => [O[0] + (x - O[0]) / 3, O[1] - 100 + (y - O[1]) / 3]);
+  const [A, B, C, D] = base;
+  const [E, F, G, H] = top;
+  return (
+    <svg viewBox="0 0 370 240" className="w-full h-auto" role="img" aria-label="négyzet alapú szabályos csonkagúla">
+      <polygon points={poly(A, B, C, G, H, E)} fill={FILL} />
+      <g stroke={INK} strokeWidth="1.5" strokeDasharray="6 4" fill="none">
+        <polyline points={poly(A, D, C)} />
+        <polyline points={poly(D, H)} />
+      </g>
+      <g stroke={INK} strokeWidth="2" strokeLinejoin="round" fill="none">
+        <polyline points={poly(E, A, B, C, G)} />
+        <polyline points={poly(B, F)} />
+        <polygon points={poly(E, F, G, H)} />
+      </g>
+      <line x1={O[0]} x2={O[0]} y1={O[1] - 100} y2={O[1]} stroke={ACCENT} strokeWidth="2" strokeDasharray="6 4" />
+      <circle cx={O[0]} cy={O[1]} r="3" fill={ACCENT} />
+      <Label x={O[0] - 24} y={156} color={ACCENT}>3 dm</Label>
+      <Label x={140} y={230}>12 dm</Label>
+      <Label x={200} y={46}>4 dm</Label>
     </svg>
   );
 }

@@ -175,4 +175,137 @@ describe('próbaérettségi – számszerű ellenőrzés', () => {
     const bestR = range(1, 599).map((i) => i / 100).reduce((a, b) => (vol(b) > vol(a) ? b : a));
     near(finals(E, 9, 'c'), [bestR, 12 - 2 * bestR]);
   });
+
+  const solveAll = (g: (x: number) => number, a: number, b: number, step = 1e-3) => {
+    // gyökök előjelváltással és felezéssel (az érintő gyököket nem látja)
+    const out: number[] = [];
+    for (let x = a + step / 3; x < b; x += step) {
+      let [lo, hi] = [x, x + step];
+      if (!(g(lo) * g(hi) < 0)) continue;
+      for (let i = 0; i < 60; i++) {
+        const m = (lo + hi) / 2;
+        if (g(lo) * g(m) <= 0) hi = m;
+        else lo = m;
+      }
+      out.push(lo);
+    }
+    return out;
+  };
+  const value = (key: string, n: number, id: string) => (item(key, n, id).answer as { value: number }).value;
+  const rad = (d: number) => (d * Math.PI) / 180;
+
+  it('2. középszint', () => {
+    const K = 'proba_2_kozep';
+    expect(item(K, 1, '').answer).toMatchObject({ values: range(-5, 10).filter((x) => x >= -2 && x < 5 && x > 1 && x <= 8) });
+    expect(value(K, 2, 'a') * 10 ** value(K, 2, 'b')).toBeCloseTo(3e5 * 500);
+    expect((5 * 14 + value(K, 3, '')) / 6).toBe(15);
+    const [x, y] = [value(K, 4, 'a'), value(K, 4, 'b')];
+    expect([3 * x + 2 * y, 5 * x - y]).toEqual([16, 18]);
+    expect(10 ** 2 + value(K, 5, '') ** 2).toBe(26 ** 2);
+    const q = (t: number) => t * t - 6 * t + 5;
+    expect(Math.min(...range(-100, 100).map((t) => q(t / 10)))).toBeCloseTo(value(K, 6, 'b'));
+    expect(q(value(K, 6, 'a'))).toBe(value(K, 6, 'b'));
+    expect((27 ** 5 * 81) / 3 ** 10).toBe(3 ** value(K, 7, ''));
+    expect(value(K, 9, 'b')).toBe(Math.hypot(7 - 1, 6 + 2));
+    expect(value(K, 10, '')).toBe(range(0, 511).filter((n) => new Set([n >> 6, (n >> 3) & 7, n & 7]).size === 3).length);
+    near(finals(K, 11, ''), [(1.2 ** 3 - 1) * 100]);
+    near(finals(K, 12, ''), [Math.sqrt(6.5 ** 2 - 2.5 ** 2), (Math.atan2(6, 2.5) * 180) / Math.PI], 2);
+    near(solveAll((t) => Math.abs(2 * t - 3) - t - 3, -20, 20), finals(K, 13, 'a'));
+    near(solveAll((t) => 3 * 9 ** t - 28 * 3 ** t + 9, -5, 5), finals(K, 13, 'b'));
+    // trapéz koordinátákkal
+    const P = { A: [0, 0], B: [50, 0], C: [38, 16], D: [12, 16] };
+    expect([Math.hypot(12, 16), P.C[0] - P.D[0]]).toEqual([20, 26]);
+    const v = Object.values(P);
+    const area = Math.abs(v.reduce((sum, p, i) => sum + p[0] * v[(i + 1) % 4][1] - v[(i + 1) % 4][0] * p[1], 0)) / 2;
+    near(finals(K, 14, 'a'), [area]);
+    near(finals(K, 14, 'b'), [(Math.atan2(16, 12) * 180) / Math.PI, 180 - (Math.atan2(16, 12) * 180) / Math.PI], 2);
+    near(finals(K, 14, 'c'), [Math.hypot(...(P.C as [number, number]))]);
+    near(finals(K, 14, 'd'), [(area / 500 ** 2) * 1e4]);
+    const n = [36, 48, 24, 12];
+    near(finals(K, 15, 'a'), n.map((k) => (k / 120) * 360));
+    near(finals(K, 15, 'b'), [n.flatMap((k, i) => Array<number>(k).fill([12, 25, 15, 10][i])).reduce((a, b) => a + b) / 120]);
+    near(finals(K, 15, 'c'), [100 * (12 / 120 - 9 / 150), 100 * (12 / 120 / (9 / 150) - 1)], 2);
+    const duos = range(0, 23).flatMap((a) => range(a + 1, 23).map((b) => [a, b]));
+    near(finals(K, 15, 'd'), [duos.filter(([a, b]) => a < 15 && b >= 15).length / duos.length]);
+    const h = (t: number) => -0.5 * t * t + 3 * t;
+    near(finals(K, 16, 'a'), [h(1)]);
+    near(solveAll(h, 0.5, 20), finals(K, 16, 'b'));
+    const top = range(0, 600).map((i) => i / 100).reduce((a, b) => (h(b) > h(a) ? b : a));
+    near(finals(K, 16, 'c'), [h(top), top]);
+    near(solveAll((t) => h(t) - 4, 0, 6), finals(K, 16, 'd'));
+    let cl = 1.5;
+    let day = 0;
+    while (cl >= 0.5) {
+      cl *= 0.88;
+      day++;
+    }
+    expect(day).toBe(finals(K, 16, 'e')[0]);
+    near(finals(K, 17, 'a'), [(4 * 8 * Math.hypot(3, 4)) / 2]);
+    near(finals(K, 17, 'b'), [(Math.atan(3 / 4) * 180) / Math.PI], 2);
+    expect(Math.ceil((80 * 14 * 1.05) / 240)).toBe(finals(K, 17, 'd')[0]);
+    const flags = range(0, 3 ** 6 - 1).map((k) => k.toString(3).padStart(6, '0')).filter((w) => [...w].sort().join('') === '000112');
+    expect(flags).toHaveLength(finals(K, 17, 'e')[0]);
+    near(finals(K, 17, 'f'), [flags.filter((w) => w.includes('11')).length / flags.length]);
+    const rows = range(0, 19).map((i) => 18 + 2 * i);
+    near(finals(K, 18, 'a'), [rows[19], rows.reduce((a, b) => a + b)]);
+    expect(range(0, 620).filter((a) => 3500 * a + 2000 * (620 - a) === 1900000).flatMap((a) => [a, 620 - a])).toEqual(finals(K, 18, 'b'));
+    expect(range(0, 1800).filter((t) => t % 12 === 0 && t % 18 === 0 && t % 30 === 0)).toHaveLength(finals(K, 18, 'c')[0]);
+  });
+
+  it('2. emelt szint', () => {
+    const E = 'proba_2_emelt';
+    near(solveAll((t) => Math.sqrt(2 * t + 3) - Math.sqrt(t - 2) - 2, 2, 60), finals(E, 1, 'a'));
+    const ok = range(1, 2000).map((i) => i / 100).filter((t) => t > 1 && Math.log(t - 1) / Math.log(1 / 3) >= -2 - 1e-9);
+    expect([ok[0], ok[ok.length - 1]]).toEqual([1.01, finals(E, 1, 'b')[1]]);
+    const urn = [...'PPPPPKKKFF'];
+    const draws = range(0, 9).flatMap((a) => range(a + 1, 9).map((b) => urn[a] + urn[b]));
+    near(finals(E, 2, 'a'), [draws.filter((d) => d[0] === d[1]).length / draws.length]);
+    const ev = (white: number) => draws.reduce((sum, d) => sum + (d === 'FF' ? white : d[0] === d[1] ? 400 : 0), 0) / draws.length;
+    near(finals(E, 2, 'b'), [ev(2000)]);
+    near(finals(E, 2, 'c'), [300 * (200 - ev(2000))]);
+    expect(ev(finals(E, 2, 'd')[0])).toBeCloseTo(200);
+    // a C pont két egyenes metszéspontjaként
+    const cx = (400 * Math.tan(rad(50))) / (Math.tan(rad(70)) + Math.tan(rad(50)));
+    const cy = cx * Math.tan(rad(70));
+    const [ac, bc] = [Math.hypot(cx, cy), Math.hypot(400 - cx, cy)];
+    near(finals(E, 3, 'a'), [ac, bc], 1);
+    near(finals(E, 3, 'b'), [cy], 1);
+    near(finals(E, 3, 'c'), [ac * Math.tan(rad(8))], 2);
+    near(finals(E, 3, 'd'), [(Math.atan((ac * Math.tan(rad(8))) / bc) * 180) / Math.PI], 2);
+    // a parabola pontjai egyenlő távol vannak a (0; 1) ponttól és az y = −1 egyenestől
+    for (const t of range(-5, 5)) expect(Math.hypot(t, (t * t) / 4 - 1)).toBeCloseTo((t * t) / 4 + 1);
+    const [qx, qy, pq] = finals(E, 4, 'c');
+    expect(qy).toBe(qx ** 2 / 4);
+    expect((qy - 1) / qx).toBeCloseTo(3 / 4);
+    expect(pq).toBeCloseTo(Math.hypot(4 - qx, 4 - qy));
+    expect((4 + qy) / 2 + 1).toBeCloseTo(pq / 2);
+    const N = 7000;
+    near(finals(E, 5, 'b'), [range(0, N - 1).reduce((sum, i) => {
+      const t = -4 + (7 * (i + 0.5)) / N;
+      return sum + (12 - t * t - t) * (7 / N);
+    }, 0)]);
+    near(finals(E, 5, 'c'), [Math.max(...range(1, 3460).map((i) => (2 * i) / 1000 * (12 - (i / 1000) ** 2)))]);
+    for (const k of range(1, 30)) expect(range(1, k).reduce((sum, i) => sum + i * (i + 1), 0)).toBe((k * (k + 1) * (k + 2)) / 3);
+    const prime = (p: number) => p > 1 && range(2, Math.floor(Math.sqrt(p))).every((d) => p % d !== 0);
+    expect(range(1, 2000).filter((k) => prime(k * k - 10 * k + 21))).toEqual(finals(E, 6, 'b'));
+    expect(range(81, 342).filter((k) => k.toString(7).length === 3 && k.toString(9) === [...k.toString(7)].reverse().join(''))).toEqual(finals(E, 6, 'c'));
+    const paths = range(0, 511).map((m) => range(0, 8).map((i) => (m >> i) & 1)).filter((w) => w.reduce((a, b) => a + b) === 4);
+    expect(paths).toHaveLength(finals(E, 7, 'a')[0]);
+    const viaP = paths.filter((w) => w.slice(0, 4).reduce((a, b) => a + b) === 2).length;
+    expect(viaP).toBe(finals(E, 7, 'b')[0]);
+    near(finals(E, 7, 'c'), [1 - viaP / paths.length]);
+    expect(Math.max(...range(1, 9).map((k) => 45 - k * (10 - k)))).toBe(36);
+    expect(10 - range(1, 10).find((m) => (m * (m - 1)) / 2 >= 45 - 37)!).toBe(finals(E, 7, 'e')[0]);
+    const M = finals(E, 8, 'd')[0];
+    expect((M - 3) / M).toBeCloseTo(4 / 12);
+    near(finals(E, 8, 'a'), [(144 * M - 16 * (M - 3)) / 3]);
+    near(finals(E, 8, 'b'), [144 + 16 + 4 * 8 * Math.hypot(3, 4)]);
+    near(finals(E, 8, 'c'), [(Math.atan(3 / Math.hypot(4, 4)) * 180) / Math.PI], 2);
+    expect((4 / 3) * Math.PI * finals(E, 8, 'e')[0] ** 3).toBeCloseTo(208, 0);
+    const roots = (p: number) => [p - Math.sqrt(6 - p), p + Math.sqrt(6 - p)];
+    const sq = (p: number) => roots(p).reduce((sum, t) => sum + t * t, 0);
+    for (const t of roots(1.7)) expect(t * t - 2 * 1.7 * t + 1.7 ** 2 + 1.7 - 6).toBeCloseTo(0);
+    near(solveAll((p) => sq(p) - 36, -30, 5.99), finals(E, 9, 'b'));
+    near(finals(E, 9, 'c'), [Math.min(...range(-3000, 599).map((i) => sq(i / 100)))]);
+  });
 });

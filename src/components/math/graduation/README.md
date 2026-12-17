@@ -105,7 +105,7 @@ Az altémák listája a `topics/*/index.ts` fájlokban van. Csak emelt szintű:
 | E2 | OH-archívum 2020–2026: 52 PDF a Storage-ban (`erettsegi/oh/`), feladatonkénti pontok, vizsgamód, önjavítás, helyi eredmények | ✅ (a 2025. októberi 4 PDF hiányzik; felhős eredmények később) |
 | E3 | Pilot altéma (9.2 Számtani sorozat) | ✅ jóváhagyásra vár |
 | E4 | Tartalomgyártás | |
-| E5 | Próbaérettségi (`mock/`) | 1 közép + 1 emelt kész (terv: 4 + 3) |
+| E5 | Próbaérettségi (`mock/`) | 2 közép + 2 emelt kész (terv: 4 + 3) |
 | E6 | Szóbeli és extrák | |
 
 **E2 részletei:**
