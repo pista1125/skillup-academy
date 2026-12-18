@@ -36,7 +36,8 @@ import {
   pendingForfeit,
   plyFromFen,
   resolveDrawTiebreak,
-  turnFromFen
+  turnFromFen,
+  premoveTargets,
 } from '@/lib/chess/chessRules';
 import { ServerClock } from '@/lib/chess/serverClock';
 import { ChessTournamentService, TournamentLogType } from '@/lib/chess/ChessTournamentService';
@@ -45,6 +46,11 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import MathChallengeModal from './MathChallengeModal';
 import { CHESS_DECLINED } from '@/lib/chess/chessInvites';
+
+/** A bábuk mozgásának ideje a táblán (ms). */
+const MOVE_ANIMATION_MS = 150;
+/** A robot ennyit vár, mielőtt lép (ms). */
+const AI_MOVE_DELAY_MS = 250;
 
 const CapturedPiecesRow = ({
   captured,
@@ -629,7 +635,7 @@ export default function ChessBoardUI({
         }
       };
       
-      const timeout = setTimeout(makeAiMove, 450);
+      const timeout = setTimeout(makeAiMove, AI_MOVE_DELAY_MS);
       return () => {
         isCancelled = true;
         clearTimeout(timeout);
@@ -727,66 +733,15 @@ export default function ChessBoardUI({
       return false;
     }
 
-    const [file, rankStr] = [square[0], square[1]];
-    const rank = parseInt(rankStr, 10);
-    const fileIdx = file.charCodeAt(0) - 97;
-    const isPColorWhite = piece.color === 'w';
     const newSquares: any = {};
-
-    const addSq = (fIdx: number, r: number) => {
-      if (fIdx >= 0 && fIdx <= 7 && r >= 1 && r <= 8) {
-        const sq = `${String.fromCharCode(97 + fIdx)}${r}`;
-        if (sq !== square) {
-          newSquares[sq] = {
-            background: "radial-gradient(circle, rgba(168, 85, 247, 0.45) 30%, transparent 30%)",
-            borderRadius: "50%",
-          };
-        }
-      }
-    };
-
-    if (piece.type === 'p') {
-      const dir = isPColorWhite ? 1 : -1;
-      addSq(fileIdx, rank + dir);
-      addSq(fileIdx, rank + 2 * dir);
-      addSq(fileIdx - 1, rank + dir);
-      addSq(fileIdx + 1, rank + dir);
-    } else if (piece.type === 'n') {
-      const jumps = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
-      jumps.forEach(([df, dr]) => addSq(fileIdx + df, rank + dr));
-    } else if (piece.type === 'k') {
-      for (let df = -1; df <= 1; df++) {
-        for (let dr = -1; dr <= 1; dr++) {
-          if (df !== 0 || dr !== 0) addSq(fileIdx + df, rank + dr);
-        }
-      }
-      if (isPColorWhite && square === 'e1') {
-        addSq(fileIdx + 2, 1);
-        addSq(fileIdx - 2, 1);
-      } else if (!isPColorWhite && square === 'e8') {
-        addSq(fileIdx + 2, 8);
-        addSq(fileIdx - 2, 8);
-      }
-    } else {
-      const deltas: [number, number][] = [];
-      if (piece.type === 'b' || piece.type === 'q') {
-        deltas.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
-      }
-      if (piece.type === 'r' || piece.type === 'q') {
-        deltas.push([1, 0], [-1, 0], [0, 1], [0, -1]);
-      }
-      deltas.forEach(([df, dr]) => {
-        for (let step = 1; step <= 7; step++) {
-          const nf = fileIdx + df * step;
-          const nr = rank + dr * step;
-          if (nf >= 0 && nf <= 7 && nr >= 1 && nr <= 8) {
-            addSq(nf, nr);
-          } else {
-            break;
-          }
-        }
-      });
-    }
+    premoveTargets(game.fen(), square).forEach((sq) => {
+      // Foglalt mezőn nagyobb kör, hogy a bábu mögül is látsszon
+      const size = game.get(sq as any) ? 85 : 30;
+      newSquares[sq] = {
+        background: `radial-gradient(circle, rgba(168, 85, 247, 0.45) ${size}%, transparent ${size}%)`,
+        borderRadius: "50%",
+      };
+    });
 
     newSquares[square] = {
       background: "rgba(168, 85, 247, 0.5)",
@@ -805,6 +760,7 @@ export default function ChessBoardUI({
       if (!premoveFrom) {
         const piece = game.get(square as any);
         if (piece && piece.color === myColor) {
+          clearPremove(); // az új kijelölés törli a korábban beállított premove-ot
           setPremoveFrom(square);
           getPremoveOptions(square);
         }
@@ -817,11 +773,16 @@ export default function ChessBoardUI({
         return;
       }
 
-      // Clicking another of our own pieces changes selection
-      const piece = game.get(square as any);
-      if (piece && piece.color === myColor) {
-        setPremoveFrom(square);
-        getPremoveOptions(square);
+      // Elérhetetlen mező: saját bábunál átváltunk rá, egyébként megszűnik a kijelölés.
+      // (Elérhető saját bábu mezője érvényes premove: visszaütés, ha az ellenfél leüti.)
+      if (!premoveTargets(game.fen(), premoveFrom).includes(square)) {
+        const piece = game.get(square as any);
+        if (piece && piece.color === myColor) {
+          setPremoveFrom(square);
+          getPremoveOptions(square);
+        } else {
+          clearPremove();
+        }
         return;
       }
 
@@ -893,7 +854,7 @@ export default function ChessBoardUI({
     if (!isMyTurn) {
       // Premove via drag and drop!
       const piece = game.get(sourceSquare as any);
-      if (piece && piece.color === myColor && sourceSquare !== targetSquare) {
+      if (piece && piece.color === myColor && premoveTargets(game.fen(), sourceSquare).includes(targetSquare)) {
         const queuedMove = {
           from: sourceSquare,
           to: targetSquare,
@@ -1606,6 +1567,7 @@ export default function ChessBoardUI({
           <div className="w-full aspect-square relative rounded-xl overflow-hidden shadow-2xl border-2 border-slate-800/80 bg-slate-900">
             <Chessboard
               position={game.fen()}
+              animationDuration={MOVE_ANIMATION_MS}
               onPieceDrop={onDrop}
               onPromotionCheck={() => false}
               onSquareClick={onSquareClick}
@@ -1872,6 +1834,7 @@ export default function ChessBoardUI({
           <div className="aspect-square relative mx-auto w-full">
             <Chessboard 
               position={game.fen()} 
+              animationDuration={MOVE_ANIMATION_MS}
               onPieceDrop={onDrop}
               onPromotionCheck={() => false} 
               onSquareClick={onSquareClick}

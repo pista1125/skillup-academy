@@ -10,6 +10,7 @@ import {
   materialFromFen,
   pendingForfeit,
   plyFromFen,
+  premoveTargets,
   resolveDrawTiebreak,
   rpsOutcome,
   toMillis,
@@ -183,5 +184,39 @@ describe('játékvezető', () => {
 
   it('lezárt játszmánál nincs teendő', () => {
     expect(evaluateReferee(match({ status: 'finished' }), T0 + 10_000_000)).toBeNull();
+  });
+});
+
+describe('premoveTargets', () => {
+  const targets = (fen: string, sq: string) => premoveTargets(fen, sq).sort();
+
+  it('saját bábu mezőjére is lehet, ha ott vissza lehet ütni', () => {
+    expect(targets(AFTER_3_PLY, 'f3')).toEqual(['d2', 'd4', 'e1', 'e5', 'g1', 'g5', 'h2', 'h4']);
+    expect(targets(START, 'd1')).toEqual(expect.arrayContaining(['c1', 'd2', 'e1', 'e2']));
+  });
+
+  it('a gyalog előre nem ütheti a saját bábut, átlósan igen', () => {
+    const fen = '4k3/8/8/8/8/3NN3/4P3/4K3 b - - 0 1';
+    expect(targets(fen, 'e2')).toEqual(['d3', 'e4', 'f3']);
+  });
+
+  it('kettőt csak az alapsorból lép a gyalog', () => {
+    expect(targets(START, 'e2')).toContain('e4');
+    expect(targets(START, 'e7')).toContain('e5');
+    expect(targets(AFTER_3_PLY, 'e4')).toEqual(['d5', 'e5', 'f5']);
+  });
+
+  it('saját bábu mögötti saját bábu nem cél, az ellenfél bábuja nem akadály', () => {
+    const t = targets('4k3/8/8/R7/8/p7/8/RN2K3 b - - 0 1', 'a1');
+    expect(t).toEqual(expect.arrayContaining(['a3', 'a4', 'a5', 'b1']));
+    expect(t).not.toContain('e1');
+  });
+
+  it('sánc: üres mezőre igen, saját bábura nem', () => {
+    expect(targets('4k3/8/8/8/8/8/8/R3K1NR b KQ - 0 1', 'e1')).toEqual(['c1', 'd1', 'd2', 'e2', 'f1', 'f2']);
+  });
+
+  it('üres mezőről nincs premove', () => {
+    expect(premoveTargets(START, 'e4')).toEqual([]);
   });
 });

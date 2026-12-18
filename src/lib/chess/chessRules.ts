@@ -315,3 +315,76 @@ export function evaluateReferee(m: MatchLike, nowMs: number, botColor: ChessColo
   }
   return null;
 }
+
+// ---------------------------------------------------------------------------
+// Premove (előre beállított lépés)
+// ---------------------------------------------------------------------------
+
+/**
+ * Azok a mezők, ahová a `square`-en álló bábunak premove adható.
+ *
+ * Az ellenfél lépése még megváltoztatja az állást, ezért az ellenfél bábui nem
+ * akadályoznak. Saját bábu mezője csak akkor cél, ha ott vissza lehet ütni: a gyalog
+ * csak átlósan, a sáncoló király sehogy, a vonalbábu pedig csak akkor, ha nem áll
+ * közte másik saját bábu.
+ */
+export function premoveTargets(fen: string, square: string): string[] {
+  const board = new Map<string, string>();
+  fen.split(' ')[0].split('/').forEach((row, i) => {
+    let f = 0;
+    for (const ch of row) {
+      if (/\d/.test(ch)) {
+        f += Number(ch);
+      } else {
+        board.set(`${String.fromCharCode(97 + f)}${8 - i}`, ch);
+        f++;
+      }
+    }
+  });
+
+  const piece = board.get(square);
+  if (!piece) return [];
+  const type = piece.toLowerCase();
+  const isWhite = piece !== type;
+  const file = square.charCodeAt(0) - 97;
+  const rank = Number(square[1]);
+
+  const targets: string[] = [];
+  const isOwn = (sq: string) => {
+    const p = board.get(sq);
+    return !!p && (p !== p.toLowerCase()) === isWhite;
+  };
+  const add = (df: number, dr: number, canRecapture = true) => {
+    const f = file + df;
+    const r = rank + dr;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    const sq = `${String.fromCharCode(97 + f)}${r}`;
+    if (canRecapture || !isOwn(sq)) targets.push(sq);
+  };
+
+  if (type === 'p') {
+    const dir = isWhite ? 1 : -1;
+    add(0, dir, false);
+    if (rank === (isWhite ? 2 : 7)) add(0, 2 * dir, false);
+    add(-1, dir);
+    add(1, dir);
+  } else if (type === 'n') {
+    for (const [df, dr] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) add(df, dr);
+  } else {
+    const directions: number[][] = [];
+    if (type !== 'r') directions.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
+    if (type !== 'b') directions.push([1, 0], [-1, 0], [0, 1], [0, -1]);
+    for (const [df, dr] of directions) {
+      let ownSeen = false;
+      for (let step = 1; step <= (type === 'k' ? 1 : 7); step++) {
+        add(df * step, dr * step, !ownSeen);
+        ownSeen = ownSeen || isOwn(`${String.fromCharCode(97 + file + df * step)}${rank + dr * step}`);
+      }
+    }
+    if (type === 'k' && square === (isWhite ? 'e1' : 'e8')) {
+      add(2, 0, false);
+      add(-2, 0, false);
+    }
+  }
+  return targets;
+}
