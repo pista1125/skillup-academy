@@ -10,6 +10,7 @@ import {
   where 
 } from 'firebase/firestore';
 import { useAuth } from '@/contexts/AuthContext';
+import { useStudentNames } from '@/services/studentNameService';
 import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
 import { hu } from 'date-fns/locale';
@@ -48,6 +49,7 @@ interface Result {
 
 export function FeedbackResults() {
   const { user } = useAuth();
+  const nameOf = useStudentNames();
   const [sessions, setSessions] = useState<Session[]>([]);
   const [selectedSession, setSelectedSession] = useState<Session | null>(null);
   const [results, setResults] = useState<Result[]>([]);
@@ -379,11 +381,11 @@ export function FeedbackResults() {
                       <div key={i} className="flex items-center justify-between p-2 bg-white rounded-xl border border-slate-200/80 text-xs">
                         <div className="flex items-center gap-2 min-w-0 pr-2">
                           {r.feedback_students?.avatar_id && (r.feedback_students.avatar_id.startsWith('http') || r.feedback_students.avatar_id.startsWith('data:') || r.feedback_students.avatar_id.startsWith('/')) ? (
-                            <img src={r.feedback_students.avatar_id} alt={r.feedback_students.name} className="w-5 h-5 rounded-full object-cover shrink-0" />
+                            <img src={r.feedback_students.avatar_id} alt={nameOf(r.student_id, r.feedback_students.name)} className="w-5 h-5 rounded-full object-cover shrink-0" />
                           ) : (
                             <span className="text-base shrink-0">{r.feedback_students?.avatar_id || '🎒'}</span>
                           )}
-                          <span className="font-bold text-slate-800 truncate">{r.feedback_students?.name || 'Diák'}</span>
+                          <span className="font-bold text-slate-800 truncate">{nameOf(r.student_id, r.feedback_students?.name || 'Diák')}</span>
                         </div>
                         <div className="flex gap-1.5 flex-wrap">
                           {r.scores.map((score, idx) => {

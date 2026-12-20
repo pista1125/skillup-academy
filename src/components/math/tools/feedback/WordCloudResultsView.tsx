@@ -4,6 +4,7 @@ import { collection, query, where, getDocs, doc, updateDoc } from 'firebase/fire
 import { format } from 'date-fns';
 import { hu } from 'date-fns/locale';
 import { Cloud, Users, Sparkles, MessageSquare, CheckCircle2, Calendar } from 'lucide-react';
+import { useStudentNames } from '@/services/studentNameService';
 import { WordCloudDisplay } from './WordCloudDisplay';
 import { aggregateWords, WordItem, WordCloudShape, WORD_CLOUD_SHAPES } from './wordCloudUtils';
 
@@ -20,6 +21,7 @@ interface StudentSubmission {
 }
 
 export function WordCloudResultsView({ session }: WordCloudResultsViewProps) {
+  const nameOf = useStudentNames();
   const [submissions, setSubmissions] = useState<StudentSubmission[]>([]);
   const [hiddenWords, setHiddenWords] = useState<string[]>(session.hidden_words || []);
   const [currentShape, setCurrentShape] = useState<WordCloudShape>(session.shape || 'cloud');
@@ -191,7 +193,7 @@ export function WordCloudResultsView({ session }: WordCloudResultsViewProps) {
                 className="bg-white p-2.5 rounded-xl border border-slate-200/80 text-xs space-y-1 shadow-2xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800 truncate">{sub.student_name}</span>
+                  <span className="font-bold text-slate-800 truncate">{nameOf(sub.student_id, sub.student_name)}</span>
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                 </div>
                 <div className="flex flex-wrap gap-1 pt-0.5">

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { useStudentNames } from '@/services/studentNameService';
 import { MATH_SURVEY_TEMPLATE } from '@/data/mathSurveyTemplate';
 import { SurveyResponse } from '@/types/surveyFeedback';
 import { format } from 'date-fns';
@@ -34,7 +35,13 @@ interface SurveyResultsViewProps {
 }
 
 export function SurveyResultsView({ session, onBack }: SurveyResultsViewProps) {
-  const [responses, setResponses] = useState<SurveyResponse[]>([]);
+  const nameOf = useStudentNames();
+  const [rawResponses, setResponses] = useState<SurveyResponse[]>([]);
+  // A névtelen kitöltés névtelen marad, a többinél a tanár saját neve látszik.
+  const responses = useMemo(
+    () => rawResponses.map(r => (r.is_anonymous ? r : { ...r, student_name: nameOf(r.student_id, r.student_name) })),
+    [rawResponses, nameOf]
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [activeSubTab, setActiveSubTab] = useState<'overview' | 'text_cards' | 'individual'>('overview');
   const [selectedResponse, setSelectedResponse] = useState<SurveyResponse | null>(null);
@@ -572,7 +579,7 @@ export function SurveyResultsView({ session, onBack }: SurveyResultsViewProps) {
                   <div className="flex items-center justify-between pb-2 border-b border-slate-200">
                     <div className="flex items-center gap-2">
                       <span className="font-black text-xs sm:text-sm text-slate-800">
-                        {selectedResponse.is_anonymous ? 'Névtelen diák kitöltése' : selectedResponse.student_name}
+                        {selectedResponse.is_anonymous ? 'Névtelen diák kitöltése' : nameOf(selectedResponse.student_id, selectedResponse.student_name)}
                       </span>
                       {selectedResponse.is_anonymous && (
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">

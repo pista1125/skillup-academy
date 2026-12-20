@@ -1,4 +1,5 @@
 import { db } from '@/lib/firebase';
+import { resolveStudentName, subscribeStudentNames, type StudentNames } from '@/services/studentNameService';
 import { 
   collection, 
   doc, 
@@ -18,7 +19,12 @@ import {
 export interface ClassStudent {
   userId: string;
   userCode: string;
+  /** Megjelenítendő név: a tanár saját neve a diákra, ennek hiányában a profilnév. */
   name: string;
+  /** A diák profilneve – a diákok által is olvasható adatokba csak ez írható. */
+  profileName?: string;
+  /** A tanár saját neve a diákra (csak ő látja). */
+  customName?: string;
   email: string;
   avatarUrl?: string;
   addedAt: string;
@@ -34,6 +40,30 @@ export interface TeacherClass {
 
 const COLLECTION_NAME = 'teacher_classes';
 
+type ProfileInfo = { full_name?: string; username?: string; email?: string; avatar_url?: string };
+
+/** A névsor kiegészítése a friss profiladatokkal és a tanár saját neveivel, névsorba rendezve. */
+export function mergeClassStudents(
+  students: ClassStudent[],
+  profiles: Map<string, ProfileInfo>,
+  names: StudentNames
+): ClassStudent[] {
+  return students
+    .map(st => {
+      const prof = st.userId ? profiles.get(st.userId) : null;
+      const profileName = prof?.full_name?.trim() || prof?.username?.trim() || st.name;
+      return {
+        ...st,
+        name: resolveStudentName(names, st.userId, profileName),
+        profileName,
+        customName: resolveStudentName(names, st.userId, '') || undefined,
+        email: prof?.email?.trim() || st.email,
+        avatarUrl: prof?.avatar_url || st.avatarUrl
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'hu'));
+}
+
 /**
  * Subscribes to all classes owned by a teacher in real-time.
  */
@@ -46,30 +76,29 @@ export function subscribeTeacherClasses(
   const q = query(colRef, where('teacherId', '==', teacherId));
 
   let rawClasses: TeacherClass[] = [];
-  let profilesMap = new Map<string, { full_name?: string; username?: string; email?: string; avatar_url?: string }>();
+  let profilesMap = new Map<string, ProfileInfo>();
   let hasReceivedClasses = false;
+  let studentNames: StudentNames | null = null;
 
   const emitMerged = () => {
-    if (!hasReceivedClasses) return;
+    if (!hasReceivedClasses || !studentNames) return;
+    const names = studentNames;
     const enriched = rawClasses.map(c => ({
       ...c,
-      students: (c.students || []).map(st => {
-        const prof = st.userId ? profilesMap.get(st.userId) : null;
-        return {
-          ...st,
-          name: prof?.full_name?.trim() || prof?.username?.trim() || st.name,
-          email: prof?.email?.trim() || st.email,
-          avatarUrl: prof?.avatar_url || st.avatarUrl
-        };
-      })
+      students: mergeClassStudents(c.students || [], profilesMap, names)
     }));
     onData(enriched);
   };
 
+  const unsubNames = subscribeStudentNames(teacherId, (names) => {
+    studentNames = names;
+    emitMerged();
+  });
+
   const unsubProfiles = onSnapshot(
     collection(db, 'profiles'),
     (profSnap) => {
-      const nextMap = new Map<string, { full_name?: string; username?: string; email?: string; avatar_url?: string }>();
+      const nextMap = new Map<string, ProfileInfo>();
       profSnap.forEach(d => {
         const pData = d.data();
         nextMap.set(d.id, {
@@ -112,6 +141,7 @@ export function subscribeTeacherClasses(
   );
 
   return () => {
+    unsubNames();
     unsubProfiles();
     unsubClasses();
   };
@@ -198,7 +228,7 @@ export async function updateTeacherClassName(classId: string, newName: string): 
 export async function addStudentToClassByCode(
   classId: string,
   userCode: string
-): Promise<{ success: boolean; studentName?: string; error?: string }> {
+): Promise<{ success: boolean; studentName?: string; studentUid?: string; error?: string }> {
   const cleanCode = userCode.replace(/\s+/g, '').trim();
 
   if (!cleanCode || cleanCode.length !== 6 || !/^\d{6}$/.test(cleanCode)) {
@@ -257,7 +287,7 @@ export async function addStudentToClassByCode(
     const updatedList = [...existingStudents, newStudent].sort((a, b) => a.name.localeCompare(b.name));
     await updateDoc(classDocRef, { students: updatedList });
 
-    return { success: true, studentName: studentProfile.name };
+    return { success: true, studentName: studentProfile.name, studentUid: studentProfile.userId };
   } catch (error: any) {
     console.error('Error adding student by code:', error);
     return { success: false, error: error.message || 'Hiba történt a diák hozzáadása közben.' };

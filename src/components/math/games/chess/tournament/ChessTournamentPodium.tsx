@@ -8,6 +8,7 @@ import { chessTournamentRanking } from '@/lib/chess/chessTournamentResults';
 import confetti from 'canvas-confetti';
 import { ChessTournament, TournamentParticipant } from '@/lib/chess/ChessTournamentService';
 import { cn } from '@/lib/utils';
+import { useStudentNames } from '@/services/studentNameService';
 
 interface ChessTournamentPodiumProps {
   tournament: ChessTournament;
@@ -20,6 +21,7 @@ export default function ChessTournamentPodium({
   onBackToLobby,
   onNewTournament
 }: ChessTournamentPodiumProps) {
+  const nameOf = useStudentNames();
   useEffect(() => {
     // Fire festive fireworks confetti
     const duration = 4 * 1000;
@@ -54,7 +56,7 @@ export default function ChessTournamentPodium({
 
   // oklevelek: a dobogósok közül a valódi játékosoknak (robotnak nem)
   const certFor = (p: TournamentParticipant, place: number, label: string): CertificateData => ({
-    name: p.name,
+    name: nameOf(p.id, p.name),
     place,
     title: tournament.title || 'Sakkbajnokság',
     event: 'sakkbajnokságon',

@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Crown, Power, Printer, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useStudentNames } from '@/services/studentNameService';
 import { saveTournamentEntry, type SpeedMathSession } from '@/services/speedMathService';
 import type { Badge, TrophySummary } from '../engine/badges';
 import { teamOf } from '../teams';
@@ -26,6 +27,7 @@ interface Props {
 }
 
 export function TournamentCeremony({ session, results, myUid, isHost, recordTrophy, onClose, onExit }: Props) {
+  const nameOf = useStudentNames();
   const [step, setStep] = useState(0);
   const [newBadges, setNewBadges] = useState<Badge[]>([]);
   const { rows, teamRows, totalRounds } = results;
@@ -74,7 +76,7 @@ export function TournamentCeremony({ session, results, myUid, isHost, recordTrop
   }, [me, rows.length, session.id, title, totalRounds, teamRows, recordTrophy]);
 
   const print = (list: ResultRow[]) => {
-    if (!printCertificates(list.map((r) => certificateFor(session, r)))) {
+    if (!printCertificates(list.map((r) => certificateFor(session, { ...r, name: nameOf(r.uid, r.name) })))) {
       toast.error('A böngésző letiltotta az új ablakot – engedélyezd a felugró ablakokat.');
     }
   };

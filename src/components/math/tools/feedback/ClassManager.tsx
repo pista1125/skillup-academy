@@ -29,6 +29,8 @@ import {
   TeacherClass,
   ClassStudent
 } from '@/services/teacherClassService';
+import { cleanStudentName, saveStudentName, STUDENT_NAME_MAX } from '@/services/studentNameService';
+import { StudentNameEditor } from '@/components/teacher/StudentNameEditor';
 
 export default function ClassManager() {
   const { user } = useAuth();
@@ -39,6 +41,7 @@ export default function ClassManager() {
   
   // Student addition state
   const [studentCodeInput, setStudentCodeInput] = useState('');
+  const [studentNameInput, setStudentNameInput] = useState('');
   const [isAddingStudent, setIsAddingStudent] = useState(false);
   const [studentSearchFilter, setStudentSearchFilter] = useState('');
 
@@ -147,8 +150,16 @@ export default function ClassManager() {
     try {
       const result = await addStudentToClassByCode(selectedClassId, cleanCode);
       if (result.success) {
-        toast.success(`✓ ${result.studentName || 'Diák'} sikeresen hozzáadva az osztályhoz!`);
+        const ownName = cleanStudentName(studentNameInput);
         setStudentCodeInput('');
+        setStudentNameInput('');
+        toast.success(`✓ ${ownName || result.studentName || 'Diák'} sikeresen hozzáadva az osztályhoz!`);
+        if (ownName && user && result.studentUid) {
+          await saveStudentName(user.uid, result.studentUid, ownName).catch((e) => {
+            console.error(e);
+            toast.error('A diák bekerült az osztályba, de a saját nevet nem sikerült menteni. A ceruza ikonnal újra megadhatod.');
+          });
+        }
       } else {
         toast.error(result.error || 'Nem sikerült hozzáadni a diákot.');
       }
@@ -405,6 +416,16 @@ export default function ClassManager() {
                   </Button>
                 </div>
 
+                <Input
+                  placeholder="Saját név a diákhoz, pl. Kovács Anna (nem kötelező, csak te látod)"
+                  aria-label="Saját név a diákhoz (nem kötelező)"
+                  value={studentNameInput}
+                  onChange={(e) => setStudentNameInput(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleAddStudent()}
+                  maxLength={STUDENT_NAME_MAX}
+                  className="h-9 text-xs sm:text-sm bg-white rounded-xl border-slate-300"
+                />
+
                 <p className="text-[10px] text-slate-500 flex items-center gap-1 pt-0.5">
                   <span>💡</span>
                   <span>A diákok a saját profiljukban vagy a fejlécben látják a személyes 6 jegyű kódjukat.</span>
@@ -460,9 +481,7 @@ export default function ClassManager() {
                               )}
                             </div>
                             <div className="min-w-0">
-                              <p className="font-bold text-xs text-slate-800 truncate leading-tight">
-                                {student.name}
-                              </p>
+                              <StudentNameEditor student={student} className="font-bold text-xs text-slate-800 leading-tight" />
                               <div className="flex items-center gap-1.5 mt-0.5">
                                 <span className="font-mono text-[10px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 border border-slate-200">
                                   #{student.userCode}

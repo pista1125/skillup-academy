@@ -11,6 +11,7 @@ import {
   TeacherClass, 
   subscribeTeacherClasses 
 } from '@/services/teacherClassService';
+import { useStudentNames } from '@/services/studentNameService';
 import { exportCompetencySubmissionToPDF, formatAnswer } from '@/utils/competencyPdfExport';
 import { toast } from 'sonner';
 import { 
@@ -60,6 +61,7 @@ interface TeacherTestResultsViewProps {
 export default function TeacherTestResultsView({ onBackToBrowse, grade, practiceTestCount }: TeacherTestResultsViewProps) {
   const { user, profile } = useAuth();
   const navigate = useNavigate();
+  const nameOf = useStudentNames();
 
   const [allSubmissions, setSubmissions] = useState<CompetencyTestSubmission[]>([]);
   const submissions = useMemo(
@@ -67,7 +69,11 @@ export default function TeacherTestResultsView({ onBackToBrowse, grade, practice
     [allSubmissions, grade]
   );
   const [loading, setLoading] = useState(true);
-  const [selectedSubmission, setSelectedSubmission] = useState<CompetencyTestSubmission | null>(null);
+  const [openSubmission, setSelectedSubmission] = useState<CompetencyTestSubmission | null>(null);
+  const selectedSubmission = useMemo(
+    () => openSubmission && { ...openSubmission, studentName: nameOf(openSubmission.userId, openSubmission.studentName) },
+    [openSubmission, nameOf]
+  );
   const [modalFilter, setModalFilter] = useState<'all' | 'wrong' | 'correct'>('all');
 
   // Teacher classes
@@ -177,7 +183,7 @@ export default function TeacherTestResultsView({ onBackToBrowse, grade, practice
           c.students?.some(st => 
             (st.userId && s.userId && st.userId === s.userId) ||
             (st.email && s.studentEmail && st.email.toLowerCase() === s.studentEmail.toLowerCase()) ||
-            (st.name && s.studentName && st.name.toLowerCase() === s.studentName.toLowerCase())
+            (s.studentName && (st.profileName ?? st.name)?.toLowerCase() === s.studentName.toLowerCase())
           )
         );
       });
@@ -186,8 +192,9 @@ export default function TeacherTestResultsView({ onBackToBrowse, grade, practice
       list = [];
     }
 
-    return list;
-  }, [submissions, teacherClasses, allowedStudentIds, isMainAdmin, classFilter]);
+    // A szűrés után a tanár saját neveivel (lista, keresés, rendezés, PDF)
+    return list.map(s => ({ ...s, studentName: nameOf(s.userId, s.studentName) }));
+  }, [submissions, teacherClasses, allowedStudentIds, isMainAdmin, classFilter, nameOf]);
 
   // Summary statistics calculated strictly from the teacher's visible student submissions
   const stats = useMemo(() => {
@@ -241,7 +248,7 @@ export default function TeacherTestResultsView({ onBackToBrowse, grade, practice
         return a.percentage - b.percentage;
       }
       if (sortBy === 'name_asc') {
-        return a.studentName.localeCompare(b.studentName);
+        return a.studentName.localeCompare(b.studentName, 'hu');
       }
       return 0;
     });

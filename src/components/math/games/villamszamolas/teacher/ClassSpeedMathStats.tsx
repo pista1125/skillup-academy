@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import type { TeacherClass } from '@/services/teacherClassService';
+import { useStudentNames } from '@/services/studentNameService';
 import {
   fetchHostSessions,
   fetchResultsForUsers,
@@ -457,6 +458,7 @@ function MultiplicationHeatmap({
 }
 
 function SessionHistory({ sessions }: { sessions: SpeedMathSession[] }) {
+  const nameOf = useStudentNames();
   const [open, setOpen] = useState<string | null>(null);
   const withRounds = sessions.filter((s) => (s.rounds?.length ?? 0) > 0);
   return (
@@ -483,7 +485,7 @@ function SessionHistory({ sessions }: { sessions: SpeedMathSession[] }) {
                       </span>
                     </span>
                     <span className="flex items-center gap-2 text-xs text-slate-500">
-                      {r.standings[0] && <>🥇 {r.standings[0].name} ({r.standings[0].score})</>}
+                      {r.standings[0] && <>🥇 {nameOf(r.standings[0].uid, r.standings[0].name)} ({r.standings[0].score})</>}
                       <ChevronDown className={cn('w-4 h-4 transition-transform', isOpen && 'rotate-180')} />
                     </span>
                   </button>
@@ -497,7 +499,7 @@ function SessionHistory({ sessions }: { sessions: SpeedMathSession[] }) {
                           <li key={i} className="flex justify-between gap-3">
                             <span>
                               <b className="inline-block w-6 text-slate-400">{i + 1}.</b>
-                              {p.name}
+                              {nameOf(p.uid, p.name)}
                               {p.uid === null && <span className="ml-1 text-[10px] uppercase text-slate-400">vendég</span>}
                             </span>
                             <span className="tabular-nums">

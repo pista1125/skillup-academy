@@ -77,6 +77,8 @@ import {
   addStudentToClassByCode, 
   removeStudentFromClass
 } from '@/services/teacherClassService';
+import { cleanStudentName, saveStudentName, STUDENT_NAME_MAX } from '@/services/studentNameService';
+import { StudentNameEditor } from '@/components/teacher/StudentNameEditor';
 import { updateStudentCompetencySubmissionsName } from '@/services/competencySubmissionService';
 import { 
   subscribeUserProgress, 
@@ -180,6 +182,7 @@ export default function ProfilePage() {
   const [isCreatingClass, setIsCreatingClass] = useState(false);
   const [showAddClassInput, setShowAddClassInput] = useState(false);
   const [studentCodeInput, setStudentCodeInput] = useState('');
+  const [studentNameInput, setStudentNameInput] = useState('');
   const [isAddingStudent, setIsAddingStudent] = useState(false);
   const [classViewMode, setClassViewMode] = useState<'roster' | 'quiz_matrix' | 'speedmath' | 'admission' | 'graduation' | 'assignments'>('roster');
   /** A Felvételi nézet gyenge pontjaiból előkészített új feladat (a Feladatok nézet nyitja meg). */
@@ -451,8 +454,16 @@ export default function ProfilePage() {
     try {
       const res = await addStudentToClassByCode(selectedClassId, studentCodeInput.trim());
       if (res.success) {
-        toast.success(`Diák sikeresen hozzáadva: ${res.studentName}! 🎉`);
+        const ownName = cleanStudentName(studentNameInput);
         setStudentCodeInput('');
+        setStudentNameInput('');
+        toast.success(`Diák sikeresen hozzáadva: ${ownName || res.studentName}! 🎉`);
+        if (ownName && user && res.studentUid) {
+          await saveStudentName(user.uid, res.studentUid, ownName).catch((e) => {
+            console.error(e);
+            toast.error('A diák bekerült az osztályba, de a saját nevet nem sikerült menteni. A ceruza ikonnal újra megadhatod.');
+          });
+        }
       } else {
         toast.error(res.error || 'Nem sikerült hozzáadni a diákot.');
       }
@@ -1605,6 +1616,15 @@ export default function ProfilePage() {
                                   )}
                                 </Button>
                               </div>
+                              <Input
+                                placeholder="Saját név a diákhoz, pl. Kovács Anna (nem kötelező, csak te látod)"
+                                aria-label="Saját név a diákhoz (nem kötelező)"
+                                value={studentNameInput}
+                                onChange={(e) => setStudentNameInput(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && handleAddStudent()}
+                                maxLength={STUDENT_NAME_MAX}
+                                className="mt-2 h-10 rounded-xl text-sm bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-2xs"
+                              />
                               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1">
                                 <span>💡</span> 
                                 <em>A diák a saját profiljában látja a személyes 6 jegyű kódját (pl. a fenti bal oldalsávban).</em>
@@ -1645,9 +1665,7 @@ export default function ProfilePage() {
                                         )}
                                       </div>
                                       <div className="min-w-0 truncate">
-                                        <div className="font-black text-sm text-slate-800 dark:text-slate-100 truncate">
-                                          {student.name}
-                                        </div>
+                                        <StudentNameEditor student={student} className="font-black text-sm text-slate-800 dark:text-slate-100" />
                                         <div className="flex items-center gap-1.5 mt-0.5">
                                           <span className="font-mono text-[10px] font-black bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 px-1.5 py-0.5 rounded border border-indigo-200/70 dark:border-indigo-800">
                                             🔑 {student.userCode}

@@ -11,6 +11,7 @@ import {
   type SpeedMathSession,
   type TournamentEntry,
 } from '@/services/speedMathService';
+import { useStudentNames } from '@/services/studentNameService';
 import { printCertificates, type CertificateData } from '../../shared/certificate';
 import type { ChessTournament } from '@/lib/chess/ChessTournamentService';
 import { chessTournamentRanking, fetchMyFinishedChessTournaments } from '@/lib/chess/chessTournamentResults';
@@ -170,6 +171,7 @@ export function TournamentHistory() {
 }
 
 function TournamentDetail({ session, myUid, onBack }: { session: SpeedMathSession; myUid: string; onBack: () => void }) {
+  const nameOf = useStudentNames();
   const results = useMemo(() => tournamentResults(session), [session]);
   const isHost = session.hostId === myUid;
   const me = results.rows.find((r) => r.uid === myUid) ?? null;
@@ -177,7 +179,7 @@ function TournamentDetail({ session, myUid, onBack }: { session: SpeedMathSessio
   const unfinished = results.playedRounds < results.totalRounds;
 
   const print = (list: ResultRow[]) => {
-    if (!printCertificates(list.map((r) => certificateFor(session, r, date)))) {
+    if (!printCertificates(list.map((r) => certificateFor(session, { ...r, name: nameOf(r.uid, r.name) }, date)))) {
       toast.error('A böngésző letiltotta az új ablakot – engedélyezd a felugró ablakokat.');
     }
   };
@@ -234,13 +236,14 @@ function TournamentDetail({ session, myUid, onBack }: { session: SpeedMathSessio
 }
 
 function ChessDetail({ tournament: t, myUid, onBack }: { tournament: ChessTournament; myUid: string; onBack: () => void }) {
+  const nameOf = useStudentNames();
   const ranking = useMemo(() => chessTournamentRanking(t), [t]);
   const isHost = t.host_id === myUid;
   const me = ranking.find((r) => r.participant.id === myUid) ?? null;
   const date = new Date(t.updated_at || t.created_at);
   const real = ranking.filter((r) => !r.participant.is_bot);
   const cert = (r: (typeof ranking)[number]): CertificateData => ({
-    name: r.participant.name,
+    name: nameOf(r.participant.id, r.participant.name),
     place: r.place,
     title: t.title || 'Sakkbajnokság',
     event: 'sakkbajnokságon',

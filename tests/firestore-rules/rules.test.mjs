@@ -438,6 +438,20 @@ test('barátok: törölni (elutasítás/visszavonás/barát törlése) csak az �
   await assertSucceeds(deleteDoc(doc(as('student2'), 'friends/req1')));
 });
 
+test('saját diáknevek: csak az adott tanár olvassa, és csak jóváhagyott tanár írja', async () => {
+  const names = (uid) => ({ teacherId: uid, names: { student1: 'Kovács Anna' }, updatedAt: '2026-12-20' });
+  await assertSucceeds(setDoc(doc(as('teacherOk'), 'teacher_student_names/teacherOk'), names('teacherOk'), { merge: true }));
+  await assertSucceeds(setDoc(doc(admin(), 'teacher_student_names/adminUid'), names('adminUid'), { merge: true }));
+  await assertSucceeds(getDoc(doc(as('teacherOk'), 'teacher_student_names/teacherOk')));
+  for (const db of [as('student1'), as('teacherLegacy'), admin(), guest()]) {
+    await assertFails(getDoc(doc(db, 'teacher_student_names/teacherOk')));
+  }
+  await assertFails(setDoc(doc(as('teacherLegacy'), 'teacher_student_names/teacherOk'), names('teacherOk')));
+  await assertFails(setDoc(doc(as('student1'), 'teacher_student_names/student1'), names('student1')));
+  await assertFails(setDoc(doc(as('teacherExpired'), 'teacher_student_names/teacherExpired'), names('teacherExpired')));
+  await assertFails(setDoc(doc(as('teacherOk'), 'teacher_student_names/teacherOk'), { ...names('teacherOk'), extra: 1 }));
+});
+
 test('ismeretlen gyűjtemény: alapból tiltott', async () => {
   await assertFails(setDoc(doc(as('student1'), 'valami_uj/x'), { a: 1 }));
   await assertFails(getDoc(doc(as('student1'), 'valami_uj/x')));

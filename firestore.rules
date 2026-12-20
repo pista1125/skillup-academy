@@ -98,6 +98,20 @@ service cloud.firestore {
         && (resource.data.teacherId == request.auth.uid || isAdmin());
     }
 
+    // A tanár saját nevei a diákjaira ({ teacherId, names: { <diák uid>: név }, updatedAt }).
+    // Csak az adott tanár látja – szándékosan nem a (mindenki által olvasható) teacher_classes része.
+    match /teacher_student_names/{teacherId} {
+      allow read: if isSelf(teacherId);
+      allow create, update: if isSelf(teacherId)
+        && (isApprovedTeacher() || isAdmin())
+        && request.resource.data.keys().hasOnly(['teacherId', 'names', 'updatedAt'])
+        && request.resource.data.teacherId == teacherId
+        && request.resource.data.names is map
+        && request.resource.data.names.size() <= 2000
+        && request.resource.data.updatedAt is string;
+      allow delete: if isSelf(teacherId);
+    }
+
     // ---------- Előfizetés és tanári licenc (csak Cloud Function írja) ----------
     match /subscriptions/{subId} {
       allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);

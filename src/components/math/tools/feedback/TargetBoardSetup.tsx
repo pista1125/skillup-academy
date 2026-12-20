@@ -5,6 +5,7 @@ import {
   addDoc 
 } from 'firebase/firestore';
 import { useAuth } from '@/contexts/AuthContext';
+import { publicStudentName } from '@/services/studentNameService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -197,7 +198,7 @@ export function TargetBoardSetup({ onStart, onStartGame, onSwitchToClasses }: Ta
         feedback_mode: feedbackMode,
         students: students.map(s => ({
           id: s.userId,
-          name: s.name,
+          name: publicStudentName(s),
           userCode: s.userCode,
           avatar_id: s.avatarUrl || '🎒'
         })),
@@ -217,7 +218,7 @@ export function TargetBoardSetup({ onStart, onStartGame, onSwitchToClasses }: Ta
                 session_id: createdSession.id,
                 student_id: s.userId,
                 profile_id: s.userId,
-                student_name: s.name,
+                student_name: publicStudentName(s),
                 student_avatar: s.avatarUrl || '🎒',
                 status: 'unread',
                 created_at: now

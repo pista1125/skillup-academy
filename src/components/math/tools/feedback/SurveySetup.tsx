@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { db } from '@/lib/firebase';
 import { collection, addDoc } from 'firebase/firestore';
 import { useAuth } from '@/contexts/AuthContext';
+import { publicStudentName } from '@/services/studentNameService';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -89,7 +90,7 @@ export function SurveySetup({ onSurveyCreated, onSwitchToClasses }: SurveySetupP
         created_at: now,
         students: students.map(s => ({
           id: s.userId,
-          name: s.name,
+          name: publicStudentName(s),
           userCode: s.userCode,
           avatar_id: s.avatarUrl || '🎒'
         }))
@@ -107,7 +108,7 @@ export function SurveySetup({ onSurveyCreated, onSwitchToClasses }: SurveySetupP
               session_id: createdSession.id,
               student_id: s.userId,
               profile_id: s.userId,
-              student_name: s.name,
+              student_name: publicStudentName(s),
               tool_type: 'survey',
               class_name: selectedClass?.name,
               lesson_info: surveyTitle.trim(),
