@@ -515,4 +515,69 @@ describe('próbaérettségi – számszerű ellenőrzés', () => {
     near(solveAll((p) => sq(p) - 36, -30, 5.99), finals(E, 9, 'b'));
     near(finals(E, 9, 'c'), [Math.min(...range(-3000, 599).map((i) => sq(i / 100)))]);
   });
+
+  it('3. emelt szint', () => {
+    const K = 'proba_3_emelt';
+    near(solveAll((x) => 5 ** (x + 1) + 5 ** (1 - x) - 26, -5, 5), finals(K, 1, 'a'));
+    const pairs = range(-5, 5).flatMap((x) => range(-5, 5).map((y) => [x, y])).filter(([x, y]) => x * x + y * y === 25 && x * y === 12);
+    expect(pairs).toEqual([[-4, -3], [-3, -4], [3, 4], [4, 3]]);
+    const five = range(1, 20).flatMap((a) => range(a, 20).flatMap((b) => range(b, 20).flatMap((c) => range(c, 20).map((d) => [a, b, c, d, 30 - a - b - c - d]))));
+    const good = five.filter((v) => {
+      const cnt = (x: number) => v.filter((y) => y === x).length;
+      return v[4] >= v[3] && v[2] === 7 && v[4] - v[0] === 8 && v.every((x) => x === 9 || cnt(x) < cnt(9));
+    });
+    expect(good).toEqual([[1, 4, 7, 9, 9]]);
+    const stat = (v: number[]) => {
+      const m = v.reduce((a, b) => a + b, 0) / v.length;
+      return [m, Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length)];
+    };
+    const data = [...Array(10).fill(9), ...Array(10).fill(15)] as number[];
+    expect(stat(data)).toEqual([12, 3]);
+    near(finals(K, 2, 'b'), [stat([...data, 12, 12])[1]]);
+    near(finals(K, 2, 'c'), stat(data.map((x) => 1.5 * x + 4)));
+    // a telek koordinátákkal: A(0;0), D(80;0)
+    const B = [50 * Math.cos(rad(60)), 50 * Math.sin(rad(60))];
+    const dist = (p: number[], q: number[]) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    expect(dist(B, [80, 0])).toBeCloseTo(70);
+    const BC = (70 * Math.sin(rad(75))) / Math.sin(rad(60));
+    const dir = Math.atan2(-B[1], 80 - B[0]) + rad(45);
+    const C = [B[0] + BC * Math.cos(dir), B[1] + BC * Math.sin(dir)];
+    near(finals(K, 3, 'b'), [BC, dist(C, [80, 0])], 2);
+    near(finals(K, 3, 'c'), [(80 * C[1] + C[0] * B[1] - B[0] * C[1]) / 2], 0);
+    near(finals(K, 3, 'd'), [dist(C, [0, 0])], 1);
+    const [a1, d] = finals(K, 4, 'a');
+    const sum = (i: number, j: number) => range(i, j).reduce((s, n) => s + a1 + (n - 1) * d, 0);
+    expect([sum(1, 10), sum(11, 20)]).toEqual([160, 360]);
+    expect([2 + 18, 6 + 54]).toEqual([20, 60]);
+    expect(range(1, 30).find((n) => range(0, n - 1).reduce((s, i) => s + 2 * 3 ** i, 0) > 1e6)).toBe(finals(K, 4, 'b')[0]);
+    const f = (x: number) => x ** 4 - 8 * x * x;
+    near(solveAll((x) => f(x + 1e-3) - 2 * f(x) + f(x - 1e-3), -3, 3), finals(K, 5, 'b'));
+    const N = 20000;
+    const w = (2 * Math.sqrt(8)) / N;
+    near(finals(K, 5, 'c'), [range(0, N - 1).reduce((s, i) => s - f(-Math.sqrt(8) + (i + 0.5) * w) * w, 0)], 2);
+    const nums = range(10000, 54321).filter((x) => /^[0-5]{5}$/.test(String(x)) && new Set(String(x)).size === 5);
+    expect(finals(K, 6, 'a')).toEqual([nums.filter((x) => x % 5 === 0).length]);
+    expect(finals(K, 6, 'b')).toEqual([nums.filter((x) => x % 3 === 0).length]);
+    expect(finals(K, 6, 'c')).toEqual([range(1, 1000).filter((x) => gcd(x, 30) === 1).length]);
+    expect(finals(K, 6, 'd')).toEqual([range(0, 255).filter((m) => m.toString(2).replace(/0/g, '').length >= 3).length]);
+    const argmin = (g: (x: number) => number, xs: number[]) => xs.reduce((b, x) => (g(x) < g(b) ? x : b));
+    const x0 = argmin((x) => x * x + 128 / x, range(1, 1000).map((i) => i / 100));
+    near(finals(K, 7, 'a'), [x0, 32 / x0 ** 2]);
+    const F = (q: number) => 2 * Math.PI * q * q + 2000 / q;
+    const r0 = argmin(F, range(1, 100000).map((i) => i / 10000));
+    near(finals(K, 7, 'b'), [r0, F(r0)], 2);
+    near([1000 / (r0 * r0 * Math.PI)], [2 * r0]);
+    const pos = 0.02 * 0.95 + 0.98 * 0.1;
+    near(finals(K, 8, 'a'), [pos]);
+    near(finals(K, 8, 'b'), [(0.02 * 0.95) / pos]);
+    near(finals(K, 8, 'c'), [range(0, 1023).map((m) => m.toString(2).replace(/0/g, '').length).filter((h) => h >= 2).reduce((s, h) => s + 0.1 ** h * 0.9 ** (10 - h), 0)]);
+    expect(finals(K, 8, 'd')).toEqual([5]);
+    near(finals(K, 8, 'e'), [(0.02 * 0.95 ** 2) / (0.02 * 0.95 ** 2 + 0.98 * 0.1 ** 2)]);
+    // Erdős–Gallai-feltétel: a megadott fokszámsorozathoz nincs gráf
+    const deg = [6, 6, 5, 4, 3, 2, 2];
+    const graphic = range(1, 7).every((k) => deg.slice(0, k).reduce((s, x) => s + x, 0) <= k * (k - 1) + deg.slice(k).reduce((s, x) => s + Math.min(x, k), 0));
+    expect(deg.reduce((s, x) => s + x, 0) % 2).toBe(0);
+    expect(graphic).toBe(false);
+    expect(finals(K, 9, 'd')).toEqual([(5 * 4) / 2 / 2]);
+  });
 });

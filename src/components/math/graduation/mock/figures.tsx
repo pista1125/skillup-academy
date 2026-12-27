@@ -14,6 +14,7 @@ export function Plot({
   x: [x0, x1],
   y: [y0, y1],
   unit = 34,
+  unitY = unit,
   curves = [],
   shade,
   circles = [],
@@ -25,6 +26,8 @@ export function Plot({
   x: [number, number];
   y: [number, number];
   unit?: number;
+  /** az y tengely egysége, ha eltér az x tengelyétől (körrel együtt ne használd) */
+  unitY?: number;
   curves?: { f: (x: number) => number; from?: number; to?: number; color?: string; dashed?: boolean }[];
   /** a görbe és az x tengely (vagy a `g` görbe) közötti satírozott terület */
   shade?: { f: (x: number) => number; g?: (x: number) => number; from: number; to: number };
@@ -38,9 +41,9 @@ export function Plot({
   const id = useId().replace(/:/g, '');
   const pad = 16;
   const W = (x1 - x0) * unit + 2 * pad;
-  const H = (y1 - y0) * unit + 2 * pad;
+  const H = (y1 - y0) * unitY + 2 * pad;
   const X = (v: number) => pad + (v - x0) * unit;
-  const Y = (v: number) => pad + (y1 - v) * unit;
+  const Y = (v: number) => pad + (y1 - v) * unitY;
   const sample = (f: (x: number) => number, a: number, b: number) =>
     Array.from({ length: 241 }, (_, i) => a + ((b - a) * i) / 240).map((t) => `${X(t).toFixed(2)},${Y(f(t)).toFixed(2)}`);
   const ints = (a: number, b: number) => Array.from({ length: Math.floor(b) - Math.ceil(a) + 1 }, (_, i) => Math.ceil(a) + i);
@@ -818,6 +821,97 @@ export function BoxPlots({ boxes, to, label }: { boxes: Box[]; to: number; label
       <text x={X(to / 2)} y={base + 46} fontSize="16" fontWeight="bold" textAnchor="middle" fill={INK}>
         {label}
       </text>
+    </svg>
+  );
+}
+
+/** Az ABCD telek: AB = 50 m, AD = 80 m, a szögek 60°, 45° és 75° (arányos rajz). */
+export function QuadLotFigure() {
+  const rad = Math.PI / 180;
+  const k = 3.4;
+  const at = (p: Pt, deg: number, l: number): Pt => [p[0] + l * k * Math.cos(deg * rad), p[1] - l * k * Math.sin(deg * rad)];
+  const A: Pt = [32, 272];
+  const D = at(A, 0, 80);
+  const B = at(A, 60, 50);
+  // a BD egyenes iránya D-ből nézve; a C pont a D-nél 75°-kal jobbra elforgatott félegyenesen van
+  const db = 180 - Math.acos((80 ** 2 + 70 ** 2 - 50 ** 2) / (2 * 80 * 70)) / rad;
+  const C = at(D, db - 75, (70 * Math.sin(45 * rad)) / Math.sin(60 * rad));
+  const arc = (p: Pt, from: number, to: number, rr: number) => `M ${at(p, from, rr / k).join(' ')} A ${rr} ${rr} 0 0 0 ${at(p, to, rr / k).join(' ')}`;
+  const mark = (p: Pt, deg: number, d: number, t: string) => {
+    const [x, y] = at(p, deg, d / k);
+    return <Label x={x} y={y + 5} color={ACCENT}>{t}</Label>;
+  };
+  return (
+    <svg viewBox="0 74 415 226" className="w-full h-auto" role="img" aria-label="az ABCD négyszög a BD átlóval">
+      <polygon points={poly(A, D, C, B)} fill={FILL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <line x1={B[0]} y1={B[1]} x2={D[0]} y2={D[1]} stroke={ACCENT} strokeWidth="2" strokeDasharray="6 4" />
+      <g fill="none" stroke={ACCENT} strokeWidth="1.8">
+        <path d={arc(A, 0, 60, 30)} />
+        <path d={arc(D, db - 75, db, 30)} />
+        <path d={arc(B, db - 180, db - 135, 34)} />
+      </g>
+      {mark(A, 30, 48, '60°')}
+      {mark(D, db - 37, 48, '75°')}
+      {mark(B, db - 157.5, 54, '45°')}
+      <Label x={168} y={292}>80 m</Label>
+      <Label x={52} y={190}>50 m</Label>
+      <Label x={18} y={278}>A</Label>
+      <Label x={B[0] - 8} y={B[1] - 8}>B</Label>
+      <Label x={C[0] + 12} y={C[1] - 4}>C</Label>
+      <Label x={D[0] + 14} y={D[1] + 6}>D</Label>
+    </svg>
+  );
+}
+
+/** Felül nyitott, négyzet alapú hasáb és zárt henger vázlata. */
+export function OpenBoxFigure() {
+  const [A, B, C, D]: Pt[] = [[20, 158], [130, 158], [172, 122], [62, 122]];
+  const up = ([x, y]: Pt): Pt => [x, y - 62];
+  return (
+    <svg viewBox="0 0 340 200" className="w-full h-auto" role="img" aria-label="felül nyitott négyzetes hasáb és zárt henger">
+      <polygon points={poly(A, B, C, up(C), up(B), up(A))} fill={FILL} />
+      <g fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="6 4">
+        <polyline points={poly(A, D, C)} />
+        <polyline points={poly(D, up(D))} />
+      </g>
+      <g fill="none" stroke={INK} strokeWidth="2" strokeLinejoin="round">
+        <polygon points={poly(up(A), up(B), up(C), up(D))} fill="#ffffff" />
+        <polyline points={poly(up(A), A, B, C, up(C))} />
+        <polyline points={poly(B, up(B))} />
+      </g>
+      <Label x={75} y={176} color={ACCENT}>x</Label>
+      <Label x={160} y={156} color={ACCENT}>x</Label>
+      <Label x={184} y={98} color={ACCENT}>m</Label>
+      <path d="M 222 50 V 146 A 45 13 0 0 0 312 146 V 50" fill={FILL} stroke={INK} strokeWidth="2" />
+      <path d="M 222 146 A 45 13 0 0 1 312 146" fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="6 4" />
+      <ellipse cx="267" cy="50" rx="45" ry="13" fill="#ede9fe" stroke={INK} strokeWidth="2" />
+      <line x1="267" x2="312" y1="50" y2="50" stroke={ACCENT} strokeWidth="2" />
+      <circle cx="267" cy="50" r="2.5" fill={ACCENT} />
+      <Label x={290} y={30} color={ACCENT}>r</Label>
+      <Label x={326} y={104} color={ACCENT}>m</Label>
+      <Label x={95} y={196}>nyitott</Label>
+      <Label x={267} y={186}>zárt</Label>
+    </svg>
+  );
+}
+
+/** Az ötpontú kör és a komplementere (megoldásábra). */
+export function ComplementGraph() {
+  const at = (cx: number, i: number): Pt => [cx + 70 * Math.sin((i * 2 * Math.PI) / 5), 88 - 70 * Math.cos((i * 2 * Math.PI) / 5)];
+  return (
+    <svg viewBox="0 0 400 190" className="w-full h-auto" role="img" aria-label="ötpontú kör és a komplementere">
+      {([[100, 1, INK, 'a gráf'], [300, 2, ACCENT, 'a komplementere']] as [number, number, string, string][]).map(([cx, step, color, name]) => (
+        <g key={name}>
+          {[0, 1, 2, 3, 4].map((i) => {
+            const [p, q] = [at(cx, i), at(cx, (i + step) % 5)];
+            return <line key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={color} strokeWidth="2.2" />;
+          })}
+          {[0, 1, 2, 3, 4].map((i) => (
+            <circle key={i} cx={at(cx, i)[0]} cy={at(cx, i)[1]} r="6" fill={INK} />
+          ))}
+          <Label x={cx} y={182}>{name}</Label>
+        </g>
+      ))}
     </svg>
   );
 }
