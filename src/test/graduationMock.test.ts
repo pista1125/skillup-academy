@@ -391,6 +391,74 @@ describe('próbaérettségi – számszerű ellenőrzés', () => {
     near(finals(K, 18, 'f'), [1 - next / seats.length]);
   });
 
+  it('5. középszint', () => {
+    const K = 'proba_5_kozep';
+    expect(value(K, 1, '')).toBe(range(0, 31).length);
+    expect(value(K, 2, 'a') * 10 ** value(K, 2, 'b')).toBeCloseTo(6e7 * 4e-3);
+    const seven = [4, 9, 7, 4, 6, 12, 10].sort((a, b) => a - b);
+    expect(value(K, 3, 'a')).toBe(seven[3]);
+    expect(seven.filter((x) => x === value(K, 3, 'b'))).toHaveLength(2);
+    expect((value(K, 4, '') * 4) / 2).toBe(14);
+    expect(value(K, 5, '') / 12).toBe(39 / (6 + 8 + 12));
+    const sum = item(K, 8, 'a').answer as { x: number; y: number };
+    expect([sum.x, sum.y]).toEqual([2 * 3 - 2, 2 * -1 + 5]);
+    expect(value(K, 8, 'b')).toBe(Math.hypot(sum.x, sum.y));
+    for (const id of ['a', 'b']) {
+      const p = item(K, 9, id).answer as { x: number; y: number };
+      expect(3 * p.x + 4 * p.y).toBe(24);
+      expect(id === 'a' ? p.y : p.x).toBe(0);
+    }
+    near(finals(K, 10, ''), [(4 / 3) * Math.PI * Math.sqrt(144 / 4) ** 3], 2);
+    expect(range(0, 60).filter((x) => 38 + x === 3 * (8 + x))).toEqual(finals(K, 11, ''));
+    const bits = (n: number) => range(0, 2 ** n - 1).map((m) => m.toString(2).replace(/0/g, '').length);
+    near(finals(K, 12, ''), [bits(4).filter((h) => h === 2).length / 16]);
+    near(solveAll((t) => 2 ** (t + 2) + 2 ** t - 40, -10, 10), finals(K, 13, 'a'));
+    const ok = (t: number) => (1 / 3) ** (2 * t - 5) >= 27 - 1e-9;
+    expect([ok(1), ok(1.01), ok(-5)]).toEqual([true, false, true]);
+    expect(range(-50, 50).filter((t) => t * t + t - 6 <= 0 && ok(t))).toHaveLength(finals(K, 13, 'c')[0]);
+    const triples = range(-60, 60).map((d) => [12 - d, 12, 12 + d]).filter(([a, b, c]) => a * (c + 2) === b * b && a !== 0);
+    expect(triples).toEqual([[18, 12, 6], [8, 12, 16]]);
+    expect(finals(K, 14, 'a')).toEqual([triples[0][1]]);
+    expect(range(1, 200).find((n) => range(0, n - 1).reduce((s, i) => s + 8 + 4 * i, 0) > 1000)).toBe(finals(K, 14, 'b')[0]);
+    const oct = range(0, 7).map((i) => [5 * Math.cos((i * Math.PI) / 4), 5 * Math.sin((i * Math.PI) / 4)]);
+    near(finals(K, 15, 'a'), [oct.reduce((s, p, i) => s + p[0] * oct[(i + 1) % 8][1] - oct[(i + 1) % 8][0] * p[1], 0) / 2], 2);
+    near(finals(K, 15, 'b'), [oct.reduce((s, p, i) => s + Math.hypot(p[0] - oct[(i + 1) % 8][0], p[1] - oct[(i + 1) % 8][1]), 0)], 2);
+    expect(range(0, 7).flatMap((a) => range(a + 1, 7).filter((b) => b - a > 1 && b - a < 7))).toHaveLength(finals(K, 15, 'c')[0]);
+    near(finals(K, 15, 'd'), [(6 * 6 * rad(135)) / 2, 6 * rad(135) + 12], 2);
+    // medence: a térfogat keresztmetszetekből
+    const pool = range(0, 2499).reduce((s, i) => s + (1.2 + (0.8 * (i + 0.5)) / 2500) * 12 * 0.01, 0);
+    near(finals(K, 16, 'a'), [pool]);
+    near(finals(K, 16, 'b'), [(3 * 16) / 4, (pool * 1000) / (3 * 16 * 60)]);
+    const tiles = (2 * pool) / 12 + 12 * 1.2 + 12 * 2 + 12 * Math.hypot(25, 0.8);
+    near(finals(K, 16, 'c'), [tiles, Math.ceil((tiles * 1.1) / 1.5)], 2);
+    near(finals(K, 16, 'd'), [100 * 0.85 ** 4], 1);
+    // a B osztály adatai a feladat szövegéből
+    const task17 = GRAD_MOCK_EXAMS.find((e) => gradMockKey(e) === K)!.tasks[16];
+    const B = [...task17.intro.split('pontszámaik:')[1].matchAll(/\d+/g)].map((m) => +m[0]).sort((a, b) => a - b);
+    expect(B).toHaveLength(12);
+    const boxA = (task17.figure as unknown as { props: { boxes: Record<string, number>[] } }).props.boxes[0];
+    near(finals(K, 17, 'a'), [boxA.med, boxA.max - boxA.min, boxA.q3 - boxA.q1]);
+    const five = [(B[2] + B[3]) / 2, (B[5] + B[6]) / 2, (B[8] + B[9]) / 2];
+    near(finals(K, 17, 'b'), five);
+    const drawn = (item(K, 17, 'b').solutionFigure as unknown as { props: { boxes: Record<string, number>[] } }).props.boxes[1];
+    expect([drawn.min, drawn.q1, drawn.med, drawn.q3, drawn.max]).toEqual([B[0], ...five, B[11]]);
+    near(finals(K, 17, 'd'), [bits(5).filter((h) => h >= 4).length / 32]);
+    const two = range(0, 11).flatMap((a) => range(a + 1, 11).map((b) => Math.max(B[a], B[b])));
+    near(finals(K, 17, 'e'), [two.filter((m) => m >= 30).length / two.length]);
+    const debt = (t: number, n: number) => range(1, n).reduce((d) => d * 1.01 - t, 2e6);
+    near(finals(K, 18, 'a'), [debt(100000, 2)]);
+    const [pay, extra] = finals(K, 18, 'b');
+    expect(Math.abs(debt(pay, 24))).toBeLessThan(14); // a fél forintos kerekítésből legfeljebb ennyi marad
+    expect(extra).toBe(24 * pay - 2e6);
+    const income = (x: number) => x * (40 - 4 * x);
+    const grid = range(0, 1000).map((i) => i / 100);
+    const best = grid.reduce((a, b) => (income(b) > income(a) ? b : a));
+    near(finals(K, 18, 'c'), [best, income(best)]);
+    near(solveAll((x) => income(x) - 84, 0, 10), finals(K, 18, 'd'));
+    const ids = range(0, 24).filter((m) => Math.floor(m / 5) !== m % 5).length * range(0, 99).filter((m) => Math.floor(m / 10) + (m % 10) === 5).length;
+    expect(ids).toBe(finals(K, 18, 'e')[0]);
+  });
+
   it('2. emelt szint', () => {
     const E = 'proba_2_emelt';
     near(solveAll((t) => Math.sqrt(2 * t + 3) - Math.sqrt(t - 2) - 2, 2, 60), finals(E, 1, 'a'));

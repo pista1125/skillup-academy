@@ -722,3 +722,102 @@ export function FriendGraph() {
     </svg>
   );
 }
+
+/** Szabályos nyolcszög a köré írt körrel (r = 5 m) és egy középponti háromszöggel. */
+export function OctagonFigure() {
+  const at = (i: number): Pt => [140 + 115 * Math.cos(((45 * i - 22.5) * Math.PI) / 180), 132 - 115 * Math.sin(((45 * i - 22.5) * Math.PI) / 180)];
+  const vs = Array.from({ length: 8 }, (_, i) => at(i));
+  return (
+    <svg viewBox="0 0 280 264" className="w-full h-auto" role="img" aria-label="szabályos nyolcszög a köré írt körrel">
+      <circle cx="140" cy="132" r="115" fill="none" stroke="#0284c7" strokeWidth="1.5" strokeDasharray="6 4" />
+      <polygon points={poly(...vs)} fill={FILL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <g stroke={ACCENT} strokeWidth="2">
+        <line x1="140" y1="132" x2={vs[0][0]} y2={vs[0][1]} />
+        <line x1="140" y1="132" x2={vs[1][0]} y2={vs[1][1]} />
+      </g>
+      <circle cx="140" cy="132" r="3" fill={INK} />
+      <Label x={187} y={98} color={ACCENT}>5 m</Label>
+      <Label x={126} y={138}>K</Label>
+    </svg>
+  );
+}
+
+/** Lejtős aljú medence (nem méretarányos): hossza 25 m, szélessége 12 m, mélysége 1,2 m és 2 m. */
+export function PoolFigure() {
+  const [A, B, C, D]: Pt[] = [[56, 72], [246, 72], [246, 158], [56, 124]];
+  const back = ([x, y]: Pt): Pt => [x + 58, y - 42];
+  return (
+    <svg viewBox="0 0 350 170" className="w-full h-auto" role="img" aria-label="lejtős aljú medence térbeli rajza">
+      <polygon points={poly(A, B, back(B), back(A))} fill="rgba(56,189,248,0.25)" />
+      <polygon points={poly(A, B, C, D)} fill={FILL} />
+      <polygon points={poly(B, back(B), back(C), C)} fill={FILL} />
+      <g fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="6 4">
+        <polyline points={poly(D, back(D), back(C))} />
+        <polyline points={poly(back(D), back(A))} />
+      </g>
+      <g fill="none" stroke={INK} strokeWidth="2" strokeLinejoin="round">
+        <polygon points={poly(A, B, C, D)} />
+        <polyline points={poly(A, back(A), back(B), B)} />
+        <polyline points={poly(back(B), back(C), C)} />
+      </g>
+      <Label x={209} y={21}>25 m</Label>
+      <Label x={62} y={45}>12 m</Label>
+      <Label x={28} y={103}>1,2 m</Label>
+      <Label x={328} y={79}>2 m</Label>
+    </svg>
+  );
+}
+
+export interface Box {
+  name: string;
+  min: number;
+  q1: number;
+  med: number;
+  q3: number;
+  max: number;
+}
+
+/** Egy vagy több dobozdiagram közös, 0-tól induló skálán (beosztás egyesével, felirat ötösével). */
+export function BoxPlots({ boxes, to, label }: { boxes: Box[]; to: number; label: string }) {
+  const X = (v: number) => 40 + (v * 390) / to;
+  const base = 26 + 58 * boxes.length;
+  return (
+    <svg viewBox={`0 0 450 ${base + 54}`} className="w-full h-auto" role="img" aria-label={`dobozdiagram: ${boxes.map((b) => b.name).join(', ')}`}>
+      {Array.from({ length: to / 5 + 1 }, (_, i) => 5 * i).map((v) => (
+        <g key={v}>
+          <line x1={X(v)} x2={X(v)} y1="8" y2={base} stroke="#cbd5e1" />
+          <text x={X(v)} y={base + 24} fontSize="16" textAnchor="middle" fill={INK}>
+            {v}
+          </text>
+        </g>
+      ))}
+      <line x1={X(0)} x2={X(to) + 8} y1={base} y2={base} stroke={INK} strokeWidth="1.5" />
+      {Array.from({ length: to + 1 }, (_, v) => (
+        <line key={v} x1={X(v)} x2={X(v)} y1={base} y2={base + (v % 5 ? 4 : 8)} stroke={INK} strokeWidth="1" />
+      ))}
+      {boxes.map((b, i) => {
+        const y = 40 + 58 * i;
+        return (
+          <g key={b.name} stroke={ACCENT} strokeWidth="2">
+            <line x1={X(b.min)} x2={X(b.q1)} y1={y} y2={y} />
+            <line x1={X(b.q3)} x2={X(b.max)} y1={y} y2={y} />
+            {[b.min, b.max].map((v) => (
+              <line key={v} x1={X(v)} x2={X(v)} y1={y - 10} y2={y + 10} />
+            ))}
+            <rect x={X(b.q1)} y={y - 18} width={X(b.q3) - X(b.q1)} height="36" fill="#ddd6fe" />
+            <line x1={X(b.med)} x2={X(b.med)} y1={y - 18} y2={y + 18} strokeWidth="3" />
+            <text x="18" y={y + 5} fontSize="17" fontWeight="bold" textAnchor="middle" fill={INK} stroke="none">
+              {b.name}
+            </text>
+            {[b.min, b.q1, b.med, b.q3, b.max].map((v) => (
+              <line key={`d${v}`} x1={X(v)} x2={X(v)} y1={y + 18} y2={base} stroke={ACCENT} strokeWidth="1" strokeDasharray="3 4" opacity={boxes.length > 1 ? 0 : 0.7} />
+            ))}
+          </g>
+        );
+      })}
+      <text x={X(to / 2)} y={base + 46} fontSize="16" fontWeight="bold" textAnchor="middle" fill={INK}>
+        {label}
+      </text>
+    </svg>
+  );
+}
