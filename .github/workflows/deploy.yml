@@ -17,9 +17,10 @@ jobs:
         uses: actions/checkout@v4
         
       - name: Setup Bun (or Node)
-        uses: oven-sh/setup-bun@v1
+        uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          # Rögzített verzió: így a GitHub Releases-ről tölt, nem a bun.sh-ról
+          bun-version: 1.4.5
           
       - name: Install Dependencies
         run: bun install
