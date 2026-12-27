@@ -915,3 +915,34 @@ export function ComplementGraph() {
     </svg>
   );
 }
+
+/** Négyzet alapú egyenes hasáb (ABCDEFGH) a BDE metsző síkkal. */
+export function PrismPlaneFigure() {
+  const [A, B, C, D]: Pt[] = [[60, 270], [200, 270], [262, 216], [122, 216]];
+  const up = ([x, y]: Pt): Pt => [x, y - 180];
+  const [E, F, G, H] = [A, B, C, D].map(up);
+  return (
+    <svg viewBox="0 0 320 300" className="w-full h-auto" role="img" aria-label="ABCDEFGH hasáb a BDE síkkal">
+      <polygon points={poly(B, D, E)} fill={FILL} stroke={ACCENT} strokeWidth="2" strokeLinejoin="round" />
+      <g fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="6 4">
+        <polyline points={poly(A, D, C)} />
+        <polyline points={poly(D, H)} />
+      </g>
+      <g fill="none" stroke={INK} strokeWidth="2" strokeLinejoin="round">
+        <polygon points={poly(E, F, G, H)} />
+        <polyline points={poly(E, A, B, C, G)} />
+        <polyline points={poly(B, F)} />
+      </g>
+      <Label x={130} y={290}>6 cm</Label>
+      <Label x={290} y={130}>8 cm</Label>
+      <Label x={46} y={280}>A</Label>
+      <Label x={208} y={288}>B</Label>
+      <Label x={276} y={222}>C</Label>
+      <Label x={136} y={208}>D</Label>
+      <Label x={46} y={90}>E</Label>
+      <Label x={214} y={104}>F</Label>
+      <Label x={274} y={34}>G</Label>
+      <Label x={112} y={28}>H</Label>
+    </svg>
+  );
+}
