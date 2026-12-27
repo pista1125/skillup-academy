@@ -252,6 +252,70 @@ describe('próbaérettségi – számszerű ellenőrzés', () => {
     expect(range(0, 1800).filter((t) => t % 12 === 0 && t % 18 === 0 && t % 30 === 0)).toHaveLength(finals(K, 18, 'c')[0]);
   });
 
+  it('3. középszint', () => {
+    const K = 'proba_3_kozep';
+    const [ab, aOnly] = [value(K, 1, 'a'), value(K, 1, 'b')];
+    expect([aOnly + ab, aOnly + 11]).toEqual([14, 19]);
+    expect(6 * value(K, 2, '')).toBe(4 * 9);
+    expect(value(K, 3, '')).toBe(range(1, 8).flatMap((a) => range(a + 1, 8)).length - 5);
+    expect(2 ** (3 * value(K, 4, '') - 1)).toBe(32);
+    for (const t of [1, 2, 7]) expect((t * t - 25) / (t * t + 5 * t)).toBeCloseTo((t - 5) / t);
+    expect((50 * 30 * value(K, 8, '')) / 1000).toBe(24);
+    // az átlók felezőpontja közös
+    const C = item(K, 9, 'b').answer as { x: number; y: number };
+    expect(item(K, 9, 'a').answer).toMatchObject({ x: (C.x - 2) / 2, y: (C.y + 1) / 2 });
+    expect(item(K, 9, 'a').answer).toMatchObject({ x: (4 - 1) / 2, y: (3 + 5) / 2 });
+    expect(value(K, 10, '')).toBe(range(0, 511).filter((m) => m.toString(2).replace(/0/g, '').length === 3).length);
+    near(finals(K, 11, ''), [100 - 100 * 0.7 * 0.85]);
+    near(finals(K, 12, ''), [range(1, 40).filter((x) => x % 4 === 0 || x % 5 === 0).length / 40]);
+    near(solveAll((t) => (2 * t - 1) * (t + 3) - (t * t + 4 * t + 9), -20, 20), finals(K, 13, 'a'));
+    const [book, pen] = finals(K, 13, 'b');
+    expect(3 * book + 5 * pen).toBe(2950);
+    expect(5 * 0.8 * book + 2 * 1.1 * pen).toBeCloseTo(2504);
+    // a telek koordinátákkal
+    const cx = (60 * Math.tan(rad(75))) / (Math.tan(rad(48)) + Math.tan(rad(75)));
+    const cy = cx * Math.tan(rad(48));
+    near(finals(K, 14, 'a'), [Math.hypot(cx, cy), Math.hypot(60 - cx, cy)], 2);
+    near(finals(K, 14, 'b'), [30 * cy], 1);
+    near(finals(K, 14, 'c'), [Math.hypot(cx - 30, cy)], 2);
+    // az adatok a feladat táblázatából
+    const line = (name: string) => [...GRAD_MOCK_EXAMS.find((e) => gradMockKey(e) === K)!.tasks[14].intro.split(`| ${name} járat |`)[1].split('\n')[0].matchAll(/\d+/g)].map((m) => +m[0]);
+    const [A, B] = [line('A'), line('B')];
+    expect([A.length, B.length]).toEqual([10, 10]);
+    const avg = (xs: number[]) => xs.reduce((a, b) => a + b) / xs.length;
+    const sd = (xs: number[]) => Math.sqrt(avg(xs.map((x) => (x - avg(xs)) ** 2)));
+    near(finals(K, 15, 'a'), [avg(A), avg(B), sd(A), sd(B)]);
+    const sorted = [...B].sort((a, b) => a - b);
+    near(finals(K, 15, 'b'), [(sorted[4] + sorted[5]) / 2, Math.max(...A) - Math.min(...A), Math.max(...B) - Math.min(...B)]);
+    expect(avg([...B, finals(K, 15, 'c')[0]])).toBe(5);
+    const days = range(0, 9).flatMap((i) => range(i + 1, 9).map((j) => [B[i], B[j]]));
+    near(finals(K, 15, 'd'), [days.filter((d) => d.every((x) => x >= 5)).length / days.length]);
+    const codes = range(0, 999).map((n) => [...String(n).padStart(3, '0')].map(Number));
+    expect(codes.filter((c) => new Set(c).size < 3)).toHaveLength(finals(K, 16, 'a')[0]);
+    expect(codes.filter(([a, b, c]) => a * b * c === 12)).toHaveLength(finals(K, 16, 'b')[0]);
+    const both = finals(K, 16, 'c')[0];
+    expect(52 + 45 - both + 11).toBe(90);
+    const one = 52 + 45 - 2 * both;
+    near(finals(K, 16, 'd'), [(one * (one - 1)) / (90 * 89)]);
+    const perms = (xs: number[]): number[][] => (xs.length ? xs.flatMap((x) => perms(xs.filter((y) => y !== x)).map((p) => [x, ...p])) : [[]]);
+    expect(perms(range(1, 5)).filter((p) => p.indexOf(1) < p.indexOf(2))).toHaveLength(finals(K, 16, 'e')[0]);
+    const can = Math.PI * 16 * 11;
+    near(finals(K, 17, 'a'), [can], 2);
+    const surface = 2 * Math.PI * 16 + 8 * Math.PI * 11;
+    near(finals(K, 17, 'b'), [surface, Math.floor(200000 / (surface * 1.08))], 2);
+    near(finals(K, 17, 'c'), [100 * (1 - (12 * can) / (24 * 32 * 11))], 2);
+    near(finals(K, 17, 'd'), [Math.hypot(24, 32, 11)]);
+    expect((finals(K, 17, 'e')[0] / 11) ** 3).toBeCloseTo(0.5);
+    const andris = range(0, 19).map((i) => 12 + 1.5 * i);
+    near(finals(K, 18, 'a'), [andris[19], andris.reduce((a, b) => a + b)]);
+    const bea = range(0, 19).map((i) => 10 * 1.08 ** i);
+    expect(Math.round(bea.reduce((a, b) => a + b))).toBe(finals(K, 18, 'b')[0]);
+    expect(bea.findIndex((x) => x > 30) + 1).toBe(finals(K, 18, 'c')[0]);
+    near(finals(K, 18, 'd'), [(10.5 * 320) / 60, 3600 / 320]);
+    const weeks = range(0, 127).map((m) => m.toString(2).padStart(7, '0'));
+    expect(weeks.filter((w) => w.replace(/0/g, '').length === 3 && !w.includes('11'))).toHaveLength(finals(K, 18, 'e')[0]);
+  });
+
   it('2. emelt szint', () => {
     const E = 'proba_2_emelt';
     near(solveAll((t) => Math.sqrt(2 * t + 3) - Math.sqrt(t - 2) - 2, 2, 60), finals(E, 1, 'a'));

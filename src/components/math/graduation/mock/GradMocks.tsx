@@ -57,7 +57,7 @@ export function GradMocks({ level, onOpenSubtopic }: { level: GradLevel; onOpenS
         </div>
       )}
 
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
         {exams.map((e) => {
           const key = gradMockKey(e);
           const full = mine.filter((x) => x.attempt.examKey === key && x.attempt.mode === 'full');

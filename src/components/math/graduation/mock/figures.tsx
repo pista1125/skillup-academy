@@ -540,3 +540,100 @@ export function FrustumFigure() {
     </svg>
   );
 }
+
+/** Háromszög alakú telek: AB = 60 m, a szögek 48° és 75° (arányos rajz). */
+export function TriangleLotFigure() {
+  const rad = Math.PI / 180;
+  const A: Pt = [36, 262];
+  const B: Pt = [306, 262];
+  const len = (270 * Math.sin(75 * rad)) / Math.sin(57 * rad);
+  const at = (p: Pt, deg: number, l: number): Pt => [p[0] + l * Math.cos(deg * rad), p[1] - l * Math.sin(deg * rad)];
+  const C = at(A, 48, len);
+  return (
+    <svg viewBox="0 0 345 295" className="w-full h-auto" role="img" aria-label="az ABC háromszög alakú telek">
+      <polygon points={poly(A, B, C)} fill={FILL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <g fill="none" stroke={ACCENT} strokeWidth="1.8">
+        <path d={`M ${A[0] + 38} ${A[1]} A 38 38 0 0 0 ${at(A, 48, 38).join(' ')}`} />
+        <path d={`M ${B[0] - 34} ${B[1]} A 34 34 0 0 1 ${at(B, 105, 34).join(' ')}`} />
+      </g>
+      <Label x={A[0] + 62} y={A[1] - 19} color={ACCENT}>48°</Label>
+      <Label x={B[0] - 40} y={B[1] - 34} color={ACCENT}>75°</Label>
+      <Label x={171} y={284}>60 m</Label>
+      <Label x={22} y={268}>A</Label>
+      <Label x={322} y={268}>B</Label>
+      <Label x={C[0]} y={C[1] - 9}>C</Label>
+    </svg>
+  );
+}
+
+/** Két járat késései pontdiagramon, közös percskálán; a szaggatott vonal az átlag. */
+export function DelayDots({ a, b, mean }: { a: number[]; b: number[]; mean: number }) {
+  const X = (v: number) => 82 + 29 * v;
+  const row = (xs: number[], y: number, color: string) =>
+    xs.map((v, i) => <circle key={i} cx={X(v)} cy={y - 15 * xs.slice(0, i).filter((w) => w === v).length} r="6" fill={color} />);
+  return (
+    <svg viewBox="0 0 400 215" className="w-full h-auto" role="img" aria-label="a két járat késései pontdiagramon">
+      <line x1={X(mean)} x2={X(mean)} y1="22" y2="172" stroke={INK} strokeWidth="1.5" strokeDasharray="6 4" />
+      <text x={X(mean)} y="15" fontSize="13" textAnchor="middle" fill={INK}>
+        átlag
+      </text>
+      <Label x={32} y={91}>A járat</Label>
+      <Label x={32} y={161}>B járat</Label>
+      {row(a, 86, ACCENT)}
+      {row(b, 156, '#0284c7')}
+      <line x1={X(0) - 8} x2={X(10) + 12} y1="172" y2="172" stroke={INK} strokeWidth="1.5" />
+      {Array.from({ length: 11 }, (_, i) => (
+        <g key={i}>
+          <line x1={X(i)} x2={X(i)} y1="168" y2="176" stroke={INK} strokeWidth="1.5" />
+          <text x={X(i)} y="191" fontSize="13" textAnchor="middle" fill={INK}>
+            {i}
+          </text>
+        </g>
+      ))}
+      <text x={X(5)} y="210" fontSize="13" fontWeight="bold" textAnchor="middle" fill={INK}>
+        késés (perc)
+      </text>
+    </svg>
+  );
+}
+
+/** Kéthalmazos Venn-diagram; értékek: csak az első, mindkettő, csak a második, egyik sem. */
+export function VennTwo({ names, values }: { names: [string, string]; values: [number, number, number, number] }) {
+  return (
+    <svg viewBox="0 0 380 230" className="w-full h-auto" role="img" aria-label="kéthalmazos Venn-diagram">
+      <rect x="4" y="4" width="372" height="222" rx="10" fill="none" stroke={INK} strokeWidth="1.5" />
+      <g fillOpacity="0.16" strokeWidth="2">
+        <circle cx="145" cy="122" r="76" fill="#7c3aed" stroke="#7c3aed" />
+        <circle cx="235" cy="122" r="76" fill="#0284c7" stroke="#0284c7" />
+      </g>
+      <Label x={112} y={34} color="#6d28d9">{names[0]}</Label>
+      <Label x={268} y={34} color="#0369a1">{names[1]}</Label>
+      {([[110, 128], [190, 128], [270, 128], [346, 212]] as Pt[]).map(([x, y], i) => (
+        <text key={i} x={x} y={y} fontSize="18" fontWeight="bold" textAnchor="middle" fill={INK}>
+          {values[i]}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
+/** Balra egy konzervdoboz (r = 4 cm, m = 11 cm), jobbra a 3 × 4-es elrendezés felülnézetben. */
+export function CanPackingFigure() {
+  return (
+    <svg viewBox="0 0 440 215" className="w-full h-auto" role="img" aria-label="egy konzervdoboz és tizenkét doboz elrendezése felülnézetben">
+      <path d="M 30 42 V 152 A 40 12 0 0 0 110 152 V 42" fill={FILL} stroke={INK} strokeWidth="2" />
+      <path d="M 30 152 A 40 12 0 0 1 110 152" fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="6 4" />
+      <ellipse cx="70" cy="42" rx="40" ry="12" fill="#ffffff" stroke={INK} strokeWidth="2" />
+      <line x1="70" x2="110" y1="42" y2="42" stroke={ACCENT} strokeWidth="2" />
+      <circle cx="70" cy="42" r="2.5" fill={ACCENT} />
+      <Label x={90} y={22} color={ACCENT}>4 cm</Label>
+      <Label x={140} y={102}>11 cm</Label>
+      <Label x={70} y={200}>konzervdoboz</Label>
+      <rect x="200" y="18" width="208" height="156" fill="none" stroke={INK} strokeWidth="2.5" />
+      {Array.from({ length: 12 }, (_, k) => (
+        <circle key={k} cx={226 + 52 * (k % 4)} cy={44 + 52 * Math.floor(k / 4)} r="26" fill={FILL} stroke={INK} strokeWidth="1.5" />
+      ))}
+      <Label x={304} y={200}>felülnézet</Label>
+    </svg>
+  );
+}
