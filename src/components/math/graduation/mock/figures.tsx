@@ -946,3 +946,83 @@ export function PrismPlaneFigure() {
     </svg>
   );
 }
+
+/** Körbe írt szabályos hatszög felülnézetben, középen furattal. */
+export function HexBarFigure() {
+  const [cx, cy, R] = [130, 125, 105];
+  const hex = Array.from({ length: 6 }, (_, i): Pt => [cx + R * Math.cos((i * Math.PI) / 3), cy - R * Math.sin((i * Math.PI) / 3)]);
+  return (
+    <svg viewBox="0 0 260 250" className="w-full h-auto" role="img" aria-label="körbe írt szabályos hatszög, középen furattal">
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke={INK} strokeWidth="1.8" />
+      <polygon points={poly(...hex)} fill={FILL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <circle cx={cx} cy={cy} r={R / 3} fill="#ffffff" stroke={ACCENT} strokeWidth="2" strokeDasharray="6 4" />
+      <line x1={cx} y1={cy} x2={hex[2][0]} y2={hex[2][1]} stroke={INK} strokeWidth="1.5" />
+      <circle cx={cx} cy={cy} r="3" fill={INK} />
+      <Label x={76} y={86}>6 cm</Label>
+      <Label x={cx + 4} y={cy + 56} color={ACCENT}>furat</Label>
+    </svg>
+  );
+}
+
+/** Háromszög két merőleges súlyvonallal. */
+export function PerpMediansFigure() {
+  const k = 78;
+  const [u, v] = [1.2, 1];
+  const c = 2 * Math.hypot(u, v);
+  const at = (x: number, y: number): Pt => [28 + x * k, 392 - y * k];
+  const s: Pt = [(4 * u * u) / c, (4 * u * v) / c];
+  const t: Pt = [3 * s[0] - c, 3 * s[1]];
+  const [A, B, C, S] = [at(0, 0), at(c, 0), at(t[0], t[1]), at(s[0], s[1])];
+  const F = at((c + t[0]) / 2, t[1] / 2);
+  const G = at(t[0] / 2, t[1] / 2);
+  const toA = Math.atan2(A[1] - S[1], A[0] - S[0]);
+  const arc = (a: number, d: number): Pt => [S[0] + d * Math.cos(a), S[1] + d * Math.sin(a)];
+  const mid = arc(toA - Math.PI / 4, 13);
+  return (
+    <svg viewBox="0 0 300 424" className="w-full h-auto max-w-[260px] mx-auto" role="img" aria-label="ABC háromszög az egymásra merőleges AF és BG súlyvonallal">
+      <polygon points={poly(A, B, C)} fill={FILL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <g stroke={ACCENT} strokeWidth="2">
+        <line x1={A[0]} y1={A[1]} x2={F[0]} y2={F[1]} />
+        <line x1={B[0]} y1={B[1]} x2={G[0]} y2={G[1]} />
+      </g>
+      <path d={`M ${arc(toA, 24).join(' ')} A 24 24 0 0 0 ${arc(toA - Math.PI / 2, 24).join(' ')}`} fill="none" stroke={ACCENT} strokeWidth="1.8" />
+      <circle cx={mid[0]} cy={mid[1]} r="2.2" fill={ACCENT} />
+      {[F, G, S].map((p, i) => (
+        <circle key={i} cx={p[0]} cy={p[1]} r="3.5" fill={INK} />
+      ))}
+      <Label x={16} y={408}>A</Label>
+      <Label x={B[0] + 10} y={408}>B</Label>
+      <Label x={C[0]} y={C[1] - 10}>C</Label>
+      <Label x={F[0] + 15} y={F[1]}>F</Label>
+      <Label x={G[0] - 14} y={G[1]}>G</Label>
+      <Label x={S[0] + 2} y={S[1] - 14}>S</Label>
+      <Label x={(A[0] + B[0]) / 2} y={412}>c</Label>
+    </svg>
+  );
+}
+
+/** Találkozási feladat: a kedvező sáv a 60 × 60-as négyzetben (megoldásábra). */
+export function MeetingSquare() {
+  const X = (m: number) => 50 + 4 * m;
+  const Y = (m: number) => 262 - 4 * m;
+  const p = (a: number, b: number): Pt => [X(a), Y(b)];
+  return (
+    <svg viewBox="0 0 340 310" className="w-full h-auto" role="img" aria-label="a négyzetben a találkozásnak megfelelő sáv">
+      <polygon points={poly(p(0, 0), p(15, 0), p(60, 45), p(60, 60), p(45, 60), p(0, 15))} fill={FILL} />
+      <rect x={X(0)} y={Y(60)} width="240" height="240" fill="none" stroke={INK} strokeWidth="2" />
+      <g stroke={ACCENT} strokeWidth="2">
+        <line x1={X(15)} y1={Y(0)} x2={X(60)} y2={Y(45)} />
+        <line x1={X(0)} y1={Y(15)} x2={X(45)} y2={Y(60)} />
+      </g>
+      <Label x={X(0)} y={282}>0</Label>
+      <Label x={X(15)} y={282}>15</Label>
+      <Label x={X(60)} y={282}>60</Label>
+      <Label x={32} y={Y(15) + 5}>15</Label>
+      <Label x={32} y={Y(60) + 5}>60</Label>
+      <Label x={312} y={Y(45) + 5}>45</Label>
+      <Label x={170} y={302}>x (perc)</Label>
+      <Label x={22} y={Y(38)}>y</Label>
+      <Label x={X(30)} y={Y(30) + 5}>találkoznak</Label>
+    </svg>
+  );
+}

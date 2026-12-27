@@ -646,4 +646,72 @@ describe('próbaérettségi – számszerű ellenőrzés', () => {
     const sols = range(-60, 60).flatMap((x) => range(-60, 60).map((y) => [x, y])).filter(([x, y]) => x * y - 3 * x - 2 * y === 1);
     expect(sols).toEqual([[-5, 2], [1, -4], [3, 10], [9, 4]]);
   });
+
+  it('5. emelt szint', () => {
+    const K = 'proba_5_emelt';
+    near(solveAll((x) => Math.log(x) ** 2 / Math.log(3) ** 2 - Math.log(x * x) / Math.log(3) - 3, 0.01, 50), [1 / 3, 27]);
+    const [x1, y1] = finals(K, 1, 'b');
+    expect([2 ** x1 + 3 ** y1, 2 ** (x1 + 1) - 3 ** y1]).toEqual([17, 7]);
+    expect(range(-100, 100).filter((x) => x !== 2 && (x + 3) / (x - 2) >= 2)).toEqual(range(3, 7));
+    // 12 tag: 0–6 lány, 7–11 fiú
+    const fours = range(0, 4095).filter((m) => m.toString(2).replace(/0/g, '').length === 4).map((m) => (m >> 7).toString(2).replace(/0/g, '').length);
+    expect(finals(K, 2, 'a')).toEqual([fours.filter((b) => b === 2).length]);
+    expect(finals(K, 2, 'b')).toEqual([fours.filter((b) => b > 0).length]);
+    const triples = range(0, 6).flatMap((a) => range(0, 11).flatMap((b) => range(0, 11).filter((c) => a !== b && a !== c && b !== c)));
+    expect(finals(K, 2, 'c')).toEqual([triples.length]);
+    // a legkisebb sorszámú szabad taghoz mindig három társ kerül
+    const groups = (n: number): number => (n === 0 ? 1 : (((n - 1) * (n - 2) * (n - 3)) / 6) * groups(n - 4));
+    expect(finals(K, 2, 'd')).toEqual([groups(12)]);
+    const hex = range(0, 5).map((i) => [6 * Math.cos(rad(60 * i)), 6 * Math.sin(rad(60 * i))]);
+    const T = hex.reduce((s, p, i) => s + (p[0] * hex[(i + 1) % 6][1] - hex[(i + 1) % 6][0] * p[1]) / 2, 0);
+    near(finals(K, 3, 'a'), [T * 20], 2);
+    near(finals(K, 3, 'b'), [100 * (1 - T / (36 * Math.PI))]);
+    near(finals(K, 3, 'c'), [6 * 6 * 20 + 2 * (T - 4 * Math.PI) + 4 * Math.PI * 20], 2);
+    const f = (x: number) => (2 * x + 1) / (x - 3);
+    for (const x of [-7, 0, 5, 11]) expect((3 * f(x) + 1) / (f(x) - 2)).toBeCloseTo(x);
+    expect(range(-20, 20).filter((x) => x !== 3 && f(x) >= 1)).toEqual([...range(-20, -4), ...range(4, 20)]);
+    for (const p of range(-300, 900).map((i) => i / 100 + 0.005)) {
+      const D = (p + 2) ** 2 - 4 * (2 * p + 1);
+      const two = D > 0 && (p + 2 - Math.sqrt(D)) / 2 > 0;
+      expect(two).toBe((p > -0.5 && p < 0) || p > 4);
+    }
+    const cost = (x: number) => x ** 3 - 12 * x * x + 60 * x + 50;
+    const gain = (x: number) => (100 * x * 100 * (108 - 3 * x)) / 1e4 - cost(x);
+    for (const x of [1, 5, 17]) expect(gain(x)).toBeCloseTo(-(x ** 3) + 9 * x * x + 48 * x - 50);
+    const best = range(1, 2000).map((i) => i / 100).reduce((b, x) => (gain(x) > gain(b) ? x : b));
+    near(finals(K, 5, 'b'), [100 * best, 1e4 * gain(best), 100 * (108 - 3 * best)]);
+    expect(range(1, 2000).every((i) => cost(i / 100) > cost((i - 1) / 100))).toBe(true);
+    expect(finals(K, 5, 'd')).toEqual([100 * Math.max(...range(1, 20).filter((x) => gain(x) >= 0))]);
+    // merőleges súlyvonalak: a c oldalt a két súlyvonal skaláris szorzatának zérushelye adja
+    const tri = (c: number) => {
+      const X = (16 + c * c - 49) / (2 * c); // A(0;0), B(c;0), C(X;Y), AC = 4, BC = 7
+      return [X, Math.sqrt(Math.max(0, 16 - X * X))];
+    };
+    const cs = solveAll((c) => ((tri(c)[0] + c) / 2) * (tri(c)[0] / 2 - c) + tri(c)[1] ** 2 / 4, 3.01, 10.99);
+    near([cs[0], (cs[0] * tri(cs[0])[1]) / 2], finals(K, 6, 'b'));
+    expect(cs).toHaveLength(1);
+    const bits = (n: number) => range(0, 2 ** n - 1).map((m) => m.toString(2).replace(/0/g, '').length);
+    near(finals(K, 7, 'c'), [bits(10).filter((h) => h === 3).length / 1024]);
+    const edges = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+    const connected = range(0, 63).filter((m) => {
+      const comp = [0, 1, 2, 3];
+      edges.forEach(([a, b], i) => {
+        if ((m >> i) & 1) comp.forEach((c, j) => { if (c === comp[b] && j !== b) comp[j] = comp[a]; });
+        if ((m >> i) & 1) comp[b] = comp[a];
+      });
+      return new Set(comp).size === 1;
+    });
+    near(finals(K, 7, 'd'), [connected.length / 64]);
+    near(finals(K, 7, 'e'), [9 / ((10 * 9) / 2)]);
+    const grid = range(0, 599).map((i) => (i + 0.5) / 600);
+    const share = (ok: (a: number, b: number) => boolean) => grid.reduce((s, a) => s + grid.filter((b) => ok(a, b)).length, 0) / 360000;
+    near(finals(K, 8, 'a'), [share((a, b) => Math.abs(a - b) <= 0.25)], 2);
+    near(finals(K, 8, 'b'), [share((a, b) => 4 * b < (2 * a) ** 2)], 2);
+    near(finals(K, 8, 'c'), [share((a, b) => Math.hypot(2 * a, 4 * b) <= 2)], 2);
+    near(finals(K, 8, 'd'), [1 - (1 - 25 / 400) ** 5]);
+    expect(4 / 11).toBeCloseTo(0.36363636, 7);
+    near(finals(K, 9, 'b'), [range(1, 200).reduce((s, n) => s + 2 * 2 * 0.75 ** n, 2)]);
+    near([range(0, 300).reduce((s, n) => s + (finals(K, 9, 'c')[0] - 2) ** n, 0)], [4]);
+    for (const n of range(1, 12)) expect((3 ** (2 * n + 1) + 2 ** (n + 2)) % 7).toBe(0);
+  });
 });
