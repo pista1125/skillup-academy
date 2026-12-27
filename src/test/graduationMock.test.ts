@@ -316,6 +316,81 @@ describe('próbaérettségi – számszerű ellenőrzés', () => {
     expect(weeks.filter((w) => w.replace(/0/g, '').length === 3 && !w.includes('11'))).toHaveLength(finals(K, 18, 'e')[0]);
   });
 
+  it('4. középszint', () => {
+    const K = 'proba_4_kozep';
+    const g = value(K, 1, 'a');
+    expect(g).toBe(gcd(84, 120));
+    expect(value(K, 1, 'b')).toBe(range(1, 2000).find((x) => x % 84 === 0 && x % 120 === 0));
+    expect((96 - value(K, 2, '')) / value(K, 2, '')).toBeCloseTo(3 / 5);
+    for (const t of [0, 1, 5]) expect((3 * t - 2) ** 2).toBe(9 * t * t + value(K, 3, 'a') * t + value(K, 3, 'b'));
+    const [d, a1] = [value(K, 4, 'a'), value(K, 4, 'b')];
+    expect([a1 + 2 * d, a1 + 7 * d]).toEqual([11, 31]);
+    expect((value(K, 5, '') - 2) * 180).toBe(1440);
+    near([value(K, 6, 'a'), value(K, 6, 'b'), value(K, 6, 'c')], [1 / Math.cbrt(8), Math.sqrt(12) * Math.sqrt(3), (Math.log(4) + Math.log(9)) / Math.log(6)]);
+    expect(value(K, 8, '')).toBe(Math.max(...range(-50, 50).filter((x) => 10 - 2 * x >= 0)));
+    expect(value(K, 9, '')).toBe(range(10, 99).filter((x) => Math.floor(x / 10) + (x % 10) === 9).length);
+    near(finals(K, 10, ''), [(8 * Math.sqrt(17 ** 2 - 8 ** 2)) / 2]);
+    near(finals(K, 11, ''), [(84 / 35) * 120]);
+    expect([5, 15, 45, 135, 405, 1215].reduce((a, b) => a + b)).toBe(finals(K, 12, '')[0]);
+    const f = (t: number) => Math.abs(t + 2) - 3;
+    const ys = range(-600, 400).map((i) => f(i / 100));
+    near(finals(K, 13, 'b'), [...solveAll(f, -6, 4), Math.min(...ys), Math.max(...ys)]);
+    // a 4 az intervallum végpontja, ezért kicsit tágabb tartományon keresünk
+    near(solveAll((t) => f(t) - t / 2 - 1, -6, 4.5), finals(K, 13, 'c'));
+    const [A, B, C] = [[1, 1], [5, 3], [-3, 9]];
+    const v = (p: number[], q: number[]) => [q[0] - p[0], q[1] - p[1]];
+    const dot = (p: number[], q: number[]) => p[0] * q[0] + p[1] * q[1];
+    expect(dot(v(A, B), v(A, C))).toBe(finals(K, 14, 'a')[0]);
+    expect(Math.abs(v(A, B)[0] * v(A, C)[1] - v(A, B)[1] * v(A, C)[0]) / 2).toBe(finals(K, 14, 'b')[0]);
+    expect(dot([1, finals(K, 14, 'c')[0]], v(B, C))).toBeCloseTo(0);
+    const [u, w, rr] = finals(K, 14, 'd');
+    for (const p of [A, B, C]) expect(Math.hypot(p[0] - u, p[1] - w)).toBeCloseTo(rr);
+    const inSets = range(1, 30).map((n) => [n % 3 === 0, n % 2 === 1, 30 % n === 0]);
+    const cnt = (...s: number[]) => inSets.filter((m) => m.every((x, i) => x === s.includes(i))).length;
+    expect([cnt(0), cnt(1), cnt(2), cnt(0, 1), cnt(0, 2), cnt(1, 2), cnt(0, 1, 2)]).toEqual([3, 8, 2, 3, 2, 2, 2]);
+    expect(cnt()).toBe(finals(K, 15, 'b')[0]);
+    near(finals(K, 15, 'c'), [inSets.filter((m) => m.filter(Boolean).length === 2).length / 30]);
+    const pairs = range(1, 30).flatMap((a) => range(a + 1, 30).map((b) => a * b));
+    near(finals(K, 15, 'd'), [pairs.filter((x) => x % 2 === 1).length / pairs.length]);
+    const T = (t: number) => 20 + 70 * 0.93 ** t;
+    near(finals(K, 16, 'a'), [T(0), T(10)]);
+    near(solveAll((t) => T(t) - 40, 0, 60), finals(K, 16, 'b'));
+    expect(Math.round((8e5 * 1.055 ** 4) / 1000) * 1000).toBe(finals(K, 16, 'd')[0]);
+    expect(range(1, 2000).find((p) => 8e5 * (1 + p / 1e4) ** 4 >= 1e6)! / 100).toBe(finals(K, 16, 'e')[0]);
+    // siló: a térfogat szeletekből, a magasság a kúp csúcsától mérve
+    const radius = (z: number) => (z < 4 ? (3 * z) / 4 : z < 12 ? 3 : Math.sqrt(Math.max(0, 9 - (z - 12) ** 2)));
+    const vol = range(0, 14999).reduce((s, i) => s + Math.PI * radius((i + 0.5) / 1000) ** 2 * 0.001, 0);
+    near(finals(K, 17, 'a'), [vol], 1);
+    const skin = 2 * Math.PI * 3 * 8 + 2 * Math.PI * 9 + Math.PI * 3 * Math.hypot(3, 4);
+    near(finals(K, 17, 'b'), [skin, Math.ceil((2 * skin) / 7 / 5)], 2);
+    expect(Math.ceil((vol * 0.85 * 0.75) / 24)).toBe(finals(K, 17, 'c')[0]);
+    near(finals(K, 17, 'd'), [(2 * Math.atan(3 / 4) * 180) / Math.PI], 2);
+    const n = [6, 10, 14, 7, 3];
+    expect(n.reduce((a, b) => a + b)).toBe(40);
+    near(finals(K, 18, 'b'), [n.reduce((s, k, i) => s + k * (2 * i + 1), 0) / 40]);
+    const classOf = n.flatMap((k, i) => Array<number>(k).fill(i));
+    expect(item(K, 18, 'c').answer).toMatchObject({ correct: classOf[19] });
+    expect(classOf[20]).toBe(classOf[19]);
+    // minden hatpontú gráf, amelyben az első öt pont fokszáma 5, 4, 3, 2, 1
+    const edges = range(0, 5).flatMap((a) => range(a + 1, 5).map((b) => [a, b]));
+    const sixth = range(0, 2 ** 15 - 1).flatMap((m) => {
+      const deg = [0, 0, 0, 0, 0, 0];
+      edges.forEach(([a, b], i) => {
+        if ((m >> i) & 1) {
+          deg[a]++;
+          deg[b]++;
+        }
+      });
+      return deg.slice(0, 5).join() === '5,4,3,2,1' ? [deg[5]] : [];
+    });
+    expect(sixth).toEqual(finals(K, 18, 'd'));
+    const perms = (xs: number[]): number[][] => (xs.length ? xs.flatMap((x) => perms(xs.filter((y) => y !== x)).map((p) => [x, ...p])) : [[]]);
+    const seats = perms(range(1, 6));
+    const next = seats.filter((p) => Math.abs(p.indexOf(1) - p.indexOf(2)) === 1).length;
+    expect(next).toBe(finals(K, 18, 'e')[0]);
+    near(finals(K, 18, 'f'), [1 - next / seats.length]);
+  });
+
   it('2. emelt szint', () => {
     const E = 'proba_2_emelt';
     near(solveAll((t) => Math.sqrt(2 * t + 3) - Math.sqrt(t - 2) - 2, 2, 60), finals(E, 1, 'a'));

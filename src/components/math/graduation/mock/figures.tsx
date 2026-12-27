@@ -637,3 +637,88 @@ export function CanPackingFigure() {
     </svg>
   );
 }
+
+/** Gabonasiló: henger (r = 3 m, m = 8 m), rajta félgömb, alatta 4 m magas kúp (arányos rajz, 1 m = 18 px). */
+export function SiloFigure() {
+  return (
+    <svg viewBox="0 0 260 316" className="w-full h-auto" role="img" aria-label="siló: henger, félgömb kupolával és kúp alakú tölcsérrel">
+      <path d="M 76 76 A 54 54 0 0 1 184 76 V 220 L 130 292 L 76 220 Z" fill={FILL} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <g fill="none" stroke={INK} strokeWidth="1.5">
+        <path d="M 76 76 A 54 13 0 0 0 184 76" />
+        <path d="M 76 220 A 54 13 0 0 0 184 220" />
+        <path d="M 76 76 A 54 13 0 0 1 184 76" strokeDasharray="6 4" />
+        <path d="M 76 220 A 54 13 0 0 1 184 220" strokeDasharray="6 4" />
+      </g>
+      <line x1="130" x2="184" y1="76" y2="76" stroke={ACCENT} strokeWidth="2" />
+      <circle cx="130" cy="76" r="2.5" fill={ACCENT} />
+      <Label x={140} y={55} color={ACCENT}>3 m</Label>
+      <g stroke={INK} strokeWidth="1.2">
+        <line x1="206" x2="206" y1="76" y2="292" />
+        <line x1="190" x2="212" y1="76" y2="76" />
+        <line x1="190" x2="212" y1="220" y2="220" />
+        <line x1="136" x2="212" y1="292" y2="292" />
+      </g>
+      <Label x={230} y={153}>8 m</Label>
+      <Label x={230} y={261}>4 m</Label>
+    </svg>
+  );
+}
+
+/** Hisztogram egyenlő szélességű osztályokkal (az első alsó határa 0). */
+export function Histogram({ counts, width, xLabel, yLabel }: { counts: number[]; width: number; xLabel: string; yLabel: string }) {
+  const yMax = Math.ceil((Math.max(...counts) + 1) / 2) * 2;
+  const Y = (v: number) => 220 - (v * 180) / yMax;
+  const X = (i: number) => 60 + i * 62;
+  return (
+    <svg viewBox="0 0 400 270" className="w-full h-auto" role="img" aria-label={`hisztogram: ${yLabel}, ${xLabel}`}>
+      {Array.from({ length: yMax / 2 + 1 }, (_, i) => 2 * i).map((v) => (
+        <g key={v}>
+          <line x1="46" x2="390" y1={Y(v)} y2={Y(v)} stroke={GRID} />
+          <text x="38" y={Y(v) + 4} fontSize="13" textAnchor="end" fill={INK}>
+            {v}
+          </text>
+        </g>
+      ))}
+      {counts.map((c, i) => (
+        <rect key={i} x={X(i)} y={Y(c)} width="62" height={Y(0) - Y(c)} fill="#c4b5fd" stroke={ACCENT} strokeWidth="1.5" />
+      ))}
+      {[...counts, 0].map((_, i) => (
+        <text key={i} x={X(i)} y="238" fontSize="13" textAnchor="middle" fill={INK}>
+          {i * width}
+        </text>
+      ))}
+      <line x1="46" x2="46" y1="30" y2="220" stroke={INK} strokeWidth="1.5" />
+      <line x1="46" x2="390" y1="220" y2="220" stroke={INK} strokeWidth="1.5" />
+      <text x="14" y="18" fontSize="13" fontWeight="bold" fill={INK}>
+        {yLabel}
+      </text>
+      <text x="215" y="262" fontSize="13" fontWeight="bold" textAnchor="middle" fill={INK}>
+        {xLabel}
+      </text>
+    </svg>
+  );
+}
+
+/** A könyvcserék gráfja (megoldásábra): az élek a cserék. */
+export function FriendGraph() {
+  const names = ['Anna', 'Bori', 'Csaba', 'Dani', 'Emma', 'Feri'];
+  const at = (i: number, rr: number): Pt => [170 + rr * Math.sin((i * Math.PI) / 3), 132 - rr * Math.cos((i * Math.PI) / 3)];
+  const edges: Pt[] = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 5], [2, 5]];
+  return (
+    <svg viewBox="0 0 340 265" className="w-full h-auto" role="img" aria-label="a könyvcserék gráfja">
+      {edges.map(([a, b]) => {
+        const [p, q] = [at(a, 90), at(b, 90)];
+        return <line key={`${a}${b}`} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={a === 5 || b === 5 ? ACCENT : INK} strokeWidth={a === 5 || b === 5 ? 3 : 1.8} />;
+      })}
+      {names.map((n, i) => {
+        const [p, t] = [at(i, 90), at(i, 118)];
+        return (
+          <g key={n}>
+            <circle cx={p[0]} cy={p[1]} r="6" fill={i === 5 ? ACCENT : INK} />
+            <Label x={t[0] + [0, 8, 8, 0, -8, -8][i]} y={t[1] + 5} color={i === 5 ? ACCENT : INK}>{n}</Label>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
