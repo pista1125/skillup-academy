@@ -139,6 +139,7 @@ export const LengthMeasureTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-meresek-a-hosszusag-merese"
       topicId="g4-measurements"
       subtopicId="a-hosszusag-merese"
       title="1. A hosszúság mérése"

@@ -72,6 +72,7 @@ export const StatProbSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-statisztika-valoszinusegszamitas"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="statisztika-valoszinusegszamitas"
       title="10. Statisztika, valószínűségszámítás – rendszerező összefoglalás"

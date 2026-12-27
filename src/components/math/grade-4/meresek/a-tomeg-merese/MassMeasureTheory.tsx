@@ -140,6 +140,7 @@ export const MassMeasureTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-meresek-a-tomeg-merese"
       topicId="g4-measurements"
       subtopicId="a-tomeg-merese"
       title="4. A tömeg mérése"

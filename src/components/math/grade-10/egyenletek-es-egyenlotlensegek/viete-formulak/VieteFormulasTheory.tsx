@@ -60,6 +60,7 @@ export const VieteFormulasTheory: React.FC<VieteFormulasTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-viete-formulak"
       title="Ráadás – Viète-formulák!"
       subtitle="10. osztály • VIII. Témakör • 65. lecke előtti ráadás: A gyökök és együtthatók összefüggései, szimmetrikus kifejezések és fejben számolás"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

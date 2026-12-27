@@ -265,6 +265,7 @@ export const TruthGenLab: React.FC = () => {
 // ---------------------------------------------------------------------------
 export const GroupingExamTheory: React.FC<{ onBack?: () => void; onStartQuiz?: () => void }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-4-valogatasok-csoportositasok-gyakorlas-tudasproba"
     grade={4}
     chapterId="valogatasok-csoportositasok"
     topicId="g4-grouping"

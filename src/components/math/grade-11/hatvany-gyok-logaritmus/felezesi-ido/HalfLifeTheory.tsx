@@ -82,6 +82,7 @@ export const HalfLifeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-felezesi-ido"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="felezesi-ido"
       title="9. Felezési idő"

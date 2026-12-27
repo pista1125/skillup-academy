@@ -61,6 +61,7 @@ export const NumberSequencesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-szamsorozatok"
       topicId="g12-sorozatok"
       subtopicId="szamsorozatok"
       title="1. Számsorozatok"

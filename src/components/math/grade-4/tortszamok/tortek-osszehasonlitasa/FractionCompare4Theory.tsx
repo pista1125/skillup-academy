@@ -238,6 +238,7 @@ const TrackFlagsLab: React.FC = () => {
 export const FractionCompare4Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () => void }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-tortszamok-tortek-osszehasonlitasa"
       grade={4}
       chapterId="tortszamok"
       topicId="g4-fractions"

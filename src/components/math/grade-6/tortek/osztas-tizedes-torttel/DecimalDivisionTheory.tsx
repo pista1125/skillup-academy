@@ -371,6 +371,7 @@ export function DecimalDivisionTheory({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-tortek-osztas-tizedes-torttel"
       title="Osztás tizedes törttel"
       subtitle="Osztás 10-zel, 100-zal, tizedes tört osztása egész számmal és tizedes törttel (bővítés egész osztóra), osztás 0,1-gyel és ellenőrzés."
       badgeText="➗ 6. Osztály • II. Törtek"

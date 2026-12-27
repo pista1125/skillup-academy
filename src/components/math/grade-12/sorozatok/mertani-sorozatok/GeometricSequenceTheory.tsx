@@ -35,6 +35,7 @@ export const GeometricSequenceTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-mertani-sorozatok"
       topicId="g12-sorozatok"
       subtopicId="mertani-sorozatok"
       title="5. Mértani sorozatok"

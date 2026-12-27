@@ -293,6 +293,7 @@ const BoardLab: React.FC = () => {
 export const FractionsExamTheory: React.FC<{ onBack?: () => void; onStartQuiz?: () => void }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-tortszamok-gyakorlas-tudasproba"
       grade={4}
       chapterId="tortszamok"
       topicId="g4-fractions"

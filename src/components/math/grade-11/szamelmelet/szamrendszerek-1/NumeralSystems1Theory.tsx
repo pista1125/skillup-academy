@@ -75,6 +75,7 @@ export const NumeralSystems1Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-szamrendszerek-1"
       topicId="g11-szamelmelet"
       subtopicId="szamrendszerek-1"
       title="7. Számrendszerek I."

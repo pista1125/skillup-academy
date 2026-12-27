@@ -116,6 +116,7 @@ export const CapacityG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () 
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-az-urtartalom-merese"
       topicId="g3-measurements-1"
       subtopicId="az-urtartalom-merese"
       grade={3}

@@ -73,6 +73,7 @@ export const ProbabilityBonusPracticeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-raadas-gyakorlas"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="raadas-gyakorlas"
       title="8. Ráadás – Gyakorlás"

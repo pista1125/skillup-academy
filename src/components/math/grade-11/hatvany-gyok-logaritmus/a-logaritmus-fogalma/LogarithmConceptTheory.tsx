@@ -105,6 +105,7 @@ export const LogarithmConceptTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-a-logaritmus-fogalma"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="a-logaritmus-fogalma"
       title="10. A logaritmus fogalma"

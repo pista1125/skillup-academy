@@ -78,6 +78,7 @@ export const NthRootTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-szamok-n-edik-gyoke"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="szamok-n-edik-gyoke"
       title="2. Számok n-edik gyöke"

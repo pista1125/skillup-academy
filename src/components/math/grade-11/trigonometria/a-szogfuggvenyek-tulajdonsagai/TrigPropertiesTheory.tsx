@@ -41,6 +41,7 @@ export const TrigPropertiesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-a-szogfuggvenyek-tulajdonsagai"
       topicId="g11-trigonometria"
       subtopicId="a-szogfuggvenyek-tulajdonsagai"
       title="4. A szögfüggvények tulajdonságai"

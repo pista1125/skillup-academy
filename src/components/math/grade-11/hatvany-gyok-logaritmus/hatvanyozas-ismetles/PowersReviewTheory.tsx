@@ -122,6 +122,7 @@ export const PowersReviewTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-hatvanyozas-ismetles"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="hatvanyozas-ismetles"
       title="1. Hatványozás – ismétlés"

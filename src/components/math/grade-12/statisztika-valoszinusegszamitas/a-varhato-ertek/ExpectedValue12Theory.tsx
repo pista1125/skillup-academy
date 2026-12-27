@@ -77,6 +77,7 @@ export const ExpectedValue12Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-a-varhato-ertek"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="a-varhato-ertek"
       title="9. A várható érték"

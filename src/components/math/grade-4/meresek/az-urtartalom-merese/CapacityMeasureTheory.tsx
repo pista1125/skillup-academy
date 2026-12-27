@@ -142,6 +142,7 @@ export const CapacityMeasureTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-meresek-az-urtartalom-merese"
       topicId="g4-measurements"
       subtopicId="az-urtartalom-merese"
       title="5. Az űrtartalom mérése"

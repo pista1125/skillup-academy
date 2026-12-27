@@ -34,6 +34,7 @@ export const PracticeExamTheory: React.FC<PracticeExamTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-gyakorlas-tudasproba"
       title="18. Gyakorlás, Tudáspróba: Fejezeti Összefoglalás"
       subtitle="Az V. Függvények fejezet átfogó szintézise, témazáró mintafeladatok és 100 pontos dolgozat-előkészítés"
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

@@ -322,6 +322,7 @@ export const StatisticsSummaryTheory: React.FC<StatisticsSummaryTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-6-statisztika-osszefoglalas"
       title="5. Összefoglalás – VI. Statisztika"
       subtitle="Átfogó szintézis: adatgyűjtés, diagramtípusok, kördiagram mesterfogások és statisztikai mutatók"
       badge="6. OSZTÁLY • VI. STATISZTIKA • 5. ALTÉMA"

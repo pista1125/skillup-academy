@@ -96,6 +96,7 @@ export const GcdLcmTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-lnko-lkkt"
       topicId="g11-szamelmelet"
       subtopicId="lnko-lkkt"
       title="3. Legnagyobb közös osztó, legkisebb közös többszörös"

@@ -130,6 +130,7 @@ export const SolidsPracticeExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-gyakorlas-tudasproba"
       topicId="g12-tergeometria"
       subtopicId="gyakorlas-tudasproba"
       title="18. Gyakorlás, tudáspróba"

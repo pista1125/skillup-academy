@@ -3,6 +3,7 @@ import React from 'react';
 import { GradeViewProps } from './types';
 import { SectionHeader } from '@/components/math/shared/SectionHeader';
 import { ActivityPlaceholder } from '@/components/math/shared/ActivityPlaceholder';
+import { LessonVideoCards } from '@/components/video/LessonVideos';
 import { MaterialGallery } from '@/components/math/shared/MaterialGallery';
 import { useQuizProgress } from '@/hooks/useQuizProgress';
 import { BookOpen, Target } from 'lucide-react';
@@ -24,6 +25,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-1" number={1} title="Számok 0-tól 1000-ig" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szamok-0-tol-1000-ig" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Számok 0-tól 1000-ig Tananyag"
                 subtitle="Helyi érték, számok betűvel, számegyenes, számszomszédok, kerekítés tízesre és százasra"
@@ -33,6 +35,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szamok-0-tol-1000-ig" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: helyi érték, számegyenes, számszomszédok, kerekítés, fejtörők"
@@ -52,6 +55,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-2" number={2} title="Összeadás és kivonás 1000-ig" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-osszeadas-kivonas-1000-ig" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Összeadás és kivonás 1000-ig Tananyag"
                 subtitle="Fejben számolás bontással, becslés, írásbeli összeadás és kivonás pótlással, ellenőrzés"
@@ -61,6 +65,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-osszeadas-kivonas-1000-ig" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: fejben számolás, becslés, írásbeli összeadás és kivonás, szöveges feladatok"
@@ -80,6 +85,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-3" number={3} title="Szorzás és osztás 1000-ig" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szorzas-osztas-1000-ig" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Szorzás és osztás 1000-ig Tananyag"
                 subtitle="Szorzótábla, maradékos osztás, kerek számok szorzása és osztása, írásbeli szorzás egyjegyűvel"
@@ -89,6 +95,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szorzas-osztas-1000-ig" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szorzótábla, maradékos osztás, kerek számok, írásbeli szorzás"
@@ -108,6 +115,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-4" number={4} title="A műveletek sorrendje" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-a-muveletek-sorrendje" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A műveletek sorrendje Tananyag"
                 subtitle="Zárójel, majd szorzás és osztás, végül összeadás és kivonás – balról jobbra"
@@ -117,6 +125,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-a-muveletek-sorrendje" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szorzás és osztás előbb, zárójel, balról jobbra, szöveges feladatok"
@@ -136,6 +145,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-5" number={5} title="Nyitott mondatok" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-nyitott-mondatok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Nyitott mondatok Tananyag"
                 subtitle="Mi a nyitott mondat, igaz és hamis állítások, hiányzó számok visszafelé számolással, jeles feladványok, mérleg-labor."
@@ -145,6 +155,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-nyitott-mondatok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: hiányzó számok, igaz és hamis állítások, egyenlőtlenségek, jelek, gondoltam egy számra."
@@ -164,6 +175,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-6" number={6} title="Szöveges feladatok" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szoveges-feladatok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Szöveges feladatok Tananyag"
                 subtitle="A megoldás 6 lépése, szakaszos ábra, számegyenes, színes rudak, táblázat, felesleges és hiányzó adatok."
@@ -173,6 +185,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szoveges-feladatok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: egy- és többlépéses szöveges feladatok, rajzok, táblázatok, felesleges és hiányzó adatok."
@@ -192,6 +205,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-7" number={7} title="A római számok" color="yellow" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-a-romai-szamok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A római számok Tananyag"
                 subtitle="Az I, V, X jelek, összeadás és kivonás szabálya 39-ig, kerületek, hónapok, óra, átváltó és kirakó labor."
@@ -201,6 +215,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="yellow"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-a-romai-szamok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: római és arab számok átváltása, sorba rendezés, kerületek, hónapok, fejtörők."
@@ -220,6 +235,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-8" number={8} title="Játékok a logikai lapokkal" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-jatekok-a-logikai-lapokkal" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Logikai lapok Tananyag"
                 subtitle="A 48 lapos logikai készlet tulajdonságai, sorozatok, és / vagy / nem állítások, barkochba, Rontó játék."
@@ -229,6 +245,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-jatekok-a-logikai-lapokkal" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: tulajdonságok, sorozatok, logikai állítások, barkochba és Rontó játék."
@@ -248,6 +265,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-9" number={9} title="Csoportosítások, számok 10 000-ig" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-csoportositasok-szamok-10000-ig" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Csoportosítások, számok 10 000-ig Tananyag"
                 subtitle="Csoportosítás és leltár, beváltás tízesével, helyi/alaki/valódi érték, számok betűvel, számegyenes 10 000-ig"
@@ -257,6 +275,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-csoportositasok-szamok-10000-ig" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: csoportosítás, helyi érték, számok írása és a számegyenes 10 000-ig"
@@ -276,6 +295,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-10" number={10} title="Számszomszédok, kerekítés" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szamszomszedok-kerekites" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Számszomszédok, kerekítés Tananyag"
                 subtitle="Egyes, tízes, százas, ezres számszomszédok; kerekítés tízesre, százasra, ezresre a számegyenesen"
@@ -285,6 +305,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szamszomszedok-kerekites" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: számszomszédok, kerekítés tízesre, százasra és ezresre, visszafelé gondolkodás"
@@ -304,6 +325,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-11" number={11} title="Összeadás és kivonás 10 000-ig" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-osszeadas-kivonas-10000-ig" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Összeadás és kivonás 10 000-ig Tananyag"
                 subtitle="Kerek ezresek és százasok összeadása, kivonása fejben, három módszer, pótlás, összegpiramis"
@@ -313,6 +335,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-osszeadas-kivonas-10000-ig" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: kerek ezresek és százasok összeadása, kivonása, pótlás, szöveges feladatok"
@@ -332,6 +355,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-12" number={12} title="Szorzás és osztás 10 000-ig" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szorzas-osztas-10000-ig" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Szorzás és osztás 10 000-ig Tananyag"
                 subtitle="Szorzás és osztás 10-zel, 100-zal, 1000-rel, kerek számokkal; csoportosítás, műveleti sorrend"
@@ -341,6 +365,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-szorzas-osztas-10000-ig" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szorzás és osztás 10-zel, 100-zal, 1000-rel, kerek számokkal, műveleti sorrend"
@@ -360,6 +385,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-count-sec-13" number={13} title="Megálló, Kitekintő – tudáspróba" color="slate" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-megallo-kitekinto-osszefoglalas" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Megálló, Kitekintő Tananyag"
                 subtitle="Az I. fejezet összefoglalása: számok 10 000-ig, kerekítés, műveletek, műveleti sorrend, nyitott mondatok, szöveges feladatok, római számok, logikai lapok."
@@ -369,6 +395,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="slate"
               />
+              <LessonVideoCards lessonId="grade-4-szamolas-10000-ig-megallo-kitekinto-osszefoglalas" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat 3 szinten: az egész I. fejezet – helyiérték, kerekítés, fejben és írásban számolás, műveleti sorrend, nyitott mondatok, szöveges feladatok, római számok, logikai lapok."
@@ -394,6 +421,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-meas-sec-1" number={1} title="A hosszúság mérése" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-meresek-a-hosszusag-merese" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A hosszúság mérése Tananyag"
                 subtitle="mm, cm, dm, m, km és váltószámaik, mérés vonalzóval, átváltás, távolságok a térképen"
@@ -403,6 +431,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-4-meresek-a-hosszusag-merese" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: mértékegységek, vonalzó, átváltás, összehasonlítás, szöveges feladatok"
@@ -422,6 +451,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-meas-sec-2" number={2} title="A kerület mérése" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-meresek-a-kerulet-merese" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A kerület mérése Tananyag"
                 subtitle="a kerület mint az oldalak összege: négyzetrács, téglalap, négyzet, sokszögek, kerítések"
@@ -431,6 +461,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-4-meresek-a-kerulet-merese" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: négyzetrács, téglalap és négyzet kerülete, kerítés, hiányzó oldal"
@@ -450,6 +481,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-meas-sec-3" number={3} title="A terület mérése" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-meresek-a-terulet-merese" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A terület mérése Tananyag"
                 subtitle="lefedés egységekkel, sorok · oszlopok, más-más egység (háromszög, dominó, nagy négyzet)"
@@ -459,6 +491,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-meresek-a-terulet-merese" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: négyzetek számolása, téglalapok, egységváltás, csempézés, sportpályák"
@@ -478,6 +511,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-meas-sec-4" number={4} title="A tömeg mérése" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-meresek-a-tomeg-merese" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A tömeg mérése Tananyag"
                 subtitle="kg, dkg, g és váltószámaik, kétkarú mérleg, becslés, diagram, receptek, rakomány"
@@ -487,6 +521,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-4-meresek-a-tomeg-merese" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: kg–dkg–g átváltás, mérleg, becslés, diagram, recept, össztömeg"
@@ -506,6 +541,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-meas-sec-5" number={5} title="Az űrtartalom mérése" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-meresek-az-urtartalom-merese" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Az űrtartalom mérése Tananyag"
                 subtitle="Liter, deciliter, centiliter és milliliter, mérőedények leolvasása, átváltás, összehasonlítás, akváriumok és dísztó"
@@ -515,6 +551,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-4-meresek-az-urtartalom-merese" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: l, dl, cl, ml, mérőedények leolvasása, összehasonlítás és szöveges feladatok"
@@ -534,6 +571,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-meas-sec-6" number={6} title="Az idő mérése" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-meresek-az-ido-merese" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Az idő mérése Tananyag"
                 subtitle="Másodperc, perc, óra, nap, hét, év; napszakok, óraleolvasás, menetrend, időtartamok és időeredmények"
@@ -543,6 +581,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-4-meresek-az-ido-merese" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: óra leolvasása, napszakok, menetrend, időtartamok és átváltások"
@@ -562,6 +601,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-meas-sec-7" number={7} title="Megálló – tudáspróba" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-meresek-megallo" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Megálló – tudáspróba Tananyag"
                 subtitle="Amit már tudsz: hosszúság, kerület, terület, tömeg, űrtartalom és idő összefoglalása vegyes feladatokkal"
@@ -571,6 +611,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-4-meresek-megallo" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat 3 szinten: hosszúság, kerület, terület, tömeg, űrtartalom és idő – az egész fejezetből"
@@ -590,6 +631,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-meas-sec-8" number={8} title="Kitekintő" color="slate" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-meresek-kitekinto" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Kitekintő Tananyag"
                 subtitle="Fejtörők: tartály-diagram, szőlőlé átöntögetése, békaverseny, vásári csere és golyóhúzás"
@@ -599,6 +641,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="slate"
               />
+              <LessonVideoCards lessonId="grade-4-meresek-kitekinto" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: tartály-diagram, átöntögetés, békaverseny, vásári csere és golyóhúzás"
@@ -624,6 +667,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wops-sec-1" number={1} title="Írásbeli összeadás és kivonás" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-osszeadas-es-kivonas" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Írásbeli összeadás és kivonás Tananyag"
                 subtitle="Becslés százasra és ezresre, négyjegyű számok írásbeli összeadása és kivonása (Mona és Manó módszere), ellenőrzés."
@@ -633,6 +677,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-osszeadas-es-kivonas" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: becslés, írásbeli összeadás és kivonás, hiányzó számok, szöveges feladatok."
@@ -652,6 +697,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wops-sec-2" number={2} title="Írásbeli szorzás egyjegyű számmal" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-szorzas-egyjegyu-szammal" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Írásbeli szorzás egyjegyű számmal Tananyag"
                 subtitle="Becslés a szorzandó kerekítésével, szorzás az egyesektől kezdve a maradék továbbvitelével, ellenőrzés összeadással."
@@ -661,6 +707,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-szorzas-egyjegyu-szammal" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: becslés, írásbeli szorzás maradékkal, hiányzó tényezők, szöveges feladatok."
@@ -680,6 +727,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wops-sec-3" number={3} title="Írásbeli osztás egyjegyű osztóval" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-osztas-egyjegyu-osztoval" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Írásbeli osztás egyjegyű osztóval Tananyag"
                 subtitle="Osztás bontással, hány jegyű a hányados, írásbeli osztás hosszú és rövid alakban, maradékos osztás, ellenőrzés szorzással."
@@ -689,6 +737,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-osztas-egyjegyu-osztoval" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: osztás bontással, becslés, írásbeli osztás, maradék, szöveges feladatok."
@@ -708,6 +757,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wops-sec-4" number={4} title="A számok tulajdonságai" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-a-szamok-tulajdonsagai" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A számok tulajdonságai Tananyag"
                 subtitle="Páros és páratlan számok, a 2, 5, 10 és 100 többszörösei az utolsó számjegy alapján, halmazábra, ismétlődő sorozatok."
@@ -717,6 +767,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-a-szamok-tulajdonsagai" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: páros és páratlan számok, a 2, 5, 10, 100 többszörösei, halmazábra, sorozatok."
@@ -736,6 +787,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wops-sec-5" number={5} title="Összefüggések, következtetések" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-osszefuggesek-kovetkeztetesek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Összefüggések, következtetések Tananyag"
                 subtitle="Egyről többre, többről egyre, táblázatok, fordított összefüggés, változatlan szorzat és hányados."
@@ -745,6 +797,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-osszefuggesek-kovetkeztetesek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: következtetés táblázattal, nyíldiagram, egyenlő szorzat és hányados, szöveges feladatok."
@@ -764,6 +817,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wops-sec-6" number={6} title="A műveletek közötti kapcsolatok" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-a-muveletek-kozotti-kapcsolatok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A műveletek közötti kapcsolatok Tananyag"
                 subtitle="Ellentett műveletek, két lépés összevonása, visszafelé számolás, hiányzó tagok, folyamatábra."
@@ -773,6 +827,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-a-muveletek-kozotti-kapcsolatok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: ellentett műveletek, nyílláncok, gondolt szám, hiányzó tagok, szöveges feladatok."
@@ -792,6 +847,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wops-sec-7" number={7} title="A műveletek sorrendje" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-a-muveletek-sorrendje" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A műveletek sorrendje Tananyag"
                 subtitle="Műveletsorok 10 000-ig: zárójel, szorzás és osztás, összeadás és kivonás, szövegből műveletsor."
@@ -801,6 +857,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-a-muveletek-sorrendje" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: műveletsorok 10 000-ig, zárójel, szövegből műveletsor, nyitott mondatok, jelpótlás."
@@ -820,6 +877,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wops-sec-8" number={8} title="Gyakorlás, tudáspróba" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="Amit már tudsz: írásbeli összeadás, kivonás, szorzás, osztás, többszörösök, következtetések, műveletsorok."
@@ -829,6 +887,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-muveletek-10000-ig-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat 3 szinten: írásbeli összeadás, kivonás, szorzás, osztás, többszörösök, következtetések, műveletek kapcsolata és sorrendje."
@@ -854,6 +913,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-neg-sec-1" number={1} title="A negatív számok a mindennapokban" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-negativ-szamok-negativ-szamok-a-mindennapokban" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A negatív számok a mindennapokban Tananyag"
                 subtitle="Hőmérő és fagypont, településtáblázat, Manó grafikonja, tengerszint, emeletek és adósság – a 0 mint viszonyítási pont."
@@ -863,6 +923,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-4-negativ-szamok-negativ-szamok-a-mindennapokban" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: hőmérő leolvasása, fagypont, tengerszint, emeletek, hőmérséklet-változás."
@@ -882,6 +943,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-neg-sec-2" number={2} title="Számegyenes és ellentettek" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-negativ-szamok-szamegyenes-es-ellentettek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Számegyenes és ellentettek Tananyag"
                 subtitle="A 0-tól balra negatív, jobbra pozitív számok; ellentett számok, szöcskeugrások, számszomszédok, mélységek."
@@ -891,6 +953,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-4-negativ-szamok-szamegyenes-es-ellentettek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: számok a számegyenesen, ellentett számok, lépegetés, számszomszédok, mélységek."
@@ -910,6 +973,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-neg-sec-3" number={3} title="Összehasonlítás és változások" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-negativ-szamok-osszehasonlitas-es-valtozasok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Összehasonlítás és változások Tananyag"
                 subtitle="Kisebb, nagyobb, sorba rendezés, nyitott mondatok, hőmérséklet-változás a 0-n át, fabatka: készpénz és adósság."
@@ -919,6 +983,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-negativ-szamok-osszehasonlitas-es-valtozasok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: kisebb, nagyobb, sorba rendezés, hőmérséklet-változás, fabatka és adósság."
@@ -938,6 +1003,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-neg-sec-4" number={4} title="Gyakorlás, tudáspróba" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-negativ-szamok-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="Amit már tudsz a negatív számokról: összefoglaló, kidolgozott vegyes feladatok, feladatgyár és igaz-hamis játék."
@@ -947,6 +1013,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-4-negativ-szamok-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat 3 szinten: az egész IV. fejezet – hőmérő, tengerszint, számegyenes, ellentettek, összehasonlítás, sorrend, hőmérséklet-változás, fabatka és adósság."
@@ -972,6 +1039,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-1" number={1} title="Síkidomok, sokszögek" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-sikidomok-sokszogek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Síkidomok, sokszögek Tananyag"
                 subtitle="síkidom és sokszög, beugró rész, párhuzamos egyenesek, derékszög, téglalap és négyzet, csúcs, oldal, átló"
@@ -981,6 +1049,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-sikidomok-sokszogek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: sokszögek felismerése, csúcsok és oldalak, párhuzamos szakaszok, derékszögek, téglalap és négyzet, átlók"
@@ -1000,6 +1069,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-2" number={2} title="A kör" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-a-kor" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A kör Tananyag"
                 subtitle="kör alakú tárgyak, középpont, körvonal és körlap, körzőhasználat, körzőnyílás és a kör nagysága"
@@ -1009,6 +1079,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-a-kor" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: középpont, körvonal és körlap, körzőhasználat, körzőnyílás, mértékváltás, szöveges feladatok"
@@ -1028,6 +1099,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-3" number={3} title="A testek" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-a-testek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A testek Tananyag"
                 subtitle="testek körülöttünk, síklapok és görbe felület, lap, él, csúcs, testháló, építmények kis kockákból, alaprajz, nézetek"
@@ -1037,6 +1109,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-a-testek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: testek felismerése, lap, él, csúcs, testháló, kis kockás építmények, alaprajz, nézetek"
@@ -1056,6 +1129,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-4" number={4} title="A tükrözés" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-a-tukrozes" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A tükrözés Tananyag"
                 subtitle="tükörkép a vízen és a tükörben, tükrözés négyzetrácson, tükörtengely, szimmetrikus alakzatok, szimmetriatengelyek"
@@ -1065,6 +1139,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-a-tukrozes" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: tükörkép, tükörtengely, tükrözés négyzetrácson, szimmetrikus alakzatok, tengelyek száma"
@@ -1084,6 +1159,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-5" number={5} title="Nagyítás, kicsinyítés" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-nagyitas-kicsinyites" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Nagyítás, kicsinyítés Tananyag"
                 subtitle="Nagyítás és kicsinyítés a négyzethálón, hasonló alakzatok, lépéssorok szorzása és felezése"
@@ -1093,6 +1169,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-nagyitas-kicsinyites" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: kétszeres, háromszoros nagyítás, felére kicsinyítés, hasonlóság, lépéssorok"
@@ -1112,6 +1189,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-6" number={6} title="Eltolás" color="orange" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-eltolas" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Eltolás Tananyag"
                 subtitle="Eltolás iránnyal és távolsággal, fő- és mellékvilágtájak, eltolás a négyzethálón"
@@ -1121,6 +1199,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="orange"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-eltolas" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: irány és távolság, világtájak, eltolás négyzethálón, több eltolás egymás után"
@@ -1140,6 +1219,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-7" number={7} title="Elforgatás" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-elforgatas" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Elforgatás Tananyag"
                 subtitle="Forgatás a tű (gombostű) körül: negyed, fél, háromnegyed és egész fordulat jobbra és balra"
@@ -1149,6 +1229,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-elforgatas" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: fordulatok, forgatás jobbra és balra, óramutató, elforgatás négyzethálón"
@@ -1168,6 +1249,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-8" number={8} title="Tájékozódás" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-tajekozodas" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Tájékozódás Tananyag"
                 subtitle="Mezőkódok a térképen, sakktábla-szerű jelölés, haladás a négyzetrácson világtájak szerint"
@@ -1177,6 +1259,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-tajekozodas" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: mezőkódok, sakkbábuk helye, séta a négyzetrácson"
@@ -1196,6 +1279,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-geom-sec-9" number={9} title="Gyakorlás, tudáspróba" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="A V. fejezet összefoglalása: síkidomok, kör, testek, tükrözés, nagyítás, eltolás, elforgatás, tájékozódás"
@@ -1205,6 +1289,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-sikidomok-testek-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat 3 szinten: a fejezet mind a 8 leckéjéből – síkidomok, kör, testek, tükrözés, mozgások, tájékozódás"
@@ -1230,6 +1315,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-group-sec-1" number={1} title="Válogatások halmazokba" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-valogatasok-halmazokba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Válogatások halmazokba Tananyag"
                 subtitle="halmazábra: alaphalmaz, címke, közös rész, karikán kívüli rész, halmaz a halmazban, kakukktojás, logikai lapok három karikában"
@@ -1239,6 +1325,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-valogatasok-halmazokba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: halmazábrák olvasása és kitöltése, közös rész, kakukktojás, számok és logikai lapok válogatása"
@@ -1258,6 +1345,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-group-sec-2" number={2} title="Válogatások táblázatokba" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-valogatasok-tablazatokba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Válogatások táblázatokba Tananyag"
                 subtitle="2 × 2-es táblázat két szempont szerint: sor, oszlop, mező, üres mező; elágazásos rajz, táblázat és halmazábra kapcsolata"
@@ -1267,6 +1355,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-valogatasok-tablazatokba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: ceruzák, vízi állatok, számok és logikai lapok táblázatban, sor- és oszlopösszegek, hibakeresés"
@@ -1286,6 +1375,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-group-sec-3" number={3} title="Hányféle lehetőség van?" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-hanyfele-lehetoseg-van" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Hányféle lehetőség van? Tananyag"
                 subtitle="rendszerezett felírás kezdőbetűkkel és elágazásos rajzzal: sorrendek, két választás egymás után, párok, számkártyák"
@@ -1295,6 +1385,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-hanyfele-lehetoseg-van" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: sorrendek, elágazásos rajz, számkártyák, párok és választások, feltételes sorrendek"
@@ -1314,6 +1405,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-group-sec-4" number={4} title="Igaz vagy hamis?" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-igaz-vagy-hamis" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Igaz vagy hamis? Tananyag"
                 subtitle="állítások a mindegyik, van olyan, egyik sem, nincs olyan, nem mindegyik szavakkal; ellenpélda, ugyanazt jelentő állítások"
@@ -1323,6 +1415,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-igaz-vagy-hamis" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: állítások állatokról, számhalmazokról és logikai lapokról, ellenpélda, tagadás"
@@ -1342,6 +1435,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-group-sec-5" number={5} title="Gyakorlás, tudáspróba" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="amit már tudsz: halmazábra, táblázat, elágazásos rajz, igaz-hamis állítások – kidolgozott vegyes feladatok, feladatgenerátorok"
@@ -1351,6 +1445,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-4-valogatasok-csoportositasok-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat 3 szinten: halmazábrák, táblázatok, hányféle lehetőség, igaz és hamis állítások a teljes fejezetből"
@@ -1376,6 +1471,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wmult-sec-1" number={1} title="Szorzás kétjegyű szorzóval" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-szorzas-szorzas-ketjegyu-szorzoval" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Szorzás kétjegyű szorzóval Tananyag"
                 subtitle="Szorzás 10-zel, 100-zal és kerek tízesekkel, a szorzat változása, szorzás tagonként (130 · 60)."
@@ -1385,6 +1481,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-szorzas-szorzas-ketjegyu-szorzoval" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szorzás 10-zel, 100-zal, kerek tízesekkel, szorzás tagonként, szöveges feladatok."
@@ -1404,6 +1501,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wmult-sec-2" number={2} title="Írásbeli szorzás" color="orange" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-szorzas-irasbeli-szorzas" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Írásbeli szorzás Tananyag"
                 subtitle="Írásbeli szorzás kétjegyű szorzóval: becslés tízesre, részletszorzatok, eltolás, összeadás, ellenőrzés felcseréléssel."
@@ -1413,6 +1511,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="orange"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-szorzas-irasbeli-szorzas" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: becslés, részletszorzatok, írásbeli szorzás kétjegyű szorzóval, ellenőrzés, szöveges feladatok."
@@ -1432,6 +1531,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wmult-sec-3" number={3} title="Összefüggések, következtetések" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-szorzas-osszefuggesek-kovetkeztetesek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Összefüggések, következtetések Tananyag"
                 subtitle="A szorzat változása a tényezők változásakor, következtetés, összevonás, szorzásláncok, sorozatok."
@@ -1441,6 +1541,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-szorzas-osszefuggesek-kovetkeztetesek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: a szorzat változása, következtetés, összevonás, sorozatok és szabályok."
@@ -1460,6 +1561,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-wmult-sec-4" number={4} title="Gyakorlás, tudáspróba" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-irasbeli-szorzas-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="Amit már tudsz: kerek tízesek, írásbeli szorzás kétjegyű szorzóval, becslés, műveleti sorrend, összefüggések."
@@ -1469,6 +1571,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-irasbeli-szorzas-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat 3 szinten: kerek tízesek, írásbeli szorzás, becslés, műveleti sorrend, összefüggések, szöveges feladatok."
@@ -1494,6 +1597,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-frac-sec-1" number={1} title="A törtrész és a törtek értelmezése" color="orange" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-tortszamok-tortresz-tortek-ertelmezese" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A törtrész és a törtek értelmezése Tananyag"
                 subtitle="Egyenlő részek, fél, harmad, negyed: szalvéta, zászlók, színes rudak, igazságos osztozkodás"
@@ -1503,6 +1607,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="orange"
               />
+              <LessonVideoCards lessonId="grade-4-tortszamok-tortresz-tortek-ertelmezese" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: egyenlő részek, a részek nevei, szalvéta, színes rudak, osztozkodás"
@@ -1522,6 +1627,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-frac-sec-2" number={2} title="Egynél kisebb törtek" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-tortszamok-egynel-kisebb-tortek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Egynél kisebb törtek Tananyag"
                 subtitle="2 harmad, 3 negyed, 7 tized: színes és fehér rész leolvasása rácson, poharakon, zászlókon, gyöngyökön"
@@ -1531,6 +1637,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-4-tortszamok-egynel-kisebb-tortek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: leolvasás, színes és fehér rész, zászlók, céltábla, kisegér, parkoló"
@@ -1550,6 +1657,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-frac-sec-3" number={3} title="Az 1 egész és az egynél nagyobb törtek" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-tortszamok-egynel-nagyobb-tortek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Az 1 egész és az egynél nagyobb törtek Tananyag"
                 subtitle="3 harmad = 4 negyed = 1 egész, a hiányzó rész, 5 negyed, 1 és negyed óra, törtek a számegyenesen"
@@ -1559,6 +1667,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-4-tortszamok-egynel-nagyobb-tortek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: 1 egész, hiányzó rész, egészek és részek, idő, mérőszalag, számegyenes"
@@ -1578,6 +1687,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-frac-sec-4" number={4} title="Törtek összehasonlítása" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-tortszamok-tortek-osszehasonlitasa" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Törtek összehasonlítása Tananyag"
                 subtitle="Ugyanolyan részek és ugyanannyi rész összehasonlítása, törtfal, 1 ketted = 2 negyed = 5 tized, ugróverseny, zászlók az 1 km-es pályán."
@@ -1587,6 +1697,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-4-tortszamok-tortek-osszehasonlitasa" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: melyik a nagyobb, egyenlő törtek, sorba rendezés, pályán és pénzzel, szöveges feladatok."
@@ -1606,6 +1717,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-frac-sec-5" number={5} title="Törtrész kiszámítása, szöveges feladatok" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-tortszamok-tortresz-szamitasa" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Törtrész kiszámítása Tananyag"
                 subtitle="Törtrész két lépésben (előbb osztás, aztán szorzás): bonbon, 300 Ft és 4000 Ft törtrészei, mérőszalag, óra, pogácsa, szörp, tábor."
@@ -1615,6 +1727,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-4-tortszamok-tortresz-szamitasa" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: 1 rész kiszámítása, több rész két lépésben, pénz, hosszúság, idő, tömeg, szöveges feladatok."
@@ -1634,6 +1747,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g4-frac-sec-6" number={6} title="Gyakorlás, tudáspróba" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-4-tortszamok-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A törtszámok – tudáspróba Tananyag"
                 subtitle="Amit már tudsz: törtrészek neve, egynél kisebb és nagyobb törtek, összehasonlítás, törtrész kiszámítása – vegyes feladatgép és törtes társasjáték."
@@ -1643,6 +1757,7 @@ export const Grade4View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-4-tortszamok-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat 3 szinten: törtrészek neve, 1 egész és egynél nagyobb törtek, összehasonlítás, törtrész kiszámítása, szöveges feladatok."

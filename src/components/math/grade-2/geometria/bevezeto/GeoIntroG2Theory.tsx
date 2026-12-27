@@ -17,6 +17,7 @@ export const GeoIntroG2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-geometria-bevezeto"
     topicId="g2-geometry"
     subtopicId="bevezeto"
     grade={2}

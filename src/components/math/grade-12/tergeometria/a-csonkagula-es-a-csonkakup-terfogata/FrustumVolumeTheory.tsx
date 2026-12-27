@@ -61,6 +61,7 @@ export const FrustumVolumeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-csonkagula-es-a-csonkakup-terfogata"
       topicId="g12-tergeometria"
       subtopicId="a-csonkagula-es-a-csonkakup-terfogata"
       title="16. A csonkagúla és a csonkakúp térfogata"

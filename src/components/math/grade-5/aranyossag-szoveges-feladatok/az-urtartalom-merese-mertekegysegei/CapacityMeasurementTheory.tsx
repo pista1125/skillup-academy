@@ -153,6 +153,7 @@ export const CapacityMeasurementTheory: React.FC<CapacityMeasurementTheoryProps>
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-az-urtartalom-merese-mertekegysegei"
       title="Az űrtartalom mérése és mértékegységei"
       subtitle="A liter és társai, mérőedények, átváltások és az űrtartalom kapcsolata a térfogattal és tömeggel"
       themeColor="teal"

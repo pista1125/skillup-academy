@@ -355,6 +355,7 @@ export const RegularPolygonsTheory: React.FC<RegularPolygonsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-szabalyos-sokszogek"
       title="11. Szabályos Sokszögek"
       subtitle="Belső és külső szögek, középponti szög, átlók száma, szimmetriák és síkparkettázás"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"

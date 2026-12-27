@@ -84,6 +84,7 @@ export const NegNumberLineG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?
 
   return (
     <TheoryTemplate
+      documentId="grade-3-negativ-szamok-szamegyenes-es-a-nulla"
       topicId="g3-negative-numbers"
       subtopicId="szamegyenes-es-a-nulla"
       grade={3}

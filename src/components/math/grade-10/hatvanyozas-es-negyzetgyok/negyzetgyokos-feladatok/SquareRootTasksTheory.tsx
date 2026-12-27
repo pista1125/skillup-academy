@@ -65,6 +65,7 @@ export const SquareRootTasksTheory: React.FC<SquareRootTasksTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hatvanyozas-es-negyzetgyok-negyzetgyokos-feladatok"
       badgeText="10. OSZTÁLY • III. HATVÁNYOZÁS ÉS A NÉGYZETGYÖK"
       title="6. Négyzetgyökös feladatok"
       subtitle="Tényező kiemelése a gyökjel alól, bevitele gyökjel alá, egynemű gyökök összevonása és a nevező gyöktelenítése"

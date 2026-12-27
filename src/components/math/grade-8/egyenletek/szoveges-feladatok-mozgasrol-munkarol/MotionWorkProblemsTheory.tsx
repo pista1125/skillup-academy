@@ -226,6 +226,7 @@ export const MotionWorkProblemsTheory: React.FC<MotionWorkProblemsTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-8-egyenletek-szoveges-feladatok-mozgasrol-munkarol"
       title="Szöveges Feladatok: Mozgás és Munka"
       subtitle="Egyenletes mozgások (s = v · t), találkozás, utolérés, folyóvíz, valamint az együttes munkavégzés és tartálytöltés mesterfogásai a 8. osztályban"
       pdfFilename="8_osztaly_mozgas_munka_szoveges_feladatok.pdf"

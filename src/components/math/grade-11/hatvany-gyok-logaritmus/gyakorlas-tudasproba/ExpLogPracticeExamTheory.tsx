@@ -76,6 +76,7 @@ export const ExpLogPracticeExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-gyakorlas-tudasproba"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="gyakorlas-tudasproba"
       title="16. Gyakorlás, tudáspróba"

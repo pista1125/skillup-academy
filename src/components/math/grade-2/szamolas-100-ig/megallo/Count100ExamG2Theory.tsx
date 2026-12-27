@@ -20,6 +20,7 @@ export const Count100ExamG2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-szamolas-100-ig-megallo"
     topicId="g2-numbers-to-100"
     subtopicId="megallo"
     grade={2}

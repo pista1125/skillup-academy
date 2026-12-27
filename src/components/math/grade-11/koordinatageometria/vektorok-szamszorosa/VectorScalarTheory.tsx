@@ -85,6 +85,7 @@ export const VectorScalarTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-vektorok-szamszorosa"
       topicId="g11-koordinatageometria"
       subtopicId="vektorok-szamszorosa"
       title="3. Vektorok számszorosa"

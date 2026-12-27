@@ -109,6 +109,7 @@ export const RadicalEquationsTheory: React.FC<RadicalEquationsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-gyokos-egyenletek"
       title="Gyökös egyenletek megoldása"
       subtitle="10. osztály • VIII. Témakör • 61. lecke: Négyzetgyökös kifejezések izolálása, négyzetre emelés és a hamis gyökök kizárása"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

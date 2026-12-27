@@ -104,6 +104,7 @@ export const PasswordsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-jelszavak"
       topicId="g11-kombinatorika-grafok"
       subtopicId="jelszavak"
       title="1. Jelszavak"

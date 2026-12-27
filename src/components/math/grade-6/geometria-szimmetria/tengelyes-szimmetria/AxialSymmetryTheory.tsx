@@ -235,6 +235,7 @@ export function AxialSymmetryTheory({ onBack, onStartQuiz }: AxialSymmetryTheory
 
   return (
     <TheoryTemplate
+      documentId="grade-6-geometria-szimmetria-tengelyes-szimmetria"
       grade={6}
       chapterId="g6-geometry"
       title="Tengelyes szimmetria"

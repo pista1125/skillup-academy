@@ -247,6 +247,7 @@ export const Rounding500G3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-500-ig-szamszomszedok-kerekites"
       topicId="g3-count-500"
       subtopicId="szamszomszedok-kerekites"
       grade={3}

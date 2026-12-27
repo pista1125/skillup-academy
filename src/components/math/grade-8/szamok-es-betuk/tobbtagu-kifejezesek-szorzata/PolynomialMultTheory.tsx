@@ -106,6 +106,7 @@ export const PolynomialMultTheory: React.FC<PolynomialMultTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-8-szamok-betuk-tobbtagu-kifejezesek-szorzata"
       title="11. Többtagú kifejezések szorzata"
       subtitle="Kéttagú kifejezések szorzása, a 3 nevezetes azonosság, geometriai területmodell és szorzattá alakítás"
       badgeColor="indigo"

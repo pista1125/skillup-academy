@@ -111,6 +111,7 @@ export const MidpointTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-felezopont"
       topicId="g11-koordinatageometria"
       subtopicId="felezopont"
       title="7. Felezőpont"

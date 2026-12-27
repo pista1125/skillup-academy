@@ -140,6 +140,7 @@ export const Circle4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-a-kor"
       topicId="g4-shapes-solids"
       subtopicId="a-kor"
       grade={4}

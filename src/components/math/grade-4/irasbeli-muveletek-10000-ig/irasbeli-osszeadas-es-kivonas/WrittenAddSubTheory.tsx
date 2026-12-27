@@ -271,6 +271,7 @@ export const WrittenAddSubTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-osszeadas-es-kivonas"
       topicId="g4-written-ops"
       subtopicId="irasbeli-osszeadas-es-kivonas"
       grade={4}

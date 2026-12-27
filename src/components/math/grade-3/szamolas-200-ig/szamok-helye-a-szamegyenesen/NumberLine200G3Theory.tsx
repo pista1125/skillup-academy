@@ -80,6 +80,7 @@ export const NumberLine200G3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-200-ig-szamok-helye-a-szamegyenesen"
       topicId="g3-count-200"
       subtopicId="szamok-helye-a-szamegyenesen"
       grade={3}

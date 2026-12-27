@@ -72,6 +72,7 @@ export const ComprehensiveReviewTheory: React.FC<ComprehensiveReviewTheoryProps>
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-gyakorlas-tudasproba"
       title="Gyakorlás, tudáspróba"
       subtitle="A 10. osztályos másodfokú egyenletek átfogó összefoglalása, a megoldási arzenál szintézise és témazáró felkészítő"
       badge="10. OSZTÁLY • V. MÁSODFOKÚ EGYENLETEK • TANANYAG"

@@ -721,6 +721,7 @@ export function FractionsSummaryTheory({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-tortek-osszefoglalas"
       title="II. Törtek és Tizedes Törtek — Fejezeti Összefoglalás"
       subtitle="Átfogó fejezeti tananyag: törtek és tizedes törtek teljes műveleti rendszere, reciprok, műveleti sorrend és mester kalkulátor."
       emoji="🏆"

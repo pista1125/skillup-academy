@@ -32,6 +32,7 @@ export const ArithmeticSequenceTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-szamtani-sorozatok"
       topicId="g12-sorozatok"
       subtopicId="szamtani-sorozatok"
       title="3. Számtani sorozatok"

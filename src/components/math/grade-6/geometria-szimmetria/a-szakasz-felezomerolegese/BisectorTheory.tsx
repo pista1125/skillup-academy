@@ -203,6 +203,7 @@ export function BisectorTheory({ onBack, onStartQuiz }: BisectorTheoryProps) {
 
   return (
     <TheoryTemplate
+      documentId="grade-6-geometria-szimmetria-a-szakasz-felezomerolegese"
       title="A szakasz felezőmerőlegese"
       subtitle="Definíció, ponthalmaz tétel, szerkesztés körzővel, szimmetriatengely és körülírt kör"
       badge="📐 6. Osztály • III. Geometria • 4. Fejezet"

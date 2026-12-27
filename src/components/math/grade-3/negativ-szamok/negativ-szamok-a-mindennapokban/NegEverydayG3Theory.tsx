@@ -100,6 +100,7 @@ export const NegEverydayG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: 
 
   return (
     <TheoryTemplate
+      documentId="grade-3-negativ-szamok-negativ-szamok-a-mindennapokban"
       topicId="g3-negative-numbers"
       subtopicId="negativ-szamok-a-mindennapokban"
       grade={3}

@@ -128,6 +128,7 @@ export const SumEstimateG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: 
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-osszeadas-az-osszeg-becslese"
       topicId="g3-written-addition"
       subtopicId="az-osszeg-becslese"
       grade={3}

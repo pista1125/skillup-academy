@@ -251,6 +251,7 @@ export const VolumeTheory: React.FC<VolumeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-testek-terfogata"
       title="Testek térfogata"
       subtitle="Kocka, téglatest térfogatszámítása, egységkockák, űrtartalom és folyadékmennyiség vizsgálata"
       badge="6. OSZTÁLY • V. KERÜLET, TERÜLET, FELSZÍN, TÉRFOGAT"

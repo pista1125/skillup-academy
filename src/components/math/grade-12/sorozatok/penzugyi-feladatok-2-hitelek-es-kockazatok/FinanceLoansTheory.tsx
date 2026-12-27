@@ -50,6 +50,7 @@ export const FinanceLoansTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-penzugyi-feladatok-2-hitelek-es-kockazatok"
       topicId="g12-sorozatok"
       subtopicId="penzugyi-feladatok-2-hitelek-es-kockazatok"
       title="9. Pénzügyi feladatok II. – hitelek és kockázatok"

@@ -565,6 +565,7 @@ export function FractionMultiplicationTheory({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-tortek-szorzas-torttel-a-reciprok"
       title="Szorzás törttel, a reciprok"
       subtitle="Tört szorzása egész számmal és törttel, a területi modell, a keresztbe egyszerűsítés mesterfogása és a reciprokképzés szabályai."
       badge="✖️ 6. Osztály • II. Törtek"

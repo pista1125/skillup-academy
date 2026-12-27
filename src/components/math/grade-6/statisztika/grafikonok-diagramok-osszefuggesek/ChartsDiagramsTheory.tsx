@@ -435,6 +435,7 @@ export const ChartsDiagramsTheory: React.FC<ChartsDiagramsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-statisztika-grafikonok-diagramok-osszefuggesek"
       title="Grafikonok, diagramok, összefüggések"
       subtitle="Oszlop-, sáv- és vonaldiagramok készítése és elemzése, összefüggések leolvasása és kritikus statisztikai gondolkodás"
       badge="6. OSZTÁLY • VI. STATISZTIKA • 2. ALTÉMA"

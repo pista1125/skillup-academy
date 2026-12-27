@@ -45,6 +45,7 @@ export const PracticeExamTheory: React.FC<PracticeExamTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-logika-gyakorlas-tudasproba"
       badgeText="10. OSZTÁLY • I. LOGIKA"
       title="6. Gyakorlás, tudáspróba"
       description="A teljes logika fejezet átfogó szintézise, bizonyítási módszerek, kompetenciamérési és érettségi típusfeladatok összefoglalása"

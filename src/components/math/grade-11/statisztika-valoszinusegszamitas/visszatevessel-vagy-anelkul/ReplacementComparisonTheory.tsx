@@ -121,6 +121,7 @@ export const ReplacementComparisonTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-visszatevessel-vagy-anelkul"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="visszatevessel-vagy-anelkul"
       title="15. Ráadás – Visszatevéssel vagy anélkül?"

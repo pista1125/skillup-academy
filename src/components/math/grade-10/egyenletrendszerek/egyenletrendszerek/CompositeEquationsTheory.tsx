@@ -336,6 +336,7 @@ export const CompositeEquationsTheory: React.FC<CompositeEquationsTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletrendszerek-egyenletrendszerek"
       title="3. Egyenletrendszerek – Elmélet és Modellezés"
       subtitle="Háromismeretlenes lineáris, másodfokú rendszerek és valós életszerű szöveges modellek"
       badge="10. OSZTÁLY • II. EGYENLETRENDSZEREK"

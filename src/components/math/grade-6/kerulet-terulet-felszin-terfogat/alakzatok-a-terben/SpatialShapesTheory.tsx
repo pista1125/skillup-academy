@@ -1019,6 +1019,7 @@ export const SpatialShapesTheory: React.FC<SpatialShapesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-alakzatok-a-terben"
       title="Alakzatok a térben"
       subtitle="Térbeli testek csoportosítása, csúcsok, élek, lapok, az Euler-féle poliédertétel, testhálók és nézetek"
       topicBadge="6. OSZTÁLY • V. KERÜLET, TERÜLET, FELSZÍN, TÉRFOGAT"

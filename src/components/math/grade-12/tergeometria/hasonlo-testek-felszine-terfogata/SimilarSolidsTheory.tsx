@@ -49,6 +49,7 @@ export const SimilarSolidsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-hasonlo-testek-felszine-terfogata"
       topicId="g12-tergeometria"
       subtopicId="hasonlo-testek-felszine-terfogata"
       title="8. Hasonló testek felszíne, térfogata"

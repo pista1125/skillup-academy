@@ -151,6 +151,7 @@ export const PowersPracticeTheory: React.FC<PowersPracticeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-szamok-vilaga-gyakorlas-hatvanyozas"
       title="Hatványozás Gyakorlása és Algebrai Kifejezések"
       subtitle="Összetett törtkifejezések egyszerűsítése, közös alapra hozás, kiemelés és hatványok nagyságrendi összehasonlítása."
       badge="8. TÉMAKÖR"

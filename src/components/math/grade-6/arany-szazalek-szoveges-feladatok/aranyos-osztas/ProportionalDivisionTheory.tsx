@@ -242,6 +242,7 @@ export const ProportionalDivisionTheory: React.FC<ProportionalDivisionTheoryProp
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-aranyos-osztas"
       title="Arányos osztás"
       subtitle="Mennyiségek szétosztása adott arányban: 4 lépéses módszer és gyakorlati szimuláció"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

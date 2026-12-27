@@ -150,6 +150,7 @@ export const MassG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () => v
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-a-tomeg-merese"
       topicId="g3-measurements-1"
       subtopicId="a-tomeg-merese"
       grade={3}

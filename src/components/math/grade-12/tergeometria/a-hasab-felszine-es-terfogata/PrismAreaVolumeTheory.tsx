@@ -109,6 +109,7 @@ export const PrismAreaVolumeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-hasab-felszine-es-terfogata"
       topicId="g12-tergeometria"
       subtopicId="a-hasab-felszine-es-terfogata"
       title="3. A hasáb felszíne és térfogata"

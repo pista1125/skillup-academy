@@ -57,6 +57,7 @@ export const QuadraticFormulaTheory: React.FC<QuadraticFormulaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-a-masodfoku-egyenlet-megoldokeplete"
       grade={10}
       chapterId="masodfoku-egyenletek"
       topicId="a-masodfoku-egyenlet-megoldokeplete"

@@ -311,6 +311,7 @@ export const RulesAndRelationsTheory: React.FC<RulesAndRelationsTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-szabalyok-megfeleltetesek"
       title="Szabályok, megfeleltetések"
       subtitle="Hozzárendelési szabályok, értéktáblázatok kitöltése, szabálykeresés és visszafelé számolás"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

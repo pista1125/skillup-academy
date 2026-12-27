@@ -95,6 +95,7 @@ export const SimilarityTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-hasonlosag"
       topicId="g10-hasonlosag"
       subtopicId="hasonlosag"
       title="4. Hasonlóság"

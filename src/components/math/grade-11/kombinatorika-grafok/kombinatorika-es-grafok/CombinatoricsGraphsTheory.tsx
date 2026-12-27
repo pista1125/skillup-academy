@@ -88,6 +88,7 @@ export const CombinatoricsGraphsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-kombinatorika-es-grafok"
       topicId="g11-kombinatorika-grafok"
       subtopicId="kombinatorika-es-grafok"
       title="9. Kombinatorika és gráfok"

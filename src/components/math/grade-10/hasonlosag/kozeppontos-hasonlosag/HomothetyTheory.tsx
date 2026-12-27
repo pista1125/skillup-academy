@@ -115,6 +115,7 @@ export const HomothetyTheory: React.FC<HomothetyTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-kozeppontos-hasonlosag"
       title="2. Középpontos hasonlóság"
       subtitle="Fixpontok, fixegyenesek, invarianciák, körök és térbeli testek hasonlósága"
       badge="10. OSZTÁLY • IX. HASONLÓSÁG • TANANYAG"

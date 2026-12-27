@@ -78,6 +78,7 @@ export const WrittenMulExamG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-szorzas-megallo"
       topicId="g3-written-mult"
       subtopicId="megallo"
       grade={3}

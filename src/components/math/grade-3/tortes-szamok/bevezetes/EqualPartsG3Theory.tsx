@@ -158,6 +158,7 @@ export const EqualPartsG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: (
 
   return (
     <TheoryTemplate
+      documentId="grade-3-tortes-szamok-bevezetes"
       topicId="g3-fractions-intro"
       subtopicId="bevezetes"
       grade={3}

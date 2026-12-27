@@ -145,6 +145,7 @@ export const UnitConversionsTheory: React.FC<UnitConversionsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-mertekegyseg-atvaltasok"
       title="Mértékegység-átváltások elmélete"
       subtitle="5. osztályos tananyag: hosszúság, tömeg, űrtartalom és idő átváltása, összetett mennyiségek és az átváltások aranyszabálya"
       badge="VI. Mérés, arányosság, szöveges feladatok"

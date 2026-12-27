@@ -22,6 +22,7 @@ export const Add100G2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-szamolas-100-ig-osszeadas-100-as-szamkor"
     topicId="g2-numbers-to-100"
     subtopicId="osszeadas-100-as-szamkor"
     grade={2}

@@ -267,6 +267,7 @@ export const Reflection4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-a-tukrozes"
       topicId="g4-shapes-solids"
       subtopicId="a-tukrozes"
       grade={4}

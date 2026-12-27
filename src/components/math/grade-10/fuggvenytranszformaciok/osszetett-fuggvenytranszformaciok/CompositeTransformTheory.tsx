@@ -86,6 +86,7 @@ export const CompositeTransformTheory: React.FC<CompositeTransformTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-osszetett-fuggvenytranszformaciok"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="Összetett függvénytranszformációk"
       subtitle="A kanonikus alak g(x) = a · f(x - u) + v, a műveletek helyes sorrendje és az abszolútérték-függvények felhajtott grafikonjai."

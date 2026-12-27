@@ -63,6 +63,7 @@ export const SequencesSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-sorozatok"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="sorozatok"
       title="6. Sorozatok – rendszerező összefoglalás"

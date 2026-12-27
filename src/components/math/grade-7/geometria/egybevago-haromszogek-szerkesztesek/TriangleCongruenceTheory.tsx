@@ -50,6 +50,7 @@ export const TriangleCongruenceTheory: React.FC<TriangleCongruenceTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-egybevago-haromszogek-szerkesztesek"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 1. LECKE"
       title="1. Egybevágó háromszögek, szerkesztések"
       subtitle="Ismerd meg az alakzatok egybevágóságának fogalmát, a háromszögek egybevágóságának 4 alapesetét és az egyértelmű szerkesztés lépéseit körzővel és vonalzóval!"

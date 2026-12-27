@@ -67,6 +67,7 @@ export const EventProbabilityTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-esemeny-valoszinusege"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="esemeny-valoszinusege"
       title="7. Esemény valószínűsége"

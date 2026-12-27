@@ -111,6 +111,7 @@ export const CoordGroupPracticeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-gyakorlas-csoportban"
       topicId="g11-koordinatageometria"
       subtopicId="gyakorlas-csoportban"
       title="8. Gyakorlás csoportban"

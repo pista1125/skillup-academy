@@ -67,6 +67,7 @@ export const AbsValueTheory: React.FC<AbsValueTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-abszoluterteek-fuggveny"
       title="10. Abszolútérték-függvény"
       subtitle="Az f(x) = |x| alapfüggvény V-alakú grafikonja, a transzformációk (f(x) = a|x - u| + v), a csúcspont koordinátái és a szélsőértékek."
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

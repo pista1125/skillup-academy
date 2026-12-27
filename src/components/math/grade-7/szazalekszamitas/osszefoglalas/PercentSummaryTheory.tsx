@@ -35,6 +35,7 @@ export const PercentSummaryTheory: React.FC<PercentSummaryTheoryProps> = ({
 }) => {
   return (
     <TheoryTemplate
+      documentId="grade-7-szazalekszamitas-osszefoglalas"
       title="V. Százalékszámítás – Fejezeti Összefoglalás"
       subtitle="A 7. osztályos százalékszámítás és arányosság teljes elméleti és gyakorlati összefoglalása egy helyen"
       colorScheme="rose"

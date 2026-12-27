@@ -533,6 +533,7 @@ export function FractionsReviewTheory({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-tortek-mit-tanultunk-a-tortekrol-ismetles"
       title="Mit tanultunk a törtekről? Ismétlés"
       subtitle="5. osztályos törttani ismeretek átfogó felelevenítése és felkészülés a 6. osztályos új műveletekre."
       emoji="🍕"

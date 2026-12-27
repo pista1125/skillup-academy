@@ -61,6 +61,7 @@ export const LabDevelopmentTheory: React.FC<LabDevelopmentTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-laboratoriumi-fejlesztesek"
       title="Ráadás: Laboratóriumi fejlesztések és műszaki modellek"
       subtitle="10. osztály • VIII. Témakör • Ráadás lecke: Keverési és hígítási feladatok, együttes munkavégzés, műszaki és fizikai képletek algebrai modelljei"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

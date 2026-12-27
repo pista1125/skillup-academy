@@ -63,6 +63,7 @@ export const SphereSectionsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-gomb-a-gomb-szeletelese"
       topicId="g12-tergeometria"
       subtopicId="a-gomb-a-gomb-szeletelese"
       title="6. A gömb, a gömb szeletelése"

@@ -77,6 +77,7 @@ export const DivisibilityLogicTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-oszthatosag-es-logika"
       topicId="g11-szamelmelet"
       subtopicId="oszthatosag-es-logika"
       title="5. Oszthatóság és logika"

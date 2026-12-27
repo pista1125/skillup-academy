@@ -136,6 +136,7 @@ export const PolygonsG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () 
 
   return (
     <TheoryTemplate
+      documentId="grade-3-testek-sikidomok-sikidomok-sokszogek"
       topicId="g3-shapes-solids"
       subtopicId="sikidomok-sokszogek"
       grade={3}

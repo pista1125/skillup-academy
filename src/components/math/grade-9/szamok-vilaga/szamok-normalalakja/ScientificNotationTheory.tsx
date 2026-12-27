@@ -151,6 +151,7 @@ export const ScientificNotationTheory: React.FC<ScientificNotationTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-9-szamok-vilaga-szamok-normalalakja"
       title="Számok Normálalakja (Tudományos Jelölésmód)"
       subtitle="Nagyon nagy és nagyon kicsi számok kompakt leírása, az a · 10^k alak, és az áttérés tizedestörtre."
       badge="10. TÉMAKÖR"

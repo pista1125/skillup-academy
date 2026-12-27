@@ -466,6 +466,7 @@ export const WordProblems20G2Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-2-szamolas-20-ig-szoveges-feladatok"
       topicId="g2-numbers-to-20"
       subtopicId="szoveges-feladatok"
       grade={2}

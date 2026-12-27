@@ -97,6 +97,7 @@ export const CentralTendencyTheory: React.FC<CentralTendencyTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-hozzarendelesek-statisztika-atlag-modusz-median"
       title="4. Átlag, módusz, medián és terjedelem"
       subtitle="A statisztikai adatelemzés alapvető középértékei és helyzetmutatói a 7. osztályban"
       topicBadge="7. OSZTÁLY • VIII. HOZZÁRENDELÉSEK, STATISZTIKA"

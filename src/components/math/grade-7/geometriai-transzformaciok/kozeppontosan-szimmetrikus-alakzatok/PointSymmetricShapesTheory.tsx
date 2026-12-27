@@ -276,6 +276,7 @@ export const PointSymmetricShapesTheory: React.FC<PointSymmetricShapesTheoryProp
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-kozeppontosan-szimmetrikus-alakzatok"
       title="10. Középpontosan Szimmetrikus Alakzatok"
       subtitle="A szimmetriaközéppont fogalma, 180°-os forgatási szimmetria, síkbeli alakzatok és betűk szimmetriája"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"

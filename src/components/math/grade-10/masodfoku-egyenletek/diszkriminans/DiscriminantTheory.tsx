@@ -805,6 +805,7 @@ export const DiscriminantTheory: React.FC<DiscriminantTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-diszkriminans"
       title="A Másodfokú Egyenlet Diszkriminánsa"
       subtitle="A gyökök száma, geometriai jelentése és paraméteres vizsgálatok"
       badge="10. OSZTÁLY • V. MÁSODFOKÚ EGYENLETEK • TANANYAG"

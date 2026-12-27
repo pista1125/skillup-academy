@@ -65,6 +65,7 @@ export const RootPracticeTheory: React.FC<RootPracticeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hatvanyozas-es-negyzetgyok-gyakorlas-gyokvonas"
       badgeText="10. OSZTÁLY • III. HATVÁNYOZÁS ÉS A NÉGYZETGYÖK"
       title="7. Gyakorlás"
       subtitle="Kikötések és értelmezési tartomány, nevezetes azonosságok alkalmazása, teljes négyzetek a gyök alatt és bevezetés a gyökös egyenletekbe"

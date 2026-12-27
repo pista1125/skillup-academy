@@ -156,6 +156,7 @@ export const GeometrySummaryTheory: React.FC<GeometrySummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-osszefoglalas"
       topicId="g7-geom-summary"
       topicTitle="14. Összefoglalás"
       badgeText="7. OSZTÁLY • GEOMETRIA • 🏆 ZÁRÓ ÖSSZEFOGLALÁS"

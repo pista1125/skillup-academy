@@ -422,6 +422,7 @@ export const StatisticsGamesTheory: React.FC<StatisticsGamesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-statisztika-jatekok"
       title="Játékok és Logika a Statisztikában"
       subtitle="Venn-diagramok, halmazműveletek, osztálystatisztika, felezési stratégia és kizárásos rejtvények"
       topicBadge="6. OSZTÁLY • VI. STATISZTIKA"

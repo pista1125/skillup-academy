@@ -93,6 +93,7 @@ export const ExponentialProcessesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-exponencialis-folyamatok"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="exponencialis-folyamatok"
       title="8. Exponenciális folyamatok"

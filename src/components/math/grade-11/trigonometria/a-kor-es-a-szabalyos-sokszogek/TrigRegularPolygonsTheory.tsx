@@ -71,6 +71,7 @@ export const TrigRegularPolygonsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-a-kor-es-a-szabalyos-sokszogek"
       topicId="g11-trigonometria"
       subtopicId="a-kor-es-a-szabalyos-sokszogek"
       title="14. A kör és a szabályos sokszögek"

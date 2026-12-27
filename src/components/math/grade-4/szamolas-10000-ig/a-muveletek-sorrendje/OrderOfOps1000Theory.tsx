@@ -292,6 +292,7 @@ export const OrderOfOps1000Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-a-muveletek-sorrendje"
       topicId="g4-count-10k"
       subtopicId="a-muveletek-sorrendje"
       title="4. A műveletek sorrendje"

@@ -80,6 +80,7 @@ export const RepeatedTrialsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-ugyanazt-tobbszor"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="ugyanazt-tobbszor"
       title="12. Ugyanazt többször"

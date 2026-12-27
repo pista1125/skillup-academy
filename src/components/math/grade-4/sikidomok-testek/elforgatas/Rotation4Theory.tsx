@@ -77,6 +77,7 @@ export const Rotation4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-elforgatas"
       topicId="g4-shapes-solids"
       subtopicId="elforgatas"
       grade={4}

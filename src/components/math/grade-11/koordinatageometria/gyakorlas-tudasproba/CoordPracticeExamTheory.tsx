@@ -133,6 +133,7 @@ export const CoordPracticeExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-gyakorlas-tudasproba"
       topicId="g11-koordinatageometria"
       subtopicId="gyakorlas-tudasproba"
       title="17. Gyakorlás, tudáspróba"

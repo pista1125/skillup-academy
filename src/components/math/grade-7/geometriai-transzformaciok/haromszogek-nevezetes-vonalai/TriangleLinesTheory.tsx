@@ -47,6 +47,7 @@ export const TriangleLinesTheory: React.FC<TriangleLinesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-haromszogek-nevezetes-vonalai"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"
       title="2. Háromszögek nevezetes vonalai és pontjai"
       subtitle="Ismerd meg az oldalfelező merőlegeseket, belső szögfelezőket, magasságvonalakat, súlyvonalakat és középvonalakat, valamint a köré írható és beírható kört!"

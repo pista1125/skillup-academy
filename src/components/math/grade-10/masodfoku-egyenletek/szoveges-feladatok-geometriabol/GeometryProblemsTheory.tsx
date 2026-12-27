@@ -759,6 +759,7 @@ export const GeometryProblemsTheory: React.FC<GeometryProblemsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-szoveges-feladatok-geometriabol"
       title="Szöveges Feladatok Geometriából"
       subtitle="Téglalapok, derékszögű háromszögek, ösvények és sokszögek másodfokú modellezése"
       badge="10. OSZTÁLY • V. MÁSODFOKÚ EGYENLETEK • TANANYAG"

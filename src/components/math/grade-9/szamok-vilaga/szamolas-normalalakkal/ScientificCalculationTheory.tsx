@@ -194,6 +194,7 @@ export const ScientificCalculationTheory: React.FC<ScientificCalculationTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-9-szamok-vilaga-szamolas-normalalakkal"
       title="Számolás Normálalakkal"
       subtitle="Alapműveletek végzése normálalakú számokkal, közös kitevőre hozás, SI prefixumok és természettudományos gyakorlati alkalmazások."
       badge="11. TÉMAKÖR"

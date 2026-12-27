@@ -111,6 +111,7 @@ export const G11DivisorsMultiplesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-oszto-tobbszoros"
       topicId="g11-szamelmelet"
       subtopicId="oszto-tobbszoros"
       title="2. Osztó, többszörös"

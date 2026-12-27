@@ -201,6 +201,7 @@ export const GraphicEqTheory: React.FC<GraphicEqTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-egyenletek-grafikus-megoldasa"
       title="15. Egyenletek grafikus megoldása"
       subtitle="Két függvény metszéspontjainak meghatározása, a megoldáshalmaz és az y-koordináta szerepének tisztázása"
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

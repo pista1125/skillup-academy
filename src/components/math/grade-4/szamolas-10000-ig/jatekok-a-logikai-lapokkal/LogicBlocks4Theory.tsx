@@ -207,6 +207,7 @@ export const LogicBlocks4Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-jatekok-a-logikai-lapokkal"
       topicId="g4-count-10k"
       subtopicId="jatekok-a-logikai-lapokkal"
       title="8. Játékok a logikai lapokkal"

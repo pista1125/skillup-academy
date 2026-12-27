@@ -54,6 +54,7 @@ export const ConstructionsTheory: React.FC<ConstructionsTheoryProps> = ({ onBack
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-szerkesztesek"
       title="13. Szerkesztések"
       subtitle="Euklideszi alapszerkesztések körzővel és vonalzóval: szakaszfelezés, merőlegesek, szögmásolás, szögfelezés, nevezetes szögek és háromszögszerkesztések"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"

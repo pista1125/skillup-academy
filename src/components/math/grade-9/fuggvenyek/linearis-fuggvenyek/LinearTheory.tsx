@@ -49,6 +49,7 @@ export const LinearTheory: React.FC<LinearTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-linearis-fuggvenyek"
       title="9. Lineáris függvények"
       subtitle="Az elsőfokú függvény általános alakja f(x) = mx + b, a zérushely algebrai kiszámítása, gyors ábrázolás táblázat nélkül és a konstans függvények."
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

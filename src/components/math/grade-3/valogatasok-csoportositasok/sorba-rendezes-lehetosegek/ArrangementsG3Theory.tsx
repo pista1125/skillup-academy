@@ -188,6 +188,7 @@ export const ArrangementsG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?:
 
   return (
     <TheoryTemplate
+      documentId="grade-3-valogatasok-csoportositasok-sorba-rendezes-lehetosegek"
       topicId="g3-grouping"
       subtopicId="sorba-rendezes-lehetosegek"
       grade={3}

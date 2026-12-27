@@ -303,6 +303,7 @@ export const AreaVolumeMeasurementTheory: React.FC<AreaVolumeMeasurementTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-a-terulet-es-a-terfogat-merese"
       title="A terület és a térfogat mérése"
       subtitle="Mértékegységrendszer, 100-as és 1000-es váltószámok, űrtartalom és átváltások"
       badge="6. OSZTÁLY • V. KERÜLET, TERÜLET • 📖 TANANYAG"

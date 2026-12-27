@@ -26,6 +26,7 @@ export const RoundTens100G2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-szamolas-100-ig-osszeadas-kivonas-kerek-tizesekkel"
     topicId="g2-numbers-to-100"
     subtopicId="osszeadas-kivonas-kerek-tizesekkel"
     grade={2}

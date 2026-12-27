@@ -219,6 +219,7 @@ export const NegExamG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () =
 
   return (
     <TheoryTemplate
+      documentId="grade-3-negativ-szamok-gyakorlas-tudasproba"
       topicId="g3-negative-numbers"
       subtopicId="gyakorlas-tudasproba"
       grade={3}

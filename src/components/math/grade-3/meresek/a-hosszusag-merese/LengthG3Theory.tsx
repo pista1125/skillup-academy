@@ -171,6 +171,7 @@ export const LengthG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-a-hosszusag-merese"
       topicId="g3-measurements-1"
       subtopicId="a-hosszusag-merese"
       grade={3}

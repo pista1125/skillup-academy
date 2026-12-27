@@ -74,6 +74,7 @@ export const TablesTheory: React.FC<TablesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-tablazatok"
       title="1. Táblázatok a matematikában"
       subtitle="Adatok rendszerezése, kétdimenziós kereszttáblázatok, relatív gyakoriságok és függvény-értéktáblázatok a 9. osztályban"
       badge="9. Osztály • V. Függvények"

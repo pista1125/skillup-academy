@@ -309,6 +309,7 @@ export const TableVennLab: React.FC = () => {
 // ---------------------------------------------------------------------------
 export const TableSortingTheory: React.FC<{ onBack?: () => void; onStartQuiz?: () => void }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-4-valogatasok-csoportositasok-valogatasok-tablazatokba"
     grade={4}
     chapterId="valogatasok-csoportositasok"
     topicId="g4-grouping"

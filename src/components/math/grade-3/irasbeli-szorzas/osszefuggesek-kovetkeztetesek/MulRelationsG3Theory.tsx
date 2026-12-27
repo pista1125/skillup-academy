@@ -68,6 +68,7 @@ export const MulRelationsG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-szorzas-osszefuggesek-kovetkeztetesek"
       topicId="g3-written-mult"
       subtopicId="osszefuggesek-kovetkeztetesek"
       grade={3}

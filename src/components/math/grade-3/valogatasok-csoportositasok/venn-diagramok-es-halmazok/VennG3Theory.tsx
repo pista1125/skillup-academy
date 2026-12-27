@@ -208,6 +208,7 @@ export const VennG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () => v
 
   return (
     <TheoryTemplate
+      documentId="grade-3-valogatasok-csoportositasok-venn-diagramok-es-halmazok"
       topicId="g3-grouping"
       subtopicId="venn-diagramok-es-halmazok"
       grade={3}

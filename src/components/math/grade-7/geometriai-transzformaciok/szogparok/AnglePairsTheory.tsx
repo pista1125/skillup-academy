@@ -42,6 +42,7 @@ export const AnglePairsTheory: React.FC<AnglePairsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-szogparok"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"
       title="7. Szögpárok"
       subtitle="Mellékszögek, csúcsszögek, pótszögek, kiegészítő szögek, párhuzamos és merőleges szárú szögpárok"

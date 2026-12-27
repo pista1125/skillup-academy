@@ -83,6 +83,7 @@ export const CongruentTrianglesTheory: React.FC<CongruentTrianglesTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-egybevago-haromszogek"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="Egybevágó háromszögek tulajdonságai és alkalmazásai"
       subtitle="Hogyan használjuk az egybevágóságot szakaszok és szögek egyenlőségének bizonyítására? Alaptételek, szimmetriák és transzformációk."

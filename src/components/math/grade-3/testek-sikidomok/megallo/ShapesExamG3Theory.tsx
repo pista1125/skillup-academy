@@ -86,6 +86,7 @@ export const ShapesExamG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: (
 
   return (
     <TheoryTemplate
+      documentId="grade-3-testek-sikidomok-megallo"
       topicId="g3-shapes-solids"
       subtopicId="megallo"
       grade={3}

@@ -180,6 +180,7 @@ export const MulRelationsTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-szorzas-osszefuggesek-kovetkeztetesek"
       topicId="g4-written-mult"
       subtopicId="osszefuggesek-kovetkeztetesek"
       grade={4}

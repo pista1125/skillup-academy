@@ -61,6 +61,7 @@ export const TriangleAreaTheory: React.FC<TriangleAreaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-a-haromszog-terulete"
       title="6. A háromszög területe"
       subtitle="Területszámítás alapból és magasságból, származtatás a paralelogrammából, derékszögű háromszög és a három magasság kapcsolata"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 6. LECKE"

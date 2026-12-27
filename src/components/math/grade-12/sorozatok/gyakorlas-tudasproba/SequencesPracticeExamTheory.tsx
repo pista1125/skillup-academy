@@ -40,6 +40,7 @@ export const SequencesPracticeExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-gyakorlas-tudasproba"
       topicId="g12-sorozatok"
       subtopicId="gyakorlas-tudasproba"
       title="10. Gyakorlás, tudáspróba"

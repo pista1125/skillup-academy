@@ -80,6 +80,7 @@ export const PolygonCirclePracticeTheory: React.FC<PolygonCirclePracticeTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-gyakorlas-sokszogek-korok"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="Érintőtrapézok és szabályos sokszögek"
       subtitle="A szimmetrikus érintőtrapéz közepei (számtani b és mértani m), a derékszögű érintőtrapéz harmonikus magassága, a szabályos n-szögek beírt és körülírt körei, valamint érettségi mintapéldák."

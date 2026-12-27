@@ -109,6 +109,7 @@ export const StatisticsPracticeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-gyakorlas-statisztika"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="gyakorlas-statisztika"
       title="6. Gyakorlás"

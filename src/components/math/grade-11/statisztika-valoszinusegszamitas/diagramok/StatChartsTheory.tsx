@@ -55,6 +55,7 @@ export const StatChartsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-diagramok"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="diagramok"
       title="2. Diagramok"

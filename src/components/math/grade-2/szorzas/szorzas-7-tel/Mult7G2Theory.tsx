@@ -26,6 +26,7 @@ export const Mult7G2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-szorzas-szorzas-7-tel"
     topicId="g2-multiplication"
     subtopicId="szorzas-7-tel"
     grade={2}

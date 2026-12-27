@@ -64,6 +64,7 @@ export const Rounding10000Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-szamszomszedok-kerekites"
       topicId="g4-count-10k"
       subtopicId="szamszomszedok-kerekites"
       grade={4}

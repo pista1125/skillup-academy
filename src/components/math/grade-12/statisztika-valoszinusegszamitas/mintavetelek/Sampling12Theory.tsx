@@ -52,6 +52,7 @@ export const Sampling12Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-mintavetelek"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="mintavetelek"
       title="10. Mintavételek"

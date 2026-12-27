@@ -74,6 +74,7 @@ export const RotationTheory: React.FC<RotationTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-egybevagosag-negyszogek-forgatas-es-kozeppontos-tukrozes"
       title="1. Forgatás és középpontos tükrözés"
       subtitle="Középpontos tükrözés mint 180°-os forgatás, tetszőleges szögű elforgatás és alakzatok forgásszimmetriája 9. osztályban"
       badge="9. Osztály • VI. Egybevágóság, négyszögek"

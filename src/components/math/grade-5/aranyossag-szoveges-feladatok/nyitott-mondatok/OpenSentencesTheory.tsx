@@ -89,6 +89,7 @@ export const OpenSentencesTheory: React.FC<OpenSentencesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-nyitott-mondatok"
       title="Nyitott mondatok elmélete"
       subtitle="5. osztályos tananyag: egyenlőségek, egyenlőtlenségek, változók, alaphalmaz, igazsághalmaz és a mérlegelv"
       badge="VI. Mérés, arányosság, szöveges feladatok"

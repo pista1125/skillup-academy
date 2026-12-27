@@ -45,6 +45,7 @@ export const SummaryTheory: React.FC<SummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-egybevagosag-negyszogek-gyakorlas-tudasproba"
       title="8. Gyakorlás és tudáspróba - Geometria Összefoglalás"
       subtitle="A teljes VI. témakör átfogó összefoglalása: transzformációk, szerkesztések, négyszögek, sokszögek és területképletek"
       badge="9. Osztály • VI. Egybevágóság, négyszögek"

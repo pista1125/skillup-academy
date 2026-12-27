@@ -112,6 +112,7 @@ export const ScientificNotationTheory: React.FC<ScientificNotationTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hatvanyozas-es-negyzetgyok-szamok-normalalakja"
       badgeText="10. OSZTÁLY • III. HATVÁNYOZÁS ÉS A NÉGYZETGYÖK"
       title="4. Számok normálalakja"
       subtitle="A normálalak definíciója (a · 10ᵏ, ahol 1 ≤ |a| < 10), műveletek normálalakú számokkal és SI mértékegység-prefixumok"

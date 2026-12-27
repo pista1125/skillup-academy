@@ -129,6 +129,7 @@ export const LinesInPlaneTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-egyenesek-a-koordinata-rendszerben"
       topicId="g11-koordinatageometria"
       subtopicId="egyenesek-a-koordinata-rendszerben"
       title="9. Egyenesek a koordináta-rendszerben"

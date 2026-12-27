@@ -117,6 +117,7 @@ export const RemainderDivG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-100-ig-maradekos-osztas"
       topicId="g3-count-100"
       subtopicId="maradekos-osztas"
       grade={3}

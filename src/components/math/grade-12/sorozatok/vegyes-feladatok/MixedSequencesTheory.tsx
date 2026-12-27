@@ -68,6 +68,7 @@ export const MixedSequencesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-vegyes-feladatok"
       topicId="g12-sorozatok"
       subtopicId="vegyes-feladatok"
       title="7. Vegyes feladatok"

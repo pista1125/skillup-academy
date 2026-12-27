@@ -169,6 +169,7 @@ export const MassMeasurementTheory: React.FC<MassMeasurementTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-a-tomeg-merese-mertekegysegei"
       title="A tömeg mérése és mértékegységei"
       subtitle="A testek tömege, a kilogramm és társai, mérőeszközök, átváltások és a nettó-bruttó-tára számítások"
       themeColor="teal"

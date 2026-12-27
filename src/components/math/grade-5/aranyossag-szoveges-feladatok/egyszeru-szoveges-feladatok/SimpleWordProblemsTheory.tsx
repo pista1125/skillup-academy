@@ -104,6 +104,7 @@ export const SimpleWordProblemsTheory: React.FC<SimpleWordProblemsTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-egyszeru-szoveges-feladatok"
       title="Egyszerű szöveges feladatok"
       subtitle="A szöveges feladatmegoldás 5 aranylépése, szakasos ábrázolás, egyenletalkotás és a valóságos ellenőrzés"
       themeColor="teal"

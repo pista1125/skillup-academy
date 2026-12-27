@@ -78,6 +78,7 @@ export const RationalExponents1Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-racionalis-szamok-kitevoben-1"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="racionalis-szamok-kitevoben-1"
       title="3. Racionális számok a kitevőben I."

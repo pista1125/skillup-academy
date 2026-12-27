@@ -63,6 +63,7 @@ export const TransformationsSolidsSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-transzformaciok-alakzatok"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="transzformaciok-alakzatok"
       title="8. Geometriai transzformációk, síkbeli és térbeli alakzatok"

@@ -244,6 +244,7 @@ export const BuildingTheory: React.FC<BuildingTheoryProps> = ({ onBack, onStartQ
 
   return (
     <TheoryTemplate
+      documentId="grade-5-bevezetes-a-geometriaba-testek-epitese-szemleltetese"
       title="6. Testek építése, szemléltetése"
       subtitle="Kockaépítmények, számozott alaprajzok, háromirányú nézetek és a kockahálók világa"
       badgeText="📐 5. Osztály • III. Geometria"

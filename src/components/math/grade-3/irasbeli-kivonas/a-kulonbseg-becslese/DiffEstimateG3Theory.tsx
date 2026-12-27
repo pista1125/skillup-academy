@@ -147,6 +147,7 @@ export const DiffEstimateG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?:
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-kivonas-a-kulonbseg-becslese"
       topicId="g3-written-subtraction"
       subtopicId="a-kulonbseg-becslese"
       grade={3}

@@ -251,6 +251,7 @@ export const Chapter5SummaryTheory: React.FC<Chapter5SummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-osszefoglalas"
       title="Összefoglalás: Kerület, terület, felszín, térfogat"
       subtitle="A teljes V. fejezet átfogó rendszerezése, képletek, mértékegységek és felkészülés a témazáró dolgozatra"
       badge="6. OSZTÁLY • V. KERÜLET, TERÜLET, FELSZÍN, TÉRFOGAT"

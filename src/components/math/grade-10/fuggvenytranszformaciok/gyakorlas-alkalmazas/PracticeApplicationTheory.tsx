@@ -73,6 +73,7 @@ export const PracticeApplicationTheory: React.FC<PracticeApplicationTheoryProps>
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-gyakorlas-alkalmazas"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="Gyakorlás és alkalmazás"
       subtitle="A függvénytranszformációk és másodfokú összefüggések a valóságban: területoptimalizálás, hajítási parabolák, költségminimumok és grafikus egyenletmegoldás."

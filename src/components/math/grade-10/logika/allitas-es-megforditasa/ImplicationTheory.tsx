@@ -110,6 +110,7 @@ export const ImplicationTheory: React.FC<ImplicationTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-logika-allitas-es-megforditasa"
       badgeText="10. OSZTÁLY • I. LOGIKA"
       title="5. Állítás és megfordítása"
       description="A feltételes következtetés (implikáció), állítások megfordítása, szükséges és elégséges feltételek, valamint az ekvivalencia"

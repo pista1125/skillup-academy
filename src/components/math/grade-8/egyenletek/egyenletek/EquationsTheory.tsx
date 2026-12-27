@@ -80,6 +80,7 @@ export const EquationsTheory: React.FC<EquationsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-8-egyenletek-egyenletek"
       title="Elsőfokú és Törtes Egyenletek Megoldása"
       subtitle="A mérlegelv precíz alkalmazása, zárójelbontás, közös nevező, értelmezési tartomány és ellenőrzés a 8. osztályban"
       badgeText="8. OSZTÁLY • III. EGYENLETEK • 💡 TANANYAG"

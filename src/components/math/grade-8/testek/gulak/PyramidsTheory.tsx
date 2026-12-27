@@ -79,6 +79,7 @@ export const PyramidsTheory: React.FC<PyramidsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-8-testek-gulak"
       title="A Gúlák Geometriája"
       subtitle="Fogalmak, szabályos gúlák tulajdonságai, belső derékszögű háromszögek, hálók és az Euler-tétel"
       badge="8. OSZTÁLY • VI. TESTEK • 🔺 2. LECKE"

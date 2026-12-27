@@ -116,6 +116,7 @@ export const G11NumberSetsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-szamhalmazok"
       topicId="g11-szamelmelet"
       subtopicId="szamhalmazok"
       title="1. Számhalmazok"

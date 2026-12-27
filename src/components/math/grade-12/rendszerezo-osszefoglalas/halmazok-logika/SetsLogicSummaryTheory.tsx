@@ -81,6 +81,7 @@ export const SetsLogicSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-halmazok-logika"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="halmazok-logika"
       title="1. Halmazok, logika – összefoglalás"

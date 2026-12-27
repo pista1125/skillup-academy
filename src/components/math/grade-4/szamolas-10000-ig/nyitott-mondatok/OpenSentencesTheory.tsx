@@ -198,6 +198,7 @@ export const OpenSentencesTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-nyitott-mondatok"
       topicId="g4-count-10k"
       subtopicId="nyitott-mondatok"
       title="5. Nyitott mondatok"

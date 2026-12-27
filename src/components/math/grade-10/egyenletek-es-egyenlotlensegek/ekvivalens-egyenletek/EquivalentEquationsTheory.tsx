@@ -151,6 +151,7 @@ export const EquivalentEquationsTheory: React.FC<EquivalentEquationsTheoryProps>
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-ekvivalens-egyenletek"
       title="Ekvivalens egyenletek és átalakítások"
       subtitle="10. osztály • VIII. Témakör • 60. lecke: Az egyenletmegoldás algebrai és logikai megalapozása, mérlegelv, hamis gyökök és gyökvesztés"
       topicId="g10-eq-ekvivalens-egyenletek-theory"

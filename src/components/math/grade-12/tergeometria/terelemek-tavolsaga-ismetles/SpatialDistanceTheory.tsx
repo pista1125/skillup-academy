@@ -46,6 +46,7 @@ export const SpatialDistanceTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-terelemek-tavolsaga-ismetles"
       topicId="g12-tergeometria"
       subtopicId="terelemek-tavolsaga-ismetles"
       title="1. Térelemek távolsága (ismétlés)"

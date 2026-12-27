@@ -124,6 +124,7 @@ export const ProductEstimateG3Theory: React.FC<{ onBack?: () => void; onStartQui
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-szorzas-a-szorzat-becslese"
       topicId="g3-written-mult"
       subtopicId="a-szorzat-becslese"
       grade={3}

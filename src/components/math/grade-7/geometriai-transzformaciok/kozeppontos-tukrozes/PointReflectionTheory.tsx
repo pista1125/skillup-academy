@@ -88,6 +88,7 @@ export const PointReflectionTheory: React.FC<PointReflectionTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-kozeppontos-tukrozes"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"
       title="5. Középpontos tükrözés"
       subtitle="Definíció, geometriai invariánsok, fix elemek, szerkesztések és interaktív laboratórium"

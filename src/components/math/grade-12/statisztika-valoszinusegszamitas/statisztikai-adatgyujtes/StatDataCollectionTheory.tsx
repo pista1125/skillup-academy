@@ -62,6 +62,7 @@ export const StatDataCollectionTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-statisztikai-adatgyujtes"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="statisztikai-adatgyujtes"
       title="1. Statisztikai adatgyűjtés"

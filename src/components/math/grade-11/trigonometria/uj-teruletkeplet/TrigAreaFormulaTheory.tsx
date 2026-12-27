@@ -56,6 +56,7 @@ export const TrigAreaFormulaTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-uj-teruletkeplet"
       topicId="g11-trigonometria"
       subtopicId="uj-teruletkeplet"
       title="6. Új területképlet"

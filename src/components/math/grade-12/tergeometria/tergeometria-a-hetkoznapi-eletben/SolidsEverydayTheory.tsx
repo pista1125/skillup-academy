@@ -99,6 +99,7 @@ export const SolidsEverydayTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-tergeometria-a-hetkoznapi-eletben"
       topicId="g12-tergeometria"
       subtopicId="tergeometria-a-hetkoznapi-eletben"
       title="17. Térgeometria a hétköznapi életben"

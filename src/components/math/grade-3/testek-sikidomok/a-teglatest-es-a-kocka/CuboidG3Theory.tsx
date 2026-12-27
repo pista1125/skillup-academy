@@ -152,6 +152,7 @@ export const CuboidG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () =>
 
   return (
     <TheoryTemplate
+      documentId="grade-3-testek-sikidomok-a-teglatest-es-a-kocka"
       topicId="g3-shapes-solids"
       subtopicId="a-teglatest-es-a-kocka"
       grade={3}

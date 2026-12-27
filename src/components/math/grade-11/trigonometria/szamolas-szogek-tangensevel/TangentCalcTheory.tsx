@@ -53,6 +53,7 @@ export const TangentCalcTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-szamolas-szogek-tangensevel"
       topicId="g11-trigonometria"
       subtopicId="szamolas-szogek-tangensevel"
       title="2. Számolás szögek tangensével"

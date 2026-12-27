@@ -45,6 +45,7 @@ export const TruthTableTheory: React.FC<TruthTableTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-logika-tablazatba-foglalva"
       badgeText="10. OSZTÁLY • I. LOGIKA"
       title="4. Igaz vagy hamis? Foglaljuk táblázatba!"
       description="Szisztematikus esetelemzés, igazságtáblázatok szerkesztése, De Morgan-azonosságok és híres logikai rejtvények"

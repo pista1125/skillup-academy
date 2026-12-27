@@ -61,6 +61,7 @@ export const CombinatoricsGraphsSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-kombinatorika-grafok"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="kombinatorika-grafok"
       title="2. Kombinatorika, gráfok – összefoglalás"

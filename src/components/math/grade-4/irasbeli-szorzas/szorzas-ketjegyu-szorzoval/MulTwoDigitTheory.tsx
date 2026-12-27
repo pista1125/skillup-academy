@@ -195,6 +195,7 @@ export const MulTwoDigitTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-szorzas-szorzas-ketjegyu-szorzoval"
       topicId="g4-written-mult"
       subtopicId="szorzas-ketjegyu-szorzoval"
       grade={4}

@@ -77,6 +77,7 @@ export const FactoringTheory: React.FC<FactoringTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-8-szamok-betuk-betus-kifejezesek-szorzasa-es-kiemeles"
       title="10. Betűs kifejezések szorzása és a kiemelés"
       subtitle="Egytagú kifejezések szorzata, zárójelfelbontás (disztributivitás) és a közös tényező kiemelése (szorzattá alakítás)"
       badgeColor="purple"

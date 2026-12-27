@@ -67,6 +67,7 @@ export const VariableQuantitiesTheory: React.FC<VariableQuantitiesTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-aranyossagok-valtozo-mennyisegek"
       title="Arányosságok, változó mennyiségek elmélete"
       subtitle="5. osztályos tananyag: együtt változó adatok, táblázatok, összefüggések felismerése és az állandó szabály megfogalmazása"
       badge="VI. Mérés, arányosság, szöveges feladatok"

@@ -36,6 +36,7 @@ export const CylinderTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-henger"
       topicId="g12-tergeometria"
       subtopicId="a-henger"
       title="4. A henger"

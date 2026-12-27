@@ -77,6 +77,7 @@ export const PrismSurfaceVolumeTheory: React.FC<PrismSurfaceVolumeTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-a-hasab-felszine-es-terfogata"
       title="A hasáb felszíne és térfogata"
       subtitle="Fedezd fel az egyenes hasábok térbeli szerkezetét, a kiterített palást hálóját, a felszín (A) és a térfogat (V) összefüggéseit!"
       badge="7. OSZTÁLY • TÉRGEOMETRIA"

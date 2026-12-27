@@ -464,6 +464,7 @@ export const MappingRepresentationsTheory: React.FC<MappingRepresentationsTheory
 
   return (
     <TheoryTemplate
+      documentId="grade-7-hozzarendelesek-statisztika-a-hozzarendelesek-megadasi-modjai"
       title="2. A hozzárendelések megadási módjai"
       subtitle="Ismerd meg és tanuld meg használni az 5 reprezentációs formát: szöveg, képlet, táblázat, számpárok és grafikon!"
       topicBadge="7. OSZTÁLY • HOZZÁRENDELÉSEK, STATISZTIKA • 📖 TANANYAG"

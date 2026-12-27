@@ -57,6 +57,7 @@ export const CalculatorProjectTheory: React.FC<CalculatorProjectTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-8-pitagorasz-tetel-alkalmazas-szamologep-projektmunka"
       title="Számológéphasználat és Projektmunka"
       subtitle="Zárójelezési szabályok, tizedesjegyek és kerekítés, gyökök becslése fejben, Theodórosz spirálja (gyökcsiga) és papírhajtogatásos modellezés"
       quickRule={{

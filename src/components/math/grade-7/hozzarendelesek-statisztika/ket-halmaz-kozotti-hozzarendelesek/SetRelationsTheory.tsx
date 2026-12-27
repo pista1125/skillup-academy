@@ -394,6 +394,7 @@ export const SetRelationsTheory: React.FC<SetRelationsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-hozzarendelesek-statisztika-ket-halmaz-kozotti-hozzarendelesek"
       badgeText="7. OSZTÁLY • VIII. HOZZÁRENDELÉSEK, STATISZTIKA • 📖 1. LECKE"
       title="1. Két halmaz közötti hozzárendelések"
       subtitle="Alaphalmaz, képhalmaz, nyíldiagramok és a függvény alapfogalma"

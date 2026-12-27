@@ -52,6 +52,7 @@ export const RootIdentitiesTheory: React.FC<RootIdentitiesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hatvanyozas-es-negyzetgyok-a-gyokvonas-azonossagai"
       badgeText="10. OSZTÁLY • III. HATVÁNYOZÁS ÉS A NÉGYZETGYÖK"
       title="5. A gyökvonás azonosságai"
       subtitle="A négyzetgyök definíciója (a ≥ 0), a √(a²) = |a| szabály, szorzat és hányados négyzetgyöke, valamint az összeg gyökének csapdája"

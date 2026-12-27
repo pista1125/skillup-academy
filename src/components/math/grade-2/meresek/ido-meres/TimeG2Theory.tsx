@@ -16,6 +16,7 @@ export const TimeG2Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-2-meresek-ido-meres"
       topicId="g2-measurements"
       subtopicId="ido-meres"
       grade={2}

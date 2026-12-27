@@ -63,6 +63,7 @@ export const ObtuseSineTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-a-tompaszog-es-a-derekszog-szinusza"
       topicId="g11-trigonometria"
       subtopicId="a-tompaszog-es-a-derekszog-szinusza"
       title="8. A tompaszög és a derékszög szinusza"

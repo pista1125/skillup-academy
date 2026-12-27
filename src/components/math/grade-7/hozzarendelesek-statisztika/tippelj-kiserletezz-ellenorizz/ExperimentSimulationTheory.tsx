@@ -106,6 +106,7 @@ export const ExperimentSimulationTheory: React.FC<ExperimentSimulationTheoryProp
 
   return (
     <TheoryTemplate
+      documentId="grade-7-hozzarendelesek-statisztika-tippelj-kiserletezz-ellenorizz"
       title="7. Tippelj, kísérletezz, ellenőrizz!"
       subtitle="Kísérleti statisztika, a nagy számok törvénye és a klasszikus modell gyakorlati tesztelése"
       topicBadge="7. OSZTÁLY • VIII. HOZZÁRENDELÉSEK, STATISZTIKA"

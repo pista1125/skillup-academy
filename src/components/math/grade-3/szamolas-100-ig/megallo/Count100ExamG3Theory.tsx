@@ -257,6 +257,7 @@ export const Count100ExamG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?:
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-100-ig-megallo"
       topicId="g3-count-100"
       subtopicId="megallo"
       grade={3}

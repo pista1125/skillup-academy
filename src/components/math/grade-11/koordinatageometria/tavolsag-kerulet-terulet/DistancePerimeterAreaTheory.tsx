@@ -175,6 +175,7 @@ export const DistancePerimeterAreaTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-tavolsag-kerulet-terulet"
       topicId="g11-koordinatageometria"
       subtopicId="tavolsag-kerulet-terulet"
       title="6. Távolság, kerület, terület"

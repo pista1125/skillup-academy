@@ -123,6 +123,7 @@ export const TriangleLines2Theory: React.FC<TriangleLines2TheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-a-haromszog-nevezetes-vonalai-es-pontjai-2"
       title="8. A háromszög nevezetes vonalai és pontjai II."
       subtitle="Magasságvonalak és magasságpont (M), súlyvonalak és a 2:1 súlypontarány (S), középvonalak és az Euler-egyenes összefüggései"
       grade={9}

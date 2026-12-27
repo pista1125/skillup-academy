@@ -239,6 +239,7 @@ export const ProbabilityTheory: React.FC<ProbabilityTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-hozzarendelesek-statisztika-valoszinuseg"
       title="6. Valószínűségszámítás"
       subtitle="Véletlen kísérletek, eseményfajták és a klasszikus valószínűségi modell alapjai"
       topicBadge="7. OSZTÁLY • VIII. HOZZÁRENDELÉSEK, STATISZTIKA"

@@ -72,6 +72,7 @@ export const PyramidTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-gula"
       topicId="g12-tergeometria"
       subtopicId="a-gula"
       title="10. A gúla"

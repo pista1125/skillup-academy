@@ -127,6 +127,7 @@ export const G11VectorAdditionTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-vektorok-osszeadasa"
       topicId="g11-koordinatageometria"
       subtopicId="vektorok-osszeadasa"
       title="1. Vektorok összeadása"

@@ -102,6 +102,7 @@ export const RomanBasicsG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-romai-szamok-alapveto-szamjegyek-szabalyok"
       topicId="g3-roman-numbers"
       subtopicId="alapveto-szamjegyek-szabalyok"
       grade={3}

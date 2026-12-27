@@ -86,6 +86,7 @@ export const FunctionConceptTheory: React.FC<FunctionConceptTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-a-fuggveny-fogalma"
       title="5. A függvény fogalma és vizsgálata"
       subtitle="Egyértelmű hozzárendelés, a függvénygép modellje, értelmezési tartomány (Df), értékkészlet (Rf), kikötések és pontilleszkedés"
       badge="9. Osztály • V. Függvények"

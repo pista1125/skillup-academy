@@ -200,6 +200,7 @@ export const ImproperFractionsTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-tortszamok-egynel-nagyobb-tortek"
       grade={4}
       chapterId="tortszamok"
       topicId="g4-fractions"

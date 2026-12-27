@@ -369,6 +369,7 @@ export function ConstructionTasksTheory({ onBack, onStartQuiz }: ConstructionTas
 
   return (
     <TheoryTemplate
+      documentId="grade-6-geometria-szimmetria-szerkesztesi-feladatok"
       grade={6}
       chapterId="g6-geometry"
       title="Szerkesztési feladatok tananyag"

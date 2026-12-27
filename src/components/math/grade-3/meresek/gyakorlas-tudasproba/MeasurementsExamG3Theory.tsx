@@ -169,6 +169,7 @@ export const MeasurementsExamG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-gyakorlas-tudasproba"
       topicId="g3-measurements-1"
       subtopicId="gyakorlas-tudasproba"
       grade={3}

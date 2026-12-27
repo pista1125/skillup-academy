@@ -74,6 +74,7 @@ export const CosineLawTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-a-koszinusztetel"
       topicId="g11-trigonometria"
       subtopicId="a-koszinusztetel"
       title="12. A koszinusztétel"

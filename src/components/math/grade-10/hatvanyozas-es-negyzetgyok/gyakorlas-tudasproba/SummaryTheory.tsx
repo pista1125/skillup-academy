@@ -330,6 +330,7 @@ export const SummaryTheory: React.FC<SummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hatvanyozas-es-negyzetgyok-gyakorlas-tudasproba"
       badgeText="10. OSZTÁLY • III. HATVÁNYOZÁS ÉS A NÉGYZETGYÖK"
       title="8. Gyakorlás, tudáspróba"
       subtitle="A teljes fejezet szintézise: hatványozás azonosságai, normálalak, négyzetgyökvonás, gyöktelenítés és vizsgafelkészülés"

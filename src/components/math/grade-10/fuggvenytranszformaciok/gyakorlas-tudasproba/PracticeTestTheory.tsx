@@ -67,6 +67,7 @@ export const PracticeTestTheory: React.FC<PracticeTestTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-gyakorlas-tudasproba"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="Gyakorlás és fejezeti tudáspróba"
       subtitle="A függvénytranszformációk teljes szintézise: mesterképlet, lépéshierarchia, felhajtott abszolútértékek és fejezeti összefoglaló."

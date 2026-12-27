@@ -73,6 +73,7 @@ export const PolygonsAndCirclesTheory: React.FC<PolygonsAndCirclesTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-sokszogek-es-korok"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="Sokszögek és körök kapcsolata: Húrnégyszögek és érintőnégyszögek"
       subtitle="A húrnégyszögek szögtétele (α + γ = 180°), az érintőnégyszögek oldaltétele (a + c = b + d), az érintősokszögek területe (T = s·r) és szabályos sokszögek."

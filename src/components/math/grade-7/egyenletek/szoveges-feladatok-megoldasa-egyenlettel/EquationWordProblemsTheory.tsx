@@ -88,6 +88,7 @@ export const EquationWordProblemsTheory: React.FC<EquationWordProblemsTheoryProp
 
   return (
     <TheoryTemplate
+      documentId="grade-7-egyenletek-szoveges-feladatok-megoldasa-egyenlettel"
       title="Szöveges Feladatok Megoldása Egyenlettel"
       subtitle="A valós problémák matematikai modellezése: az 5 lépéses stratégia, számelméleti, életkoros, pénzügyi és átrakásos típusfeladatok"
       themeColor="amber"

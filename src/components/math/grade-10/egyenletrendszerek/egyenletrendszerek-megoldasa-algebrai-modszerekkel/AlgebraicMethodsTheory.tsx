@@ -109,6 +109,7 @@ export const AlgebraicMethodsTheory: React.FC<AlgebraicMethodsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletrendszerek-egyenletrendszerek-megoldasa-algebrai-modszerekkel"
       title="2. Egyenletrendszerek megoldása algebrai módszerekkel"
       subtitle="Helyettesítő módszer, egyenlő együtthatók módszere, összehasonlító módszer, törtes és háromismeretlenes rendszerek"
       badge="10. OSZTÁLY • II. EGYENLETRENDSZEREK"

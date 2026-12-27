@@ -108,6 +108,7 @@ export const GroupCompetitionTheory: React.FC<GroupCompetitionTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-csoportverseny"
       title="8. Csoportverseny"
       subtitle="10. osztály • VIII. Témakör • 65. lecke: Kooperatív csapatverseny, gyorsasági algebrai kihívások és hibakereső detektív feladatok"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

@@ -46,6 +46,7 @@ export const ReflectionAppTheory: React.FC<ReflectionAppTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-a-kozeppontos-tukrozes-alkalmazasa"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"
       title="6. A középpontos tükrözés alkalmazása"
       subtitle="Szakaszfelezők, háromszög középvonala, paralelogramma alaptételek és feladatmegoldási stratégiák"

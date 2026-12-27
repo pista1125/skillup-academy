@@ -129,6 +129,7 @@ export const CoordinateVectorsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-vektorok-a-koordinata-rendszerben"
       topicId="g11-koordinatageometria"
       subtopicId="vektorok-a-koordinata-rendszerben"
       title="5. Vektorok a koordináta-rendszerben"

@@ -212,6 +212,7 @@ export const ProperFractionsTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-tortszamok-egynel-kisebb-tortek"
       grade={4}
       chapterId="tortszamok"
       topicId="g4-fractions"

@@ -57,6 +57,7 @@ export const ApplyFormulaTheory: React.FC<ApplyFormulaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-alkalmazzuk-a-megoldokepletet"
       grade={10}
       chapterId="masodfoku-egyenletek"
       topicId="alkalmazzuk-a-megoldokepletet"

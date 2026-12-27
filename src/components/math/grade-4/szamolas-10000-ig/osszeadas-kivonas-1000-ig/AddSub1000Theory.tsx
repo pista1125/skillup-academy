@@ -222,6 +222,7 @@ export const AddSub1000Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-osszeadas-kivonas-1000-ig"
       topicId="g4-count-10k"
       subtopicId="osszeadas-kivonas-1000-ig"
       title="2. Összeadás és kivonás 1000-ig"

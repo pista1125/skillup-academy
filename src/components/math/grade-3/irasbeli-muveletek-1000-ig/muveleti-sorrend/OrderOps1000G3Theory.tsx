@@ -84,6 +84,7 @@ export const OrderOps1000G3Theory: React.FC<{ onBack?: () => void; onStartQuiz?:
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-muveletek-1000-ig-muveleti-sorrend"
       topicId="g3-written-ops-1000"
       subtopicId="muveleti-sorrend"
       grade={3}

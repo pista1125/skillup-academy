@@ -353,6 +353,7 @@ export function SymmetricShapesTheory({ onBack, onStartQuiz }: SymmetricShapesTh
 
   return (
     <TheoryTemplate
+      documentId="grade-6-geometria-szimmetria-tengelyesen-szimmetrikus-haromszogek-negyszogek-sokszogek"
       grade={6}
       chapterId="g6-geometry"
       title="Tengelyesen szimmetrikus háromszögek, négyszögek, sokszögek"

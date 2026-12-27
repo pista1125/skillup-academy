@@ -166,6 +166,7 @@ export const AddSub200G3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-200-ig-osszeadas-es-kivonas"
       topicId="g3-count-200"
       subtopicId="osszeadas-es-kivonas"
       grade={3}

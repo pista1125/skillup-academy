@@ -68,6 +68,7 @@ export const ArithmeticSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-szamtan"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="szamtan"
       title="3. Számtan – összefoglalás"

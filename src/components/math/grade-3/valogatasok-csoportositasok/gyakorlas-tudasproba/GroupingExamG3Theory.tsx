@@ -263,6 +263,7 @@ export const GroupingExamG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?:
 
   return (
     <TheoryTemplate
+      documentId="grade-3-valogatasok-csoportositasok-gyakorlas-tudasproba"
       topicId="g3-grouping"
       subtopicId="gyakorlas-tudasproba"
       grade={3}

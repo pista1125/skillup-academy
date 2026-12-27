@@ -104,6 +104,7 @@ export const CircleProblemsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-korrel-kapcsolatos-feladatok"
       topicId="g11-koordinatageometria"
       subtopicId="korrel-kapcsolatos-feladatok"
       title="12. Körrel kapcsolatos feladatok"

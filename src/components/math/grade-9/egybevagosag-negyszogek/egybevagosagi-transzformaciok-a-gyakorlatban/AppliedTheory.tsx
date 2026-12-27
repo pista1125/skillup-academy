@@ -44,6 +44,7 @@ export const AppliedTheory: React.FC<AppliedTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-egybevagosag-negyszogek-egybevagosagi-transzformaciok-a-gyakorlatban"
       title="5. Egybevágósági transzformációk a gyakorlatban"
       subtitle="A 7 szalagornamens (frizcsoportok), a sík parkettázása és Escher-féle mozaikok geometriája 9. osztályban"
       badge="9. Osztály • VI. Egybevágóság, négyszögek"

@@ -147,6 +147,7 @@ export const CentralDilationTheory: React.FC<CentralDilationTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-kozeppontos-nagyitas-kicsinyites"
       title="1. Középpontos nagyítás, kicsinyítés"
       subtitle="A középpontos hasonlósági transzformáció alapjai, képpontok szerkesztése, aránytartás, kerület- és területarányok"
       badge="10. OSZTÁLY • IX. HASONLÓSÁG • TANANYAG"

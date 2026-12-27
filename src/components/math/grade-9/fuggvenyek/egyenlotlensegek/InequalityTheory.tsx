@@ -193,6 +193,7 @@ export const InequalityTheory: React.FC<InequalityTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-egyenlotlensegek"
       title="16. Egyenlőtlenségek grafikus megoldása"
       subtitle="Függvények egymáshoz képesti elhelyezkedése: 'alatta' és 'felette' zónák, intervallumok és zárójelek"
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

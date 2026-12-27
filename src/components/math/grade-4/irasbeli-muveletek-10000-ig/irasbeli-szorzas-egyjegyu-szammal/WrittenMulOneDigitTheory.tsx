@@ -259,6 +259,7 @@ export const WrittenMulOneDigitTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-szorzas-egyjegyu-szammal"
       topicId="g4-written-ops"
       subtopicId="irasbeli-szorzas-egyjegyu-szammal"
       grade={4}

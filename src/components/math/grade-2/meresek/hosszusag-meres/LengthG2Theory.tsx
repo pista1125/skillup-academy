@@ -16,6 +16,7 @@ export const LengthG2Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-2-meresek-hosszusag-meres"
       topicId="g2-measurements"
       subtopicId="hosszusag-meres"
       grade={2}

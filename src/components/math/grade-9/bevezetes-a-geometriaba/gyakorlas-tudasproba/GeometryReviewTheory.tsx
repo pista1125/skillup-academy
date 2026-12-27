@@ -128,6 +128,7 @@ export const GeometryReviewTheory: React.FC<GeometryReviewTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-gyakorlas-tudasproba"
       title="13. Gyakorlás, tudáspróba"
       subtitle="A IV. Bevezetés a geometriába fejezet átfogó összefoglalása, képlettára és érettségi felkészítője"
       themeColor="red"

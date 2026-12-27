@@ -127,6 +127,7 @@ export const SquareRootTheory: React.FC<SquareRootTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-szamok-vilaga-a-negyzetgyok"
       title="A Négyzetgyök Értelmezése és Azonosságai"
       subtitle="Definíció nemnegatív számokra, √(x²) = |x|, szorzat és hányados gyöke, kiemelés és a nevező gyöktelenítése."
       badge="9. TÉMAKÖR"

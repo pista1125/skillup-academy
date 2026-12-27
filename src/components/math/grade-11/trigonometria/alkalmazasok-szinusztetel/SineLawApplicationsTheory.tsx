@@ -78,6 +78,7 @@ export const SineLawApplicationsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-alkalmazasok-szinusztetel"
       topicId="g11-trigonometria"
       subtopicId="alkalmazasok-szinusztetel"
       title="10. Alkalmazások (szinusztétel)"

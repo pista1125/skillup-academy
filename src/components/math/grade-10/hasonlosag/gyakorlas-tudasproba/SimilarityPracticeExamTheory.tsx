@@ -103,6 +103,7 @@ export const SimilarityPracticeExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-gyakorlas-tudasproba"
       themeColor="violet"
       title="11. Gyakorlás, tudáspróba"
       subtitle="Fejezeti szintézis: alaptételek, kerület- és területarányok, metrikus tételek, optikai mérések és térbeli feladványok."

@@ -149,6 +149,7 @@ export const SortingByPropertyG3Theory: React.FC<{ onBack?: () => void; onStartQ
 
   return (
     <TheoryTemplate
+      documentId="grade-3-valogatasok-csoportositasok-valogatas-tulajdonsagok-szerint"
       topicId="g3-grouping"
       subtopicId="valogatas-tulajdonsagok-szerint"
       grade={3}

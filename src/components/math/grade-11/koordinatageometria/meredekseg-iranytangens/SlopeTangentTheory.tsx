@@ -97,6 +97,7 @@ export const SlopeTangentTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-meredekseg-iranytangens"
       topicId="g11-koordinatageometria"
       subtopicId="meredekseg-iranytangens"
       title="13. Meredekség, iránytangens"

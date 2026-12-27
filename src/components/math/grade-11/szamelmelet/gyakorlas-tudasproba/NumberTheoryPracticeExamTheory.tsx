@@ -88,6 +88,7 @@ export const NumberTheoryPracticeExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-gyakorlas-tudasproba"
       topicId="g11-szamelmelet"
       subtopicId="gyakorlas-tudasproba"
       title="11. Gyakorlás, tudáspróba"

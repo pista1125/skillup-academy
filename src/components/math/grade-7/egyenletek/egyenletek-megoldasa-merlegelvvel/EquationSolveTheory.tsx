@@ -92,6 +92,7 @@ export const EquationSolveTheory: React.FC<EquationSolveTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-egyenletek-egyenletek-megoldasa-merlegelvvel"
       title="Egyenletek Megoldása Mérlegelvvel"
       subtitle="Elsőfokú egyenletek szabatos megoldási algoritmusa: zárójelfelbontás, törtek kiküszöbölése, mérlegelv, ellenőrzés és speciális esetek"
       themeColor="violet"

@@ -44,6 +44,7 @@ export const StatsSummaryTheory: React.FC<StatsSummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-hozzarendelesek-statisztika-osszefoglalas"
       title="8. Összefoglalás"
       subtitle="A Hozzárendelések, statisztika fejezet átfogó, rendszerező áttekintése és összefoglalása"
       topicBadge="7. OSZTÁLY • VIII. HOZZÁRENDELÉSEK, STATISZTIKA"

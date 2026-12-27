@@ -133,6 +133,7 @@ export const Add10G2Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-2-szamolas-20-ig-osszeadas-10-es-szamkor"
       topicId="g2-numbers-to-20"
       subtopicId="osszeadas-10-es-szamkor"
       grade={2}

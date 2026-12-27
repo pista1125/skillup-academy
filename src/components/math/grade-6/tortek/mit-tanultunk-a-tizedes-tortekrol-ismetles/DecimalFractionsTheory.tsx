@@ -558,6 +558,7 @@ export function DecimalFractionsTheory({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-tortek-mit-tanultunk-a-tizedes-tortekrol-ismetles"
       title="Mit tanultunk a tizedes törtekről? Ismétlés"
       subtitle="Tizedestört helyiértékek, átváltás közönséges törtté és vissza, kerekítés, összeadás és kivonás."
       badgeText="🧮 6. Osztály • II. Törtek"

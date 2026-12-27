@@ -70,6 +70,7 @@ export const MeasurementsOutlookTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-meresek-kitekinto"
       topicId="g4-measurements"
       subtopicId="kitekinto"
       title="8. Kitekintő"

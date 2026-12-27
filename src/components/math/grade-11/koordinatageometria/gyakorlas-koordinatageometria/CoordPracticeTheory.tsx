@@ -223,6 +223,7 @@ export const CoordPracticeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-gyakorlas-koordinatageometria"
       topicId="g11-koordinatageometria"
       subtopicId="gyakorlas-koordinatageometria"
       title="16. Gyakorlás"

@@ -176,6 +176,7 @@ export const DiffChangesG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: 
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-kivonas-a-kulonbseg-valtozasai"
       topicId="g3-written-subtraction"
       subtopicId="a-kulonbseg-valtozasai"
       grade={3}

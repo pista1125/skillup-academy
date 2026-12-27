@@ -89,6 +89,7 @@ export const PermutationsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-sorba-rendezes"
       topicId="g11-kombinatorika-grafok"
       subtopicId="sorba-rendezes"
       title="2. Sorba rendezés"

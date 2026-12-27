@@ -53,6 +53,7 @@ export const SlopeTheory: React.FC<SlopeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-egyenesek-meredeksege"
       title="8. Egyenesek meredeksége"
       subtitle="A meredekség (iránymutató) fogalma, kiszámítása két pontból, emelkedő és süllyedő egyenesek, párhuzamosság és merőlegesség."
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

@@ -67,6 +67,7 @@ export const PrismTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-hasab"
       topicId="g12-tergeometria"
       subtopicId="a-hasab"
       title="2. A hasáb"

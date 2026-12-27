@@ -122,6 +122,7 @@ export const GeometricMappingsTheory: React.FC<GeometricMappingsTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-geometriai-hozzarendelesek"
       title="3. Geometriai hozzárendelések"
       subtitle="A sík geometriai leképezései, a transzformációk rendszere, merőleges vetítés és műszaki alkalmazások"
       badge="10. OSZTÁLY • IX. HASONLÓSÁG • TANANYAG"

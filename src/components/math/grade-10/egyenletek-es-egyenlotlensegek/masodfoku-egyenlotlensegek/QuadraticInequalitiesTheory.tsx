@@ -100,6 +100,7 @@ export const QuadraticInequalitiesTheory: React.FC<QuadraticInequalitiesTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-masodfoku-egyenlotlensegek"
       title="Másodfokú egyenlőtlenségek megoldása"
       subtitle="10. osztály • VIII. Témakör • 62. lecke: Grafikus megoldás (parabola zérushelyei és állása), előjeltáblázat és intervallumok"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

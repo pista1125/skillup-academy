@@ -27,6 +27,7 @@ export const GeometricSumTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-a-mertani-sorozat-elso-n-tagjanak-osszege"
       topicId="g12-sorozatok"
       subtopicId="a-mertani-sorozat-elso-n-tagjanak-osszege"
       title="6. A mértani sorozat első n tagjának összege"

@@ -83,6 +83,7 @@ export const WhatToMeasureG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-mit-mivel-merunk"
       topicId="g3-measurements-1"
       subtopicId="mit-mivel-merunk"
       grade={3}

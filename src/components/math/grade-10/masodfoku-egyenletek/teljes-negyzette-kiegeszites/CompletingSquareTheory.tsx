@@ -52,6 +52,7 @@ export const CompletingSquareTheory: React.FC<CompletingSquareTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-teljes-negyzette-kiegeszites"
       badgeText="10. OSZTÁLY • V. MÁSODFOKÚ EGYENLETEK • TANANYAG"
       title="Teljes négyzetté kiegészítés"
       subtitle="A másodfokú egyenletek megoldásának alapköve: hiányos egyenletek, geometriai szemléltetés és az (x ± d)² alakra hozás lépései."

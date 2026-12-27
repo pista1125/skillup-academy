@@ -92,6 +92,7 @@ export const RomanEverydayG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?
 
   return (
     <TheoryTemplate
+      documentId="grade-3-romai-szamok-romai-szamok-a-mindennapokban"
       topicId="g3-roman-numbers"
       subtopicId="romai-szamok-a-mindennapokban"
       grade={3}

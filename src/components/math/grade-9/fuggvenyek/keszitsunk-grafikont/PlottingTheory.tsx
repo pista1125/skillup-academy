@@ -73,6 +73,7 @@ export const PlottingTheory: React.FC<PlottingTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-keszitsunk-grafikont"
       title="6. Készítsünk grafikont!"
       subtitle="A hozzárendelési szabálytól a koordinátarendszerbeli görbéig: táblázatkészítés, skálázás, folytonos és diszkrét ábrázolás."
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

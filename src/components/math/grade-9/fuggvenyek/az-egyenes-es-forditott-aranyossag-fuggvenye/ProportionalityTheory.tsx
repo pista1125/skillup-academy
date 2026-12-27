@@ -82,6 +82,7 @@ export const ProportionalityTheory: React.FC<ProportionalityTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-az-egyenes-es-forditott-aranyossag-fuggvenye"
       title="7. Az egyenes és fordított arányosság függvénye"
       subtitle="A két legfontosabb természettudományos alapmodell: állandó hányados, állandó szorzat, egyenes és kétágú hiperbola"
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

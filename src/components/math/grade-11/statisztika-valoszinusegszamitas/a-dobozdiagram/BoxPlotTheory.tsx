@@ -155,6 +155,7 @@ export const BoxPlotTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-a-dobozdiagram"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="a-dobozdiagram"
       title="3. A dobozdiagram"

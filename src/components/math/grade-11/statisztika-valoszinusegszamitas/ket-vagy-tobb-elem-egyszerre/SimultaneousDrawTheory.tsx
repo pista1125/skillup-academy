@@ -115,6 +115,7 @@ export const SimultaneousDrawTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-ket-vagy-tobb-elem-egyszerre"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="ket-vagy-tobb-elem-egyszerre"
       title="10. Két vagy több elemet húzunk egyszerre"

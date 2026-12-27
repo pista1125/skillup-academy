@@ -254,6 +254,7 @@ export const PercentageTheory: React.FC<PercentageTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-szazalekszamitas"
       title="Százalékszámítás"
       subtitle="A százalék fogalma mint századrész, a százalékérték, százalékalap és százalékláb kiszámítása"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

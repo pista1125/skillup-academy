@@ -212,6 +212,7 @@ export const NumberPropertiesTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-muveletek-10000-ig-a-szamok-tulajdonsagai"
       topicId="g4-written-ops"
       subtopicId="a-szamok-tulajdonsagai"
       grade={4}

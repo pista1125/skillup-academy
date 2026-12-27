@@ -58,6 +58,7 @@ export const ConeAreaVolumeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-forgaskup-felszine-es-terfogata"
       topicId="g12-tergeometria"
       subtopicId="a-forgaskup-felszine-es-terfogata"
       title="13. A forgáskúp felszíne és térfogata"

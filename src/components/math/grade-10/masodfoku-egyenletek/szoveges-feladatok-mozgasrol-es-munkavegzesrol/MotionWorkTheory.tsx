@@ -68,6 +68,7 @@ export const MotionWorkTheory: React.FC<MotionWorkTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-szoveges-feladatok-mozgasrol-es-munkavegzesrol"
       topicId="g10-masodfoku-egyenletek"
       badge="10. OSZTÁLY • V. MÁSODFOKÚ EGYENLETEK • TANANYAG"
       title="Szöveges feladatok mozgásról és munkavégzésről"

@@ -72,6 +72,7 @@ export const FractionAmountsG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-tortes-szamok-osszehasonlitas"
       topicId="g3-fractions-intro"
       subtopicId="osszehasonlitas"
       grade={3}

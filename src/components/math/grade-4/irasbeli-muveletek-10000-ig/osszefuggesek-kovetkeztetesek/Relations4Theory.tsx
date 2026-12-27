@@ -337,6 +337,7 @@ export const Relations4Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-muveletek-10000-ig-osszefuggesek-kovetkeztetesek"
       grade={4}
       chapterId="irasbeli-muveletek-10000-ig"
       topicId="g4-written-ops"

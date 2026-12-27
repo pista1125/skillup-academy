@@ -195,6 +195,7 @@ export const ExtremaTheory: React.FC<ExtremaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-szelsoertekek"
       title="12. Függvények szélsőértékei: Minimum és Maximum"
       subtitle="A szélsőérték helye (x) és értéke (y), csúcsponti formulák, globális vs. lokális szélsőértékek és zárt intervallumok"
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

@@ -163,6 +163,7 @@ export const Solids4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-a-testek"
       topicId="g4-shapes-solids"
       subtopicId="a-testek"
       grade={4}

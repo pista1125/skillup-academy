@@ -120,6 +120,7 @@ export const CircleTheory: React.FC<CircleTheoryProps> = ({ onBack, onStartQuiz 
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-a-kor"
       title="12. A Kör"
       subtitle="A kör vonalai és elemei, síkrészei, a kör és körlap definíciója, szimmetriái, valamint egyenes és két kör kölcsönös helyzete"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"

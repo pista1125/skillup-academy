@@ -66,6 +66,7 @@ export const PyramidAreaVolumeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-gula-felszine-es-terfogata"
       topicId="g12-tergeometria"
       subtopicId="a-gula-felszine-es-terfogata"
       title="11. A gúla felszíne és térfogata"

@@ -134,6 +134,7 @@ export const Count1000ExamG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-1000-ig-megallo"
       topicId="g3-count-1000"
       subtopicId="megallo"
       grade={3}

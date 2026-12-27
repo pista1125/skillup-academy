@@ -71,6 +71,7 @@ export const PowersPracticeTheory: React.FC<PowersPracticeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hatvanyozas-es-negyzetgyok-gyakorlas-hatvanyozas"
       badgeText="10. OSZTÁLY • III. HATVÁNYOZÁS ÉS A NÉGYZETGYÖK"
       title="3. Hatványozás gyakorlása"
       subtitle="Összetett egész kitevőjű kifejezések, prímhatványokra bontás, algebrai törtek egyszerűsítése és hatványok összehasonlítása"

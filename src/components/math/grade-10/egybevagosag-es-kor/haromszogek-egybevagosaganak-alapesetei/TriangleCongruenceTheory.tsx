@@ -94,6 +94,7 @@ export const TriangleCongruenceTheory: React.FC<TriangleCongruenceTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-haromszogek-egybevagosaganak-alapesetei"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="Háromszögek egybevágóságának alapesetei"
       subtitle="Mikor egybevágó két háromszög? A négy alapeset (SSS, SAS, ASA, SSA), a szerkesztési egyértelműség és az SSA csapda elkerülése."

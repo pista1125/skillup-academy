@@ -370,6 +370,7 @@ export function DecimalMultiplicationTheory({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-tortek-szorzas-tizedes-torttel"
       title="Szorzás tizedes törttel"
       subtitle="Szorzás 10-zel, 100-zal, tizedes tört szorzása egész számmal és tizedes törttel, tizedesjegyek számlálása és becslés."
       badgeText="⚡ 6. Osztály • II. Törtek"

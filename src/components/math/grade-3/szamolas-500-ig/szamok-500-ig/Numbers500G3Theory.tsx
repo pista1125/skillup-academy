@@ -161,6 +161,7 @@ export const Numbers500G3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-500-ig-szamok-500-ig"
       topicId="g3-count-500"
       subtopicId="szamok-500-ig"
       grade={3}

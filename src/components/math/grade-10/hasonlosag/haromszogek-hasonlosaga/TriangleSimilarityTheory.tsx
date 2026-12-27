@@ -113,6 +113,7 @@ export const TriangleSimilarityTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-haromszogek-hasonlosaga"
       topicId="g10-hasonlosag"
       subtopicId="haromszogek-hasonlosaga"
       title="8. Háromszögek hasonlósága"

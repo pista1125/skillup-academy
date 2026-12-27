@@ -67,6 +67,7 @@ export const FractionPartsG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?
 
   return (
     <TheoryTemplate
+      documentId="grade-3-tortes-szamok-kozonseges-tortek"
       topicId="g3-fractions-intro"
       subtopicId="kozonseges-tortek"
       grade={3}

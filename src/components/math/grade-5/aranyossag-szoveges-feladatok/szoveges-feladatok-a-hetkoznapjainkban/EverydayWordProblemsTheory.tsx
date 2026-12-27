@@ -97,6 +97,7 @@ export const EverydayWordProblemsTheory: React.FC<EverydayWordProblemsTheoryProp
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-szoveges-feladatok-a-hetkoznapjainkban"
       title="Szöveges feladatok a hétköznapjainkban"
       subtitle="Vásárlás, egységárak, készpénzes forint kerekítés, receptek arányosítása és utazási menetidők"
       themeColor="orange"

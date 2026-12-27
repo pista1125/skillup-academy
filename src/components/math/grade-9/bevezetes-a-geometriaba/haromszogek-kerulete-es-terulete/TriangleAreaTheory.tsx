@@ -91,6 +91,7 @@ export const TriangleAreaTheory: React.FC<TriangleAreaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-haromszogek-kerulete-es-terulete"
       title="12. Háromszögek kerülete és területe"
       subtitle="Alap és magasság szorzata, derékszögű és szabályos háromszögek, a Hérón-képlet, valamint a beírt és körülírt körök sugarai"
       grade={9}

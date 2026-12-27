@@ -2,6 +2,7 @@ import React from 'react';
 import { GradeViewProps } from './types';
 import { SectionHeader } from '@/components/math/shared/SectionHeader';
 import { ActivityPlaceholder } from '@/components/math/shared/ActivityPlaceholder';
+import { LessonVideoCards } from '@/components/video/LessonVideos';
 import { MaterialGallery } from '@/components/math/shared/MaterialGallery';
 import {
   BookOpen,
@@ -29,6 +30,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-fogalmak" number={1} title="Geometriai fogalmak" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-geom-concepts-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Geometriai fogalmak elmélet"
                   subtitle="Pont, egyenes, sík, távolságok, szögtípusok és labor"
@@ -38,6 +40,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="g7-geom-concepts-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -57,6 +60,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-haromszog-vonalak" number={2} title="Háromszögek nevezetes vonalai" color="violet" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-haromszogek-nevezetes-vonalai" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Háromszögek nevezetes vonalai elmélet"
                   subtitle="Oldalfelezők, szögfelezők, magasságok, súlyvonalak és labor"
@@ -66,6 +70,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="violet"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-haromszogek-nevezetes-vonalai" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -85,6 +90,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-haromszog-negyszog" number={3} title="Háromszögek és négyszögek" color="emerald" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-haromszogek-es-negyszogek" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Háromszögek és négyszögek elmélet"
                   subtitle="Csoportosítás, belső és külső szögek, egyenlőtlenség, családfa és labor"
@@ -94,6 +100,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="emerald"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-haromszogek-es-negyszogek" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -113,6 +120,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-transzformaciok" number={4} title="Geometriai transzformációk" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-theory" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Geometriai transzformációk elmélet"
                   subtitle="Egybevágóság, 4 alaptípus, invariánsok, fixpontok és labor"
@@ -122,6 +130,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-theory" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -141,6 +150,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-kozeppontos-tukrozes" number={5} title="Középpontos tükrözés" color="cyan" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-kozeppontos-tukrozes" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Középpontos tükrözés elmélet"
                   subtitle="Definíció, fixpont, fixegyenesek, forgatás és labor"
@@ -150,6 +160,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="cyan"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-kozeppontos-tukrozes" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -169,6 +180,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-kozeppontos-alkalmazas" number={6} title="A középpontos tükrözés alkalmazása" color="sky" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-a-kozeppontos-tukrozes-alkalmazasa" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Középpontos tükrözés alkalmazásai elmélet"
                   subtitle="Középvonal-tétel, paralelogramma alaptételek, felezőpontok és labor"
@@ -178,6 +190,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="sky"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-a-kozeppontos-tukrozes-alkalmazasa" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -197,6 +210,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-szogparok" number={7} title="Szögpárok" color="amber" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-szogparok" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Szögpárok elmélet"
                   subtitle="Mellékszögek, csúcsszögek, pótszögek, kiegészítő, váltó- és társszögek"
@@ -206,6 +220,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="amber"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-szogparok" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -225,6 +240,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-szimmetria" number={8} title="Középpontos és tengelyes szimmetria" color="violet" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-kozeppontos-es-tengelyes-szimmetria" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Szimmetria elmélet"
                   subtitle="Tengelyes és középpontos szimmetria, síkidomok osztályozása"
@@ -234,6 +250,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="violet"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-kozeppontos-es-tengelyes-szimmetria" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -253,6 +270,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-paralelogramma-deltoid" number={9} title="Paralelogramma és deltoid" color="purple" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-paralelogramma-es-deltoid" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Paralelogramma és deltoid elmélet"
                   subtitle="Családfa, átlótulajdonságok, szimmetriák és képletek"
@@ -262,6 +280,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-paralelogramma-es-deltoid" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -281,6 +300,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-kozeppontosan-szimmetrikus" number={10} title="Középpontosan szimmetrikus alakzatok" color="rose" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-kozeppontosan-szimmetrikus-alakzatok" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Középpontos szimmetria elmélet"
                   subtitle="Forgásszimmetria, centrumok, sokszögek és betűk szimmetriája"
@@ -290,6 +310,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="rose"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-kozeppontosan-szimmetrikus-alakzatok" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -309,6 +330,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-szabalyos-sokszogek" number={11} title="Szabályos sokszögek" color="orange" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-szabalyos-sokszogek" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Szabályos sokszögek elmélet"
                   subtitle="Belső és külső szögek, átlók, szimmetriák és síkparkettázás"
@@ -318,6 +340,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="orange"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-szabalyos-sokszogek" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -337,6 +360,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-kor" number={12} title="A kör" color="rose" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-a-kor" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="A kör elmélet"
                   subtitle="Kör és körlap, részek, egyenes és két kör kölcsönös helyzete"
@@ -346,6 +370,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="rose"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-a-kor" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -365,6 +390,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-szerkesztesek" number={13} title="Szerkesztések" color="teal" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-szerkesztesek" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Szerkesztések elmélet"
                   subtitle="Euklideszi alapszerkesztések, nevezetes szögek és háromszögalapesetek"
@@ -374,6 +400,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="teal"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-szerkesztesek" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -393,6 +420,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-trans-osszefoglalas" number={14} title="Összefoglalás" color="teal" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-osszefoglalas" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Geometria összefoglalás"
                   subtitle="A teljes fejezet elméleti szintézise, tételei és interaktív témaböngésző"
@@ -402,6 +430,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="teal"
                 />
+                <LessonVideoCards lessonId="grade-7-geometriai-transzformaciok-osszefoglalas" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Fejezetzáró Nagykvíz"
                   subtitle="90 feladat (30-30-30), 3 nehézségi szint"
@@ -428,6 +457,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-nagy-szamok" number={1} title="Nagy számok és a hatványalak" color="amber" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-large-numbers-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Nagy számok és hatványalak elmélet"
                   subtitle="A hatványozás fogalma, műveleti szabályok és a normálalak"
@@ -437,6 +467,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="amber"
                 />
+                <LessonVideoCards lessonId="g7-powers-large-numbers-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -456,6 +487,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-alkalmazas" number={2} title="Hatványok alkalmazása" color="orange" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-application-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Hatványok alkalmazása elmélet"
                   subtitle="A hatványozás azonosságai, szorzás, osztás és algebrai hatványok"
@@ -465,6 +497,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="orange"
                 />
+                <LessonVideoCards lessonId="g7-powers-application-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -484,6 +517,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-mit-tanultunk-ismetles" number={3} title="Mit tanultunk az oszthatóságról? (Ismétlés)" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-divisibility-review-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Mit tanultunk az oszthatóságról? elmélet"
                   subtitle="Alapvető szabályok (2, 3, 4, 5, 8, 9, 10, 25, 100), összeg és szorzat oszthatósága"
@@ -493,6 +527,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="g7-powers-divisibility-review-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -512,6 +547,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-logika" number={4} title="Egy kis logika" color="indigo" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-logic-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Egy kis logika elmélet"
                   subtitle="Állítások, tagadás, megfordítás, szükséges és elégséges feltétel"
@@ -521,6 +557,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="indigo"
                 />
+                <LessonVideoCards lessonId="g7-powers-logic-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -540,6 +577,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-prim-felbontas" number={5} title="A prímszámok. A számok prímtényezős felbontása" color="emerald" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-prime-factors-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Prímszámok és felbontás elmélet"
                   subtitle="Prímszámok, Eratoszthenész szitája, a számelmélet alaptétele és kanonikus alak"
@@ -549,6 +587,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="emerald"
                 />
+                <LessonVideoCards lessonId="g7-powers-prime-factors-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -568,6 +607,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-szabaly-keszites" number={6} title="Készítsünk magunknak oszthatósági szabályokat!" color="teal" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-custom-rules-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Oszthatósági szabályok alkotása elmélet"
                   subtitle="Összetett szabályok (6, 12, 15, 18, 36, 45), relatív prímek és hiányzó számjegyek"
@@ -577,6 +617,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="teal"
                 />
+                <LessonVideoCards lessonId="g7-powers-custom-rules-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -596,6 +637,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-osztok-tobbszorosok" number={7} title="Osztókról, többszörösökről még egyszer" color="cyan" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-divisors-multiples-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Osztókról, többszörösökről még egyszer elmélet"
                   subtitle="Osztópárok, keresési korlát (√n), az osztók száma d(n) és négyzetszámok"
@@ -605,6 +647,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="cyan"
                 />
+                <LessonVideoCards lessonId="g7-powers-divisors-multiples-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -624,6 +667,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-lnko" number={8} title="Legnagyobb közös osztó" color="violet" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-gcd-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Legnagyobb közös osztó elmélet"
                   subtitle="Közös osztók, prímfelbontásos kiszámítás (kisebb kitevők), relatív prímek és labor"
@@ -633,6 +677,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="violet"
                 />
+                <LessonVideoCards lessonId="g7-powers-gcd-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -652,6 +697,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-lkkt" number={9} title="Legkisebb közös többszörös" color="purple" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-lcm-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Legkisebb közös többszörös elmélet"
                   subtitle="Közös többszörösök, prímfelbontás (nagyobb kitevők), alaptétel és labor"
@@ -661,6 +707,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="g7-powers-lcm-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -680,6 +727,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-jatekok" number={10} title="Matematikai játékok" color="rose" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-games-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Matematikai játékok elmélet"
                   subtitle="Számversenyek, kulcspozíciók, kiegészítő lépések, szimmetria és interaktív labor"
@@ -689,6 +737,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="rose"
                 />
+                <LessonVideoCards lessonId="g7-powers-games-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -708,6 +757,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pow-osszefoglalas" number={11} title="Összefoglalás" color="slate" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-powers-summary-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összefoglalás elmélet"
                   subtitle="Hatványozás, normálalak, oszthatóság, prímek, LNKO és LKKT átfogó szintézise"
@@ -717,6 +767,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="slate"
                 />
+                <LessonVideoCards lessonId="g7-powers-summary-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Fejezeti Összefoglaló Kvíz"
                   subtitle="90 feladat, 3 nehézségi szint (szintenként 30 kérdés)"
@@ -743,6 +794,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-egesz-attekintes" number={1} title="Az egész számok tulajdonságainak áttekintése" color="purple" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-integer-properties-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Egész számok elmélet"
                   subtitle="Előjelek, abszolútérték, azonosságok és labor"
@@ -752,6 +804,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="g7-integer-properties-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -771,6 +824,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-tortek-tizedes" number={2} title="Törtek, tizedes törtek – minden, amit erről tudni kell" color="violet" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-fractions-decimals-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Törtek és tizedestörtek"
                   subtitle="Bővítés, egyszerűsítés, szakaszos tizedesek és labor"
@@ -780,6 +834,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="g7-fractions-decimals-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -799,6 +854,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-muveletek" number={3} title="Műveletek a racionális számok halmazán" color="indigo" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-rational-operations-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Műveletek elmélet"
                   subtitle="Alapműveletek, reciprokok, előjelek és kalkulátor"
@@ -808,6 +864,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="g7-rational-operations-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -827,6 +884,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-szoveges" number={4} title="Szöveges feladatok" color="emerald" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-word-problems-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Szöveges feladatok"
                   subtitle="Törtrész, az egész visszakeresése és arányszámítás"
@@ -836,6 +894,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="g7-word-problems-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -855,6 +914,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-osszetett-zarojel" number={5} title="Összetett műveletek, zárójelfelbontás" color="cyan" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-osszetett-muveletek" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összetett műveletek"
                   subtitle="Műveleti sorrend, zárójelfelbontás és többszörös zárójelek"
@@ -864,6 +924,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="cyan"
                 />
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-osszetett-muveletek" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -883,6 +944,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-szamok-betuk" number={6} title="Számok és betűk használata" color="purple" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-szamok-es-betuk" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Számok és betűk használata"
                   subtitle="Változók, betűs kifejezések, együtthatók és algebranyelv"
@@ -892,6 +954,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-szamok-es-betuk" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -911,6 +974,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-osszevonas-ertek" number={7} title="Összevonás, helyettesítési érték" color="amber" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-osszevonas-ertek" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összevonás és behelyettesítés"
                   subtitle="Egynemű tagok összevonása, helyettesítési érték"
@@ -920,6 +984,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="amber"
                 />
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-osszevonas-ertek" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -939,6 +1004,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-zarojel-kiemeles" number={8} title="Zárójelfelbontás, kiemelés" color="orange" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-zarojelfelbontas-kiemeles" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Zárójelfelbontás, kiemelés"
                   subtitle="Beszorzás és közös tényező kiemelése"
@@ -948,6 +1014,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="orange"
                 />
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-zarojelfelbontas-kiemeles" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -967,6 +1034,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rat-osszefoglalas" number={9} title="Összefoglalás" color="rose" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-osszefoglalas" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összefoglalás"
                   subtitle="II. Racionális számok és kifejezések teljes ismétlése"
@@ -976,6 +1044,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="rose"
                 />
+                <LessonVideoCards lessonId="grade-7-racionalis-szamok-algebra-osszefoglalas" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="90 feladat, 3 nehézségi szint (30-30-30)"
@@ -1002,6 +1071,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pct-aranyossag" number={1} title="Az arányosságról még egyszer" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-ratio-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Az arányosságról elmélet"
                   subtitle="Arány fogalma, egyszerűsítése, aránypárok és arányos osztás"
@@ -1011,6 +1081,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="g7-pct-ratio-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1030,6 +1101,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pct-mit-tanultunk" number={2} title="Mit tanultunk a százalékszámításról?" color="rose" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-review-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="A százalékszámításról elmélet"
                   subtitle="Százalék és ezrelék, alap, láb, érték, 3 számítási mód"
@@ -1039,6 +1111,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="rose"
                 />
+                <LessonVideoCards lessonId="g7-pct-review-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1058,6 +1131,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pct-100-szazalek" number={3} title="A 100% kiszámítása" color="emerald" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-100-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="A 100% kiszámítása elmélet"
                   subtitle="Százalékalap meghatározása, következtetés és tizedes osztás"
@@ -1067,6 +1141,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="emerald"
                 />
+                <LessonVideoCards lessonId="g7-pct-100-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1086,6 +1161,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pct-hany-szazalek" number={4} title="Hány százalék?" color="cyan" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-what-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Hány százalék? elmélet"
                   subtitle="Százalékláb kiszámítása, tört- és tizedes átváltás, árváltozások"
@@ -1095,6 +1171,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="cyan"
                 />
+                <LessonVideoCards lessonId="g7-pct-what-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1114,6 +1191,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pct-gyakorlas" number={5} title="A százalékszámítás gyakorlása" color="amber" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-practice-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Százalékszámítás elmélet"
                   subtitle="Alaptípusok, ÁFA, alapváltás, egymást követő változások"
@@ -1123,6 +1201,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="amber"
                 />
+                <LessonVideoCards lessonId="g7-pct-practice-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1142,6 +1221,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pct-osszetett" number={6} title="Összetett százalékszámítási feladatok" color="purple" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-complex-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összetett elmélet"
                   subtitle="Többlépéses árváltozások, amortizáció, láncolt szorzók"
@@ -1151,6 +1231,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="g7-pct-complex-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1170,6 +1251,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pct-szoveges" number={7} title="Szöveges feladatok" color="teal" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-word-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Szöveges elmélet"
                   subtitle="Gyakorlati problémák, pénzügy, arányok, hatékonyság"
@@ -1179,6 +1261,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="teal"
                 />
+                <LessonVideoCards lessonId="g7-pct-word-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1198,6 +1281,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-pct-osszefoglalas" number={8} title="Összefoglalás" color="slate" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-szazalekszamitas-osszefoglalas" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összefoglaló elmélet"
                   subtitle="Hármas alapképlet, egylépéses szorzók, keverések"
@@ -1207,6 +1291,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="slate"
                 />
+                <LessonVideoCards lessonId="grade-7-szazalekszamitas-osszefoglalas" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Fejezeti Kvíz"
                   subtitle="90 feladat, 30 feladat szintenként"
@@ -1233,6 +1318,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-eq-modszerek" number={1} title="Egyenletmegoldási módszerek: próbálgatás és lebontogatás" color="indigo" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-eq-methods-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Módszerek elmélet"
                   subtitle="Betűs kifejezések, lebontogatás, szisztematikus próbálgatás"
@@ -1242,6 +1328,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="indigo"
                 />
+                <LessonVideoCards lessonId="g7-pct-eq-methods-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1261,6 +1348,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-eq-merlegelv" number={2} title="A mérlegelv" color="sky" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-pct-balance-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="A mérlegelv elmélet"
                   subtitle="Mérleg modell, ekvivalens átalakítások és ellenőrzés"
@@ -1270,6 +1358,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="sky"
                 />
+                <LessonVideoCards lessonId="g7-pct-balance-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1289,6 +1378,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-eq-megoldas" number={3} title="Egyenletek megoldása mérlegelvvel" color="violet" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-egyenletek-egyenletek-megoldasa-merlegelvvel" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Egyenletek mérlegelvvel elmélet"
                   subtitle="A 7 lépéses algoritmus, zárójelek és törtek kiküszöbölése, ellenőrzés"
@@ -1298,6 +1388,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="violet"
                 />
+                <LessonVideoCards lessonId="grade-7-egyenletek-egyenletek-megoldasa-merlegelvvel" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="90 feladat, 30 feladat szintenként"
@@ -1317,6 +1408,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-eq-szoveges" number={4} title="Szöveges feladatok megoldása egyenlettel" color="orange" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-egyenletek-szoveges-feladatok-megoldasa-egyenlettel" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Szöveges feladatok elmélet"
                   subtitle="Az 5 lépéses modell, életkoros és számelméleti feladatok"
@@ -1326,6 +1418,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="orange"
                 />
+                <LessonVideoCards lessonId="grade-7-egyenletek-szoveges-feladatok-megoldasa-egyenlettel" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="90 feladat, 30 feladat szintenként"
@@ -1345,6 +1438,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-eq-osszefoglalas" number={5} title="Összefoglalás" color="slate" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-egyenletek-osszefoglalas" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összefoglalás elmélet"
                   subtitle="VI. Egyenletek átfogó rendszerezése és módszertana"
@@ -1354,6 +1448,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="slate"
                 />
+                <LessonVideoCards lessonId="grade-7-egyenletek-osszefoglalas" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Összefoglaló Kvíz"
                   subtitle="90 feladat, 30 feladat szintenként"
@@ -1380,6 +1475,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-egybevagosag" number={1} title="Egybevágó háromszögek, szerkesztések" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-egybevago-haromszogek-szerkesztesek" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Egybevágó háromszögek elmélet"
                   subtitle="4 alapeset, szerkesztések és interaktív labor"
@@ -1389,6 +1485,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-egybevago-haromszogek-szerkesztesek" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1408,6 +1505,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-oldalak-szogek" number={2} title="Összefüggések a háromszög oldalai és szögei között" color="indigo" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-osszefuggesek-a-haromszog-oldalai-es-szogei-kozott" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Oldalak és szögek elmélet"
                   subtitle="Háromszög-egyenlőtlenség, szemközti szögek, belső és külső szögek"
@@ -1417,6 +1515,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="indigo"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-osszefuggesek-a-haromszog-oldalai-es-szogei-kozott" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1436,6 +1535,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-sokszogek-szogei-atloi" number={3} title="Sokszögek szögei és átlói" color="purple" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-sokszogek-szogei-es-atloi" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Sokszögek elmélet"
                   subtitle="Átlók száma, háromszögekre bontás, belső és külső szögek"
@@ -1445,6 +1545,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="purple"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-sokszogek-szogei-es-atloi" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1464,6 +1565,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-mertekegysegek" number={4} title="A terület és a térfogat mértékegységei" color="cyan" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-a-terulet-es-a-terfogat-mertekegysegei" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Mértékegységek elmélet"
                   subtitle="Terület- és térfogatváltások, ár, ha és liter kapcsolatok"
@@ -1473,6 +1575,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="cyan"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-a-terulet-es-a-terfogat-mertekegysegei" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1492,6 +1595,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-paralelogramma-terulet" number={5} title="A paralelogramma területe" color="emerald" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-a-paralelogramma-terulete" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Paralelogramma elmélet"
                   subtitle="Alap × magasság, átlók képlete és átdarabolás"
@@ -1501,6 +1605,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="emerald"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-a-paralelogramma-terulete" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1520,6 +1625,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-haromszog-terulet" number={6} title="A háromszög területe" color="teal" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-a-haromszog-terulete" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Háromszög elmélet"
                   subtitle="Alap × magasság / 2, derékszögű esetek"
@@ -1529,6 +1635,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="teal"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-a-haromszog-terulete" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1548,6 +1655,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-trapez-terulet" number={7} title="A trapéz területe" color="green" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-a-trapez-terulete" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Trapéz elmélet"
                   subtitle="Középvonal, magasság és bizonyítás"
@@ -1557,6 +1665,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="green"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-a-trapez-terulete" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1576,6 +1685,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-deltoid-terulet" number={8} title="A deltoid területe" color="amber" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-a-deltoid-terulete" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Deltoid elmélet"
                   subtitle="Átlók szorzata per kettő, bizonyítás"
@@ -1585,6 +1695,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="amber"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-a-deltoid-terulete" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1604,6 +1715,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-hasab-felszin-terfogat" number={9} title="A hasáb felszíne és térfogata" color="orange" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-a-hasab-felszine-es-terfogata" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Hasáb elmélet"
                   subtitle="Felszín, térfogat, testek hálója"
@@ -1613,6 +1725,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="orange"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-a-hasab-felszine-es-terfogata" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1632,6 +1745,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-testek-terben-sikban" number={10} title="Testek térben és síkban" color="rose" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-testek-terben-es-sikban" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Testek elmélet"
                   subtitle="Hálók, nézetek, Euler-tétel"
@@ -1641,6 +1755,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="rose"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-testek-terben-es-sikban" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1660,6 +1775,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-szabaduloszoba" number={11} title="Szabadulószoba" color="violet" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-szabaduloszoba" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Szabadulószoba elmélet"
                   subtitle="Rejtvények és kódfejtési útmutató"
@@ -1669,6 +1785,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="violet"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-szabaduloszoba" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Geometriai Szabadulószoba"
                   subtitle="Interaktív kódfejtés és geometriai feladványok"
@@ -1688,6 +1805,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-geom-osszefoglalas" number={12} title="Összefoglalás" color="rose" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-geometria-osszefoglalas" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összefoglaló elmélet"
                   subtitle="Képlettár, síkidomok és hasábok"
@@ -1697,6 +1815,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="rose"
                 />
+                <LessonVideoCards lessonId="grade-7-geometria-osszefoglalas" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1724,6 +1843,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-stats-halmazok-hozzarendeles" number={1} title="Két halmaz közötti hozzárendelések" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-ket-halmaz-kozotti-hozzarendelesek" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Hozzárendelések tananyag"
                   subtitle="Halmazok, nyíldiagramok és a függvény fogalma"
@@ -1733,6 +1853,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-ket-halmaz-kozotti-hozzarendelesek" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1752,6 +1873,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-stats-megadasi-modok" number={2} title="A hozzárendelések megadási módjai" color="indigo" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-a-hozzarendelesek-megadasi-modjai" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Megadási módok tananyag"
                   subtitle="Szöveg, képlet, táblázat, számpárok és grafikon"
@@ -1761,6 +1883,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="indigo"
                 />
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-a-hozzarendelesek-megadasi-modjai" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1780,6 +1903,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-stats-olvassunk-grafikonrol" number={3} title="Olvassunk a grafikonról!" color="cyan" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-olvassunk-a-grafikonrol" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Grafikonolvasás tananyag"
                   subtitle="Tengelyek, értékek leolvasása, növekedés és szélsőértékek"
@@ -1789,6 +1913,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="cyan"
                 />
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-olvassunk-a-grafikonrol" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1808,6 +1933,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-stats-atlag-modusz-median" number={4} title="Átlag, módusz, medián" color="emerald" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-atlag-modusz-median" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Átlag, módusz, medián tananyag"
                   subtitle="Középértékek, rendezett minta mediánja és szóródási terjedelem"
@@ -1817,6 +1943,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="emerald"
                 />
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-atlag-modusz-median" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1836,6 +1963,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-stats-gyakorisag-relativ" number={5} title="Gyakoriság, relatív gyakoriság" color="teal" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-gyakorisag-relativ-gyakorisag" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakoriság és relatív gyakoriság"
                   subtitle="Gyakorisági táblázatok, tört és százalékos alak, kördiagram"
@@ -1845,6 +1973,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="teal"
                 />
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-gyakorisag-relativ-gyakorisag" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1864,6 +1993,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-stats-valoszinuseg" number={6} title="Valószínűség" color="amber" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-valoszinuseg" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Valószínűségszámítás alapjai"
                   subtitle="Klasszikus modell, események, kocka- és érmedobások"
@@ -1873,6 +2003,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="amber"
                 />
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-valoszinuseg" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1892,6 +2023,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-stats-tippelj-kiserletezz" number={7} title="Tippelj, kísérletezz, ellenőrizz!" color="orange" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-tippelj-kiserletezz-ellenorizz" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Kísérleti statisztika"
                   subtitle="A nagy számok törvénye, relatív gyakoriság és kísérletek"
@@ -1901,6 +2033,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="orange"
                 />
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-tippelj-kiserletezz-ellenorizz" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1920,6 +2053,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-stats-osszefoglalas" number={8} title="Összefoglalás" color="slate" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-osszefoglalas" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Összefoglaló elmélet"
                   subtitle="A fejezet fogalmainak és képleteinek áttekintése"
@@ -1929,6 +2063,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="slate"
                 />
+                <LessonVideoCards lessonId="grade-7-hozzarendelesek-statisztika-osszefoglalas" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Összefoglaló Kvíz"
                   subtitle="30 feladat ábrákkal, 3 nehézségi szint"
@@ -1967,6 +2102,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-szamold-ossze" number={1} title="Számold össze!" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-logic-count-it-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Számold össze! elmélet"
                   subtitle="Leszámlálás, fa-diagram, skatulya-elv és labor"
@@ -1976,6 +2112,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="g7-logic-count-it-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -1995,6 +2132,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-rendezd-sorba" number={2} title="Rendezd sorba!" color="violet" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-logic-order-it-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Rendezd sorba! elmélet"
                   subtitle="Sorrendek, permutációk, faktoriális és labor"
@@ -2004,6 +2142,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="violet"
                 />
+                <LessonVideoCards lessonId="g7-logic-order-it-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -2023,6 +2162,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-hany-eset-van" number={3} title="Hány eset van?" color="blue" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-logic-how-many-cases-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Hány eset van? elmélet"
                   subtitle="Összeadás, szorzás, fa-diagram, visszatevés és labor"
@@ -2032,6 +2172,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="blue"
                 />
+                <LessonVideoCards lessonId="g7-logic-how-many-cases-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -2051,6 +2192,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-grafok" number={4} title="Gráfok" color="emerald" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-logic-graphs-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Gráfok elmélet"
                   subtitle="Csúcsok, élek, fokszámtétel, egyszerű és teljes gráfok, fák"
@@ -2060,6 +2202,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="emerald"
                 />
+                <LessonVideoCards lessonId="g7-logic-graphs-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -2079,6 +2222,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-igazold-cafold" number={5} title="Igazold! Cáfold!" color="cyan" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-logic-proofs-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Igazold! Cáfold! elmélet"
                   subtitle="Kijelentések, tagadás, bizonyítások, ellenpéldák és skatulya-elv"
@@ -2088,6 +2232,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="cyan"
                 />
+                <LessonVideoCards lessonId="g7-logic-proofs-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -2107,6 +2252,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-matematikai-jatekok" number={6} title="Matematikai játékok" color="amber" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-logic-games-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Matematikai játékok elmélet"
                   subtitle="Nyerő stratégiák, 21-es játék, szimmetria-elv és Nim"
@@ -2116,6 +2262,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="amber"
                 />
+                <LessonVideoCards lessonId="g7-logic-games-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Gyakorló Kvíz"
                   subtitle="30 feladat, 3 nehézségi szint"
@@ -2135,6 +2282,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
             <section>
               <SectionHeader id="g7-sec-osszefoglalas" number={7} title="Összefoglalás" color="rose" />
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <LessonVideoCards lessonId="g7-logic-summary-theory-doc" kind="magyarazo" comingSoon />
                 <ActivityPlaceholder
                   title="Fejezeti Összefoglaló elmélet"
                   subtitle="I. Gondolkodjunk! fejezet 6 témakörének átfogó szintézise"
@@ -2144,6 +2292,7 @@ export const Grade7View: React.FC<GradeViewProps> = ({
                   icon={<BookOpen className="w-6 h-6" />}
                   color="rose"
                 />
+                <LessonVideoCards lessonId="g7-logic-summary-theory-doc" kind="gyakorlo" comingSoon />
                 <ActivityPlaceholder
                   title="Fejezeti Záróteszt Kvíz"
                   subtitle="90 feladat, 3 nehézségi szint"

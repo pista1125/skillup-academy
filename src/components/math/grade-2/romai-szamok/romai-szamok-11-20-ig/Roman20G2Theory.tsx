@@ -25,6 +25,7 @@ export const Roman20G2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-romai-szamok-romai-szamok-11-20-ig"
     topicId="g2-roman-numbers"
     subtopicId="romai-szamok-11-20-ig"
     grade={2}

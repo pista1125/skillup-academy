@@ -139,6 +139,7 @@ export const MulDiv200G3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: ()
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-200-ig-szorzas-es-osztas"
       topicId="g3-count-200"
       subtopicId="szorzas-es-osztas"
       grade={3}

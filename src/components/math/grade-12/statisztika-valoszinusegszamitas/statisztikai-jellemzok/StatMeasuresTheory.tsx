@@ -95,6 +95,7 @@ export const StatMeasuresTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-statisztikai-jellemzok"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="statisztikai-jellemzok"
       title="2. Statisztikai jellemzők"

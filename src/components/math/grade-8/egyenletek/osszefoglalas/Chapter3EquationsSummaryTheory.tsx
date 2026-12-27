@@ -83,6 +83,7 @@ export const Chapter3EquationsSummaryTheory: React.FC<Chapter3EquationsSummaryTh
 
   return (
     <TheoryTemplate
+      documentId="grade-8-egyenletek-osszefoglalas"
       title="III. Fejezet: Egyenletek és Szöveges Feladatok Összefoglalása"
       subtitle="A mérlegelv, zárójeles és törtes egyenletek, valamint a 7 fő szöveges feladattípus teljes szintézise"
       badge="FEJEZETI TÉMAZÁRÓ ÖSSZEFOGLALÓ"

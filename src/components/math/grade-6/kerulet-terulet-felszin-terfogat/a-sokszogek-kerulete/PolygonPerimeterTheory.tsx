@@ -493,6 +493,7 @@ export const PolygonPerimeterTheory: React.FC<PolygonPerimeterTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-a-sokszogek-kerulete"
       title="A sokszögek kerülete"
       subtitle="A határoló vonalak összhossza, háromszögek, négyszögek és szabályos sokszögek kerületszámítása"
       topicBadge="6. OSZTÁLY • V. KERÜLET, TERÜLET, FELSZÍN, TÉRFOGAT"

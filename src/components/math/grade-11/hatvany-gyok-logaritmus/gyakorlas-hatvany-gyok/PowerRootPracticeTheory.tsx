@@ -85,6 +85,7 @@ export const PowerRootPracticeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-gyakorlas-hatvany-gyok"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="gyakorlas-hatvany-gyok"
       title="5. Gyakorlás"

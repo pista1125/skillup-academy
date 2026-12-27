@@ -73,6 +73,7 @@ export const TrigGroupCompetitionTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-csoportverseny"
       topicId="g11-trigonometria"
       subtopicId="csoportverseny"
       title="15. Csoportverseny"

@@ -105,6 +105,7 @@ export const AltitudeLegTheoremsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-magassagtetel-befogotetel"
       topicId="g10-hasonlosag"
       subtopicId="magassagtetel-befogotetel"
       title="10. Ráadás – Magasságtétel, befogótétel"

@@ -321,6 +321,7 @@ export const SurfaceAreaTheory: React.FC<SurfaceAreaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-testek-felszine"
       title="Testek felszíne"
       subtitle="A felszín fogalma, a kocka, a téglatest és az egyenes hasábok felszíne, kiterített hálók és gyakorlati feladatok"
       topicBadge="6. OSZTÁLY • V. KERÜLET, TERÜLET, FELSZÍN, TÉRFOGAT"

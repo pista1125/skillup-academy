@@ -61,6 +61,7 @@ export const GeometrySummaryTheory: React.FC<GeometrySummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-osszefoglalas"
       title="12. Geometria összefoglalás"
       subtitle="A 7. osztályos geometria teljes áttekintése: szerkesztések, szögek, sokszögek, mértékegységek, síkidomok területe és hasábok térfogata"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 🏆 12. ÖSSZEFOGLALÁS"

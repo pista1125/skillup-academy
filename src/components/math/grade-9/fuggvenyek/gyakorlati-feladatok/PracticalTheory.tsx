@@ -65,6 +65,7 @@ export const PracticalTheory: React.FC<PracticalTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-gyakorlati-feladatok"
       title="14. Gyakorlati Feladatok & Modellezés"
       subtitle="Gazdasági költség-bevétel elemzés, hajítások másodfokú pályája és geometriai szélsőértékek a mindennapokban"
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

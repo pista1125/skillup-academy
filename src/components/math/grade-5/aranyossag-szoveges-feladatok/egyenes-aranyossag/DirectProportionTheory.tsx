@@ -64,6 +64,7 @@ export const DirectProportionTheory: React.FC<DirectProportionTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-egyenes-aranyossag"
       title="Egyenes arányosság elmélete"
       subtitle="5. osztályos tananyag: a hányados állandósága, egységre következtetés (hármasszabály) és az origóból induló grafikon"
       badge="VI. Mérés, arányosság, szöveges feladatok"

@@ -183,6 +183,7 @@ export const OrderOps100G3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-100-ig-a-muveletek-sorrendje"
       topicId="g3-count-100"
       subtopicId="a-muveletek-sorrendje"
       grade={3}

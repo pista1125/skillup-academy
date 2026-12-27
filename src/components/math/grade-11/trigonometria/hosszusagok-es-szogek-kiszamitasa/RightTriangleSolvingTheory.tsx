@@ -165,6 +165,7 @@ export const RightTriangleSolvingTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-hosszusagok-es-szogek-kiszamitasa"
       topicId="g11-trigonometria"
       subtopicId="hosszusagok-es-szogek-kiszamitasa"
       title="5. Hosszúságok és szögek kiszámítása"

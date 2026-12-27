@@ -78,6 +78,7 @@ export const MixingWordProblemsTheory: React.FC<MixingWordProblemsTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-8-egyenletek-szoveges-feladatok-osszekeveresrol"
       title="Szöveges Feladatok: Keverések és Elegyek"
       subtitle="Az oldott anyag megmaradásának törvénye, tömegszázalék, hígítás, töményítés és karátos ötvözetek a 8. osztályos matematikában"
       badgeText="8. OSZTÁLY • III. EGYENLETEK • 💡 TANANYAG"

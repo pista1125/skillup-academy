@@ -90,6 +90,7 @@ export const SolidsReviewTheory: React.FC<SolidsReviewTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-8-testek-mit-tanultunk-eddig-ismetles"
       title="Mit tanultunk eddig? (Térgeometriai Ismétlés)"
       subtitle="Mértékegység-váltások, kocka, téglatest, egyenes hasábok és forgáshenger felszíne és térfogata"
       badge="8. OSZTÁLY • VI. TESTEK • 📐 1. LECKE"

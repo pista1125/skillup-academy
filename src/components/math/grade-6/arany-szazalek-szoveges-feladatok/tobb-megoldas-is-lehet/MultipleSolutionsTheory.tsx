@@ -112,6 +112,7 @@ export const MultipleSolutionsTheory: React.FC<MultipleSolutionsTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-tobb-megoldas-is-lehet"
       title="Több megoldás is lehet"
       subtitle="Módszeres esetvizsgálat, táblázatkészítés és a megoldások számának meghatározása"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

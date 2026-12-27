@@ -57,6 +57,7 @@ export const RootFactorizationTheory: React.FC<RootFactorizationTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-polinom-gyoktenyezos-alakja"
       title="A másodfokú polinom gyöktényezős alakja"
       subtitle="10. osztály • VIII. Témakör • 64. lecke: Szorzattá bontás a gyökök segítségével, algebrai törtek egyszerűsítése és egyenletalkotás"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

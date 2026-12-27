@@ -104,6 +104,7 @@ export const GraphReadingTheory: React.FC<GraphReadingTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-hozzarendelesek-statisztika-olvassunk-a-grafikonrol"
       title="3. Olvassunk a grafikonról!"
       subtitle="Valós fizikai, természeti és gazdasági folyamatok elemzése derékszögű koordináta-rendszerben"
       topicBadge="7. OSZTÁLY • VIII. HOZZÁRENDELÉSEK, STATISZTIKA"

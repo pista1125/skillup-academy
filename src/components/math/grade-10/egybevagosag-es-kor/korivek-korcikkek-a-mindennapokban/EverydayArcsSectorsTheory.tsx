@@ -72,6 +72,7 @@ export const EverydayArcsSectorsTheory: React.FC<EverydayArcsSectorsTheoryProps>
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-korivek-korcikkek-a-mindennapokban"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="Körívek és körcikkek a mindennapokban"
       subtitle="A gördülés fizikája, kerékpár áttételek, szélvédőtörlő lapátok felülete, óramutatók bezárt szöge és mérnöki alkalmazások."

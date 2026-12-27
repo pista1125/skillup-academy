@@ -210,6 +210,7 @@ export const MakeTrueLab: React.FC = () => {
 // ---------------------------------------------------------------------------
 export const TrueFalse4Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () => void }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-4-valogatasok-csoportositasok-igaz-vagy-hamis"
     grade={4}
     chapterId="valogatasok-csoportositasok"
     topicId="g4-grouping"

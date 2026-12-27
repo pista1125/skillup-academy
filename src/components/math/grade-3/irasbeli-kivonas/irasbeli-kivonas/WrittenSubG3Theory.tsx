@@ -287,6 +287,7 @@ export const WrittenSubG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: (
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-kivonas-irasbeli-kivonas"
       topicId="g3-written-subtraction"
       subtopicId="irasbeli-kivonas"
       grade={3}

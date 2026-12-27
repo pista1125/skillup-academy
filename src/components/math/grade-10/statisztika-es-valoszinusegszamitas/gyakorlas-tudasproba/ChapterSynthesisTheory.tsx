@@ -536,6 +536,7 @@ export const ChapterSynthesisTheory: React.FC<ChapterSynthesisTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-statisztika-es-valoszinusegszamitas-gyakorlas-tudasproba"
       topicTitle="10. OSZTÁLY • STATISZTIKA ÉS VALÓSZÍNŰSÉGSZÁMÍTÁS"
       subtopicTitle="Gyakorlás, tudáspróba"
       description="A teljes fejezet átfogó szintézise: számtani és mértani közép, helyzeti és szóródási mutatók, osztályba sorolás, relatív gyakoriság, Laplace-modell és érettségi reprezentatív típusfeladatok."

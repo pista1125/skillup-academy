@@ -79,6 +79,7 @@ export const WrittenOps1000ExamG3Theory: React.FC<{ onBack?: () => void; onStart
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-muveletek-1000-ig-megallo"
       topicId="g3-written-ops-1000"
       subtopicId="megallo"
       grade={3}

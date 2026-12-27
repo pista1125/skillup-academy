@@ -84,6 +84,7 @@ export const ShapesExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-gyakorlas-tudasproba"
       topicId="g4-shapes-solids"
       subtopicId="gyakorlas-tudasproba"
       grade={4}

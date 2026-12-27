@@ -364,6 +364,7 @@ export function FractionDivisionTheory({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-tortek-osztas-torttel"
       title="Osztás törttel"
       subtitle="Tört osztása egész számmal és törttel, a reciprokkal való szorzás aranyszabálya, keresztbe egyszerűsítés és vegyes törtek osztása."
       badge="➗ 6. Osztály • II. Törtek"

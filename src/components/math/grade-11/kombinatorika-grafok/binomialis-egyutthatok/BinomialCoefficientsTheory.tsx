@@ -83,6 +83,7 @@ export const BinomialCoefficientsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-binomialis-egyutthatok"
       topicId="g11-kombinatorika-grafok"
       subtopicId="binomialis-egyutthatok"
       title="4. Binomiális együtthatók"

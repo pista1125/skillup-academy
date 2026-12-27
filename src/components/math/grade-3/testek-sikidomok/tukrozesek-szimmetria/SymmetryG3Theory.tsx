@@ -193,6 +193,7 @@ export const SymmetryG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () 
 
   return (
     <TheoryTemplate
+      documentId="grade-3-testek-sikidomok-tukrozesek-szimmetria"
       topicId="g3-shapes-solids"
       subtopicId="tukrozesek-szimmetria"
       grade={3}

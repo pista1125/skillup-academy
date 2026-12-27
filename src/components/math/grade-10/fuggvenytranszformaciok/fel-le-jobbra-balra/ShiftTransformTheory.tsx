@@ -94,6 +94,7 @@ export const ShiftTransformTheory: React.FC<ShiftTransformTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-fel-le-jobbra-balra"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="„Fel”-, „le”, „jobbra”-, „balra”"
       subtitle="A függvénygrafikonok párhuzamos eltolása az x és y tengelyek mentén: külső és belső transzformációk matematikai szabályai."

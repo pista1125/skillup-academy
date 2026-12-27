@@ -12,6 +12,7 @@ export const RomanExamG2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-romai-szamok-gyakorlas-tudasproba"
     topicId="g2-roman-numbers"
     subtopicId="gyakorlas-tudasproba"
     grade={2}

@@ -114,6 +114,7 @@ export const ConstructionTheory: React.FC<ConstructionTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-egybevagosag-negyszogek-szerkesztesek"
       title="4. Szerkesztések"
       subtitle="Euklideszi alapszerkesztések körzővel és vonalzóval, merőlegesek és párhuzamosak, nevezetes szögek és sokszögek felépítése 9. osztályban"
       badge="9. Osztály • VI. Egybevágóság, négyszögek"

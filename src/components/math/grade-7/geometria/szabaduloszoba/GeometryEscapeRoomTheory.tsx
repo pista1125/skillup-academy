@@ -61,6 +61,7 @@ export const GeometryEscapeRoomTheory: React.FC<GeometryEscapeRoomTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-szabaduloszoba"
       title="11. Geometriai Szabadulószoba"
       subtitle="Kódfejtési elmélet, titkos geometriai lakatok és matematikai szabadulási stratégiák"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 🔐 11. SZABADULÓSZOBA"

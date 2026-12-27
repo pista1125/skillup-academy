@@ -65,6 +65,7 @@ export const RectAreaG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () 
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-a-teglalap-es-a-negyzet-terulete"
       topicId="g3-measurements-1"
       subtopicId="a-teglalap-es-a-negyzet-terulete"
       grade={3}

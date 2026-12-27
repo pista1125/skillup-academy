@@ -63,6 +63,7 @@ export const PracticeExamTheory: React.FC<PracticeExamTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-gyakorlas-tudasproba"
       title="10. Gyakorlás, fejezeti tudáspróba"
       subtitle="10. osztály • VIII. Témakör • 66. lecke: Az egyenletek és egyenlőtlenségek fejezetének átfogó szintézise, érettségi típuspéldák és témazáró összefoglalás"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

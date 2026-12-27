@@ -57,6 +57,7 @@ export const BlueprintTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-mit-mutat-a-tervrajz"
       topicId="g10-hasonlosag"
       subtopicId="mit-mutat-a-tervrajz"
       title="5. Ráadás – Mit mutat a tervrajz?"

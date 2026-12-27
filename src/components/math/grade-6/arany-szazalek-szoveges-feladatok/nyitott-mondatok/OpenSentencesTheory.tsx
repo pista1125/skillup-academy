@@ -184,6 +184,7 @@ export const OpenSentencesTheory: React.FC<OpenSentencesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-nyitott-mondatok"
       title="Nyitott mondatok és egyenletek"
       subtitle="A mérlegelv, az ismeretlen fogalma, lebontogatás és ellenőrzés lépésről lépésre"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

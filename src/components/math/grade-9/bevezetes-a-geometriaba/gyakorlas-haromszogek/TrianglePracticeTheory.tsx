@@ -123,6 +123,7 @@ export const TrianglePracticeTheory: React.FC<TrianglePracticeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-gyakorlas-haromszogek"
       title="9. Gyakorlás (Háromszögek)"
       subtitle="Összefoglaló és feladatmegoldási stratégiák: szögek, Pitagorasz-tétel, súlypont-arányok és a nevezetes pontok számításai"
       grade={9}

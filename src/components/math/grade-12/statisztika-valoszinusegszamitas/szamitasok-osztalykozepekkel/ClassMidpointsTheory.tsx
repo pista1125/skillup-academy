@@ -54,6 +54,7 @@ export const ClassMidpointsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-szamitasok-osztalykozepekkel"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="szamitasok-osztalykozepekkel"
       title="4. Számítások osztályközepekkel"

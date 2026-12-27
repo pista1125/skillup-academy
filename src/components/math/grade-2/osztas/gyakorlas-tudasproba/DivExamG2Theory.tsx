@@ -19,6 +19,7 @@ export const DivExamG2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-osztas-gyakorlas-tudasproba"
     topicId="g2-division"
     subtopicId="gyakorlas-tudasproba"
     grade={2}

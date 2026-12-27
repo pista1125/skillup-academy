@@ -457,6 +457,7 @@ export const DataMeanTheory: React.FC<DataMeanTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-statisztika-adatok-abrazolasa-atlag"
       title="4. Adatok ábrázolása, átlag"
       subtitle="Gyakoriság, relatív gyakoriság, számtani közép (átlag), módusz, medián, terjedelem és kiugró értékek"
       badge="6. OSZTÁLY • VI. STATISZTIKA • 4. ALTÉMA"

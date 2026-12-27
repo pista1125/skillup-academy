@@ -103,6 +103,7 @@ export const IntegerPowersTheory: React.FC<IntegerPowersTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hatvanyozas-es-negyzetgyok-egesz-kitevoju-hatvanyok"
       badgeText="10. OSZTÁLY • III. HATVÁNYOZÁS ÉS A NÉGYZETGYÖK"
       title="2. Egész kitevőjű hatványok"
       subtitle="A hatványfogalom kiterjesztése a permanencia-elvvel, nulla és negatív egész kitevők, azonosságok és tízes hatványok"

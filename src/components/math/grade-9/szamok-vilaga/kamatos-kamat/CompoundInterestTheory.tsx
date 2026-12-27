@@ -79,6 +79,7 @@ export const CompoundInterestTheory: React.FC<CompoundInterestTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-szamok-vilaga-kamatos-kamat"
       title="Kamatos Kamat és Pénzügyi Matematika"
       subtitle="A pénzügyi matematika alapjai: kezdőtőke, kamatláb, kamattényező, egyszerű vs. kamatos kamat, valamint az amortizáció és infláció modellezése."
       badge="12. TÉMAKÖR"

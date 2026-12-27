@@ -117,6 +117,7 @@ export const MeasurementsExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-meresek-megallo"
       topicId="g4-measurements"
       subtopicId="megallo"
       title="7. Megálló – tudáspróba"

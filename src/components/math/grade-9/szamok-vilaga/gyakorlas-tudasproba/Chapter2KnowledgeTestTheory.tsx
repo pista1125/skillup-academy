@@ -94,6 +94,7 @@ export const Chapter2KnowledgeTestTheory: React.FC<Chapter2KnowledgeTestTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-9-szamok-vilaga-gyakorlas-tudasproba"
       title="II. A számok világa – Összefoglalás & Tudáspróba"
       subtitle="A teljes II. fejezet átfogó szintézise, témazáró dolgozat típuspéldák, érettségi pontszerzési stratégiák és interaktív laboratórium"
       color="rose"

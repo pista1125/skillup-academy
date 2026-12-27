@@ -239,6 +239,7 @@ export const PracticeTheory: React.FC<PracticeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletrendszerek-gyakorlas"
       title="4. Gyakorlás – Feladatmegoldási Stratégiák"
       subtitle="Módszerválasztás, paraméteres rendszerek, érettségi és logikai szöveges problémák"
       badge="10. OSZTÁLY • II. EGYENLETRENDSZEREK"

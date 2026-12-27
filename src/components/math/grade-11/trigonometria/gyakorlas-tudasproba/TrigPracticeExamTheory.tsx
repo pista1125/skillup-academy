@@ -127,6 +127,7 @@ export const TrigPracticeExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-gyakorlas-tudasproba"
       topicId="g11-trigonometria"
       subtopicId="gyakorlas-tudasproba"
       title="16. Gyakorlás, tudáspróba"

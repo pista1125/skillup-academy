@@ -111,6 +111,7 @@ export const LineEquationTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-az-egyenes-egyenlete"
       topicId="g11-koordinatageometria"
       subtopicId="az-egyenes-egyenlete"
       title="10. Az egyenes egyenlete"

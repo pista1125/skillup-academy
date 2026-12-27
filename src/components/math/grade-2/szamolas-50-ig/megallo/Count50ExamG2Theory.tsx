@@ -103,6 +103,7 @@ export const Count50ExamG2Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-2-szamolas-50-ig-megallo"
       topicId="g2-numbers-to-50"
       subtopicId="megallo"
       grade={2}

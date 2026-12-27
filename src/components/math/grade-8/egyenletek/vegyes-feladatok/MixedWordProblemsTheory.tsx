@@ -85,6 +85,7 @@ export const MixedWordProblemsTheory: React.FC<MixedWordProblemsTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-8-egyenletek-vegyes-feladatok"
       title="6. Vegyes feladatok"
       subtitle="Középiskolai felvételi típusú összetett szöveges feladatok: fejek és lábak, hiány-többlet modellek, jegyárak és kétismeretlenes egyenletrendszerek mesterfogásai."
       badge="8. Osztály • III. Témakör"

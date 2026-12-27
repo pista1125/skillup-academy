@@ -63,6 +63,7 @@ export const CentralAngleArcSectorTheory: React.FC<CentralAngleArcSectorTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-kozepponti-szog-koriv-korcikk"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="Középponti és kerületi szög, körív és körcikk"
       subtitle="A kerületi és középponti szögek tétele (α = 2β), a Thálész-tétel, a körív hossza és a körcikk területe (T = i·r / 2)."

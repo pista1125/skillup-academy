@@ -56,6 +56,7 @@ export const CircleCircumferenceAreaTheory: React.FC<CircleCircumferenceAreaTheo
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-a-kor-kerulete-es-terulete"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="A kör kerülete és területe, a körgyűrű"
       subtitle="Hogyan vezette le Arkhimédész a π-t? A kerület és terület képlete, a körgyűrű gyakorlati alkalmazásai és a négyzetes növekedés törvénye."

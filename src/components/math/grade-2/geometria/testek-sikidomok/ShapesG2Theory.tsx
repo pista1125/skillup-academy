@@ -8,6 +8,7 @@ export const ShapesG2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-geometria-testek-sikidomok"
     topicId="g2-geometry"
     subtopicId="testek-sikidomok"
     grade={2}

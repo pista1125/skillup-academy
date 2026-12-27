@@ -78,6 +78,7 @@ export const MulDiv10000Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-szorzas-osztas-10000-ig"
       topicId="g4-count-10k"
       subtopicId="szorzas-osztas-10000-ig"
       grade={4}

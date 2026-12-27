@@ -101,6 +101,7 @@ export const SamplingWithReplacementTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-visszateveses-mintavetel"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="visszateveses-mintavetel"
       title="13. Visszatevéses mintavétel"

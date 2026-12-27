@@ -238,6 +238,7 @@ export const FractionIntro4Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-tortszamok-tortresz-tortek-ertelmezese"
       grade={4}
       chapterId="tortszamok"
       topicId="g4-fractions"

@@ -130,6 +130,7 @@ export const StatProbExam12Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-gyakorlas-tudasproba"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="gyakorlas-tudasproba"
       title="11. Gyakorlás, tudáspróba"

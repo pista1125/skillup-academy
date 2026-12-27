@@ -47,6 +47,7 @@ export const ParallelogramDeltoidTheory: React.FC<ParallelogramDeltoidTheoryProp
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-paralelogramma-es-deltoid"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"
       title="9. Paralelogramma és deltoid"
       subtitle="A paralelogramma család (paralelogramma, téglalap, rombusz, négyzet) és a deltoid szerkezete, átlói, szimmetriái, képletei és mintafeladatai"

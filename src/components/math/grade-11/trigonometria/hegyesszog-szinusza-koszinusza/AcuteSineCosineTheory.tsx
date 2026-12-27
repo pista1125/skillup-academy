@@ -89,6 +89,7 @@ export const AcuteSineCosineTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-hegyesszog-szinusza-koszinusza"
       topicId="g11-trigonometria"
       subtopicId="hegyesszog-szinusza-koszinusza"
       title="3. Hegyesszög szinusza, koszinusza"

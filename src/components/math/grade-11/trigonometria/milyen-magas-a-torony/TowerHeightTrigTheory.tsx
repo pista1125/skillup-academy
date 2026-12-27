@@ -69,6 +69,7 @@ export const TowerHeightTrigTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-milyen-magas-a-torony"
       topicId="g11-trigonometria"
       subtopicId="milyen-magas-a-torony"
       title="Ráadás: Milyen magas a torony?"

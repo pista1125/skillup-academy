@@ -57,6 +57,7 @@ export const QuadraticFunctionsTheory: React.FC<QuadraticFunctionsTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-masodfoku-fuggvenyek"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="Másodfokú függvények"
       subtitle="Az f(x) = ax² + bx + c általános alak átírása a(x - u)² + v kanonikus alakra teljes négyzetté kiegészítéssel, és a parabola csúcspontjának algebrai meghatározása."

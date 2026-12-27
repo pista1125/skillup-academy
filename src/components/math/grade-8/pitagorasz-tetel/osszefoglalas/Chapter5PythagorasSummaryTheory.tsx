@@ -91,6 +91,7 @@ export const Chapter5PythagorasSummaryTheory: React.FC<Chapter5PythagorasSummary
 
   return (
     <TheoryTemplate
+      documentId="grade-8-pitagorasz-tetel-osszefoglalas"
       title="V. Fejezet Összefoglalás: A Pitagorasz-tétel és Alkalmazásai"
       subtitle="A sík- és térgeometria teljes modellkatalógusa: képletek, megfordítás, síkidomok, térbeli testátlók és felvételi módszerek"
       badge="8. Osztály • V. Fejezet Összefoglalás"

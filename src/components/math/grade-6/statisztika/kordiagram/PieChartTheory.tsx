@@ -455,6 +455,7 @@ export const PieChartTheory: React.FC<PieChartTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-statisztika-kordiagram"
       title="Kördiagram"
       subtitle="Az egész részekre bontása, középponti szögek kiszámítása (1% = 3,6°), kördiagram szerkesztése és adatok leolvasása"
       badge="6. OSZTÁLY • VI. STATISZTIKA • 3. ALTÉMA"

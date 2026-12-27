@@ -61,6 +61,7 @@ export const DiagramsTheory: React.FC<DiagramsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-diagramok"
       title="2. Diagramok a matematikában"
       subtitle="Oszlop-, sáv-, kör- és vonaldiagramok készítése, szektorszögek számítása és megtévesztő ábrázolások leleplezése"
       badge="9. Osztály • V. Függvények"

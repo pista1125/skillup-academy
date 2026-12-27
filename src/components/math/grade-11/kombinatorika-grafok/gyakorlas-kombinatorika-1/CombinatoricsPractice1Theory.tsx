@@ -103,6 +103,7 @@ export const CombinatoricsPractice1Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-gyakorlas-kombinatorika-1"
       topicId="g11-kombinatorika-grafok"
       subtopicId="gyakorlas-kombinatorika-1"
       title="5. Gyakorlás – kombinatorika"

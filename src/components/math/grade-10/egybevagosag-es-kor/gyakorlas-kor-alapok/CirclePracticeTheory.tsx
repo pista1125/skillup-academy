@@ -68,6 +68,7 @@ export const CirclePracticeTheory: React.FC<CirclePracticeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-gyakorlas-kor-alapok"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="Körszámítások és összetett síkidomok"
       subtitle="A futópálya (stadion) geometriája és a rajtelőny képlete, négyzetek és háromszögek beírt és körülírt körei, hulladékszámítás."

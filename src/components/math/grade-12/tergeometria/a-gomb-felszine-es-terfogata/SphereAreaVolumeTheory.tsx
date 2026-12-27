@@ -51,6 +51,7 @@ export const SphereAreaVolumeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-gomb-felszine-es-terfogata"
       topicId="g12-tergeometria"
       subtopicId="a-gomb-felszine-es-terfogata"
       title="7. A gömb felszíne és térfogata"

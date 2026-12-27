@@ -65,6 +65,7 @@ export const PowerRootLogTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-hatvany-gyok-es-logaritmus"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="hatvany-gyok-es-logaritmus"
       title="12. Hatvány, gyök, logaritmus"

@@ -193,6 +193,7 @@ export const NegativesEverydayTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-negativ-szamok-negativ-szamok-a-mindennapokban"
       grade={4}
       chapterId="negativ-szamok"
       topicId="g4-negatives"

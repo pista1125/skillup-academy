@@ -8,6 +8,7 @@ export const SymmetryG2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-geometria-szimmetria-tukrozes"
     topicId="g2-geometry"
     subtopicId="szimmetria-tukrozes"
     grade={2}

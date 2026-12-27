@@ -109,6 +109,7 @@ export const TrueOrFalseTheory: React.FC<TrueOrFalseTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-logika-igaz-vagy-hamis"
       title="1. Igaz vagy hamis?"
       subtitle="Kijelentések, igazságértékek, a klasszikus logika alaptörvényei és a tagadás elve"
       badge="10. OSZTÁLY • I. LOGIKA"

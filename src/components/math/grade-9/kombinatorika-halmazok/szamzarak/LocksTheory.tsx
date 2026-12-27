@@ -192,6 +192,7 @@ export const LocksTheory: React.FC<LocksTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-kombinatorika-halmazok-szamzarak"
       title="Számzárak, Kódok és Ismétléses Sorrendek"
       subtitle="9. Osztály • I. Kombinatorika és halmazok • 3. Altéma"
       badgeText="9. OSZTÁLY • I. KOMBINATORIKA, HALMAZOK • 🔢 SZÁMZÁRAK"

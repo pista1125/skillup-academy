@@ -68,6 +68,7 @@ export const PolygonTrigTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-sokszogek-es-szogfuggvenyek"
       topicId="g11-trigonometria"
       subtopicId="sokszogek-es-szogfuggvenyek"
       title="13. Sokszögek és szögfüggvények"

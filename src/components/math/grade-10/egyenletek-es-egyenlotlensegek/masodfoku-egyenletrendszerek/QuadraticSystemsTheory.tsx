@@ -83,6 +83,7 @@ export const QuadraticSystemsTheory: React.FC<QuadraticSystemsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-masodfoku-egyenletrendszerek"
       title="9. Ráadás – Másodfokú egyenletrendszerek"
       subtitle="10. osztály • VIII. Témakör • Kétismeretlenes nemlineáris rendszerek, behelyettesítés, Viète-szimmetria és geometriai metszéspontok"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

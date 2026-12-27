@@ -112,6 +112,7 @@ export const CharacterizationTheory: React.FC<CharacterizationTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-fuggvenyek-jellemzese"
       title="11. Függvények jellemzése"
       subtitle="A függvények átfogó vizsgálata 6 alapvető szempont szerint: értelmezési tartomány, értékkészlet, zérushely, monotonitás, paritás és korlátosság."
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

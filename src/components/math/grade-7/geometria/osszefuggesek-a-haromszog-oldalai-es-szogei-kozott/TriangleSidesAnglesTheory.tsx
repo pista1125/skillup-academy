@@ -42,6 +42,7 @@ export const TriangleSidesAnglesTheory: React.FC<TriangleSidesAnglesTheoryProps>
 }) => {
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-osszefuggesek-a-haromszog-oldalai-es-szogei-kozott"
       title="2. Összefüggések a háromszög oldalai és szögei között"
       subtitle="Háromszög-egyenlőtlenség, belső és külső szögek tétele, oldalak és szemközti szögek kapcsolata"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 2. LECKE"

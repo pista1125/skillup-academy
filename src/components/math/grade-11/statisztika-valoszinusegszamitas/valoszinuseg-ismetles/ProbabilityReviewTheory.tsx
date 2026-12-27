@@ -107,6 +107,7 @@ export const ProbabilityReviewTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-valoszinuseg-ismetles"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="valoszinuseg-ismetles"
       title="7. Valószínűség – ismétlés"

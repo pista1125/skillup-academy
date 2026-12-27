@@ -99,6 +99,7 @@ export const ExponentialInequalitiesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-exponencialis-egyenlotlensegek"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="exponencialis-egyenlotlensegek"
       title="14. Exponenciális egyenlőtlenségek"

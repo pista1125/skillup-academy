@@ -189,6 +189,7 @@ export const RatioSummaryTheory: React.FC<RatioSummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-osszefoglalas"
       title="IV. Témaköri Összefoglalás"
       subtitle="Arány, egyenes arányosság, százalékszámítás, egyenletek és szöveges feladatok átfogó rendszere"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 🏆 ÖSSZEFOGLALÓ TANANYAG"

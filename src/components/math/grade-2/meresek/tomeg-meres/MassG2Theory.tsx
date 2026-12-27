@@ -16,6 +16,7 @@ export const MassG2Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-2-meresek-tomeg-meres"
       topicId="g2-measurements"
       subtopicId="tomeg-meres"
       grade={2}

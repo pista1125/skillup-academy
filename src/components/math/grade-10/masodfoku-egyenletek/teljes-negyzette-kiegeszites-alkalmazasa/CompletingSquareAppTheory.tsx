@@ -62,6 +62,7 @@ export const CompletingSquareAppTheory: React.FC<CompletingSquareAppTheoryProps>
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-teljes-negyzette-kiegeszites-alkalmazasa"
       badgeText="10. OSZTÁLY • V. MÁSODFOKÚ EGYENLETEK • TANANYAG"
       title="Teljes négyzetté kiegészítés alkalmazása"
       subtitle="Nem 1 főegyütthatójú (a ≠ 1) egyenletek, törtekkel való számolás, negatív főegyüttható és a szélsőértékek (minimum / maximum) algebrai meghatározása."

@@ -348,6 +348,7 @@ export const WrittenMulTwoDigitTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-szorzas-irasbeli-szorzas"
       topicId="g4-written-mult"
       subtopicId="irasbeli-szorzas"
       grade={4}

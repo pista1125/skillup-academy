@@ -61,6 +61,7 @@ export const EventAlgebraTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-esemenyek-osszege-es-szorzata"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="esemenyek-osszege-es-szorzata"
       title="6. Események összege és szorzata"

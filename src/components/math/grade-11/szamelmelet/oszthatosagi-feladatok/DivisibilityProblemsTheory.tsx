@@ -102,6 +102,7 @@ export const DivisibilityProblemsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-oszthatosagi-feladatok"
       topicId="g11-szamelmelet"
       subtopicId="oszthatosagi-feladatok"
       title="6. Oszthatósági feladatok"

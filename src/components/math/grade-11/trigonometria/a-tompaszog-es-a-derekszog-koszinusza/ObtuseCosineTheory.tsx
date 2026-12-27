@@ -53,6 +53,7 @@ export const ObtuseCosineTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-a-tompaszog-es-a-derekszog-koszinusza"
       topicId="g11-trigonometria"
       subtopicId="a-tompaszog-es-a-derekszog-koszinusza"
       title="11. A tompaszög és a derékszög koszinusza"

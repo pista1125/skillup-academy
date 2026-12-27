@@ -69,6 +69,7 @@ export const TrianglesAndQuadrilateralsTheory: React.FC<TrianglesAndQuadrilatera
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-haromszogek-es-negyszogek"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"
       title="3. Háromszögek és négyszögek"
       subtitle="Csoportosítás oldalak és szögek szerint, háromszög belső és külső szögei, háromszög-egyenlőtlenség, négyszögek tulajdonságai és családfája."

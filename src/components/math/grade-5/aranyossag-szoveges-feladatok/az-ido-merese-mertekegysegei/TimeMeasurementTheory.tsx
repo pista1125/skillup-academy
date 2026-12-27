@@ -142,6 +142,7 @@ export const TimeMeasurementTheory: React.FC<TimeMeasurementTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-5-aranyossag-szoveges-feladatok-az-ido-merese-mertekegysegei"
       title="Az idő mérése és mértékegységei"
       subtitle="Órák, percek, másodpercek, naptári egységek, időtartam-számítás és óraleolvasás"
       themeColor="teal"

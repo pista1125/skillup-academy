@@ -290,6 +290,7 @@ export const TimeG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-az-ido-merese"
       topicId="g3-measurements-1"
       subtopicId="az-ido-merese"
       grade={3}

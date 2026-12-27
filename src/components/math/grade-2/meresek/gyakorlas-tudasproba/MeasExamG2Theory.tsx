@@ -16,6 +16,7 @@ export const MeasExamG2Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-2-meresek-gyakorlas-tudasproba"
       topicId="g2-measurements"
       subtopicId="gyakorlas-tudasproba"
       grade={2}

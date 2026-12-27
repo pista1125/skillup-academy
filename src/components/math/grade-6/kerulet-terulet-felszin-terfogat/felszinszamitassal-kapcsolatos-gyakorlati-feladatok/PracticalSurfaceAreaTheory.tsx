@@ -285,6 +285,7 @@ export const PracticalSurfaceAreaTheory: React.FC<PracticalSurfaceAreaTheoryProp
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-felszinszamitassal-kapcsolatos-gyakorlati-feladatok"
       title="Felszínszámítási gyakorlati feladatok"
       subtitle="Szobafestés, nyitott testek, akváriumok, csempézés és csomagolási feladványok a mindennapi életben"
       badge="6. OSZTÁLY • V. KERÜLET, TERÜLET, FELSZÍN, TÉRFOGAT"

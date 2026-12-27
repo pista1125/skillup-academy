@@ -192,6 +192,7 @@ export const NegativeChangesTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-negativ-szamok-osszehasonlitas-es-valtozasok"
       grade={4}
       chapterId="negativ-szamok"
       topicId="g4-negatives"

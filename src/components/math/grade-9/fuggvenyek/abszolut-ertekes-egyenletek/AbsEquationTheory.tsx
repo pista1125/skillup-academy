@@ -45,6 +45,7 @@ export const AbsEquationTheory: React.FC<AbsEquationTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-abszolut-ertekes-egyenletek"
       title="17. Abszolút értékes egyenletek"
       subtitle="Geometriai távolság a számegyenesen, szakaszfelező pontok és szisztematikus algebrai esetszétválasztás"
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

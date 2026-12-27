@@ -88,6 +88,7 @@ export const CylinderAreaVolumeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-henger-felszine-es-terfogata"
       topicId="g12-tergeometria"
       subtopicId="a-henger-felszine-es-terfogata"
       title="5. A henger felszíne és térfogata"

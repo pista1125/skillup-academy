@@ -85,6 +85,7 @@ export const GeometricEquationsTheory: React.FC<GeometricEquationsTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-8-egyenletek-szoveges-geometriai-feladatok"
       title="5. Szöveges geometriai feladatok"
       subtitle="Geometriai alakzatok kerületének, területének, belső és külső szögeinek algebrai kifejezése és kiszámítása elsőfokú egyenletekkel."
       badge="8. Osztály • III. Témakör"

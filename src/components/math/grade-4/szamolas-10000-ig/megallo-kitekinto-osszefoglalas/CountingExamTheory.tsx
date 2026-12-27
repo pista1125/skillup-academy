@@ -180,6 +180,7 @@ export const CountingExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-megallo-kitekinto-osszefoglalas"
       topicId="g4-count-10k"
       subtopicId="megallo-kitekinto-osszefoglalas"
       grade={4}

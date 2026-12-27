@@ -359,6 +359,7 @@ export const SymmetryComparisonTheory: React.FC<SymmetryComparisonTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometriai-transzformaciok-kozeppontos-es-tengelyes-szimmetria"
       badgeText="7. OSZTÁLY • GEOMETRIA • 📖 TANANYAG"
       title="8. Középpontos és tengelyes szimmetria"
       subtitle="A két alapvető síkbeli szimmetria összehasonlítása, különbségei, szimmetriatulajdonságok és síkidomok osztályozása"

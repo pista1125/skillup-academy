@@ -168,6 +168,7 @@ export const RomanNumerals4Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-a-romai-szamok"
       topicId="g4-count-10k"
       subtopicId="a-romai-szamok"
       title="7. A római számok"

@@ -139,6 +139,7 @@ export const Translation4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-eltolas"
       topicId="g4-shapes-solids"
       subtopicId="eltolas"
       grade={4}

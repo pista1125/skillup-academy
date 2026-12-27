@@ -377,6 +377,7 @@ export const LogicVennLab: React.FC = () => {
 // ---------------------------------------------------------------------------
 export const SetSortingTheory: React.FC<{ onBack?: () => void; onStartQuiz?: () => void }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-4-valogatasok-csoportositasok-valogatasok-halmazokba"
     grade={4}
     chapterId="valogatasok-csoportositasok"
     topicId="g4-grouping"

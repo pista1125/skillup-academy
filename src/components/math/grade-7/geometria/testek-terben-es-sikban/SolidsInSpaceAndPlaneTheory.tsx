@@ -53,6 +53,7 @@ export const SolidsInSpaceAndPlaneTheory: React.FC<SolidsInSpaceAndPlaneTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-testek-terben-es-sikban"
       title="10. Testek térben és síkban"
       subtitle="Testhálók kiterítése, merőleges vetületek (elöl-, felül-, oldalnézet) és az Euler-féle poliédertétel"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 10. LECKE"

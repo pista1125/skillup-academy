@@ -551,6 +551,7 @@ export const LengthMassTimeTheory: React.FC<LengthMassTimeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-hosszusag-tomeg-ido"
       title="Hosszúság, tömeg, idő"
       subtitle="Mértékegységrendszer, váltószámok, prefixumok és tizedestörtes átváltások a gyakorlatban"
       badge="6. OSZTÁLY • V. KERÜLET, TERÜLET, FELSZÍN, TÉRFOGAT • 📖 TANANYAG"

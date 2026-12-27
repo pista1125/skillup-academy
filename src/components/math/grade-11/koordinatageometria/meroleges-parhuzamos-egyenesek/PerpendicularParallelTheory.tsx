@@ -76,6 +76,7 @@ export const PerpendicularParallelTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-meroleges-parhuzamos-egyenesek"
       topicId="g11-koordinatageometria"
       subtopicId="meroleges-parhuzamos-egyenesek"
       title="15. Merőleges, párhuzamos egyenesek"

@@ -135,6 +135,7 @@ export const NegationTheory: React.FC<NegationTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-logika-allitas-es-tagadasa"
       badgeText="10. OSZTÁLY • I. LOGIKA"
       title="2. Állítás és tagadása"
       description="A tagadás logikai feltétele, a 'minden' (∀) és 'van olyan' (∃) kvantorok negálása, relációk és határértékek tagadása"

@@ -194,6 +194,7 @@ export const PercentPracticeTheory: React.FC<PercentPracticeTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-a-szazalekszamitas-gyakorlasa"
       title="A százalékszámítás gyakorlása"
       subtitle="Árleszállítás, drágulás, kedvezmények, egymást követő árváltozások és keverékek a gyakorlatban"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

@@ -313,6 +313,7 @@ export const MulDiv1000Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-szorzas-osztas-1000-ig"
       topicId="g4-count-10k"
       subtopicId="szorzas-osztas-1000-ig"
       title="3. Szorzás és osztás 1000-ig"

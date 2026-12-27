@@ -111,6 +111,7 @@ export const VectorSubtractionTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-ket-vektor-kulonbsege"
       topicId="g11-koordinatageometria"
       subtopicId="ket-vektor-kulonbsege"
       title="2. Két vektor különbsége"

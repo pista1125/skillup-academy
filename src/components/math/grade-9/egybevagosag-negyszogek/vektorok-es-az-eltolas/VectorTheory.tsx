@@ -73,6 +73,7 @@ export const VectorTheory: React.FC<VectorTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-egybevagosag-negyszogek-vektorok-es-az-eltolas"
       title="2. Vektorok és az eltolás"
       subtitle="A vektor mint irányított szakasz, vektorműveletek és a síkbeli eltolás mint egybevágósági transzformáció a 9. osztályban"
       badge="9. Osztály • VI. Egybevágóság, négyszögek"

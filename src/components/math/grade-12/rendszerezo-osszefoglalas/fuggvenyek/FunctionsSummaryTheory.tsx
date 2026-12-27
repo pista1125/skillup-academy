@@ -87,6 +87,7 @@ export const FunctionsSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-fuggvenyek"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="fuggvenyek"
       title="5. Függvények – összefoglalás"

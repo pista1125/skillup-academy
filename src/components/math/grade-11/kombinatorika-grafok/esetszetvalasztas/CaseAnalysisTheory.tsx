@@ -86,6 +86,7 @@ export const CaseAnalysisTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-esetszetvalasztas"
       topicId="g11-kombinatorika-grafok"
       subtopicId="esetszetvalasztas"
       title="6. Esetszétválasztás"

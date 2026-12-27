@@ -68,6 +68,7 @@ export const StandardDeviationTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-adatsokasag-szorasa"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="adatsokasag-szorasa"
       title="4. Adatsokaság szórása"

@@ -244,6 +244,7 @@ export function AxialReflectionTheory({ onBack, onStartQuiz }: AxialReflectionTh
 
   return (
     <TheoryTemplate
+      documentId="grade-6-geometria-szimmetria-tengelyes-tukrozes"
       grade={6}
       chapterId="g6-geometry"
       title="Tengelyes tükrözés"

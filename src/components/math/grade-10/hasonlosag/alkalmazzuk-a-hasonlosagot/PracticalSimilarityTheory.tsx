@@ -103,6 +103,7 @@ export const PracticalSimilarityTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-alkalmazzuk-a-hasonlosagot"
       topicId="g10-hasonlosag"
       subtopicId="alkalmazzuk-a-hasonlosagot"
       title="6. Alkalmazzuk a hasonlóságot!"

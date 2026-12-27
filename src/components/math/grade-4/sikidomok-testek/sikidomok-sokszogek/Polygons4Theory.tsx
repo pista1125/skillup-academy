@@ -207,6 +207,7 @@ export const Polygons4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-sikidomok-sokszogek"
       topicId="g4-shapes-solids"
       subtopicId="sikidomok-sokszogek"
       grade={4}

@@ -107,6 +107,7 @@ export const FrequencyAnalysisTheory: React.FC<FrequencyAnalysisTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-7-hozzarendelesek-statisztika-gyakorisag-relativ-gyakorisag"
       title="5. Gyakoriság, relatív gyakoriság és diagramok"
       subtitle="Adatelemzés, relatív gyakorisági táblázatok, százalékos alak és kördiagram készítése"
       topicBadge="7. OSZTÁLY • VIII. HOZZÁRENDELÉSEK, STATISZTIKA"

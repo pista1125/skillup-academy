@@ -100,6 +100,7 @@ export const TrapezoidAreaTheory: React.FC<TrapezoidAreaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-a-trapez-terulete"
       title="7. A trapéz területe"
       subtitle="A trapéz fogalma, részei, a középvonal szerepe, a területképlet levezetése és a speciális trapézok tulajdonságai"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 7. LECKE"

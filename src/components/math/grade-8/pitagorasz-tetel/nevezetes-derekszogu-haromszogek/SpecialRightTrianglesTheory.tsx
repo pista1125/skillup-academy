@@ -95,6 +95,7 @@ export const SpecialRightTrianglesTheory: React.FC<SpecialRightTrianglesTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-8-pitagorasz-tetel-nevezetes-derekszogu-haromszogek"
       title="6. Nevezetes derékszögű háromszögek"
       subtitle="A 45°-45°-90°-os (négyzet átlója) és a 30°-60°-90°-os (félszabályos háromszög) arányai és azonnali számításai"
       badge="8. Osztály • Pitagorasz-tétel"

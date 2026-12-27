@@ -161,6 +161,7 @@ export const SolidsG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: () =>
 
   return (
     <TheoryTemplate
+      documentId="grade-3-testek-sikidomok-a-testek"
       topicId="g3-shapes-solids"
       subtopicId="a-testek"
       grade={3}

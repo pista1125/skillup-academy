@@ -88,6 +88,7 @@ export const PerimeterG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-a-kerulet-merese"
       topicId="g3-measurements-1"
       subtopicId="a-kerulet-merese"
       grade={3}

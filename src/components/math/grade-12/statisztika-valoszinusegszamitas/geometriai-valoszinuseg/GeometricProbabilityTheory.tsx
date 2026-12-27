@@ -63,6 +63,7 @@ export const GeometricProbabilityTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-geometriai-valoszinuseg"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="geometriai-valoszinuseg"
       title="8. Geometriai valószínűség"

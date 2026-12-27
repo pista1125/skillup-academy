@@ -288,6 +288,7 @@ export const AddWordProblemsG3Theory: React.FC<{ onBack?: () => void; onStartQui
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-osszeadas-szoveges-feladatok"
       topicId="g3-written-addition"
       subtopicId="szoveges-feladatok"
       grade={3}

@@ -204,6 +204,7 @@ export const GraphicLinearTheory: React.FC<GraphicLinearTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletrendszerek-egyenletrendszerek-grafikus-megoldasa"
       title="1. Egyenletrendszerek grafikus megoldása"
       subtitle="Kétismeretlenes lineáris egyenletek, egyenesek ábrázolása, metszéspontok és a megoldásszám geometriai jelentése"
       badge="10. OSZTÁLY • II. EGYENLETRENDSZEREK"

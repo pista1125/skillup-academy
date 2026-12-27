@@ -83,6 +83,7 @@ export const SpecialTrianglesTheory: React.FC<SpecialTrianglesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-kulonleges-derekszogu-haromszogek"
       title="4. Különleges derékszögű háromszögek"
       subtitle="A 30°-60°-90°-os félszabályos és a 45°-45°-90°-os egyenlő szárú derékszögű háromszög oldalarányai és alkalmazásaik"
       grade={9}

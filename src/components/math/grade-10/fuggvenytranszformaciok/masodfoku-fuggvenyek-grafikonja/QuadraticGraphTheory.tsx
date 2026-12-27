@@ -117,6 +117,7 @@ export const QuadraticGraphTheory: React.FC<QuadraticGraphTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-masodfoku-fuggvenyek-grafikonja"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="Másodfokú függvények grafikonja"
       subtitle="A parabola precíz ábrázolása 5 kulcsponttal, szorzattá alakítás, szimmetriatengely a zérushelyek felezőjében és teljes körű függvényjellemzés."

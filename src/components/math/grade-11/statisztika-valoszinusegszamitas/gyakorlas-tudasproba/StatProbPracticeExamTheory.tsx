@@ -87,6 +87,7 @@ export const StatProbPracticeExamTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-gyakorlas-tudasproba"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="gyakorlas-tudasproba"
       title="16. Gyakorlás, tudáspróba"

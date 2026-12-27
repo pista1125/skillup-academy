@@ -73,6 +73,7 @@ export const ChangesTheory: React.FC<ChangesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-valtozasok-abrazolasa"
       title="3. Változások ábrázolása"
       subtitle="Folyamatok modellezése a derékszögű koordináta-rendszerben, grafikonok szakaszai és az átlagos változási sebesség"
       badge="9. Osztály • V. Függvények"

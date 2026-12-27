@@ -230,6 +230,7 @@ export const MulDiv500G3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-500-ig-szorzas-es-osztas"
       topicId="g3-count-500"
       subtopicId="szorzas-es-osztas"
       grade={3}

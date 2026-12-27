@@ -196,6 +196,7 @@ export const ThreeDigitSubG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-kivonas-haromjegyu-szamok-kivonasa"
       topicId="g3-written-subtraction"
       subtopicId="haromjegyu-szamok-kivonasa"
       grade={3}

@@ -90,6 +90,7 @@ export const FinancialProblemsTheory: React.FC<FinancialProblemsTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-penzugyekkel-kapcsolatos-szoveges-feladatok"
       topicId="g10-masodfoku-egyenletek"
       badge="10. OSZTÁLY • V. MÁSODFOKÚ EGYENLETEK • TANANYAG"
       title="Pénzügyekkel kapcsolatos szöveges feladatok"

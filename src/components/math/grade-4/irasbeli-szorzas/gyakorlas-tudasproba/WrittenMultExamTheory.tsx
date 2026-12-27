@@ -219,6 +219,7 @@ export const WrittenMultExamTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-szorzas-gyakorlas-tudasproba"
       topicId="g4-written-mult"
       subtopicId="gyakorlas-tudasproba"
       grade={4}

@@ -105,6 +105,7 @@ export const Numbers10000Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-csoportositasok-szamok-10000-ig"
       topicId="g4-count-10k"
       subtopicId="csoportositasok-szamok-10000-ig"
       grade={4}

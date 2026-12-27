@@ -186,6 +186,7 @@ export const ExamTheory: React.FC<ExamTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletrendszerek-gyakorlas-tudasproba"
       title="5. Gyakorlás, Tudáspróba – Fejezeti Összefoglaló"
       subtitle="A 10. osztályos Egyenletrendszerek teljes tananyagának átfogó szintézise és záró felkészülése"
       badge="10. OSZTÁLY • II. EGYENLETRENDSZEREK"

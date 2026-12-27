@@ -110,6 +110,7 @@ export const WrittenMulG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: (
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-szorzas-irasbeli-szorzas-egyjegyu-szorzoval"
       topicId="g3-written-mult"
       subtopicId="irasbeli-szorzas-egyjegyu-szorzoval"
       grade={3}

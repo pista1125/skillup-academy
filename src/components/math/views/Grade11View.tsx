@@ -2,6 +2,7 @@ import React from 'react';
 import { GradeViewProps } from './types';
 import { SectionHeader } from '@/components/math/shared/SectionHeader';
 import { ActivityPlaceholder } from '@/components/math/shared/ActivityPlaceholder';
+import { LessonVideoCards } from '@/components/video/LessonVideos';
 import { MaterialGallery } from '@/components/math/shared/MaterialGallery';
 import { useQuizProgress } from '@/hooks/useQuizProgress';
 import {
@@ -49,6 +50,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-hegyesszog-tangense" number={1} title="Hegyesszög tangense" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-hegyesszog-tangense" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Hegyesszög tangense Tananyag"
                 subtitle="A tangens fogalma, víztorony-magasság 30 m-ről, hasonló derékszögű háromszögek, tankönyvi táblázat, hiányzó befogók"
@@ -58,6 +60,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-hegyesszog-tangense" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: tg α definíciója, befogók aránya, hiányzó oldalak, árnyék- és lejtőfeladatok"
@@ -77,6 +80,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-szamolas-tangenssel" number={2} title="Számolás szögek tangensével" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-szamolas-szogek-tangensevel" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Számolás tangenssel Tananyag"
                 subtitle="tan és tan⁻¹ a számológépen, DEG mód, fok–perc átváltás, mérési pontosság, lejtők %-ban, interpoláció"
@@ -86,6 +90,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-szamolas-szogek-tangensevel" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: számológépes tangens és szög, hibahatárok, meredekség, RAD-csapda, lineáris interpoláció"
@@ -105,6 +110,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-szinusz-koszinusz" number={3} title="Hegyesszög szinusza, koszinusza" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-hegyesszog-szinusza-koszinusza" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Hegyesszög szinusza, koszinusza Tananyag"
                 subtitle="Szinusz és koszinusz definíciója, számológép (sin⁻¹, cos⁻¹, DEG csapda), turistaút, téglalap átlója, egyenlő szárú háromszög"
@@ -114,6 +120,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-hegyesszog-szinusza-koszinusza" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: definíciók, hiányzó befogók és szögek, palló, létra, egyenlő szárú háromszög magasságai"
@@ -133,6 +140,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-tulajdonsagok" number={4} title="A szögfüggvények tulajdonságai" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-szogfuggvenyek-tulajdonsagai" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A szögfüggvények tulajdonságai Tananyag"
                 subtitle="Nevezetes szögek (30°, 45°, 60°) pontos értékei, pótszögek, tg α = sin α / cos α, sin²α + cos²α = 1"
@@ -142,6 +150,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-szogfuggvenyek-tulajdonsagai" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: nevezetes értékek, azonosságok, Montserrat-felvonó, siklóernyő, Budavári Sikló, épületmagasság"
@@ -161,6 +170,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-hosszusagok-szogek" number={5} title="Hosszúságok és szögek kiszámítása" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-hosszusagok-es-szogek-kiszamitasa" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Hosszúságok és szögek Tananyag"
                 subtitle="Derékszögű háromszögek keresése és megoldása síkidomokban és gyakorlati feladatokban – szinusz, koszinusz, tangens, kotangens"
@@ -170,6 +180,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-hosszusagok-es-szogek-kiszamitasa" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szögfüggvények, kidolgozott feladatok, daru, Szabadság-szobor, kotangens"
@@ -189,6 +200,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-uj-teruletkeplet" number={6} title="Új területképlet" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-uj-teruletkeplet" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Új területképlet Tananyag"
                 subtitle="A háromszög és a paralelogramma területe két oldalból és a közbezárt szög szinuszából – T = ab·sin γ / 2"
@@ -198,6 +210,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-uj-teruletkeplet" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: területképlet, víztározó, húr és körcikk, deltoid, visszafelé számolás"
@@ -217,6 +230,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-milyen-magas-a-torony" number={7} title="Ráadás – Milyen magas a torony?" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-milyen-magas-a-torony" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Milyen magas a torony? Tananyag"
                 subtitle="Megközelíthetetlen talppontú torony magassága két mérésből – derékszögű háromszögek a térben"
@@ -226,6 +240,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-milyen-magas-a-torony" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: toronymérés, LED-lámpák, háztető, kocka és tetraéder"
@@ -245,6 +260,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-tompaszog-szinusz" number={8} title="A tompaszög és a derékszög szinusza" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-tompaszog-es-a-derekszog-szinusza" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A tompaszög szinusza Tananyag"
                 subtitle="sin γ = sin(180° − γ), sin 90° = 1: a T = ab·sin γ/2 területképlet minden háromszögre"
@@ -254,6 +270,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-tompaszog-es-a-derekszog-szinusza" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: területszámítás, szög visszakeresése a területből, két megoldás"
@@ -273,6 +290,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-szinusztetel" number={9} title="A szinusztétel" color="red" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-szinusztetel" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A szinusztétel Tananyag"
                 subtitle="a / b = sin α / sin β – a pozsonyi Új Híd kábelétől a hajó távolságáig"
@@ -282,6 +300,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="red"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-szinusztetel" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: a tétel, bizonyítása és alkalmazása oldalak kiszámítására"
@@ -301,6 +320,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-alkalmazasok" number={10} title="Alkalmazások" color="orange" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-alkalmazasok-szinusztetel" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A szinusztétel alkalmazásai Tananyag"
                 subtitle="Repülőgép, hegycsúcs, ferde torony – és amikor két háromszög is megfelel"
@@ -310,6 +330,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="orange"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-alkalmazasok-szinusztetel" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: távolság- és magasságmérés, 0, 1 vagy 2 megoldás"
@@ -329,6 +350,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-tompaszog-koszinusz" number={11} title="A tompaszög és a derékszög koszinusza" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-tompaszog-es-a-derekszog-koszinusza" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A tompaszög koszinusza Tananyag"
                 subtitle="Egységkör, a koszinusz előjele, cos(180° − α) = −cos α, cos 90° = 0"
@@ -338,6 +360,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-tompaszog-es-a-derekszog-koszinusza" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: egységkör, kiegészítő szögek, cos⁻¹, egyenlő szárú háromszögek"
@@ -357,6 +380,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-koszinusztetel" number={12} title="A koszinusztétel" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-koszinusztetel" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A koszinusztétel Tananyag"
                 subtitle="c² = a² + b² − 2ab·cos γ – a Pitagorasz-tétel általánosítása; Bécs–Zágráb távolsága"
@@ -366,6 +390,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-koszinusztetel" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: harmadik oldal, szögek három oldalból, paralelogramma átlói"
@@ -385,6 +410,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-sokszogek-szogfuggvenyek" number={13} title="Sokszögek és szögfüggvények" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-sokszogek-es-szogfuggvenyek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Sokszögek és szögfüggvények Tananyag"
                 subtitle="Sokszögek felbontása háromszögekre, térképes feladatok és a tompaszög tangense"
@@ -394,6 +420,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-sokszogek-es-szogfuggvenyek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: tg tompaszögre, töltés és háromszög felbontása, Pécs–Budapest–Győr"
@@ -413,6 +440,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-kor-szabalyos-sokszogek" number={14} title="A kör és a szabályos sokszögek" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-kor-es-a-szabalyos-sokszogek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A kör és a szabályos sokszögek Tananyag"
                 subtitle="Dísztárcsa, érme, terítő, cső: szabályos sokszögek oldala és területe, körív, körcikk, körszelet"
@@ -422,6 +450,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-a-kor-es-a-szabalyos-sokszogek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szabályos n-szög, körív, körcikk, körszelet"
@@ -441,6 +470,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-csoportverseny" number={15} title="Csoportverseny" color="pink" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-csoportverseny" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Csoportverseny Tananyag"
                 subtitle="Csapatverseny a trigonometria eszközeivel: 5 feladat, 5 betű, egy végeredmény"
@@ -450,6 +480,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="pink"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-csoportverseny" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: versenyfeladatok, eszköztár, stratégia"
@@ -469,6 +500,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-trig-tudasproba" number={16} title="Gyakorlás, tudáspróba" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-trigonometria-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="A trigonometria fejezet összefoglalása: gyakorló feladatok, két tudáspróba, érettségi feladatok"
@@ -478,6 +510,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-trigonometria-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat (szintenként 30) a teljes trigonometria fejezetből"
@@ -506,6 +539,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-jelszavak" number={1} title="Jelszavak" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-jelszavak" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Jelszavak Tananyag"
                 subtitle="Rekeszes összeszámlálás és szorzási szabály: jelszavak, PIN-kódok, négyjegyű számok ismétléssel és ismétlés nélkül"
@@ -515,6 +549,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-jelszavak" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: rekeszek, ismétlés, megkötések (első jegy nem 0, rögzített jegy)"
@@ -534,6 +569,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-sorba-rendezes" number={2} title="Sorba rendezés" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-sorba-rendezes" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Sorba rendezés Tananyag"
                 subtitle="Faktoriális és sorrendek megkötésekkel: rögzített helyek, egymás mellé kerülő és nem kerülő elemek, körbe rendezés"
@@ -543,6 +579,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-sorba-rendezes" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: n!, blokkos és komplementer számolás, számjegykártyák"
@@ -562,6 +599,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-nem-szamit-sorrend" number={3} title="Amikor nem számít a kiválasztás sorrendje" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-amikor-nem-szamit-a-kivalasztas-sorrendje" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Kiválasztás sorrend nélkül Tananyag"
                 subtitle="Részhalmazok száma: sorban kiválasztunk, majd osztunk k!-sal – az „n alatt a k” szám"
@@ -571,6 +609,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-amikor-nem-szamit-a-kivalasztas-sorrendje" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: részhalmazok, mérkőzések, kézfogások, lift, nyereménysorsolás, lottó"
@@ -590,6 +629,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-binomialis-egyutthatok" number={4} title="Binomiális együtthatók" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-binomialis-egyutthatok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Binomiális együtthatók Tananyag"
                 subtitle="Az n alatt a k jelentése, kiszámítása és szimmetriája – sálminták, kártyák, részhalmazok"
@@ -599,6 +639,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-binomialis-egyutthatok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: (n alatt k) értéke, szimmetria, tankönyvi alkalmazások"
@@ -618,6 +659,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-gyakorlas-1" number={5} title="Gyakorlás" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-gyakorlas-kombinatorika-1" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás – kombinatorika Tananyag"
                 subtitle="Lottó, zsűri, autók, jutalmak, szókiolvasás: az összeszámlálás alapesetei egy helyen"
@@ -627,6 +669,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-gyakorlas-kombinatorika-1" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 vegyes feladat 3 szinten az 1–5. lecke anyagából"
@@ -646,6 +689,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-esetszetvalasztas" number={6} title="Esetszétválasztás" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-esetszetvalasztas" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Esetszétválasztás Tananyag"
                 subtitle="Bontsd egymást kizáró esetekre, számold meg külön, add össze! – jutalmak, bástyák, zászlók, kockadobások"
@@ -655,6 +699,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-esetszetvalasztas" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: esetszétválasztás, komplementer, érettségi feladatok"
@@ -674,6 +719,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-gyakorlas-2" number={7} title="Gyakorlás" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-gyakorlas-kombinatorika-2" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Összeszámlálási ötletek Tananyag"
                 subtitle="Zászlók, kitűzők, szökőkutak, ülésrendek: lépések, esetek, komplementer – és a kétszer számolt esetek csapdája"
@@ -683,6 +729,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-gyakorlas-kombinatorika-2" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: alapmodellek, érettségi feladatok, komplementer, hibakeresés"
@@ -702,6 +749,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-grafok-jellemzoi" number={8} title="Gráfok jellemzői" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-grafok-jellemzoi" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gráfok jellemzői Tananyag"
                 subtitle="Harry Beck metrótérképétől az ismeretségi hálókig: csúcsok, élek, fokszámok, hurokél – interaktív gráfszerkesztő"
@@ -711,6 +759,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-grafok-jellemzoi" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: fogalmak, fokszám és élszám, létezik-e ilyen gráf?"
@@ -730,6 +779,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-kombinatorika-es-grafok" number={9} title="Kombinatorika és gráfok" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-kombinatorika-es-grafok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Kombinatorika és gráfok Tananyag"
                 subtitle="Hány mérkőzés van még hátra? Teljes gráf, a fokszámok összege, kiválasztás csúcsok vagy élek közül"
@@ -739,6 +789,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-kombinatorika-es-grafok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: teljes gráf, fokszámtétel, érettségi gráfos összeszámlálások"
@@ -758,6 +809,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-comb-tudasproba" number={10} title="Gyakorlás, tudáspróba" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="A kombinatorika és gráfok fejezet összefoglalása: modellválasztás, kiválasztások, fokszámok – érettségi feladatok és két tudáspróba"
@@ -767,6 +819,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-kombinatorika-grafok-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat (szintenként 30) a teljes fejezetből: jelszavak, sorrendek, kiválasztás, esetszétválasztás, gráfok"
@@ -796,6 +849,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-hatvanyozas-ismetles" number={1} title="Hatványozás – ismétlés" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-hatvanyozas-ismetles" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Hatványozás – ismétlés Tananyag"
                 subtitle="Egész kitevőjű hatványok, hatványazonosságok, 2 és 3 hatványai – fejtsd meg a szabadulószoba kódját!"
@@ -805,6 +859,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-hatvanyozas-ismetles" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: negatív és nulla kitevő, azonosságok, átírás 2 hatványaira, összehasonlítás"
@@ -824,6 +879,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-szamok-n-edik-gyoke" number={2} title="Számok n-edik gyöke" color="orange" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-szamok-n-edik-gyoke" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Számok n-edik gyöke Tananyag"
                 subtitle="Páros és páratlan gyökkitevő, kocka éle, gömb sugara, átlagos évi népességváltozás"
@@ -833,6 +889,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="orange"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-szamok-n-edik-gyoke" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: gyökvonás definíció alapján, páros/páratlan kitevő, kocka, gömb, növekedési ráta"
@@ -852,6 +909,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-racionalis-szamok-1" number={3} title="Racionális számok a kitevőben I." color="yellow" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-racionalis-szamok-kitevoben-1" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Racionális kitevő I. Tananyag"
                 subtitle="Az 1/n kitevő: a¹⁄ⁿ = ⁿ√a – népesség, tavirózsák, félhangok"
@@ -861,6 +919,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="yellow"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-racionalis-szamok-kitevoben-1" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: 1/n kitevő, gyökök fejben, növekedési modellek"
@@ -880,6 +939,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-racionalis-szamok-2" number={4} title="Racionális számok a kitevőben II." color="lime" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-racionalis-szamok-kitevoben-2" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Racionális kitevő II. Tananyag"
                 subtitle="A p/q és a negatív törtkitevő, a hatványozás azonosságai"
@@ -889,6 +949,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="lime"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-racionalis-szamok-kitevoben-2" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: törtkitevő, reciprok, azonosságok, kisebb gyökkitevő"
@@ -908,6 +969,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-gyakorlas-1" number={5} title="Gyakorlás" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-gyakorlas-hatvany-gyok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás – hatvány és gyök Tananyag"
                 subtitle="Hatvány és gyök összefoglalása: összehasonlítás, 2 hatványai, kitevő-helyettesítés"
@@ -917,6 +979,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-gyakorlas-hatvany-gyok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 vegyes feladat 3 szinten a hatványokról és gyökökről"
@@ -936,6 +999,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-penzugyi-szamitasok" number={6} title="Pénzügyi számítások" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-penzugyi-szamitasok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Pénzügyi számítások Tananyag"
                 subtitle="Kamatos kamat, értékcsökkenés és kamatadó: mennyi lesz a pénzünk, mekkora kamatláb kell, hány év alatt duplázódik?"
@@ -945,6 +1009,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-penzugyi-szamitasok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: kamatos kamat, kamatláb gyökvonással, futamidő próbálgatással, értékcsökkenés"
@@ -964,6 +1029,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-fuggvenyek" number={7} title="Exponenciális függvények" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-exponencialis-fuggvenyek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Exponenciális függvények Tananyag"
                 subtitle="Az x ↦ aˣ függvény: grafikon, értékkészlet, monotonitás – növekvő, ha a > 1, csökkenő, ha 0 < a < 1"
@@ -973,6 +1039,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-exponencialis-fuggvenyek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: tulajdonságok, grafikonok leolvasása, becslés, tükrözés, pontillesztés"
@@ -992,6 +1059,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-folyamatok" number={8} title="Exponenciális folyamatok" color="sky" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-exponencialis-folyamatok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Exponenciális folyamatok Tananyag"
                 subtitle="A t ↦ N₀ · kᵗ modell: kezdeti érték, növekedési tényező – baktériumok, népesség, városok"
@@ -1001,6 +1069,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="sky"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-exponencialis-folyamatok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: N₀ és k leolvasása, átírás N₀ · kᵗ alakba, exponenciális vs. lineáris modell"
@@ -1020,6 +1089,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-felezesi-ido" number={9} title="Felezési idő" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-felezesi-ido" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Felezési idő Tananyag"
                 subtitle="Mennyi idő alatt feleződik egy exponenciálisan csökkenő mennyiség? Gyógyszer kiürülése, radioaktív bomlás, szénizotópos kormeghatározás"
@@ -1029,6 +1099,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-felezesi-ido" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: felezési idő képletből, gyógyszer, ¹⁴C, jód és cézium"
@@ -1048,6 +1119,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-logaritmus-fogalma" number={10} title="A logaritmus fogalma" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-a-logaritmus-fogalma" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A logaritmus fogalma Tananyag"
                 subtitle="Ha a kitevőt keressük: logₐ b az a kitevő, amelyre a-t emelve b-t kapunk. Feltételek, hatványalak, ráadás: a logarléc"
@@ -1057,6 +1129,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-a-logaritmus-fogalma" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: definíció, feltételek, hatványalak, számolás logaritmusokkal"
@@ -1076,6 +1149,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-tizes-alapu-logaritmus" number={11} title="A tízes alapú logaritmus használata" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-tizes-alapu-logaritmus" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A tízes alapú logaritmus Tananyag"
                 subtitle="lg számológéppel, áttérés tízes alapra: logₐ b = lg b : lg a. Exponenciális egyenletek: kamatos kamat, felezési idő"
@@ -1085,6 +1159,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-tizes-alapu-logaritmus" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: lg értékek, áttérés, egyenletek ezredre kerekítve"
@@ -1104,6 +1179,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-hatvany-gyok-logaritmus" number={12} title="Hatvány, gyök, logaritmus" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-hatvany-gyok-es-logaritmus" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Hatvány, gyök, logaritmus Tananyag"
                 subtitle="Exponenciális modellek a valóságban: ha az ismeretlen a kitevőben van, logaritmussal oldjuk meg (aˣ = b ⇒ x = lg b : lg a)"
@@ -1113,6 +1189,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-hatvany-gyok-es-logaritmus" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: BSE-modell, növekedési tényező, érettségi feladatok"
@@ -1132,6 +1209,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-gyakorlas-2" number={13} title="Gyakorlás" color="fuchsia" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-gyakorlas-logaritmus-1" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás – logaritmus Tananyag"
                 subtitle="Érettségi feladatok logaritmusos és exponenciális egyenletekre, Richter-skála, élettartam-képlet"
@@ -1141,6 +1219,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="fuchsia"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-gyakorlas-logaritmus-1" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 vegyes, érettségi típusú feladat 3 szinten"
@@ -1160,6 +1239,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-egyenlotlensegek" number={14} title="Exponenciális egyenlőtlenségek" color="pink" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-exponencialis-egyenlotlensegek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Exponenciális egyenlőtlenségek Tananyag"
                 subtitle="Grafikus megoldás és monotonitás: ha 0 < a < 1, a relációjel megfordul"
@@ -1169,6 +1249,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="pink"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-exponencialis-egyenlotlensegek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: grafikus leolvasás, kettős egyenlőtlenségek, valós modellek"
@@ -1188,6 +1269,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-gyakorlas-3" number={15} title="Gyakorlás" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-gyakorlas-logaritmus-2" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Logaritmus a gyakorlatban Tananyag"
                 subtitle="Légnyomás, kávé hűlése, információtartalom: exponenciális egyenletek és egyenlőtlenségek"
@@ -1197,6 +1279,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-gyakorlas-logaritmus-2" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: logaritmus fejben és számológéppel, modellek, értelmezési tartomány"
@@ -1216,6 +1299,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-exp-tudasproba" number={16} title="Gyakorlás, tudáspróba" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="Hatvány, gyök, törtkitevő, exponenciális folyamatok és logaritmus – fejezetzáró összefoglaló két tudáspróbával"
@@ -1225,6 +1309,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-hatvany-gyok-logaritmus-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat (szintenként 30) a teljes III. témakörből"
@@ -1253,6 +1338,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-szamhalmazok" number={1} title="Számhalmazok" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-szamhalmazok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Számhalmazok Tananyag"
                 subtitle="N ⊂ Z ⊂ Q, műveleti zártság, véges és végtelen szakaszos tizedes törtek"
@@ -1262,6 +1348,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-szamhalmazok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: számhalmazok, zártság, tizedes tört alakok"
@@ -1281,6 +1368,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-oszto-tobbszoros" number={2} title="Osztó, többszörös" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-oszto-tobbszoros" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Osztó, többszörös Tananyag"
                 subtitle="Oszthatóság, prímek, osztópárok, prímtényezős felbontás – Eratoszthenész szitájával"
@@ -1290,6 +1378,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-oszto-tobbszoros" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: prímek, osztók száma, felbontás, egyszerűsítés"
@@ -1309,6 +1398,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-lnko-lkkt" number={3} title="Legnagyobb közös osztó, legkisebb közös többszörös" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-lnko-lkkt" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="LNKO és LKKT Tananyag"
                 subtitle="(a; b) és [a; b] a prímtényezőkből, euklideszi algoritmus lépésenként"
@@ -1318,6 +1408,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-lnko-lkkt" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: relatív prímek, Euklidesz, tapéta-, díj-, burkolás- és ciklusfeladatok"
@@ -1337,6 +1428,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-oszthatosagi-szabalyok" number={4} title="Oszthatósági szabályok, osztási maradékok" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-oszthatosagi-szabalyok-maradekok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Oszthatósági szabályok Tananyag"
                 subtitle="A szám vége vagy a jegyösszeg dönt; maradékos osztás, maradékosztályok, naptár"
@@ -1346,6 +1438,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-oszthatosagi-szabalyok-maradekok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szabályok, ismeretlen számjegyek, maradékok, napok, 7-es és 11-es próba"
@@ -1365,6 +1458,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-oszthatosag-es-logika" number={5} title="Oszthatóság és logika" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-oszthatosag-es-logika" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Oszthatóság és logika Tananyag"
                 subtitle="Állítások, tagadás, „és”, „vagy”, „ha…, akkor” és a megfordítás – oszthatósági példákon"
@@ -1374,6 +1468,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-oszthatosag-es-logika" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: logikai értékek, tagadások, ellenpéldák, Venn-diagramok"
@@ -1393,6 +1488,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-oszthatosagi-feladatok" number={6} title="Oszthatósági feladatok" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-oszthatosagi-feladatok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Oszthatósági feladatok Tananyag"
                 subtitle="Összetett oszthatósági szabályok, lnko és lkkt a gyakorlatban: választások, buszok, dobozok"
@@ -1402,6 +1498,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-oszthatosagi-feladatok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: 45 = 5 · 9, paritás, osztók, lnko-, lkkt-feladatok"
@@ -1421,6 +1518,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-szamrendszerek-1" number={7} title="Számrendszerek I." color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-szamrendszerek-1" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Számrendszerek I. Tananyag"
                 subtitle="Tucatok és nagytucatok, helyiérték-táblázat, átírás tízes számrendszerbe, bitkapcsolós átváltó"
@@ -1430,6 +1528,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-szamrendszerek-1" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: számjegyek, helyi érték, átváltás, kettes és tizenhatos számrendszer"
@@ -1449,6 +1548,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-szamrendszerek-2" number={8} title="Számrendszerek II." color="fuchsia" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-szamrendszerek-2" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Számrendszerek II. Tananyag"
                 subtitle="Átváltás ismételt osztással, 12-es és 16-os számrendszer, bitek csoportosítása, összeadás kettes számrendszerben"
@@ -1458,6 +1558,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="fuchsia"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-szamrendszerek-2" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: ismételt osztás, hexadecimális számok, csoportosítás, ismeretlen alapszám"
@@ -1477,6 +1578,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-gyakorlas-1" number={9} title="Gyakorlás" color="pink" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-gyakorlas-szamelmelet-1" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás – számelmélet Tananyag"
                 subtitle="A számelmélet összefoglalása: prímtényezők, lnko és lkkt, oszthatóság, maradékok, logika, számrendszerek"
@@ -1486,6 +1588,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="pink"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-gyakorlas-szamelmelet-1" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 vegyes feladat 3 szinten, érettségi típusú kérdésekkel"
@@ -1505,6 +1608,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-racionalis-irracionalis" number={10} title="Racionális számok, irracionális számok" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-racionalis-irracionalis-szamok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Racionális és irracionális számok Tananyag"
                 subtitle="Irracionális számok, tizedes törtek fajtái, valós számok, a √2 irracionalitása, Theodórosz-spirál"
@@ -1514,6 +1618,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-racionalis-irracionalis-szamok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: számhalmazok, szakaszos törtek, műveletek, szerkesztés, bizonyítás"
@@ -1533,6 +1638,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-num-tudasproba" number={11} title="Gyakorlás, tudáspróba" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-szamelmelet-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="A számelmélet fejezet összefoglalása, gyakorló feladatok és két tudáspróba megoldással"
@@ -1542,6 +1648,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-szamelmelet-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat (szintenként 30) a teljes számelmélet fejezetből"
@@ -1570,6 +1677,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-adatrendezes" number={1} title="Adatrendezés – statisztikai jellemzők" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-adatrendezes-statisztikai-jellemzok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Adatrendezés Tananyag"
                 subtitle="Átlag, módusz, medián, terjedelem – melyik középérték a legjellemzőbb?"
@@ -1579,6 +1687,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-adatrendezes-statisztikai-jellemzok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat oszlop- és pontdiagramokkal: középértékek, terjedelem, súlyozott átlag"
@@ -1598,6 +1707,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-diagramok" number={2} title="Diagramok" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-diagramok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Diagramok Tananyag"
                 subtitle="Oszlop-, kör-, sáv- és vonaldiagram olvasása, középponti szögek, súlyozott átlag"
@@ -1607,6 +1717,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-diagramok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 diagramos feladat: leolvasás, középponti szög, súlyozott átlag, félrevezető diagramok"
@@ -1626,6 +1737,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-dobozdiagram" number={3} title="A dobozdiagram" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-a-dobozdiagram" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A dobozdiagram Tananyag"
                 subtitle="Kvartilisek, terjedelem, félterjedelem és kiugró adatok – húzható adatpontokkal, élő dobozdiagrammal"
@@ -1635,6 +1747,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-a-dobozdiagram" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: kvartilisek, dobozdiagramok leolvasása és összehasonlítása, kiugró adatok"
@@ -1654,6 +1767,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-szoras" number={4} title="Adatsokaság szórása" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-adatsokasag-szorasa" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Adatsokaság szórása Tananyag"
                 subtitle="Szórásnégyzet és szórás lépésről lépésre, gyakorisági táblázattal – húzható adatokkal"
@@ -1663,6 +1777,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-adatsokasag-szorasa" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szórás kiszámítása, eltolás és nagyítás hatása, értelmezés"
@@ -1682,6 +1797,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-szamologep" number={5} title="Ráadás – Statisztikai számítások számológéppel" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-statisztikai-szamitasok-szamologep" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Statisztika számológéppel Tananyag"
                 subtitle="Átlag, szórás, kvartilisek a számológép statisztika üzemmódjában; σx vagy sx? – mit fogad el az érettségi"
@@ -1691,6 +1807,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-statisztikai-szamitasok-szamologep" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: kijelző leolvasása, gyakoriságok bevitele, torzított és torzítatlan szórás"
@@ -1710,6 +1827,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-gyakorlas-1" number={6} title="Gyakorlás" color="pink" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-gyakorlas-statisztika" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás – statisztika Tananyag"
                 subtitle="Statisztikai összefoglaló érettségi feladatokkal: kördiagram, kvartilisek, dobozdiagram, szórás"
@@ -1719,6 +1837,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="pink"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-gyakorlas-statisztika" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 vegyes statisztikai feladat 3 szinten"
@@ -1738,6 +1857,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-valoszinuseg-ismetles" number={7} title="Valószínűség – ismétlés" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-valoszinuseg-ismetles" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Valószínűség – ismétlés Tananyag"
                 subtitle="Klasszikus valószínűség, komplementer esemény, két kocka 6 × 6-os táblázata, relatív gyakoriság – kocka- és érmeszimulátor"
@@ -1747,6 +1867,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-valoszinuseg-ismetles" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: kocka, érme, két kocka, Venn-diagram"
@@ -1766,6 +1887,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-raadas-gyakorlas" number={8} title="Ráadás – Gyakorlás" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-raadas-gyakorlas" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Ráadás – Gyakorlás Tananyag"
                 subtitle="Vívók, védekező erő két kockával, dominók, sorban állás – és célba dobás"
@@ -1775,6 +1897,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-raadas-gyakorlas" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 valószínűségi feladat 3 szinten"
@@ -1794,6 +1917,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-varhato-ertek" number={9} title="Várható érték" color="yellow" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-varhato-ertek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Várható érték Tananyag"
                 subtitle="A kimenetelek valószínűségekkel súlyozott átlaga: sorsjegyek, tombolák és a méltányos játék"
@@ -1803,6 +1927,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="yellow"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-varhato-ertek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: eloszlástáblázat, várható érték, igazságos játékok"
@@ -1822,6 +1947,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-tobb-elem-egyszerre" number={10} title="Két vagy több elemet húzunk egyszerre" color="lime" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-ket-vagy-tobb-elem-egyszerre" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Egyszerre húzás Tananyag"
                 subtitle="Binomiális együtthatók és urnamodell: lottó, kártyák, könyvek"
@@ -1831,6 +1957,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="lime"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-ket-vagy-tobb-elem-egyszerre" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: n alatt k, mind a csoportból, lottó"
@@ -1850,6 +1977,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-visszateves-nelkul" number={11} title="Visszatevés nélküli mintavétel" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-visszateves-nelkuli-mintavetel" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Visszatevés nélküli mintavétel Tananyag"
                 subtitle="Pontosan hány „jó” elem lesz a mintában? Kombinációk és valószínűségi fa"
@@ -1859,6 +1987,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-visszateves-nelkuli-mintavetel" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: pontosan j elem, valószínűségi fa, Aranycsapat, lottó"
@@ -1878,6 +2007,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-ugyanazt-tobbszor" number={12} title="Ugyanazt többször" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-ugyanazt-tobbszor" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Ugyanazt többször Tananyag"
                 subtitle="Független kísérletek ismétlése: szorzási szabály, pⁿ, pontosan egyszer, első siker, fagráf – binomiális oszlopdiagram"
@@ -1887,6 +2017,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-ugyanazt-tobbszor" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: független kísérletek, pontosan egyszer, első hatos, kígyós fagráf"
@@ -1906,6 +2037,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-visszateveses" number={13} title="Visszatevéses mintavétel" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-visszateveses-mintavetel" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Visszatevéses mintavétel Tananyag"
                 subtitle="Visszatevéses húzás és a binomiális eloszlás: (n alatt k) · pᵏ · (1 − p)ⁿ⁻ᵏ"
@@ -1915,6 +2047,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-visszateveses-mintavetel" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: binomiális együttható, Ferkó lövései, rulett, selejtarány"
@@ -1934,6 +2067,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-gyakorlas-2" number={14} title="Gyakorlás" color="sky" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-gyakorlas-valoszinuseg" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás – valószínűség Tananyag"
                 subtitle="Valószínűség összefoglaló: legalább, legfeljebb, komplementer, binomiális eloszlás, érettségi feladat"
@@ -1943,6 +2077,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="sky"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-gyakorlas-valoszinuseg" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 vegyes feladat 3 szinten a valószínűségszámításból"
@@ -1962,6 +2097,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-visszatevessel-vagy-anelkul" number={15} title="Ráadás – Visszatevéssel vagy anélkül?" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-visszatevessel-vagy-anelkul" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Visszatevéssel vagy anélkül? Tananyag"
                 subtitle="Binomiális vagy visszatevés nélküli modell? Mikor mindegy, melyiket választjuk – szimulációval"
@@ -1971,6 +2107,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-visszatevessel-vagy-anelkul" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: modellválasztás, a két mintavétel összehasonlítása"
@@ -1990,6 +2127,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-stat-tudasproba" number={16} title="Gyakorlás, tudáspróba" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="A teljes V. témakör összefoglalása érettségi típusú feladatokkal és tudáspróbával"
@@ -1999,6 +2137,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-statisztika-valoszinusegszamitas-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat (szintenként 30) a statisztika és a valószínűségszámítás teljes anyagából"
@@ -2027,6 +2166,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-vektorok-osszeadasa" number={1} title="Vektorok összeadása" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-vektorok-osszeadasa" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Vektorok összeadása Tananyag"
                 subtitle="Vektorfogalom, ellentett és nullvektor; összefűzés és paralelogrammamódszer húzható vektorokkal"
@@ -2036,6 +2176,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-vektorok-osszeadasa" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: összegvektor szerkesztése és hossza, háromszög-egyenlőtlenség"
@@ -2055,6 +2196,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-ket-vektor-kulonbsege" number={2} title="Két vektor különbsége" color="pink" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-ket-vektor-kulonbsege" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Két vektor különbsége Tananyag"
                 subtitle="A különbségvektor szerkesztése, a paralelogramma két átlója, a pilóta rátartása"
@@ -2064,6 +2206,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="pink"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-ket-vektor-kulonbsege" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: →a − →b szerkesztése, egyszerűsítések, átlók hossza"
@@ -2083,6 +2226,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-vektorok-szamszorosa" number={3} title="Vektorok számszorosa" color="fuchsia" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-vektorok-szamszorosa" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Vektorok számszorosa Tananyag"
                 subtitle="λ · →a iránya és hossza, rácsvektorok, hatszög, paralelogramma és kocka – λ-csúszkával"
@@ -2092,6 +2236,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="fuchsia"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-vektorok-szamszorosa" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: számszoros iránya és hossza, párhuzamos vektorok, vektorok kifejezése"
@@ -2111,6 +2256,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-vektor-felbontasa" number={4} title="Ráadás – Vektor felbontása összetevőkre" color="purple" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-vektor-felbontasa-osszetevokre" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Vektor felbontása Tananyag"
                 subtitle="Katamarán, fonálon függő test, lejtő: vektor felbontása két adott irányba, paralelogramma-módszerrel"
@@ -2120,6 +2266,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="purple"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-vektor-felbontasa-osszetevokre" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: felbontás rácson, merőleges összetevők, szabályos hatszög"
@@ -2139,6 +2286,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-vektorok-koordinatai" number={5} title="Vektorok a koordináta-rendszerben" color="violet" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-vektorok-a-koordinata-rendszerben" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Vektorok koordinátái Tananyag"
                 subtitle="Bázisvektorok, koordináták, helyvektor: műveletek, 90°-os elforgatás és a vektor hossza koordinátákkal"
@@ -2148,6 +2296,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="violet"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-vektorok-a-koordinata-rendszerben" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: →AB leolvasása, műveletek, elforgatás, hossz"
@@ -2167,6 +2316,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-tavolsag-kerulet-terulet" number={6} title="Távolság, kerület, terület" color="indigo" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-tavolsag-kerulet-terulet" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Távolság, kerület, terület Tananyag"
                 subtitle="Mekkora a Bermuda-háromszög? Két pont távolsága, sokszögek kerülete, terület befoglaló téglalappal – húzható csúcsokkal"
@@ -2176,6 +2326,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="indigo"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-tavolsag-kerulet-terulet" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: távolságképlet, kerület, terület téglalappal, lépték"
@@ -2195,6 +2346,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-felezopont" number={7} title="Felezőpont" color="blue" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-felezopont" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Felezőpont Tananyag"
                 subtitle="A felezőpont koordinátái, negyedelőpontok, tükrözés pontra, nagyítás és a háromszög súlypontja"
@@ -2204,6 +2356,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="blue"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-felezopont" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: felezőpont, osztópont, meghosszabbítás, súlypont, paralelogramma-csúcs"
@@ -2223,6 +2376,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-gyakorlas-csoportban" number={8} title="Gyakorlás csoportban" color="cyan" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-gyakorlas-csoportban" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás csoportban Tananyag"
                 subtitle="Csoportmunka: paralelogramma és négyzet csúcsai, vektorok hossza és elforgatása, |→u ± →v|"
@@ -2232,6 +2386,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="cyan"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-gyakorlas-csoportban" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 vegyes feladat 3 szinten a vektorok és koordináták témaköréből"
@@ -2251,6 +2406,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-egyenesek-a-sikban" number={9} title="Egyenesek a koordináta-rendszerben" color="teal" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-egyenesek-a-koordinata-rendszerben" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Egyenesek a koordináta-rendszerben Tananyag"
                 subtitle="Az alakzat egyenlete: x = a, y = b, y = ax + b; illeszkedés, eltolás, irány- és normálvektor"
@@ -2260,6 +2416,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="teal"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-egyenesek-a-koordinata-rendszerben" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: egyenletek leolvasása, pont illeszkedése, eltolás vektorral"
@@ -2279,6 +2436,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-az-egyenes-egyenlete" number={10} title="Az egyenes egyenlete" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-az-egyenes-egyenlete" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Az egyenes egyenlete Tananyag"
                 subtitle="Létra a falnál: y = mx + b és x = c, illeszkedés, tengelymetszetek, két pontra illeszkedő egyenes"
@@ -2288,6 +2446,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-az-egyenes-egyenlete" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: egyenletalakok, illeszkedés, tengelymetszetek, egyenes két pontból"
@@ -2307,6 +2466,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-a-kor-egyenlete" number={11} title="A kör egyenlete" color="lime" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-a-kor-egyenlete" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="A kör egyenlete Tananyag"
                 subtitle="Kezdőkör a focipályán: (x − u)² + (y − v)² = r², rajta van-e a pont, teljes négyzetté kiegészítés"
@@ -2316,6 +2476,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="lime"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-a-kor-egyenlete" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: középpont és sugár, kör ponton át, átmérőből, kifejtett alak"
@@ -2335,6 +2496,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-korrel-kapcsolatos-feladatok" number={12} title="Körrel kapcsolatos feladatok" color="yellow" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-korrel-kapcsolatos-feladatok" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Körrel kapcsolatos feladatok Tananyag"
                 subtitle="Kör és egyenes közös pontjai, érintők egy pontból, derékszögű háromszög köré írt köre"
@@ -2344,6 +2506,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="yellow"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-korrel-kapcsolatos-feladatok" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: szelő/érintő, érintők száma, Thalész-kör, híd és rádióadó"
@@ -2363,6 +2526,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-meredekseg-iranytangens" number={13} title="Meredekség, iránytangens" color="amber" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-meredekseg-iranytangens" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Meredekség, iránytangens Tananyag"
                 subtitle="Emelkedő %-ban, m = tg α, irányszög és az y = mx + b alak – meredekség-csúszkával"
@@ -2372,6 +2536,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="amber"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-meredekseg-iranytangens" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: meredekség két pontból és egyenletből, irányszög, lejtők"
@@ -2391,6 +2556,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-egyenesek-metszespontja" number={14} title="Egyenesek metszéspontja" color="orange" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-egyenesek-metszespontja" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Egyenesek metszéspontja Tananyag"
                 subtitle="Két egyenes ↔ egyenletrendszer: metsző, párhuzamos, egybeeső – hajóútvonalak"
@@ -2400,6 +2566,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="orange"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-egyenesek-metszespontja" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: illeszkedés, egyenletrendszer, grafikus megoldás, súlyvonalak"
@@ -2419,6 +2586,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-meroleges-parhuzamos" number={15} title="Merőleges, párhuzamos egyenesek" color="rose" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-meroleges-parhuzamos-egyenesek" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Merőleges, párhuzamos egyenesek Tananyag"
                 subtitle="m₁ = m₂ és m₁ · m₂ = −1, magasságvonal, pont és egyenes távolsága"
@@ -2428,6 +2596,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="rose"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-meroleges-parhuzamos-egyenesek" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: meredekségek, paraméteres feladatok, felezőmerőleges, távolság"
@@ -2447,6 +2616,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-gyakorlas" number={16} title="Gyakorlás" color="pink" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-gyakorlas-koordinatageometria" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás – koordinátageometria Tananyag"
                 subtitle="Háromszög nevezetes vonalai koordinátákkal: magasságvonal, oldalfelező merőleges, körülírt kör; körök és egyenesek egyenletei"
@@ -2456,6 +2626,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="pink"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-gyakorlas-koordinatageometria" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorló Kvíz"
                 subtitle="30 feladat 3 szinten: vektorok, egyenesek kölcsönös helyzete, magasságvonal, felezőmerőleges, körülírt kör"
@@ -2475,6 +2646,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
           <section>
             <SectionHeader id="g11-sec-geo-tudasproba" number={17} title="Gyakorlás, tudáspróba" color="emerald" />
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-gyakorlas-tudasproba" kind="magyarazo" comingSoon />
               <ActivityPlaceholder
                 title="Gyakorlás, tudáspróba Tananyag"
                 subtitle="A koordinátageometria összefoglalása: vektorok, egyenes, kör – érettségi feladatokkal és két tudáspróbával"
@@ -2484,6 +2656,7 @@ export const Grade11View: React.FC<GradeViewProps> = ({
                 icon={<BookOpen className="w-6 h-6" />}
                 color="emerald"
               />
+              <LessonVideoCards lessonId="grade-11-koordinatageometria-gyakorlas-tudasproba" kind="gyakorlo" comingSoon />
               <ActivityPlaceholder
                 title="Tudáspróba Kvíz"
                 subtitle="90 feladat (szintenként 30) a teljes VI. témakörből"

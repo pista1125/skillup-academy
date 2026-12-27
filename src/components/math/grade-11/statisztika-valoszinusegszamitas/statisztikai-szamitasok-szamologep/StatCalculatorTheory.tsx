@@ -104,6 +104,7 @@ export const StatCalculatorTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-statisztikai-szamitasok-szamologep"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="statisztikai-szamitasok-szamologep"
       title="5. Ráadás – Statisztikai számítások számológéppel"

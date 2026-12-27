@@ -115,6 +115,7 @@ export const LineIntersectionTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-egyenesek-metszespontja"
       topicId="g11-koordinatageometria"
       subtopicId="egyenesek-metszespontja"
       title="14. Egyenesek metszéspontja"

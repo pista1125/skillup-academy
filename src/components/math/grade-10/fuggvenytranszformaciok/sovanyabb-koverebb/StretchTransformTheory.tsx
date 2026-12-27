@@ -58,6 +58,7 @@ export const StretchTransformTheory: React.FC<StretchTransformTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-sovanyabb-koverebb"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="„Soványabb”, „kövérebb”"
       subtitle="A függvénygrafikonok függőleges nyújtása, zsugorítása és tükrözése az x-tengelyre: a g(x) = a · f(x) transzformáció geometriai és algebrai jelentése."

@@ -60,6 +60,7 @@ export const TriangleLines1Theory: React.FC<TriangleLines1TheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-a-haromszog-nevezetes-vonalai-es-pontjai-1"
       title="7. A háromszög nevezetes vonalai és pontjai I."
       subtitle="Az oldalfelező merőlegesek és szögfelezők, a körülírt kör (O) és a beírt kör (I) középpontjainak tételei"
       grade={9}

@@ -63,6 +63,7 @@ export const PythagorasTheory: React.FC<PythagorasTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-pitagorasz-tetele"
       title="3. Pitagorasz tétele"
       subtitle="A derékszögű háromszögek oldalai közötti összefüggés, területalapú bizonyítás, a tétel megfordítása és geometriai alkalmazásai"
       grade={9}

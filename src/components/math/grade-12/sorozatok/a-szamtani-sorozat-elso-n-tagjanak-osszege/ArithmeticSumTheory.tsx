@@ -73,6 +73,7 @@ export const ArithmeticSumTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-a-szamtani-sorozat-elso-n-tagjanak-osszege"
       topicId="g12-sorozatok"
       subtopicId="a-szamtani-sorozat-elso-n-tagjanak-osszege"
       title="4. A számtani sorozat első n tagjának összege"

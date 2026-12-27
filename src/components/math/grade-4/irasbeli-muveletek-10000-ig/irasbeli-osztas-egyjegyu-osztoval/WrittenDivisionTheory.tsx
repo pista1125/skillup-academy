@@ -324,6 +324,7 @@ export const WrittenDivisionTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-muveletek-10000-ig-irasbeli-osztas-egyjegyu-osztoval"
       topicId="g4-written-ops"
       subtopicId="irasbeli-osztas-egyjegyu-osztoval"
       grade={4}

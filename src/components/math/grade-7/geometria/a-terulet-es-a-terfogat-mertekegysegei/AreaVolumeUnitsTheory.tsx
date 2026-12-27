@@ -83,6 +83,7 @@ export const AreaVolumeUnitsTheory: React.FC<AreaVolumeUnitsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-a-terulet-es-a-terfogat-mertekegysegei"
       title="4. A terület és a térfogat mértékegységei"
       subtitle="Terület- és térfogategységek váltószámai, mezőgazdasági mértékek (ár, hektár) és űrmérték-kapcsolatok"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 4. LECKE"

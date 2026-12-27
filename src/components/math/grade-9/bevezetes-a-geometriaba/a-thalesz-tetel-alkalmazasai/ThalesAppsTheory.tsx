@@ -64,6 +64,7 @@ export const ThalesAppsTheory: React.FC<ThalesAppsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-a-thalesz-tetel-alkalmazasai"
       title="11. A Thalész-tétel alkalmazásai"
       subtitle="Körhöz külső pontból húzott érintők megszerkesztése, érintőszakaszok tétele, derékszögű háromszögek konstrukciója"
       grade={9}

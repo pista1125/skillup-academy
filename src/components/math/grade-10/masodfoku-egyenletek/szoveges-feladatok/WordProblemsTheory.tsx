@@ -53,6 +53,7 @@ export const WordProblemsTheory: React.FC<WordProblemsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-szoveges-feladatok"
       grade={10}
       chapterId="masodfoku-egyenletek"
       topicId="szoveges-feladatok"

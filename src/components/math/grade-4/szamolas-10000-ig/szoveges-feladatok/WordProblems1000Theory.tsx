@@ -213,6 +213,7 @@ export const WordProblems1000Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-szoveges-feladatok"
       topicId="g4-count-10k"
       subtopicId="szoveges-feladatok"
       title="6. Szöveges feladatok"

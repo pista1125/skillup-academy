@@ -264,6 +264,7 @@ export const FractionPartTheory: React.FC<FractionPartTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-tortresz"
       title="Törtrész és egész"
       subtitle="Törtrész kiszámítása, visszaszámolás az egészre és hányadrész meghatározása"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

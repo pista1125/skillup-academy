@@ -66,6 +66,7 @@ export const SineLawTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-a-szinusztetel"
       topicId="g11-trigonometria"
       subtopicId="a-szinusztetel"
       title="9. A szinusztétel"

@@ -366,6 +366,7 @@ export function GeometrySummaryTheory({ onBack, onStartQuiz }: GeometrySummaryTh
 
   return (
     <TheoryTemplate
+      documentId="grade-6-geometria-szimmetria-osszefoglalas"
       grade={6}
       chapterId="g6-geometry"
       title="Geometria és Szimmetria Összefoglalás"

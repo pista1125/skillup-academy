@@ -74,6 +74,7 @@ export const SampleSpaceTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-statisztika-valoszinusegszamitas-az-esemenyter"
       topicId="g12-statisztika-valoszinuseg"
       subtopicId="az-esemenyter"
       title="5. Az eseménytér"

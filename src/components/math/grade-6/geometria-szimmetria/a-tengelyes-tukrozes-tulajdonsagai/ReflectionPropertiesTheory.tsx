@@ -243,6 +243,7 @@ export function ReflectionPropertiesTheory({ onBack, onStartQuiz }: ReflectionPr
 
   return (
     <TheoryTemplate
+      documentId="grade-6-geometria-szimmetria-a-tengelyes-tukrozes-tulajdonsagai"
       grade={6}
       chapterId="g6-geometry"
       title="A tengelyes tükrözés tulajdonságai"

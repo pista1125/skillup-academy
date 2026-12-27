@@ -140,6 +140,7 @@ export const Scaling4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-nagyitas-kicsinyites"
       topicId="g4-shapes-solids"
       subtopicId="nagyitas-kicsinyites"
       grade={4}

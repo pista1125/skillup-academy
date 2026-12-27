@@ -75,6 +75,7 @@ export const G11CircleEquationTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-a-kor-egyenlete"
       topicId="g11-koordinatageometria"
       subtopicId="a-kor-egyenlete"
       title="11. A kör egyenlete"

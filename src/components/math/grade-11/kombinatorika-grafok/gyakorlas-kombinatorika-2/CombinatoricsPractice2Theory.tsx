@@ -64,6 +64,7 @@ export const CombinatoricsPractice2Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-gyakorlas-kombinatorika-2"
       topicId="g11-kombinatorika-grafok"
       subtopicId="gyakorlas-kombinatorika-2"
       title="7. Gyakorlás – összeszámlálási ötletek"

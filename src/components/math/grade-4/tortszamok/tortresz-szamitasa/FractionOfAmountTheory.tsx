@@ -238,6 +238,7 @@ const StepLab: React.FC = () => {
 export const FractionOfAmountTheory: React.FC<{ onBack?: () => void; onStartQuiz?: () => void }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-tortszamok-tortresz-szamitasa"
       grade={4}
       chapterId="tortszamok"
       topicId="g4-fractions"

@@ -87,6 +87,7 @@ export const G11RationalIrrationalTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-racionalis-irracionalis-szamok"
       topicId="g11-szamelmelet"
       subtopicId="racionalis-irracionalis-szamok"
       title="10. Racionális számok, irracionális számok"

@@ -84,6 +84,7 @@ export const DeltoidAreaTheory: React.FC<DeltoidAreaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-a-deltoid-terulete"
       title="8. A deltoid területe"
       subtitle="A deltoid fogalma, szimmetriája, merőleges átlói és a területképlet származtatása a körülírt téglalapból"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 8. LECKE"

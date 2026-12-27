@@ -64,6 +64,7 @@ export const NumbersAgesTheory: React.FC<NumbersAgesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-8-egyenletek-szoveges-feladatok-szamokrol-eletkorokrol"
       title="Szöveges Feladatok: Számok és Életkorok"
       subtitle="A szöveg lefordítása az egyenletek nyelvére: helyiértékes felírás, számok aránya, egymást követő számok és az időtlen életkori táblázatok a 8. osztályban"
       badgeText="8. OSZTÁLY • III. EGYENLETEK • 💡 TANANYAG"

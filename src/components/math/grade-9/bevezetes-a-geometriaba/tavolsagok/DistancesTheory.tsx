@@ -56,6 +56,7 @@ export const DistancesTheory: React.FC<DistancesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-tavolsagok"
       title="5. Távolságok"
       subtitle="A távolság fogalma, pont és egyenes, párhuzamosok távolsága, és a nevezetes távolság-alapú mértani helyek a síkban"
       grade={9}

@@ -87,6 +87,7 @@ export const VectorsCoordinatesSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-vektorok-koordinatageometria"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="vektorok-koordinatageometria"
       title="9. Vektorok, koordinátageometria – rendszerező összefoglalás"

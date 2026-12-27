@@ -101,6 +101,7 @@ export const RectPerimeterG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-meresek-a-teglalap-es-a-negyzet-kerulete"
       topicId="g3-measurements-1"
       subtopicId="a-teglalap-es-a-negyzet-kerulete"
       grade={3}

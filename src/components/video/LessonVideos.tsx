@@ -4,44 +4,65 @@ import { ActivityPlaceholder } from '@/components/math/shared/ActivityPlaceholde
 import { LessonVideo, LessonVideoKind, VIDEO_KIND_LABEL, formatMinutes, getLessonVideos, posterUrl } from '@/lib/lessonVideos';
 import { LessonVideoDialog } from './LessonVideoDialog';
 
-const KIND_ORDER: Record<LessonVideoKind, number> = { magyarazo: 0, gyakorlo: 1 };
+const KIND_ORDER: LessonVideoKind[] = ['magyarazo', 'gyakorlo'];
 
 /**
  * Videókártyák a témakör-nézet rácsába. A lecke kártyáinak sorrendje:
  *   <LessonVideoCards kind="magyarazo" /> → Tananyag → <LessonVideoCards kind="gyakorlo" /> → Kvíz
- * Ha a leckéhez (az adott fajtából) még nincs videó, nem jelenít meg semmit.
+ * Ha a leckéhez (az adott fajtából) még nincs videó, nem jelenít meg semmit – `comingSoon` mellett
+ * viszont egy nem kattintható „Hamarosan” kártya áll a helyén, amíg a videó be nem kerül a
+ * `lessonVideos.json`-ba.
  *
  * @param lessonId a lecke TheoryTemplate-jének documentId-ja
  * @param kind csak ezt a fajtát mutatja; elhagyva mindet (magyarázó, majd gyakorló)
+ * @param comingSoon a hiányzó videók helyén „Hamarosan” kártya látszik
  */
 export function LessonVideoCards({
   lessonId,
   kind,
   color = 'rose',
+  comingSoon = false,
 }: {
   lessonId: string;
   kind?: LessonVideoKind;
   color?: string;
+  comingSoon?: boolean;
 }) {
-  const videos = getLessonVideos(lessonId)
-    .filter((v) => !kind || v.kind === kind)
-    .sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
+  const videos = getLessonVideos(lessonId);
   const [open, setOpen] = useState<LessonVideo | null>(null);
-  if (videos.length === 0) return null;
+  const kinds = kind ? [kind] : KIND_ORDER;
+  if (videos.length === 0 && !comingSoon) return null;
   return (
     <>
-      {videos.map((v) => (
-        <ActivityPlaceholder
-          key={v.id}
-          title={VIDEO_KIND_LABEL[v.kind]}
-          subtitle={`${formatMinutes(v.duration)}${v.chapters.length > 1 ? ` · ${v.chapters.length} fejezet` : ''}`}
-          type="Videó"
-          emoji="🎬"
-          icon={<Play className="w-6 h-6" />}
-          color={color}
-          onClick={() => setOpen(v)}
-        />
-      ))}
+      {kinds.map((k) => {
+        const ofKind = videos.filter((v) => v.kind === k);
+        if (ofKind.length === 0) {
+          return comingSoon ? (
+            <ActivityPlaceholder
+              key={k}
+              title={VIDEO_KIND_LABEL[k]}
+              subtitle="Hamarosan érkezik"
+              type="Hamarosan"
+              emoji="🎬"
+              icon={<Play className="w-6 h-6" />}
+              color="slate"
+              disabled
+            />
+          ) : null;
+        }
+        return ofKind.map((v) => (
+          <ActivityPlaceholder
+            key={v.id}
+            title={VIDEO_KIND_LABEL[v.kind]}
+            subtitle={`${formatMinutes(v.duration)}${v.chapters.length > 1 ? ` · ${v.chapters.length} fejezet` : ''}`}
+            type="Videó"
+            emoji="🎬"
+            icon={<Play className="w-6 h-6" />}
+            color={color}
+            onClick={() => setOpen(v)}
+          />
+        ));
+      })}
       <LessonVideoDialog video={open} onClose={() => setOpen(null)} />
     </>
   );

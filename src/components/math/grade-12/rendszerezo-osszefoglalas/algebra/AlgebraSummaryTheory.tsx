@@ -99,6 +99,7 @@ export const AlgebraSummaryTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-rendszerezo-osszefoglalas-algebra"
       topicId="g12-rendszerezo-osszefoglalas"
       subtopicId="algebra"
       title="4. Algebra – összefoglalás"

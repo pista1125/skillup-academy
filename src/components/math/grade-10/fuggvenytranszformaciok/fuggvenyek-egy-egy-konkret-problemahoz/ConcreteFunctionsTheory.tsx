@@ -90,6 +90,7 @@ export const ConcreteFunctionsTheory: React.FC<ConcreteFunctionsTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-fuggvenyek-egy-egy-konkret-problemahoz"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="Függvények egy-egy konkrét problémához"
       subtitle="Valós jelenségek, gazdasági összefüggések és geometriai optimalizálás matematikai modellezése."

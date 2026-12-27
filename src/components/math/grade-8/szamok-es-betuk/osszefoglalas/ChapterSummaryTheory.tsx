@@ -44,6 +44,7 @@ export const ChapterSummaryTheory: React.FC<ChapterSummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-8-szamok-betuk-osszefoglalas"
       title="12. Összefoglalás – I. Számok és betűk"
       subtitle="A teljes I. fejezet átfogó elméleti és gyakorlati összefoglalása: Logika, Halmazok, Hatványozás, Négyzetgyökvonás és Nevezetes Azonosságok"
       badgeColor="amber"

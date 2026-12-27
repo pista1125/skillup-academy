@@ -110,6 +110,7 @@ export const QuadraticRootTheory: React.FC<QuadraticRootTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-masodfoku-es-negyzetgyok-fuggveny"
       title="13. Másodfokú és Négyzetgyök-függvény"
       subtitle="A parabola transzformációi, csúcsponti alak, teljes négyzetté alakítás és a négyzetgyök-függvény szigorú korlátai"
       badge="9. OSZTÁLY • V. FÜGGVÉNYEK"

@@ -136,6 +136,7 @@ export const TimeMeasureTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-meresek-az-ido-merese"
       topicId="g4-measurements"
       subtopicId="az-ido-merese"
       title="6. Az idő mérése"

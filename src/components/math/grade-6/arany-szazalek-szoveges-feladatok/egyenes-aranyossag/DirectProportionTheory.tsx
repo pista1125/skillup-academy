@@ -379,6 +379,7 @@ export const DirectProportionTheory: React.FC<DirectProportionTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-egyenes-aranyossag"
       title="Egyenes arányosság"
       subtitle="Két összetartozó mennyiség állandó hányadosa, következtetés és mindennapi összefüggések"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

@@ -73,6 +73,7 @@ export const AddSub10000Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-osszeadas-kivonas-10000-ig"
       topicId="g4-count-10k"
       subtopicId="osszeadas-kivonas-10000-ig"
       grade={4}

@@ -79,6 +79,7 @@ export const CircleTheory: React.FC<CircleTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-a-kor"
       title="6. A kör"
       subtitle="A kör részei (húr, ív, körcikk, körszelet), a kör és egyenes kölcsönös helyzete, valamint az érintőszakaszok tétele"
       grade={9}

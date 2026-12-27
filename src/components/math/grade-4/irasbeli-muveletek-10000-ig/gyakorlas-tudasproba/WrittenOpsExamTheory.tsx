@@ -309,6 +309,7 @@ export const WrittenOpsExamTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-irasbeli-muveletek-10000-ig-gyakorlas-tudasproba"
       grade={4}
       chapterId="irasbeli-muveletek-10000-ig"
       topicId="g4-written-ops"

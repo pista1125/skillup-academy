@@ -88,6 +88,7 @@ export const LogPractice1Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-gyakorlas-logaritmus-1"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="gyakorlas-logaritmus-1"
       title="13. Gyakorlás"

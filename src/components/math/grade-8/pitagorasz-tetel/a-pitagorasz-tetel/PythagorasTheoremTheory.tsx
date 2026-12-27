@@ -73,6 +73,7 @@ export const PythagorasTheoremTheory: React.FC<PythagorasTheoremTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-8-pitagorasz-tetel-a-pitagorasz-tetel"
       title="A Pitagorasz-tétel és Geometriai Bizonyításai"
       subtitle="A síkgeometria leghíresebb tétele: a² + b² = c², szemléletes területi modellek és számítási eljárások"
       quickRule={{

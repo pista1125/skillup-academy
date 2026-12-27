@@ -59,6 +59,7 @@ export const RomanExamG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: ()
 
   return (
     <TheoryTemplate
+      documentId="grade-3-romai-szamok-gyakorlas-tudasproba"
       topicId="g3-roman-numbers"
       subtopicId="gyakorlas-tudasproba"
       grade={3}

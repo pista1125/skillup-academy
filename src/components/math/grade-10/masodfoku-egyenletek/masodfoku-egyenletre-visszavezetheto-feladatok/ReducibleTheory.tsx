@@ -658,6 +658,7 @@ export const ReducibleTheory: React.FC<ReducibleTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-masodfoku-egyenletek-masodfoku-egyenletre-visszavezetheto-feladatok"
       title="Másodfokú Egyenletre Visszavezethető Feladatok"
       subtitle="Bikvadratikus egyenletek, új ismeretlen bevezetése, törtes és gyökös egyenletek"
       badge="10. OSZTÁLY • V. MÁSODFOKÚ EGYENLETEK • TANANYAG"

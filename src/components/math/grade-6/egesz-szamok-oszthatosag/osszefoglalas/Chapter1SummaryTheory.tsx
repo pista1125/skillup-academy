@@ -118,7 +118,7 @@ export function Chapter1SummaryTheory({ onBack, onStartQuiz }: Chapter1SummaryTh
         formula: '(a, b) · [a, b] = a · b  |  d(n) = ∏(αᵢ + 1)'
       }}
       themeColor="indigo"
-      documentId="chapter1-summary-theory-content"
+      documentId="grade-6-egesz-szamok-oszthatosag-osszefoglalas"
       pdfFilename="Egesz_Szamok_Oszthatosag_Osszefoglalas"
     >
       {/* 1. Szekció: Műveletek az egész számok körében */}

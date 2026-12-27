@@ -183,6 +183,7 @@ export function ConstructionsTheory({ onBack, onStartQuiz }: ConstructionsTheory
 
   return (
     <TheoryTemplate
+      documentId="grade-6-geometria-szimmetria-szerkesztesek"
       title="Geometriai szerkesztések"
       subtitle="Körző és vonalzó használata, szögfelezés, merőleges és párhuzamos szerkesztése, nevezetes szögek és háromszögek"
       badge="📐 6. Osztály • III. Geometria • 5. Fejezet"

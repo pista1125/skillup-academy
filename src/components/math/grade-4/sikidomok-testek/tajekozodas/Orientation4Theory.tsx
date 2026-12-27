@@ -123,6 +123,7 @@ export const Orientation4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-sikidomok-testek-tajekozodas"
       topicId="g4-shapes-solids"
       subtopicId="tajekozodas"
       grade={4}

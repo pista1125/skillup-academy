@@ -39,6 +39,7 @@ export const MixedOps1000G3Theory: React.FC<{ onBack?: () => void; onStartQuiz?:
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-muveletek-1000-ig-vegyes-muveletek-szoveges"
       topicId="g3-written-ops-1000"
       subtopicId="vegyes-muveletek-szoveges"
       grade={3}

@@ -101,6 +101,7 @@ export const MulOneDigitG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: 
 
   return (
     <TheoryTemplate
+      documentId="grade-3-irasbeli-szorzas-szorzas-egyjegyu-szammal"
       topicId="g3-written-mult"
       subtopicId="szorzas-egyjegyu-szammal"
       grade={3}

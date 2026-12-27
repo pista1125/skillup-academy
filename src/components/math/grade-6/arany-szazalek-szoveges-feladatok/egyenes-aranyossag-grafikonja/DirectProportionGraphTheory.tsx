@@ -291,6 +291,7 @@ export const DirectProportionGraphTheory: React.FC<DirectProportionGraphTheoryPr
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-egyenes-aranyossag-grafikonja"
       title="Egyenes arányosság grafikonja"
       subtitle="Koordináta-rendszer, origóból induló egyenes, diszkrét pontsor és leolvasás"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

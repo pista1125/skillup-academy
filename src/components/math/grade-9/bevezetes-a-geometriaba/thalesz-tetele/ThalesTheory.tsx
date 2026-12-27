@@ -93,6 +93,7 @@ export const ThalesTheory: React.FC<ThalesTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-bevezetes-a-geometriaba-thalesz-tetele"
       title="10. Thalész tétele"
       subtitle="A geometria egyik legősibb alaptétele: az átmérőhöz tartozó kerületi szög derékszög, annak bizonyítása, megfordítása és a Thalész-kör"
       grade={9}

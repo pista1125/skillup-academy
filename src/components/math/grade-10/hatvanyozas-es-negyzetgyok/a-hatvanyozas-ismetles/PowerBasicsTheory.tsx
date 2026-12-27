@@ -104,6 +104,7 @@ export const PowerBasicsTheory: React.FC<PowerBasicsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hatvanyozas-es-negyzetgyok-a-hatvanyozas-ismetles"
       badgeText="10. OSZTÁLY • III. HATVÁNYOZÁS ÉS A NÉGYZETGYÖK"
       title="1. A hatványozás (ismétlés)"
       subtitle="A hatványozás alapfogalma, műveleti azonosságai, előjelszabályai és gyakorlati számítási stratégiák"

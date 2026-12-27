@@ -71,6 +71,7 @@ export const G11DivisibilityRulesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-oszthatosagi-szabalyok-maradekok"
       topicId="g11-szamelmelet"
       subtopicId="oszthatosagi-szabalyok-maradekok"
       title="4. Oszthatósági szabályok, osztási maradékok"

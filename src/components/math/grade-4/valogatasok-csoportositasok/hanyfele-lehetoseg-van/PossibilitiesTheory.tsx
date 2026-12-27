@@ -270,6 +270,7 @@ const NAPKIN_SETS = choose(['S', 'P', 'K', 'Z', 'F'], 3).map((p) => p.join(''));
 
 export const PossibilitiesTheory: React.FC<{ onBack?: () => void; onStartQuiz?: () => void }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-4-valogatasok-csoportositasok-hanyfele-lehetoseg-van"
     grade={4}
     chapterId="valogatasok-csoportositasok"
     topicId="g4-grouping"

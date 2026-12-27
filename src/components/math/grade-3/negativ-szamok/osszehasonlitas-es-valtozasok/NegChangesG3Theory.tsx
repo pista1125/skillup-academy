@@ -149,6 +149,7 @@ export const NegChangesG3Theory: React.FC<{ onBack?: () => void; onStartQuiz?: (
 
   return (
     <TheoryTemplate
+      documentId="grade-3-negativ-szamok-osszehasonlitas-es-valtozasok"
       topicId="g3-negative-numbers"
       subtopicId="osszehasonlitas-es-valtozasok"
       grade={3}

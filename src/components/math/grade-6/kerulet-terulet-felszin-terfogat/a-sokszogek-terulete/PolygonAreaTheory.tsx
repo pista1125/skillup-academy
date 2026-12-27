@@ -848,6 +848,7 @@ export const PolygonAreaTheory: React.FC<PolygonAreaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-kerulet-terulet-felszin-terfogat-a-sokszogek-terulete"
       title="A sokszögek területe"
       subtitle="Négyzet, téglalap, háromszög, paralelogramma, trapéz, deltoid és összetett alakzatok területszámítása"
       topicBadge="6. OSZTÁLY • V. KERÜLET, TERÜLET, FELSZÍN, TÉRFOGAT"

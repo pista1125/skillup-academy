@@ -120,6 +120,7 @@ export const SpatialAnglesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-terelemek-hajlasszoge"
       topicId="g12-tergeometria"
       subtopicId="terelemek-hajlasszoge"
       title="9. Térelemek hajlásszöge"

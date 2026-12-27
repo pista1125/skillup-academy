@@ -80,6 +80,7 @@ export const PythagorasApplicationsTheory: React.FC<PythagorasApplicationsTheory
 
   return (
     <TheoryTemplate
+      documentId="grade-8-pitagorasz-tetel-a-pitagorasz-tetel-alkalmazasa"
       title="A Pitagorasz-tétel Síkbeli és Gyakorlati Alkalmazásai"
       subtitle="Négyzet és téglalap átlója, egyenlő szárú és szabályos háromszög magassága és területe, rombusz, trapéz, kör érintője és hétköznapi problémák"
       quickRule={{

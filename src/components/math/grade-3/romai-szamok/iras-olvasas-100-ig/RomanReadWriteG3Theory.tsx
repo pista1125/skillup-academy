@@ -93,6 +93,7 @@ export const RomanReadWriteG3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-romai-szamok-iras-olvasas-100-ig"
       topicId="g3-roman-numbers"
       subtopicId="iras-olvasas-100-ig"
       grade={3}

@@ -49,6 +49,7 @@ export const AcuteTangentTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-trigonometria-hegyesszog-tangense"
       topicId="g11-trigonometria"
       subtopicId="hegyesszog-tangense"
       title="1. Hegyesszög tangense"

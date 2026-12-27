@@ -70,6 +70,7 @@ export const Perimeter4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-meresek-a-kerulet-merese"
       topicId="g4-measurements"
       subtopicId="a-kerulet-merese"
       title="2. A kerület mérése"

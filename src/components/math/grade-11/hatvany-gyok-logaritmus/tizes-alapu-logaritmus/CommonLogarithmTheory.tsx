@@ -97,6 +97,7 @@ export const CommonLogarithmTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-tizes-alapu-logaritmus"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="tizes-alapu-logaritmus"
       title="11. A tízes alapú logaritmus használata"

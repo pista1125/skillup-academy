@@ -109,6 +109,7 @@ export const LogicOperationsTheory: React.FC<LogicOperationsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-logika-vagy-es-muvelet"
       badgeText="10. OSZTÁLY • I. LOGIKA"
       title="3. VAGY művelet, ÉS művelet"
       description="Összetett állítások, a diszjunkció (∨) és konjunkció (∧) művelete, igazságtáblázatok, halmazműveleti párhuzamok és nyelvi kifejezések"

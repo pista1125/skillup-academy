@@ -39,6 +39,7 @@ export const FinanceInvestmentsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-penzugyi-feladatok-1-tokebefektetesek"
       topicId="g12-sorozatok"
       subtopicId="penzugyi-feladatok-1-tokebefektetesek"
       title="8. Pénzügyi feladatok I. – tőkebefektetések"

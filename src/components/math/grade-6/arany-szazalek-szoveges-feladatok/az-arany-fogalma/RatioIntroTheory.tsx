@@ -271,6 +271,7 @@ export const RatioIntroTheory: React.FC<RatioIntroTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-az-arany-fogalma"
       title="Az arány fogalma"
       subtitle="Két mennyiség hányadosa, egyszerűsítés, bővítés és gyakorlati szemléltetés"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

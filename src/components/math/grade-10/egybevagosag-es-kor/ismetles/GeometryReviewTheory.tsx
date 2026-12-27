@@ -98,6 +98,7 @@ export const GeometryReviewTheory: React.FC<GeometryReviewTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egybevagosag-es-kor-ismetles"
       badgeText="10. OSZTÁLY • VI. EGYBEVÁGÓSÁG ÉS KÖR • TANANYAG"
       title="Gyakorlás, tudáspróba: Egybevágóság és kör"
       subtitle="A témakör négy pillérének (egybevágóság, kör metrika, ívek és szögek, sokszögek) nagy szintézise, képlettára és döntési fája."

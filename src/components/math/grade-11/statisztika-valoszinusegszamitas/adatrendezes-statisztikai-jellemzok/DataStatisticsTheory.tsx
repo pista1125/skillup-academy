@@ -67,6 +67,7 @@ export const DataStatisticsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-statisztika-valoszinusegszamitas-adatrendezes-statisztikai-jellemzok"
       topicId="g11-statisztika-valoszinuseg"
       subtopicId="adatrendezes-statisztikai-jellemzok"
       title="1. Adatrendezés – statisztikai jellemzők"

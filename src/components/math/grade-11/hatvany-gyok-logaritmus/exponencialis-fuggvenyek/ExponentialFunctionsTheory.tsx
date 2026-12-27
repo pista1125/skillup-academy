@@ -90,6 +90,7 @@ export const ExponentialFunctionsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-exponencialis-fuggvenyek"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="exponencialis-fuggvenyek"
       title="7. Exponenciális függvények"

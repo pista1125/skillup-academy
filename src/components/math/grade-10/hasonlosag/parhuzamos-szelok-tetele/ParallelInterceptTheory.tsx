@@ -103,6 +103,7 @@ export const ParallelInterceptTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-parhuzamos-szelok-tetele"
       topicId="g10-hasonlosag"
       subtopicId="parhuzamos-szelok-tetele"
       title="7. Ráadás – Párhuzamos szelők tétele"

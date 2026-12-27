@@ -95,6 +95,7 @@ export const ConeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-forgaskup"
       topicId="g12-tergeometria"
       subtopicId="a-forgaskup"
       title="12. A forgáskúp"

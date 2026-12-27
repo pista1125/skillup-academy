@@ -84,6 +84,7 @@ export const InequalitiesPracticeTheory: React.FC<InequalitiesPracticeTheoryProp
 
   return (
     <TheoryTemplate
+      documentId="grade-10-egyenletek-es-egyenlotlensegek-gyakorlas-egyenlotlensegek"
       title="Törtes és abszolútértékes egyenlőtlenségek"
       subtitle="10. osztály • VIII. Témakör • 63. lecke: Gyakorlás: Törtes kifejezések, közös nevező, abszolútérték és egyenlőtlenség-rendszerek"
       badge="10. OSZTÁLY • VIII. EGYENLETEK ÉS EGYENLŐTLENSÉGEK • TANANYAG"

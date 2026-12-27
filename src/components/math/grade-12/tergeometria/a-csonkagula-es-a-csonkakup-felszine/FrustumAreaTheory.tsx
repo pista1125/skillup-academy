@@ -80,6 +80,7 @@ export const FrustumAreaTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-csonkagula-es-a-csonkakup-felszine"
       topicId="g12-tergeometria"
       subtopicId="a-csonkagula-es-a-csonkakup-felszine"
       title="15. A csonkagúla és a csonkakúp felszíne"

@@ -53,6 +53,7 @@ export const AreaTheory: React.FC<AreaTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-egybevagosag-negyszogek-nevezetes-negyszogek-terulete"
       title="7. Nevezetes négyszögek területe"
       subtitle="Átdarabolási elv, téglalap, négyzet, paralelogramma, trapéz, rombusz és deltoid területe, valamint a Varignon-tétel"
       badge="9. Osztály • VI. Egybevágóság, négyszögek"

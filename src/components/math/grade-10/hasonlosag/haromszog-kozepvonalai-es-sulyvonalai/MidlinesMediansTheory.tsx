@@ -126,6 +126,7 @@ export const MidlinesMediansTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-10-hasonlosag-haromszog-kozepvonalai-es-sulyvonalai"
       topicId="g10-hasonlosag"
       subtopicId="haromszog-kozepvonalai-es-sulyvonalai"
       title="9. Háromszög középvonalai és súlyvonalai"

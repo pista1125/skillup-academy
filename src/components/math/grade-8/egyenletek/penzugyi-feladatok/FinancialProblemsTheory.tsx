@@ -105,6 +105,7 @@ export const FinancialProblemsTheory: React.FC<FinancialProblemsTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-8-egyenletek-penzugyi-feladatok"
       title="7. Pénzügyi feladatok"
       subtitle="Gyakorlati pénzügyi és gazdasági számítások: százalékos árváltozások, leárazások, egyszerű kamatszámítás, ÁFA és megtakarítások algebrai modellezése."
       badge="8. Osztály • III. Témakör"

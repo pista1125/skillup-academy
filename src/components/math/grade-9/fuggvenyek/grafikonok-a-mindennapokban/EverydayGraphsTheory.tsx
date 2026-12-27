@@ -70,6 +70,7 @@ export const EverydayGraphsTheory: React.FC<EverydayGraphsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-fuggvenyek-grafikonok-a-mindennapokban"
       title="4. Grafikonok a mindennapokban"
       subtitle="Út-idő, sebesség-idő, élettani és pénzügyi diagramok értelmezése, a görbe alatti terület és a valóság kapcsolata"
       badge="9. Osztály • V. Függvények"

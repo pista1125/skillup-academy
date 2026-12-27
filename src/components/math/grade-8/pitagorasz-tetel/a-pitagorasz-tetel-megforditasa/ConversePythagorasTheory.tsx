@@ -86,6 +86,7 @@ export const ConversePythagorasTheory: React.FC<ConversePythagorasTheoryProps> =
 
   return (
     <TheoryTemplate
+      documentId="grade-8-pitagorasz-tetel-a-pitagorasz-tetel-megforditasa"
       title="A Pitagorasz-tétel Megfordítása és Szögtípusok"
       subtitle="Háromszögek derékszögűségének ellenőrzése oldalhosszakból, hegyes- és tompaszögek vizsgálata, valamint az egyiptomi 12 csomós zsinór"
       quickRule={{

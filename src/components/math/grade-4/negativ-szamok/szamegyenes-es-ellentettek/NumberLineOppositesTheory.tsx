@@ -190,6 +190,7 @@ export const NumberLineOppositesTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-negativ-szamok-szamegyenes-es-ellentettek"
       grade={4}
       chapterId="negativ-szamok"
       topicId="g4-negatives"

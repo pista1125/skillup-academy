@@ -70,6 +70,7 @@ export const PolygonAnglesDiagonalsTheory: React.FC<PolygonAnglesDiagonalsTheory
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-sokszogek-szogei-es-atloi"
       title="3. Sokszögek szögei és átlói"
       subtitle="Konvex sokszögek átlói, belső és külső szögek összege, szabályos sokszögek szögképletei"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 3. LECKE"

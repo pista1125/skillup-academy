@@ -165,6 +165,7 @@ export const Numbers20G2Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-2-szamolas-20-ig-szamok-0-tol-20-ig"
       topicId="g2-numbers-to-20"
       subtopicId="szamok-0-tol-20-ig"
       grade={2}

@@ -250,6 +250,7 @@ export const Numbers1000Theory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-szamolas-10000-ig-szamok-0-tol-1000-ig"
       topicId="g4-count-10k"
       subtopicId="szamok-0-tol-1000-ig"
       title="1. Számok 0-tól 1000-ig"

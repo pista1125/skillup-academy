@@ -189,6 +189,7 @@ export const WordProblemsTheory: React.FC<WordProblemsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-arany-szazalek-szoveges-feladatok-szoveges-feladatok"
       title="Szöveges feladatok megoldása"
       subtitle="Az 5 aranyszabály: szövegértés, modellalkotás, egyenletmegoldás, szöveges ellenőrzés és válaszadás"
       badge="6. OSZTÁLY • IV. ARÁNY, SZÁZALÉK • 📖 TANANYAG"

@@ -61,6 +61,7 @@ export const ParallelogramAreaTheory: React.FC<ParallelogramAreaTheoryProps> = (
 
   return (
     <TheoryTemplate
+      documentId="grade-7-geometria-a-paralelogramma-terulete"
       title="5. A paralelogramma területe"
       subtitle="Területszámítás alapból és magasságból, átdarabolás téglalappá, a két magasság kapcsolata és a rombusz területe"
       badgeText="7. OSZTÁLY • VII. GEOMETRIA • 📖 5. LECKE"

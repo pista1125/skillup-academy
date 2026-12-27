@@ -65,6 +65,7 @@ export const SequenceDefinitionTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-sorozatok-sorozatok-megadasa"
       topicId="g12-sorozatok"
       subtopicId="sorozatok-megadasa"
       title="2. Sorozatok megadása"

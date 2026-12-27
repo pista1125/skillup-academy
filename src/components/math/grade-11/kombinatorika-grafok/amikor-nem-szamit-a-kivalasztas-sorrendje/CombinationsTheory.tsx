@@ -114,6 +114,7 @@ export const CombinationsTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-amikor-nem-szamit-a-kivalasztas-sorrendje"
       topicId="g11-kombinatorika-grafok"
       subtopicId="amikor-nem-szamit-a-kivalasztas-sorrendje"
       title="3. Amikor nem számít a kiválasztás sorrendje"

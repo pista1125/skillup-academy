@@ -76,6 +76,7 @@ export const NumberTheoryPracticeTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-szamelmelet-gyakorlas-szamelmelet-1"
       topicId="g11-szamelmelet"
       subtopicId="gyakorlas-szamelmelet-1"
       title="9. Gyakorlás"

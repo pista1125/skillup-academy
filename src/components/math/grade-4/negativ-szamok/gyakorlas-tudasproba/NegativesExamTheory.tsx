@@ -285,6 +285,7 @@ export const NegativesExamTheory: React.FC<{
 }> = ({ onBack, onStartQuiz }) => {
   return (
     <TheoryTemplate
+      documentId="grade-4-negativ-szamok-gyakorlas-tudasproba"
       grade={4}
       chapterId="negativ-szamok"
       topicId="g4-negatives"

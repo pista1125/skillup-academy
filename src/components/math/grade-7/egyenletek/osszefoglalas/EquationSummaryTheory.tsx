@@ -95,6 +95,7 @@ export const EquationSummaryTheory: React.FC<EquationSummaryTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-7-egyenletek-osszefoglalas"
       title="VI. Egyenletek – Fejezeti Összefoglalás"
       subtitle="A 7. osztályos egyenletek, mérlegelv, egyenlőtlenségek és szöveges feladatok teljes elméleti és módszertani rendszerezése"
       themeColor="indigo"

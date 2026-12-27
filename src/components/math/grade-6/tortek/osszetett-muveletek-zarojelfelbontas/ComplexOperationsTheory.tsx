@@ -376,6 +376,7 @@ export function ComplexOperationsTheory({
 
   return (
     <TheoryTemplate
+      documentId="grade-6-tortek-osszetett-muveletek-zarojelfelbontas"
       title="Összetett műveletek, zárójelfelbontás"
       subtitle="Műveleti sorrend törtekkel és tizedes törtekkel, zárójelfelbontási szabályok, előjelek és többszörös zárójelek."
       badgeText="📐 6. Osztály • II. Törtek"

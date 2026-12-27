@@ -134,6 +134,7 @@ export const QuadrilateralTheory: React.FC<QuadrilateralTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-egybevagosag-negyszogek-szimmetrikus-negyszogek"
       title="6. Szimmetrikus négyszögek"
       subtitle="A négyszögek hierarchiája, átlók és oldalak tulajdonságai, szimmetriák, húr- és érintőnégyszögek (Pitot-tétel)"
       badge="9. Osztály • VI. Egybevágóság, négyszögek"

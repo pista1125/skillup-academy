@@ -25,6 +25,7 @@ export const Div5G2Theory: React.FC<{
   onStartQuiz?: () => void;
 }> = ({ onBack, onStartQuiz }) => (
   <TheoryTemplate
+    documentId="grade-2-osztas-osztas-5-tel"
     topicId="g2-division"
     subtopicId="osztas-5-tel"
     grade={2}

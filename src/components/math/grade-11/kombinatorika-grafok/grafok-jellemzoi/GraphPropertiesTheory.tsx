@@ -178,6 +178,7 @@ export const GraphPropertiesTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-kombinatorika-grafok-grafok-jellemzoi"
       topicId="g11-kombinatorika-grafok"
       subtopicId="grafok-jellemzoi"
       title="8. Gráfok jellemzői"

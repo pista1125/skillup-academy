@@ -63,6 +63,7 @@ export const ParabolaBasicsTheory: React.FC<ParabolaBasicsTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-10-fuggvenytranszformaciok-parabolak-a-koordinata-rendszerben"
       badgeText="10. OSZTÁLY • IV. FÜGGVÉNYTRANSZFORMÁCIÓK • TANANYAG"
       title="Parabolák a koordináta-rendszerben"
       subtitle="Az f(x) = x² normálparabola geometriai tulajdonságai, szimmetriája, tengelypontja és az első párhuzamos eltolások."

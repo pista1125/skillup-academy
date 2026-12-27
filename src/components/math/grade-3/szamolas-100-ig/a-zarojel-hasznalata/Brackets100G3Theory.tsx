@@ -120,6 +120,7 @@ export const Brackets100G3Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-3-szamolas-100-ig-a-zarojel-hasznalata"
       topicId="g3-count-100"
       subtopicId="a-zarojel-hasznalata"
       grade={3}

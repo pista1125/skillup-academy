@@ -98,6 +98,7 @@ export const FinancialCalcTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-hatvany-gyok-logaritmus-penzugyi-szamitasok"
       topicId="g11-hatvany-gyok-logaritmus"
       subtopicId="penzugyi-szamitasok"
       title="6. Pénzügyi számítások"

@@ -120,6 +120,7 @@ export const VectorDecompositionTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-11-koordinatageometria-vektor-felbontasa-osszetevokre"
       topicId="g11-koordinatageometria"
       subtopicId="vektor-felbontasa-osszetevokre"
       title="4. Ráadás – Vektor felbontása összetevőkre"

@@ -51,6 +51,7 @@ export const Area4Theory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-4-meresek-a-terulet-merese"
       topicId="g4-measurements"
       subtopicId="a-terulet-merese"
       title="3. A terület mérése"

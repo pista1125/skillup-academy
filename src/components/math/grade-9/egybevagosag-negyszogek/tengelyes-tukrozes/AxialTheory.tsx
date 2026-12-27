@@ -55,6 +55,7 @@ export const AxialTheory: React.FC<AxialTheoryProps> = ({
 
   return (
     <TheoryTemplate
+      documentId="grade-9-egybevagosag-negyszogek-tengelyes-tukrozes"
       title="3. Tengelyes tükrözés"
       subtitle="A síkbeli tengelyes tükrözés geometriai definíciója, a körüljárási irány megfordulása, koordináta-szabályok és szimmetriatengelyek 9. osztályban"
       badge="9. Osztály • VI. Egybevágóság, négyszögek"

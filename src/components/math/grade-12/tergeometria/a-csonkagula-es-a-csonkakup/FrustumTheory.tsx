@@ -73,6 +73,7 @@ export const FrustumTheory: React.FC<{
 
   return (
     <TheoryTemplate
+      documentId="grade-12-tergeometria-a-csonkagula-es-a-csonkakup"
       topicId="g12-tergeometria"
       subtopicId="a-csonkagula-es-a-csonkakup"
       title="14. A csonkagúla és a csonkakúp"
