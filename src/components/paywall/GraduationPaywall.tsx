@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Check, CheckCircle2, Info, Loader2, Lock, LogIn, X } from 'lucide-react';
+import { Check, CheckCircle2, Info, Loader2, Lock, LogIn, ShieldCheck, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { useEntitlements } from '@/contexts/EntitlementsContext';
-import { decideGraduation, formatHuf, graduationValidUntilMs, huUntil } from '@/lib/graduationPaywall';
+import { decideGraduation, formatHuf, graduationValidUntilMs, huUntil, REFUND_DAYS } from '@/lib/graduationPaywall';
 import { startGraduationPurchase } from '@/services/graduationPurchaseService';
 
 /** A bevezető ár utolsó napja: az áremelés előtti nap. */
@@ -73,7 +73,6 @@ export function GraduationBuyCard({ title }: { title?: string }) {
   const { price, nextPrice, nextPriceFrom } = graduation.pricing;
   const [authOpen, setAuthOpen] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
-  const [acceptImmediate, setAcceptImmediate] = useState(false);
   const [starting, setStarting] = useState(false);
 
   const buy = async () => {
@@ -110,6 +109,14 @@ export function GraduationBuyCard({ title }: { title?: string }) {
         </p>
       </div>
 
+      <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+        <ShieldCheck className="w-5 h-5 shrink-0 text-emerald-600" />
+        <span>
+          <b>{REFUND_DAYS} napos pénz-visszafizetés.</b> Ha meggondolod magad, a vásárlástól számított {REFUND_DAYS} napon belül indoklás
+          nélkül visszakérheted a teljes árat a Profilodban.
+        </span>
+      </div>
+
       {signedIn ? (
         <>
           <div className="space-y-3 rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-xs text-slate-600">
@@ -121,16 +128,10 @@ export function GraduationBuyCard({ title }: { title?: string }) {
                 Kiskorú esetén a fizetést szülő vagy gondviselő végzi.
               </span>
             </label>
-            <label className="flex items-start gap-3 cursor-pointer">
-              <Checkbox checked={acceptImmediate} onCheckedChange={(v) => setAcceptImmediate(v === true)} className="mt-0.5" />
-              <span>
-                Kérem, hogy a digitális tartalom elérése azonnal megkezdődjön, és tudomásul veszem, hogy ezzel a 14 napos elállási jogomat elveszítem.
-              </span>
-            </label>
           </div>
           <Button
             onClick={buy}
-            disabled={!acceptTerms || !acceptImmediate || starting}
+            disabled={!acceptTerms || starting}
             className="w-full sm:w-auto rounded-xl font-black bg-purple-600 hover:bg-purple-700 text-white h-11 px-6"
           >
             {starting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}

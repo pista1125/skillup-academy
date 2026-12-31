@@ -230,7 +230,7 @@ export default function TermsPage() {
                   <li><b>Élő órák:</b> az élő érettségi felkészítő órák teljes csomagjának megvásárlásával a hozzáférés külön díj nélkül jár. Ha a csomag teljes árát visszatérítjük, ez a hozzáférés megszűnik.</li>
                   <li><b>Tanári licenc:</b> a tanári licenc az érettségi felkészítőre nem terjed ki.</li>
                   <li><b>Kiskorú felhasználó</b> esetén a vásárlást szülő vagy gondviselő köti meg, illetve hagyja jóvá.</li>
-                  <li><b>Elállási jog:</b> a vásárló kifejezetten kéri a teljesítés azonnali megkezdését, és tudomásul veszi, hogy ezzel a 45/2014. (II. 26.) Korm. rendelet 29. § (1) bek. m) pontja szerint elveszíti a 14 napos elállási jogát.</li>
+                  <li><b>14 napos elállás, pénz-visszafizetés:</b> a vásárlástól számított 14 napon belül indoklás nélkül elállhatsz, akkor is, ha a tartalmat már használtad. Ezt a Profil → Előfizetéseim fülön a „Visszakérem a pénzt” gombbal, vagy a kapcsolat@diakzona.hu címre írt levélben teheted meg. A teljes vételárat a fizetéshez használt kártyára térítjük vissza: az első kérést azonnal, a továbbiakat legfeljebb 14 napon belül indítjuk el. A jóváírás ideje a banktól függ. A visszatérítéssel a megvásárolt hozzáférés megszűnik.</li>
                 </ul>
               </AccordionContent>
             </AccordionItem>

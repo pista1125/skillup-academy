@@ -2,14 +2,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
-const state = vi.hoisted(() => ({ ent: {} as Record<string, unknown>, buy: vi.fn() }));
+const state = vi.hoisted(() => ({ ent: {} as Record<string, unknown>, buy: vi.fn(), refund: vi.fn() }));
 vi.mock('@/contexts/EntitlementsContext', () => ({ useEntitlements: () => state.ent }));
 vi.mock('@/components/auth/AuthModal', () => ({ AuthModal: () => null }));
-vi.mock('@/services/graduationPurchaseService', () => ({ startGraduationPurchase: state.buy }));
+vi.mock('@/services/graduationPurchaseService', () => ({ startGraduationPurchase: state.buy, requestGraduationRefund: state.refund }));
 vi.mock('@/components/math/graduation/archive/examResults', () => ({ useGradExamAttempts: () => ({ attempts: [], save: vi.fn(), signedIn: true }) }));
 vi.mock('@/components/math/graduation/mock/GradMockRunner', () => ({ GradMockRunner: () => <div>FELADATLAP</div> }));
 
 import { GraduationGate, GraduationOffer, GraduationReturnNotice } from '@/components/paywall/GraduationPaywall';
+import { GraduationRefund } from '@/components/paywall/GraduationRefund';
 import { GradMocks } from '@/components/math/graduation/mock/GradMocks';
 
 const set = (o: { on?: boolean; signedIn?: boolean; has?: boolean; loading?: boolean }) => {
@@ -48,15 +49,15 @@ describe('érettségi fizetőfal – felület', () => {
     }
   });
 
-  it('vásárolni csak a két nyilatkozat elfogadása után lehet, a látott áron', () => {
+  it('vásárolni csak a feltételek elfogadása után lehet, a látott áron', () => {
     set({});
     gate(false);
     expect(screen.getByText(/Bevezető ár 2027\. 02\. 28-ig, utána/)).toBeTruthy();
     const button = screen.getByRole('button', { name: /Megvásárolom/ }) as HTMLButtonElement;
-    const [terms, immediate] = screen.getAllByRole('checkbox');
-    fireEvent.click(terms);
+    expect(screen.getByText(/napos pénz-visszafizetés/)).toBeTruthy();
+    expect(screen.queryByText(/elveszítem/)).toBeNull();
     expect(button.disabled).toBe(true);
-    fireEvent.click(immediate);
+    fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(button);
     expect(state.buy).toHaveBeenCalledWith(11990);
   });
@@ -72,6 +73,30 @@ describe('érettségi fizetőfal – felület', () => {
     fireEvent.click(screen.getByRole('button', { name: /Vissza/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Megírom' }));
     expect(screen.getByText('FELADATLAP')).toBeTruthy();
+  });
+
+  it('visszakérés: megerősítés után indul, kérés után nincs gomb', async () => {
+    const deadlineMs = Date.UTC(2027, 0, 26, 22, 59, 59);
+    const withRefund = (refund: unknown) => {
+      set({ has: true });
+      (state.ent.graduation as Record<string, unknown>).refund = refund;
+    };
+    withRefund({ key: 'a', state: 'open', deadlineMs });
+    state.refund.mockReset().mockResolvedValue({ auto: true });
+    show(<GraduationRefund />);
+    expect(screen.getByText(/2027\. 01\. 26-ig/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Visszakérem a pénzt' }));
+    expect(state.refund).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', { name: /Igen, visszakérem/ }));
+    expect(state.refund).toHaveBeenCalledTimes(1);
+    cleanup();
+    withRefund({ key: 'a', state: 'requested', deadlineMs });
+    show(<GraduationRefund />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByText(/feldolgozás alatt/)).toBeTruthy();
+    cleanup();
+    withRefund(null);
+    expect(show(<GraduationRefund />).container.textContent).toBe('');
   });
 
   it('visszatérés a fizetésből, és vásárlás után nincs ajánlat', () => {

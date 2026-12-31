@@ -35,6 +35,27 @@ test('fizetős videó útvonala', () => {
 });
 
 test('levél: a név escape-elt', () => {
-  const html = m.buildGraduationMail({ name: '<b>X</b>', amount: 11990, validUntilMs: Date.UTC(2028, 11, 31, 22, 59, 59) });
+  const html = m.buildGraduationMail({ name: '<b>X</b>', amount: 11990, validUntilMs: Date.UTC(2028, 11, 31, 22, 59, 59), refundUntilMs: Date.UTC(2027, 0, 26, 22, 59, 59) });
+  assert.ok(html.includes('2027. január 26. végéig') && !html.includes('elállási'));
+  assert.ok(m.buildGraduationRefundMail({ name: '<i>', amount: 11990, stornoId: 'E-1' }).includes('E-1'));
   assert.ok(!html.includes('<b>X</b>') && html.includes('2028. december 31.'));
+});
+
+test('visszakérés határideje: a 14. nap vége, óraátállításkor is', () => {
+  assert.equal(g.refundDeadlineMs(Date.UTC(2027, 0, 12, 10)), Date.UTC(2027, 0, 26, 22, 59, 59));
+  assert.equal(g.refundDeadlineMs(Date.UTC(2027, 5, 1, 22, 30)), Date.UTC(2027, 5, 16, 21, 59, 59)); // Budapesten már jún. 2.
+  assert.equal(g.refundDeadlineMs(Date.UTC(2027, 2, 20, 10)), Date.UTC(2027, 3, 3, 21, 59, 59)); // közben nyári időszámítás
+});
+
+test('visszakérés állapota', () => {
+  const at = Date.UTC(2027, 0, 12, 10);
+  const s = { kind: 'purchase', validUntilMs: 9e12, purchasedAtMs: at };
+  const end = g.refundDeadlineMs(at);
+  assert.equal(g.purchaseRefundState({ a: s }, end).state, 'open');
+  assert.equal(g.purchaseRefundState({ a: s }, end + 1), null);
+  assert.equal(g.purchaseRefundState({ a: { ...s, refundRequestedAtMs: at } }, end + 1).state, 'requested');
+  assert.equal(g.purchaseRefundState({ a: { ...s, revoked: true } }, at), null);
+  assert.equal(g.purchaseRefundState({ a: { kind: 'live_package', validUntilMs: 9e12 }, b: { kind: 'admin', validUntilMs: 9e12 } }, at), null);
+  assert.equal(g.purchaseRefundState({ r: { ...s, revoked: true }, uj: s }, at).key, 'uj');
+  assert.equal(g.purchaseRefundState(undefined), null);
 });

@@ -4,7 +4,7 @@
  * egyszeri díjas (közép- és emelt szint együtt). Admin és jóváhagyott tanár mindent lát; a tanári licenc
  * a diákoknak nem nyitja meg. Az ár és a lejárat szabálya közös a szerverrel (functions/src/graduationAccess.ts).
  */
-export { readGraduationPricing, graduationAccessLive, graduationValidUntilMs, type GraduationPricing } from '../../functions/src/graduationAccess';
+export { readGraduationPricing, graduationAccessLive, graduationValidUntilMs, purchaseRefundState, REFUND_DAYS, type GraduationPricing, type GraduationSource, type RefundState } from '../../functions/src/graduationAccess';
 
 export const FREE_GRADUATION_TOPICS: readonly string[] = ['e-t01-halmazok-logika', 'e-t02-kombinatorika-grafok'];
 export const FREE_MOCK_INDEX = 1;

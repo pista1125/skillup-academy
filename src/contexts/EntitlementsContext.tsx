@@ -10,7 +10,7 @@ import {
   subscriptionGrantsAccess,
   teacherGrantActive,
 } from '@/lib/access';
-import { readGraduationPricing, graduationAccessLive, type GraduationPricing } from '@/lib/graduationPaywall';
+import { readGraduationPricing, graduationAccessLive, purchaseRefundState, type GraduationPricing, type GraduationSource, type RefundState } from '@/lib/graduationPaywall';
 
 interface EntitlementsState extends AccessContext {
   /** Amíg az első adatok nem érkeztek meg, a zárt tartalom helyén töltés látszik. */
@@ -30,6 +30,8 @@ export interface GraduationEntitlement {
   /** Vásárlással, élő csomaggal vagy kézzel kapott, még élő hozzáférés. */
   hasAccess: boolean;
   validUntilMs: number | null;
+  /** A vásárlás visszakérhető-e (14 nap), vagy már kérték; különben null. */
+  refund: RefundState | null;
 }
 
 const EMPTY: EntitlementsState = {
@@ -41,7 +43,7 @@ const EMPTY: EntitlementsState = {
   subscriptions: [],
   teacherGrant: null,
   trialUsed: false,
-  graduation: { loading: true, paywallEnabled: false, pricing: readGraduationPricing(undefined), hasAccess: false, validUntilMs: null },
+  graduation: { loading: true, paywallEnabled: false, pricing: readGraduationPricing(undefined), hasAccess: false, validUntilMs: null, refund: null },
 };
 
 const EntitlementsContext = createContext<EntitlementsState>(EMPTY);
@@ -59,6 +61,7 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [gradConfig, setGradConfig] = useState<Record<string, unknown> | null>(null);
   /** undefined: még töltődik */
   const [gradUntil, setGradUntil] = useState<number | null | undefined>(undefined);
+  const [gradSources, setGradSources] = useState<Record<string, GraduationSource> | undefined>(undefined);
   // Percenként újraszámoljuk az időfüggő jogosultságokat (próbaidő vége, türelmi idő).
   const [now, setNow] = useState(() => Date.now());
 
@@ -91,12 +94,16 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
   useEffect(() => {
     if (!uid) {
       setGradUntil(null);
+      setGradSources(undefined);
       return;
     }
     setGradUntil(undefined);
     return onSnapshot(
       doc(db, 'graduationAccess', uid),
-      (snap) => setGradUntil(ms(snap.data()?.validUntil)),
+      (snap) => {
+        setGradUntil(ms(snap.data()?.validUntil));
+        setGradSources(snap.data()?.sources);
+      },
       () => setGradUntil(null)
     );
   }, [uid]);
@@ -184,9 +191,10 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
         pricing: readGraduationPricing(gradConfig ?? undefined, now),
         hasAccess: graduationAccessLive(gradUntil, now),
         validUntilMs: gradUntil ?? null,
+        refund: purchaseRefundState(gradSources, now),
       },
     };
-  }, [authLoading, gradConfig, gradUntil, isAdmin, now, paywallEnabled, profile?.teacher_status, subscriptions, teacherGrant, trialUsed, uid]);
+  }, [authLoading, gradConfig, gradSources, gradUntil, isAdmin, now, paywallEnabled, profile?.teacher_status, subscriptions, teacherGrant, trialUsed, uid]);
 
   return <EntitlementsContext.Provider value={value}>{children}</EntitlementsContext.Provider>;
 };

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useEntitlements } from '@/contexts/EntitlementsContext';
 import { SUBSCRIPTION_PRICE_HUF, SubscriptionRecord, subscriptionGrantsAccess, teacherGrantActive } from '@/lib/access';
 import { huUntil } from '@/lib/graduationPaywall';
+import { GraduationRefund } from '@/components/paywall/GraduationRefund';
 import { openSubscriptionPortal } from '@/services/subscriptionService';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -87,7 +88,7 @@ export function MySubscriptions() {
         </div>
       )}
 
-      {(graduation.paywallEnabled || graduation.validUntilMs) && !fullAccess && (
+      {(graduation.refund || ((graduation.paywallEnabled || graduation.validUntilMs) && !fullAccess)) && (
         <div className="rounded-3xl border border-purple-200 dark:border-purple-900 bg-purple-50/60 dark:bg-purple-950/30 p-5 flex flex-wrap items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shrink-0">
             <GraduationCap className="w-6 h-6" />
@@ -110,6 +111,7 @@ export function MySubscriptions() {
           <Button asChild variant="outline" className="rounded-xl font-bold">
             <Link to="/erettsegi">Megnyitom</Link>
           </Button>
+          <GraduationRefund />
         </div>
       )}
 

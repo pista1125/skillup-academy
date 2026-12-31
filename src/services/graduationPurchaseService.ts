@@ -23,5 +23,10 @@ export async function startGraduationPurchase(expectedPrice: number): Promise<vo
 export const fetchPaidVideoUrl = async (path: string): Promise<string> =>
   (await call<{ path: string }, { url: string }>('getGraduationVideoUrl', { path })).url;
 
+/** 14 napos visszakérés; auto: azonnal teljesült, különben az üzemeltető intézi. */
+export const requestGraduationRefund = () => call<Record<string, never>, { auto: boolean }>('requestGraduationRefund', {});
+
+export const adminRefundGraduation = (orderId: string) => call<{ orderId: string }, { ok: boolean }>('adminRefundGraduation', { orderId });
+
 export const adminSetGraduationAccess = (uid: string, grant: boolean) =>
   call<{ uid: string; grant: boolean }, { validUntilMs: number | null }>('adminSetGraduationAccess', { uid, grant });

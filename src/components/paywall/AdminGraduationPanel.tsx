@@ -9,9 +9,12 @@ import { useEntitlements } from '@/contexts/EntitlementsContext';
 import { toDateOrNull } from '@/lib/teacherApproval';
 import { formatHuf, graduationAccessLive, huUntil } from '@/lib/graduationPaywall';
 import { adminSearchUsers, type AdminUserRow } from '@/services/adminUserService';
-import { adminSetGraduationAccess } from '@/services/graduationPurchaseService';
+import { adminRefundGraduation, adminSetGraduationAccess } from '@/services/graduationPurchaseService';
 
-interface OrderRow { id: string; name: string; email: string; amount: number; status: string; paidAtMs: number; invoiceError?: string }
+interface OrderRow { id: string; name: string; email: string; amount: number; status: string; paidAtMs: number; invoiceError?: string; stornoError?: string; refundRequested: boolean }
+
+/** Visszatérítést kértek, de még nem történt meg. */
+const waiting = (o: OrderRow) => o.status === 'paid' && o.refundRequested;
 
 const field = 'rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm';
 
@@ -35,7 +38,8 @@ export function AdminGraduationPanel() {
       setOrders(s.docs.map((d) => ({
         id: d.id, name: String(d.get('name') || ''), email: String(d.get('email') || ''), amount: Number(d.get('amount')) || 0,
         status: String(d.get('status')), paidAtMs: toDateOrNull(d.get('paidAt'))?.getTime() ?? 0, invoiceError: d.get('invoiceError'),
-      })).sort((a, b) => b.paidAtMs - a.paidAtMs));
+        stornoError: d.get('stornoError'), refundRequested: Boolean(d.get('refundRequestedAt')),
+      })).sort((a, b) => Number(waiting(b)) - Number(waiting(a)) || b.paidAtMs - a.paidAtMs));
     }, () => setOrders([]));
     const u3 = onSnapshot(collection(db, 'graduationAccess'), (s) => {
       setAccess(Object.fromEntries(s.docs.map((d) => [d.id, toDateOrNull(d.get('validUntil'))?.getTime() ?? null])));
@@ -80,6 +84,14 @@ export function AdminGraduationPanel() {
     }
   };
 
+  const refund = (o: OrderRow) => {
+    if (!window.confirm(`Visszatéríted a teljes árat (${formatHuf(o.amount)}) neki: ${o.name || o.email}? A hozzáférése megszűnik.`)) return;
+    void run(async () => {
+      await adminRefundGraduation(o.id);
+      toast.success('A visszatérítés elindult.');
+    });
+  };
+
   return (
     <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-6 text-left">
       <div className="flex flex-wrap items-center gap-4">
@@ -122,6 +134,13 @@ export function AdminGraduationPanel() {
               <span>{o.email}</span>
               <span>{o.paidAtMs ? new Date(o.paidAtMs).toLocaleDateString('hu-HU') : ''}</span>
               <span className="ml-auto tabular-nums">{formatHuf(o.amount)}{o.status === 'refunded' && ' – visszatérítve'}</span>
+              {o.status === 'paid' && (
+                <Button type="button" size="sm" variant={waiting(o) ? 'default' : 'outline'} disabled={busy} className="h-7 rounded-lg text-xs" onClick={() => refund(o)}>
+                  Visszatérítem
+                </Button>
+              )}
+              {waiting(o) && <span className="basis-full font-bold text-amber-700 dark:text-amber-400">Visszakérte a pénzt, a te jóváhagyásodra vár.</span>}
+              {o.stornoError && <span className="basis-full font-bold text-rose-700 dark:text-rose-400">Sikertelen sztornó, kézzel kell kiállítani: {o.stornoError}</span>}
               {o.invoiceError && <span className="basis-full font-bold text-rose-700 dark:text-rose-400">Sikertelen számla, kézzel kell kiállítani: {o.invoiceError}</span>}
             </li>
           ))}

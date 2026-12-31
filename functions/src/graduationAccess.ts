@@ -54,6 +54,33 @@ export interface GraduationSource {
   kind: GraduationSourceKind;
   validUntilMs: number;
   revoked?: boolean;
+  /** Csak vásárlásnál: a fizetés ideje (a 14 napos visszakérés innen számít) és a visszakérés ideje. */
+  purchasedAtMs?: number;
+  refundRequestedAtMs?: number;
+}
+
+/** Ennyi napon belül kérhető vissza a teljes ár indoklás nélkül. */
+export const REFUND_DAYS = 14;
+
+/** A visszakérés határideje: a vásárlás utáni 14. nap vége (Budapest, téli és nyári időben is). */
+export function refundDeadlineMs(purchasedAtMs: number): number {
+  const [y, m, d] = budapestDay(purchasedAtMs).split('-').map(Number);
+  const winter = Date.UTC(y, m - 1, d + REFUND_DAYS, 22, 59, 59);
+  const target = new Date(Date.UTC(y, m - 1, d + REFUND_DAYS)).toISOString().slice(0, 10);
+  return budapestDay(winter) === target ? winter : winter - 60 * 60 * 1000;
+}
+
+export type RefundState = { key: string; state: 'open' | 'requested'; deadlineMs: number };
+
+/** Az élő vásárlás visszakérésének állapota; null, ha nincs mit visszakérni (vagy lejárt a határidő). */
+export function purchaseRefundState(sources: Record<string, GraduationSource> | undefined, nowMs: number = Date.now()): RefundState | null {
+  for (const [key, s] of Object.entries(sources ?? {})) {
+    if (s?.kind !== 'purchase' || s.revoked || typeof s.purchasedAtMs !== 'number') continue;
+    const deadlineMs = refundDeadlineMs(s.purchasedAtMs);
+    if (s.refundRequestedAtMs) return { key, state: 'requested', deadlineMs };
+    if (nowMs <= deadlineMs) return { key, state: 'open', deadlineMs };
+  }
+  return null;
 }
 
 /** Az összes élő jogcím közül a legkésőbbi lejárat, vagy null, ha nincs ilyen. */
