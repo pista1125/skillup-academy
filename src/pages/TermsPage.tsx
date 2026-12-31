@@ -303,7 +303,7 @@ export default function TermsPage() {
               <AccordionContent className="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 font-medium">
                 <ul className="list-none space-y-1 text-sm">
                   <li><b>Szolgáltató:</b> Orsós István egyéni vállalkozó (alanyi adómentes)</li>
-                  <li><b>Székhely:</b> [kitöltendő]</li>
+                  <li><b>Székhely:</b> 7570 Barcs, Hős utca 17.</li>
                   <li><b>Nyilvántartási szám / adószám:</b> [kitöltendő]</li>
                   <li><b>E-mail:</b> kapcsolat@diakzona.hu</li>
                 </ul>

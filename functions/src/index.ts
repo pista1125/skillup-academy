@@ -572,11 +572,8 @@ async function createSzamlazzInvoice(data: {
       responseVersion: 1,
     });
 
+    // Bankszámlaszámot szándékosan nem küldünk: a díjakat bankkártyával fizetik.
     const seller = new szamlazz.Seller({
-      bank: {
-        name: 'OTP Bank',
-        accountNumber: '11773000-00000000',
-      },
       email: {
         replyToAddress: 'kapcsolat@diakzona.hu',
         subject: data.itemLabel ? `Számla: ${data.itemLabel}` : `Számla: Online Korrepetálás - ${data.topic}`,
