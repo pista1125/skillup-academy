@@ -4,6 +4,7 @@ import { CreditCard, ExternalLink, GraduationCap, Loader2, Sparkles, School } fr
 import { Button } from '@/components/ui/button';
 import { useEntitlements } from '@/contexts/EntitlementsContext';
 import { SUBSCRIPTION_PRICE_HUF, SubscriptionRecord, subscriptionGrantsAccess, teacherGrantActive } from '@/lib/access';
+import { huUntil } from '@/lib/graduationPaywall';
 import { openSubscriptionPortal } from '@/services/subscriptionService';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -47,7 +48,7 @@ function statusInfo(sub: SubscriptionRecord): { label: string; tone: string; det
 }
 
 export function MySubscriptions() {
-  const { subscriptions, teacherGrant, fullAccess, loading } = useEntitlements();
+  const { subscriptions, teacherGrant, fullAccess, loading, graduation } = useEntitlements();
   const [opening, setOpening] = useState(false);
 
   const handlePortal = async () => {
@@ -83,6 +84,32 @@ export function MySubscriptions() {
         <div className="flex items-start gap-3 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 p-4 text-sm text-indigo-900 dark:text-indigo-100">
           <GraduationCap className="w-5 h-5 shrink-0" />
           <span>Tanári (vagy adminisztrátori) fiókoddal minden évfolyam teljes anyaga ingyenesen elérhető.</span>
+        </div>
+      )}
+
+      {(graduation.paywallEnabled || graduation.validUntilMs) && !fullAccess && (
+        <div className="rounded-3xl border border-purple-200 dark:border-purple-900 bg-purple-50/60 dark:bg-purple-950/30 p-5 flex flex-wrap items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shrink-0">
+            <GraduationCap className="w-6 h-6" />
+          </div>
+          <div className="flex-1 min-w-[12rem]">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="font-black text-slate-800 dark:text-slate-100">Érettségi felkészítő</h3>
+              {graduation.hasAccess && (
+                <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Megvásárolva</span>
+              )}
+            </div>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+              {graduation.hasAccess
+                ? `Teljes hozzáférés ${huUntil(graduation.validUntilMs)}, közép- és emelt szinten.`
+                : graduation.validUntilMs
+                  ? `A hozzáférésed lejárt (${huUntil(graduation.validUntilMs)} szólt).`
+                  : 'Az 1–2. témakör ingyenes, a többi egyszeri díjjal nyitható meg.'}
+            </p>
+          </div>
+          <Button asChild variant="outline" className="rounded-xl font-bold">
+            <Link to="/erettsegi">Megnyitom</Link>
+          </Button>
         </div>
       )}
 

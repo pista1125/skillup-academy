@@ -114,3 +114,9 @@ Az altémák listája a `topics/*/index.ts` fájlokban van. Csak emelt szintű:
 - 2020–2026, május és október, közép és emelt szint, feladatlap és javítási útmutató: 56 PDF.
 - Feladatonkénti pontok, vizsgamód, önértékelés.
 - Az OH a gépi letöltést 403-mal tiltja, ezért a felhasználó böngészőből tölti le őket.
+
+## Fizetőfal (egyszeri díj)
+
+- Szabályok: `src/lib/graduationPaywall.ts`; ár és lejárat (a szerverrel közös): `functions/src/graduationAccess.ts`; felület: `src/components/paywall/GraduationPaywall.tsx`.
+- Kapcsoló, ár és kézi hozzáférés: Profil → admin fizetőfal fül (`config/graduation`).
+- Videók: `scripts/video/prepare-video.mjs`. A 3–16. témakör videója a zárt `fizetos/erettsegi/` mappába kerül, a lejátszó aláírt linket kér hozzá.

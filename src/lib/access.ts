@@ -2,7 +2,8 @@
  * Fizetőfal — ki mit láthat az 1–12. évfolyam tananyagából.
  *
  * Szabályok (2026-11-23-i döntés):
- * - „Tananyagok és Könyvek” (materials), eszközök, játékok, felvételi, érettségi, kompetencia: nyitott.
+ * - „Tananyagok és Könyvek” (materials), eszközök, játékok, felvételi, kompetencia: nyitott.
+ * - Az érettségi felkészítő külön, egyszeri díjas: src/lib/graduationPaywall.ts.
  * - Minden évfolyam I. témaköre: bejelentkezés után ingyenes.
  * - A többi témakör: aktív előfizetés vagy tanári licenc az adott évfolyamra.
  * - Admin és érvényes jóváhagyású tanár: minden.

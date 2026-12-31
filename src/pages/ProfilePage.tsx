@@ -108,6 +108,7 @@ const ClassGraduationView = lazy(() => import('@/components/math/graduation/prog
 const StudentAssignments = lazy(() => import('@/components/assignments/StudentAssignments'));
 const ClassAssignmentsView = lazy(() => import('@/components/assignments/ClassAssignmentsView'));
 import { AdminPaywallPanel } from '@/components/paywall/AdminPaywallPanel';
+import { AdminGraduationPanel } from '@/components/paywall/AdminGraduationPanel';
 import { AdminPasswordPanel } from '@/components/admin/AdminPasswordPanel';
 import { AdminLiveTabs } from '@/components/admin/AdminLiveTabs';
 import { MyLiveClasses } from '@/components/profile/MyLiveClasses';
@@ -2441,6 +2442,7 @@ export default function ProfilePage() {
               {activeTab === 'admin-paywall' && isAdmin && (
                 <div className="space-y-8 animate-in fade-in duration-300">
                   <AdminPaywallPanel />
+                  <AdminGraduationPanel />
                 </div>
               )}
 

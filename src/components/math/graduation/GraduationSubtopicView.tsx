@@ -66,7 +66,7 @@ export function GraduationSubtopicView({
         lesson: subtopic.lesson,
         workedExamples: subtopic.workedExamples,
         hasQuiz: !!quiz,
-        videoCount: getLessonVideos(subtopic.id).length,
+        videoCount: getLessonVideos(subtopic.id, level).length,
       }),
     [subtopic, level, number, topicTitle, quiz],
   );
@@ -127,7 +127,7 @@ export function GraduationSubtopicView({
             brief={tutorBrief}
           />
         )}
-        {tab === 'videos' && <ExamVideosPanel subtopicId={subtopic.id} title={`${number} ${subtopic.shortTitle ?? subtopic.title}`} />}
+        {tab === 'videos' && <ExamVideosPanel showPlanned level={level} subtopicId={subtopic.id} title={`${number} ${subtopic.shortTitle ?? subtopic.title}`} />}
         {tab === 'quiz' && quiz && (
           <PracticeQuiz
             key={`${subtopic.id}-${level}`}

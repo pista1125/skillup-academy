@@ -100,7 +100,8 @@ const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
 
 /** A nézetfájlból témakörönként a leckeazonosítók (statikus és sablonos alap-azonosítók). */
 function lessonsByTopic(grade: number): Map<string, Set<string>> {
-  const view = read(`src/components/math/views/Grade${grade}View.tsx`);
+  // a videókártyák lessonId-ja a tananyag documentId-ja, nem leckeazonosító
+  const view = read(`src/components/math/views/Grade${grade}View.tsx`).replace(/<LessonVideoCards[^>]*>/g, '');
   const re = /topicId\s*===\s*['"]([a-z0-9-]+)['"]|['"`](g\d+-[a-z0-9-]+?)(?:['"`]|-?\$\{)/g;
   const topics = new Set<string>();
   const map = new Map<string, Set<string>>();

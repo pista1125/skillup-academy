@@ -213,6 +213,27 @@ export default function TermsPage() {
                 </ul>
               </AccordionContent>
             </AccordionItem>
+            <AccordionItem value="item-graduation" id="erettsegi-felkeszito" className="border-none bg-slate-50 dark:bg-slate-950/40 rounded-2xl px-6">
+              <AccordionTrigger className="hover:no-underline py-5 text-left font-black tracking-tight text-slate-800 dark:text-white flex items-center gap-3">
+                <div className="flex items-center gap-3">
+                  <GraduationCap className="w-5 h-5 text-purple-500" />
+                  <span>8/A. Érettségi felkészítő (egyszeri díj)</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 font-medium">
+                <p>Az online matematika érettségi felkészítő 1. és 2. témaköre, valamint szintenként az első próbaérettségi bejelentkezés után díjmentes. A többi témakör, próbaérettségi, gyakorlófeladat és videó egyszeri díj megfizetésével érhető el, közép- és emelt szinten egyaránt.</p>
+                <ul className="list-disc list-inside space-y-1 text-sm ml-2">
+                  <li><b>Díj:</b> a vásárláskor az oldalon feltüntetett összeg. A szolgáltató alanyi adómentes, így ez a fizetendő teljes ár. A vásárlás nem előfizetés, további terhelés nem történik. A fizetést a Stripe, Inc. kezeli; a fizetésről elektronikus számlát küldünk.</li>
+                  <li><b>A hozzáférés ideje:</b> a sikeres fizetéstől a vásárlást követő naptári év december 31-ig tart.</li>
+                  <li><b>Tartalom:</b> a videók folyamatosan készülnek el; a már elérhető videókat az altémák „Videótár” füle mutatja. A később megjelenő videók a hozzáférés ideje alatt külön díj nélkül megnézhetők.</li>
+                  <li><b>Személyes használat:</b> a hozzáférés egy fiókhoz tartozik, nem adható tovább; a videók nem tölthetők le és nem terjeszthetők.</li>
+                  <li><b>Élő órák:</b> az élő érettségi felkészítő órák teljes csomagjának megvásárlásával a hozzáférés külön díj nélkül jár. Ha a csomag teljes árát visszatérítjük, ez a hozzáférés megszűnik.</li>
+                  <li><b>Tanári licenc:</b> a tanári licenc az érettségi felkészítőre nem terjed ki.</li>
+                  <li><b>Kiskorú felhasználó</b> esetén a vásárlást szülő vagy gondviselő köti meg, illetve hagyja jóvá.</li>
+                  <li><b>Elállási jog:</b> a vásárló kifejezetten kéri a teljesítés azonnali megkezdését, és tudomásul veszi, hogy ezzel a 45/2014. (II. 26.) Korm. rendelet 29. § (1) bek. m) pontja szerint elveszíti a 14 napos elállási jogát.</li>
+                </ul>
+              </AccordionContent>
+            </AccordionItem>
             <AccordionItem value="item-9" className="border-none bg-slate-50 dark:bg-slate-950/40 rounded-2xl px-6">
               <AccordionTrigger className="hover:no-underline py-5 text-left font-black tracking-tight text-slate-800 dark:text-white flex items-center gap-3">
                 <div className="flex items-center gap-3">

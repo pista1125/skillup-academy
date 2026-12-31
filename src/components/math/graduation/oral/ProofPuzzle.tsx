@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
-import { CheckCircle2, Eye, Puzzle, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, Eye, Lock, Puzzle, RotateCcw, XCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { GraduationGate } from '@/components/paywall/GraduationPaywall';
+import { useEntitlements } from '@/contexts/EntitlementsContext';
+import { FREE_PROOF_COUNT, graduationUnlocked } from '@/lib/graduationPaywall';
 import { InlineMarkdown } from '../../admission/lesson/LessonMarkdown';
 import { findSubtopic, graduationBlocks, subtopicNumber } from '../registry';
 // Generálja: scratch/erettsegi/proofs/build-proofs.mjs (ágensek + check.mjs + lektor).
@@ -201,16 +204,23 @@ function ProofBoard({ proof, onSolved }: { proof: ProofItem; onSolved: () => voi
   );
 }
 
+/** A tételek a menü sorrendjében, nagy témakörönként. */
+const PROOF_GROUPS = graduationBlocks
+  .map((b) => ({ block: b, items: PROOFS.filter((p) => findSubtopic(p.subtopic)?.topic.block === b.id) }))
+  .filter((g) => g.items.length > 0);
+/** Vásárlás nélkül is kirakható: a menü első tételei. */
+export const FREE_PROOF_IDS = PROOF_GROUPS.flatMap((g) => g.items.map((p) => p.id)).slice(0, FREE_PROOF_COUNT);
+
 /** Szóbeli tételek menüpont: bizonyítás-kirakó tételválasztóval. */
 export function ProofPuzzlePage({ onOpenSubtopic }: { onOpenSubtopic: (subtopicId: string) => void }) {
   const [solved, setSolved] = useState<string[]>(readSolved);
-  const [activeId, setActiveId] = useState<string | undefined>(PROOFS[0]?.id);
+  const [activeId, setActiveId] = useState<string | undefined>(FREE_PROOF_IDS[0]);
+  const ent = useEntitlements();
+  const showLocks = !ent.graduation.loading && !graduationUnlocked(ent);
   const active = PROOFS.find((p) => p.id === activeId);
 
-  const groups = graduationBlocks
-    .map((b) => ({ block: b, items: PROOFS.filter((p) => findSubtopic(p.subtopic)?.topic.block === b.id) }))
-    .filter((g) => g.items.length > 0);
   const sub = active ? findSubtopic(active.subtopic) : undefined;
+  const locked = Boolean(active) && !FREE_PROOF_IDS.includes(active.id) && (ent.graduation.loading || !graduationUnlocked(ent));
 
   if (PROOFS.length === 0) return <div className="p-6 text-sm text-slate-600">A bizonyítás-kirakó hamarosan elkészül.</div>;
 
@@ -228,7 +238,7 @@ export function ProofPuzzlePage({ onOpenSubtopic }: { onOpenSubtopic: (subtopicI
 
       <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
         <nav className="space-y-3">
-          {groups.map((g) => (
+          {PROOF_GROUPS.map((g) => (
             <div key={g.block.id}>
               <div className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1 px-1">{g.block.title}</div>
               <div className="space-y-1">
@@ -244,6 +254,7 @@ export function ProofPuzzlePage({ onOpenSubtopic }: { onOpenSubtopic: (subtopicI
                     <span className="flex-1">
                       <InlineMarkdown>{p.title}</InlineMarkdown>
                     </span>
+                    {showLocks && !FREE_PROOF_IDS.includes(p.id) && <Lock className="w-3.5 h-3.5 shrink-0 opacity-60" aria-label="Fizetős tétel" />}
                     {solved.includes(p.id) && <CheckCircle2 className={cn('w-3.5 h-3.5 shrink-0', p.id === activeId ? 'text-white' : 'text-emerald-500')} />}
                   </button>
                 ))}
@@ -252,7 +263,7 @@ export function ProofPuzzlePage({ onOpenSubtopic }: { onOpenSubtopic: (subtopicI
           ))}
         </nav>
 
-        {active && (
+        {active && !locked && (
           <div className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5 md:p-6 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               {sub && (
@@ -279,6 +290,7 @@ export function ProofPuzzlePage({ onOpenSubtopic }: { onOpenSubtopic: (subtopicI
             />
           </div>
         )}
+        {active && locked && <GraduationGate free={false}>{null}</GraduationGate>}
       </div>
     </div>
   );

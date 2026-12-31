@@ -46,6 +46,20 @@ import {
   type NoticeKind as LiveNoticeKind,
   type MailSession,
 } from "./liveClasses";
+import {
+  AI_DAILY_LIMIT,
+  budapestDay,
+  graduationAccessLive,
+  graduationValidUntilMs,
+  isPaidVideoPath,
+  latestValidUntilMs,
+  readGraduationPricing,
+  type GraduationSource,
+  type GraduationSourceKind,
+} from "./graduationAccess";
+import { buildGraduationMail } from "./graduationMail";
+
+const GRADUATION_ITEM_LABEL = 'DiákZóna matematika érettségi felkészítő';
 
 if (!admin.apps.length) {
   admin.initializeApp();
@@ -226,9 +240,34 @@ export const generateMatchingPairs = onRequest({ cors: ALLOWED_ORIGINS }, async 
   }
 });
 
+/** Levon egyet a napi AI-keretből; false, ha elfogyott. (aiUsage: a kliens nem éri el) */
+async function takeAiQuota(uid: string): Promise<boolean> {
+  const ref = getDb().doc(`aiUsage/${uid}`);
+  const day = budapestDay(Date.now());
+  return getDb().runTransaction(async (tx) => {
+    const cur = await tx.get(ref);
+    const used = cur.get('day') === day ? Number(cur.get('count')) || 0 : 0;
+    if (used >= AI_DAILY_LIMIT) return false;
+    tx.set(ref, { day, count: used + 1 });
+    return true;
+  });
+}
+
 // 4. mathAiAssistant Cloud Function
 export const mathAiAssistant = onRequest({ cors: ALLOWED_ORIGINS }, async (req, res) => {
   try {
+    // Bejelentkezés és napi keret: a válaszok OpenAI-költséggel járnak.
+    const bearer = /^Bearer (.+)$/.exec(String(req.headers.authorization || ''))?.[1];
+    const caller = bearer ? await admin.auth().verifyIdToken(bearer).catch(() => null) : null;
+    if (!caller) {
+      res.status(401).json({ error: 'Az AI Korrepetitor használatához jelentkezz be!' });
+      return;
+    }
+    if (!(await takeAiQuota(caller.uid))) {
+      res.status(429).json({ error: `Elérted a napi ${AI_DAILY_LIMIT} kérdéses keretet. Holnap folytathatod!` });
+      return;
+    }
+
     const { messages = [], context = {} } = req.body || {};
     const { examType, topicTitle, subtopicTitle, levelOrGrade, brief } = context || {};
     const systemPrompt = buildMathTutorPrompt({
@@ -703,6 +742,21 @@ export const stripeWebhook = onRequest({ cors: true }, async (req, res) => {
   } catch (subErr: any) {
     logger.error('Subscription webhook handling failed:', event.type, event.id, subErr);
     res.status(500).send('Subscription handling failed');
+    return;
+  }
+
+  // Érettségi felkészítő: egyszeri vásárlás és visszatérítés. Hiba esetén 500 → a Stripe újraküldi (idempotens).
+  const isGraduationSale = event.type === 'checkout.session.completed'
+    && (event.data.object as Stripe.Checkout.Session).metadata?.kind === 'graduation';
+  if (isGraduationSale || event.type === 'charge.refunded') {
+    try {
+      if (event.type === 'charge.refunded') await handleGraduationRefund(event.data.object as Stripe.Charge);
+      else await handleGraduationPaid(event.data.object as Stripe.Checkout.Session);
+      res.json({ received: true });
+    } catch (gradErr: any) {
+      logger.error('Graduation webhook handling failed:', event.type, event.id, gradErr);
+      res.status(500).send('Graduation handling failed');
+    }
     return;
   }
 
@@ -1686,6 +1740,13 @@ async function handleLiveClassPaid(session: Stripe.Checkout.Session): Promise<vo
   await db.runTransaction(async (tx) => {
     const order = await tx.get(orderRef);
     if (order.exists && order.get('status') === 'paid') return;
+    // A teljes csomaghoz jár az érettségi felkészítő is (a tranzakcióban minden olvasás az írások elé kerül).
+    if (fullPackage) {
+      const access = await tx.get(graduationAccessRef(uid));
+      writeGraduationSource(tx, access, uid, {
+        add: { key: `live_${session.id}`, kind: 'live_package', validUntilMs: graduationValidUntilMs(session.created * 1000) },
+      });
+    }
     for (const id of ids) {
       tx.set(
         db.doc(`live_registrations/${liveRegistrationId(uid, id)}`),
@@ -1903,4 +1964,233 @@ export const adminSendLiveEmail = onCall({ cors: ALLOWED_ORIGINS }, async (reque
       .set({ lastNotice: { kind, count: emails.length, at: admin.firestore.FieldValue.serverTimestamp() } }, { merge: true });
   }
   return { sent: emails.length };
+});
+
+// ===========================================================================
+// 15. Érettségi felkészítő – egyszeri díj (logika és adatmodell: ./graduationAccess.ts)
+// ===========================================================================
+
+type GradSourceInput = { key: string; kind: GraduationSourceKind; validUntilMs: number };
+
+/** Jogcím hozzáadása (add) vagy visszavonása (revoke) egy tranzakcióban; a validUntil ezekből számolódik. */
+function writeGraduationSource(
+  tx: FirebaseFirestore.Transaction,
+  snap: FirebaseFirestore.DocumentSnapshot,
+  uid: string,
+  change: { add?: GradSourceInput; revoke?: string },
+): number | null {
+  const sources: Record<string, GraduationSource> = { ...(snap.get('sources') || {}) };
+  if (change.add) sources[change.add.key] = { kind: change.add.kind, validUntilMs: change.add.validUntilMs };
+  if (change.revoke && sources[change.revoke]) sources[change.revoke] = { ...sources[change.revoke], revoked: true };
+  const end = latestValidUntilMs(sources);
+  tx.set(snap.ref, {
+    uid,
+    sources,
+    validUntil: end === null ? null : admin.firestore.Timestamp.fromMillis(end),
+    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+  });
+  return end;
+}
+
+const graduationAccessRef = (uid: string) => getDb().doc(`graduationAccess/${uid}`);
+
+async function hasGraduationAccess(uid: string): Promise<boolean> {
+  return graduationAccessLive((await graduationAccessRef(uid).get()).get('validUntil')?.toMillis?.() ?? null);
+}
+
+// 15/a. createGraduationCheckout — egyszeri fizetés indítása.
+export const createGraduationCheckout = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'A vásárláshoz előbb jelentkezz be!');
+  const uid = request.auth.uid;
+  const db = getDb();
+  const config = (await db.doc('config/graduation').get()).data();
+  // Kikapcsolt fizetőfalnál csak az admin fizethet (sandbox-próbához).
+  if (config?.paywallEnabled !== true && !isAdminToken(request.auth.token)) {
+    throw new HttpsError('failed-precondition', 'A vásárlás még nem nyílt meg.');
+  }
+  if (await hasGraduationAccess(uid)) {
+    throw new HttpsError('already-exists', 'Az érettségi felkészítő már nyitva áll a fiókodban.');
+  }
+  const { price } = readGraduationPricing(config);
+  if (request.data?.expectedPrice !== price) {
+    throw new HttpsError('failed-precondition', 'Az ár időközben megváltozott. Frissítsd az oldalt!');
+  }
+  const email = typeof request.auth.token.email === 'string' ? request.auth.token.email : '';
+  if (!email) throw new HttpsError('failed-precondition', 'A fiókodhoz nem tartozik e-mail-cím.');
+  const name = typeof request.auth.token.name === 'string' ? request.auth.token.name : '';
+
+  // Dupla fizetés ellen: a korábbi, még nyitott fizetőoldalakat lezárjuk; ha valamelyik már kifizetett, nem indítunk újat.
+  const pending = await db.collection('graduationOrders').where('uid', '==', uid).where('status', '==', 'pending').get();
+  for (const d of pending.docs) {
+    const old = await getStripe().checkout.sessions.retrieve(d.id);
+    if (old.status === 'open') await getStripe().checkout.sessions.expire(d.id);
+    if (old.status === 'complete') {
+      throw new HttpsError('already-exists', 'A korábbi fizetésed feldolgozása folyamatban van. Frissítsd az oldalt pár perc múlva!');
+    }
+    await d.ref.set({ status: 'expired' }, { merge: true });
+  }
+
+  const origin = pickOrigin(request.rawRequest?.headers?.origin, ALLOWED_ORIGINS);
+  const metadata = { kind: 'graduation', uid, name: name.slice(0, 200), amount: String(price) };
+  const session = await getStripe().checkout.sessions.create({
+    mode: 'payment',
+    payment_method_types: ['card'],
+    customer_email: email,
+    client_reference_id: uid,
+    billing_address_collection: 'required',
+    locale: 'hu',
+    line_items: [{
+      quantity: 1,
+      price_data: {
+        currency: 'huf',
+        unit_amount: price * 100, // a Stripe fillérben várja
+        product_data: { name: GRADUATION_ITEM_LABEL, description: 'Közép- és emelt szint, egyszeri díj (nem előfizetés)' },
+      },
+    }],
+    payment_intent_data: { description: GRADUATION_ITEM_LABEL, metadata },
+    metadata,
+    success_url: `${origin}/erettsegi?vasarlas=success`,
+    cancel_url: `${origin}/erettsegi?vasarlas=cancelled`,
+  });
+  if (!session.url) throw new HttpsError('internal', 'Nem sikerült elindítani a fizetést.');
+  await db.doc(`graduationOrders/${session.id}`).set({
+    uid, email, name, amount: price, status: 'pending', createdAt: admin.firestore.FieldValue.serverTimestamp(),
+  });
+  return { url: session.url };
+});
+
+/**
+ * 15/b. Sikeres fizetés (stripeWebhook hívja). Idempotens: a hozzáférés tranzakcióban nyílik meg,
+ * a számlát és a leveleket jelzők védik, így újraküldéskor csak a hiányzó lépés fut le.
+ */
+async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<void> {
+  if (session.payment_status !== 'paid') {
+    logger.warn('Graduation checkout not paid yet:', session.id, session.payment_status);
+    return;
+  }
+  const md = session.metadata || {};
+  const uid = md.uid;
+  if (!uid) throw new Error(`Graduation checkout missing uid: ${session.id}`);
+  const FieldValue = admin.firestore.FieldValue;
+  const orderRef = getDb().doc(`graduationOrders/${session.id}`);
+  const email = session.customer_details?.email || session.customer_email || '';
+  const name = session.customer_details?.name || md.name || '';
+  const amount = hufFromStripeAmount(session.amount_total ?? 0) || Number(md.amount) || 0;
+  const validUntilMs = graduationValidUntilMs(session.created * 1000);
+
+  const refunded = await getDb().runTransaction(async (tx) => {
+    const [order, access] = await Promise.all([tx.get(orderRef), tx.get(graduationAccessRef(uid))]);
+    if (order.get('status') === 'refunded') return true; // késve újraküldött esemény ne nyissa meg újra
+    if (order.get('status') === 'paid') return false;
+    writeGraduationSource(tx, access, uid, { add: { key: session.id, kind: 'purchase', validUntilMs } });
+    tx.set(orderRef, {
+      uid, email, name, amount, status: 'paid', paidAt: FieldValue.serverTimestamp(),
+      stripePaymentIntentId: typeof session.payment_intent === 'string' ? session.payment_intent : '',
+    }, { merge: true });
+    return false;
+  });
+  if (refunded) return;
+
+  const order = (await orderRef.get()).data() || {};
+  const address = session.customer_details?.address || undefined;
+
+  if (!order.invoiceId && !order.invoiceError) {
+    const inv = await createSzamlazzInvoice({
+      studentName: name || 'Vásárló', studentEmail: email, topic: GRADUATION_ITEM_LABEL, amount,
+      itemLabel: GRADUATION_ITEM_LABEL, unit: 'db', address,
+    });
+    if (inv.success && inv.invoiceId) {
+      order.invoiceId = inv.invoiceId;
+      order.invoiceUrl = inv.invoiceUrl || null;
+      await orderRef.set({ invoiceId: inv.invoiceId, invoiceUrl: inv.invoiceUrl || null }, { merge: true });
+    } else {
+      logger.error('Graduation invoice failed:', session.id, inv.error);
+      await orderRef.set({ invoiceError: inv.error || 'ismeretlen hiba' }, { merge: true });
+    }
+  }
+
+  if (!order.confirmationSentAt && email) {
+    await liveMailer().sendMail({
+      from: '"DiákZóna" <kapcsolat@diakzona.hu>',
+      replyTo: 'kapcsolat@diakzona.hu',
+      to: email,
+      bcc: ['kapcsolat@diakzona.hu'],
+      subject: '✅ Sikeres vásárlás – DiákZóna érettségi felkészítő',
+      html: buildGraduationMail({ name, amount, validUntilMs }),
+    });
+    await orderRef.set({ confirmationSentAt: FieldValue.serverTimestamp() }, { merge: true });
+  }
+
+  if (order.invoiceId && !order.invoiceEmailSentAt && email) {
+    await sendInvoiceEmailInternal({
+      toEmail: email, studentName: name || 'Vásárló', invoiceId: order.invoiceId, invoiceUrl: order.invoiceUrl || undefined, amount,
+      productLabel: GRADUATION_ITEM_LABEL, subjectLabel: 'DiákZóna érettségi felkészítő',
+      billingAddressString: address
+        ? [address.postal_code, address.city, address.line1, address.line2, address.country || 'HU'].filter(Boolean).join(', ')
+        : undefined,
+    });
+    await orderRef.set({ invoiceEmailSentAt: FieldValue.serverTimestamp() }, { merge: true });
+  }
+}
+
+/** 15/c. Teljes visszatérítés: az adott vásárlásból (vagy élő csomagból) származó hozzáférés megszűnik. */
+async function handleGraduationRefund(charge: Stripe.Charge): Promise<void> {
+  const pi = typeof charge.payment_intent === 'string' ? charge.payment_intent : charge.payment_intent?.id;
+  if (!charge.refunded || !pi) return; // részleges visszatérítésnél a hozzáférés marad
+  const db = getDb();
+  const [own, live] = await Promise.all([
+    db.collection('graduationOrders').where('stripePaymentIntentId', '==', pi).get(),
+    db.collection('live_orders').where('stripePaymentIntentId', '==', pi).get(),
+  ]);
+  const revoke = async (order: FirebaseFirestore.QueryDocumentSnapshot, key: string, mark: boolean) => {
+    const uid = String(order.get('uid') || '');
+    if (!uid) return;
+    await db.runTransaction(async (tx) => {
+      const access = await tx.get(graduationAccessRef(uid));
+      if (access.exists) writeGraduationSource(tx, access, uid, { revoke: key });
+      if (mark) tx.set(order.ref, { status: 'refunded', refundedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    });
+  };
+  for (const d of own.docs) await revoke(d, d.id, true);
+  for (const d of live.docs) await revoke(d, `live_${d.id}`, false);
+}
+
+// 15/d. adminSetGraduationAccess — kézi hozzáférés-adás / visszavonás (csak admin).
+export const adminSetGraduationAccess = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
+  const adminAuth = requireAdmin(request);
+  const uid = String(request.data?.uid || '');
+  const grant = request.data?.grant === true;
+  if (!uid || uid.includes('/')) throw new HttpsError('invalid-argument', 'Hiányzó felhasználó.');
+  await admin.auth().getUser(uid).catch(() => {
+    throw new HttpsError('not-found', 'Nincs ilyen felhasználó.');
+  });
+  const end = await getDb().runTransaction(async (tx) => {
+    const access = await tx.get(graduationAccessRef(uid));
+    return writeGraduationSource(tx, access, uid, grant
+      ? { add: { key: 'admin', kind: 'admin', validUntilMs: graduationValidUntilMs(Date.now()) } }
+      : { revoke: 'admin' });
+  });
+  await getDb().collection('adminAuditLog').add({
+    action: grant ? 'grantGraduationAccess' : 'revokeGraduationAccess',
+    targetUid: uid, adminUid: adminAuth.uid, createdAt: admin.firestore.FieldValue.serverTimestamp(),
+  });
+  return { validUntilMs: end };
+});
+
+// 15/e. getGraduationVideoUrl — 4 óráig élő, aláírt link egy fizetős videóhoz.
+export const getGraduationVideoUrl = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
+  const path = request.data?.path;
+  if (!isPaidVideoPath(path)) throw new HttpsError('invalid-argument', 'Érvénytelen videó.');
+  const enabled = (await getDb().doc('config/graduation').get()).get('paywallEnabled') === true;
+  if (enabled) {
+    if (!request.auth) throw new HttpsError('unauthenticated', 'A videóhoz előbb jelentkezz be!');
+    const uid = request.auth.uid;
+    const ok = isAdminToken(request.auth.token)
+      || (await hasGraduationAccess(uid))
+      || isApprovedTeacherProfile((await getDb().doc(`profiles/${uid}`).get()).data() as any);
+    if (!ok) throw new HttpsError('permission-denied', 'Ez a videó az érettségi felkészítő megvásárlása után nézhető meg.');
+  }
+  const [url] = await admin.storage().bucket('diakzona.firebasestorage.app').file(path)
+    .getSignedUrl({ version: 'v4', action: 'read', expires: Date.now() + 4 * 60 * 60 * 1000 });
+  return { url };
 });

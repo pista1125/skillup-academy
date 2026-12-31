@@ -10,6 +10,7 @@ import {
   subscriptionGrantsAccess,
   teacherGrantActive,
 } from '@/lib/access';
+import { readGraduationPricing, graduationAccessLive, type GraduationPricing } from '@/lib/graduationPaywall';
 
 interface EntitlementsState extends AccessContext {
   /** Amíg az első adatok nem érkeztek meg, a zárt tartalom helyén töltés látszik. */
@@ -18,6 +19,17 @@ interface EntitlementsState extends AccessContext {
   teacherGrant: TeacherGrantRecord | null;
   /** Használta-e már a fiók a 7 napos próbaidőt. */
   trialUsed: boolean;
+  /** Érettségi felkészítő: külön kapcsoló, egyszeri díj (config/graduation, graduationAccess/{uid}). */
+  graduation: GraduationEntitlement;
+}
+
+export interface GraduationEntitlement {
+  loading: boolean;
+  paywallEnabled: boolean;
+  pricing: GraduationPricing;
+  /** Vásárlással, élő csomaggal vagy kézzel kapott, még élő hozzáférés. */
+  hasAccess: boolean;
+  validUntilMs: number | null;
 }
 
 const EMPTY: EntitlementsState = {
@@ -29,6 +41,7 @@ const EMPTY: EntitlementsState = {
   subscriptions: [],
   teacherGrant: null,
   trialUsed: false,
+  graduation: { loading: true, paywallEnabled: false, pricing: readGraduationPricing(undefined), hasAccess: false, validUntilMs: null },
 };
 
 const EntitlementsContext = createContext<EntitlementsState>(EMPTY);
@@ -43,6 +56,9 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [subscriptions, setSubscriptions] = useState<SubscriptionRecord[] | null>(null);
   const [teacherGrant, setTeacherGrant] = useState<TeacherGrantRecord | null | undefined>(undefined);
   const [trialUsed, setTrialUsed] = useState(false);
+  const [gradConfig, setGradConfig] = useState<Record<string, unknown> | null>(null);
+  /** undefined: még töltődik */
+  const [gradUntil, setGradUntil] = useState<number | null | undefined>(undefined);
   // Percenként újraszámoljuk az időfüggő jogosultságokat (próbaidő vége, türelmi idő).
   const [now, setNow] = useState(() => Date.now());
 
@@ -62,6 +78,28 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       }
     );
   }, []);
+
+  // Az érettségi fizetőfal kapcsolója és ára. Hiba esetén itt is nyitva hagyjuk az oldalt.
+  useEffect(() => {
+    return onSnapshot(
+      doc(db, 'config', 'graduation'),
+      (snap) => setGradConfig(snap.data() ?? {}),
+      () => setGradConfig({})
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!uid) {
+      setGradUntil(null);
+      return;
+    }
+    setGradUntil(undefined);
+    return onSnapshot(
+      doc(db, 'graduationAccess', uid),
+      (snap) => setGradUntil(ms(snap.data()?.validUntil)),
+      () => setGradUntil(null)
+    );
+  }, [uid]);
 
   useEffect(() => {
     if (!uid) {
@@ -140,8 +178,15 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       subscriptions: subs,
       teacherGrant: teacherGrant ?? null,
       trialUsed,
+      graduation: {
+        loading: authLoading || gradConfig === null || (Boolean(uid) && gradUntil === undefined),
+        paywallEnabled: gradConfig?.paywallEnabled === true,
+        pricing: readGraduationPricing(gradConfig ?? undefined, now),
+        hasAccess: graduationAccessLive(gradUntil, now),
+        validUntilMs: gradUntil ?? null,
+      },
     };
-  }, [authLoading, isAdmin, now, paywallEnabled, profile?.teacher_status, subscriptions, teacherGrant, trialUsed, uid]);
+  }, [authLoading, gradConfig, gradUntil, isAdmin, now, paywallEnabled, profile?.teacher_status, subscriptions, teacherGrant, trialUsed, uid]);
 
   return <EntitlementsContext.Provider value={value}>{children}</EntitlementsContext.Provider>;
 };

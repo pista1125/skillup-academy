@@ -37,7 +37,8 @@ for (let i = 0; i < args.length; i += 2) {
   await fetch(`https://storage.googleapis.com/storage/v1/b/${BUCKET}/o/${encodeURIComponent(dest)}`, {
     method: 'PATCH',
     headers: { authorization: `Bearer ${access_token}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ cacheControl: 'public, max-age=86400' }),
+    // a fizetős videó ne kerüljön közös gyorsítótárba
+    body: JSON.stringify({ cacheControl: dest.startsWith('fizetos/') ? 'private, max-age=14400' : 'public, max-age=86400' }),
   });
   console.log(`✓ ${dest}  (${(Number(meta.size) / 1048576).toFixed(1)} MB, ${meta.contentType})`);
 }

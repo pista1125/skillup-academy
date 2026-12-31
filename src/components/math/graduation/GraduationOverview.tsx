@@ -1,4 +1,6 @@
-import { Clock, FileText, Target } from 'lucide-react';
+import { Clock, FileText, Lock, Target } from 'lucide-react';
+import { useEntitlements } from '@/contexts/EntitlementsContext';
+import { graduationUnlocked, isFreeGraduationTopic } from '@/lib/graduationPaywall';
 import { EXAM_FORMAT } from './examFormat';
 import { graduationBlocks, graduationTopics, visibleSubtopics } from './registry';
 import { GRAD_LEVEL_LABEL, hasContent, type GradLevel } from './types';
@@ -15,6 +17,8 @@ export function GraduationOverview({
   onOpenSection: (section: 'papers' | 'mock' | 'tools') => void;
 }) {
   const format = EXAM_FORMAT[level];
+  const ent = useEntitlements();
+  const showLocks = !ent.graduation.loading && !graduationUnlocked(ent);
 
   return (
     <div className="p-6 max-w-5xl mx-auto w-full space-y-8 text-left">
@@ -99,7 +103,8 @@ export function GraduationOverview({
                           <span className="w-5 text-center shrink-0">{t.icon}</span>
                           <span className="truncate font-semibold">{t.title}</span>
                         </span>
-                        <span className="text-[10px] font-bold text-slate-400 shrink-0 tabular-nums">
+                        <span className="flex items-center gap-1 text-[10px] font-bold text-slate-500 shrink-0 tabular-nums">
+                          {showLocks && (isFreeGraduationTopic(t.id) ? <span className="text-emerald-700">Ingyenes ·</span> : <Lock className="w-3 h-3" aria-label="Fizetős témakör" />)}
                           {done > 0 ? `${done}/${subs.length} kész` : `${subs.length} altéma`}
                         </span>
                       </button>

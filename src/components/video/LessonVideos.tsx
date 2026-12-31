@@ -72,8 +72,8 @@ export function LessonVideoCards({
  * Sáv az elméleti tananyag tetején („Nézd meg videón”). A TheoryTemplate-ek a documentId-juk
  * alapján automatikusan megjelenítik; videó nélkül nem látszik.
  */
-export function LessonVideoBanner({ lessonId }: { lessonId: string | undefined }) {
-  const videos = getLessonVideos(lessonId);
+export function LessonVideoBanner({ lessonId, level }: { lessonId: string | undefined; level?: 'kozep' | 'emelt' }) {
+  const videos = getLessonVideos(lessonId, level);
   const [open, setOpen] = useState<LessonVideo | null>(null);
   if (videos.length === 0) return null;
   return (

@@ -227,7 +227,7 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
         <PriceCard
           title={`Teljes csomag (${fullCount} óra)`}
           price={settings.priceFull}
-          note={fullSaving > 0 ? `${formatFt(fullSaving)} megtakarítás az egyenkénti árhoz képest.` : 'Az összes hátralévő óra.'}
+          note={`${fullSaving > 0 ? `${formatFt(fullSaving)} megtakarítás az egyenkénti árhoz képest.` : 'Az összes hátralévő óra.'} Ajándék: a teljes online érettségi felkészítő.`}
           action={purchasable.length > 0 ? { label: 'Mindet kiválasztom', onClick: selectAll } : undefined}
         />
       </section>

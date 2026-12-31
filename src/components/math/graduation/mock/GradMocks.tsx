@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
-import { ClipboardList, Cloud, Play, RotateCcw, Timer, TrendingUp, X } from 'lucide-react';
+import { ChevronLeft, ClipboardList, Cloud, Lock, Play, RotateCcw, Timer, TrendingUp, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { GraduationGate } from '@/components/paywall/GraduationPaywall';
+import { useEntitlements } from '@/contexts/EntitlementsContext';
+import { FREE_MOCK_INDEX, decideGraduation } from '@/lib/graduationPaywall';
 import { useGradExamAttempts, type GradExamAttempt } from '../archive/examResults';
 import { pctTone } from '../archive/GradExamSession';
 import { EXAM_RULES, estimatedGrade } from '../archive/ohExams';
@@ -18,6 +21,8 @@ const INTRO: Record<GradLevel, string> = {
 
 /** „Próbaérettségi” menüpont: a saját feladatsorok, a félbehagyott írás, az eredmények és a témakörönkénti kép. */
 export function GradMocks({ level, onOpenSubtopic }: { level: GradLevel; onOpenSubtopic: (id: string) => void }) {
+  const ent = useEntitlements();
+  const accessTo = (e: GradMockExam) => decideGraduation(e.index === FREE_MOCK_INDEX, ent);
   const exams = gradMocksFor(level);
   const { attempts: all, save, signedIn } = useGradExamAttempts();
   const [running, setRunning] = useState<GradMockExam | null>(null);
@@ -33,6 +38,18 @@ export function GradMocks({ level, onOpenSubtopic }: { level: GradLevel; onOpenS
     [all, level],
   );
   const rows = useMemo(() => gradTopicRows(mine), [mine]);
+
+  if (running && (ent.graduation.loading || accessTo(running) !== 'allowed'))
+    return (
+      <div className="space-y-2 text-left">
+        <button onClick={() => setRunning(null)} className="inline-flex items-center gap-1 text-sm font-bold text-slate-600 hover:text-slate-900">
+          <ChevronLeft className="w-4 h-4" /> Vissza a próbaérettségikhez
+        </button>
+        <GraduationGate free={running.index === FREE_MOCK_INDEX} title={`${running.index}. próbaérettségi, ${GRAD_LEVEL_LABEL[level].toLowerCase()}`}>
+          {null}
+        </GraduationGate>
+      </div>
+    );
 
   if (running) return <GradMockRunner key={gradMockKey(running)} exam={running} onExit={() => setRunning(null)} onSave={save} onOpenSubtopic={onOpenSubtopic} />;
 
@@ -64,6 +81,7 @@ export function GradMocks({ level, onOpenSubtopic }: { level: GradLevel; onOpenS
           const best = full.length ? Math.max(...full.map((x) => x.attempt.total)) : null;
           const pending = readMockSession(key);
           const rules = EXAM_RULES[e.level];
+          const paid = !ent.graduation.loading && accessTo(e) === 'buy';
           return (
             <section key={key} className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
@@ -112,10 +130,13 @@ export function GradMocks({ level, onOpenSubtopic }: { level: GradLevel; onOpenS
                   setViewing(null);
                   setRunning(e);
                 }}
-                className="mt-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3 py-2.5 text-sm font-black text-white"
+                className={cn(
+                  'mt-auto inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-black text-white',
+                  paid ? 'bg-purple-600 hover:bg-purple-700' : 'bg-emerald-600 hover:bg-emerald-700',
+                )}
               >
-                {best !== null && !pending ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                {pending ? 'Folytatom' : best !== null ? 'Újra megírom' : 'Megírom'}
+                {paid ? <Lock className="w-4 h-4" /> : best !== null && !pending ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                {paid ? 'Megnyitom a teljes felkészítővel' : pending ? 'Folytatom' : best !== null ? 'Újra megírom' : 'Megírom'}
               </button>
             </section>
           );

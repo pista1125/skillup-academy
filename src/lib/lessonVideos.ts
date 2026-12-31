@@ -21,6 +21,8 @@ export interface LessonVideoChapter {
 export interface LessonVideo {
   id: string;
   kind: LessonVideoKind;
+  /** érettségi: melyik szinthez tartozik; ha hiányzik, mindkettőnél látszik */
+  level?: 'kozep' | 'emelt';
   title: string;
   /** Storage-útvonal, pl. `videok/8_osztaly/8_01_logikai_feladatok.mp4` */
   video: string;
@@ -39,13 +41,16 @@ const storageUrl = (path: string, v: number) =>
   `${FIREBASE_STORAGE_BASE}/${encodeURIComponent(path)}?alt=media&v=${v}`;
 
 export const videoUrl = (v: LessonVideo) => storageUrl(v.video, v.duration);
+/** Fizetős videó: nincs nyilvános címe, a lejátszó aláírt linket kér hozzá (getGraduationVideoUrl). */
+export const isPaidVideo = (v: LessonVideo) => v.video.startsWith('fizetos/');
 export const posterUrl = (v: LessonVideo) => (v.poster ? storageUrl(v.poster, v.duration) : undefined);
 
 const REGISTRY = data as unknown as Record<string, LessonVideo[]>;
 
-export function getLessonVideos(lessonId: string | undefined): LessonVideo[] {
+export function getLessonVideos(lessonId: string | undefined, level?: 'kozep' | 'emelt'): LessonVideo[] {
   if (!lessonId) return [];
-  return REGISTRY[lessonId] ?? [];
+  const all = REGISTRY[lessonId] ?? [];
+  return level ? all.filter((v) => !v.level || v.level === level) : all;
 }
 
 export const VIDEO_KIND_LABEL: Record<LessonVideoKind, string> = {

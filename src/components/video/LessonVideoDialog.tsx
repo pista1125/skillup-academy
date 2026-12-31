@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { ListVideo, PlayCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { LessonVideo, VIDEO_KIND_LABEL, formatTime, posterUrl, videoUrl } from '@/lib/lessonVideos';
+import { LessonVideo, VIDEO_KIND_LABEL, formatTime, isPaidVideo, posterUrl, videoUrl } from '@/lib/lessonVideos';
+import { fetchPaidVideoUrl } from '@/services/graduationPurchaseService';
 
 const POS_KEY = (id: string) => `diakzona:video-pos:${id}`;
 
@@ -47,6 +48,20 @@ function Player({ video }: { video: LessonVideo }) {
     return p > 10 && p < video.duration - 15 ? p : 0;
   });
   const lastSaved = useRef(0);
+  const [src, setSrc] = useState<string | undefined>(() => (isPaidVideo(video) ? undefined : videoUrl(video)));
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isPaidVideo(video)) return;
+    let alive = true;
+    fetchPaidVideoUrl(video.video).then(
+      (url) => alive && setSrc(url),
+      (err: Error) => alive && setLoadError(err.message),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [video]);
 
   const activeIdx = useMemo(() => {
     let idx = 0;
@@ -91,7 +106,7 @@ function Player({ video }: { video: LessonVideo }) {
             ref={ref}
             key={video.id}
             className="absolute inset-0 w-full h-full"
-            src={videoUrl(video)}
+            src={src}
             poster={posterUrl(video)}
             controls
             autoPlay
@@ -102,7 +117,12 @@ function Player({ video }: { video: LessonVideo }) {
             onTimeUpdate={onTimeUpdate}
             onEnded={() => writePos(video.id, 0)}
           />
-          {resumeAt > 0 && (
+          {loadError && (
+            <div role="alert" className="absolute inset-0 flex items-center justify-center bg-slate-900/90 p-6 text-center text-sm font-bold text-white">
+              {loadError}
+            </div>
+          )}
+          {resumeAt > 0 && !loadError && (
             <div className="absolute left-3 bottom-16 sm:bottom-20 flex flex-wrap items-center gap-2 rounded-xl bg-slate-900/90 text-white text-xs sm:text-sm px-3 py-2 shadow-lg">
               <span>Legutóbb itt tartottál: <b>{formatTime(resumeAt)}</b></span>
               <button

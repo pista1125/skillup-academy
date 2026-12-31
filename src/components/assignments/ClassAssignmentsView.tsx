@@ -3,6 +3,7 @@ import { CalendarClock, CheckCircle2, ChevronDown, ChevronRight, CircleDashed, C
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
+import { useEntitlements } from '@/contexts/EntitlementsContext';
 import type { TeacherClass } from '@/services/teacherClassService';
 import { subscribeClassProgress, type QuizProgressRecord } from '@/services/quizProgressService';
 import { gradeFromClassName } from '@/components/paywall/TeacherLicense';
@@ -359,6 +360,7 @@ function AssignmentEditor({
   const topics = [...new Set(gradeLessons.map((l) => l.topicTitle))];
   const topicLessons = gradeLessons.filter((l) => l.topicTitle === (topic || topics[0]));
   const admOpts = useMemo(() => admissionQuizOptions(examType), [examType]);
+  const gradLocks = useEntitlements().graduation.paywallEnabled;
   const gradOpts = useMemo(() => graduationQuizOptions(gradLevel), [gradLevel]);
   const examOpts = kind === 'mock' ? mockOptions(examType) : ohOptions(examType);
 
@@ -512,6 +514,11 @@ function AssignmentEditor({
                   <option key={l} value={l}>{gradDifficultyName(l)} szint</option>
                 ))}
               </select>
+              {gradLocks && (
+                <span className="basis-full text-xs text-amber-700 dark:text-amber-400">
+                  A 3–16. témakör kvízeit csak azok a diákok tudják megoldani, akik megvásárolták az érettségi felkészítőt. Az 1–2. témakör mindenkinek ingyenes.
+                </span>
+              )}
             </>
           ) : kind === 'lesson' ? (
             <>

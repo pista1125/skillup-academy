@@ -9,6 +9,10 @@
  *   node scripts/video/prepare-video.mjs "../video_vago/oktato_videok/8_osztaly/01_logikai_feladatok/01_altema" \
  *        --lesson grade-8-szamok-betuk-logika-feladatok
  *
+ * Érettségi (a szintet és a fajtát a mappa neve adja: tananyag, feladatmegoldas, emelt_tananyag, emelt_feladatmegoldas):
+ *   node scripts/video/prepare-video.mjs "../video_vago/oktato_videok/erettsegi/03_x/01_y/tananyag" --lesson e-oszthatosag
+ *   A 3–16. témakör videója a zárt fizetos/erettsegi/ mappába kerül, a borítóképe nyilvános marad.
+ *
  * Mit csinál:
  *   1. megkeresi a kész videót (az `elonezet.mp4`-en kívüli .mp4),
  *   2. ha kell, újracsomagolja gyors indításra (faststart, újrakódolás nélkül),
@@ -44,7 +48,11 @@ const opt = (name) => {
 if (!dir) die('Add meg az altéma mappáját. Lásd a fájl elején a használatot.');
 const lesson = opt('lesson');
 if (!lesson) die('Hiányzik a --lesson <documentId>.');
-const kind = opt('kind') ?? 'magyarazo';
+const isGraduation = path.resolve(dir).split(path.sep).includes('erettsegi');
+const leaf = path.basename(path.resolve(dir));
+if (isGraduation && !/^(emelt_)?(tananyag|feladatmegoldas)$/.test(leaf)) die('Érettséginél a tananyag / feladatmegoldas / emelt_… mappát add meg.');
+const kind = opt('kind') ?? (isGraduation && leaf.endsWith('feladatmegoldas') ? 'gyakorlo' : 'magyarazo');
+const level = isGraduation ? (leaf.startsWith('emelt_') ? 'emelt' : 'kozep') : undefined;
 if (!['magyarazo', 'gyakorlo'].includes(kind)) die('A --kind értéke magyarazo vagy gyakorlo lehet.');
 const posterAt = Number(opt('poster-at') ?? 2);
 
@@ -52,14 +60,29 @@ const srcDir = path.resolve(dir);
 if (!fs.existsSync(srcDir)) die(`Nincs ilyen mappa: ${srcDir}`);
 
 // ---- videó ----------------------------------------------------------------
-const mp4s = fs.readdirSync(srcDir).filter((f) => f.toLowerCase().endsWith('.mp4') && f !== 'elonezet.mp4');
-if (mp4s.length !== 1) die(`Pontosan egy kész .mp4-et várok (elonezet.mp4-en kívül), ezt találtam: ${mp4s.join(', ') || 'semmit'}`);
+const mp4s = fs.readdirSync(srcDir).filter((f) => f.toLowerCase().endsWith('.mp4') && !['elonezet.mp4', 'proba.mp4'].includes(f));
+if (mp4s.length !== 1) die(`Pontosan egy kész .mp4-et várok (az elonezet.mp4 és a proba.mp4 nem számít), ezt találtam: ${mp4s.join(', ') || 'semmit'}`);
 const srcVideo = path.join(srcDir, mp4s[0]);
-const id = path.basename(mp4s[0], '.mp4');
+// érettséginél az azonosító az altémából és a mappából jön, így szintenként és fajtánként egyedi
+const id = isGraduation ? `${lesson}_${leaf}`.replace(/[^A-Za-z0-9_-]/g, '_') : path.basename(mp4s[0], '.mp4');
+
+/** Az altéma témaköre a forrásból; csak az 1–2. témakör videói nyilvánosak (= src/lib/graduationPaywall.ts). */
+function isFreeGraduationLesson() {
+  const topicsDir = path.join(ROOT, 'src/components/math/graduation/topics');
+  for (const topic of fs.readdirSync(topicsDir)) {
+    const tdir = path.join(topicsDir, topic);
+    if (!fs.statSync(tdir).isDirectory()) continue;
+    for (const sub of fs.readdirSync(tdir)) {
+      const f = path.join(tdir, sub, 'index.ts');
+      if (fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes(`id: '${lesson}'`)) return /^0[12]-/.test(topic);
+    }
+  }
+  die(`Nincs ilyen érettségi altéma: ${lesson}`);
+}
 
 // évfolyam-mappa az útvonalból (pl. 8_osztaly)
-const gradeFolder = srcDir.split(path.sep).find((p) => /^\d+_osztaly$/.test(p));
-if (!gradeFolder) die('Az útvonalban nem találok „<N>_osztaly” mappát.');
+const gradeFolder = isGraduation ? 'erettsegi' : srcDir.split(path.sep).find((p) => /^\d+_osztaly$/.test(p));
+if (!gradeFolder) die('Az útvonalban nem találok „<N>_osztaly” vagy „erettsegi” mappát.');
 
 const ffprobe = (...a) => execFileSync('ffprobe', ['-v', 'error', ...a], { encoding: 'utf8' }).trim();
 const duration = Math.round(Number(ffprobe('-show_entries', 'format=duration', '-of', 'csv=p=0', srcVideo)) * 10) / 10;
@@ -136,6 +159,7 @@ if (chapters[0] && chapters[0].start === 0) chapters[0].title = 'Bevezetés';
 
 // ---- nyilvántartás --------------------------------------------------------
 const storageDir = `videok/${gradeFolder}`;
+const videoDir = isGraduation && !isFreeGraduationLesson() ? 'fizetos/erettsegi' : storageDir;
 const registry = fs.existsSync(REGISTRY) ? JSON.parse(fs.readFileSync(REGISTRY, 'utf8')) : {};
 const list = (registry[lesson] ??= []);
 const existing = list.find((v) => v.id === id);
@@ -143,8 +167,9 @@ const title = opt('title') ?? existing?.title ?? titles.get(1) ?? id;
 const entry = {
   id,
   kind,
+  ...(level ? { level } : {}),
   title,
-  video: `${storageDir}/${id}.mp4`,
+  video: `${videoDir}/${id}.mp4`,
   poster: `${storageDir}/${id}.jpg`,
   duration,
   chapters,
@@ -161,8 +186,8 @@ console.log(`✓ nyilvántartás frissítve: ${path.relative(ROOT, REGISTRY)} �
 
 const mb = (f) => (fs.statSync(f).size / 1024 / 1024).toFixed(1);
 console.log(`
-Feltöltés (${mb(outVideo)} MB videó + borítókép → ${storageDir}/):
-  node scripts/video/upload-to-storage.mjs "${outPoster}" ${storageDir}/${id}.jpg "${outVideo}" ${storageDir}/${id}.mp4
-Utána a GradeNView-ba: <LessonVideoCards lessonId="${lesson}" kind="${kind}" />
-  sorrend: magyarázó videó → Tananyag → gyakorló videó → Kvíz; commit + push.
+Feltöltés (${mb(outVideo)} MB videó + borítókép → ${videoDir}/):
+  node scripts/video/upload-to-storage.mjs "${outPoster}" ${storageDir}/${id}.jpg "${outVideo}" ${videoDir}/${id}.mp4
+${isGraduation ? 'Az érettségi Videótár fülén magától megjelenik; commit + push.' : `Utána a GradeNView-ba: <LessonVideoCards lessonId="${lesson}" kind="${kind}" />
+  sorrend: magyarázó videó → Tananyag → gyakorló videó → Kvíz; commit + push.`}
 `);

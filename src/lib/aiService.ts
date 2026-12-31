@@ -54,6 +54,11 @@ export async function invokeAiFunction(name: string, payload: any): Promise<{ da
       const data = await cloudResp.json();
       return { data, error: null };
     }
+    // Bejelentkezés vagy napi keret hiánya: ezt a diáknak kell látnia, nem a tartalék választ.
+    if (name === 'math-ai-assistant' && (cloudResp.status === 401 || cloudResp.status === 429)) {
+      const body = await cloudResp.json().catch(() => null);
+      return { data: null, error: { message: body?.error || 'Az AI Korrepetitor most nem elérhető.' } };
+    }
   } catch (cloudErr) {
     console.warn(`Cloud function ${endpointName} fetch failed:`, cloudErr);
   }
