@@ -18,7 +18,7 @@ export function GraduationOverview({
 }) {
   const format = EXAM_FORMAT[level];
   const ent = useEntitlements();
-  const showLocks = !ent.graduation.loading && !graduationUnlocked(ent);
+  const showLocks = !ent.graduation.loading && !graduationUnlocked(ent, level);
 
   return (
     <div className="p-6 max-w-5xl mx-auto w-full space-y-8 text-left">

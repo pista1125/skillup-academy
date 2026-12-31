@@ -216,11 +216,11 @@ export function ProofPuzzlePage({ onOpenSubtopic }: { onOpenSubtopic: (subtopicI
   const [solved, setSolved] = useState<string[]>(readSolved);
   const [activeId, setActiveId] = useState<string | undefined>(FREE_PROOF_IDS[0]);
   const ent = useEntitlements();
-  const showLocks = !ent.graduation.loading && !graduationUnlocked(ent);
+  const showLocks = !ent.graduation.loading && !graduationUnlocked(ent, 'emelt');
   const active = PROOFS.find((p) => p.id === activeId);
 
   const sub = active ? findSubtopic(active.subtopic) : undefined;
-  const locked = Boolean(active) && !FREE_PROOF_IDS.includes(active.id) && (ent.graduation.loading || !graduationUnlocked(ent));
+  const locked = Boolean(active) && !FREE_PROOF_IDS.includes(active.id) && (ent.graduation.loading || !graduationUnlocked(ent, 'emelt'));
 
   if (PROOFS.length === 0) return <div className="p-6 text-sm text-slate-600">A bizonyítás-kirakó hamarosan elkészül.</div>;
 
@@ -290,7 +290,7 @@ export function ProofPuzzlePage({ onOpenSubtopic }: { onOpenSubtopic: (subtopicI
             />
           </div>
         )}
-        {active && locked && <GraduationGate free={false}>{null}</GraduationGate>}
+        {active && locked && <GraduationGate level="emelt" free={false}>{null}</GraduationGate>}
       </div>
     </div>
   );

@@ -142,6 +142,8 @@ export function buildConfirmationHtml(p: {
   total: number;
   meetLink: string | null;
   attachedPdfIds: string[];
+  /** Teljes csomag: ajándékba jár a középszintű felkészítő. */
+  fullPackage?: boolean;
 }): string {
   const rows = p.sessions
     .map(
@@ -173,6 +175,7 @@ export function buildConfirmationHtml(p: {
     <table style="width: 100%; font-size: 14px; border-collapse: collapse; margin: 12px 0; background: #f8fafc; border-radius: 10px;">${rows}</table>
     ${meet}
     ${pdfNote}
+    ${p.fullPackage ? `<p style="font-size: 14px; line-height: 1.6; background: #fef3c7; padding: 12px; border-radius: 10px;">🎁 <b>Ajándékod a teljes csomaghoz:</b> megnyitottuk a fiókodban a teljes középszintű online érettségi felkészítőt. <a href="https://diakzona.hu/erettsegi?szint=kozep" style="color: #4f46e5;">Megnézem</a></p>` : ''}
     <p style="font-size: 14px; line-height: 1.6;">A csatolt <b>naptárfájlt (orak.ics)</b> megnyitva az órák bekerülnek a naptáradba. Az órák előtt emlékeztetőt is küldök.
     Mindent megtalálsz a <a href="https://diakzona.hu/profil?tab=orak" style="color: #4f46e5;">profilod „Élő órák” fülén</a> is.</p>
     <p style="font-size: 14px; line-height: 1.6;">Az elektronikus számlát külön e-mailben kapod.</p>

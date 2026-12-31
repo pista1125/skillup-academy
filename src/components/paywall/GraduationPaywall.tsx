@@ -6,14 +6,18 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { useEntitlements } from '@/contexts/EntitlementsContext';
-import { decideGraduation, formatHuf, graduationValidUntilMs, huUntil, REFUND_DAYS } from '@/lib/graduationPaywall';
+import { cn } from '@/lib/utils';
+import {
+  decideGraduation, formatHuf, GRADUATION_LEVEL_ADJ, GRADUATION_LEVEL_NAME, graduationUnlocked, graduationValidUntilMs, huUntil,
+  levelWithArticle, LevelWithArticle, productPrice, REFUND_DAYS, type GraduationLevel, type GraduationProduct,
+} from '@/lib/graduationPaywall';
 import { startGraduationPurchase } from '@/services/graduationPurchaseService';
 
 /** A bevezető ár utolsó napja: az áremelés előtti nap. */
 const lastDayBefore = (iso: string) => huUntil(Date.parse(`${iso}T12:00:00Z`) - 24 * 60 * 60 * 1000);
 
 /** Zárható rész: hozzáféréssel a tartalmat, anélkül a belépő vagy a vásárlási kártyát mutatja. */
-export function GraduationGate({ free, title, children }: { free: boolean; title?: string; children: React.ReactNode }) {
+export function GraduationGate({ level, free, title, children }: { level: GraduationLevel; free: boolean; title?: string; children: React.ReactNode }) {
   const ent = useEntitlements();
   if (ent.graduation.loading) {
     return (
@@ -22,11 +26,11 @@ export function GraduationGate({ free, title, children }: { free: boolean; title
       </div>
     );
   }
-  const decision = decideGraduation(free, ent);
+  const decision = decideGraduation(free, ent, level);
   if (decision === 'allowed') return <>{children}</>;
   return (
     <div className="p-4 sm:p-6 w-full">
-      {decision === 'login' ? <LoginCard title={title} /> : <GraduationBuyCard title={title} />}
+      {decision === 'login' ? <LoginCard title={title} /> : <GraduationBuyCard level={level} title={title} />}
     </div>
   );
 }
@@ -61,16 +65,22 @@ function LoginCard({ title }: { title?: string }) {
   );
 }
 
-const BENEFITS = [
-  'Mind a 16 témakör, közép- és emelt szinten is',
+const benefits = (p: GraduationProduct) => [
+  p === 'both' ? 'Minden témakör középszinten és emelt szinten is' : `Minden ${GRADUATION_LEVEL_ADJ[p]} témakör`,
   'Kidolgozott feladatok, gyakorló kvízek, AI Korrepetitor',
-  'Szintenként öt próbaérettségi, bizonyítás-kirakó a szóbelihez',
+  `${p === 'both' ? 'Szintenként öt' : `Öt ${GRADUATION_LEVEL_ADJ[p]}`} próbaérettségi${p === 'kozep' ? '' : ', bizonyítás-kirakó a szóbelihez'}`,
   'Magyarázó és feladatmegoldó videók, ahogy elkészülnek',
 ];
+const otherLevel = (l: GraduationLevel): GraduationLevel => (l === 'kozep' ? 'emelt' : 'kozep');
 
-export function GraduationBuyCard({ title }: { title?: string }) {
+export function GraduationBuyCard({ level, title }: { level: GraduationLevel; title?: string }) {
   const { signedIn, graduation } = useEntitlements();
-  const { price, nextPrice, nextPriceFrom } = graduation.pricing;
+  const { price: levelPrice, nextPrice, nextPriceFrom, bundleDiscount } = graduation.pricing;
+  // Együttes vásárlás csak akkor, ha a másik szint még nincs meg.
+  const canBundle = bundleDiscount > 0 && !graduation.levels[otherLevel(level)].hasAccess;
+  const [choice, setChoice] = useState<GraduationProduct>(level);
+  const product = canBundle ? choice : level;
+  const price = productPrice(graduation.pricing, product);
   const [authOpen, setAuthOpen] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -78,7 +88,7 @@ export function GraduationBuyCard({ title }: { title?: string }) {
   const buy = async () => {
     setStarting(true);
     try {
-      await startGraduationPurchase(price);
+      await startGraduationPurchase(product, price);
     } catch (err) {
       toast.error((err as Error).message);
       setStarting(false);
@@ -86,9 +96,35 @@ export function GraduationBuyCard({ title }: { title?: string }) {
   };
 
   return (
-    <Card icon={<Lock className="w-6 h-6" />} heading="Nyisd meg a teljes érettségi felkészítőt!" title={title}>
+    <Card icon={<Lock className="w-6 h-6" />} heading={`Nyisd meg a teljes ${GRADUATION_LEVEL_ADJ[level]} érettségi felkészítőt!`} title={title}>
+      {canBundle ? (
+        <div role="radiogroup" aria-label="Mit vásárolsz meg?" className="grid gap-3 sm:grid-cols-2">
+          {([level, 'both'] as const).map((p) => (
+            <button
+              key={p}
+              type="button"
+              role="radio"
+              aria-checked={product === p}
+              onClick={() => setChoice(p)}
+              className={cn(
+                'rounded-2xl border-2 p-4 text-left transition-colors',
+                product === p ? 'border-purple-600 bg-purple-50' : 'border-slate-200 bg-white hover:border-purple-300',
+              )}
+            >
+              <span className="block text-sm font-black text-slate-800">{p === 'both' ? 'Közép- és emelt szint együtt' : `Csak ${GRADUATION_LEVEL_NAME[p]}`}</span>
+              <span className="block text-lg font-black text-slate-900 tabular-nums">{formatHuf(productPrice(graduation.pricing, p))}</span>
+              {p === 'both' && <span className="block text-xs font-bold text-emerald-700">{formatHuf(bundleDiscount)} kedvezmény a külön árhoz képest</span>}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <p className="text-sm text-slate-600">
+          Ez a vásárlás {levelWithArticle(level)} felkészítőre szól.
+          {!graduation.levels[otherLevel(level)].hasAccess && ` ${LevelWithArticle(otherLevel(level))} külön vásárolható meg.`}
+        </p>
+      )}
       <ul className="space-y-1.5">
-        {BENEFITS.map((t) => (
+        {benefits(product).map((t) => (
           <li key={t} className="flex items-start gap-2 text-sm text-slate-700">
             <Check className="w-4 h-4 mt-0.5 text-emerald-600 shrink-0" /> {t}
           </li>
@@ -101,11 +137,11 @@ export function GraduationBuyCard({ title }: { title?: string }) {
         </div>
         {nextPrice && nextPriceFrom && (
           <p className="text-sm font-bold text-purple-700 mt-1">
-            Bevezető ár {lastDayBefore(nextPriceFrom)}, utána {formatHuf(nextPrice)}.
+            Bevezető ár {lastDayBefore(nextPriceFrom)}, utána szintenként {formatHuf(nextPrice)}.
           </p>
         )}
         <p className="text-xs text-slate-500 mt-1">
-          Alanyi adómentes, ez a teljes ár. A hozzáférés {huUntil(graduationValidUntilMs(Date.now()))} szól.
+          {product === 'both' ? 'A közép- és az emelt szintre együtt' : `Csak ${levelWithArticle(product)} anyagra`} szól. Alanyi adómentes, ez a teljes ár. A hozzáférés {huUntil(graduationValidUntilMs(Date.now()))} szól.
         </p>
       </div>
 
@@ -135,7 +171,7 @@ export function GraduationBuyCard({ title }: { title?: string }) {
             className="w-full sm:w-auto rounded-xl font-black bg-purple-600 hover:bg-purple-700 text-white h-11 px-6"
           >
             {starting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-            Megvásárolom – {formatHuf(price)}
+            Megvásárolom: {GRADUATION_LEVEL_NAME[product]} – {formatHuf(price)}
           </Button>
         </>
       ) : (
@@ -144,7 +180,7 @@ export function GraduationBuyCard({ title }: { title?: string }) {
         </Button>
       )}
       <p className="text-xs text-slate-500">
-        Az 1–2. témakör és szintenként az első próbaérettségi bejelentkezve ingyenes. Az élő órák teljes csomagjához a felkészítő ajándék.
+        Az 1–2. témakör és szintenként az első próbaérettségi bejelentkezve ingyenes. {level === 'kozep' && ' Az élő órák teljes csomagjához a középszintű felkészítő ajándék.'}
       </p>
       <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} defaultTab="register" />
     </Card>
@@ -165,7 +201,9 @@ export function GraduationReturnNotice() {
     const qs = params.toString();
     navigate({ pathname: location.pathname, search: qs ? `?${qs}` : '' }, { replace: true });
   };
-  const done = status === 'success' && graduation.hasAccess;
+  const level: GraduationLevel = params.get('szint') === 'emelt' ? 'emelt' : 'kozep';
+  const done = status === 'success' && graduation.levels[level].hasAccess;
+  const open = graduation.levels[otherLevel(level)].hasAccess ? 'both' : level;
 
   return (
     <div className="px-4 sm:px-6 pt-4 max-w-5xl mx-auto w-full">
@@ -176,7 +214,7 @@ export function GraduationReturnNotice() {
         {done ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : status === 'success' ? <Loader2 className="w-5 h-5 shrink-0 animate-spin" /> : <Info className="w-5 h-5 shrink-0" />}
         <span className="flex-1">
           {done
-            ? `Köszönjük a vásárlást! A teljes érettségi felkészítő nyitva áll ${huUntil(graduation.validUntilMs)}.`
+            ? `Köszönjük a vásárlást! ${LevelWithArticle(open)} érettségi felkészítő teljes anyaga nyitva áll ${huUntil(graduation.levels[level].validUntilMs)}.`
             : status === 'success'
               ? 'Sikeres fizetés, a hozzáférésed megnyitása folyamatban van. Ha egy-két percen belül nem nyílik meg, írj a kapcsolat@diakzona.hu címre.'
               : 'A fizetés megszakadt, nem terheltünk semmit. Bármikor újrakezdheted.'}
@@ -190,23 +228,23 @@ export function GraduationReturnNotice() {
 }
 
 /** Az áttekintés tetején: mi ingyenes, mennyibe kerül a többi. Hozzáféréssel nem látszik. */
-export function GraduationOffer() {
+export function GraduationOffer({ level }: { level: GraduationLevel }) {
   const ent = useEntitlements();
   const [open, setOpen] = useState(false);
-  if (ent.graduation.loading || decideGraduation(false, ent) === 'allowed') return null;
+  if (ent.graduation.loading || graduationUnlocked(ent, level)) return null;
   return (
     <div className="px-4 sm:px-6 pt-4 max-w-5xl mx-auto w-full space-y-4">
       <div className="rounded-2xl border border-purple-200 bg-purple-50 p-4 flex flex-wrap items-center gap-3 text-left">
         <Lock className="w-6 h-6 text-purple-600 shrink-0" />
         <p className="flex-1 min-w-[14rem] text-sm text-slate-700">
-          <b className="block text-slate-900">Teljes felkészítő: {formatHuf(ent.graduation.pricing.price)}, egyszeri díj</b>
+          <b className="block text-slate-900">Teljes {GRADUATION_LEVEL_ADJ[level]} felkészítő: {formatHuf(ent.graduation.pricing.price)}, egyszeri díj</b>
           Az 1–2. témakör és szintenként az első próbaérettségi bejelentkezve ingyenes.
         </p>
         <Button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="rounded-xl font-bold bg-purple-600 hover:bg-purple-700 text-white">
           {open ? 'Bezárom' : 'Megnézem'}
         </Button>
       </div>
-      {open && <GraduationBuyCard />}
+      {open && <GraduationBuyCard level={level} />}
     </div>
   );
 }

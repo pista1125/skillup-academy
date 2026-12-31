@@ -221,16 +221,17 @@ export default function TermsPage() {
                 </div>
               </AccordionTrigger>
               <AccordionContent className="text-slate-600 dark:text-slate-300 leading-relaxed space-y-3 font-medium">
-                <p>Az online matematika érettségi felkészítő 1. és 2. témaköre, valamint szintenként az első próbaérettségi bejelentkezés után díjmentes. A többi témakör, próbaérettségi, gyakorlófeladat és videó egyszeri díj megfizetésével érhető el, közép- és emelt szinten egyaránt.</p>
+                <p>Az online matematika érettségi felkészítő 1. és 2. témaköre, valamint szintenként az első próbaérettségi bejelentkezés után díjmentes. A többi témakör, próbaérettségi, gyakorlófeladat és videó egyszeri díj megfizetésével érhető el.</p>
                 <ul className="list-disc list-inside space-y-1 text-sm ml-2">
+                  <li><b>Szintek:</b> a középszintű és az emelt szintű felkészítő két külön termék. A díj egy szintre szól, és csak a megvásárolt szint anyagát nyitja meg. A két szint együtt, egy vásárlással is megvehető, az oldalon feltüntetett kedvezményes áron.</li>
                   <li><b>Díj:</b> a vásárláskor az oldalon feltüntetett összeg. A szolgáltató alanyi adómentes, így ez a fizetendő teljes ár. A vásárlás nem előfizetés, további terhelés nem történik. A fizetést a Stripe, Inc. kezeli; a fizetésről elektronikus számlát küldünk.</li>
                   <li><b>A hozzáférés ideje:</b> a sikeres fizetéstől a vásárlást követő naptári év december 31-ig tart.</li>
                   <li><b>Tartalom:</b> a videók folyamatosan készülnek el; a már elérhető videókat az altémák „Videótár” füle mutatja. A később megjelenő videók a hozzáférés ideje alatt külön díj nélkül megnézhetők.</li>
                   <li><b>Személyes használat:</b> a hozzáférés egy fiókhoz tartozik, nem adható tovább; a videók nem tölthetők le és nem terjeszthetők.</li>
-                  <li><b>Élő órák:</b> az élő érettségi felkészítő órák teljes csomagjának megvásárlásával a hozzáférés külön díj nélkül jár. Ha a csomag teljes árát visszatérítjük, ez a hozzáférés megszűnik.</li>
+                  <li><b>Élő órák:</b> az élő érettségi felkészítő órák teljes csomagjának megvásárlásával a középszintű felkészítőhöz a hozzáférés külön díj nélkül jár. Ha a csomag teljes árát visszatérítjük, ez a hozzáférés megszűnik.</li>
                   <li><b>Tanári licenc:</b> a tanári licenc az érettségi felkészítőre nem terjed ki.</li>
                   <li><b>Kiskorú felhasználó</b> esetén a vásárlást szülő vagy gondviselő köti meg, illetve hagyja jóvá.</li>
-                  <li><b>14 napos elállás, pénz-visszafizetés:</b> a vásárlástól számított 14 napon belül indoklás nélkül elállhatsz, akkor is, ha a tartalmat már használtad. Ezt a Profil → Előfizetéseim fülön a „Visszakérem a pénzt” gombbal, vagy a kapcsolat@diakzona.hu címre írt levélben teheted meg. A teljes vételárat a fizetéshez használt kártyára térítjük vissza: az első kérést azonnal, a továbbiakat legfeljebb 14 napon belül indítjuk el. A jóváírás ideje a banktól függ. A visszatérítéssel a megvásárolt hozzáférés megszűnik.</li>
+                  <li><b>14 napos elállás, pénz-visszafizetés:</b> a vásárlástól számított 14 napon belül indoklás nélkül elállhatsz, akkor is, ha a tartalmat már használtad. Ezt a Profil → Előfizetéseim fülön a „Visszakérem a pénzt” gombbal, vagy a kapcsolat@diakzona.hu címre írt levélben teheted meg. A teljes vételárat a fizetéshez használt kártyára térítjük vissza: fiókonként az első kérést azonnal, a továbbiakat legfeljebb 14 napon belül indítjuk el. A jóváírás ideje a banktól függ. A visszatérítéssel a megvásárolt hozzáférés megszűnik. Külön megvásárolt szinteknél a visszatérítés szintenként kérhető; a két szint kedvezményes, együttes vásárlása csak egyben téríthető vissza.</li>
                 </ul>
               </AccordionContent>
             </AccordionItem>

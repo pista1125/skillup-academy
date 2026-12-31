@@ -3,7 +3,7 @@ import { ChevronLeft, ClipboardList, Cloud, Lock, Play, RotateCcw, Timer, Trendi
 import { cn } from '@/lib/utils';
 import { GraduationGate } from '@/components/paywall/GraduationPaywall';
 import { useEntitlements } from '@/contexts/EntitlementsContext';
-import { FREE_MOCK_INDEX, decideGraduation } from '@/lib/graduationPaywall';
+import { FREE_MOCK_INDEX, GRADUATION_LEVEL_ADJ, decideGraduation } from '@/lib/graduationPaywall';
 import { useGradExamAttempts, type GradExamAttempt } from '../archive/examResults';
 import { pctTone } from '../archive/GradExamSession';
 import { EXAM_RULES, estimatedGrade } from '../archive/ohExams';
@@ -22,7 +22,7 @@ const INTRO: Record<GradLevel, string> = {
 /** „Próbaérettségi” menüpont: a saját feladatsorok, a félbehagyott írás, az eredmények és a témakörönkénti kép. */
 export function GradMocks({ level, onOpenSubtopic }: { level: GradLevel; onOpenSubtopic: (id: string) => void }) {
   const ent = useEntitlements();
-  const accessTo = (e: GradMockExam) => decideGraduation(e.index === FREE_MOCK_INDEX, ent);
+  const accessTo = (e: GradMockExam) => decideGraduation(e.index === FREE_MOCK_INDEX, ent, level);
   const exams = gradMocksFor(level);
   const { attempts: all, save, signedIn } = useGradExamAttempts();
   const [running, setRunning] = useState<GradMockExam | null>(null);
@@ -45,7 +45,7 @@ export function GradMocks({ level, onOpenSubtopic }: { level: GradLevel; onOpenS
         <button onClick={() => setRunning(null)} className="inline-flex items-center gap-1 text-sm font-bold text-slate-600 hover:text-slate-900">
           <ChevronLeft className="w-4 h-4" /> Vissza a próbaérettségikhez
         </button>
-        <GraduationGate free={running.index === FREE_MOCK_INDEX} title={`${running.index}. próbaérettségi, ${GRAD_LEVEL_LABEL[level].toLowerCase()}`}>
+        <GraduationGate level={level} free={running.index === FREE_MOCK_INDEX} title={`${running.index}. próbaérettségi, ${GRAD_LEVEL_LABEL[level].toLowerCase()}`}>
           {null}
         </GraduationGate>
       </div>
@@ -136,7 +136,7 @@ export function GradMocks({ level, onOpenSubtopic }: { level: GradLevel; onOpenS
                 )}
               >
                 {paid ? <Lock className="w-4 h-4" /> : best !== null && !pending ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                {paid ? 'Megnyitom a teljes felkészítővel' : pending ? 'Folytatom' : best !== null ? 'Újra megírom' : 'Megírom'}
+                {paid ? `Megnyitom a teljes ${GRADUATION_LEVEL_ADJ[level]} felkészítővel` : pending ? 'Folytatom' : best !== null ? 'Újra megírom' : 'Megírom'}
               </button>
             </section>
           );

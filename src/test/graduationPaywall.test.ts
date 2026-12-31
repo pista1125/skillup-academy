@@ -6,21 +6,25 @@ import { freeGradQuickConfig, gradQuickConfig } from '@/components/math/graduati
 import { FREE_PROOF_IDS, PROOFS } from '@/components/math/graduation/oral/ProofPuzzle';
 import { getLessonVideos } from '@/lib/lessonVideos';
 
-const ctx = (o: Partial<{ on: boolean; signedIn: boolean; full: boolean; has: boolean }> = {}) => ({
+const ctx = (o: Partial<{ on: boolean; signedIn: boolean; full: boolean; has: boolean; hasEmelt: boolean }> = {}) => ({
   signedIn: o.signedIn ?? true,
   fullAccess: o.full ?? false,
-  graduation: { paywallEnabled: o.on ?? true, hasAccess: o.has ?? false },
+  graduation: { paywallEnabled: o.on ?? true, levels: { kozep: { hasAccess: o.has ?? false }, emelt: { hasAccess: o.hasEmelt ?? false } } },
 });
 
 describe('érettségi fizetőfal', () => {
   it('döntés', () => {
-    expect(decideGraduation(false, ctx({ on: false, signedIn: false }))).toBe('allowed');
-    expect(decideGraduation(true, ctx({ signedIn: false }))).toBe('login');
-    expect(decideGraduation(true, ctx())).toBe('allowed');
-    expect(decideGraduation(false, ctx())).toBe('buy');
-    expect(decideGraduation(false, ctx({ signedIn: false }))).toBe('buy');
-    expect(decideGraduation(false, ctx({ has: true }))).toBe('allowed');
-    expect(decideGraduation(false, ctx({ full: true }))).toBe('allowed');
+    expect(decideGraduation(false, ctx({ on: false, signedIn: false }), 'kozep')).toBe('allowed');
+    expect(decideGraduation(true, ctx({ signedIn: false }), 'kozep')).toBe('login');
+    expect(decideGraduation(true, ctx(), 'kozep')).toBe('allowed');
+    expect(decideGraduation(false, ctx(), 'kozep')).toBe('buy');
+    expect(decideGraduation(false, ctx({ signedIn: false }), 'kozep')).toBe('buy');
+    expect(decideGraduation(false, ctx({ has: true }), 'kozep')).toBe('allowed');
+    expect(decideGraduation(false, ctx({ full: true }), 'kozep')).toBe('allowed');
+    // a szintek függetlenek
+    expect(decideGraduation(false, ctx({ has: true }), 'emelt')).toBe('buy');
+    expect(decideGraduation(false, ctx({ hasEmelt: true }), 'emelt')).toBe('allowed');
+    expect(decideGraduation(false, ctx({ hasEmelt: true }), 'kozep')).toBe('buy');
   });
 
   it('az ingyenes témakörök a menü első két témaköre', () => {

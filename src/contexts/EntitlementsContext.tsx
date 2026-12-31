@@ -10,7 +10,7 @@ import {
   subscriptionGrantsAccess,
   teacherGrantActive,
 } from '@/lib/access';
-import { readGraduationPricing, graduationAccessLive, purchaseRefundState, type GraduationPricing, type GraduationSource, type RefundState } from '@/lib/graduationPaywall';
+import { readGraduationPricing, graduationAccessLive, latestValidUntilMs, purchaseRefundState, type GraduationLevel, type GraduationPricing, type GraduationSource, type RefundState } from '@/lib/graduationPaywall';
 
 interface EntitlementsState extends AccessContext {
   /** Amíg az első adatok nem érkeztek meg, a zárt tartalom helyén töltés látszik. */
@@ -19,7 +19,7 @@ interface EntitlementsState extends AccessContext {
   teacherGrant: TeacherGrantRecord | null;
   /** Használta-e már a fiók a 7 napos próbaidőt. */
   trialUsed: boolean;
-  /** Érettségi felkészítő: külön kapcsoló, egyszeri díj (config/graduation, graduationAccess/{uid}). */
+  /** Érettségi felkészítő: külön kapcsoló, szintenként egyszeri díj (config/graduation, graduationAccess/{uid}). */
   graduation: GraduationEntitlement;
 }
 
@@ -27,12 +27,22 @@ export interface GraduationEntitlement {
   loading: boolean;
   paywallEnabled: boolean;
   pricing: GraduationPricing;
+  levels: Record<GraduationLevel, GraduationLevelEntitlement>;
+}
+
+export interface GraduationLevelEntitlement {
   /** Vásárlással, élő csomaggal vagy kézzel kapott, még élő hozzáférés. */
   hasAccess: boolean;
   validUntilMs: number | null;
   /** A vásárlás visszakérhető-e (14 nap), vagy már kérték; különben null. */
   refund: RefundState | null;
 }
+
+const gradLevel = (sources: Record<string, GraduationSource> | undefined, level: GraduationLevel, now?: number): GraduationLevelEntitlement => {
+  const validUntilMs = latestValidUntilMs(sources, level);
+  return { hasAccess: graduationAccessLive(validUntilMs, now), validUntilMs, refund: purchaseRefundState(sources, level, now) };
+};
+const NO_LEVEL: GraduationLevelEntitlement = { hasAccess: false, validUntilMs: null, refund: null };
 
 const EMPTY: EntitlementsState = {
   loading: true,
@@ -43,7 +53,7 @@ const EMPTY: EntitlementsState = {
   subscriptions: [],
   teacherGrant: null,
   trialUsed: false,
-  graduation: { loading: true, paywallEnabled: false, pricing: readGraduationPricing(undefined), hasAccess: false, validUntilMs: null, refund: null },
+  graduation: { loading: true, paywallEnabled: false, pricing: readGraduationPricing(undefined), levels: { kozep: NO_LEVEL, emelt: NO_LEVEL } },
 };
 
 const EntitlementsContext = createContext<EntitlementsState>(EMPTY);
@@ -59,9 +69,8 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [teacherGrant, setTeacherGrant] = useState<TeacherGrantRecord | null | undefined>(undefined);
   const [trialUsed, setTrialUsed] = useState(false);
   const [gradConfig, setGradConfig] = useState<Record<string, unknown> | null>(null);
-  /** undefined: még töltődik */
-  const [gradUntil, setGradUntil] = useState<number | null | undefined>(undefined);
-  const [gradSources, setGradSources] = useState<Record<string, GraduationSource> | undefined>(undefined);
+  /** null: még töltődik */
+  const [gradSources, setGradSources] = useState<Record<string, GraduationSource> | null>(null);
   // Percenként újraszámoljuk az időfüggő jogosultságokat (próbaidő vége, türelmi idő).
   const [now, setNow] = useState(() => Date.now());
 
@@ -93,18 +102,14 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   useEffect(() => {
     if (!uid) {
-      setGradUntil(null);
-      setGradSources(undefined);
+      setGradSources({});
       return;
     }
-    setGradUntil(undefined);
+    setGradSources(null);
     return onSnapshot(
       doc(db, 'graduationAccess', uid),
-      (snap) => {
-        setGradUntil(ms(snap.data()?.validUntil));
-        setGradSources(snap.data()?.sources);
-      },
-      () => setGradUntil(null)
+      (snap) => setGradSources(snap.data()?.sources ?? {}),
+      () => setGradSources({})
     );
   }, [uid]);
 
@@ -186,15 +191,13 @@ export const EntitlementsProvider: React.FC<{ children: React.ReactNode }> = ({ 
       teacherGrant: teacherGrant ?? null,
       trialUsed,
       graduation: {
-        loading: authLoading || gradConfig === null || (Boolean(uid) && gradUntil === undefined),
+        loading: authLoading || gradConfig === null || (Boolean(uid) && gradSources === null),
         paywallEnabled: gradConfig?.paywallEnabled === true,
         pricing: readGraduationPricing(gradConfig ?? undefined, now),
-        hasAccess: graduationAccessLive(gradUntil, now),
-        validUntilMs: gradUntil ?? null,
-        refund: purchaseRefundState(gradSources, now),
+        levels: { kozep: gradLevel(gradSources ?? {}, 'kozep', now), emelt: gradLevel(gradSources ?? {}, 'emelt', now) },
       },
     };
-  }, [authLoading, gradConfig, gradSources, gradUntil, isAdmin, now, paywallEnabled, profile?.teacher_status, subscriptions, teacherGrant, trialUsed, uid]);
+  }, [authLoading, gradConfig, gradSources, isAdmin, now, paywallEnabled, profile?.teacher_status, subscriptions, teacherGrant, trialUsed, uid]);
 
   return <EntitlementsContext.Provider value={value}>{children}</EntitlementsContext.Provider>;
 };

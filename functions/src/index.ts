@@ -49,19 +49,29 @@ import {
 import {
   AI_DAILY_LIMIT,
   budapestDay,
+  GRADUATION_LEVEL_NAME,
   graduationAccessLive,
   graduationValidUntilMs,
-  isPaidVideoPath,
+  isGraduationLevel,
+  isGraduationProduct,
   latestValidUntilMs,
+  levelWithArticle,
+  LevelWithArticle,
+  LIVE_PACKAGE_LEVEL,
+  paidVideoLevel,
+  productLevels,
+  productPrice,
   purchaseRefundState,
   refundDeadlineMs,
   readGraduationPricing,
+  type GraduationLevel,
+  type GraduationProduct,
   type GraduationSource,
   type GraduationSourceKind,
 } from "./graduationAccess";
 import { buildGraduationMail, buildGraduationRefundMail } from "./graduationMail";
 
-const GRADUATION_ITEM_LABEL = 'DiákZóna matematika érettségi felkészítő';
+const graduationItemLabel = (product: GraduationProduct) => `DiákZóna matematika érettségi felkészítő – ${GRADUATION_LEVEL_NAME[product]}`;
 
 if (!admin.apps.length) {
   admin.initializeApp();
@@ -1755,11 +1765,11 @@ async function handleLiveClassPaid(session: Stripe.Checkout.Session): Promise<vo
   await db.runTransaction(async (tx) => {
     const order = await tx.get(orderRef);
     if (order.exists && order.get('status') === 'paid') return;
-    // A teljes csomaghoz jár az érettségi felkészítő is (a tranzakcióban minden olvasás az írások elé kerül).
+    // A teljes csomaghoz jár a középszintű érettségi felkészítő is (a tranzakcióban minden olvasás az írások elé kerül).
     if (fullPackage) {
       const access = await tx.get(graduationAccessRef(uid));
       writeGraduationSource(tx, access, uid, {
-        add: { key: `live_${session.id}`, kind: 'live_package', validUntilMs: graduationValidUntilMs(session.created * 1000) },
+        add: { key: `live_${session.id}`, kind: 'live_package', level: LIVE_PACKAGE_LEVEL, validUntilMs: graduationValidUntilMs(session.created * 1000) },
       });
     }
     for (const id of ids) {
@@ -1840,7 +1850,7 @@ async function handleLiveClassPaid(session: Stripe.Checkout.Session): Promise<vo
       to: email,
       bcc: ['kapcsolat@diakzona.hu'],
       subject: `✅ Sikeres jelentkezés – élő érettségi felkészítő (${ids.length} óra)`,
-      html: buildConfirmationHtml({ name, sessions: mailSessions, total: amount, meetLink, attachedPdfIds }),
+      html: buildConfirmationHtml({ name, sessions: mailSessions, total: amount, meetLink, attachedPdfIds, fullPackage }),
       attachments,
     });
     await orderRef.set({ confirmationSentAt: FieldValue.serverTimestamp(), attachedPdfIds }, { merge: true });
@@ -1985,15 +1995,15 @@ export const adminSendLiveEmail = onCall({ cors: ALLOWED_ORIGINS }, async (reque
 // 15. Érettségi felkészítő – egyszeri díj (logika és adatmodell: ./graduationAccess.ts)
 // ===========================================================================
 
-type GradSourceInput = { key: string; kind: GraduationSourceKind; validUntilMs: number; purchasedAtMs?: number };
+type GradSourceInput = { key: string; kind: GraduationSourceKind; level?: GraduationLevel; validUntilMs: number; purchasedAtMs?: number };
 
-/** Jogcím hozzáadása (add) vagy visszavonása (revoke) egy tranzakcióban; a validUntil ezekből számolódik. */
+/** Jogcím hozzáadása (add) vagy visszavonása (revoke) egy tranzakcióban; visszaadja az új jogcímlistát. */
 function writeGraduationSource(
   tx: FirebaseFirestore.Transaction,
   snap: FirebaseFirestore.DocumentSnapshot,
   uid: string,
   change: { add?: GradSourceInput; revoke?: string; refundRequested?: { key: string; atMs: number | null; auto: boolean } },
-): number | null {
+): Record<string, GraduationSource> {
   const sources: Record<string, GraduationSource> = { ...(snap.get('sources') || {}) };
   let autoRefundUsed = snap.get('autoRefundUsed') === true;
   if (change.add) {
@@ -2007,37 +2017,43 @@ function writeGraduationSource(
     if (auto) autoRefundUsed = atMs !== null;
   }
   if (change.revoke && sources[change.revoke]) sources[change.revoke] = { ...sources[change.revoke], revoked: true };
-  const end = latestValidUntilMs(sources);
   tx.set(snap.ref, {
     uid,
     sources,
     autoRefundUsed,
-    validUntil: end === null ? null : admin.firestore.Timestamp.fromMillis(end),
     updatedAt: admin.firestore.FieldValue.serverTimestamp(),
   });
-  return end;
+  return sources;
 }
 
 const graduationAccessRef = (uid: string) => getDb().doc(`graduationAccess/${uid}`);
 
-async function hasGraduationAccess(uid: string): Promise<boolean> {
-  return graduationAccessLive((await graduationAccessRef(uid).get()).get('validUntil')?.toMillis?.() ?? null);
+async function hasGraduationAccess(uid: string, level: GraduationLevel): Promise<boolean> {
+  return graduationAccessLive(latestValidUntilMs((await graduationAccessRef(uid).get()).get('sources'), level));
 }
 
-// 15/a. createGraduationCheckout — egyszeri fizetés indítása.
+/** A kliens által küldött szint; hiányzó vagy hibás értéknél nem találgatunk (a régi, nyitva hagyott oldal is ide fut). */
+function requireGraduationLevel(raw: unknown): GraduationLevel {
+  if (!isGraduationLevel(raw)) throw new HttpsError('invalid-argument', 'Nem derült ki, melyik szintről van szó. Frissítsd az oldalt!');
+  return raw;
+}
+
+// 15/a. createGraduationCheckout — egyszeri fizetés indítása az egyik vagy mindkét szintre.
 export const createGraduationCheckout = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'A vásárláshoz előbb jelentkezz be!');
   const uid = request.auth.uid;
+  const product = request.data?.product;
+  if (!isGraduationProduct(product)) throw new HttpsError('invalid-argument', 'Nem derült ki, melyik szintet szeretnéd. Frissítsd az oldalt!');
   const db = getDb();
   const config = (await db.doc('config/graduation').get()).data();
   // Kikapcsolt fizetőfalnál csak az admin fizethet (sandbox-próbához).
   if (config?.paywallEnabled !== true && !isAdminToken(request.auth.token)) {
     throw new HttpsError('failed-precondition', 'A vásárlás még nem nyílt meg.');
   }
-  if (await hasGraduationAccess(uid)) {
-    throw new HttpsError('already-exists', 'Az érettségi felkészítő már nyitva áll a fiókodban.');
+  for (const l of productLevels(product)) {
+    if (await hasGraduationAccess(uid, l)) throw new HttpsError('already-exists', `${LevelWithArticle(l)} érettségi felkészítő már nyitva áll a fiókodban.`);
   }
-  const { price } = readGraduationPricing(config);
+  const price = productPrice(readGraduationPricing(config), product);
   if (request.data?.expectedPrice !== price) {
     throw new HttpsError('failed-precondition', 'Az ár időközben megváltozott. Frissítsd az oldalt!');
   }
@@ -2045,9 +2061,10 @@ export const createGraduationCheckout = onCall({ cors: ALLOWED_ORIGINS }, async 
   if (!email) throw new HttpsError('failed-precondition', 'A fiókodhoz nem tartozik e-mail-cím.');
   const name = typeof request.auth.token.name === 'string' ? request.auth.token.name : '';
 
-  // Dupla fizetés ellen: a korábbi, még nyitott fizetőoldalakat lezárjuk; ha valamelyik már kifizetett, nem indítunk újat.
+  // Dupla fizetés ellen: az ugyanerre a szintre szóló korábbi, még nyitott fizetőoldalakat lezárjuk; ha valamelyik már kifizetett, nem indítunk újat.
   const pending = await db.collection('graduationOrders').where('uid', '==', uid).where('status', '==', 'pending').get();
   for (const d of pending.docs) {
+    if (isGraduationLevel(d.get('product')) && isGraduationLevel(product) && d.get('product') !== product) continue;
     const old = await getStripe().checkout.sessions.retrieve(d.id);
     if (old.status === 'open') await getStripe().checkout.sessions.expire(d.id);
     if (old.status === 'complete') {
@@ -2057,7 +2074,7 @@ export const createGraduationCheckout = onCall({ cors: ALLOWED_ORIGINS }, async 
   }
 
   const origin = pickOrigin(request.rawRequest?.headers?.origin, ALLOWED_ORIGINS);
-  const metadata = { kind: 'graduation', uid, name: name.slice(0, 200), amount: String(price) };
+  const metadata = { kind: 'graduation', uid, product, name: name.slice(0, 200), amount: String(price) };
   const session = await getStripe().checkout.sessions.create({
     mode: 'payment',
     payment_method_types: ['card'],
@@ -2070,17 +2087,17 @@ export const createGraduationCheckout = onCall({ cors: ALLOWED_ORIGINS }, async 
       price_data: {
         currency: 'huf',
         unit_amount: price * 100, // a Stripe fillérben várja
-        product_data: { name: GRADUATION_ITEM_LABEL, description: 'Közép- és emelt szint, egyszeri díj (nem előfizetés)' },
+        product_data: { name: graduationItemLabel(product), description: 'Egyszeri díj (nem előfizetés)' },
       },
     }],
-    payment_intent_data: { description: GRADUATION_ITEM_LABEL, metadata },
+    payment_intent_data: { description: graduationItemLabel(product), metadata },
     metadata,
-    success_url: `${origin}/erettsegi?vasarlas=success`,
-    cancel_url: `${origin}/erettsegi?vasarlas=cancelled`,
+    success_url: `${origin}/erettsegi?szint=${productLevels(product)[0]}&vasarlas=success`,
+    cancel_url: `${origin}/erettsegi?szint=${productLevels(product)[0]}&vasarlas=cancelled`,
   });
   if (!session.url) throw new HttpsError('internal', 'Nem sikerült elindítani a fizetést.');
   await db.doc(`graduationOrders/${session.id}`).set({
-    uid, email, name, amount: price, status: 'pending', createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    uid, email, name, product, amount: price, status: 'pending', createdAt: admin.firestore.FieldValue.serverTimestamp(),
   });
   return { url: session.url };
 });
@@ -2096,7 +2113,9 @@ async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<v
   }
   const md = session.metadata || {};
   const uid = md.uid;
-  if (!uid) throw new Error(`Graduation checkout missing uid: ${session.id}`);
+  const product = md.product;
+  if (!uid || !isGraduationProduct(product)) throw new Error(`Graduation checkout missing metadata: ${session.id}`);
+  const itemLabel = graduationItemLabel(product);
   const FieldValue = admin.firestore.FieldValue;
   const orderRef = getDb().doc(`graduationOrders/${session.id}`);
   const email = session.customer_details?.email || session.customer_email || '';
@@ -2108,9 +2127,9 @@ async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<v
     const [order, access] = await Promise.all([tx.get(orderRef), tx.get(graduationAccessRef(uid))]);
     if (order.get('status') === 'refunded') return true; // késve újraküldött esemény ne nyissa meg újra
     if (order.get('status') === 'paid') return false;
-    writeGraduationSource(tx, access, uid, { add: { key: session.id, kind: 'purchase', validUntilMs, purchasedAtMs: session.created * 1000 } });
+    writeGraduationSource(tx, access, uid, { add: { key: session.id, kind: 'purchase', ...(product === 'both' ? {} : { level: product }), validUntilMs, purchasedAtMs: session.created * 1000 } });
     tx.set(orderRef, {
-      uid, email, name, amount, status: 'paid', paidAt: FieldValue.serverTimestamp(),
+      uid, email, name, product, amount, status: 'paid', paidAt: FieldValue.serverTimestamp(),
       stripePaymentIntentId: typeof session.payment_intent === 'string' ? session.payment_intent : '',
     }, { merge: true });
     return false;
@@ -2122,8 +2141,8 @@ async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<v
 
   if (!order.invoiceId && !order.invoiceError) {
     const inv = await createSzamlazzInvoice({
-      studentName: name || 'Vásárló', studentEmail: email, topic: GRADUATION_ITEM_LABEL, amount,
-      itemLabel: GRADUATION_ITEM_LABEL, unit: 'db', address,
+      studentName: name || 'Vásárló', studentEmail: email, topic: itemLabel, amount,
+      itemLabel, unit: 'db', address,
     });
     if (inv.success && inv.invoiceId) {
       order.invoiceId = inv.invoiceId;
@@ -2141,8 +2160,8 @@ async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<v
       replyTo: 'kapcsolat@diakzona.hu',
       to: email,
       bcc: ['kapcsolat@diakzona.hu'],
-      subject: '✅ Sikeres vásárlás – DiákZóna érettségi felkészítő',
-      html: buildGraduationMail({ name, amount, validUntilMs, refundUntilMs: refundDeadlineMs(session.created * 1000) }),
+      subject: `✅ Sikeres vásárlás – DiákZóna érettségi felkészítő, ${GRADUATION_LEVEL_NAME[product]}`,
+      html: buildGraduationMail({ name, product, amount, validUntilMs, refundUntilMs: refundDeadlineMs(session.created * 1000) }),
     });
     await orderRef.set({ confirmationSentAt: FieldValue.serverTimestamp() }, { merge: true });
   }
@@ -2150,7 +2169,7 @@ async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<v
   if (order.invoiceId && !order.invoiceEmailSentAt && email) {
     await sendInvoiceEmailInternal({
       toEmail: email, studentName: name || 'Vásárló', invoiceId: order.invoiceId, invoiceUrl: order.invoiceUrl || undefined, amount,
-      productLabel: GRADUATION_ITEM_LABEL, subjectLabel: 'DiákZóna érettségi felkészítő',
+      productLabel: itemLabel, subjectLabel: `DiákZóna érettségi felkészítő, ${GRADUATION_LEVEL_NAME[product]}`,
       billingAddressString: address
         ? [address.postal_code, address.city, address.line1, address.line2, address.country || 'HU'].filter(Boolean).join(', ')
         : undefined,
@@ -2162,6 +2181,7 @@ async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<v
 /** A visszatérítés papírmunkája: sztornó számla és levél. Jelzők védik, így újraküldéskor csak a hiányzó lépés fut le. */
 async function finishGraduationRefund(orderRef: FirebaseFirestore.DocumentReference): Promise<void> {
   const order = (await orderRef.get()).data() || {};
+  const product: GraduationProduct = isGraduationProduct(order.product) ? order.product : 'both';
   if (order.invoiceId && !order.stornoId && !order.stornoError) {
     const st = await reverseSzamlazzInvoice(String(order.invoiceId));
     if (st.invoiceId) {
@@ -2178,8 +2198,8 @@ async function finishGraduationRefund(orderRef: FirebaseFirestore.DocumentRefere
       replyTo: 'kapcsolat@diakzona.hu',
       to: order.email,
       bcc: ['kapcsolat@diakzona.hu'],
-      subject: 'Visszautaltuk a vételárat – DiákZóna érettségi felkészítő',
-      html: buildGraduationRefundMail({ name: order.name || '', amount: Number(order.amount) || 0, stornoId: order.stornoId, stornoUrl: order.stornoUrl || undefined }),
+      subject: `Visszautaltuk a vételárat – DiákZóna érettségi felkészítő, ${GRADUATION_LEVEL_NAME[product]}`,
+      html: buildGraduationRefundMail({ name: order.name || '', product, amount: Number(order.amount) || 0, stornoId: order.stornoId, stornoUrl: order.stornoUrl || undefined }),
     });
     await orderRef.set({ refundEmailSentAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
   }
@@ -2197,18 +2217,20 @@ async function refundGraduationOrder(paymentIntentId: string): Promise<void> {
 }
 
 /**
- * 15/f. requestGraduationRefund — a vásárló 14 napon belül visszakéri az árat (Profil → Előfizetéseim).
+ * 15/f. requestGraduationRefund — a vásárló 14 napon belül visszakéri az adott szint árát (Profil → Előfizetéseim).
+ * A két szint együttes vásárlása csak egyben téríthető vissza.
  * Fiókonként az első kérés automatikusan teljesül; a további kérések az admin panelre kerülnek.
  */
 export const requestGraduationRefund = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
   if (!request.auth) throw new HttpsError('unauthenticated', 'Előbb jelentkezz be!');
   const uid = request.auth.uid;
+  const level = requireGraduationLevel(request.data?.level);
   const db = getDb();
   const accessRef = graduationAccessRef(uid);
 
   const job = await db.runTransaction(async (tx) => {
     const access = await tx.get(accessRef);
-    const refund = purchaseRefundState(access.get('sources'));
+    const refund = purchaseRefundState(access.get('sources'), level);
     if (!refund) throw new HttpsError('failed-precondition', 'Nincs olyan vásárlásod, amelynek az ára még visszakérhető.');
     if (refund.state === 'requested') throw new HttpsError('already-exists', 'A visszatérítési kérésed már feldolgozás alatt van.');
     const orderRef = db.doc(`graduationOrders/${refund.key}`);
@@ -2220,7 +2242,7 @@ export const requestGraduationRefund = onCall({ cors: ALLOWED_ORIGINS }, async (
     const auto = access.get('autoRefundUsed') !== true;
     writeGraduationSource(tx, access, uid, { refundRequested: { key: refund.key, atMs: Date.now(), auto } });
     tx.set(orderRef, { refundRequestedAt: admin.firestore.FieldValue.serverTimestamp(), refundMode: auto ? 'auto' : 'manual' }, { merge: true });
-    return { auto, key: refund.key, orderRef, paymentIntentId, email: String(order.get('email') || ''), amount: Number(order.get('amount')) || 0 };
+    return { auto, product: (refund.bundle ? 'both' : level) as GraduationProduct, key: refund.key, orderRef, paymentIntentId, email: String(order.get('email') || ''), amount: Number(order.get('amount')) || 0 };
   });
 
   if (job.auto) {
@@ -2243,8 +2265,8 @@ export const requestGraduationRefund = onCall({ cors: ALLOWED_ORIGINS }, async (
     from: '"DiákZóna" <kapcsolat@diakzona.hu>',
     to: 'kapcsolat@diakzona.hu',
     ...(job.email ? { replyTo: job.email } : {}),
-    subject: 'Visszatérítési kérés – érettségi felkészítő (ismételt)',
-    text: `${job.email} ismét visszakéri az érettségi felkészítő árát (${job.amount} Ft).\nTeljesítés: Profil → fizetőfal fül → Érettségi felkészítő → „Visszatérítem”.\nRendelés: ${job.key}`,
+    subject: `Visszatérítési kérés – érettségi felkészítő, ${GRADUATION_LEVEL_NAME[job.product]} (ismételt)`,
+    text: `${job.email} ismét visszatérítést kér, most ${levelWithArticle(job.product)} érettségi felkészítőre (${job.amount} Ft).\nTeljesítés: Profil → fizetőfal fül → Érettségi felkészítő → „Visszatérítem”.\nRendelés: ${job.key}`,
   }).catch((err) => logger.error('Refund request mail failed:', job.key, err)); // az admin panelen így is látszik
   return { auto: false };
 });
@@ -2295,40 +2317,43 @@ async function handleGraduationRefund(charge: Stripe.Charge): Promise<void> {
   for (const d of live.docs) await revoke(d, `live_${d.id}`, false);
 }
 
-// 15/d. adminSetGraduationAccess — kézi hozzáférés-adás / visszavonás (csak admin).
+// 15/d. adminSetGraduationAccess — kézi hozzáférés-adás / visszavonás egy szintre (csak admin).
 export const adminSetGraduationAccess = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
   const adminAuth = requireAdmin(request);
   const uid = String(request.data?.uid || '');
   const grant = request.data?.grant === true;
+  const level = requireGraduationLevel(request.data?.level);
+  const key = `admin_${level}`;
   if (!uid || uid.includes('/')) throw new HttpsError('invalid-argument', 'Hiányzó felhasználó.');
   await admin.auth().getUser(uid).catch(() => {
     throw new HttpsError('not-found', 'Nincs ilyen felhasználó.');
   });
-  const end = await getDb().runTransaction(async (tx) => {
+  const sources = await getDb().runTransaction(async (tx) => {
     const access = await tx.get(graduationAccessRef(uid));
     return writeGraduationSource(tx, access, uid, grant
-      ? { add: { key: 'admin', kind: 'admin', validUntilMs: graduationValidUntilMs(Date.now()) } }
-      : { revoke: 'admin' });
+      ? { add: { key, kind: 'admin', level, validUntilMs: graduationValidUntilMs(Date.now()) } }
+      : { revoke: key });
   });
   await getDb().collection('adminAuditLog').add({
     action: grant ? 'grantGraduationAccess' : 'revokeGraduationAccess',
-    targetUid: uid, adminUid: adminAuth.uid, createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    targetUid: uid, level, adminUid: adminAuth.uid, createdAt: admin.firestore.FieldValue.serverTimestamp(),
   });
-  return { validUntilMs: end };
+  return { validUntilMs: latestValidUntilMs(sources, level) };
 });
 
 // 15/e. getGraduationVideoUrl — 4 óráig élő, aláírt link egy fizetős videóhoz.
 export const getGraduationVideoUrl = onCall({ cors: ALLOWED_ORIGINS }, async (request) => {
   const path = request.data?.path;
-  if (!isPaidVideoPath(path)) throw new HttpsError('invalid-argument', 'Érvénytelen videó.');
+  const level = paidVideoLevel(path);
+  if (!level) throw new HttpsError('invalid-argument', 'Érvénytelen videó.');
   const enabled = (await getDb().doc('config/graduation').get()).get('paywallEnabled') === true;
   if (enabled) {
     if (!request.auth) throw new HttpsError('unauthenticated', 'A videóhoz előbb jelentkezz be!');
     const uid = request.auth.uid;
     const ok = isAdminToken(request.auth.token)
-      || (await hasGraduationAccess(uid))
+      || (await hasGraduationAccess(uid, level))
       || isApprovedTeacherProfile((await getDb().doc(`profiles/${uid}`).get()).data() as any);
-    if (!ok) throw new HttpsError('permission-denied', 'Ez a videó az érettségi felkészítő megvásárlása után nézhető meg.');
+    if (!ok) throw new HttpsError('permission-denied', `Ez a videó ${levelWithArticle(level)} érettségi felkészítő megvásárlása után nézhető meg.`);
   }
   const [url] = await admin.storage().bucket('diakzona.firebasestorage.app').file(path)
     .getSignedUrl({ version: 'v4', action: 'read', expires: Date.now() + 4 * 60 * 60 * 1000 });

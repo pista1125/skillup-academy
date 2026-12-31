@@ -11,7 +11,7 @@
  *
  * Érettségi (a szintet és a fajtát a mappa neve adja: tananyag, feladatmegoldas, emelt_tananyag, emelt_feladatmegoldas):
  *   node scripts/video/prepare-video.mjs "../video_vago/oktato_videok/erettsegi/03_x/01_y/tananyag" --lesson e-oszthatosag
- *   A 3–16. témakör videója a zárt fizetos/erettsegi/ mappába kerül, a borítóképe nyilvános marad.
+ *   A 3–16. témakör videója a zárt fizetos/erettsegi/<kozep|emelt>/ mappába kerül, a borítóképe nyilvános marad.
  *
  * Mit csinál:
  *   1. megkeresi a kész videót (az `elonezet.mp4`-en kívüli .mp4),
@@ -159,7 +159,7 @@ if (chapters[0] && chapters[0].start === 0) chapters[0].title = 'Bevezetés';
 
 // ---- nyilvántartás --------------------------------------------------------
 const storageDir = `videok/${gradeFolder}`;
-const videoDir = isGraduation && !isFreeGraduationLesson() ? 'fizetos/erettsegi' : storageDir;
+const videoDir = isGraduation && !isFreeGraduationLesson() ? `fizetos/erettsegi/${level}` : storageDir;
 const registry = fs.existsSync(REGISTRY) ? JSON.parse(fs.readFileSync(REGISTRY, 'utf8')) : {};
 const list = (registry[lesson] ??= []);
 const existing = list.find((v) => v.id === id);

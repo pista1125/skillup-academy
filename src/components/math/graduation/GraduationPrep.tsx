@@ -24,7 +24,7 @@ import { PrepToolsMenu, type PrepSection } from '../shared/prep/PrepToolsMenu';
 import { LiveClassesPage } from './live/LiveClassesPage';
 import { LiveClassesBanner } from './live/LiveClassesBanner';
 import { GraduationGate, GraduationOffer, GraduationReturnNotice } from '@/components/paywall/GraduationPaywall';
-import { graduationUnlocked, isFreeGraduationTopic } from '@/lib/graduationPaywall';
+import { GRADUATION_LEVEL_ADJ, graduationUnlocked, isFreeGraduationTopic } from '@/lib/graduationPaywall';
 import { useEntitlements } from '@/contexts/EntitlementsContext';
 
 interface GraduationPrepProps {
@@ -156,23 +156,23 @@ const SECTION_INFO: Record<'papers' | 'map' | 'quick' | 'errors' | 'fixit' | 'mo
 };
 
 /** Vásárlás nélkül szűkített eszközök fölött: mi hiányzik, és hol nyitható meg. */
-function LimitedNote({ children }: { children: string }) {
+function LimitedNote({ level, children }: { level: GradLevel; children: string }) {
   return (
     <p className="mx-6 mt-4 flex items-center gap-2 rounded-xl border border-purple-200 bg-purple-50 px-4 py-2.5 text-left text-xs font-semibold text-purple-900">
-      <Lock className="w-4 h-4 shrink-0" /> {children} A többi a teljes felkészítővel nyílik meg (lásd: Áttekintés).
+      <Lock className="w-4 h-4 shrink-0" /> {children} A többi a teljes {GRADUATION_LEVEL_ADJ[level]} felkészítővel nyílik meg (lásd: Áttekintés).
     </p>
   );
 }
 
 export default function GraduationPrep({ onBack }: GraduationPrepProps) {
   const ent = useEntitlements();
-  /** Lakat a fizetős témaköröknél (töltés közben nem villantjuk fel). */
-  const showLocks = !ent.graduation.loading && !graduationUnlocked(ent);
+  const [level, setLevel] = useState<GradLevel>('kozep');
+  /** Lakat az adott szint fizetős témaköreinél (töltés közben nem villantjuk fel). */
+  const showLocks = !ent.graduation.loading && !graduationUnlocked(ent, level);
   useErrorLogSync(); // a hibanapló felhős szinkronja (belépett diáknál)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const [level, setLevel] = useState<GradLevel>('kozep');
   const [view, setView] = useState<View>('overview');
   const [selectedTopicId, setSelectedTopicId] = useState<string>(graduationTopics[0].id);
   const [selectedSubtopicId, setSelectedSubtopicId] = useState<string>(graduationTopics[0].subtopics[0].id);
@@ -516,12 +516,12 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
         </header>
 
         <GraduationReturnNotice />
-        {view === 'overview' && <GraduationOffer />}
+        {view === 'overview' && <GraduationOffer key={level} level={level} />}
         {view === 'overview' && <LiveClassesBanner onOpen={openLive} />}
         {view === 'live' && <LiveClassesPage onOpenTopic={openTopic} />}
         {view === 'overview' && <GraduationOverview level={level} onOpenTopic={openTopic} onOpenSection={setView} />}
         {view === 'subtopic' && activeSubtopic && hasContent(activeSubtopic) && (
-          <GraduationGate free={isFreeGraduationTopic(activeTopic.id)} title={`${subtopicNumber(activeTopic, activeSubtopic)} ${activeSubtopic.title}`}>
+          <GraduationGate key={level} level={level} free={isFreeGraduationTopic(activeTopic.id)} title={`${subtopicNumber(activeTopic, activeSubtopic)} ${activeSubtopic.title}`}>
             <GraduationSubtopicView
               subtopic={activeSubtopic}
               number={subtopicNumber(activeTopic, activeSubtopic)}
@@ -552,14 +552,14 @@ export default function GraduationPrep({ onBack }: GraduationPrepProps) {
         {view === 'map' && <GradTaskMap key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'quick' && (
           <>
-            {showLocks && <LimitedNote>A gyakorló kvízek közül most az 1–2. témakör kérdései jönnek.</LimitedNote>}
+            {showLocks && <LimitedNote level={level}>A gyakorló kvízek közül most az 1–2. témakör kérdései jönnek.</LimitedNote>}
             <QuickTest key={`${level}-${showLocks}`} config={showLocks ? freeGradQuickConfig : gradQuickConfig} level={level} onOpenSubtopic={openSubtopic} />
           </>
         )}
         {view === 'errors' && <GradErrorLog key={level} level={level} onOpenSubtopic={openSubtopic} />}
         {view === 'fixit' && (
           <>
-            {showLocks && <LimitedNote>Most az 1–2. témakör hibakereső feladatait látod.</LimitedNote>}
+            {showLocks && <LimitedNote level={level}>Most az 1–2. témakör hibakereső feladatait látod.</LimitedNote>}
             <GradFixIt key={`${level}-${fixitSubtopic}-${showLocks}`} level={level} freeOnly={showLocks} initialSubtopic={fixitSubtopic} onOpenSubtopic={openSubtopic} />
           </>
         )}

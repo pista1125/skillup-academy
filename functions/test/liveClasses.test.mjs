@@ -42,7 +42,8 @@ test('buildConfirmationHtml: magyar idő, Meet-gomb, HTML-escape', () => {
   const html = l.buildConfirmationHtml({ name: '<b>Anna</b>', sessions: [{ id: '2027-03-30', title: 'Trig', startsAtMs: ms, durationMin: 60 }], total: 3000, meetLink: 'https://meet.google.com/x', attachedPdfIds: [] });
   assert.ok(html.includes('17:00'));
   assert.ok(html.includes('&lt;b&gt;Anna'));
-  assert.ok(html.includes('https://meet.google.com/x'));
+  assert.ok(html.includes('https://meet.google.com/x') && !html.includes('Ajándékod'));
+  assert.ok(l.buildConfirmationHtml({ name: 'A', sessions: [], total: 69000, meetLink: null, attachedPdfIds: [], fullPackage: true }).includes('középszintű online érettségi felkészítőt'));
   assert.ok(html.includes('3 000 Ft') || html.includes('3000 Ft'));
 });
 

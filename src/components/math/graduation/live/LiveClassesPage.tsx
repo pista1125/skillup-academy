@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, CalendarDays, Check, CheckCircle2, Clock, CreditCard, FileText, Loader2, LogIn, Mail, Video } from 'lucide-react';
+import { BookOpen, CalendarDays, Check, CheckCircle2, Clock, CreditCard, FileText, Gift, Loader2, LogIn, Mail, Video } from 'lucide-react';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
+import { useEntitlements } from '@/contexts/EntitlementsContext';
 import { AuthModal } from '@/components/auth/AuthModal';
 import {
   DEFAULT_LIVE_SETTINGS,
@@ -69,6 +70,7 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [authOpen, setAuthOpen] = useState(false);
   const [now] = useState(() => Date.now());
+  const { graduation } = useEntitlements();
 
   useEffect(() => subscribeLiveSettings(setSettings), []);
   useEffect(() => subscribeLiveSessions(setDbSessions, () => setDbSessions([])), []);
@@ -104,6 +106,12 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
 
   const chosen = purchasable.filter((s) => selected.has(s.id));
   const price = priceSelection(chosen, purchasable, settings);
+  // A teljes csomag ajándéka a középszintű felkészítő; csak akkor hirdetjük, ha az összes óra tényleg csomagárat ad, és még nincs meg.
+  const fullPrice = priceSelection(purchasable, purchasable, settings);
+  const gift = fullPrice.fullPackage && !graduation.levels.kozep.hasAccess;
+  const giftValue = graduation.paywallEnabled ? ` (${formatFt(graduation.pricing.price)} értékben)` : '';
+  const missing = purchasable.length - chosen.length;
+  const toFull = fullPrice.total - price.total;
   const nextSession = sessions.find((s) => s.status === 'scheduled' && s.startsAt.getTime() > now);
   const first = sessions[0]?.startsAt;
   const last = sessions[sessions.length - 1]?.startsAt;
@@ -227,7 +235,7 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
         <PriceCard
           title={`Teljes csomag (${fullCount} óra)`}
           price={settings.priceFull}
-          note={`${fullSaving > 0 ? `${formatFt(fullSaving)} megtakarítás az egyenkénti árhoz képest.` : 'Az összes hátralévő óra.'} Ajándék: a teljes online érettségi felkészítő.`}
+          note={`${fullSaving > 0 ? `${formatFt(fullSaving)} megtakarítás az egyenkénti árhoz képest.` : 'Az összes hátralévő óra.'} Ajándék: a teljes online középszintű érettségi felkészítő.`}
           action={purchasable.length > 0 ? { label: 'Mindet kiválasztom', onClick: selectAll } : undefined}
         />
       </section>
@@ -238,6 +246,21 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
           <h3 className="text-lg font-black text-slate-800">Órarend</h3>
           {!seeded && <span className="text-xs text-slate-500">Az órarend tájékoztató jellegű, a jelentkezés hamarosan nyílik.</span>}
         </div>
+        {gift && (
+          <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 flex flex-wrap items-center gap-3">
+            <Gift className="w-7 h-7 shrink-0 text-amber-600" />
+            <p className="flex-1 min-w-[14rem] text-sm text-amber-950">
+              <b className="block text-base">Ajándék a teljes csomaghoz</b>
+              Ha az összes hátralévő órát megveszed ({formatFt(fullPrice.total)}), automatikusan megnyílik a fiókodban a teljes középszintű online
+              felkészítő is{giftValue}: minden témakör, kvíz, próbaérettségi és videó.
+            </p>
+            {missing > 0 ? (
+              <button onClick={selectAll} className="rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold px-4 py-2">Mindet kiválasztom</button>
+            ) : (
+              <span className="flex items-center gap-1 text-sm font-bold text-emerald-700"><Check className="w-4 h-4" /> Mind kiválasztva</span>
+            )}
+          </div>
+        )}
         {dbSessions === null ? (
           <Loader2 className="w-5 h-5 animate-spin text-slate-400" />
         ) : (
@@ -293,6 +316,7 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
         {[
           ['Kinek szól?', 'Azoknak, akik 2027 májusában középszinten érettségiznek matematikából, és szeretnének rendszerezetten, hétről hétre felkészülni.'],
           ['Mit kapok a jelentkezés után?', 'E-mailben és a profilod „Élő órák” fülén: a Google Meet-linket, az óra PDF-jét (miről lesz szó, mit készíts elő) és egy naptárfájlt. Az óra előtt emlékeztetőt is küldök.'],
+          ['A felkészítő anyagai is járnak hozzá?', 'A teljes csomaghoz igen: ha az összes hátralévő órát csomagáron megveszed, ajándékba megnyílik a teljes középszintű online felkészítő. Egyes órákhoz és heti párhoz az óra PDF-je jár.'],
           ['Kell kamera vagy mikrofon?', 'Nem kötelező. Kérdezni a csetben is lehet.'],
           ['Kell előre készülni?', 'Nem kell, de ha a hét témakörének tananyagát átnézed a DiákZónán, többet profitálsz az órából.'],
           ['Kapok számlát?', 'Igen, minden fizetésről e-számlát kapsz e-mailben.'],
@@ -326,6 +350,19 @@ export function LiveClassesPage({ onOpenTopic }: LiveClassesPageProps) {
                 {price.saving > 0 && <span className="ml-2 text-xs font-bold text-emerald-300">−{formatFt(price.saving)}</span>}
               </div>
             </div>
+            {gift && (
+              <div className={cn('basis-full order-first flex items-start gap-2 rounded-xl px-3 py-2 text-xs leading-snug', price.fullPackage ? 'bg-emerald-500/20 text-emerald-100' : 'bg-amber-400/15 text-amber-100')}>
+                <Gift className="w-4 h-4 shrink-0" />
+                {price.fullPackage ? (
+                  <span><b>Ajándékod:</b> a teljes középszintű online felkészítő. Fizetés után automatikusan megnyílik.</span>
+                ) : (
+                  <span>
+                    Vedd meg mind a {purchasable.length} órát{toFull > 0 ? ` (még ${formatFt(toFull)})` : ', így még olcsóbb is'}, és <b>ajándékba kapod a teljes középszintű online felkészítőt</b>.{' '}
+                    <button onClick={selectAll} className="font-bold underline hover:text-white">Mindet kiválasztom</button>
+                  </span>
+                )}
+              </div>
+            )}
             <button onClick={() => setSelected(new Set())} className="text-xs text-slate-400 hover:text-white">Törlés</button>
             {user && canBuy && (
               <label className="basis-full order-last flex items-start gap-2 text-[11px] leading-snug text-slate-300 cursor-pointer">

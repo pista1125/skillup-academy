@@ -17,7 +17,7 @@ export function LiveClassesBanner({ onOpen }: { onOpen: () => void }) {
         <span className="flex-1 min-w-0">
           <span className="block font-black text-sm sm:text-base">Élő érettségi felkészítő órák januártól</span>
           <span className="block text-xs text-emerald-50">
-            16 hét · kedd elmélet, csütörtök érettségi feladatok · Google Meet · egy óra {formatFt(s.priceSingle)}, heti pár {formatFt(s.priceWeek)}
+            16 hét · kedd elmélet, csütörtök érettségi feladatok · Google Meet · egy óra {formatFt(s.priceSingle)}, heti pár {formatFt(s.priceWeek)} · a teljes csomaghoz ajándék a középszintű felkészítő
           </span>
         </span>
         <ChevronRight className="w-5 h-5 shrink-0" />
