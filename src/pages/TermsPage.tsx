@@ -305,7 +305,8 @@ export default function TermsPage() {
                 <ul className="list-none space-y-1 text-sm">
                   <li><b>Szolgáltató:</b> Orsós István egyéni vállalkozó (alanyi adómentes)</li>
                   <li><b>Székhely:</b> 7570 Barcs, Hős utca 17.</li>
-                  <li><b>Nyilvántartási szám / adószám:</b> [kitöltendő]</li>
+                  <li><b>Nyilvántartási szám:</b> 62647980</li>
+                  <li><b>Adószám:</b> 92263628-1-34</li>
                   <li><b>E-mail:</b> kapcsolat@diakzona.hu</li>
                 </ul>
                 <p className="text-sm">Panasz esetén a kapcsolat@diakzona.hu címen fordulhatsz hozzánk; a lakóhely szerint illetékes békéltető testülethez is fordulhatsz.</p>
