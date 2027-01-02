@@ -570,6 +570,9 @@ async function reverseSzamlazzInvoice(invoiceId: string): Promise<{ invoiceId?: 
   }
 }
 
+/** Egy korrepetálás ára. Csak a szerver határozza meg. */
+const TUTORING_PRICE_HUF = 5000;
+
 // 8. createStripeCheckoutSession Cloud Function
 export const createStripeCheckoutSession = onRequest({ cors: true }, async (req, res) => {
   try {
@@ -583,7 +586,6 @@ export const createStripeCheckoutSession = onRequest({ cors: true }, async (req,
       notes = '',
       date,
       timeSlot,
-      amount = 5000,
       returnPath = '',
     } = req.body || {};
 
@@ -601,7 +603,7 @@ export const createStripeCheckoutSession = onRequest({ cors: true }, async (req,
     }
 
     const origin = req.headers.origin || req.headers.referer?.replace(/\/$/, '') || 'https://diakzona.hu';
-    const amountNum = Number(amount) || 5000;
+    const amountNum = TUTORING_PRICE_HUF; // a kliens által küldött árat szándékosan nem vesszük figyelembe
 
     const session = await getStripe().checkout.sessions.create({
       payment_method_types: ['card'],
