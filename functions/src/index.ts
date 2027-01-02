@@ -29,6 +29,7 @@ import {
   subscriptionInvoiceLabel,
 } from "./billing";
 import { buildMathTutorPrompt } from "./mathTutorPrompt";
+import { issueTacitoInvoice, stornoTacitoInvoice, type TacitoInvoiceInput, type TacitoResult } from "./tacito";
 import {
   priceSelection as livePriceSelection,
   readPrices as readLivePrices,
@@ -389,7 +390,7 @@ async function sendBookingEmailInternal(data: {
 
       <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px; margin: 20px 0;">
         <p style="margin: 0; font-size: 13px; color: #166534;">
-          💳 <strong>Fizetés & Számlázás:</strong> A bankkártyás fizetés sikeresen lezajlott. A hivatalos Számlázz.hu elektronikus számlát egy külön e-mailben küldtük el a részedre.
+          💳 <strong>Fizetés & Számlázás:</strong> A bankkártyás fizetés sikeresen lezajlott. A hivatalos elektronikus számlát egy külön e-mailben küldtük el a részedre.
         </p>
       </div>
 
@@ -407,7 +408,7 @@ async function sendBookingEmailInternal(data: {
 }
 
 /**
- * Shared Helper 2: Külön Számla E-mail küldése (Közvetlen Számlázz.hu linkkel, PDF nélkül)
+ * Shared Helper 2: Külön Számla E-mail küldése (közvetlen számlalinkkel, PDF nélkül)
  */
 async function sendInvoiceEmailInternal(data: {
   toEmail: string;
@@ -488,15 +489,15 @@ async function sendInvoiceEmailInternal(data: {
       ${data.invoiceUrl ? `
         <div style="text-align: center; margin: 28px 0;">
           <a href="${data.invoiceUrl}" target="_blank" style="background-color: #16a34a; color: #ffffff; padding: 14px 28px; font-weight: bold; text-decoration: none; border-radius: 10px; display: inline-block; font-size: 15px; box-shadow: 0 4px 6px rgba(22,163,74,0.25);">
-            📄 E-Számla Megtekintése & Letöltése (Számlázz.hu)
+            📄 E-Számla Megtekintése & Letöltése
           </a>
-          <p style="font-size: 12px; color: #64748b; margin-top: 10px;">A számla a Számlázz.hu hivatalos, biztonságos oldalán tekinthető meg és nyomtatható ki.</p>
+          <p style="font-size: 12px; color: #64748b; margin-top: 10px;">A számla a TACITo számlázó biztonságos oldalán tekinthető meg és nyomtatható ki.</p>
         </div>
       ` : ''}
 
       <div style="background-color: #f1f5f9; border-radius: 8px; padding: 12px; margin: 20px 0;">
         <p style="margin: 0; font-size: 12px; color: #475569; text-align: center;">
-          🔒 <strong>Biztonsági tájékoztató:</strong> A hiteles e-számlát a Számlázz.hu felhőrendszere tárolja, a levél biztonsági okokból nem tartalmaz csatolt fájlt.
+          🔒 <strong>Biztonsági tájékoztató:</strong> A hiteles e-számlát a TACITo számlázó rendszere tárolja, a levél biztonsági okokból nem tartalmaz csatolt fájlt.
         </p>
       </div>
 
@@ -544,105 +545,16 @@ export const getBookedSlots = onRequest({ cors: ALLOWED_ORIGINS }, async (req, r
   }
 });
 
-/**
- * 7. Helper: Számlázz.hu E-számla generálása (szamlazz.js modul)
- * Megjelölve: paid: true (Fizetve / Kiegyenlítve a "Fizetésre vár" helyett)
- */
-async function createSzamlazzInvoice(data: {
-  studentName: string;
-  studentEmail: string;
-  topic: string;
-  date?: string;
-  timeSlot?: string;
-  amount: number;
-  /** Előfizetésnél: a tétel neve és mértékegysége (alapból a korrepetálásé). */
-  itemLabel?: string;
-  unit?: string;
-  address?: {
-    line1?: string | null;
-    line2?: string | null;
-    city?: string | null;
-    postal_code?: string | null;
-    country?: string | null;
-  };
-}): Promise<{ success: boolean; invoiceId?: string; invoiceUrl?: string; error?: string }> {
-  const agentToken = process.env.SZAMLAZZ_AGENT_TOKEN || 'DEMO';
-  if (!agentToken || agentToken === 'DEMO') {
-    logger.warn('No valid Számlázz.hu agent token found, skipping actual invoice issuance.');
-    return { success: false, error: 'Missing agent token' };
-  }
-
-  try {
-    const szamlazz = require('szamlazz.js');
-
-    const szamlaClient = new szamlazz.Client({
-      authToken: agentToken,
-      eInvoice: true,
-      requestInvoiceDownload: false, // Ne PDF letöltés legyen, hanem közvetlen link
-      responseVersion: 1,
-    });
-
-    // Bankszámlaszámot szándékosan nem küldünk: a díjakat bankkártyával fizetik.
-    const seller = new szamlazz.Seller({
-      email: {
-        replyToAddress: 'kapcsolat@diakzona.hu',
-        subject: data.itemLabel ? `Számla: ${data.itemLabel}` : `Számla: Online Korrepetálás - ${data.topic}`,
-        message: data.itemLabel
-          ? 'Köszönjük, hogy a DiákZónával tanulsz!'
-          : 'Köszönjük a foglalást és a fizetést a DiákZóna Akadémián!',
-      },
-      issuerName: 'Orsós István',
-    });
-
-    const streetAddress = [data.address?.line1, data.address?.line2].filter(Boolean).join(' ') || 'Fő utca 1.';
-    const countryName = data.address?.country === 'HU' ? 'Magyarország' : (data.address?.country || 'Magyarország');
-
-    const buyer = new szamlazz.Buyer({
-      name: data.studentName,
-      country: countryName,
-      zip: data.address?.postal_code || '1000',
-      city: data.address?.city || 'Budapest',
-      address: streetAddress,
-      email: data.studentEmail,
-      sendEmail: false, // Nem a Számlázz.hu küld alapértelmezett levelet, hanem a mi saját, külön Számla e-mailünk megy ki közvetlen linkkel!
-    });
-
-    const item = new szamlazz.Item({
-      label: data.itemLabel || `Online Matematika Korrepetálás - ${data.topic} (${data.date} ${data.timeSlot})`,
-      quantity: 1,
-      unit: data.unit || 'óra',
-      vat: 'AAM',
-      grossUnitPrice: data.amount,
-    });
-
-    const invoice = new szamlazz.Invoice({
-      paymentMethod: szamlazz.PaymentMethod.BankCard,
-      currency: szamlazz.Currency.Ft,
-      language: szamlazz.Language.Hungarian,
-      paid: true, // <fizetve>true</fizetve> -> A számlán a státusz FIZETVE / KIEGYENLÍTVE lesz a "Fizetésre vár" helyett!
-      seller: seller,
-      buyer: buyer,
-      items: [item],
-      comment: 'Stripe bankkártyás fizetéssel kiegyenlítve (DiákZóna Akadémia)',
-    });
-
-    const result = await szamlaClient.issueInvoice(invoice);
-    logger.info('Számlázz.hu invoice issued successfully with paid: true ->', result);
-
-    const invoiceUrl = result.customerAccountUrl ? decodeURIComponent(result.customerAccountUrl) : undefined;
-
-    return {
-      success: true,
-      invoiceId: result.invoiceId,
-      invoiceUrl: invoiceUrl,
-    };
-  } catch (err: any) {
-    logger.error('Számlázz.hu invoice generation error:', err);
-    return { success: false, error: err.message };
-  }
+/** 7. Számla kiállítása a TACITo-val (AAM, fizetettként). Stripe-tesztfizetésre nem készül számla. */
+async function createInvoice(data: TacitoInvoiceInput): Promise<TacitoResult> {
+  const result = await issueTacitoInvoice({ apiKey: process.env.TACITO_API_KEY }, data);
+  if (result.success) logger.info('TACITo invoice issued:', data.reference, result.invoiceId);
+  else if (result.skipped) logger.info('Stripe test payment, no invoice:', data.reference);
+  else logger.error('TACITo invoice failed:', data.reference, result.error);
+  return result;
 }
 
-/** Sztornó számla egy korábban kiállított e-számlához. */
+/** Sztornó a TACITo előtt, még a Számlázz.hu-val kiállított számlához. */
 async function reverseSzamlazzInvoice(invoiceId: string): Promise<{ invoiceId?: string; invoiceUrl?: string; error?: string }> {
   const authToken = process.env.SZAMLAZZ_AGENT_TOKEN || 'DEMO';
   if (authToken === 'DEMO') return { error: 'Missing agent token' };
@@ -833,26 +745,20 @@ export const stripeWebhook = onRequest({ cors: true }, async (req, res) => {
         billingAddress.country || 'HU',
       ].filter(Boolean).join(', ') : undefined;
 
-      // 1. Számlázz.hu e-számla kiállítása (paid: true beállítással, hogy FIZETVE státuszú legyen!)
-      try {
-        const invoiceResult = await createSzamlazzInvoice({
-          studentName: nameToUse,
-          studentEmail: emailToUse,
-          topic: topic || 'Matematika',
-          date,
-          timeSlot,
-          amount: Number(amount) || 5000,
-          address: billingAddress || undefined,
-        });
-
-        if (invoiceResult.success) {
-          issuedInvoiceId = invoiceResult.invoiceId;
-          issuedInvoiceUrl = invoiceResult.invoiceUrl;
-          logger.info('Számlázz.hu invoice created with paid=true:', issuedInvoiceId, issuedInvoiceUrl);
-        }
-      } catch (szamlazzErr) {
-        logger.error('Számlázz.hu invoice error:', szamlazzErr);
-      }
+      // 1. Számla kiállítása
+      const invoiceResult = await createInvoice({
+        reference: session.id,
+        livemode: session.livemode,
+        paidAtMs: session.created * 1000,
+        buyerName: nameToUse,
+        buyerEmail: emailToUse,
+        address: billingAddress || undefined,
+        itemLabel: `Online Matematika Korrepetálás - ${topic || 'Matematika'} (${date} ${timeSlot})`,
+        unit: 'óra',
+        amount: Number(amount) || 5000,
+      });
+      issuedInvoiceId = invoiceResult.invoiceId;
+      issuedInvoiceUrl = invoiceResult.invoiceUrl;
 
       // 2. Mentés Firestore adatbázisba (databasediakzona)
       try {
@@ -881,6 +787,8 @@ export const stripeWebhook = onRequest({ cors: true }, async (req, res) => {
           amount: Number(amount) || 5000,
           invoiceId: issuedInvoiceId || null,
           invoiceUrl: issuedInvoiceUrl || null,
+          tacitoId: invoiceResult.tacitoId || null,
+          invoiceError: invoiceResult.error || null,
           stripeSessionId: session.id,
           stripePaymentIntentId: typeof session.payment_intent === 'string' ? session.payment_intent : '',
           createdAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -909,7 +817,7 @@ export const stripeWebhook = onRequest({ cors: true }, async (req, res) => {
         logger.error('Booking confirmation email send error:', emailErr);
       }
 
-      // 4. E-mail 2 küldése: Külön Számla E-mail (Számlázz.hu közvetlen linkkel, PDF csatolmány nélkül)
+      // 4. E-mail 2 küldése: Külön Számla E-mail (közvetlen számlalinkkel, PDF csatolmány nélkül)
       if (issuedInvoiceId) {
         try {
           await sendInvoiceEmailInternal({
@@ -1001,7 +909,14 @@ async function getOrCreateStripeCustomer(uid: string, email?: string, name?: str
   const ref = getDb().doc(`stripeCustomers/${uid}`);
   const snap = await ref.get();
   const existing = snap.get('stripeCustomerId');
-  if (typeof existing === 'string' && existing) return existing;
+  if (typeof existing === 'string' && existing) {
+    // A Stripe tesztmódjában létrehozott ügyfél éles módban nem létezik: ilyenkor újat hozunk létre.
+    try {
+      if (!(await getStripe().customers.retrieve(existing)).deleted) return existing;
+    } catch (err: any) {
+      if (err?.code !== 'resource_missing') throw err;
+    }
+  }
 
   const customer = await getStripe().customers.create({
     email: email || undefined,
@@ -1063,7 +978,7 @@ async function syncSubscriptionFromStripe(subscriptionId: string): Promise<{ uid
 }
 
 /**
- * Számlázz.hu számla a kifizetett havi díjról. A próbaidő indulásakor (billing_reason: subscription_create)
+ * Számla a kifizetett havi díjról. A próbaidő indulásakor (billing_reason: subscription_create)
  * 0 Ft-os számla is készül, hogy a vásárlónak legyen bizonylata; egyéb 0 Ft-os számlát nem állítunk ki.
  */
 async function issueSubscriptionInvoice(invoice: Stripe.Invoice, grade: number): Promise<void> {
@@ -1075,9 +990,14 @@ async function issueSubscriptionInvoice(invoice: Stripe.Invoice, grade: number):
   try {
     await ref.create({ status: 'processing', grade, createdAt: admin.firestore.FieldValue.serverTimestamp() });
   } catch (e: any) {
-    // Már feldolgoztuk (a Stripe ugyanazt az eseményt többször is küldheti).
-    if (e?.code === 6 || /already exists/i.test(String(e?.message))) return;
-    throw e;
+    if (e?.code !== 6 && !/already exists/i.test(String(e?.message))) throw e;
+    // Már feldolgoztuk (a Stripe ugyanazt az eseményt többször is küldheti); csak az átmeneti hibával megállt számlát folytatjuk.
+    const resumed = await getDb().runTransaction(async (tx) => {
+      if ((await tx.get(ref)).get('status') !== 'retry') return false;
+      tx.update(ref, { status: 'processing' });
+      return true;
+    });
+    if (!resumed) return;
   }
 
   const line = invoice.lines?.data?.[0];
@@ -1089,22 +1009,27 @@ async function issueSubscriptionInvoice(invoice: Stripe.Invoice, grade: number):
   const name = invoice.customer_name || email || 'Előfizető';
   const address = invoice.customer_address || undefined;
 
-  const result = await createSzamlazzInvoice({
-    studentName: name,
-    studentEmail: email,
-    topic: label,
-    amount,
+  const result = await createInvoice({
+    reference: invoice.id,
+    livemode: invoice.livemode,
+    paidAtMs: (invoice.status_transitions?.paid_at || invoice.created) * 1000,
+    buyerName: name,
+    buyerEmail: email,
     address,
     itemLabel: label,
     unit: 'hó',
+    amount,
   });
 
   await ref.set({
-    status: result.success ? 'issued' : 'failed',
-    szamlazzInvoiceId: result.invoiceId || null,
+    status: result.success ? 'issued' : result.skipped ? 'skipped' : result.retryable ? 'retry' : 'failed',
+    invoiceId: result.invoiceId || null,
+    tacitoId: result.tacitoId || null,
     error: result.error || null,
     amount,
   }, { merge: true });
+  // 500-as válasz → a Stripe később újraküldi, és a számla ugyanazzal a hivatkozással készül el.
+  if (result.retryable) throw new Error(`Invoice pending, retry later: ${invoice.id}`);
 
   if (result.success && result.invoiceId && email) {
     try {
@@ -1805,23 +1730,20 @@ async function handleLiveClassPaid(session: Stripe.Checkout.Session): Promise<vo
   const label = liveInvoiceItemLabel(ids.length, fullPackage);
   const address = session.customer_details?.address || undefined;
 
-  // 1. Számla (Számlázz.hu, AAM). Ha nincs token / hibát ad, feljegyezzük, és nem próbálkozunk újra.
+  // 1. Számla. A végleges hibát feljegyezzük; átmeneti hibánál a függvény végén hibát dobunk, és a Stripe újraküldi.
+  let invoicePending = false;
   if (!order.invoiceId && !order.invoiceError) {
-    const inv = await createSzamlazzInvoice({
-      studentName: name || 'Diák',
-      studentEmail: email,
-      topic: 'Élő érettségi felkészítő',
-      amount,
-      itemLabel: label,
-      unit: 'db',
-      address,
+    const inv = await createInvoice({
+      reference: session.id, livemode: session.livemode, paidAtMs: session.created * 1000,
+      buyerName: name || 'Diák', buyerEmail: email, address, itemLabel: label, unit: 'db', amount,
     });
     if (inv.success && inv.invoiceId) {
       order.invoiceId = inv.invoiceId;
       order.invoiceUrl = inv.invoiceUrl || null;
-      await orderRef.set({ invoiceId: inv.invoiceId, invoiceUrl: inv.invoiceUrl || null }, { merge: true });
+      await orderRef.set({ invoiceId: inv.invoiceId, invoiceUrl: inv.invoiceUrl || null, tacitoId: inv.tacitoId || null }, { merge: true });
+    } else if (inv.retryable) {
+      invoicePending = true;
     } else {
-      logger.error('Live class invoice failed:', session.id, inv.error);
       await orderRef.set({ invoiceError: inv.error || 'ismeretlen hiba' }, { merge: true });
     }
   }
@@ -1873,6 +1795,7 @@ async function handleLiveClassPaid(session: Stripe.Checkout.Session): Promise<vo
     });
     await orderRef.set({ invoiceEmailSentAt: FieldValue.serverTimestamp() }, { merge: true });
   }
+  if (invoicePending) throw new Error(`Invoice pending, retry later: ${session.id}`);
 }
 
 /** Az adott alkalomra regisztráltak e-mail-címei (egyedi). */
@@ -2139,17 +2062,19 @@ async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<v
   const order = (await orderRef.get()).data() || {};
   const address = session.customer_details?.address || undefined;
 
+  let invoicePending = false; // átmeneti számlázási hiba: a végén hibát dobunk, és a Stripe újraküldi
   if (!order.invoiceId && !order.invoiceError) {
-    const inv = await createSzamlazzInvoice({
-      studentName: name || 'Vásárló', studentEmail: email, topic: itemLabel, amount,
-      itemLabel, unit: 'db', address,
+    const inv = await createInvoice({
+      reference: session.id, livemode: session.livemode, paidAtMs: session.created * 1000,
+      buyerName: name || 'Vásárló', buyerEmail: email, address, itemLabel, unit: 'db', amount,
     });
     if (inv.success && inv.invoiceId) {
       order.invoiceId = inv.invoiceId;
       order.invoiceUrl = inv.invoiceUrl || null;
-      await orderRef.set({ invoiceId: inv.invoiceId, invoiceUrl: inv.invoiceUrl || null }, { merge: true });
+      await orderRef.set({ invoiceId: inv.invoiceId, invoiceUrl: inv.invoiceUrl || null, tacitoId: inv.tacitoId || null }, { merge: true });
+    } else if (inv.retryable) {
+      invoicePending = true;
     } else {
-      logger.error('Graduation invoice failed:', session.id, inv.error);
       await orderRef.set({ invoiceError: inv.error || 'ismeretlen hiba' }, { merge: true });
     }
   }
@@ -2176,22 +2101,32 @@ async function handleGraduationPaid(session: Stripe.Checkout.Session): Promise<v
     });
     await orderRef.set({ invoiceEmailSentAt: FieldValue.serverTimestamp() }, { merge: true });
   }
+  if (invoicePending) throw new Error(`Invoice pending, retry later: ${session.id}`);
 }
 
 /** A visszatérítés papírmunkája: sztornó számla és levél. Jelzők védik, így újraküldéskor csak a hiányzó lépés fut le. */
 async function finishGraduationRefund(orderRef: FirebaseFirestore.DocumentReference): Promise<void> {
   const order = (await orderRef.get()).data() || {};
   const product: GraduationProduct = isGraduationProduct(order.product) ? order.product : 'both';
+  let stornoPending = false;
   if (order.invoiceId && !order.stornoId && !order.stornoError) {
-    const st = await reverseSzamlazzInvoice(String(order.invoiceId));
+    const st: TacitoResult = order.tacitoId
+      ? await stornoTacitoInvoice({ apiKey: process.env.TACITO_API_KEY }, String(order.tacitoId), orderRef.id)
+      : { success: false, ...(await reverseSzamlazzInvoice(String(order.invoiceId))) };
     if (st.invoiceId) {
       order.stornoId = st.invoiceId;
       order.stornoUrl = st.invoiceUrl || null;
       await orderRef.set({ stornoId: st.invoiceId, stornoUrl: st.invoiceUrl || null }, { merge: true });
+    } else if (st.retryable) {
+      logger.error('Storno pending:', orderRef.id, st.error);
+      stornoPending = true;
     } else {
+      logger.error('Storno failed:', orderRef.id, st.error);
       await orderRef.set({ stornoError: st.error || 'ismeretlen hiba' }, { merge: true });
     }
   }
+  // A levélben szerepel a sztornó számla száma, ezért átmeneti hibánál megvárjuk: a Stripe újraküldi az eseményt.
+  if (stornoPending) throw new Error(`Storno pending, retry later: ${orderRef.id}`);
   if (!order.refundEmailSentAt && order.email) {
     await liveMailer().sendMail({
       from: '"DiákZóna" <kapcsolat@diakzona.hu>',

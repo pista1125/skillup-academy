@@ -111,7 +111,7 @@ export function AdminPaywallPanel() {
           )}
           {failedInvoices.length > 0 && (
             <div className="rounded-2xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-800 dark:text-rose-200">
-              <p className="font-black mb-1">Sikertelen számlázz.hu számlák ({failedInvoices.length}) – kézzel kell kiállítani:</p>
+              <p className="font-black mb-1">Sikertelen számlák ({failedInvoices.length}) – kézzel kell kiállítani:</p>
               <ul className="space-y-0.5 font-mono">
                 {failedInvoices.slice(0, 10).map((f) => <li key={f.id}>{f.id} · {f.grade}. o. · {f.error}</li>)}
               </ul>

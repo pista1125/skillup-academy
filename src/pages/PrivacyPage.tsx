@@ -194,7 +194,7 @@ export default function PrivacyPage() {
                 <p><b>Adatfeldolgozók:</b></p>
                 <ul className="list-disc list-inside space-y-1 text-sm ml-2">
                   <li>Stripe Payments Europe, Ltd. (Írország) – bankkártyás fizetés és az előfizetések kezelése</li>
-                  <li>KBOSS.hu Kft. (Számlázz.hu) – elektronikus számla kiállítása</li>
+                  <li>Tacit Project Kft. (TACITo) – elektronikus számla kiállítása</li>
                   <li>Google Ireland Ltd. (Firebase) – adattárolás, felhasználói fiókok</li>
                 </ul>
                 <p><b>Tanári licenc:</b> ha egy tanár felvesz az osztályába és számodra megnyit egy évfolyamot, a tanár látja a nevedet, a 6 jegyű azonosítódat és a megnyitott évfolyamot; te pedig látod a tanár nevét. Ezek az adatok a licenc megszűnésekor törlődnek.</p>
